@@ -12,12 +12,12 @@ Active.
 | Stage        | Reviewed   | Findings                 |
 |--------------|------------|--------------------------|
 | Requirements | 2026-12-28 | 11: 10 fixed, 1 rejected |
-| Design       | 2026-12-28 | 10: 10 fixed             |
+| Design       | 2026-12-28 | 19: 19 fixed             |
 | Build        | no         |                          |
 
 The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to that group's place in the grid. With photos open, the user can also change favourites.
 
-Favourites were added after both reviews, so neither covers them.
+Favourites were added after the requirements review, which does not cover them. The second design review does.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what changes in each view
 - [4-album-grid.md](1-requirements/4-album-grid.md) - the console, the month headings and what Enter opens

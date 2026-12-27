@@ -72,6 +72,8 @@ April   6 7 8 9
 - Up from 9 goes to 5, then to 1.
 - Down from 10 and up from 1 stay put.
 
+### No Remembered Column, And Who Finds The Row
+
 The column is not remembered, so going through a short row can end further left. The same rule holds without months. There, down from the row above a short last row now reaches the last photo, where today it does nothing.
 
 usePhotoList no longer counts the cells of the first row drawn for the grid, since that row can be short or a heading. It asks a function it is given, and useAlbumGrid answers from GridRows. The side-by-side view gives no function and keeps the count: its photos are all drawn, and only its last row can be short.

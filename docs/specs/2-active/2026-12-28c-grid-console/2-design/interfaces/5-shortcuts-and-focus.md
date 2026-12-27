@@ -37,12 +37,15 @@ export interface ShortcutsPaneState { // new
 export function useShortcuts(shortcuts: readonly Shortcut[]): ShortcutsPaneState {} // took a record, returned nothing
 
 // shortcuts/cull-shortcuts.ts and shortcuts/zoom-shortcuts.ts, moved
-class CullShortcuts { static build(session: CullSession, photoIds: readonly string[]): Shortcut[] {} } // returned a record
+interface CullLabels { cull: string; takeOff: string } // new, the words for X and for U
+class CullShortcuts { static build(session: CullSession, photoIds: readonly string[], labels: CullLabels): Shortcut[] {} } // gains labels, returned a record
 class ZoomShortcuts { static build(controls: ViewportControls): Shortcut[] {} } // returned a record
 
 // use-blur-on-click.ts
 export function useBlurOnClick(): void {} // new, called by AlbumScreen
 ```
+
+GridActions.buildShortcuts and PhotoActions.buildShortcuts each pass their own CullLabels, with the words of their column in [the README's table](../7-readme-text.md).
 
 The type Shortcuts goes. The buildShortcuts methods of GridActions, PhotoActions and CompareActions return Shortcut[]. useAlbumGrid, usePhotoView and useCompareView call useShortcuts, and each returns its ShortcutsPaneState as pane.
 

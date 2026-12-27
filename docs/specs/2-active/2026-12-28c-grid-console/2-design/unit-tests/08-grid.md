@@ -45,7 +45,7 @@ Enter
 F
   does nothing
 the labels
-  put "(Enter)" on "Open" with a photo selected, and on "Compare group 2" without
+  put "(Enter)" on "Open" with one photo selected, on "Compare the 2 selected" with two, and on "Compare group 2" with none
 the grid is left, by each of the ways above
   tells onLeave its place before the view opens
 ```
@@ -95,7 +95,8 @@ returnPlace is spent once shown
 ```text
 a place to return to, and a selected group elsewhere
   shows the place, and leaves the focus there
-  goes to the group's first photo once it is made again by time
+  goes to the selected group's first photo when "Auto group" changes which photo that is
+  stays put when "Auto group" selects a group with the same first photo
 a place to return to, then another order
   goes to the first photo of the new order
 a viewed photo

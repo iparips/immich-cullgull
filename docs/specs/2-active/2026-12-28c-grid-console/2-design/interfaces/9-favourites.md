@@ -31,7 +31,7 @@ export interface ApiServices {
 
 - PhotoRoutes gains PUT /api/favourites/:id with a body of isFavourite. It answers 204, or 400 when the ID is not valid or isFavourite is not a boolean.
 - main.ts builds one FavouriteRepository, for ApiRoutes and for FavouritePickRepository. The fakes in src/server/tests/fakes.ts do the same.
-- FavouritePickRepository and MarkRepository change only by the new name.
+- FavouritePickRepository and MarkRepository change only by the new name. The comment on FavouritePickRepository says that the favourite never changes. It becomes "since unpicking leaves the favourite itself alone".
 
 ## The Page's Data
 

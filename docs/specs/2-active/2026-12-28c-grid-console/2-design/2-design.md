@@ -111,7 +111,7 @@ Green: calls the change adds.
 - src/page/hooks/use-screen.ts:21-65 - which view shows, and which photos are compared
 - src/page/hooks/grid/grid-actions.ts:46-58 and 73-100 - what the grid's keys open
 - src/page/hooks/grid/use-album-grid.ts:19-70 - the focus at the start, and the photos listed
-- src/page/session/moves/session-photo-mover.ts:19-47 - the four deletes and archives
+- src/page/session/moves/session-photo-mover.ts:19-47 - the deletes and archives
 - src/page/session/group-mover.ts:11-22 - the state change, then the request
 - src/culling/cull-state.ts:60-78 - CullState.replaceCurrentGroup, and CullState.replaceAlbum, which selects the next group when the current one empties
 - src/culling/cull-album.ts:76-85 - the filter by mark
