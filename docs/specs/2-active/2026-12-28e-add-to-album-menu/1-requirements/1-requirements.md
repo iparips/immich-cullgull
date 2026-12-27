@@ -57,7 +57,7 @@ The user asked for a menu on right-click, for one photo or a selection, that add
 
 - src/page/views/grid/photo-cells.tsx - open first: it draws the grid's photos and passes on their clicks
 - src/page/hooks/grid/grid-actions.ts - open when choosing which photos the menu acts on. GridActions (page hooks) decides that for the X key today
-- src/immich/album-reader.ts - open when listing the albums. AlbumReader.listAlbums (Immich client) drops the updated date and the user's role that the menu needs
+- src/immich/album-reader.ts - open when listing the albums. AlbumReader.listAlbums (Immich client) drops the updated date and the members' roles that the menu needs. Immich does not say which member the user is
 - src/page/hooks/albums/album-sorter.ts - open when ordering the list, since AlbumSorter (page hooks) already sorts names Z to A
 - src/page/hooks/use-shortcuts.ts - open when adding the search bar. It ignores every key typed in a field, Escape included
 

@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Design Prompt
 
-Paste the block into a fresh session at the repo root to write the design.
+Spent: it started the design session on 2026-12-28.
 
 ```text
 Write the design for the spec in docs/specs/2-active/2026-12-28e-add-to-album-menu. This is design only: write no production code and change nothing outside the spec folder.
