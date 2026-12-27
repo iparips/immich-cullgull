@@ -15,7 +15,7 @@ updated: 2026-12-28
 - In the grid, Undo sits at the foot of the console, after Act. If it should stay in the header, nothing moves.
 - "Unpicked" leaves out photos marked to archive and includes the culled, as now, and "Picked" shows only picks. If a photo marked to archive should show under more than "All", the filter needs a fourth choice.
 - R still switches between unpicked and all. If it should reach "Picked" too, it steps through the three.
-- Group by month starts off, and is forgotten on a reload, as the year is. If it should be kept, the page must store it.
+- Group by month starts on, as the user asked, and goes back to on after a reload. If the choice should be kept, the page must store it.
 - A photo's month follows the time zone of the browser, as its year does now. If it should follow where the photo was taken, the page needs that from Immich.
 - A group for comparing may span two months. It stays one group, with its photos under both headings. If months should split groups, "Group by time" changes too.
 - With one photo open, its Pick and Cull buttons move from below it to the top menu. Side by side, each photo keeps its own as well, since they show its mark. If the menu should be the only place, each photo needs another sign of its mark.

@@ -22,7 +22,7 @@ It was hard to tell which buttons only mark photos and which delete them. One bu
 
 ## Test plan
 
-- `bun run verify` passes, with 777 tests.
+- `bun run verify` passes, with 778 tests.
 - Headless Chrome, with made-up photos and a stand-in server: returning to the grid, month headings in 40,000 photos, Enter after a click, a refused favourite, and archiving and undoing from all three views.
 - Archiving at once and undoing in steps were added after the build review, so no review covers them.
 - Still to do by hand against a real Immich: the checks in the spec's 3-acceptance-criteria.md.

@@ -20,7 +20,7 @@ View:
 - Filter by year, as now.
 - Filter by picked, unpicked, culled or all. This replaces the "Show unpicked" button.
 - Sort by oldest or newest first, as now.
-- Group by month, on or off.
+- Group by month, on or off. It starts on.
 - "Auto group photos taken within [10] seconds of each other", which replaces "Group by time" and its "Gap in seconds" field, per D2 in [the decisions](decisions/1-index.md).
 - Group the selected.
 
