@@ -8,4 +8,5 @@ export interface Photo {
   height: number
   isVideo: boolean
   isEdited: boolean
+  isFavourite: boolean
 }

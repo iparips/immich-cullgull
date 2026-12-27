@@ -7,9 +7,11 @@ export class CullAlbum {
     readonly lookedAtIds: ReadonlySet<string>,
   ) {}
 
+  /** A favourite is picked before anyone has looked at it, so it is still offered beside the rest. */
   getUnculledPhotos(): Photo[] {
     return this.photos.filter(
-      ({ id, isVideo }) => !isVideo && !this.pickedIds.has(id) && !this.lookedAtIds.has(id),
+      ({ id, isVideo, isFavourite }) =>
+        !isVideo && !this.lookedAtIds.has(id) && (isFavourite || !this.pickedIds.has(id)),
     )
   }
 

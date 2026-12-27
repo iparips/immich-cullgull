@@ -2,6 +2,7 @@ import type { FullSizeLoader } from '../../../compare'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { useCanvasLayers } from '../../hooks/use-canvas-layers'
+import { FavouriteStar } from '../favourite-star'
 import { OtherAlbums } from '../other-albums'
 
 type FullSizeStatus = ReturnType<FullSizeLoader['getStatus']>
@@ -42,6 +43,7 @@ export function PhotoTile({ photo, loader, otherNames, isPicked, isFocused }: Ph
         <button data-action="pick" aria-pressed={isPicked}>
           {isPicked ? 'Picked' : 'Pick'}
         </button>
+        <FavouriteStar photo={photo} />
         <span title={photo.fileName}>{photo.fileName}</span>
         {label && (
           <span className="status" title={status === 'reduced' ? REDUCED_HINT : label}>

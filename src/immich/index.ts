@@ -1,6 +1,7 @@
 export { AlbumReader } from './album-reader'
 export { AssetSearcher } from './asset-searcher'
 export { AssetTrasher } from './asset-trasher'
+export { FavouriteReader } from './favourite-reader'
 export { ImageReader } from './image-reader'
 export { ImmichError } from './immich-error'
 export { ImmichRequestSender } from './immich-request-sender'

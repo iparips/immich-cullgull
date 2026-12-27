@@ -1,7 +1,7 @@
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import type { Shortcuts } from './use-shortcuts'
 
-type PhotoClickHandler = (photoId: string, action: string | undefined) => void
+type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
 
 /**
  * A list of photos, one of which the keyboard acts on. Arrows and clicks move that focus, and so
@@ -18,11 +18,12 @@ export function usePhotoList(photoIds: readonly string[], startId: string | null
   return {
     listRef,
     focusedId,
+    focus,
     arrowShortcuts: buildArrowShortcuts(moveBy, () => countColumns(listRef.current)),
     buildClickHandler: (onPhotoClick: PhotoClickHandler) => (event: MouseEvent) =>
-      readClick(event.target as Element, (photoId, action) => {
+      readClick(event, (photoId, action, isShifted) => {
         focus(photoId)
-        onPhotoClick(photoId, action)
+        onPhotoClick(photoId, action, isShifted)
       }),
   }
 }
@@ -62,9 +63,10 @@ function countColumns(list: HTMLUListElement | null): number {
   return cells.filter(({ offsetTop }) => offsetTop === cells[0].offsetTop).length
 }
 
-/** Passes on which photo was clicked, and on which of its buttons. */
-function readClick(target: Element, onPhotoClick: PhotoClickHandler): void {
+/** Passes on which photo was clicked, on which of its buttons, and whether with Shift. */
+function readClick(event: MouseEvent, onPhotoClick: PhotoClickHandler): void {
+  const target = event.target as Element
   const photoId = target.closest<HTMLElement>('[data-photo-id]')?.dataset.photoId
   const action = target.closest<HTMLElement>('[data-action]')?.dataset.action
-  if (photoId) onPhotoClick(photoId, action)
+  if (photoId) onPhotoClick(photoId, action, event.shiftKey)
 }

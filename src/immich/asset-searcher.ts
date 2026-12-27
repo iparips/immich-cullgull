@@ -6,6 +6,7 @@ const SEARCH_PAGE_SIZE = 1000
 export interface AssetFilter {
   albumIds: { any: string[] } | { all: string[] }
   tagIds?: { any: string[] }
+  isFavorite?: { eq: boolean }
 }
 
 interface FoundAsset {
@@ -16,6 +17,7 @@ interface FoundAsset {
   height: number | null
   type: string
   isEdited: boolean
+  isFavorite: boolean
 }
 
 interface SearchPage {
@@ -50,6 +52,7 @@ export class AssetSearcher {
       height: asset.height ?? 1,
       isVideo: asset.type === 'VIDEO',
       isEdited: asset.isEdited,
+      isFavourite: asset.isFavorite,
     }
   }
 }

@@ -157,6 +157,12 @@ describe('CullState', () => {
     })
   })
 
+  it("finds a photo's group with findGroupIndex, or null when it has none", () => {
+    const state = aState([aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['x', 'y'] })])
+
+    expect(['x', 'c'].map((id) => state.findGroupIndex(id))).toEqual([1, null])
+  })
+
   it('returns null from getCurrentGroup when none is selected', () => {
     expect(aState([aGroup()]).getCurrentGroup()).toBeNull()
   })

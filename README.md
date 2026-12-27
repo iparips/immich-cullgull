@@ -8,7 +8,9 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 
 - Groups photos taken within seconds of each other, or photos you select by hand.
 - Shows a whole group side by side at full size. Zooming or moving one photo does the same to all of them.
-- Marks a keeper with a pick, separate from Immich's favourites and star ratings.
+- Shows one photo at a time across the window, says which group it is in, and opens that group.
+- Gives each group a colour in the grid.
+- Marks a keeper with a pick. Immich favourites show a star and start out picked.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album after a review.
 - Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -42,28 +44,35 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 ## Keyboard Shortcuts
 
-| Key          | In the album grid          | Side by side         |
-| ------------ | -------------------------- | -------------------- |
-| Arrows       | Move focus                 | Move focus           |
-| P            | Pick or unpick             | Pick or unpick       |
-| Space        | Select for grouping        | -                    |
-| G            | Group the selected photos  | -                    |
-| A            | Group by time              | -                    |
-| Enter        | Compare the selected group | -                    |
-| R            | Review the unpicked photos | -                    |
-| H, Shift+H   | -                          | Hide, show all       |
-| U            | -                          | Ungroup              |
-| +, -, 0      | -                          | Zoom in, out, reset  |
-| Shift+arrows | -                          | Move the zoomed area |
-| Shift+D      | -                          | Delete the rest      |
-| N            | -                          | Next group           |
-| Escape       | Clear the selection        | Back to the grid     |
+| Key          | In the album grid          | One photo                      | Side by side         |
+| ------------ | -------------------------- | ------------------------------ | -------------------- |
+| Arrows       | Move focus                 | Left and right: previous, next | Move focus           |
+| P            | Pick or unpick             | Pick or unpick                 | Pick or unpick       |
+| F            | View one photo             | -                              | -                    |
+| Space        | Select for grouping        | -                              | -                    |
+| G            | Group the selected photos  | -                              | -                    |
+| A            | Group by time              | -                              | -                    |
+| Enter        | Compare the selected group | View its group                 | -                    |
+| R            | Review the unpicked photos | -                              | -                    |
+| H, Shift+H   | -                          | -                              | Hide, show all       |
+| U            | -                          | -                              | Ungroup              |
+| +, -, 0      | -                          | Zoom in, out, reset            | Zoom in, out, reset  |
+| Shift+arrows | -                          | Move the zoomed area           | Move the zoomed area |
+| Shift+D      | -                          | -                              | Delete the rest      |
+| N            | -                          | -                              | Next group           |
+| Escape       | Clear the selection        | Back to the grid               | Back to the grid     |
+
+To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction.
 
 You can also zoom with the wheel or a pinch, and drag to move. In the review, Space leaves the focused photo out and Escape goes back to the grid.
 
 ## Picks
 
 A pick is a tag named "pick" in Immich, so you can see and search for your picks there too. Immich also writes the tag to the photo's .xmp file.
+
+A favourite in Immich counts as picked until you unpick it, and picking never changes the favourite itself. The page remembers favourites you unpicked in state/unpicked-favourites.txt. Deleting that file picks them again.
+
+Because favourites are keepers, an album holding one can be reviewed and trashed without you picking anything else.
 
 Picks stay after a cull. A photo picked in one album counts as picked in every album it is in.
 
@@ -82,7 +91,7 @@ If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from i
 
 ## Starting Again
 
-The page skips photos you have already looked at when it groups by time. Delete state/looked-at.txt to have every unpicked photo offered again.
+The page skips photos you have already looked at when it groups by time. Delete state/looked-at.txt to have every unpicked photo, and every favourite, offered again.
 
 ## Licence
 

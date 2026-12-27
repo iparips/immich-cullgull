@@ -4,6 +4,7 @@ import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
 import { AlbumGrid } from './grid/album-grid'
+import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
 import { ReviewView } from './review/review-view'
 
@@ -23,7 +24,8 @@ export function AlbumView({ api, album }: { api: PageApi; album: AlbumSummary })
 }
 
 function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
-  const { screen, setScreen, group } = useScreen(session)
+  const { screen, show, showPhoto, group, viewedId } = useScreen(session)
+  const viewed = session.state.album.photos.find(({ id }) => id === viewedId)
   if (screen === 'compare' && group) {
     return (
       <CompareView
@@ -32,16 +34,31 @@ function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
         api={api}
         session={session}
         group={group}
-        onClose={() => setScreen('grid')}
+        onClose={() => show('grid')}
       />
     )
   }
-  if (screen === 'review') return <ReviewView session={session} onClose={() => setScreen('grid')} />
+  if (screen === 'photo' && viewed) {
+    return (
+      <PhotoView
+        key={viewed.id}
+        api={api}
+        session={session}
+        photo={viewed}
+        onShow={showPhoto}
+        onCompare={() => show('compare')}
+        onClose={() => show('grid')}
+      />
+    )
+  }
+  if (screen === 'review') return <ReviewView session={session} onClose={() => show('grid')} />
   return (
     <AlbumGrid
       session={session}
-      onCompare={() => setScreen('compare')}
-      onReview={() => setScreen('review')}
+      viewedId={viewedId}
+      onCompare={() => show('compare')}
+      onReview={() => show('review')}
+      onView={showPhoto}
     />
   )
 }

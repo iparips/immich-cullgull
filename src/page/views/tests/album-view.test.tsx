@@ -80,6 +80,32 @@ describe('AlbumView', () => {
     expect(screen.getByAltText('a.jpg')).toBeTruthy()
   })
 
+  it('goes from one photo to the next, then to its group', async () => {
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    fireEvent.keyDown(document.body, { key: 'a' })
+
+    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' })
+    expect(screen.queryByAltText('a.jpg')).toBeNull()
+    expect(screen.getByAltText('b.jpg')).toBeTruthy()
+
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(document.querySelectorAll('.tile')).toHaveLength(2)
+  })
+
+  it('returns to the grid at the photo last seen alone', async () => {
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+
+    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' })
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+
+    const focused = document.querySelector<HTMLElement>('.cell[aria-current="true"]')
+    expect(focused?.dataset.photoId).toBe('b')
+  })
+
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 

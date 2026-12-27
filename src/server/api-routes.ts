@@ -1,9 +1,10 @@
-import type { AlbumReader, AssetTrasher, ImageReader, PickRepository } from '../immich'
+import type { AlbumReader, AssetTrasher, ImageReader } from '../immich'
 import type { PhotoIdRepository } from '../photo-ids'
 import type { AlbumContents } from '../wire/models/album-contents'
 import type { ImageSize } from '../wire/models/image-size'
 import type { TrashRequest } from '../wire/models/trash-request'
 import { BadRequest } from './bad-request'
+import type { KeeperRepository } from './keeper-repository'
 import { RequestIds } from './request-ids'
 import type { RestTrasher } from './rest-trasher'
 
@@ -11,7 +12,7 @@ const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
 interface ApiServices {
   albumReader: AlbumReader
-  pickRepository: PickRepository
+  keeperRepository: KeeperRepository
   assetTrasher: AssetTrasher
   imageReader: ImageReader
   lookedAtRepository: PhotoIdRepository
@@ -76,7 +77,7 @@ export class ApiRoutes {
     const albumId = RequestIds.check(id)
     const [photos, pickedIds, allLookedAtIds, isTrashOn] = await Promise.all([
       this.services.albumReader.readPhotos(albumId),
-      this.services.pickRepository.readPickedIds(albumId),
+      this.services.keeperRepository.readPickedIds(albumId),
       this.services.lookedAtRepository.readAll(),
       this.services.assetTrasher.isTrashOn(),
     ])
@@ -101,12 +102,12 @@ export class ApiRoutes {
   }
 
   private async pick(id: string): Promise<Response> {
-    await this.services.pickRepository.pick(RequestIds.check(id))
+    await this.services.keeperRepository.pick(RequestIds.check(id))
     return new Response(null, { status: 204 })
   }
 
   private async unpick(id: string): Promise<Response> {
-    await this.services.pickRepository.unpick(RequestIds.check(id))
+    await this.services.keeperRepository.unpick(RequestIds.check(id))
     return new Response(null, { status: 204 })
   }
 

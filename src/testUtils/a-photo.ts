@@ -9,6 +9,7 @@ export function aPhoto(fields: Partial<Photo> = {}): Photo {
     height: 3000,
     isVideo: false,
     isEdited: false,
+    isFavourite: false,
     ...fields,
   }
 }

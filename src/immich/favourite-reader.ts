@@ -1,0 +1,23 @@
+import type { AssetSearcher } from './asset-searcher'
+import type { ImmichRequestSender } from './immich-request-sender'
+
+export class FavouriteReader {
+  constructor(
+    private readonly sender: ImmichRequestSender,
+    private readonly searcher: AssetSearcher,
+  ) {}
+
+  async readFavouriteIds(albumId: string): Promise<string[]> {
+    const photos = await this.searcher.findPhotos({
+      albumIds: { any: [albumId] },
+      isFavorite: { eq: true },
+    })
+    return photos.map(({ id }) => id)
+  }
+
+  async isFavourite(photoId: string): Promise<boolean> {
+    const path = `/api/assets/${photoId}`
+    const { isFavorite } = await this.sender.sendJson<{ isFavorite: boolean }>('GET', path)
+    return isFavorite
+  }
+}

@@ -26,7 +26,7 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.pickRepository)
+    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.keeperRepository)
     vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
     routes = new ApiRoutes({ ...immich, lookedAtRepository, restTrasher, fullSizePixelBudget: 9 })
   })

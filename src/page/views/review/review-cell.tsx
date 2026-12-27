@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view'
+import { FavouriteStar } from '../favourite-star'
 import { OtherAlbums } from '../other-albums'
 
 interface ReviewCellProps {
@@ -25,7 +26,7 @@ export const ReviewCell = memo(function ReviewCell(props: ReviewCellProps) {
       <img alt={photo.fileName} src={PageApi.getImageUrl(photo, 'thumbnail')} loading="lazy" />
       <button aria-pressed={isLeftOut}>{isLeftOut ? 'Staying in the album' : 'Leave out'}</button>
       <p className="file-name">
-        {photo.fileName}
+        <FavouriteStar photo={photo} /> {photo.fileName}
         {photo.isVideo && ' (video)'}
       </p>
       <OtherAlbums names={props.otherNames} />

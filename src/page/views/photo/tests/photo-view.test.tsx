@@ -1,0 +1,138 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
+import { aGroup } from '../../../../testUtils/a-group'
+import { aPageApi } from '../../../../testUtils/a-page-api'
+import { aPhoto } from '../../../../testUtils/a-photo'
+import { stubResizeObserver } from '../../../../testUtils/fake-layout'
+import type { CullSession } from '../../../session/cull-session'
+import { PhotoView } from '../photo-view'
+
+const photos = [
+  aPhoto({ id: 'a' }),
+  aPhoto({ id: 'b', isFavourite: true }),
+  aPhoto({ id: 'c', isVideo: true }),
+]
+const groups = [aGroup({ photoIds: ['x', 'y'] }), aGroup({ photoIds: ['a', 'b'] })]
+const press = (key: string) => fireEvent.keyDown(document.body, { key })
+
+describe('PhotoView', () => {
+  const [onShow, onCompare, onClose] = [vi.fn(), vi.fn(), vi.fn()]
+  let downloadFullSize: ReturnType<typeof aPageApi>['downloadFullSize']
+
+  const renderPhoto = (index: number, fields: Partial<CullSession> = {}) => {
+    const fake = aPageApi()
+    downloadFullSize = fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
+    const session = aCullSession({ state: aCullState({ photos, groups }), ...fields })
+    const photo = photos[index]
+    render(<PhotoView api={fake.api} {...{ session, photo, onShow, onCompare, onClose }} />)
+    return session
+  }
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    stubResizeObserver()
+  })
+
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
+
+  describe('moving between photos', () => {
+    it.each([
+      ['ArrowLeft', () => press('ArrowLeft'), 'a'],
+      ['ArrowRight', () => press('ArrowRight'), 'c'],
+      ['the previous button', () => fireEvent.click(screen.getByText('Previous (←)')), 'a'],
+      ['the next button', () => fireEvent.click(screen.getByText('Next (→)')), 'c'],
+    ])('shows the neighbour with %s', (_, actFn, id) => {
+      renderPhoto(1)
+
+      actFn()
+
+      expect(onShow.mock.calls).toEqual([[id]])
+    })
+
+    it('stops at the first photo', () => {
+      renderPhoto(0)
+
+      press('ArrowLeft')
+
+      expect(onShow).not.toHaveBeenCalled()
+      expect(screen.getByText<HTMLButtonElement>('Previous (←)').disabled).toBe(true)
+    })
+  })
+
+  describe('the group', () => {
+    it.each([
+      ['its button', () => fireEvent.click(screen.getByText('View group 2, 2 photos (Enter)'))],
+      ['Enter', () => press('Enter')],
+    ])('is selected and opened with %s', (_, actFn) => {
+      const session = renderPhoto(0)
+
+      actFn()
+
+      const changeFn = vi.mocked(session.update).mock.lastCall?.[0]
+      expect(changeFn?.(session.state).currentIndex).toBe(1)
+      expect(onCompare).toHaveBeenCalledOnce()
+    })
+
+    it('is said to be missing, and Enter does nothing, when the photo has none', () => {
+      renderPhoto(2)
+
+      press('Enter')
+
+      expect(screen.getByText('Not in a group')).toBeTruthy()
+      expect(onCompare).not.toHaveBeenCalled()
+    })
+
+    it('does not open while photos are being trashed', () => {
+      renderPhoto(0, { isTrashing: true })
+
+      press('Enter')
+
+      expect(onCompare).not.toHaveBeenCalled()
+    })
+  })
+
+  it('picks the photo with P and from its button, and nothing by clicking the photo', () => {
+    const session = renderPhoto(0)
+
+    press('p')
+    fireEvent.click(screen.getByText('Pick'))
+    fireEvent.click(screen.getByAltText('IMG_0001.jpg'))
+
+    expect(vi.mocked(session.setPicked).mock.calls).toEqual([
+      ['a', true],
+      ['a', true],
+    ])
+  })
+
+  it('goes back to the grid with Escape and from its button', () => {
+    renderPhoto(0)
+
+    press('Escape')
+    fireEvent.click(screen.getByText('Back to the grid (Esc)'))
+
+    expect(onClose).toHaveBeenCalledTimes(2)
+  })
+
+  it('marks a favourite with a star, and no other photo', () => {
+    renderPhoto(1)
+    expect(screen.queryByLabelText('Favourite')).toBeTruthy()
+    cleanup()
+
+    renderPhoto(0)
+    expect(screen.queryByLabelText('Favourite')).toBeNull()
+  })
+
+  it('downloads full size for a photo, and not for a video', async () => {
+    renderPhoto(0)
+    await vi.waitFor(() => expect(downloadFullSize).toHaveBeenCalledOnce())
+    cleanup()
+
+    renderPhoto(2)
+    await Promise.resolve()
+    expect(downloadFullSize).not.toHaveBeenCalled()
+  })
+})

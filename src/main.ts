@@ -2,6 +2,7 @@ import {
   AlbumReader,
   AssetSearcher,
   AssetTrasher,
+  FavouriteReader,
   ImageReader,
   ImmichRequestSender,
   PickRepository,
@@ -9,6 +10,7 @@ import {
 import { PhotoIdRepository } from './photo-ids'
 import {
   ApiRoutes,
+  KeeperRepository,
   PAGE_PORT,
   PageServer,
   RequestGuard,
@@ -34,15 +36,19 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
-  const pickRepository = new PickRepository(sender, searcher)
+  const keeperRepository = new KeeperRepository(
+    new PickRepository(sender, searcher),
+    new FavouriteReader(sender, searcher),
+    new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
+  )
   const assetTrasher = new AssetTrasher(sender)
   return new ApiRoutes({
     albumReader,
-    pickRepository,
+    keeperRepository,
     assetTrasher,
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
-    restTrasher: new RestTrasher(assetTrasher, albumReader, pickRepository),
+    restTrasher: new RestTrasher(assetTrasher, albumReader, keeperRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
 }

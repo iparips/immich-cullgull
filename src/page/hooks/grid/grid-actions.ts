@@ -5,12 +5,14 @@ import type { Shortcuts } from '../use-shortcuts'
 interface PhotoSelection {
   selectedIds: ReadonlySet<string>
   toggle(photoId: string): void
+  selectTo(photoId: string): void
   clear(): void
 }
 
 export interface ScreenOpeners {
   onCompare: () => void
   onReview: () => void
+  onView: (photoId: string) => void
 }
 
 /** What each key, button and click in the album grid does. */
@@ -34,9 +36,11 @@ export class GridActions {
     this.selection.clear()
   }
 
-  handleClick(photoId: string, action: string | undefined): void {
+  handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
     if (action === 'pick') this.togglePick(photoId)
     else if (action === 'group') this.selectGroupOf(photoId)
+    else if (action === 'view') this.screens.onView(photoId)
+    else if (isShifted) this.selection.selectTo(photoId)
     else this.selection.toggle(photoId)
   }
 
@@ -53,6 +57,7 @@ export class GridActions {
       ...shortcuts,
       p: () => this.togglePick(focusedId),
       ' ': () => this.selection.toggle(focusedId),
+      f: () => this.screens.onView(focusedId),
     }
   }
 

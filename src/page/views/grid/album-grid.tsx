@@ -13,13 +13,15 @@ function getGroupIndexes({ groups }: CullState): Map<string, number> {
 
 interface AlbumGridProps {
   session: CullSession
+  viewedId: string | null
   onCompare: () => void
   onReview: () => void
+  onView: (photoId: string) => void
 }
 
-export function AlbumGrid({ session, onCompare, onReview }: AlbumGridProps) {
+export function AlbumGrid({ session, viewedId, ...screens }: AlbumGridProps) {
   const { state, otherAlbumNames } = session
-  const grid = useAlbumGrid(session, { onCompare, onReview })
+  const grid = useAlbumGrid(session, screens, viewedId)
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   return (
     <>
@@ -28,8 +30,8 @@ export function AlbumGrid({ session, onCompare, onReview }: AlbumGridProps) {
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
-        onCompare={onCompare}
-        onReview={onReview}
+        onCompare={screens.onCompare}
+        onReview={screens.onReview}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
       />

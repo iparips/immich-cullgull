@@ -11,6 +11,7 @@ const anAsset = (fields: object = {}) => ({
   height: 3000,
   type: 'IMAGE',
   isEdited: false,
+  isFavorite: true,
   ...fields,
 })
 const expectedPhoto = {
@@ -21,6 +22,7 @@ const expectedPhoto = {
   height: 3000,
   isVideo: false,
   isEdited: false,
+  isFavourite: true,
 }
 const aPage = (items: object[], nextCursor: string | null = null) => ({
   assets: { items, nextCursor },

@@ -137,12 +137,66 @@ a {
   object-fit: contain;
 }
 
+/* One pastel per group, repeating. GroupColour gives out the names. */
+.group-colour-0 {
+  --group-colour: #ffd1dc;
+}
+
+.group-colour-1 {
+  --group-colour: #bfe3ff;
+}
+
+.group-colour-2 {
+  --group-colour: #c9f2c7;
+}
+
+.group-colour-3 {
+  --group-colour: #ffe5a8;
+}
+
+.group-colour-4 {
+  --group-colour: #dccbff;
+}
+
+.group-colour-5 {
+  --group-colour: #ffcfb3;
+}
+
+.group-colour-6 {
+  --group-colour: #b8f0e6;
+}
+
+.group-colour-7 {
+  --group-colour: #f3c4f0;
+}
+
+.cell.grouped {
+  background: color-mix(in srgb, var(--group-colour) 30%, var(--surface));
+}
+
 .cell.in-group {
-  background: #2a3644;
+  box-shadow: 0 0 0 3px var(--group-colour);
+}
+
+.toolbar .group-label,
+.marks .group-label {
+  border-color: var(--group-colour);
+  background: var(--group-colour);
+  color: #16181b;
+}
+
+.star {
+  color: #ffd54a;
+}
+
+/* Shift and a click would otherwise select the text between the two photos. */
+.grid {
+  user-select: none;
 }
 
 .cell[aria-selected='true'] {
-  background: #3a4f68;
+  outline: 3px dashed var(--text);
+  outline-offset: -3px;
 }
 
 .cell[aria-current='true'] {

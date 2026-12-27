@@ -73,6 +73,12 @@ export class CullState {
     return this.currentIndex === null ? null : this.groups[this.currentIndex]
   }
 
+  /** Null when the photo is in no group. */
+  findGroupIndex(photoId: string): number | null {
+    const index = this.groups.findIndex(({ photoIds }) => photoIds.includes(photoId))
+    return index < 0 ? null : index
+  }
+
   private buildSelecting(groups: readonly PhotoGroup[], index: number): CullState {
     return new CullState(this.album, groups, index < groups.length ? index : null)
   }

@@ -1,6 +1,7 @@
-import type { AlbumReader, AssetTrasher, PickRepository } from '../immich'
+import type { AlbumReader, AssetTrasher } from '../immich'
 import type { TrashOutcome } from '../wire/models/trash-outcome'
 import type { TrashRequest } from '../wire/models/trash-request'
+import type { KeeperRepository } from './keeper-repository'
 import { TrashRefusal } from './trash-refusal'
 
 const TRASH_BATCH_SIZE = 500
@@ -14,13 +15,13 @@ export class RestTrasher {
   constructor(
     private readonly assetTrasher: AssetTrasher,
     private readonly albumReader: AlbumReader,
-    private readonly pickRepository: PickRepository,
+    private readonly keeperRepository: KeeperRepository,
   ) {}
 
   /** Throws TrashRefusal, having trashed nothing, when trashing would not be safe. */
   async trash(albumId: string, { photoIds, keeperIds }: TrashRequest): Promise<TrashOutcome> {
     await this.refuseWhenTrashIsOff()
-    const pickedIds = new Set(await this.pickRepository.readPickedIds(albumId))
+    const pickedIds = new Set(await this.keeperRepository.readPickedIds(albumId))
     if (!keeperIds.some((id) => pickedIds.has(id))) {
       throw new TrashRefusal('Nothing was trashed: none of the picks is still picked in Immich.')
     }

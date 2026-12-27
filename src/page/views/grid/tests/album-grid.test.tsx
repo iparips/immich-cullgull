@@ -17,8 +17,9 @@ const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => ph
 
 const onCompare = vi.fn()
 const onReview = vi.fn()
-const renderGrid = (session: CullSession) =>
-  render(<AlbumGrid session={session} onCompare={onCompare} onReview={onReview} />)
+const onView = vi.fn()
+const renderGrid = (session: CullSession, viewedId: string | null = null) =>
+  render(<AlbumGrid {...{ session, viewedId, onCompare, onReview, onView }} />)
 
 describe('AlbumGrid', () => {
   afterEach(() => {
@@ -175,6 +176,42 @@ describe('AlbumGrid', () => {
 
       expect(screen.getByText(text)).toBeTruthy()
     })
+  })
+
+  it('selects a range with a click, then Shift and a click', () => {
+    renderGrid(aCullSession())
+
+    fireEvent.click(screen.getByAltText('c.jpg'))
+    fireEvent.click(screen.getByAltText('a.jpg'), { shiftKey: true })
+
+    expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(3)
+  })
+
+  it('opens one photo with F and from its button', () => {
+    renderGrid(aCullSession())
+
+    press('f')
+    fireEvent.click(screen.getAllByText('View')[1])
+
+    expect(onView.mock.calls).toEqual([['a'], ['b']])
+  })
+
+  it('starts at the photo last seen alone, before the current group', () => {
+    const groups = [aGroup({ photoIds: ['a', 'b'] })]
+    renderGrid(aCullSession({ state: aCullState({ groups, currentIndex: 0 }) }), 'c')
+
+    expect(getFocusedId()).toBe('c')
+  })
+
+  it('colours photos by group, and leaves the others plain', () => {
+    const groups = [aGroup({ photoIds: ['a', 'b'] })]
+    renderGrid(aCullSession({ state: aCullState({ groups, currentIndex: 0 }) }))
+
+    expect(screen.getAllByRole('listitem').map(({ className }) => className)).toEqual([
+      'cell grouped group-colour-0 in-group',
+      'cell grouped group-colour-0 in-group',
+      'cell',
+    ])
   })
 
   describe('comparing', () => {

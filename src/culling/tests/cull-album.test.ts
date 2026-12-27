@@ -14,6 +14,14 @@ describe('CullAlbum', () => {
     expect(album.getUnculledPhotos()).toEqual([plain])
   })
 
+  it('offers a picked favourite in getUnculledPhotos until it is looked at', () => {
+    const favourite = aPhoto({ id: 'favourite', isFavourite: true })
+    const unseen = new CullAlbum([favourite], new Set(['favourite']), new Set())
+
+    expect(unseen.getUnculledPhotos()).toEqual([favourite])
+    expect(unseen.markLookedAt(['favourite']).getUnculledPhotos()).toEqual([])
+  })
+
   it('includes videos and looked-at photos in getUnpickedIds', () => {
     expect(album.getUnpickedIds()).toEqual(['plain', 'looked-at', 'video'])
   })
