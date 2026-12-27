@@ -1,4 +1,4 @@
-import type { CullState } from '../../culling'
+import type { CullState } from '../../../culling'
 
 interface GridToolbarProps {
   state: CullState
@@ -7,6 +7,7 @@ interface GridToolbarProps {
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
   onCompare: () => void
+  onReview: () => void
   onGroupSelected: () => void
 }
 
@@ -41,6 +42,10 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onCompare} disabled={props.state.currentIndex === null}>
         Compare (Enter)
       </button>
+      <button onClick={props.onReview} disabled={pickedIds.size === 0}>
+        Review the unpicked (R)
+      </button>
+      {pickedIds.size === 0 && <span className="blocker">Pick a photo to keep first</span>}
     </div>
   )
 }

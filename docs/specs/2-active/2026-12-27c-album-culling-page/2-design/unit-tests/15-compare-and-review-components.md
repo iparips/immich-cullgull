@@ -48,7 +48,7 @@ opened
 full size failed, or preview size only
   labels it so
 opened below its true size
-  says "Reduced detail", with the hint to hide some photos
+  says "Reduced detail", with the hint to hide some photos as its tooltip
 ```
 
 ### ReviewView

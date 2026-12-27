@@ -1,8 +1,8 @@
 import { memo } from 'react'
-import { PageApi } from '../../page-api'
-import type { Photo } from '../../wire/models/photo'
-import { useScrollIntoView } from '../hooks/use-scroll-into-view'
-import { OtherAlbums } from './other-albums'
+import { PageApi } from '../../../page-api'
+import type { Photo } from '../../../wire/models/photo'
+import { useScrollIntoView } from '../../hooks/use-scroll-into-view'
+import { OtherAlbums } from '../other-albums'
 
 export interface AlbumCellProps {
   photo: Photo

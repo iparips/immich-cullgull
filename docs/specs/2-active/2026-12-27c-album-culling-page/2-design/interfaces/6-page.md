@@ -67,6 +67,7 @@ An album that cannot be read gives a session with no photos and a message saying
 ### Behind The Side-By-Side View
 
 - useCompareView turns keys and clicks into CompareActions. CompareView is given a key per group, so each group has its own FullSizeLoader, zoom and focus.
+- Component files sit in grid, side-by-side and review folders under views, and the hooks behind each in folders of the same names. App, AlbumPicker, AlbumView and OtherAlbums stay at the root.
 - useViewport drives three classes in src/page/viewport/. ViewportGestures reads the wheel, drags and size changes. ViewportController holds the Viewport and paints at most once a frame. TileLayout measures the tiles, and TileLayers places one photo's layers.
 - DeleteBlocker, in src/page/session/, gives the reason a delete button is disabled, in both views.
 

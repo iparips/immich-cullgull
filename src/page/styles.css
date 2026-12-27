@@ -207,7 +207,7 @@ a {
   grid-auto-rows: minmax(0, 1fr);
   gap: 4px;
   min-height: 0;
-  padding: 0 4px 4px;
+  padding: 4px;
 }
 
 .tile {
@@ -277,5 +277,20 @@ a {
 }
 
 .caption .status {
+  flex: none;
   color: var(--warning);
+}
+
+.advice {
+  margin: 0 16px 4px;
+  color: var(--muted);
+}
+
+.cell > button {
+  margin-top: 6px;
+  padding: 2px 8px;
+}
+
+.cell.left-out img {
+  opacity: 0.35;
 }

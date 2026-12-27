@@ -8,13 +8,18 @@ interface PhotoSelection {
   clear(): void
 }
 
+export interface ScreenOpeners {
+  onCompare: () => void
+  onReview: () => void
+}
+
 /** What each key, button and click in the album grid does. */
 export class GridActions {
   constructor(
     private readonly session: CullSession,
     private readonly selection: PhotoSelection,
     private readonly gapText: string,
-    private readonly onCompare: () => void,
+    private readonly screens: ScreenOpeners,
   ) {}
 
   groupByTime(): void {
@@ -40,6 +45,7 @@ export class GridActions {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
       Enter: () => this.compare(),
+      r: () => this.review(),
       Escape: () => this.selection.clear(),
     }
     if (focusedId === null) return shortcuts
@@ -51,7 +57,12 @@ export class GridActions {
   }
 
   private compare(): void {
-    if (this.session.state.getCurrentGroup()) this.onCompare()
+    if (this.session.state.getCurrentGroup()) this.screens.onCompare()
+  }
+
+  /** With nothing picked, reviewing the unpicked would offer to delete the whole album. */
+  private review(): void {
+    if (this.session.state.album.pickedIds.size > 0) this.screens.onReview()
   }
 
   private togglePick(photoId: string): void {

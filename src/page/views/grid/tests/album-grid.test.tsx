@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { CullState } from '../../../culling'
-import { aCullSession, aCullState } from '../../../testUtils/a-cull-session'
-import { aGroup } from '../../../testUtils/a-group'
-import { aPhoto } from '../../../testUtils/a-photo'
-import type { CullSession } from '../../session/cull-session'
+import type { CullState } from '../../../../culling'
+import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
+import { aGroup } from '../../../../testUtils/a-group'
+import { aPhoto } from '../../../../testUtils/a-photo'
+import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
@@ -16,13 +16,14 @@ const getUpdatedState = (session: CullSession): CullState =>
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
 
 const onCompare = vi.fn()
+const onReview = vi.fn()
 const renderGrid = (session: CullSession) =>
-  render(<AlbumGrid session={session} onCompare={onCompare} />)
+  render(<AlbumGrid session={session} onCompare={onCompare} onReview={onReview} />)
 
 describe('AlbumGrid', () => {
   afterEach(() => {
     cleanup()
-    onCompare.mockClear()
+    vi.clearAllMocks()
   })
 
   describe('picking', () => {
@@ -192,6 +193,26 @@ describe('AlbumGrid', () => {
       press('Enter')
 
       expect(onCompare).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('reviewing the unpicked photos', () => {
+    it('opens the review with R when a photo is picked', () => {
+      renderGrid(aCullSession({ state: aCullState({ pickedIds: ['a'] }) }))
+
+      press('r')
+
+      expect(onReview).toHaveBeenCalledOnce()
+    })
+
+    it('disables the button, even from R, and says why when nothing is picked', () => {
+      renderGrid(aCullSession())
+
+      press('r')
+
+      expect(onReview).not.toHaveBeenCalled()
+      expect(screen.getByText<HTMLButtonElement>('Review the unpicked (R)').disabled).toBe(true)
+      expect(screen.getByText('Pick a photo to keep first')).toBeTruthy()
     })
   })
 

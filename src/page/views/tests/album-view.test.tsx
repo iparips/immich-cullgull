@@ -68,6 +68,18 @@ describe('AlbumView', () => {
     expect(await screen.findByText('Group 1 of 1 selected, 2 photos')).toBeTruthy()
   })
 
+  it('opens the review, and returns to the grid from it', async () => {
+    fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'] })
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+
+    fireEvent.keyDown(document.body, { key: 'r' })
+    expect(screen.queryByAltText('a.jpg')).toBeNull()
+
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(screen.getByAltText('a.jpg')).toBeTruthy()
+  })
+
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 

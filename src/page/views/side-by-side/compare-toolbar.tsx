@@ -1,5 +1,5 @@
-import type { PhotoGroup } from '../../culling'
-import type { CompareActions } from '../hooks/compare/compare-actions'
+import type { PhotoGroup } from '../../../culling'
+import type { CompareActions } from '../../hooks/side-by-side/compare-actions'
 
 interface CompareToolbarProps {
   group: PhotoGroup

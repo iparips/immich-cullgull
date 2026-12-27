@@ -32,7 +32,7 @@ Groups at the default gap of 10 seconds vary widely in size:
 - A group within the budget keeps every photo at its true size. That is all but a handful of groups.
 - Above it, PixelBudget.allocate shares the budget evenly. A photo smaller than its share keeps its true size, and passes what is left to the others.
 - In a group of 60, each photo averages 6.7 megapixels, several times a preview's detail.
-- A photo opened below its true size is labelled "Reduced detail", with the hint "Hide some photos to see the rest sharper". Without it, the user could reject a photo as soft when the page shrank it.
+- A photo opened below its true size is labelled "Reduced detail", with the hint "Hide some photos to see the rest sharper" when the pointer rests on it, since a tile in a large group has no room for both. Without the label, the user could reject a photo as soft when the page shrank it.
 - Hiding a photo releases its pixels. The remaining photos are opened again from their kept files when their share grows by a quarter or more, or reaches true size.
 - Showing a photo again shrinks the shares. Photos over their new share are released before any other is opened, so the budget holds throughout.
 - Leaving the group stops its downloads and releases every file and pixel. No past group stays in memory.
@@ -54,7 +54,7 @@ This is about judging sharpness. The browser shrinks a plain image cleanly, but 
 - Portrait and landscape shots from one camera show their subject at the same size, and move the same distance. A photo cropped or framed differently drifts, since the page does not match content.
 - The offset stops at half a long edge, and the most zoom draws the largest photo at two screen pixels per photo pixel. Neither limit differs between photos, so no photo stops before the others.
 
-The wheel zooms around the pointer, and dragging moves. TileGrid.getColumnCount picks the column count that gives the largest base, so photos are as big as the window allows. Hiding or ungrouping a photo lays the grid out again.
+The wheel zooms around the pointer, and dragging moves. TileGrid.getColumnCount picks the column count that gives the largest base, ignoring the two fixed caption rows under each photo. Hiding or ungrouping a photo lays the grid out again.
 
 ## Drawing Without Redrawing
 
@@ -67,9 +67,17 @@ Tested on an Apple silicon Mac on 2026-12-27, in headless Chromium at twice pixe
 | Canvas moved by CSS transform   | 16.7 ms median, 16.8 ms max | 2.4 GB, plus 0.8 GPU  |
 | Canvas redrawn each frame       | Did not finish in 20 s      | 3.0 GB, plus 1.5 GPU  |
 
+Measured again with the finished page on 2026-12-27, in headless Google Chrome at twice pixel density, on a group of about 60 photos:
+
+- Zooming and dragging took 16.7 ms a frame at the median and under 19 ms at the 95th percentile. The slowest was one frame of 117 ms, while zooming in to the full-size layer.
+- The first photo sharpened after about 1 second and all 60 after 11.4 seconds, downloads included.
+- The tab held about 3 GB once open, and about 6.5 GB when zoomed in far enough to draw every full-size layer: 3.5 GB for the page, and 3 GB for the graphics process, which keeps its own copy.
+
+In the first test, with made-up photos:
+
 - Opening all 60 took 7.4 seconds, 2 at a time, on top of the download.
 - Twelve 24 megapixel photos at true size opened in 0.5 seconds and moved as smoothly.
-- The test held no half-size copies, which would add up to a quarter.
+- It held no half-size copies, which add up to a quarter.
 
 ## Opening A File
 

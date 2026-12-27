@@ -1,7 +1,7 @@
-import type { PhotoGroup } from '../../culling'
-import type { PageApi } from '../../page-api'
-import { useCompareView } from '../hooks/compare/use-compare-view'
-import type { CullSession } from '../session/cull-session'
+import type { PhotoGroup } from '../../../culling'
+import type { PageApi } from '../../../page-api'
+import { useCompareView } from '../../hooks/side-by-side/use-compare-view'
+import type { CullSession } from '../../session/cull-session'
 import { CompareToolbar } from './compare-toolbar'
 import { PhotoTile } from './photo-tile'
 

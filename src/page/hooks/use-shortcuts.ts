@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 /** Keyed by the key's name, such as 'p' or 'Shift+D'. */
 export type Shortcuts = Record<string, () => void>
@@ -7,7 +7,8 @@ const REPEATING_KEY = /^(Shift\+)?Arrow|^[+=-]$/
 
 /** Ignores keys typed into a field, and keys held with Cmd, Ctrl or Alt. */
 export function useShortcuts(shortcuts: Shortcuts): void {
-  useEffect(() => {
+  // In the same commit as the render, so that no key falls between a photo showing and its listener.
+  useLayoutEffect(() => {
     const runShortcut = (event: KeyboardEvent) => {
       const name = getKeyName(event)
       if (!Object.hasOwn(shortcuts, name) || isMeantForAnother(event, name)) return

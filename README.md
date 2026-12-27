@@ -1,0 +1,89 @@
+# Immich Keepers
+
+A local web page for culling an [Immich](https://immich.app) album. You compare similar photos side by side, pick the keepers, and move the rest to Immich's trash.
+
+This is an unofficial project. It is not affiliated with Immich. It was written against Immich v4.0.1, and other versions are untested.
+
+## What It Does
+
+- Groups photos taken within seconds of each other, or photos you select by hand.
+- Shows a whole group side by side at full size. Zooming or moving one photo does the same to all of them.
+- Marks a keeper with a pick, separate from Immich's favourites and star ratings.
+- Moves a group's unpicked photos to the trash, or every unpicked photo in the album after a review.
+- Names the other albums each photo is in before you delete it.
+- Remembers which groups you have looked at, so you can stop and carry on later.
+
+## Setup
+
+You need [Bun](https://bun.sh) and a running Immich server.
+
+1. Run `bun install` in this folder.
+2. In Immich, create an API key under Account Settings, API Keys, with the permissions below.
+3. Copy .env.example to .env, then fill in your Immich address and the key.
+
+The key needs these eight permissions:
+
+- album.read
+- asset.read
+- asset.view
+- asset.download
+- asset.delete
+- tag.read
+- tag.create
+- tag.asset
+
+The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
+
+## Starting And Stopping
+
+Run `bun start`, then open http://localhost:2285. Press Ctrl-C in the terminal to stop it.
+
+The page answers only on the computer it runs on. Other devices on your network cannot open it.
+
+## Keyboard Shortcuts
+
+| Key          | In the album grid          | Side by side         |
+| ------------ | -------------------------- | -------------------- |
+| Arrows       | Move focus                 | Move focus           |
+| P            | Pick or unpick             | Pick or unpick       |
+| Space        | Select for grouping        | -                    |
+| G            | Group the selected photos  | -                    |
+| A            | Group by time              | -                    |
+| Enter        | Compare the selected group | -                    |
+| R            | Review the unpicked photos | -                    |
+| H, Shift+H   | -                          | Hide, show all       |
+| U            | -                          | Ungroup              |
+| +, -, 0      | -                          | Zoom in, out, reset  |
+| Shift+arrows | -                          | Move the zoomed area |
+| Shift+D      | -                          | Delete the rest      |
+| N            | -                          | Next group           |
+| Escape       | Clear the selection        | Back to the grid     |
+
+You can also zoom with the wheel or a pinch, and drag to move. In the review, Space leaves the focused photo out and Escape goes back to the grid.
+
+## Picks
+
+A pick is a tag named "pick" in Immich, so you can see and search for your picks there too. Immich also writes the tag to the photo's .xmp file.
+
+Picks stay after a cull. A photo picked in one album counts as picked in every album it is in.
+
+## Deleting And Restoring
+
+- Deleting moves photos to Immich's trash. This page never deletes them permanently, and refuses to delete at all when Immich's trash is turned off.
+- Trashing a photo removes it from every album it is in, not only the one you are culling.
+- "Delete the rest" takes a group's hidden photos too, and the button says how many. Ungrouped photos are left alone.
+- To get a photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
+
+## Memory
+
+Full-size photos take a lot of memory. Most groups need little, but the largest tested, about 60 photos, used about 3 GB once open and 6.5 GB when zoomed right in.
+
+If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from its default of 1.6 and start the page again. That setting covers the opened photos alone, so the tab uses more than the number you set. Photos in large groups then open less sharply, and say "Reduced detail". Hiding some of them sharpens the rest.
+
+## Starting Again
+
+The page skips photos you have already looked at when it groups by time. Delete state/looked-at.txt to have every unpicked photo offered again.
+
+## Licence
+
+[MIT](LICENSE). If you build on this, a link back is appreciated.

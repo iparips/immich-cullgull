@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import type { CullState } from '../../culling'
-import { useAlbumGrid } from '../hooks/grid/use-album-grid'
-import type { CullSession } from '../session/cull-session'
+import type { CullState } from '../../../culling'
+import { useAlbumGrid } from '../../hooks/grid/use-album-grid'
+import type { CullSession } from '../../session/cull-session'
 import { AlbumCell } from './album-cell'
 import { GridToolbar } from './grid-toolbar'
 
@@ -14,11 +14,12 @@ function getGroupIndexes({ groups }: CullState): Map<string, number> {
 interface AlbumGridProps {
   session: CullSession
   onCompare: () => void
+  onReview: () => void
 }
 
-export function AlbumGrid({ session, onCompare }: AlbumGridProps) {
+export function AlbumGrid({ session, onCompare, onReview }: AlbumGridProps) {
   const { state, otherAlbumNames } = session
-  const grid = useAlbumGrid(session, onCompare)
+  const grid = useAlbumGrid(session, { onCompare, onReview })
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   return (
     <>
@@ -28,6 +29,7 @@ export function AlbumGrid({ session, onCompare }: AlbumGridProps) {
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
         onCompare={onCompare}
+        onReview={onReview}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
       />

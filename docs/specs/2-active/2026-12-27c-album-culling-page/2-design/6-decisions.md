@@ -49,7 +49,7 @@ There is no memory gauge. The user asked about one and agreed to these instead, 
 ## Assumptions
 
 - Nothing is pushed to GitHub until the user says so. If the repo has no remote when the build is reviewed, the review ends without a pull request.
-- A page holding about 4 GB for the largest groups is acceptable on the user's computer, which has plenty. On a smaller one, FULL_SIZE_MEMORY_GB comes down and large groups open less sharply.
+- A page holding about 6.5 GB for the largest groups, zoomed right in, is acceptable on the user's computer, which has plenty. The design expected 4 GB, before the finished page was measured. On a smaller one, FULL_SIZE_MEMORY_GB comes down and large groups open less sharply.
 - The page is used in Chrome, where drawing was tested. If Safari or Firefox moves photos less smoothly, the budget is the first thing to lower.
 - Looking up other albums takes about 2 seconds: one small search per album, 8 at a time, timed against the live server on 2026-12-27. A much larger library keeps the delete buttons disabled for longer.
 - Nobody else removes photos from an album while it is being culled. A photo taken out of the album in Immich after the page loaded is still trashed with the rest.
