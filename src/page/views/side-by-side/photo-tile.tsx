@@ -15,7 +15,7 @@ const STATUS_LABELS: Record<FullSizeStatus, string | null> = {
   'preview-only': 'Preview size only',
   failed: 'Full size failed to load',
 }
-const REDUCED_HINT = 'Cull or ungroup some photos to see the rest sharper'
+const REDUCED_HINT = 'Cull or take out some photos to see the rest sharper'
 
 interface PhotoTileProps {
   photo: Photo

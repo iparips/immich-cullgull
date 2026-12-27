@@ -7,6 +7,7 @@
   --accent: #7db4ff;
   --picked: #5fd08a;
   --warning: #ffb74d;
+  --star: #ffd54a;
   font-family: system-ui, sans-serif;
   font-size: 14px;
 }
@@ -191,7 +192,7 @@ a {
 }
 
 .star {
-  color: #ffd54a;
+  color: var(--star);
 }
 
 /* Shift and a click would otherwise select the text between the two photos. */
@@ -282,6 +283,18 @@ a {
   border-color: var(--picked);
 }
 
+/* A picked photo shown alone. The other colours are darkened to be read on the pale green. */
+.alone .tile.picked {
+  --surface: #ffffff;
+  --text: #16181b;
+  --picked: #12703a;
+  --warning: #8a4b00;
+  --star: #7a5c00;
+  border-color: #d5f5df;
+  background: #d5f5df;
+  color: var(--text);
+}
+
 .tile[aria-current='true'] {
   outline: 2px solid var(--accent);
 }
@@ -340,18 +353,7 @@ a {
   color: var(--warning);
 }
 
-.advice {
-  margin: 0 16px 4px;
-  color: var(--muted);
-}
-
-.cell > button {
-  margin-top: 6px;
-  padding: 2px 8px;
-}
-
 .cell.culled img,
-.tile.culled .stage,
-.cell.left-out img {
+.tile.culled .stage {
   opacity: 0.35;
 }

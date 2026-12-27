@@ -10,22 +10,31 @@ export interface PhotoScreens {
   onClose: () => void
 }
 
+export interface ListedPhoto {
+  photo: Photo
+  /** The photos the arrows move through, this one included. */
+  listed: readonly Photo[]
+}
+
 /** What each key and button does while one photo fills the window. */
 export class PhotoActions {
   readonly groupIndex: number | null
   readonly previous: Photo | undefined
   readonly next: Photo | undefined
+  readonly position: string
+  private readonly photoId: string
 
   constructor(
     private readonly session: CullSession,
-    private readonly photo: Photo,
+    { photo, listed }: ListedPhoto,
     private readonly controls: ViewportControls,
     private readonly screens: PhotoScreens,
   ) {
-    const { photos } = session.state.album
-    const index = photos.indexOf(photo)
-    this.previous = photos[index - 1]
-    this.next = photos[index + 1]
+    const index = listed.indexOf(photo)
+    this.photoId = photo.id
+    this.previous = listed[index - 1]
+    this.next = listed[index + 1]
+    this.position = `${index + 1} of ${listed.length}`
     this.groupIndex = session.state.findGroupIndex(photo.id)
   }
 
@@ -45,11 +54,11 @@ export class PhotoActions {
   }
 
   togglePick(): void {
-    void this.session.toggleMark(this.photo.id, 'picked')
+    void this.session.toggleMark(this.photoId, 'picked')
   }
 
   toggleCull(): void {
-    void this.session.toggleMark(this.photo.id, 'culled')
+    void this.session.toggleMark(this.photoId, 'culled')
   }
 
   buildShortcuts(): Shortcuts {

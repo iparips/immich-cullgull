@@ -10,7 +10,9 @@ interface GridToolbarProps {
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
   onCompare: () => void
-  onReview: () => void
+  onView: () => void
+  isUnpickedOnly: boolean
+  onToggleUnpicked: () => void
   onGroupSelected: () => void
 }
 
@@ -22,6 +24,7 @@ function describeGroups({ groups, currentIndex }: CullState): string {
 }
 
 export function GridToolbar(props: GridToolbarProps) {
+  const { selectedCount } = props
   const { state } = props.session
   const { photos, pickedIds } = state.album
   return (
@@ -38,16 +41,19 @@ export function GridToolbar(props: GridToolbarProps) {
           onChange={(event) => props.onGapChange(event.target.value)}
         />
       </label>
+      <button onClick={props.onView} disabled={photos.length === 0}>
+        {selectedCount > 1 ? `View the ${selectedCount} selected (F)` : 'View (F)'}
+      </button>
       <button onClick={props.onGroupByTime}>Group by time (A)</button>
-      <button onClick={props.onGroupSelected} disabled={props.selectedCount < 2}>
-        Group the {props.selectedCount} selected (G)
+      <button onClick={props.onGroupSelected} disabled={selectedCount < 2}>
+        Group the {selectedCount} selected (G)
       </button>
       <span>{describeGroups(state)}</span>
-      <button onClick={props.onCompare} disabled={state.groups.length === 0}>
+      <button onClick={props.onCompare} disabled={state.groups.length === 0 && selectedCount < 2}>
         Compare (Enter)
       </button>
-      <button onClick={props.onReview} disabled={pickedIds.size === 0}>
-        Review the unpicked (R)
+      <button onClick={props.onToggleUnpicked}>
+        {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>
       <TrashUnpickedButton session={props.session} />
       <TrashCulledButton session={props.session} />

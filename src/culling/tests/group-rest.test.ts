@@ -4,19 +4,19 @@ import { aGroup } from '../../testUtils/a-group'
 import { GroupRest } from '../group-rest'
 
 describe('GroupRest', () => {
-  describe('buildFromGroup', () => {
+  describe('build', () => {
     const group = aGroup({ photoIds: ['a', 'b', 'c'] })
 
     it('takes every unpicked photo, counts the culled ones and keeps the picks', () => {
       const { album } = aCullState({ pickedIds: ['a'], culledIds: ['c'] })
 
-      expect(GroupRest.buildFromGroup(group, album)).toEqual(new GroupRest(['b', 'c'], 1, ['a']))
+      expect(GroupRest.build(group.photoIds, album)).toEqual(new GroupRest(['b', 'c'], 1, ['a']))
     })
 
     it('has an ungrouped photo in none of them', () => {
       const { album } = aCullState({ pickedIds: ['a'], culledIds: ['c'] })
 
-      expect(GroupRest.buildFromGroup(group.remove(['c']), album)).toEqual(
+      expect(GroupRest.build(group.remove(['c']).photoIds, album)).toEqual(
         new GroupRest(['b'], 0, ['a']),
       )
     })

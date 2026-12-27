@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { CompareActions } from '../compare-actions'
+import { GroupComparison } from '../group-comparison'
 
 describe('CompareActions', () => {
   it.each([
@@ -15,7 +16,13 @@ describe('CompareActions', () => {
     ['Shift+ArrowDown', 'moveBy', [0, -120]],
   ] as const)('maps %s to %s with %j', (key, control, args) => {
     const controls = { zoomBy: vi.fn(), moveBy: vi.fn(), reset: vi.fn() }
-    const actions = new CompareActions(aCullSession(), aGroup(), controls, vi.fn())
+    const session = aCullSession()
+    const actions = new CompareActions(
+      session,
+      new GroupComparison(session, aGroup()),
+      controls,
+      vi.fn(),
+    )
 
     actions.buildShortcuts(null)[key]()
 

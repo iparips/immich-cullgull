@@ -1,7 +1,6 @@
 import { GroupRest } from '../../culling'
 import type { PageApi } from '../../page-api'
 import type { TrashOutcome } from '../../wire/models/trash-outcome'
-import type { TrashRequest } from '../../wire/models/trash-request'
 import type { CullSessionRepository } from './cull-session-repository'
 import type { GroupMover } from './group-mover'
 import { TrashReport } from './trash-report'
@@ -18,16 +17,13 @@ export class SessionTrasher {
     const { state } = this.sessionRepository.get()
     const group = state.getCurrentGroup()
     if (!group) return
-    const rest = GroupRest.buildFromGroup(group, state.album)
-    if (!rest.canBeTrashed()) return
-    const outcome = await this.trashRest({ photoIds: rest.photoIds, keeperIds: rest.keeperIds })
+    const outcome = await this.sendRestOf(group.photoIds)
     if (outcome?.keptIds.length === 0) await this.groupMover.moveOn()
     if (outcome) await this.showOutcome(outcome)
   }
 
-  async trashSelection(photoIds: string[]): Promise<void> {
-    const { pickedIds } = this.sessionRepository.get().state.album
-    const outcome = await this.trashRest({ photoIds, keeperIds: [...pickedIds] })
+  async trashRestOf(photoIds: readonly string[]): Promise<void> {
+    const outcome = await this.sendRestOf(photoIds)
     if (outcome) await this.showOutcome(outcome)
   }
 
@@ -55,7 +51,10 @@ export class SessionTrasher {
     await this.reloadAlbum()
   }
 
-  private trashRest(request: TrashRequest): Promise<TrashOutcome | null> {
+  private async sendRestOf(photoIds: readonly string[]): Promise<TrashOutcome | null> {
+    const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
+    if (!rest.canBeTrashed()) return null
+    const request = { photoIds: rest.photoIds, keeperIds: rest.keeperIds }
     return this.trash(() => this.api.trash(this.albumId, request))
   }
 

@@ -1,5 +1,5 @@
-import type { PhotoGroup } from '../../../culling'
 import type { PageApi } from '../../../page-api'
+import type { Comparison } from '../../hooks/side-by-side/comparison'
 import { useCompareView } from '../../hooks/side-by-side/use-compare-view'
 import type { CullSession } from '../../session/cull-session'
 import { CompareToolbar } from './compare-toolbar'
@@ -10,18 +10,18 @@ const NO_NAMES: string[] = []
 interface CompareViewProps {
   api: PageApi
   session: CullSession
-  group: PhotoGroup
+  comparison: Comparison
   onClose: () => void
 }
 
-/** Needs a key per group, so that each opens with its own downloads, zoom and focus. */
+/** Needs a key per comparison, so that each opens with its own downloads, zoom and focus. */
 export function CompareView(props: CompareViewProps) {
-  const { session, group } = props
+  const { session, comparison } = props
   const { list, shown, loader, actions, handleClick } = useCompareView(props)
   const { otherAlbumNames, state } = session
   return (
     <section className="compare">
-      <CompareToolbar group={group} focusedId={list.focusedId} actions={actions} />
+      <CompareToolbar comparison={comparison} focusedId={list.focusedId} actions={actions} />
       <ul className="tiles" ref={list.listRef} onClick={handleClick}>
         {shown.map((photo) => (
           <PhotoTile

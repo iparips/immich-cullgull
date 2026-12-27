@@ -12,7 +12,7 @@ type SessionChanges = Pick<
   | 'update'
   | 'moveOn'
   | 'trashRestOfGroup'
-  | 'trashSelection'
+  | 'trashRestOf'
   | 'trashCulled'
   | 'undoTrash'
 >
@@ -43,7 +43,7 @@ export class CullSessionFactory {
       toggleMark: (photoId, mark) => markSaver.toggle(photoId, mark),
       moveOn: () => groupMover.moveOn(),
       trashRestOfGroup: () => trasher.trashRestOfGroup(),
-      trashSelection: (photoIds) => trasher.trashSelection(photoIds),
+      trashRestOf: (photoIds) => trasher.trashRestOf(photoIds),
       trashCulled: () => trasher.trashCulled(),
       undoTrash: () => trasher.undoTrash(),
       update: (changeFn) => {

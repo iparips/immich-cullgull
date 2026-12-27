@@ -21,8 +21,10 @@ export interface CullSession extends SessionContents {
   toggleMark(photoId: string, mark: 'picked' | 'culled'): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
+  /** Trashes the unpicked photos in the current group. */
   trashRestOfGroup(): Promise<void>
-  trashSelection(photoIds: string[]): Promise<void>
+  /** Trashes the unpicked among these photos. */
+  trashRestOf(photoIds: readonly string[]): Promise<void>
   trashCulled(): Promise<void>
   /** Restores what the last delete moved. */
   undoTrash(): Promise<void>

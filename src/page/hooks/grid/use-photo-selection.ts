@@ -1,23 +1,33 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
-/** The photos selected in the grid for grouping. */
+/** The photos selected in the grid. One that leaves the grid is no longer selected. */
 export function usePhotoSelection(photoIds: readonly string[]) {
-  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set())
+  const [chosenIds, setChosenIds] = useState<ReadonlySet<string>>(new Set())
   const [lastId, setLastId] = useState<string | null>(null)
+  const selectedIds = useMemo(() => keepListed(chosenIds, photoIds), [chosenIds, photoIds])
   const toggle = (photoId: string) => {
     const others = [...selectedIds].filter((id) => id !== photoId)
-    setSelectedIds(new Set(selectedIds.has(photoId) ? others : [...others, photoId]))
+    setChosenIds(new Set(selectedIds.has(photoId) ? others : [...others, photoId]))
     setLastId(photoId)
   }
   /** Adds every photo from the last one toggled to this one, whichever comes first. */
   const selectTo = (photoId: string) => {
-    const ends = [photoIds.indexOf(lastId ?? photoId), photoIds.indexOf(photoId)]
-    const range = photoIds.slice(Math.min(...ends), Math.max(...ends) + 1)
-    setSelectedIds(new Set([...selectedIds, ...range]))
+    const range = getRange(photoIds, lastId ?? photoId, photoId)
+    setChosenIds(new Set([...selectedIds, ...range]))
   }
   const clear = () => {
-    setSelectedIds(new Set())
+    setChosenIds(new Set())
     setLastId(null)
   }
   return { selectedIds, toggle, selectTo, clear }
+}
+
+function keepListed(chosenIds: ReadonlySet<string>, photoIds: readonly string[]): Set<string> {
+  return new Set(photoIds.filter((id) => chosenIds.has(id)))
+}
+
+/** From one photo to the other, whichever comes first. Only the second when the first has gone. */
+function getRange(photoIds: readonly string[], fromId: string, toId: string): readonly string[] {
+  const ends = [fromId, toId].map((id) => photoIds.indexOf(id)).filter((index) => index >= 0)
+  return photoIds.slice(Math.min(...ends), Math.max(...ends) + 1)
 }

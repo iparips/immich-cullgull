@@ -37,6 +37,12 @@ export class CullAlbum {
     return mark === 'culled' && isFavourite ? 'picked' : 'none'
   }
 
+  /** The unpicked photos or all of them, with shownId among them whatever its mark. */
+  getListedPhotos(isUnpickedOnly: boolean, shownId: string | null): readonly Photo[] {
+    if (!isUnpickedOnly) return this.photos
+    return this.photos.filter(({ id }) => id === shownId || !this.pickedIds.has(id))
+  }
+
   setMark(photoId: string, mark: PhotoMark): CullAlbum {
     const change = (ids: ReadonlySet<string>, isMarked: boolean) => {
       const others = [...ids].filter((id) => id !== photoId)

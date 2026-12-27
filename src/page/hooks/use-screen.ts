@@ -1,27 +1,65 @@
 import { useEffect, useState } from 'react'
 import type { CullSession } from '../session/cull-session'
+import type { Comparison } from './side-by-side/comparison'
+import { GroupComparison } from './side-by-side/group-comparison'
+import { SelectionComparison } from './side-by-side/selection-comparison'
 
-type Screen = 'grid' | 'compare' | 'review' | 'photo'
+type PhotoIds = readonly string[]
 
-/** Which view of the album shows. Comparing ends with the last group. */
+interface Place {
+  screen: 'grid' | 'compare' | 'photo'
+  /** Kept on going back, so that the grid starts at the photo last viewed. */
+  viewedId: string | null
+  /** Null while a group is compared, rather than photos selected in the grid. */
+  comparedIds: PhotoIds | null
+}
+
+const leaveCompare = (place: Place): Place =>
+  place.screen === 'compare' ? { ...place, screen: 'grid' } : place
+
+/** Which view of the album shows. Comparing ends when no photos are left to compare. */
 export function useScreen(session: CullSession) {
-  const [screen, setScreen] = useState<Screen>('grid')
-  const [viewedId, setViewedId] = useState<string | null>(null)
-  const group = session.state.getCurrentGroup()
-  const hasGroup = group !== null
+  const [place, setPlace] = useState<Place>({ screen: 'grid', viewedId: null, comparedIds: null })
+  const comparison = buildComparison(session, place.comparedIds, (comparedIds) =>
+    setPlace({ ...place, comparedIds }),
+  )
+  const hasComparison = comparison !== null
 
   useEffect(() => {
-    if (!hasGroup) setScreen((current) => (current === 'compare' ? 'grid' : current))
-  }, [hasGroup])
+    if (!hasComparison) setPlace(leaveCompare)
+  }, [hasComparison])
 
-  const show = (next: Exclude<Screen, 'photo'>) => {
-    setScreen(next)
-    // Going back to the grid keeps it, so that the grid starts at the photo just viewed.
-    if (next !== 'grid') setViewedId(null)
+  return {
+    screen: place.screen,
+    viewedId: place.viewedId,
+    comparison,
+    showGrid: () => setPlace({ ...place, screen: 'grid' }),
+    showGroup: () => setPlace({ screen: 'compare', viewedId: null, comparedIds: null }),
+    showPhotos: (photoIds: PhotoIds) => setPlace(buildPlace(photoIds)),
   }
-  const showPhoto = (photoId: string) => {
-    setScreen('photo')
-    setViewedId(photoId)
+}
+
+/** One photo fills the window, and more show side by side. */
+function buildPlace(photoIds: PhotoIds): Place {
+  const isAlone = photoIds.length === 1
+  return {
+    screen: isAlone ? 'photo' : 'compare',
+    viewedId: photoIds[0],
+    comparedIds: isAlone ? null : photoIds,
   }
-  return { screen, show, showPhoto, group, viewedId }
+}
+
+function buildComparison(
+  session: CullSession,
+  comparedIds: PhotoIds | null,
+  onChange: (photoIds: string[]) => void,
+): Comparison | null {
+  const { state } = session
+  if (comparedIds === null) {
+    const group = state.getCurrentGroup()
+    return group && new GroupComparison(session, group)
+  }
+  const albumIds = new Set(state.album.photos.map(({ id }) => id))
+  const leftIds = comparedIds.filter((id) => albumIds.has(id))
+  return leftIds.length === 0 ? null : new SelectionComparison(session, leftIds, onChange)
 }

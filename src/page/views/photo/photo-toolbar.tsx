@@ -1,17 +1,14 @@
 import type { PhotoActions } from '../../hooks/photo/photo-actions'
 import type { CullState } from '../../../culling'
-import type { Photo } from '../../../wire/models/photo'
 import { GroupColour } from '../group-colour'
 
 interface PhotoToolbarProps {
   state: CullState
-  photo: Photo
   actions: PhotoActions
 }
 
-export function PhotoToolbar({ state, photo, actions }: PhotoToolbarProps) {
-  const { photos } = state.album
-  const { previous, next, groupIndex } = actions
+export function PhotoToolbar({ state, actions }: PhotoToolbarProps) {
+  const { previous, next, groupIndex, position } = actions
   return (
     <div className="toolbar">
       <button onClick={() => actions.close()}>Back to the grid (Esc)</button>
@@ -21,9 +18,7 @@ export function PhotoToolbar({ state, photo, actions }: PhotoToolbarProps) {
       <button onClick={() => actions.show(next)} disabled={!next}>
         Next (→)
       </button>
-      <span>
-        {photos.indexOf(photo) + 1} of {photos.length}
-      </span>
+      <span>{position}</span>
       {groupIndex === null ? (
         <span className="blocker">Not in a group</span>
       ) : (

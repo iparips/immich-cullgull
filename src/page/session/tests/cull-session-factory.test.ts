@@ -83,9 +83,11 @@ describe('CullSessionFactory', () => {
     })
 
     it('keeps the last undo when a later delete moves nothing', async () => {
-      fake.trash.mockResolvedValue({ movedIds: [], keptIds: ['b'], failure: null })
+      await openAlbum(['a', 'b'])
+      await session.trashCulled()
+      fake.trashCulled.mockResolvedValue({ movedIds: [], keptIds: ['b'], failure: null })
 
-      await session.trashSelection(['b'])
+      await session.trashCulled()
 
       expect(session.trashedIds).toEqual(['a'])
     })

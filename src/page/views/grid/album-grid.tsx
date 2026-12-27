@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import type { CullState } from '../../../culling'
-import { useAlbumGrid } from '../../hooks/grid/use-album-grid'
-import type { CullSession } from '../../session/cull-session'
+import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
 import { AlbumCell } from './album-cell'
 import { GridToolbar } from './grid-toolbar'
 
@@ -11,32 +10,26 @@ function getGroupIndexes({ groups }: CullState): Map<string, number> {
   return new Map(groups.flatMap(({ photoIds }, index) => photoIds.map((id) => [id, index])))
 }
 
-interface AlbumGridProps {
-  session: CullSession
-  viewedId: string | null
-  onCompare: () => void
-  onReview: () => void
-  onView: (photoId: string) => void
-}
-
-export function AlbumGrid({ session, viewedId, ...screens }: AlbumGridProps) {
-  const { state, otherAlbumNames } = session
-  const grid = useAlbumGrid(session, screens, viewedId)
+export function AlbumGrid(props: AlbumGridPorts) {
+  const { state, otherAlbumNames } = props.session
+  const grid = useAlbumGrid(props)
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   return (
     <>
       <GridToolbar
-        session={session}
+        session={props.session}
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
         onCompare={() => grid.actions.compare()}
-        onReview={screens.onReview}
+        onView={() => grid.actions.view(grid.list.focusedId)}
+        isUnpickedOnly={props.isUnpickedOnly}
+        onToggleUnpicked={props.onToggleUnpicked}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
       />
       <ul className="grid" ref={grid.list.listRef} onClick={grid.handleClick}>
-        {state.album.photos.map((photo) => {
+        {grid.listed.map((photo) => {
           const groupIndex = groupIndexes.get(photo.id) ?? null
           return (
             <AlbumCell

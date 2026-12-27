@@ -6,6 +6,7 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
+import type { Photo } from '../../../../wire/models/photo'
 import { PhotoView } from '../photo-view'
 
 const photos = [
@@ -20,12 +21,16 @@ describe('PhotoView', () => {
   const [onShow, onCompare, onClose] = [vi.fn(), vi.fn(), vi.fn()]
   let downloadFullSize: ReturnType<typeof aPageApi>['downloadFullSize']
 
-  const renderPhoto = (index: number, fields: Partial<CullSession> = {}) => {
+  const renderPhoto = (
+    index: number,
+    fields: Partial<CullSession> = {},
+    listed: Photo[] = photos,
+  ) => {
     const fake = aPageApi()
     downloadFullSize = fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
     const session = aCullSession({ state: aCullState({ photos, groups }), ...fields })
     const photo = photos[index]
-    render(<PhotoView api={fake.api} {...{ session, photo, onShow, onCompare, onClose }} />)
+    render(<PhotoView api={fake.api} {...{ session, photo, listed, onShow, onCompare, onClose }} />)
     return session
   }
 
@@ -51,6 +56,15 @@ describe('PhotoView', () => {
       actFn()
 
       expect(onShow.mock.calls).toEqual([[id]])
+    })
+
+    it('moves through the listed photos alone, and counts them', () => {
+      renderPhoto(0, {}, [photos[0], photos[2]])
+
+      press('ArrowRight')
+
+      expect(onShow.mock.calls).toEqual([['c']])
+      expect(screen.getByText('1 of 2')).toBeTruthy()
     })
 
     it('stops at the first photo', () => {

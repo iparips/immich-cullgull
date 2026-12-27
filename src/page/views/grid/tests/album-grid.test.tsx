@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { CullState } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
@@ -16,10 +17,17 @@ const getUpdatedState = (session: CullSession): CullState =>
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
 
 const onCompare = vi.fn()
-const onReview = vi.fn()
+const onToggleUnpicked = vi.fn()
 const onView = vi.fn()
-const renderGrid = (session: CullSession, viewedId: string | null = null) =>
-  render(<AlbumGrid {...{ session, viewedId, onCompare, onReview, onView }} />)
+const renderGrid = (session: CullSession, fields: Partial<ComponentProps<typeof AlbumGrid>> = {}) =>
+  render(
+    <AlbumGrid
+      {...{ session, onCompare, onView, onToggleUnpicked }}
+      viewedId={null}
+      isUnpickedOnly={false}
+      {...fields}
+    />,
+  )
 
 describe('AlbumGrid', () => {
   afterEach(() => {
@@ -183,18 +191,9 @@ describe('AlbumGrid', () => {
     expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(3)
   })
 
-  it('opens one photo with F and from its button', () => {
-    renderGrid(aCullSession())
-
-    press('f')
-    fireEvent.click(screen.getAllByText('View')[1])
-
-    expect(onView.mock.calls).toEqual([['a'], ['b']])
-  })
-
   it('starts at the photo last seen alone, before the current group', () => {
     const groups = [aGroup({ photoIds: ['a', 'b'] })]
-    renderGrid(aCullSession({ state: aCullState({ groups, currentIndex: 0 }) }), 'c')
+    renderGrid(aCullSession({ state: aCullState({ groups, currentIndex: 0 }) }), { viewedId: 'c' })
 
     expect(getFocusedId()).toBe('c')
   })
@@ -246,26 +245,6 @@ describe('AlbumGrid', () => {
       press('Enter')
 
       expect(onCompare).not.toHaveBeenCalled()
-    })
-  })
-
-  describe('reviewing the unpicked photos', () => {
-    it('opens the review with R when a photo is picked', () => {
-      renderGrid(aCullSession({ state: aCullState({ pickedIds: ['a'] }) }))
-
-      press('r')
-
-      expect(onReview).toHaveBeenCalledOnce()
-    })
-
-    it('disables the button, even from R, and says why when nothing is picked', () => {
-      renderGrid(aCullSession())
-
-      press('r')
-
-      expect(onReview).not.toHaveBeenCalled()
-      expect(screen.getByText<HTMLButtonElement>('Review the unpicked (R)').disabled).toBe(true)
-      expect(screen.getByText('Pick a photo to keep first')).toBeTruthy()
     })
   })
 

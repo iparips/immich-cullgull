@@ -8,8 +8,8 @@ export function PhotoView(props: PhotoViewPorts) {
   const { areaRef, loader, actions, handleClick } = usePhotoView(props)
   const { state, otherAlbumNames } = session
   return (
-    <section className="compare">
-      <PhotoToolbar state={state} photo={photo} actions={actions} />
+    <section className="compare alone">
+      <PhotoToolbar state={state} actions={actions} />
       <ul className="tiles" ref={areaRef} onClick={handleClick}>
         <PhotoTile
           photo={photo}

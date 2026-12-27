@@ -69,16 +69,34 @@ describe('AlbumView', () => {
     expect(await screen.findByText('Group 1 of 1 selected, 2 photos')).toBeTruthy()
   })
 
-  it('opens the review, and returns to the grid from it', async () => {
+  it('keeps showing only the unpicked after a photo is viewed, until all are asked for', async () => {
     fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'] })
     render(<AlbumView api={fake.api} album={album} />)
     await screen.findByAltText('a.jpg')
 
-    fireEvent.keyDown(document.body, { key: 'r' })
-    expect(screen.queryByAltText('a.jpg')).toBeNull()
+    fireEvent.click(screen.getByText('Show unpicked (R)'))
+    fireEvent.keyDown(document.body, { key: 'f' })
+    expect(screen.getByText('1 of 1')).toBeTruthy()
 
     fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(screen.queryByAltText('a.jpg')).toBeNull()
+    fireEvent.click(screen.getByText('Show all (R)'))
     expect(screen.getByAltText('a.jpg')).toBeTruthy()
+  })
+
+  it('compares selected photos without a group, until the last is taken out', async () => {
+    render(<AlbumView api={fake.api} album={album} />)
+
+    fireEvent.click(await screen.findByAltText('a.jpg'))
+    fireEvent.click(screen.getByAltText('b.jpg'))
+    fireEvent.click(screen.getByText('View the 2 selected (F)'))
+    expect(document.querySelectorAll('.tile')).toHaveLength(2)
+
+    fireEvent.keyDown(document.body, { key: 'u' })
+    expect(document.querySelectorAll('.tile')).toHaveLength(1)
+    fireEvent.keyDown(document.body, { key: 'u' })
+    expect(await screen.findByText('No groups yet')).toBeTruthy()
+    expect(fake.markLookedAt).not.toHaveBeenCalled()
   })
 
   it('goes from one photo to the next, then to its group', async () => {

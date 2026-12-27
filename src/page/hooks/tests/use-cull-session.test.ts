@@ -249,7 +249,7 @@ describe('useCullSession', () => {
       await openWithPick()
       fake.readAlbum.mockReturnValue(reloading.promise)
 
-      await settle(() => void getSession().trashSelection(['a']))
+      await settle(() => void getSession().trashRestOf(['a', 'b']))
       await settle(() => void getSession().toggleMark('c', 'picked'))
       expect(fake.setMark).not.toHaveBeenCalled()
 
@@ -274,14 +274,15 @@ describe('useCullSession', () => {
       expect(fake.trash).not.toHaveBeenCalled()
     })
 
-    it('sends every pick in the album as keepers when trashing a selection', async () => {
+    it('sends the unpicked among the photos given, with their picks, and stays on the group', async () => {
       fake.trash.mockResolvedValue({ movedIds: ['a'], keptIds: [], failure: null })
       await openWithPick()
 
-      await act(() => getSession().trashSelection(['a']))
+      await act(() => getSession().trashRestOf(['a', 'b']))
 
-      expect(fake.trash).toHaveBeenCalledWith('album-1', { photoIds: ['a'], keeperIds: ['b', 'y'] })
+      expect(fake.trash).toHaveBeenCalledWith('album-1', { photoIds: ['a'], keeperIds: ['b'] })
       expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])
+      expect(fake.markLookedAt).not.toHaveBeenCalled()
     })
   })
 })

@@ -28,6 +28,15 @@ describe('CullAlbum', () => {
     expect(unseen.markLookedAt(['favourite']).getPhotosToGroup()).toEqual([])
   })
 
+  it('returns every photo from getListedPhotos, or the unpicked and the one shown', () => {
+    const getIds = (isUnpickedOnly: boolean, shownId: string | null) =>
+      album.getListedPhotos(isUnpickedOnly, shownId).map(({ id }) => id)
+
+    expect(getIds(false, null)).toEqual(['plain', 'picked', 'looked-at', 'video', 'culled'])
+    expect(getIds(true, null)).toEqual(['plain', 'looked-at', 'video', 'culled'])
+    expect(getIds(true, 'picked')).toEqual(['plain', 'picked', 'looked-at', 'video', 'culled'])
+  })
+
   it('includes videos, looked-at and culled photos in getUnpickedIds', () => {
     expect(album.getUnpickedIds()).toEqual(['plain', 'looked-at', 'video', 'culled'])
   })

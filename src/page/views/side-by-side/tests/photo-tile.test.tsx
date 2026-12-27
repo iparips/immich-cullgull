@@ -46,7 +46,7 @@ describe('PhotoTile', () => {
   it.each([
     ['failed', 'Full size failed to load', 'Full size failed to load'],
     ['preview-only', 'Preview size only', 'Preview size only'],
-    ['reduced', 'Reduced detail', 'Cull or ungroup some photos to see the rest sharper'],
+    ['reduced', 'Reduced detail', 'Cull or take out some photos to see the rest sharper'],
   ] as const)('labels a photo that is %s, with a hint', (status, label, hint) => {
     const element = renderTile(status).querySelector('.status')
 

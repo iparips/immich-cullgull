@@ -11,8 +11,8 @@ interface PhotoSelection {
 
 export interface ScreenOpeners {
   onCompare: () => void
-  onReview: () => void
-  onView: (photoId: string) => void
+  onView: (photoIds: readonly string[]) => void
+  onToggleUnpicked: () => void
 }
 
 /** What each key, button and click in the album grid does. */
@@ -36,7 +36,16 @@ export class GridActions {
     this.selection.clear()
   }
 
+  /** Shows the selected photos, or the focused one when none is selected. */
+  view(focusedId: string | null): void {
+    const selectedIds = [...this.selection.selectedIds]
+    if (selectedIds.length > 0) this.screens.onView(selectedIds)
+    else if (focusedId !== null) this.screens.onView([focusedId])
+  }
+
+  /** Compares the selected photos, or a group when fewer than two are selected. */
   compare(): void {
+    if (this.selection.selectedIds.size > 1) return this.view(null)
     if (this.session.state.groups.length === 0 || this.session.isTrashing) return
     this.session.update((state) => state.selectAnyGroup())
     this.screens.onCompare()
@@ -46,7 +55,6 @@ export class GridActions {
     if (action === 'pick') void this.session.toggleMark(photoId, 'picked')
     else if (action === 'cull') void this.session.toggleMark(photoId, 'culled')
     else if (action === 'group') this.selectGroupOf(photoId)
-    else if (action === 'view') this.screens.onView(photoId)
     else if (isShifted) this.selection.selectTo(photoId)
     else this.selection.toggle(photoId)
   }
@@ -56,7 +64,7 @@ export class GridActions {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
       Enter: () => this.compare(),
-      r: () => this.review(),
+      r: () => this.screens.onToggleUnpicked(),
       Escape: () => this.selection.clear(),
     }
     if (focusedId === null) return shortcuts
@@ -65,13 +73,8 @@ export class GridActions {
       p: () => void this.session.toggleMark(focusedId, 'picked'),
       c: () => void this.session.toggleMark(focusedId, 'culled'),
       ' ': () => this.selection.toggle(focusedId),
-      f: () => this.screens.onView(focusedId),
+      f: () => this.view(focusedId),
     }
-  }
-
-  /** With nothing picked, reviewing the unpicked would offer to delete the whole album. */
-  private review(): void {
-    if (this.session.state.album.pickedIds.size > 0) this.screens.onReview()
   }
 
   private selectGroupOf(photoId: string): void {

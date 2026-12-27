@@ -6,13 +6,13 @@ import { TrashUnpickedButton } from '../trash-unpicked-button'
 describe('TrashUnpickedButton', () => {
   afterEach(cleanup)
 
-  it('trashes every photo that is not picked', () => {
+  it('trashes the rest of the album, leaving the picks', () => {
     const session = aCullSession({ state: aCullState({ pickedIds: ['b'] }) })
     render(<TrashUnpickedButton session={session} />)
 
     fireEvent.click(screen.getByText('Delete the 2 unpicked'))
 
-    expect(session.trashSelection).toHaveBeenCalledWith(['a', 'c'])
+    expect(session.trashRestOf).toHaveBeenCalledWith(['a', 'b', 'c'])
   })
 
   it('is disabled and says why when nothing is picked', () => {

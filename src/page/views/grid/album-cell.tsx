@@ -41,7 +41,6 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
       <img src={PageApi.getImageUrl(photo, 'thumbnail')} alt={photo.fileName} loading="lazy" />
       <div className="marks">
         <MarkButtons isPicked={isPicked} isCulled={isCulled} />
-        <button data-action="view">View</button>
         {groupNumber !== null && (
           <button data-action="group" className="group-label">
             Group {groupNumber}

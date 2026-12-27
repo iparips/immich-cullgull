@@ -40,7 +40,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     update: vi.fn(),
     moveOn: vi.fn(() => Promise.resolve()),
     trashRestOfGroup: vi.fn(() => Promise.resolve()),
-    trashSelection: vi.fn(() => Promise.resolve()),
+    trashRestOf: vi.fn(() => Promise.resolve()),
     trashCulled: vi.fn(() => Promise.resolve()),
     undoTrash: vi.fn(() => Promise.resolve()),
     ...fields,

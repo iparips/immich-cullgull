@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { PageApi } from '../../page-api'
 import type { AlbumSummary } from '../../wire/models/album-summary'
 import { useCullSession } from '../hooks/use-cull-session'
@@ -6,7 +7,6 @@ import type { CullSession } from '../session/cull-session'
 import { AlbumGrid } from './grid/album-grid'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
-import { ReviewView } from './review/review-view'
 import { UndoTrashButton } from './undo-trash-button'
 
 /** Holds the open album's session, and shows one view of it. */
@@ -26,17 +26,19 @@ export function AlbumView({ api, album }: { api: PageApi; album: AlbumSummary })
 }
 
 function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
-  const { screen, show, showPhoto, group, viewedId } = useScreen(session)
-  const viewed = session.state.album.photos.find(({ id }) => id === viewedId)
-  if (screen === 'compare' && group) {
+  const { screen, viewedId, comparison, ...screens } = useScreen(session)
+  const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
+  const { album, groups } = session.state
+  const viewed = album.photos.find(({ id }) => id === viewedId)
+  if (screen === 'compare' && comparison) {
     return (
       <CompareView
         // Leaving a group always drops it, so the number left tells one group from the next.
-        key={session.state.groups.length}
+        key={comparison.isGroup ? groups.length : 'selection'}
         api={api}
         session={session}
-        group={group}
-        onClose={() => show('grid')}
+        comparison={comparison}
+        onClose={screens.showGrid}
       />
     )
   }
@@ -47,20 +49,21 @@ function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
         api={api}
         session={session}
         photo={viewed}
-        onShow={showPhoto}
-        onCompare={() => show('compare')}
-        onClose={() => show('grid')}
+        listed={album.getListedPhotos(isUnpickedOnly, viewed.id)}
+        onShow={(photoId) => screens.showPhotos([photoId])}
+        onCompare={screens.showGroup}
+        onClose={screens.showGrid}
       />
     )
   }
-  if (screen === 'review') return <ReviewView session={session} onClose={() => show('grid')} />
   return (
     <AlbumGrid
       session={session}
       viewedId={viewedId}
-      onCompare={() => show('compare')}
-      onReview={() => show('review')}
-      onView={showPhoto}
+      isUnpickedOnly={isUnpickedOnly}
+      onCompare={screens.showGroup}
+      onView={screens.showPhotos}
+      onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}
     />
   )
 }

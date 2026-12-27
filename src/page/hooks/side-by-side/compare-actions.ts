@@ -1,9 +1,10 @@
-import { GroupRest, type PhotoGroup } from '../../../culling'
+import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import { DeleteBlocker } from '../../session/delete-blocker'
 import type { Shortcuts } from '../use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../zoom-shortcuts'
+import type { Comparison } from './comparison'
 
 /** What each key and button in the side-by-side view does. */
 export class CompareActions {
@@ -11,11 +12,11 @@ export class CompareActions {
 
   constructor(
     private readonly session: CullSession,
-    private readonly group: PhotoGroup,
+    private readonly comparison: Comparison,
     private readonly controls: ViewportControls,
     private readonly onClose: () => void,
   ) {
-    this.rest = GroupRest.buildFromGroup(group, session.state.album)
+    this.rest = GroupRest.build(comparison.photoIds, session.state.album)
   }
 
   findDeleteBlocker(): string | null {
@@ -25,7 +26,7 @@ export class CompareActions {
   }
 
   deleteRest(): void {
-    if (this.findDeleteBlocker() === null) void this.session.trashRestOfGroup()
+    if (this.findDeleteBlocker() === null) this.comparison.trashRest()
   }
 
   togglePick(photoId: string): void {
@@ -36,18 +37,19 @@ export class CompareActions {
     void this.session.toggleMark(photoId, 'culled')
   }
 
-  /** Takes the cull off every photo in the group, so that they show again. */
+  /** Takes the cull off every photo here, so that they show again. */
   bringBackCulled(): void {
     const { culledIds } = this.session.state.album
-    this.group.photoIds.filter((id) => culledIds.has(id)).forEach((id) => this.toggleCull(id))
+    const culledHere = this.comparison.photoIds.filter((id) => culledIds.has(id))
+    culledHere.forEach((id) => this.toggleCull(id))
   }
 
-  ungroup(photoId: string): void {
-    this.session.update((state) => state.replaceCurrentGroup(this.group.remove([photoId])))
+  takeOut(photoId: string): void {
+    this.comparison.takeOut(photoId)
   }
 
   moveOn(): void {
-    void this.session.moveOn()
+    this.comparison.moveOn()
   }
 
   close(): void {
@@ -70,7 +72,7 @@ export class CompareActions {
     return {
       p: () => this.togglePick(photoId),
       c: () => this.toggleCull(photoId),
-      u: () => this.ungroup(photoId),
+      u: () => this.takeOut(photoId),
     }
   }
 }

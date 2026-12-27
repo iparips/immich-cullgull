@@ -7,6 +7,7 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
+import { GroupComparison } from '../../../hooks/side-by-side/group-comparison'
 import { CompareView } from '../compare-view'
 
 const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
@@ -29,7 +30,8 @@ describe('CompareView', () => {
     const session = aCullSession({ state, ...fields })
     const { api, downloadFullSize } = aPageApi()
     downloadFullSize.mockReturnValue(new Promise(() => {}))
-    render(<CompareView api={api} session={session} group={group} onClose={onClose} />)
+    const comparison = new GroupComparison(session, group)
+    render(<CompareView {...{ api, session, comparison, onClose }} />)
     return session
   }
 
@@ -121,7 +123,9 @@ describe('CompareView', () => {
     downloadFullSize.mockReturnValue(new Promise(() => {}))
     const view = (culledIds: string[]) => {
       const state = aCullState({ photos, culledIds, groups: [group], currentIndex: 0 })
-      return <CompareView {...{ api, group, onClose }} session={aCullSession({ state })} />
+      const session = aCullSession({ state })
+      const comparison = new GroupComparison(session, group)
+      return <CompareView {...{ api, session, comparison, onClose }} />
     }
     const { rerender } = render(view(['a']))
     press('ArrowRight')
