@@ -44,7 +44,7 @@ ControlSection (new) draws every section in every view: a heading with the kind'
 
 - Plan: outlined buttons, as all are today.
 - Act: filled with the accent colour, and those that delete with the warning colour.
-- A line parts Act from Plan, above it in the console and before it in a menu, so that it reads as the next step.
+- In a menu, a line comes before every section. In the console, space parts the sections, and a line above Act shows that it is the next step. Another tops the foot that holds Undo.
 - A disabled button keeps its place. It drops the number from its label when that is zero: "Delete the culled".
 
 Each Act button has the reason it is disabled as its title. One line under the section shows the first reason among the delete buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Archiving only ever waits a moment, so its reasons would flicker. Today each button shows its own, which would repeat it four times.
