@@ -13,7 +13,7 @@ Active.
 |--------------|------------|------------|
 | Requirements | 2026-12-28 | 3: 3 fixed |
 | Design       | 2026-12-28 | 5: 5 fixed |
-| Build        | no         |            |
+| Build        | 2026-12-28 | none       |
 
 X culls, U takes the cull off and P picks, as in Lightroom. In the album grid, X and U act on every selected photo.
 
@@ -28,3 +28,5 @@ X culls, U takes the cull off and P picks, as in Lightroom. In the album grid, X
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
 - [1-review-prompt.md](3-build/1-review-prompt.md) - starts the build's review session
 - [2-handoff-to-review.md](3-build/2-handoff-to-review.md) - what the review needs to know about the build
+- [3-review.md](3-build/3-review.md) - what the build review checked, with no findings
+- [4-review-test-coverage.md](3-build/4-review-test-coverage.md) - which branches the tests reach, and the small gaps
