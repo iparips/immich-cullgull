@@ -47,6 +47,8 @@ Option 1: photos are deleted here all the time, so numbers would keep pointing a
 
 Option 1, part of the address. The user: it is a filter on the grid.
 
+D7 changes one detail of that option: turning the filter on or off adds a step, so going back undoes it.
+
 ### Problem
 
 "Show unpicked" filters the grid to the photos not picked, and the button becomes "Show all". A reload shows every photo again.

@@ -7,7 +7,7 @@ updated: 2026-12-27
 
 ## Requirements Review
 
-2026-12-27. The reviewer's verdict was not ready. Eight findings are fixed and two are parked, so the stage waits for D7 and D8.
+2026-12-27. The reviewer's verdict was not ready. Eight findings are fixed and two are parked, as D7 and D8. The user has settled both, so the stage is ready for design.
 
 ### Req-1: What "Back to the grid" does to the browser's steps is not stated [parked]
 

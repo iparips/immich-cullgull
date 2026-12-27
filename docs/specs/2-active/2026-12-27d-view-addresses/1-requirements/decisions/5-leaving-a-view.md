@@ -5,9 +5,13 @@ updated: 2026-12-27
 
 # Decisions: Leaving a view
 
-## D7: Does "Back to the grid" undo the steps, or add one? [open, blocking]
+## D7: Does "Back to the grid" undo the steps, or add one? [resolved 2026-12-27]
 
-Blocks the design of how views follow the address.
+### Decision
+
+Option 2, add a step. The user: it should work just like a normal browser back button, no smarts.
+
+So one rule covers every view: each change of address adds a step, and going back shows what the earlier address holds.
 
 ### Problem
 
@@ -41,9 +45,13 @@ Cons
 
 Option 1: Escape means the user is done with those photos, so back should not lead through them again.
 
-## D8: Does going back retrace groups too? [open, blocking]
+## D8: Does going back retrace groups too? [resolved 2026-12-27]
 
-Blocks the same part of the design.
+### Decision
+
+Yes, "Next group" adds a step like any other. The user: retrace groups, and where the group is not found, redirect to the album's grid.
+
+Finished groups are still not kept, so in the scenario below going back opens the address of group 2, which is gone, and the grid shows instead. This takes neither option whole.
 
 ### Problem
 
