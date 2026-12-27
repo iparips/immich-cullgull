@@ -25,6 +25,9 @@ const renderGrid = (session: CullSession, fields: Partial<ComponentProps<typeof 
       {...{ session, onCompare, onView, onToggleUnpicked }}
       viewedId={null}
       isUnpickedOnly={false}
+      year={null}
+      onYearChange={vi.fn()}
+      canDeleteUnpicked
       {...fields}
     />,
   )

@@ -1,5 +1,6 @@
 import type { CullAlbum } from './cull-album'
 import { PhotoGroup } from './photo-group'
+import type { PhotoOrder } from './photo-sorter'
 import { TimeGrouper } from './time-grouper'
 
 const SMALLEST_GROUP = 2
@@ -11,11 +12,11 @@ export class CullState {
     readonly currentIndex: number | null,
   ) {}
 
-  /** Keeps groups made by hand, and selects the first group. */
-  groupByTime(gapSeconds: number): CullState {
+  /** Groups the year's photos, or all of them. Keeps groups made by hand, and selects the first. */
+  groupByTime(gapSeconds: number, year: number | null = null): CullState {
     const madeByHand = this.groups.filter(({ isMadeByHand }) => isMadeByHand)
     const takenIds = new Set(madeByHand.flatMap(({ photoIds }) => photoIds))
-    const free = this.album.getPhotosToGroup().filter(({ id }) => !takenIds.has(id))
+    const free = this.album.getPhotosToGroup(year).filter(({ id }) => !takenIds.has(id))
     const groups = this.sortByFirstPhoto([...madeByHand, ...TimeGrouper.group(free, gapSeconds)])
     return this.buildSelecting(groups, 0)
   }
@@ -31,6 +32,14 @@ export class CullState {
       .map((other) => other.remove(ids))
       .filter((other) => other.photoIds.length >= SMALLEST_GROUP)
     return new CullState(this.album, this.sortByFirstPhoto([...others, group]), null)
+  }
+
+  /** Puts the groups in the photos' new order, with the same one selected. */
+  sortPhotos(order: PhotoOrder): CullState {
+    const current = this.getCurrentGroup()
+    const sorted = new CullState(this.album.sortPhotos(order), this.groups, null)
+    const groups = sorted.sortByFirstPhoto(this.groups)
+    return new CullState(sorted.album, groups, current && groups.indexOf(current))
   }
 
   selectGroup(index: number): CullState {

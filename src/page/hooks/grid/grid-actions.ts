@@ -9,6 +9,12 @@ interface PhotoSelection {
   clear(): void
 }
 
+interface Grouping {
+  gapText: string
+  /** Null to group the photos of every year. */
+  year: number | null
+}
+
 export interface ScreenOpeners {
   onCompare: () => void
   onView: (photoIds: readonly string[]) => void
@@ -20,14 +26,14 @@ export class GridActions {
   constructor(
     private readonly session: CullSession,
     private readonly selection: PhotoSelection,
-    private readonly gapText: string,
+    private readonly grouping: Grouping,
     private readonly screens: ScreenOpeners,
   ) {}
 
   groupByTime(): void {
-    const gapSeconds = Number(this.gapText)
+    const gapSeconds = Number(this.grouping.gapText)
     this.session.update((state) =>
-      state.groupByTime(gapSeconds > 0 ? gapSeconds : DEFAULT_GAP_SECONDS),
+      state.groupByTime(gapSeconds > 0 ? gapSeconds : DEFAULT_GAP_SECONDS, this.grouping.year),
     )
   }
 

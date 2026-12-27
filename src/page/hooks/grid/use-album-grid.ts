@@ -11,20 +11,22 @@ export interface AlbumGridPorts extends ScreenOpeners {
   /** The photo last seen outside the grid, where it starts. */
   viewedId: string | null
   isUnpickedOnly: boolean
+  /** The only year shown, or null for every year. */
+  year: number | null
 }
 
 /** What the album grid shows, and does with keys and clicks. */
-export function useAlbumGrid({ session, viewedId, isUnpickedOnly, ...screens }: AlbumGridPorts) {
+export function useAlbumGrid({ session, viewedId, ...ports }: AlbumGridPorts) {
+  const { isUnpickedOnly, year, ...screens } = ports
   const { album } = session.state
   const [gapText, setGapText] = useState(String(DEFAULT_GAP_SECONDS))
-  const listed = useMemo(() => album.getListedPhotos(isUnpickedOnly, null), [album, isUnpickedOnly])
-  const photoIds = useMemo(() => listed.map(({ id }) => id), [listed])
+  const { listed, photoIds } = useListedPhotos(album, isUnpickedOnly, year)
   const list = usePhotoList(photoIds, session.state.getCurrentGroup()?.photoIds[0] ?? null)
   const selection = usePhotoSelection(photoIds)
   useEffect(() => {
     if (viewedId !== null) list.focus(findNearestListed(album, photoIds, viewedId))
   }, [])
-  const actions = new GridActions(session, selection, gapText, screens)
+  const actions = new GridActions(session, selection, { gapText, year }, screens)
   useShortcuts({ ...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId) })
   return {
     ...{ listed, list, gapText, setGapText, selection, actions },
@@ -33,6 +35,13 @@ export function useAlbumGrid({ session, viewedId, isUnpickedOnly, ...screens }: 
       actions.handleDoubleClick(id, action),
     ),
   }
+}
+
+function useListedPhotos(album: CullAlbum, isUnpickedOnly: boolean, year: number | null) {
+  return useMemo(() => {
+    const listed = album.getListedPhotos(isUnpickedOnly, null, year)
+    return { listed, photoIds: listed.map(({ id }) => id) }
+  }, [album, isUnpickedOnly, year])
 }
 
 /** The photo itself, or the next one listed when it was picked and only the unpicked show. */

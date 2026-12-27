@@ -42,8 +42,32 @@ describe('CullAlbum', () => {
     expect(getIds(true, 'picked')).toEqual(['plain', 'picked', 'looked-at', 'video', 'culled'])
   })
 
-  it('includes videos, looked-at and culled photos in getUnpickedIds, but not archived ones', () => {
-    expect(album.getUnpickedIds()).toEqual(['plain', 'looked-at', 'video', 'culled'])
+  describe('when the photos are of two years', () => {
+    const early = aPhoto({ id: 'early', takenAt: '2019-06-01T10:00:00.000Z' })
+    const late = aPhoto({ id: 'late', takenAt: '2021-06-01T10:00:00.000Z' })
+    const twoYears = new CullAlbum([early, late], PhotoMarks.build(), new Set())
+
+    it('keeps to the year given, for listing and for grouping', () => {
+      expect(twoYears.getListedPhotos(true, null, 2019)).toEqual([early])
+      expect(twoYears.getPhotosToGroup(2021)).toEqual([late])
+    })
+
+    it('counts the photos of each year, the latest first', () => {
+      expect([...twoYears.getYearCounts()]).toEqual([
+        [2021, 1],
+        [2019, 1],
+      ])
+    })
+
+    it('keeps its order through every change to it', () => {
+      const newestFirst = twoYears.sortPhotos('newest')
+
+      expect(newestFirst.photos).toEqual([late, early])
+      expect(newestFirst.setMark('late', 'picked').order).toBe('newest')
+      expect(newestFirst.markLookedAt(['late']).order).toBe('newest')
+      expect(newestFirst.remove(['late']).order).toBe('newest')
+      expect(newestFirst.sortPhotos('oldest').photos).toEqual([early, late])
+    })
   })
 
   it.each([

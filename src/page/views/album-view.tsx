@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { PageApi } from '../../page-api'
+import { NO_ALBUM_ID } from '../../wire/models/no-album'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
@@ -20,14 +21,21 @@ export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) 
         {session && <UndoTrashButton session={session} />}
       </header>
       {session?.message && <p role="alert">{session.message}</p>}
-      {session ? <AlbumScreen api={api} session={session} /> : <p>Reading photos</p>}
+      {session ? <AlbumScreen {...{ api, session, album }} /> : <p>Reading photos</p>}
     </main>
   )
 }
 
-function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
+interface AlbumScreenProps {
+  api: PageApi
+  session: CullSession
+  album: ChosenAlbum
+}
+
+function AlbumScreen({ api, session, album: { id: albumId } }: AlbumScreenProps) {
   const { screen, viewedId, comparison, ...screens } = useScreen(session)
   const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
+  const [year, setYear] = useState<number | null>(null)
   const { album, groups } = session.state
   const viewed = album.photos.find(({ id }) => id === viewedId)
   if (screen === 'compare' && comparison) {
@@ -49,7 +57,7 @@ function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
         api={api}
         session={session}
         photo={viewed}
-        listed={album.getListedPhotos(isUnpickedOnly, viewed.id)}
+        listed={album.getListedPhotos(isUnpickedOnly, viewed.id, year)}
         onShow={(photoId) => screens.showPhotos([photoId])}
         onCompare={screens.showGroup}
         onClose={screens.showGrid}
@@ -61,6 +69,10 @@ function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
       session={session}
       viewedId={viewedId}
       isUnpickedOnly={isUnpickedOnly}
+      year={year}
+      onYearChange={setYear}
+      // Photos in no album can be the bulk of a library, so only a group's rest or the culled go.
+      canDeleteUnpicked={albumId !== NO_ALBUM_ID}
       onCompare={screens.showGroup}
       onView={screens.showPhotos}
       onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}

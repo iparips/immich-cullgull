@@ -35,8 +35,9 @@ export class CullSessionRepository {
   replaceAlbum({ photos, lookedAtIds, ...contents }: AlbumContents): void {
     const { pickedIds, culledIds, archivedIds, ...settings } = contents
     const marks = PhotoMarks.build({ pickedIds, culledIds, archivedIds })
-    const album = new CullAlbum(photos, marks, new Set(lookedAtIds))
-    this.change({ ...settings, state: this.contents.state.replaceAlbum(album) })
+    const { state } = this.contents
+    const album = new CullAlbum(photos, marks, new Set(lookedAtIds)).sortPhotos(state.album.order)
+    this.change({ ...settings, state: state.replaceAlbum(album) })
   }
 
   addToMessage(text: string): void {

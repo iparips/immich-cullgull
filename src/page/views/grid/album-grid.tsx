@@ -10,7 +10,13 @@ function getGroupIndexes({ groups }: CullState): Map<string, number> {
   return new Map(groups.flatMap(({ photoIds }, index) => photoIds.map((id) => [id, index])))
 }
 
-export function AlbumGrid(props: AlbumGridPorts) {
+interface AlbumGridProps extends AlbumGridPorts {
+  onYearChange: (year: number | null) => void
+  /** Whether one press may delete every unpicked photo listed, looked at or not. */
+  canDeleteUnpicked: boolean
+}
+
+export function AlbumGrid(props: AlbumGridProps) {
   const { state, otherAlbumNames } = props.session
   const grid = useAlbumGrid(props)
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
@@ -18,6 +24,9 @@ export function AlbumGrid(props: AlbumGridPorts) {
     <>
       <GridToolbar
         session={props.session}
+        year={props.year}
+        onYearChange={props.onYearChange}
+        canDeleteUnpicked={props.canDeleteUnpicked}
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}

@@ -1,10 +1,10 @@
 import type { CullState } from '../../../culling'
-import type { CullSession } from '../../session/cull-session'
+import { ListControls, type ListControlsProps } from './list-controls'
 import { TrashCulledButton } from './trash-culled-button'
 import { TrashUnpickedButton } from './trash-unpicked-button'
 
-interface GridToolbarProps {
-  session: CullSession
+interface GridToolbarProps extends ListControlsProps {
+  canDeleteUnpicked: boolean
   selectedCount: number
   gapText: string
   onGapChange: (gapText: string) => void
@@ -32,6 +32,7 @@ export function GridToolbar(props: GridToolbarProps) {
       <span>
         {photos.length} photos, {pickedIds.size} picked
       </span>
+      <ListControls session={props.session} year={props.year} onYearChange={props.onYearChange} />
       <label>
         Gap in seconds
         <input
@@ -58,9 +59,8 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onToggleUnpicked}>
         {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>
-      <TrashUnpickedButton session={props.session} />
+      {props.canDeleteUnpicked && <TrashUnpickedButton session={props.session} year={props.year} />}
       <TrashCulledButton session={props.session} />
-      {pickedIds.size === 0 && <span className="blocker">Pick a photo to keep first</span>}
     </div>
   )
 }

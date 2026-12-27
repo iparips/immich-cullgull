@@ -176,4 +176,23 @@ describe('CullState', () => {
   it('returns null from getCurrentGroup when none is selected', () => {
     expect(aState([aGroup()]).getCurrentGroup()).toBeNull()
   })
+
+  describe('sortPhotos', () => {
+    const dated = ['a', 'b', 'c', 'd'].map((id, day) =>
+      aPhoto({ id, takenAt: `2026-05-0${day + 1}T10:00:00.000Z` }),
+    )
+    const groups = [new PhotoGroup(['a', 'b'], true), new PhotoGroup(['c', 'd'], true)]
+    const datedAlbum = new CullAlbum(dated, PhotoMarks.build(), new Set())
+
+    it('puts the groups in the new order, with the same one selected', () => {
+      const sorted = new CullState(datedAlbum, groups, 0).sortPhotos('newest')
+
+      expect(sorted.groups).toEqual([groups[1], groups[0]])
+      expect(sorted.getCurrentGroup()).toBe(groups[0])
+    })
+
+    it('selects no group when none was selected', () => {
+      expect(new CullState(datedAlbum, groups, null).sortPhotos('newest').currentIndex).toBeNull()
+    })
+  })
 })

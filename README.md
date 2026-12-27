@@ -15,6 +15,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Archives a photo you want to keep, but not see in Immich's timeline.
 - Opens the photos in your timeline that are in no album, to cull them the same way.
 - Filters the list of albums by name, and sorts it by age, name or number of photos.
+- Shows one year of an album at a time, oldest or newest first.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album, with an undo.
 - Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -111,7 +112,16 @@ Archive moves a photo to Immich's archive at once. The photo leaves Immich's tim
 "Photos not in an album", above the list of albums, opens the photos in Immich's timeline that no album holds. Archived photos are left out, so one you archive here is gone the next time you open it.
 
 - A photo you add to an album in Immich while this is open is not deleted.
-- Photos a partner shares into your timeline show too, but Immich does not let you mark or delete them. "Delete the unpicked" stops with an error when it reaches one.
+- There is no "Delete the unpicked" here, since one press could take most of your library. Delete the rest of a group, or cull photos and use "Delete the culled".
+- Photos a partner shares into your timeline show too, but Immich does not let you mark or delete them. "Delete the rest" stops with an error when a group holds one.
+
+## Years And Order
+
+Choose a year above the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album.
+
+- "Group by time" and "Delete the unpicked" keep to the year chosen. The second then needs a pick from that year.
+- "Delete the culled" takes every culled photo, whatever the year.
+- Groups are numbered in the order the photos show.
 
 ## Deleting And Restoring
 

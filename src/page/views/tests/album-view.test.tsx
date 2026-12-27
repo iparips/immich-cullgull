@@ -126,6 +126,34 @@ describe('AlbumView', () => {
     expect(focused?.dataset.photoId).toBe('b')
   })
 
+  it('keeps to the chosen year in the grid and while viewing one photo', async () => {
+    const photos = ['2019', '2021'].map((id) =>
+      aPhoto({ id, fileName: `${id}.jpg`, takenAt: `${id}-06-01T10:00:00.000Z` }),
+    )
+    fake.readAlbum.mockResolvedValue({ ...contents, photos })
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('2019.jpg')
+
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2021' } })
+    expect(screen.queryByAltText('2019.jpg')).toBeNull()
+
+    fireEvent.keyDown(document.body, { key: 'f' })
+    expect(screen.getByText('1 of 1')).toBeTruthy()
+  })
+
+  it.each([
+    ['album-1', ['Delete the 1 unpicked', 'Delete the 1 culled']],
+    ['no-album', ['Delete the 1 culled']],
+  ])('offers in the grid of %s to delete %j', async (id, expected) => {
+    fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'], culledIds: ['b'] })
+    render(<AlbumView api={fake.api} album={{ id, name: 'Any' }} />)
+    await screen.findByAltText('a.jpg')
+
+    const buttons = screen.queryAllByText(/^Delete the/)
+
+    expect(buttons.map(({ textContent }) => textContent)).toEqual(expected)
+  })
+
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 

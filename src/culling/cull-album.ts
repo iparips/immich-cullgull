@@ -1,12 +1,14 @@
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark, ToggledMark } from '../wire/models/photo-mark'
 import type { PhotoMarks } from './photo-marks'
+import { type PhotoOrder, PhotoSorter } from './photo-sorter'
 
 export class CullAlbum {
   constructor(
     readonly photos: readonly Photo[],
     readonly marks: PhotoMarks,
     readonly lookedAtIds: ReadonlySet<string>,
+    readonly order: PhotoOrder = 'oldest',
   ) {}
 
   get pickedIds(): ReadonlySet<string> {
@@ -22,8 +24,8 @@ export class CullAlbum {
   }
 
   /** A favourite is picked before anyone has looked at it, so it is still offered beside the rest. */
-  getPhotosToGroup(): Photo[] {
-    return this.photos.filter(
+  getPhotosToGroup(year: number | null = null): Photo[] {
+    return this.getPhotosOf(year).filter(
       ({ id, isVideo, isFavourite }) =>
         !isVideo &&
         !this.lookedAtIds.has(id) &&
@@ -33,9 +35,24 @@ export class CullAlbum {
     )
   }
 
-  /** Videos included. Archived photos are left out, since they are kept as picks are. */
-  getUnpickedIds(): string[] {
-    return this.photos.map(({ id }) => id).filter((id) => !this.isKept(id))
+  /** Every photo when the year is null. */
+  getPhotosOf(year: number | null): readonly Photo[] {
+    if (year === null) return this.photos
+    return this.photos.filter((photo) => PhotoSorter.getYear(photo) === year)
+  }
+
+  /** How many photos each year has, the latest year first. */
+  getYearCounts(): Map<number, number> {
+    const years = this.photos.map((photo) => PhotoSorter.getYear(photo))
+    const counts = Map.groupBy(years, (year) => year)
+    return new Map(
+      [...counts].map(([year, all]) => [year, all.length] as const).toSorted(([a], [b]) => b - a),
+    )
+  }
+
+  sortPhotos(order: PhotoOrder): CullAlbum {
+    const photos = PhotoSorter.sort(this.photos, order)
+    return new CullAlbum(photos, this.marks, this.lookedAtIds, order)
   }
 
   /** True for a photo that deleting the unpicked leaves alone. */
@@ -56,19 +73,29 @@ export class CullAlbum {
     return mark !== 'picked' && isFavourite ? 'picked' : 'none'
   }
 
-  /** The unpicked photos or all of them, with shownId among them whatever its mark. */
-  getListedPhotos(isUnpickedOnly: boolean, shownId: string | null): readonly Photo[] {
-    if (!isUnpickedOnly) return this.photos
-    return this.photos.filter(({ id }) => id === shownId || !this.isKept(id))
+  /** The year's unpicked photos or all of them, with shownId among them whatever its mark. */
+  getListedPhotos(
+    isUnpickedOnly: boolean,
+    shownId: string | null,
+    year: number | null = null,
+  ): readonly Photo[] {
+    const photos = this.getPhotosOf(year)
+    if (!isUnpickedOnly) return photos
+    return photos.filter(({ id }) => id === shownId || !this.isKept(id))
   }
 
   setMark(photoId: string, mark: PhotoMark): CullAlbum {
-    return new CullAlbum(this.photos, this.marks.setMark(photoId, mark), this.lookedAtIds)
+    return new CullAlbum(
+      this.photos,
+      this.marks.setMark(photoId, mark),
+      this.lookedAtIds,
+      this.order,
+    )
   }
 
   markLookedAt(photoIds: readonly string[]): CullAlbum {
     const lookedAtIds = new Set([...this.lookedAtIds, ...photoIds])
-    return new CullAlbum(this.photos, this.marks, lookedAtIds)
+    return new CullAlbum(this.photos, this.marks, lookedAtIds, this.order)
   }
 
   remove(photoIds: readonly string[]): CullAlbum {
@@ -77,6 +104,7 @@ export class CullAlbum {
       this.photos.filter(({ id }) => !removedIds.has(id)),
       this.marks.remove(photoIds),
       this.lookedAtIds,
+      this.order,
     )
   }
 }
