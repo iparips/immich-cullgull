@@ -5,7 +5,7 @@ updated: 2026-12-27
 
 # Design Prompt
 
-Paste the block into a fresh session at the repo root to write the design.
+Spent: it started the session that wrote this design.
 
 ```text
 Write the design for the spec in docs/specs/2-active/2026-12-27e-archiving-and-timeline-photos. This is design only: write no production code and change nothing outside the spec folder.
@@ -19,7 +19,7 @@ Load the sdd skill and run its Write Design workflow, which ends with the design
 Verify before trusting, all read on 2026-12-27:
 - MarkRepository.setMark archives a photo at once, and MarkRepository.readMarks lets the archive win over a pick or a cull.
 - ScopeFilter.build asks for timeline photos only in the timeline, not in an album. That is why an album's archived photos show today.
-- RestTrasher.trash refuses without a pick. RestTrasher and PhotoTrasher know nothing of archiving.
+- RestTrasher.trash refuses without a pick, and spares an archived photo. PhotoTrasher knows nothing of archiving.
 - SessionTrasher.undoTrash restores from the trash only, and CullSession.trashedIds remembers only what a delete moved.
 - Immich v4.0.1's published API has PATCH /api/assets, taking ids and visibility, answering 204 and needing asset.update. The code only ever changes one photo at a time, and nobody has tried the bulk call.
 - cull-album.ts, cull-state.ts, session-trasher.ts and grid-actions.ts are near ESLint's limit of 120 lines.
