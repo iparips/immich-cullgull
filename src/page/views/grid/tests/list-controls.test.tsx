@@ -9,10 +9,10 @@ describe('ListControls', () => {
     aPhoto({ id: `${index}`, takenAt: `${year}-06-01T10:00:00.000Z` }),
   )
   const onYearChange = vi.fn()
+  const onSort = vi.fn()
   const renderControls = (year: number | null) => {
     const session = aCullSession({ state: aCullState({ photos }) })
-    render(<ListControls {...{ session, year, onYearChange }} />)
-    return session
+    render(<ListControls {...{ session, year, onYearChange, onSort }} />)
   }
   const getYears = () =>
     [...screen.getByLabelText<HTMLSelectElement>('Year').options].map(({ text }) => text)
@@ -45,12 +45,11 @@ describe('ListControls', () => {
     expect(getYears()).toContain('2015 (0)')
   })
 
-  it('sorts the photos', () => {
-    const session = renderControls(null)
+  it('passes on the order chosen', () => {
+    renderControls(null)
 
     fireEvent.change(screen.getByLabelText('Sort photos'), { target: { value: 'newest' } })
 
-    const changeFn = vi.mocked(session.update).mock.lastCall?.[0]
-    expect(changeFn?.(session.state).album.order).toBe('newest')
+    expect(onSort.mock.calls).toEqual([['newest']])
   })
 })

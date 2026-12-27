@@ -1,4 +1,5 @@
 import type { PageApi } from '../../page-api'
+import { TIMELINE_ID } from '../../wire/models/timeline'
 import type { CullSessionRepository } from './cull-session-repository'
 
 export class SessionOpener {
@@ -10,7 +11,8 @@ export class SessionOpener {
   /** The names of other albums take longer, so the photos show first. */
   async open(albumId: string): Promise<void> {
     try {
-      this.sessionRepository.replaceAlbum(await this.api.readAlbum(albumId))
+      const order = albumId === TIMELINE_ID ? 'newest' : 'oldest'
+      this.sessionRepository.replaceAlbum(await this.api.readAlbum(albumId), order)
     } catch (error) {
       const message = `The album could not be opened. ${(error as Error).message}`
       return this.sessionRepository.change({ message })

@@ -7,13 +7,13 @@ export interface ListControlsProps {
   /** Null when every year shows. */
   year: number | null
   onYearChange: (year: number | null) => void
+  onSort: (order: PhotoOrder) => void
 }
 
 /** Chooses which year's photos the grid lists, and in what order. */
-export function ListControls({ session, year, onYearChange }: ListControlsProps) {
+export function ListControls({ session, year, onYearChange, onSort }: ListControlsProps) {
   const { album } = session.state
   const counts = useMemo(() => album.getYearCounts(), [album])
-  const sortPhotos = (order: PhotoOrder) => session.update((state) => state.sortPhotos(order))
   return (
     <>
       <select
@@ -33,7 +33,7 @@ export function ListControls({ session, year, onYearChange }: ListControlsProps)
       <select
         aria-label="Sort photos"
         value={album.order}
-        onChange={({ target }) => sortPhotos(target.value as PhotoOrder)}
+        onChange={({ target }) => onSort(target.value as PhotoOrder)}
       >
         <option value="oldest">Oldest first</option>
         <option value="newest">Newest first</option>

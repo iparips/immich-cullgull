@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { type CullAlbum, DEFAULT_GAP_SECONDS } from '../../../culling'
+import { type CullAlbum, DEFAULT_GAP_SECONDS, type PhotoOrder } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import { usePhotoList } from '../use-photo-list'
 import { useShortcuts } from '../use-shortcuts'
@@ -23,17 +23,35 @@ export function useAlbumGrid({ session, viewedId, ...ports }: AlbumGridPorts) {
   const { listed, photoIds } = useListedPhotos(album, isUnpickedOnly, year)
   const list = usePhotoList(photoIds, session.state.getCurrentGroup()?.photoIds[0] ?? null)
   const selection = usePhotoSelection(photoIds)
-  useEffect(() => {
-    if (viewedId !== null) list.focus(findNearestListed(album, photoIds, viewedId))
-  }, [])
+  useStartAt(viewedId && findNearestListed(album, photoIds, viewedId), list.focus)
   const actions = new GridActions(session, selection, { gapText, year }, screens)
   useShortcuts({ ...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId) })
   return {
     ...{ listed, list, gapText, setGapText, selection, actions },
+    sortPhotos: buildSortHandler(session, photoIds, list.focus),
     handleClick: list.buildClickHandler((...click) => actions.handleClick(...click)),
     handleDoubleClick: list.buildClickHandler((id, action) =>
       actions.handleDoubleClick(id, action),
     ),
+  }
+}
+
+function useStartAt(photoId: string | null, focusFn: (photoId: string) => void) {
+  useEffect(() => {
+    if (photoId !== null) focusFn(photoId)
+  }, [])
+}
+
+/** Starts again from the top, which is where the last photo of the old order goes. */
+function buildSortHandler(
+  session: CullSession,
+  photoIds: string[],
+  focusFn: (photoId: string) => void,
+) {
+  return (order: PhotoOrder) => {
+    if (session.isTrashing) return
+    session.update((state) => state.sortPhotos(order))
+    focusFn(photoIds[photoIds.length - 1])
   }
 }
 

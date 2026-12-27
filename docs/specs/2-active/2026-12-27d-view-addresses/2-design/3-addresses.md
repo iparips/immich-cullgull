@@ -86,7 +86,7 @@ With no photos, every photo and group would look missing, and a short failure of
 
 - The photo the grid starts at. useViewedId (new) remembers it, and after a group the grid starts at that group's first photo, as today.
 - The selected group in the grid. useShownGroup (new) selects the group on screen, and again when isTrashing ends, because CullSession.update is ignored until then.
-- The order of the photos. It stays in the session, so it survives moves, and a reload sorts oldest first.
+- The order of the photos. It stays in the session, so it survives moves, and a reload goes back to the order the album opens in.
 - Which comparison is on screen, since two of them share one address. PageNavigation.step counts moves and is part of CompareView's key, and taking a photo out does not change it.
 
 ## Limits Of The Browser

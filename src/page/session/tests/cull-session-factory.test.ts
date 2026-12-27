@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { TIMELINE_ID } from '../../../wire/models/timeline'
 import type { CullSession } from '../cull-session'
 import { CullSessionFactory } from '../cull-session-factory'
 
@@ -8,7 +9,7 @@ describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
 
-  const openAlbum = (culledIds: string[]) => {
+  const openAlbum = (culledIds: string[], albumId = 'album-1') => {
     fake.readAlbum.mockResolvedValue({
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
@@ -18,7 +19,7 @@ describe('CullSessionFactory', () => {
       isTrashOn: true,
       fullSizePixelBudget: 9,
     })
-    return CullSessionFactory.open(fake.api, 'album-1', (changed) => {
+    return CullSessionFactory.open(fake.api, albumId, (changed) => {
       session = changed
     })
   }
@@ -27,6 +28,17 @@ describe('CullSessionFactory', () => {
     fake = aPageApi()
     fake.readOtherAlbumNames.mockResolvedValue({})
     fake.trashCulled.mockResolvedValue({ movedIds: ['a'], keptIds: [], failure: null })
+  })
+
+  describe('open', () => {
+    it.each([
+      ['album-1', ['a', 'b']],
+      [TIMELINE_ID, ['b', 'a']],
+    ])('shows %s in the order it starts in', async (albumId, expectedIds) => {
+      await openAlbum([], albumId)
+
+      expect(session.state.album.photos.map(({ id }) => id)).toEqual(expectedIds)
+    })
   })
 
   describe('trashCulled', () => {
@@ -65,6 +77,14 @@ describe('CullSessionFactory', () => {
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
       expect(session).toMatchObject({ trashedIds: [], isTrashing: false })
       expect(session.message).toBe("1 photo restored from Immich's trash.")
+    })
+
+    it('keeps the order chosen before it', async () => {
+      session.update((state) => state.sortPhotos('newest'))
+
+      await session.undoTrash()
+
+      expect(session.state.album.photos.map(({ id }) => id)).toEqual(['b', 'a'])
     })
 
     it('says so and can be tried again when restoring fails', async () => {

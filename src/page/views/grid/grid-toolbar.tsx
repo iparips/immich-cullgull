@@ -32,7 +32,12 @@ export function GridToolbar(props: GridToolbarProps) {
       <span>
         {photos.length} photos, {pickedIds.size} picked
       </span>
-      <ListControls session={props.session} year={props.year} onYearChange={props.onYearChange} />
+      <ListControls
+        session={props.session}
+        year={props.year}
+        onYearChange={props.onYearChange}
+        onSort={props.onSort}
+      />
       <label>
         Gap in seconds
         <input

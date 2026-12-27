@@ -1,4 +1,4 @@
-import { CullAlbum, CullState, PhotoMarks } from '../../culling'
+import { CullAlbum, CullState, PhotoMarks, type PhotoOrder } from '../../culling'
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { SessionContents } from './cull-session'
 
@@ -32,11 +32,15 @@ export class CullSessionRepository {
     this.change({ state: changeFn(this.contents.state) })
   }
 
-  replaceAlbum({ photos, lookedAtIds, ...contents }: AlbumContents): void {
+  /** Keeps the order the photos are in, unless given another. */
+  replaceAlbum(
+    { photos, lookedAtIds, ...contents }: AlbumContents,
+    order: PhotoOrder = this.contents.state.album.order,
+  ): void {
     const { pickedIds, culledIds, archivedIds, ...settings } = contents
     const marks = PhotoMarks.build({ pickedIds, culledIds, archivedIds })
     const { state } = this.contents
-    const album = new CullAlbum(photos, marks, new Set(lookedAtIds)).sortPhotos(state.album.order)
+    const album = new CullAlbum(photos, marks, new Set(lookedAtIds)).sortPhotos(order)
     this.change({ ...settings, state: state.replaceAlbum(album) })
   }
 

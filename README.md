@@ -129,7 +129,7 @@ Archive moves a photo to Immich's archive at once. The photo leaves Immich's tim
 
 ## Years And Order
 
-Choose a year above the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album.
+Choose a year above the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album. The timeline opens newest first, and an album oldest first.
 
 - "Group by time" and "Delete the unpicked" keep to the year chosen. The second then needs a pick from that year.
 - "Delete the culled" takes every culled photo, whatever the year.
