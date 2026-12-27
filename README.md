@@ -172,7 +172,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
 - "All", "Unpicked", "Picked" and "Culled" choose which photos show.
-- "Group by month" puts a heading above each month's photos. It changes no group.
+- "Group by month" puts a heading above each month's photos, and is on to begin with. It changes no group.
 
 ## Deleting And Restoring
 

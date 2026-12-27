@@ -51,7 +51,7 @@ describe('AlbumGrid grouped by month', () => {
   })
 
   it('has no heading when not grouped by month', () => {
-    renderGrid(aCullState({ photos }), new GridArrangement())
+    renderGrid(aCullState({ photos }), byMonth.toggleByMonth())
 
     expect(getHeadings()).toEqual([])
   })

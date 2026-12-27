@@ -6,7 +6,7 @@ export function albumGridProps() {
   return {
     viewedId: null,
     returnPlace: null,
-    arrangement: new GridArrangement(),
+    arrangement: new GridArrangement('all', null, false),
     canDeleteUnpicked: true,
     onArrange: vi.fn(),
     onLeave: vi.fn(),

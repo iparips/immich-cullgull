@@ -6,7 +6,7 @@ export class GridArrangement {
     readonly filter: MarkFilter = 'all',
     /** The only year shown, or null for every year. */
     readonly year: number | null = null,
-    readonly isByMonth = false,
+    readonly isByMonth = true,
   ) {}
 
   setFilter(filter: MarkFilter): GridArrangement {

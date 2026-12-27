@@ -4,6 +4,10 @@ import { GridArrangement } from '../grid-arrangement'
 describe('GridArrangement', () => {
   const arrangement = new GridArrangement('picked', 2024, true)
 
+  it('groups every photo by month to begin with', () => {
+    expect(new GridArrangement()).toEqual(new GridArrangement('all', null, true))
+  })
+
   it('changes the filter alone with setFilter', () => {
     expect(arrangement.setFilter('all')).toEqual({ filter: 'all', year: 2024, isByMonth: true })
   })
