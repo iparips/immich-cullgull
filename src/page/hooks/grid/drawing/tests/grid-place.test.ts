@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { aGridListing } from '../../../../../testUtils/a-grid-listing'
 import { stubGridLayout } from '../../../../../testUtils/fake-layout'
 import { GridPlace } from '../grid-place'
 
@@ -22,7 +23,7 @@ describe('GridPlace', () => {
       const photoIds = Array.from({ length: 100 }, (_, index) => `${index}`)
       window.scrollTo(0, 100 + 10 * 314 + 20)
 
-      expect(GridPlace.measure(list, photoIds, '7')).toEqual(
+      expect(GridPlace.measure(list, aGridListing(photoIds), '7')).toEqual(
         new GridPlace(photoIds, '7', { index: 40, offset: -20 }),
       )
     })

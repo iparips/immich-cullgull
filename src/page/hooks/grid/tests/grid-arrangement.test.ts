@@ -2,14 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { GridArrangement } from '../grid-arrangement'
 
 describe('GridArrangement', () => {
-  const arrangement = new GridArrangement('picked', 2024)
+  const arrangement = new GridArrangement('picked', 2024, true)
 
   it('changes the filter alone with setFilter', () => {
-    expect(arrangement.setFilter('all')).toEqual({ filter: 'all', year: 2024 })
+    expect(arrangement.setFilter('all')).toEqual({ filter: 'all', year: 2024, isByMonth: true })
   })
 
   it('changes the year alone with setYear', () => {
-    expect(arrangement.setYear(null)).toEqual({ filter: 'picked', year: null })
+    expect(arrangement.setYear(null)).toEqual({ filter: 'picked', year: null, isByMonth: true })
+  })
+
+  it('changes the grouping alone with toggleByMonth', () => {
+    expect(arrangement.toggleByMonth()).toEqual({ filter: 'picked', year: 2024, isByMonth: false })
   })
 
   it.each([

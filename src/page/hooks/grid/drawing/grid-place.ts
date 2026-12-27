@@ -1,3 +1,4 @@
+import type { GridListing } from './grid-listing'
 import { GridScreen } from './grid-screen'
 
 interface HeldRow {
@@ -16,14 +17,10 @@ export class GridPlace {
     private readonly comparedIds: readonly string[] = [],
   ) {}
 
-  static measure(
-    list: HTMLElement,
-    photoIds: readonly string[],
-    focusedId: string | null,
-  ): GridPlace {
-    const screen = GridScreen.measure(list, photoIds.length)
+  static measure(list: HTMLElement, listing: GridListing, focusedId: string | null): GridPlace {
+    const screen = GridScreen.measure(list, listing)
     const index = screen.findFirstShown()
-    return new GridPlace(photoIds, focusedId, { index, offset: screen.getOffset(index) })
+    return new GridPlace(listing.photoIds, focusedId, { index, offset: screen.getOffset(index) })
   }
 
   setCompared(photoIds: readonly string[]): GridPlace {

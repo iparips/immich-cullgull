@@ -1,4 +1,5 @@
 import type { DrawnPhotos } from './drawn-photos'
+import type { GridListing } from './grid-listing'
 import type { GridPlace } from './grid-place'
 import { GridScreen } from './grid-screen'
 
@@ -14,17 +15,18 @@ export class GridScroller {
   constructor(private returnPlace: GridPlace | null = null) {}
 
   /** After a render or a resize: scrolls where needed, and returns what to draw there. */
-  settle(list: HTMLElement, photoIds: readonly string[], focusedId: string | null): DrawnPhotos {
-    const screen = GridScreen.measure(list, photoIds.length)
-    const distance = this.getDistance(screen, photoIds, focusedId)
+  settle(list: HTMLElement, listing: GridListing, focusedId: string | null): DrawnPhotos {
+    const screen = GridScreen.measure(list, listing)
+    const distance = this.getDistance(screen, listing.photoIds, focusedId)
     this.returnPlace = null
     if (Math.abs(distance) >= 1) window.scrollBy(0, distance)
-    return this.follow(list, photoIds, focusedId)
+    return this.follow(list, listing, focusedId)
   }
 
   /** After the user scrolls: moves nothing, and returns what to draw. */
-  follow(list: HTMLElement, photoIds: readonly string[], focusedId: string | null): DrawnPhotos {
-    const screen = GridScreen.measure(list, photoIds.length)
+  follow(list: HTMLElement, listing: GridListing, focusedId: string | null): DrawnPhotos {
+    const screen = GridScreen.measure(list, listing)
+    const { photoIds } = listing
     const focusedIndex = focusedId === null ? -1 : photoIds.indexOf(focusedId)
     const isFocusShown = focusedIndex >= 0 && screen.isWhollyShown(focusedIndex)
     const heldIndex = isFocusShown ? focusedIndex : screen.findFirstShown()
@@ -69,7 +71,8 @@ export class GridScroller {
     focusedId: string | null,
   ): number {
     if (focusedId === null) return 0
-    return screen.getScrollTo(screen.getOffset(photoIds.indexOf(focusedId)))
+    const index = photoIds.indexOf(focusedId)
+    return screen.getScrollTo(screen.getOffset(index), screen.rows.getHeadingHeight(index))
   }
 
   private getScrollToHeld(screen: GridScreen, photoIds: readonly string[]): number {

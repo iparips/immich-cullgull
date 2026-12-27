@@ -1,6 +1,7 @@
 import { type RefObject, useLayoutEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { DrawnPhotos } from './drawn-photos'
+import type { GridListing } from './grid-listing'
 import type { GridPlace } from './grid-place'
 import { GridScreen } from './grid-screen'
 import { GridScroller } from './grid-scroller'
@@ -10,7 +11,7 @@ type ScrollerAction = 'settle' | 'follow'
 /** Which photos to draw, kept up to date as the page scrolls, resizes and renders. */
 export function useDrawnPhotos(
   listRef: RefObject<HTMLUListElement | null>,
-  photoIds: readonly string[],
+  listing: GridListing,
   focusedId: string | null,
   /** Used once, for where the grid first shows. */
   returnPlace: GridPlace | null,
@@ -20,9 +21,9 @@ export function useDrawnPhotos(
 
   useEveryChange(listRef, (list, action) => {
     // The page only scrolls as far as it reaches, so new rows are drawn before settling.
-    const screen = GridScreen.measure(list, photoIds.length)
+    const screen = GridScreen.measure(list, listing)
     const next = screen.rows.equals(drawn.rows)
-      ? scroller[action](list, photoIds, focusedId)
+      ? scroller[action](list, listing, focusedId)
       : screen.findDrawn()
     if (!next.equals(drawn)) setDrawn(next)
   })

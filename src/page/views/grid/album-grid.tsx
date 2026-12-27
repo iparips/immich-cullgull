@@ -18,8 +18,7 @@ export function AlbumGrid(props: AlbumGridProps) {
         key={`${session.state.album.order} ${arrangement.year}`}
         listRef={grid.list.listRef}
         session={session}
-        listed={grid.listed}
-        photoIds={grid.photoIds}
+        listing={grid.listing}
         selectedIds={grid.selection.selectedIds}
         focusedId={grid.list.focusedId}
         returnPlace={grid.returnPlace}

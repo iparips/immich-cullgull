@@ -35,6 +35,22 @@ describe('DrawnPhotos', () => {
     expect(drawn.heightBelow).toBe(0)
   })
 
+  describe('when the photos are in months', () => {
+    // Four rows in each of three months, whose last row holds 1 photo. A month is 58 + 4 * 314 high.
+    const monthly = new GridRows(39, 4, [0, 13, 26])
+
+    it('leaves the space above a heading, and draws to the end of a short row', () => {
+      const drawn = DrawnPhotos.build(monthly, 1314 + 700, 1314 + 600)
+
+      expect(getRange(drawn)).toEqual({ start: 13, end: 26 })
+      expect(drawn.heightAbove).toBe(1314)
+    })
+
+    it('leaves the height of the headings below as well', () => {
+      expect(DrawnPhotos.build(monthly, 0, 0).heightBelow).toBe(2 * 1314 + 314)
+    })
+  })
+
   describe('equals', () => {
     const drawn = DrawnPhotos.build(rows, 3140, 3908)
 

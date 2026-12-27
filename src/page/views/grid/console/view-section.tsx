@@ -27,6 +27,12 @@ export function ViewSection({ session, arrangement, onArrange, grid }: ViewSecti
         current={arrangement.filter}
         onChoose={(filter) => onArrange(arrangement.setFilter(filter))}
       />
+      <button
+        aria-pressed={arrangement.isByMonth}
+        onClick={() => onArrange(arrangement.toggleByMonth())}
+      >
+        Group by month
+      </button>
       <div className="auto-group">
         <button onClick={() => grid.actions.groupByTime()}>Auto group (A)</button>
         <span>photos taken within</span>

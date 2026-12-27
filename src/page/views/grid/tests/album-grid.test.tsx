@@ -6,6 +6,7 @@ import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
+import { stubGridLayout } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 
@@ -96,16 +97,14 @@ describe('AlbumGrid', () => {
     })
 
     it('moves a whole row with the up and down arrows', () => {
+      const removeLayout = stubGridLayout(2)
       renderGrid(aCullSession())
-      const cells = screen.getAllByRole('listitem')
-      cells.forEach((cell, index) =>
-        Object.defineProperty(cell, 'offsetTop', { value: index < 2 ? 0 : 200 }),
-      )
 
       press('ArrowDown')
       expect(getFocusedId()).toBe('c')
       press('ArrowUp')
       expect(getFocusedId()).toBe('a')
+      removeLayout()
     })
 
     it('starts at the current group', () => {
