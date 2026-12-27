@@ -12,12 +12,13 @@ The React app, in src/page/. main.tsx renders App into index.html, and is the on
 In src/page/hooks/, one per file:
 
 ```typescript
-// use-cull-session.ts: one open album, its state and every change to it
+// ../session/cull-session.ts: one open album, its state and every change to it
 interface CullSession {
   state: CullState
   otherAlbumNames: OtherAlbumNames | null // null while still being read
   hasUnsavedPicks: boolean
   isTrashOn: boolean
+  isTrashing: boolean // while true, every change is ignored
   fullSizePixelBudget: number
   message: string | null
   setPicked(photoId: string, isPicked: boolean): Promise<void>
@@ -26,6 +27,7 @@ interface CullSession {
   trashRestOfGroup(): Promise<void>
   trashSelection(photoIds: string[]): Promise<void>
 }
+// use-cull-session.ts
 function useCullSession(api: PageApi, albumId: string): CullSession | null {} // null while loading
 
 // use-full-size-photos.ts: a FullSizeLoader for as long as the group is open
@@ -43,6 +45,24 @@ function useViewport(area: RefObject<HTMLElement | null>, photos: readonly Photo
 type Shortcuts = Record<string, () => void> // such as 'p' or 'Shift+D'
 function useShortcuts(shortcuts: Shortcuts): void {}
 ```
+
+### Behind The Session
+
+useCullSession opens the session through these classes in src/page/session/, one per file:
+
+- CullSessionFactory wires the others, and passes on a new CullSession after every change.
+- CullSessionRepository holds the session's contents. The others change them only through it.
+- SessionOpener reads the album, then the other album names.
+- PickSaver saves picks one at a time, so picking then unpicking a photo reaches Immich in that order.
+- GroupMover moves on from a group. SessionTrasher trashes, and TrashReport words what happened.
+
+An album that cannot be read gives a session with no photos and a message saying why.
+
+### Behind The Grid
+
+- useAlbumGrid turns keys and clicks into GridActions. AlbumGrid handles clicks for every AlbumCell, so an album of thousands redraws only the cells that changed.
+- usePhotoFocus holds which photo the keyboard acts on, in both views.
+- useShortcuts ignores a held key's repeats, except for arrows and zoom, so holding Shift+D cannot delete twice.
 
 ## Components
 

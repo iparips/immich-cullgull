@@ -1,0 +1,172 @@
+:root {
+  color-scheme: dark;
+  --background: #16181b;
+  --surface: #22262b;
+  --text: #e8eaed;
+  --muted: #a3abb5;
+  --accent: #7db4ff;
+  --picked: #5fd08a;
+  --warning: #ffb74d;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--picked);
+  color: var(--picked);
+}
+
+a {
+  color: var(--accent);
+}
+
+[role='alert'] {
+  margin: 0 16px 8px;
+  border-left: 3px solid var(--warning);
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.picker {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.picker button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 10px 14px;
+}
+
+.count {
+  color: var(--muted);
+}
+
+.album header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.album h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.toolbar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--background);
+}
+
+.toolbar input {
+  width: 70px;
+  margin-left: 6px;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  padding: 8px 16px 32px;
+}
+
+.cell {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 6px;
+  background: var(--surface);
+  scroll-margin: 64px 0 16px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 250px;
+}
+
+.cell img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+}
+
+.cell.in-group {
+  background: #2a3644;
+}
+
+.cell[aria-selected='true'] {
+  background: #3a4f68;
+}
+
+.cell[aria-current='true'] {
+  border-color: var(--accent);
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.marks button {
+  padding: 2px 8px;
+}
+
+.file-name,
+.other-albums {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.other-albums {
+  color: var(--warning);
+}

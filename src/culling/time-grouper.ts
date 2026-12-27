@@ -1,6 +1,8 @@
 import type { Photo } from '../wire/models/photo'
 import { PhotoGroup } from './photo-group'
 
+export const DEFAULT_GAP_SECONDS = 10
+
 const MS_PER_SECOND = 1000
 
 export class TimeGrouper {

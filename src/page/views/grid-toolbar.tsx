@@ -1,0 +1,42 @@
+import type { CullState } from '../../culling'
+
+interface GridToolbarProps {
+  state: CullState
+  selectedCount: number
+  gapText: string
+  onGapChange: (gapText: string) => void
+  onGroupByTime: () => void
+  onGroupSelected: () => void
+}
+
+function describeGroups({ groups, currentIndex }: CullState): string {
+  if (groups.length === 0) return 'No groups yet'
+  if (currentIndex === null) return `${groups.length} groups, none selected`
+  const photoCount = groups[currentIndex].photoIds.length
+  return `Group ${currentIndex + 1} of ${groups.length} selected, ${photoCount} photos`
+}
+
+export function GridToolbar(props: GridToolbarProps) {
+  const { photos, pickedIds } = props.state.album
+  return (
+    <div className="toolbar">
+      <span>
+        {photos.length} photos, {pickedIds.size} picked
+      </span>
+      <label>
+        Gap in seconds
+        <input
+          type="number"
+          min={1}
+          value={props.gapText}
+          onChange={(event) => props.onGapChange(event.target.value)}
+        />
+      </label>
+      <button onClick={props.onGroupByTime}>Group by time (A)</button>
+      <button onClick={props.onGroupSelected} disabled={props.selectedCount < 2}>
+        Group the {props.selectedCount} selected (G)
+      </button>
+      <span>{describeGroups(props.state)}</span>
+    </div>
+  )
+}

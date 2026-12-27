@@ -23,6 +23,8 @@ names cannot be read
   keeps them null and says so
 picking
   shows the pick at once, and has unsaved picks until it is saved
+a pick is undone before it is saved
+  sends one after the other
 saving a pick fails
   undoes it and says so
 moving on
@@ -34,6 +36,10 @@ trashing the rest of a group
   moves on and drops them from the album when all moved
 trashing keeps some photos
   stays on the group, reloads the album, and gives both counts and the names kept
+the server refuses
+  says why and reloads the album
+any change while trashing
+  is ignored
 trashing a selection
   sends every pick in the album as keepers
 ```
@@ -93,6 +99,10 @@ a listed key
   calls its action
 Shift with a listed key
   calls the Shift action only
-a key typed in a text field, or held with Cmd or Ctrl
+a key typed in a text field, or held with Cmd, Ctrl or Alt
   calls nothing
+a held key's repeats
+  call nothing, except for arrows and zoom
+Enter or Space on a button
+  is left to the button
 ```
