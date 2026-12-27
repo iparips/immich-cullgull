@@ -1,5 +1,6 @@
 import type { CullState } from '../../../culling'
 import { MoveActionFactory } from '../../hooks/move-actions/move-action-factory'
+import type { GridOpener } from '../../hooks/grid/grid-opener'
 import type { MoveAction } from '../../hooks/move-actions/move-action'
 import { ActSection } from '../sections/act-section'
 import { UndoSection } from '../sections/undo-section'
@@ -11,8 +12,7 @@ interface GridToolbarProps extends ListControlsProps {
   gapText: string
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
-  onCompareGroup: () => void
-  onView: () => void
+  opener: GridOpener
   isUnpickedOnly: boolean
   onToggleUnpicked: () => void
   onGroupSelected: () => void
@@ -44,6 +44,7 @@ function buildMoveActions(props: GridToolbarProps): MoveAction[] {
 }
 
 export function GridToolbar(props: GridToolbarProps) {
+  const { opener } = props
   const selectedCount = props.selectedIds.size
   const { state } = props.session
   const { photos, pickedIds } = state.album
@@ -67,20 +68,19 @@ export function GridToolbar(props: GridToolbarProps) {
           onChange={(event) => props.onGapChange(event.target.value)}
         />
       </label>
-      <button onClick={props.onView} disabled={photos.length === 0}>
-        {selectedCount > 1 ? `Compare the ${selectedCount} selected (F)` : 'View (F)'}
+      <button onClick={() => opener.viewPhotos()} disabled={photos.length === 0}>
+        {selectedCount > 1 ? `Compare the ${selectedCount} selected` : 'Open'}
+        {!opener.isEnterForGroup && ' (Enter)'}
       </button>
       <button onClick={props.onGroupByTime}>Group by time (A)</button>
       <button onClick={props.onGroupSelected} disabled={selectedCount < 2}>
         Group the {selectedCount} selected (G)
       </button>
       <span>{describeGroups(state)}</span>
-      {state.groups.length > 0 && (
-        <button onClick={props.onCompareGroup}>
-          Compare group {(state.currentIndex ?? 0) + 1}
-          {selectedCount === 0 && ' (Enter)'}
-        </button>
-      )}
+      <button onClick={() => opener.compareGroup()} disabled={opener.groupIndex === null}>
+        Compare group{opener.groupIndex !== null && ` ${opener.groupIndex + 1}`}
+        {opener.isEnterForGroup && ' (Enter)'}
+      </button>
       <button onClick={props.onToggleUnpicked}>
         {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>

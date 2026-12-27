@@ -2,6 +2,7 @@ import { DEFAULT_GAP_SECONDS } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
+import type { GridOpener } from './grid-opener'
 
 interface PhotoSelection {
   selectedIds: ReadonlySet<string>
@@ -10,15 +11,10 @@ interface PhotoSelection {
   clear(): void
 }
 
-interface Grouping {
+interface Arranging {
   gapText: string
   /** Null to group the photos of every year. */
   year: number | null
-}
-
-export interface ScreenOpeners {
-  onCompare: (groupIds: readonly string[]) => void
-  onView: (photoIds: readonly string[]) => void
   onToggleUnpicked: () => void
 }
 
@@ -27,35 +23,20 @@ export class GridActions {
   constructor(
     private readonly session: CullSession,
     private readonly selection: PhotoSelection,
-    private readonly grouping: Grouping,
-    private readonly screens: ScreenOpeners,
+    private readonly opener: GridOpener,
+    private readonly arranging: Arranging,
   ) {}
 
   groupByTime(): void {
-    const gapSeconds = Number(this.grouping.gapText)
+    const gapSeconds = Number(this.arranging.gapText)
     this.session.update((state) =>
-      state.groupByTime(gapSeconds > 0 ? gapSeconds : DEFAULT_GAP_SECONDS, this.grouping.year),
+      state.groupByTime(gapSeconds > 0 ? gapSeconds : DEFAULT_GAP_SECONDS, this.arranging.year),
     )
   }
 
   groupSelected(): void {
     this.session.update((state) => state.groupByHand([...this.selection.selectedIds]))
     this.selection.clear()
-  }
-
-  /** Shows the selected photos, or the focused one when none is selected. */
-  view(focusedId: string | null): void {
-    const selectedIds = [...this.selection.selectedIds]
-    if (selectedIds.length > 0) this.screens.onView(selectedIds)
-    else if (focusedId !== null) this.screens.onView([focusedId])
-  }
-
-  /** Opens the current group, or else the first. */
-  compareGroup(): void {
-    const group = this.session.state.selectAnyGroup().getCurrentGroup()
-    if (group === null || this.session.isMoving) return
-    this.session.update((state) => state.selectAnyGroup())
-    this.screens.onCompare(group.photoIds)
   }
 
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
@@ -68,18 +49,23 @@ export class GridActions {
 
   /** Opens that photo alone, whatever is selected. Its two clicks leave the selection as it was. */
   handleDoubleClick(photoId: string, action: string | undefined): void {
-    if (action === undefined) this.screens.onView([photoId])
+    if (action === undefined) this.opener.viewAlone(photoId)
   }
 
   buildShortcuts(focusedId: string | null): readonly Shortcut[] {
+    const select = (photoId: string) =>
+      new Shortcut('Select', { ' ': () => this.selection.toggle(photoId) })
     return [
       ...(focusedId === null ? [] : this.buildPhotoShortcuts(focusedId)),
-      new Shortcut('Compare the selected, or else a group', {
-        Enter: () => this.openSelectionOrGroup(),
+      new Shortcut('Open the selected photos, or else the selected group or the next one', {
+        Enter: () => this.opener.openWithEnter(),
       }),
+      ...(focusedId === null ? [] : [select(focusedId)]),
       new Shortcut('Group the selected', { g: () => this.groupSelected() }),
       new Shortcut('Group by time', { a: () => this.groupByTime() }),
-      new Shortcut('Show only the unpicked, or all', { r: () => this.screens.onToggleUnpicked() }),
+      new Shortcut('Show only the unpicked, or all', {
+        r: () => this.arranging.onToggleUnpicked(),
+      }),
       new Shortcut('Clear the selection', { Escape: () => this.selection.clear() }),
     ]
   }
@@ -93,10 +79,6 @@ export class GridActions {
         cull: 'Cull the photo, or all when several are selected',
         takeOff: 'Take the cull off, from one or all selected',
       }),
-      new Shortcut('Select', { ' ': () => this.selection.toggle(focusedId) }),
-      new Shortcut('View the selected photo, or compare several', {
-        f: () => this.view(focusedId),
-      }),
     ]
   }
 
@@ -104,11 +86,6 @@ export class GridActions {
   private getSelectedOrFocused(focusedId: string): string[] {
     const { selectedIds } = this.selection
     return selectedIds.size > 1 ? [...selectedIds] : [focusedId]
-  }
-
-  private openSelectionOrGroup(): void {
-    if (this.selection.selectedIds.size > 0) this.view(null)
-    else this.compareGroup()
   }
 
   private selectGroupOf(photoId: string): void {

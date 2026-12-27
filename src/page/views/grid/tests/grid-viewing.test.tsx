@@ -3,6 +3,9 @@ import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
+import { aPhoto } from '../../../../testUtils/a-photo'
+import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
+import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
@@ -45,50 +48,108 @@ describe('AlbumGrid', () => {
     expect(screen.getByRole('dialog').textContent).toContain('Clear the selection')
   })
 
-  describe('viewing', () => {
-    it.each([
-      ['F', () => press('f')],
-      ['its button', () => fireEvent.click(screen.getByText('View (F)'))],
-    ])('opens the focused photo with %s when none is selected', (_, actFn) => {
+  describe('Enter', () => {
+    const groups = [aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['c', 'd'] })]
+    const renderGroups = (currentIndex: number | null, fields: Partial<CullSession> = {}) => {
+      const photos = ['a', 'b', 'x', 'c', 'd'].map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
+      const state = aCullState({ photos, groups, currentIndex })
+      render(buildGrid({ session: aCullSession({ state, ...fields }) }))
+    }
+
+    it('opens one selected photo alone, though it is in the selected group', () => {
+      renderGroups(0)
+
+      select('a')
+      press('Enter')
+
+      expect(onView.mock.calls).toEqual([[['a']]])
+      expect(onCompare).not.toHaveBeenCalled()
+    })
+
+    it('opens the selected group when no photo is selected', () => {
+      renderGroups(0)
+
+      press('ArrowRight')
+      press('ArrowRight')
+      press('Enter')
+
+      expect(onCompare.mock.calls).toEqual([[['a', 'b']]])
+    })
+
+    it('opens the group after the focused photo when no group is selected', () => {
+      renderGroups(null)
+
+      press('ArrowRight')
+      press('ArrowRight')
+      press('Enter')
+
+      expect(onCompare.mock.calls).toEqual([[['c', 'd']]])
+    })
+
+    it('opens the focused photo when there are no groups', () => {
       render(buildGrid())
 
       press('ArrowRight')
-      actFn()
+      press('Enter')
 
       expect(onView.mock.calls).toEqual([[['b']]])
     })
 
-    it('opens the selected photo, though another has the focus', () => {
-      render(buildGrid())
+    it.each([
+      [['a'], 'Open (Enter)', 'Compare group 2'],
+      [['a', 'c'], 'Compare the 2 selected (Enter)', 'Compare group 2'],
+      [[], 'Open', 'Compare group 2 (Enter)'],
+    ])('is named, with %j selected, on what it opens', (selected, openLabel, groupLabel) => {
+      renderGroups(1)
 
-      select('a')
-      press('ArrowRight')
-      press('f')
+      selected.forEach(select)
 
-      expect(onView.mock.calls).toEqual([[['a']]])
+      expect(screen.getByText(openLabel)).toBeTruthy()
+      expect(screen.getByText(groupLabel)).toBeTruthy()
     })
 
-    it('opens the selected photo with Enter, and the group only from its button', () => {
-      const state = aCullState({ groups: [aGroup(), aGroup()], currentIndex: 1 })
-      render(buildGrid({ session: aCullSession({ state }) }))
-
-      select('c')
+    it('tells onLeave where the grid is before a view opens', () => {
+      const onLeave = vi.fn()
+      const { rerender } = render(buildGrid({ onLeave }))
       press('Enter')
-      expect(onView.mock.calls).toEqual([[['c']]])
-      expect(onCompare).not.toHaveBeenCalled()
+      const state = aCullState({ groups: [aGroup()], currentIndex: 0 })
+      rerender(buildGrid({ onLeave, session: aCullSession({ state }) }))
+      press('Enter')
 
-      fireEvent.click(screen.getByText('Compare group 2'))
-      expect(onCompare).toHaveBeenCalledOnce()
+      const place = new GridPlace(['a', 'b', 'c'], 'a', { index: 0, offset: 0 })
+      expect(onLeave.mock.calls).toEqual([[place], [place]])
+      const [firstLeave, secondLeave] = onLeave.mock.invocationCallOrder
+      expect(firstLeave).toBeLessThan(onView.mock.invocationCallOrder[0])
+      expect(secondLeave).toBeLessThan(onCompare.mock.invocationCallOrder[0])
     })
+  })
 
-    it('offers no group to compare when there are none', () => {
+  it('does nothing with F', () => {
+    render(buildGrid())
+
+    press('f')
+
+    expect(onView).not.toHaveBeenCalled()
+  })
+
+  describe('viewing', () => {
+    it('opens the focused photo from its button when none is selected', () => {
       render(buildGrid())
 
-      expect(screen.queryByText(/^Compare group/)).toBeNull()
+      press('ArrowRight')
+      fireEvent.click(screen.getByText('Open (Enter)'))
+
+      expect(onView.mock.calls).toEqual([[['b']]])
+    })
+
+    it('has no group to compare when there are none', () => {
+      render(buildGrid())
+
+      expect(screen.getByText<HTMLButtonElement>('Compare group').disabled).toBe(true)
     })
 
     it.each([
-      ['its button', () => fireEvent.click(screen.getByText('Compare the 2 selected (F)'))],
+      ['its button', () => fireEvent.click(screen.getByText('Compare the 2 selected (Enter)'))],
       ['Enter', () => press('Enter')],
     ])('opens every selected photo with %s, making no group', (_, actFn) => {
       render(buildGrid())
@@ -121,10 +182,10 @@ describe('AlbumGrid', () => {
     it('opens nothing when the album is empty', () => {
       render(buildGrid({ session: aCullSession({ state: aCullState({ photos: [] }) }) }))
 
-      press('f')
+      press('Enter')
 
       expect(onView).not.toHaveBeenCalled()
-      expect(screen.getByText<HTMLButtonElement>('View (F)').disabled).toBe(true)
+      expect(screen.getByText<HTMLButtonElement>('Open (Enter)').disabled).toBe(true)
     })
   })
 
@@ -147,7 +208,7 @@ describe('AlbumGrid', () => {
       select('b')
 
       rerender(buildGrid({ isUnpickedOnly: true }))
-      press('f')
+      press('Enter')
 
       expect(onView.mock.calls).toEqual([[['a']]])
     })

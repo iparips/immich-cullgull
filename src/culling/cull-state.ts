@@ -92,9 +92,19 @@ export class CullState {
     return index < 0 ? null : index
   }
 
-  /** Selects the first group when none is selected. */
-  selectAnyGroup(): CullState {
-    return this.buildSelecting(this.groups, this.currentIndex ?? 0)
+  /** The selected group, else the one at or after the photo, else the first. Null with no groups. */
+  findGroupToOpen(photoId: string | null): number | null {
+    if (this.currentIndex !== null || this.groups.length === 0) return this.currentIndex
+    if (photoId === null) return 0
+    return this.findGroupIndex(photoId) ?? this.findGroupStartingAfter(photoId) ?? 0
+  }
+
+  private findGroupStartingAfter(photoId: string): number | null {
+    const { photos } = this.album
+    const indexes = new Map(this.groups.map(({ photoIds }, index) => [photoIds[0], index]))
+    const photoIndex = photos.findIndex(({ id }) => id === photoId)
+    const start = photos.find(({ id }, index) => index > photoIndex && indexes.has(id))
+    return start ? (indexes.get(start.id) ?? null) : null
   }
 
   private buildSelecting(groups: readonly PhotoGroup[], index: number): CullState {

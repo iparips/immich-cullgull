@@ -179,12 +179,37 @@ describe('CullState', () => {
     expect(['x', 'c'].map((id) => state.findGroupIndex(id))).toEqual([1, null])
   })
 
-  it.each([
-    ['keeps the current group', [aGroup(), aGroup()], 1, 1],
-    ['selects the first group when none is current', [aGroup(), aGroup()], null, 0],
-    ['selects none when there are no groups', [], null, null],
-  ])('%s on selectAnyGroup', (_, groups, currentIndex, expected) => {
-    expect(aState(groups, currentIndex).selectAnyGroup().currentIndex).toBe(expected)
+  describe('findGroupToOpen', () => {
+    const groups = [['b'], ['x', 'z'], ['y']].map((photoIds) => aGroup({ photoIds }))
+    const wide = new CullAlbum(
+      ['a', 'b', 'c', 'x', 'y', 'z'].map((id) => aPhoto({ id })),
+      PhotoMarks.build(),
+      new Set(),
+    )
+    const findIndex = (photoId: string | null, currentIndex: number | null = null) =>
+      new CullState(wide, groups, currentIndex).findGroupToOpen(photoId)
+
+    it('finds the selected group, though the photo is in another', () => {
+      expect(findIndex('b', 1)).toBe(1)
+    })
+
+    it.each([
+      ['the group that holds the photo, though one starts after it', 'z', 1],
+      ['the first group that starts after the photo', 'c', 1],
+      ['the first group when there is no photo', null, 0],
+    ])('finds %s when none is selected', (_, photoId, expected) => {
+      expect(findIndex(photoId)).toBe(expected)
+    })
+
+    it('finds the first group when none starts after the photo', () => {
+      const early = new CullState(wide, groups.slice(0, 1), null)
+
+      expect(early.findGroupToOpen('c')).toBe(0)
+    })
+
+    it('finds null when there are no groups', () => {
+      expect(new CullState(wide, [], null).findGroupToOpen('a')).toBeNull()
+    })
   })
 
   it('returns null from getCurrentGroup when none is selected', () => {
