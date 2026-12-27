@@ -26,7 +26,7 @@ export class PhotoMover {
     const archived = await this.photoArchiver.archive(albumId, archiveIds)
     const trashed =
       archived.failure === null
-        ? await this.photoTrasher.trash(albumId, trashIds)
+        ? await this.trashAfterArchiving(albumId, trashIds)
         : new MovedPhotos([], archived.failure)
     const keptIds = PhotoMover.findKept(
       [...request.trashIds, ...request.archiveIds],
@@ -41,6 +41,15 @@ export class PhotoMover {
     const { movedIds, failure } = await this.photoArchiver.archive(albumId, photoIds)
     const keptIds = PhotoMover.findKept(photoIds, movedIds)
     return { trashedIds: [], archivedIds: movedIds, keptIds, failure }
+  }
+
+  /** Never throws, since the page could not undo an archive it was not told about. */
+  private async trashAfterArchiving(albumId: string, photoIds: string[]): Promise<MovedPhotos> {
+    try {
+      return await this.photoTrasher.trash(albumId, photoIds)
+    } catch (error) {
+      return new MovedPhotos([], (error as Error).message)
+    }
   }
 
   /** The photos asked for on which the page and Immich still agree. */

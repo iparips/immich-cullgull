@@ -172,7 +172,12 @@ describe('SessionPhotoMover', () => {
 
     it('stays without the archived photo, and offers to undo it, when trashing failed', async () => {
       await openGroups({ culledIds: ['a'], toArchiveIds: ['c'] })
-      fake.applyMarks.mockResolvedValue({ ...nothingMoved, archivedIds: ['c'], keptIds: ['a'] })
+      fake.applyMarks.mockResolvedValue({
+        ...nothingMoved,
+        archivedIds: ['c'],
+        keptIds: ['a'],
+        failure: 'Immich said no',
+      })
       fake.readAlbum.mockResolvedValue({
         ...contents,
         photos: photos.filter(({ id }) => id !== 'c'),
@@ -183,6 +188,9 @@ describe('SessionPhotoMover', () => {
       expect(fake.readAlbum).toHaveBeenCalledTimes(2)
       expect(session.state.getCurrentGroup()?.photoIds).toEqual(['a', 'b'])
       expect(session.lastMove).toEqual(new LastMove([], ['c'], [], ['c']))
+      expect(session.message).toBe(
+        '1 photo archived. 1 photo still in the album: a.jpg. Immich said no',
+      )
     })
 
     it('sends nothing for a group with no marks', async () => {

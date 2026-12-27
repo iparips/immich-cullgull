@@ -92,7 +92,6 @@ describe('CullSessionFactory', () => {
     })
 
     it('sends both lists, and says how many of each came back, after an archive and a delete', async () => {
-      const move = { ...session.lastMove, archivedIds: ['b'], toArchiveIds: ['b'] }
       fake.applyMarks.mockResolvedValue({
         trashedIds: ['a'],
         archivedIds: ['b'],
@@ -104,7 +103,12 @@ describe('CullSessionFactory', () => {
 
       await session.undo()
 
-      expect(fake.undo).toHaveBeenCalledWith(move)
+      expect(fake.undo).toHaveBeenCalledWith({
+        trashedIds: ['a'],
+        archivedIds: ['b'],
+        culledIds: [],
+        toArchiveIds: ['b'],
+      })
       expect(session.message).toBe(
         "1 photo restored from Immich's trash. 1 photo taken out of the archive.",
       )

@@ -14,7 +14,7 @@ const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 const photos = ids.map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
 const press = (key: string, shiftKey = false) => fireEvent.keyDown(document.body, { key, shiftKey })
 const getShownNames = () => screen.queryAllByRole('img').map((image) => image.getAttribute('alt'))
-const getDeleteButton = () => screen.getByTitle<HTMLButtonElement>('Shift+D')
+const getFinishButton = () => screen.getByTitle<HTMLButtonElement>('Shift+D')
 const getUpdatedGroup = (session: CullSession) =>
   vi.mocked(session.update).mock.lastCall?.[0](session.state).getCurrentGroup()
 
@@ -188,8 +188,8 @@ describe('CompareView', () => {
       })
       const session = renderGroup(nine, [], { state })
 
-      expect(getDeleteButton().textContent).toBe('Delete the rest (8, 3 culled)')
-      fireEvent.click(getDeleteButton())
+      expect(getFinishButton().textContent).toBe('Delete the rest (8, 3 culled)')
+      fireEvent.click(getFinishButton())
       expect(session.finishGroup).toHaveBeenCalledOnce()
     })
 
@@ -229,7 +229,7 @@ describe('CompareView', () => {
       press('D', true)
 
       expect(session.finishGroup).not.toHaveBeenCalled()
-      expect(getDeleteButton().disabled).toBe(true)
+      expect(getFinishButton().disabled).toBe(true)
       expect(document.querySelector('.blocker')?.textContent).toBe(reason)
     })
   })

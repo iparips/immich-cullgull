@@ -20,7 +20,7 @@ describe('PhotoTrasher', () => {
       immich.isTrashOn.mockResolvedValue(false)
 
       await expect(photoTrasher.trash('album-1', ['a'])).rejects.toEqual(
-        new MoveRefusal("Nothing was moved: Immich's trash is turned off."),
+        new MoveRefusal("Immich's trash is turned off, so nothing was deleted."),
       )
       expect(immich.trash).not.toHaveBeenCalled()
     })

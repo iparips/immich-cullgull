@@ -180,6 +180,18 @@ describe('PhotoMover', () => {
         })
       })
 
+      it('reports the archived when the trash cannot be checked again after archiving', async () => {
+        immich.isTrashOn.mockResolvedValueOnce(true).mockRejectedValueOnce(new Error('No answer'))
+
+        expect(await photoMover.applyMarks('album-1', request)).toEqual({
+          trashedIds: [],
+          archivedIds: ['b'],
+          keptIds: ['a'],
+          failure: 'No answer',
+        })
+        expect(immich.trash).not.toHaveBeenCalled()
+      })
+
       it('reports the archived and the kept when trashing fails after archiving', async () => {
         immich.trash.mockRejectedValue(new Error('Immich said no'))
         immich.readPhotos.mockResolvedValue([aPhoto({ id: 'a' })])

@@ -5,7 +5,41 @@ updated: 2026-12-27
 
 # Design Decisions
 
-No decision is open. D1 to D6 are in [the requirements decisions](../1-requirements/decisions/1-index.md).
+One decision is open, D7. D1 to D6 are in [the requirements decisions](../1-requirements/decisions/1-index.md).
+
+## D7: Should the exact photo count leave the unpushed commits before they go public? [open, blocking]
+
+Blocks pushing the branch album-culling-page and opening its pull request.
+
+### Problem
+
+Commit 4395482 added the spec 2026-12-27f-scrolling-long-grids. Its 1-requirements.md, line 12, and 2-decisions.md, line 14, give an exact number of photos. Line 21 of the first says Immich returned a timeline of that size, so it looks like the size of the user's own library. The commit is on this Mac alone, and the GitHub repo is public.
+
+Scenario: a stranger opens the repo on GitHub after the branch is pushed.
+
+### Option 1: Blur The Number, And Rewrite The Unpushed Commits
+
+The stranger sees "tens of thousands of photos", in the files and in the history.
+
+Pros
+- The exact number is never published.
+
+Cons
+- Commit 4395482 and those after it get new IDs, so review notes that name them need updating.
+
+### Option 2: Push As It Is
+
+The stranger sees the exact number.
+
+Pros
+- Nothing changes, and the measurement stays exact.
+
+Cons
+- It cannot be fully taken back once it is public.
+
+### Recommendation
+
+Option 1: the rewrite is small now, and impossible to do cleanly after a push.
 
 ## Assumptions
 
