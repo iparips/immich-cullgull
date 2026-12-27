@@ -43,12 +43,12 @@ When  the user presses Escape
 Then  the grid shows at once, with that photo highlighted and in view
 ```
 
-### A selection survives scrolling away
+### Resizing keeps the photo in view
 
 ```gherkin
-Given a long range of photos is selected with Shift and a click
-When  the user scrolls far from it, then back
-Then  every photo in the range still shows as selected
+Given a photo far down the timeline is clicked
+When  the user makes the window half as wide
+Then  that photo is still highlighted and in view
 ```
 
 ### Cells line up

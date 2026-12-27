@@ -25,7 +25,7 @@ Fixed: labels and buttons are never cut, and the file name keeps to one line.
 
 use-photo-selection.test.ts asserts whole ranges already.
 
-Fixed: the check now covers scrolling away and back, which needs a browser.
+Fixed: the check covered scrolling away and back instead. The design has a unit test for that too, so the check is gone.
 
 ### Req-4: Three checks asserted two things [fixed]
 
