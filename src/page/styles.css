@@ -183,13 +183,12 @@ a {
 }
 
 .console .control-section + .control-section {
-  margin-top: 16px;
+  margin-top: 28px;
 }
 
 .console .control-section[data-kind='Act'] {
   border-top: 1px solid #454c55;
-  border-left: 0;
-  padding: 16px 0 0;
+  padding-top: 12px;
 }
 
 .console .control-section[data-kind='Plan'] button,
@@ -230,7 +229,7 @@ a {
   bottom: 0;
   margin-top: auto;
   border-top: 1px solid #454c55;
-  padding: 12px 0;
+  padding: 16px 0 12px;
   background: var(--background);
 }
 
@@ -415,8 +414,13 @@ a {
   font-weight: 600;
 }
 
-/* Planning comes first, so a line shows that acting is the next step. */
-.control-section[data-kind='Act'] {
+/* Its own line, so its width must not widen the section beyond its buttons. */
+.toolbar .control-section h2 {
+  contain: inline-size;
+}
+
+/* A line parts each section from what comes before it. */
+.toolbar .control-section {
   border-left: 1px solid #454c55;
   padding-left: 12px;
 }
