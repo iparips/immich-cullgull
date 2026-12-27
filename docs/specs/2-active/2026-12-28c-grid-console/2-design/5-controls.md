@@ -25,9 +25,9 @@ From the top:
 
 1. Counts of photos, picks and groups.
 2. "View", or "Compare the 3 selected", then "Compare group 2", then "Shortcuts (?)".
-3. Arrange: year, order, a row of "All", "Unpicked (R)" and "Picked", "Group by month", the auto group line, "Group the 3 selected (G)".
+3. View: year, order, a row of "All", "Unpicked (R)" and "Picked", "Group by month", the auto group line, "Group the 3 selected (G)".
 4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
-5. Carry out: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
+5. Act: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
 6. Undo: "Undo delete (5)".
 7. The session's message, stuck to the foot of the console.
 
@@ -42,11 +42,11 @@ From the top:
 ControlSection (new) draws every section in every view: a heading with the kind's name, then its buttons.
 
 - Plan: outlined buttons, as all are today.
-- Carry out: filled with the accent colour, and those that delete with the warning colour.
-- A line parts Carry out from Plan, above it in the console and before it in a menu, so that it reads as the next step.
+- Act: filled with the accent colour, and those that delete with the warning colour.
+- A line parts Act from Plan, above it in the console and before it in a menu, so that it reads as the next step.
 - A disabled button keeps its place. It drops the number from its label when that is zero: "Delete the culled".
 
-Each Carry out button has the reason it is disabled as its title. One line under the section shows the first reason among the buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Today each button shows its own, which would repeat it four times.
+Each Act button has the reason it is disabled as its title. One line under the section shows the first reason among the buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Today each button shows its own, which would repeat it four times.
 
 ## The Top Menu
 
@@ -55,7 +55,7 @@ Moving around comes first, then the sections, in one wrapping row.
 | View         | Moving around                                                | Sections              |
 |--------------|--------------------------------------------------------------|-----------------------|
 | One photo    | Back, Previous, Next, position, View group, Shortcuts        | Plan                  |
-| Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Carry out, Undo |
+| Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Act, Undo       |
 
 - Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Archive (Shift+A), shown pressed when the photo has that mark.
 - Side by side it also has "Ungroup (U)" or "Take out (U)". With no photo left in view, all are disabled.

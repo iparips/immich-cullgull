@@ -15,7 +15,7 @@ Above the four sections:
 - "View", or "Compare" with several selected, and "Compare group". They only open a view, so they belong to none of the four kinds.
 - The button that does what Enter would do names it, as in "Compare group 2 (Enter)".
 
-Arrange:
+View:
 
 - Filter by year, as now.
 - Filter by picked, unpicked or all. This replaces the "Show unpicked" button.
@@ -29,7 +29,7 @@ Plan:
 - Pick the selected, and cull the selected. The buttons are new, though X already culls a selection.
 - Unpick the selected, which is new. It takes the pick off every selected photo that has one.
 
-Carry out:
+Act:
 
 - Delete the culled.
 - Archive the selected, at once and whatever their marks, as now.

@@ -32,19 +32,19 @@ Three parts, each with its own file or section:
 
 Every control that acts on photos belongs to one of four kinds, and each view keeps the kinds visibly apart:
 
-- Arrange: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
+- View: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
 - Plan: mark photos as picked, culled or to be archived. Side by side, it also takes a photo out of the comparison. It archives and deletes nothing.
-- Carry out: delete the culled or the unpicked, and archive. Only these take photos out of the album view.
+- Act: delete the culled or the unpicked, and archive. Only these take photos out of the album view.
 - Undo: take back the last delete or archive, or bring back the culled side by side.
 
 The page itself makes the kinds clear, so that a user can tell what a button will do before pressing it:
 
-- Each kind is a section with its name showing: "Arrange", "Plan", "Carry out" and "Undo".
+- Each kind is a section with its name showing: "View", "Plan", "Act" and "Undo". The user chose these names.
 - The sections come in that order and look the same wherever they show.
-- Carry out buttons look different from Plan buttons, and the ones that delete stand out most.
-- Plan and Carry out read as two steps.
+- Act buttons look different from Plan buttons, and the ones that delete stand out most.
+- Plan and Act read as two steps.
 - There are two ways to plan, and both show: pick the keepers and delete the unpicked, or cull the rejects and delete the culled.
-- Carry out shows how many photos are marked and waiting, such as "Delete the 7 culled".
+- Act shows how many photos are marked and waiting, such as "Delete the 7 culled".
 - A section that a view has stays in place when there is nothing to act on, with its buttons disabled. With one photo open, only Plan is there.
 
 ### Shortcuts And README

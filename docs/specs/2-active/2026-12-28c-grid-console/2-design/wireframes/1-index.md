@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 The layout, labels and order of the controls, with made-up photos. Where a picture and [5-controls.md](../5-controls.md) differ, the text wins. Sizes, spacing and exact colours are the builder's, within its styles.
 
-- Outlined buttons arrange, plan, undo or move around. A green outline is one that is pressed.
+- Outlined buttons change the view, plan, undo or move around. A green outline is one that is pressed.
 - Blue buttons archive, and orange ones delete.
 - A dashed outline is a disabled button.
 
@@ -21,7 +21,7 @@ Grouped by month, with three photos selected across a month's end. The console s
 
 A group of eight with three culled, which leaves five in view. The first is picked and has the focus.
 
-![Side by side, with Plan, Carry out and Undo](3-side-by-side.svg)
+![Side by side, with Plan, Act and Undo](3-side-by-side.svg)
 
 ## One Photo
 

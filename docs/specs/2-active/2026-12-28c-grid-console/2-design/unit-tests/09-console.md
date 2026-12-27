@@ -40,8 +40,8 @@ sections in order, each always there
 
 ```text
 nothing marked, selected or moved
-  has Arrange, Plan, Carry out and Undo, in that order
-  has every Carry out and Undo button, disabled
+  has View, Plan, Act and Undo, in that order
+  has every Act and Undo button, disabled
 photos culled
   "Delete the 2 culled" passes every photo in the album, though a year is chosen
 photos marked to archive
@@ -51,16 +51,16 @@ a year is chosen
 the timeline
   has no button to delete the unpicked
 a mark is being saved
-  says so once under Carry out
+  says so once under Act
 the session has a message
   shows it as an alert
 ```
 
 It replaces archive-buttons.test.tsx, trash-culled-button.test.tsx and trash-unpicked-button.test.tsx, whose other cases move here. list-controls.test.tsx moves to the same folder.
 
-## ArrangeSection
+## ViewSection
 
-Test file: arrange-section.test.tsx (new)
+Test file: view-section.test.tsx (new)
 
 ```text
 All, Unpicked, Picked

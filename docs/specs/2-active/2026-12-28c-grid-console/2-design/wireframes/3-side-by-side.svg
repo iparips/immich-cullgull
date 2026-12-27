@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700" font-family="system-ui, sans-serif" role="img"><title>Side by side: moving around, then Plan, Carry out and Undo</title><rect width="1140" height="700" fill="#16181b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700" font-family="system-ui, sans-serif" role="img"><title>Side by side: moving around, then Plan, Act and Undo</title><rect width="1140" height="700" fill="#16181b"/>
 <text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Beach Holiday</text>
 <rect x="16" y="46" width="163" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
 <text x="97.5" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
@@ -17,7 +17,7 @@
 <rect x="314" y="108" width="92" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
 <text x="360.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Ungroup (U)</text>
 <path d="M420 88L420 136" stroke="#e8eaed" stroke-width="2"/>
-<text x="434" y="100" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Carry out</text>
+<text x="434" y="100" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Act</text>
 <rect x="434" y="108" width="222" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1" />
 <text x="545.0" y="125.0" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 7 unpicked (Shift+D)</text>
 <rect x="664" y="108" width="144" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1" />
