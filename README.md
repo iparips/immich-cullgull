@@ -64,7 +64,7 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
 
-Compare opens the group marked as selected. With none selected, it opens the focused photo's group, or else the first.
+Compare opens the group marked as selected. With none selected, it opens the first.
 
 You can also zoom with the wheel or a pinch, and drag to move. In the review, Space leaves the focused photo out and Escape goes back to the grid.
 

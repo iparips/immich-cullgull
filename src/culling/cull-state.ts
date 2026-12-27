@@ -78,10 +78,9 @@ export class CullState {
     return index < 0 ? null : index
   }
 
-  /** The current group, or else the photo's, or else the first. Null when there are no groups. */
-  findGroupIndexToCompare(photoId: string | null): number | null {
-    if (this.groups.length === 0) return null
-    return this.currentIndex ?? (photoId === null ? 0 : (this.findGroupIndex(photoId) ?? 0))
+  /** Selects the first group when none is selected. */
+  selectAnyGroup(): CullState {
+    return this.buildSelecting(this.groups, this.currentIndex ?? 0)
   }
 
   private buildSelecting(groups: readonly PhotoGroup[], index: number): CullState {

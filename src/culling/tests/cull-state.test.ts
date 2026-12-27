@@ -164,18 +164,11 @@ describe('CullState', () => {
   })
 
   it.each([
-    ['the current group', 1, 'a', 1],
-    ["the photo's group when none is current", null, 'x', 1],
-    ['the first when the photo is in none', null, 'c', 0],
-    ['the first when there is no photo', null, null, 0],
-  ])('returns %s from findGroupIndexToCompare', (_, currentIndex, photoId, expected) => {
-    const groups = [aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['x', 'y'] })]
-
-    expect(aState(groups, currentIndex).findGroupIndexToCompare(photoId)).toBe(expected)
-  })
-
-  it('returns null from findGroupIndexToCompare when there are no groups', () => {
-    expect(aState([]).findGroupIndexToCompare('a')).toBeNull()
+    ['keeps the current group', [aGroup(), aGroup()], 1, 1],
+    ['selects the first group when none is current', [aGroup(), aGroup()], null, 0],
+    ['selects none when there are no groups', [], null, null],
+  ])('%s on selectAnyGroup', (_, groups, currentIndex, expected) => {
+    expect(aState(groups, currentIndex).selectAnyGroup().currentIndex).toBe(expected)
   })
 
   it('returns null from getCurrentGroup when none is selected', () => {

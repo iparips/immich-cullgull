@@ -225,15 +225,14 @@ describe('AlbumGrid', () => {
       expect(onCompare).toHaveBeenCalledOnce()
     })
 
-    it("opens the focused photo's group from its button when no group is selected", () => {
+    it('opens the first group from its button when no group is selected', () => {
       const groups = [aGroup({ photoIds: ['a'] }), aGroup({ photoIds: ['b', 'c'] })]
       const session = aCullSession({ state: aCullState({ groups }) })
       renderGrid(session)
 
-      press('ArrowRight')
       fireEvent.click(screen.getByText('Compare (Enter)'))
 
-      expect(getUpdatedState(session).currentIndex).toBe(1)
+      expect(getUpdatedState(session).currentIndex).toBe(0)
       expect(onCompare).toHaveBeenCalledOnce()
     })
 

@@ -36,10 +36,9 @@ export class GridActions {
     this.selection.clear()
   }
 
-  compare(focusedId: string | null): void {
-    const index = this.session.state.findGroupIndexToCompare(focusedId)
-    if (index === null || this.session.isTrashing) return
-    this.session.update((state) => state.selectGroup(index))
+  compare(): void {
+    if (this.session.state.groups.length === 0 || this.session.isTrashing) return
+    this.session.update((state) => state.selectAnyGroup())
     this.screens.onCompare()
   }
 
@@ -55,7 +54,7 @@ export class GridActions {
     const shortcuts = {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
-      Enter: () => this.compare(focusedId),
+      Enter: () => this.compare(),
       r: () => this.review(),
       Escape: () => this.selection.clear(),
     }
