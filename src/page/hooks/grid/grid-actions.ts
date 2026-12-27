@@ -1,7 +1,7 @@
 import { DEFAULT_GAP_SECONDS } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
-import { CullShortcuts } from '../cull-shortcuts'
-import type { Shortcuts } from '../use-shortcuts'
+import { CullShortcuts } from '../shortcuts/cull-shortcuts'
+import type { Shortcuts } from '../shortcuts/use-shortcuts'
 
 interface PhotoSelection {
   selectedIds: ReadonlySet<string>

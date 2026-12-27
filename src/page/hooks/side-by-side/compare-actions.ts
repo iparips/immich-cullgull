@@ -2,9 +2,9 @@ import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
-import type { Shortcuts } from '../use-shortcuts'
+import type { Shortcuts } from '../shortcuts/use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
-import { ZoomShortcuts } from '../zoom-shortcuts'
+import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 import type { Comparison } from './comparison'
 
 /** What each key and button in the side-by-side view does. */

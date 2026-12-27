@@ -1,5 +1,5 @@
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
-import type { Shortcuts } from './use-shortcuts'
+import type { Shortcuts } from './shortcuts/use-shortcuts'
 
 type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
 

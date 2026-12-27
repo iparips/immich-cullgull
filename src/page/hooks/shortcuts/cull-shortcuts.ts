@@ -1,4 +1,4 @@
-import type { CullSession } from '../session/cull-session'
+import type { CullSession } from '../../session/cull-session'
 import type { Shortcuts } from './use-shortcuts'
 
 export class CullShortcuts {

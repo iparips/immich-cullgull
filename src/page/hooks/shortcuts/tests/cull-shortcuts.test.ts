@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { aCullSession, aCullState } from '../../../testUtils/a-cull-session'
+import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { CullShortcuts } from '../cull-shortcuts'
 
 describe('CullShortcuts, with the second of three photos culled', () => {
