@@ -9,7 +9,7 @@ Every class in these design files belongs to this repo's culling page, unless sa
 
 ## Goal
 
-The page's controls are sorted into View, Plan, Act and Undo, and deleting is split so that each button does one thing. The grid can show months, and closing a group returns to that group. The [requirements](../1-requirements/1-requirements.md) hold the scope.
+The page's controls are sorted into View, Plan, Act and Undo, and deleting is split so that each button does one thing. The grid can show months, and closing a group returns to that group. Favourites can be changed when viewing photos. The [requirements](../1-requirements/1-requirements.md) hold the scope.
 
 ### The Other Design Files
 
@@ -19,9 +19,9 @@ The page's controls are sorted into View, Plan, Act and Undo, and deleting is sp
 - [5-controls.md](5-controls.md) - the console, the top menu, what Enter opens, and the shortcuts pane
 - [interfaces](interfaces/1-index.md) - every new and changed type
 - [unit-tests](unit-tests/01-index.md) - the test plan
-- [6-tasks.md](6-tasks.md) - the build order, in three parts that can each ship alone
+- [6-tasks.md](6-tasks.md) - the build order, in four parts that can each ship alone
 - [7-readme-text.md](7-readme-text.md) - the README's new text
-- [8-decisions.md](8-decisions.md) - D7, settled, and the assumptions
+- [8-decisions.md](8-decisions.md) - D8, open, D7, settled, and the assumptions
 
 ## Behaviour Change
 
@@ -44,7 +44,8 @@ The page's controls are sorted into View, Plan, Act and Undo, and deleting is sp
 | "Choose another album"           | In every view                                 | Not side by side                                               |
 | The session's message            | Above the grid, out of sight once scrolled    | At the foot of the console. The other views keep it on top     |
 | Shortcuts                        | In the README                                 | Also in a pane on ?, built from the keys themselves            |
-| Requests to the server           | One may archive and trash                     | Each does one of the two. The server is unchanged              |
+| Favourites                       | Shown with a star, never changed              | Changed with F or a button, except in the grid                 |
+| Requests to the server           | One may archive and trash                     | Each does one of the two. One new request changes a favourite  |
 | Log lines                        | None in the page                              | None added                                                     |
 
 ## Deleting The Unpicked Of A Group
@@ -95,7 +96,7 @@ Green: calls the change adds.
 - A heading that stays on screen while its month scrolls. The requirements ask for a heading above each month's photos only.
 - Putting restored photos back into the group they were deleted from. Undo returns them to the album, as now.
 - Keys while the year, the order or the gap field has the focus. They still go to that field.
-- The server, and its request that can archive and trash at once.
+- The server's request that can archive and trash at once. Only favourites change the server.
 - [View addresses](../../2026-12-27d-view-addresses/2-design/2-design.md). Whichever spec is built second must be brought up to date first, as 6-tasks.md says.
 
 ## References

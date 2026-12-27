@@ -5,7 +5,37 @@ updated: 2026-12-28
 
 # Design Decisions
 
-No decision is open.
+D8 is open. The build goes by its recommendation unless the user says otherwise.
+
+## D8: Is a photo still picked once it is no longer a favourite? [open]
+
+### Problem
+
+This page counts every Immich favourite as picked. The user compares photos A and B. A is the favourite, so it shows as picked, though nobody picked it here. The user prefers B, makes B a favourite and takes the favourite off A. Next, they press "Delete the unpicked".
+
+### Option 1: It Stays Picked
+
+A keeps its pick, now as a tag in Immich. The delete leaves both A and B. To let A go, the user presses P on it first.
+
+Pros
+- Taking a star off never lines a photo up to be deleted.
+
+Cons
+- Swapping the favourite and dropping the old one takes one more press.
+
+### Option 2: It Is Unpicked Too
+
+A loses its pick, so the delete takes it.
+
+Pros
+- Swapping the favourite and dropping the old one takes no further press.
+
+Cons
+- A photo that was a favourite a moment ago can be deleted by a press meant for the others.
+
+### Recommendation
+
+Option 1: the star and the pick are separate choices, and only the pick should decide what is deleted. The build differs by a line.
 
 ## D7: Where does the grid show when a later group is closed? [resolved 2026-12-28]
 
@@ -43,6 +73,8 @@ Option 2: it is what the user asked for, and it gives the same result as option 
 
 ## Assumptions
 
+- Immich refuses to change the favourite of a photo that another user owns. This was not confirmed. If it accepts, the change goes through and nothing else differs.
+- Immich takes isFavorite in the request the page already uses to archive, PATCH /api/assets. Its documentation lists the field and the asset.update permission. If an older Immich refuses it, the page shows the error and the star goes back.
 - A group counts as on screen when any part of any of its photos is. If the user wants the whole group in view, the grid scrolls more often on closing a group.
 - The first photo at the closed group's place gets the focus, though the next group is the one selected. If the focus should go to the next group, the grid would scroll away from the one just closed.
 - Up and down do not remember the column. If drifting to the left through short months annoys, usePhotoList must keep the column between presses.

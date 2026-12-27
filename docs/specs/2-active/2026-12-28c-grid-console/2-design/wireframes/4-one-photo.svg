@@ -19,6 +19,8 @@
 <text x="132.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull (X)</text>
 <rect x="176" y="108" width="130" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
 <text x="241.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive (Shift+A)</text>
+<rect x="314" y="108" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="366.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Favourite (F)</text>
 <rect x="16" y="150" width="1108" height="455" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
 <rect x="24" y="158" width="1092" height="411" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
 <path d="M24 158L1116 569" stroke="#454c55" stroke-width="1"/>

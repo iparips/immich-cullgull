@@ -58,9 +58,10 @@ Moving around comes first, then the sections, in one wrapping row.
 | One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan                  |
 | Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Act, Undo       |
 
-- Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Archive (Shift+A), shown pressed when the photo has that mark.
+- Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X), Archive (Shift+A) and Favourite (F). Each shows pressed when it holds for the photo.
 - Side by side it also has "Ungroup (U)" or "Take out (U)". With no photo left in view, all are disabled.
-- In the view of one photo, PhotoTile no longer shows its own three buttons.
+- In the view of one photo, PhotoTile no longer shows its own buttons, only the star of a favourite.
+- Side by side, each photo has a star button after its other three: ★ for a favourite, ☆ for any other. How it is saved is in [9-favourites.md](interfaces/9-favourites.md).
 - Shift+D presses "Delete the 5 unpicked (Shift+D)".
 
 ## What Enter Opens In The Grid

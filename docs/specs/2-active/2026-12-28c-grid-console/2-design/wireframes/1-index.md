@@ -9,6 +9,7 @@ The layout, labels and order of the controls, with made-up photos. Where a pictu
 
 - Outlined buttons change the view, plan, undo or move around. A green outline is one that is pressed.
 - Blue buttons archive, and orange ones delete.
+- A star button on a photo is filled for a favourite.
 - A dashed outline is a disabled button.
 
 ## The Album Grid

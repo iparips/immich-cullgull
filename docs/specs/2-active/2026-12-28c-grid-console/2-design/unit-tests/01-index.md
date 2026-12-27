@@ -17,6 +17,7 @@ One entry per method that changes, with the logic its tests assert against, then
 - [09-console.md](09-console.md) - GridConsole and its sections
 - [10-comparing.md](10-comparing.md) - MoveAction, CompareActions and the two comparisons
 - [11-views.md](11-views.md) - one photo, UndoButton, useScreen and AlbumView
+- [12-favourites.md](12-favourites.md) - changing a favourite, in every layer
 
 ## The Test Environment
 
