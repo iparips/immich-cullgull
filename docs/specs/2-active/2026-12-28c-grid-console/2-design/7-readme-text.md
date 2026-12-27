@@ -110,7 +110,7 @@ The whole section becomes:
 
 - ""Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone" becomes ""Delete the unpicked" side by side takes only the photos you are comparing".
 - "To check them first, use "Show unpicked"" becomes "To check them first, choose "Unpicked"".
-- The sentence that starts "One undo button takes back" becomes "The undo button, in the grid and side by side, takes back the last delete or archive".
+- The sentence that starts "One undo button takes back" becomes "The undo button, in the grid and side by side, takes back the last delete or archive". The later sentence "It goes when you reload the page or open another album" becomes "It has nothing to undo once you reload the page or open another album".
 
 ## Setup, Picks And Starting Again
 

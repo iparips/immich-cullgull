@@ -69,7 +69,7 @@ export class CompareActions {
 }
 ```
 
-- useScreen constructs both comparisons. It passes showGroup as onOpenNext, and for onClose a change that applies only while photos are compared.
+- useScreen constructs both comparisons. It passes showGroup as onOpenNext, and for onClose a change that applies only while the photos compared are still the ones it was made for. A delete that finishes late then cannot close another comparison.
 - The tests that construct them: compare-view.test.tsx:33 and 150, compare-selection.test.tsx:23 and compare-actions.test.ts:22.
 - CompareActions.finish and CompareActions.findFinishBlocker go, and so do finish-label.ts and its test.
 - GroupComparison.openNext does nothing while photos move. It passes the next group's IDs on only when there is one.

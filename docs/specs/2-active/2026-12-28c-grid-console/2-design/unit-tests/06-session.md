@@ -71,6 +71,10 @@ a group whose photos are all culled, then trashCulled
   drops the group and selects the next
 ```
 
+### finishPhotos
+
+It goes, and so does its case "sends a photo marked to archive from finishPhotos". The cases on trashUnpicked and archiveMarked take its place.
+
 ## GroupMover
 
 ### moveOn
@@ -91,4 +95,6 @@ Test file: src/page/session/tests/cull-session-factory.test.ts
 passes each method's arguments on to SessionPhotoMover
 ```
 
-Covered by the cases above, which all go through CullSessionFactory.open. Its present cases pass the photo IDs to trashCulled, and call trashUnpicked for finishPhotos.
+Covered by the cases above, which all go through CullSessionFactory.open. Its present cases pass the photo IDs to trashCulled.
+
+The case on undoing "sends both lists" goes by finishPhotos, and one press no longer moves both ways. It becomes: after archiveMarked, undo sends the archived photo as archived and as marked to archive, and says that it was taken out of the archive.

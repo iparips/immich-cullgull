@@ -74,6 +74,7 @@ a group opened from one photo
   going back to the grid draws the group
 photos compared without a group
   going back leaves the grid scrolled as it was
+  a delete that finishes after others were opened leaves those open
 a group closed, then its pick grouped by hand and that group selected
   stays on the grid
 the header

@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Review
 
-## Design Review
+## First Design Review
 
 2026-12-28. The reviewer's verdict: not ready. The stage is ready now that the findings are fixed. The reviewer confirmed the worked examples, the constructors' call sites and the claims about happy-dom.
 
@@ -62,3 +62,43 @@ Fixed: unit-tests/01-index.md says to scroll to the top in those cases.
 ### Des-10: Returning with no compared photo is not covered [fixed]
 
 Fixed: 4-closing-a-group.md says that there is then no second step.
+
+## Second Design Review
+
+2026-12-28, after favourites were added. The reviewer's verdict: not ready. The stage is ready now that the findings are settled. None was about favourites, bar a comment in Des-16.
+
+### Des-11: The keys X and U cannot have different labels in each view [fixed]
+
+Fixed: CullShortcuts.build takes its labels.
+
+### Des-12: Two present tests of finishPhotos have no place in the plan [fixed]
+
+Fixed: unit-tests/06-session.md drops one and rewrites the other.
+
+### Des-13: The focus does not move when "Auto group" selects the same first photo [fixed]
+
+Fixed: the design says that it stays, and the plan has a case for each outcome.
+
+### Des-14: A present test contradicts what Enter now does [fixed]
+
+Fixed: unit-tests/01-index.md replaces it.
+
+### Des-15: Two changed hooks have no entry in the test plan [fixed]
+
+Fixed: unit-tests/01-index.md names the view tests that cover them.
+
+### Des-16: A README sentence and a code comment go stale [fixed]
+
+Fixed: both have new text.
+
+### Des-17: "Compare the 3 selected" lacks its key in the text [fixed]
+
+Fixed: it names Enter, as the wireframe does.
+
+### Des-18: A delete that finishes late can close another comparison [fixed]
+
+Fixed: it closes only the comparison it was made for, with a case.
+
+### Des-19: Long sections, a miscounted reference and a gap in the file numbers [fixed]
+
+Fixed: the sections have sub-headings and the reference is reworded. The gap in the numbers of 1-requirements stays, since closing it would only break links.

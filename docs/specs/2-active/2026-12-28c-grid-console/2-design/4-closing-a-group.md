@@ -21,6 +21,8 @@ useScreen decides from the photos alone, with no signal from the session. It kee
 
 The effect in useScreen that then sets the screen to the grid stays. Without it, a new group sharing a photo with the old IDs would open by itself once it was selected.
 
+### Why The Session Alone Cannot Tell
+
 This is needed because CullState selects the next group by itself in three cases, and the side-by-side view shows whichever group is current:
 
 - CullState.moveOn, after the unpicked are deleted.
@@ -28,6 +30,8 @@ This is needed because CullState selects the next group by itself in three cases
 - CullState.replaceCurrentGroup, once its last photo is ungrouped. It now drops an empty group, which today stays.
 
 Groups never share a photo, so the next group can never pass for the one opened.
+
+### Next Group, And Photos Without A Group
 
 "Next group" is the one case where the next should show. GroupComparison.openNext tells useScreen the next group's IDs in the same event. With no next group, it passes nothing on and the grid shows.
 
@@ -78,7 +82,7 @@ GridScroller.getScrollToHeld cannot do this. It leaves the page alone at the ver
 
 The first photo at the group's place, else the photo that had it, else the first. The next group stays selected, so Enter opens it.
 
-usePhotoList takes this photo as its first focus. Today it starts at the first photo and moves in an effect, which GridScroller would read as a new focus and scroll to. The selected group's first photo takes the focus only when it changes while the grid shows, as "Auto group" makes it do.
+usePhotoList takes this photo as its first focus. Today it starts at the first photo and moves in an effect, which GridScroller would read as a new focus and scroll to. The selected group's first photo takes the focus only when it changes while the grid shows, as "Auto group" can make it do. When "Auto group" selects a group with the same first photo, the focus and the grid stay where they are.
 
 ### When It Is Not Used
 
