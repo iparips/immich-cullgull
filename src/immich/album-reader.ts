@@ -1,0 +1,62 @@
+import { ConcurrencyLimiter } from '../concurrency'
+import type { AlbumSummary } from '../wire/models/album-summary'
+import type { OtherAlbumNames } from '../wire/models/other-album-names'
+import type { Photo } from '../wire/models/photo'
+import type { AssetSearcher } from './asset-searcher'
+import type { ImmichRequestSender } from './immich-request-sender'
+
+const ALBUM_SEARCHES_AT_ONCE = 8
+
+interface FoundAlbum {
+  id: string
+  albumName: string
+  assetCount: number
+}
+
+export class AlbumReader {
+  constructor(
+    private readonly sender: ImmichRequestSender,
+    private readonly searcher: AssetSearcher,
+  ) {}
+
+  async listAlbums(): Promise<AlbumSummary[]> {
+    const albums = await this.sender.sendJson<FoundAlbum[]>('GET', '/api/albums')
+    return albums.map(({ id, albumName, assetCount }) => ({
+      id,
+      name: albumName,
+      photoCount: assetCount,
+    }))
+  }
+
+  /** Oldest first. */
+  async readPhotos(albumId: string): Promise<Photo[]> {
+    const photos = await this.searcher.findPhotos({ albumIds: { any: [albumId] } })
+    return photos.sort(
+      (a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt) || a.id.localeCompare(b.id),
+    )
+  }
+
+  async readOtherAlbumNames(albumId: string): Promise<OtherAlbumNames> {
+    const albums = await this.listAlbums()
+    const others = albums.filter(({ id, photoCount }) => id !== albumId && photoCount > 0)
+    const limiter = new ConcurrencyLimiter(ALBUM_SEARCHES_AT_ONCE)
+    const memberships = await Promise.all(
+      others.map((other) => limiter.run(() => this.findSharedPhotoIds(albumId, other))),
+    )
+    return AlbumReader.collectNamesByPhoto(memberships.flat())
+  }
+
+  private async findSharedPhotoIds(albumId: string, { id, name }: AlbumSummary) {
+    const photos = await this.searcher.findPhotos({ albumIds: { all: [albumId, id] } })
+    return photos.map((photo) => ({ photoId: photo.id, name }))
+  }
+
+  private static collectNamesByPhoto(
+    memberships: { photoId: string; name: string }[],
+  ): OtherAlbumNames {
+    const byPhoto = Map.groupBy(memberships, ({ photoId }) => photoId)
+    return Object.fromEntries(
+      [...byPhoto].map(([photoId, entries]) => [photoId, entries.map(({ name }) => name)]),
+    )
+  }
+}
