@@ -2,6 +2,8 @@
 
 A local web page for culling an [Immich](https://immich.app) album. You compare similar photos side by side, pick the keepers, and move the rest to Immich's trash.
 
+> **Alpha:** this is an early version, and not all the kinks are ironed out yet. For example, large albums and the timeline can be slow.
+
 This is an unofficial project. It is not affiliated with Immich. It was written against Immich v4.0.1, and other versions are untested.
 
 ## Table of Contents
