@@ -1,9 +1,12 @@
 import type { PageApi } from '../../page-api'
 import type { AlbumSummary } from '../../wire/models/album-summary'
 import { useCullSession } from '../hooks/use-cull-session'
+import { useScreen } from '../hooks/use-screen'
+import type { CullSession } from '../session/cull-session'
 import { AlbumGrid } from './album-grid'
+import { CompareView } from './compare-view'
 
-/** Holds the open album's session. */
+/** Holds the open album's session, and shows one view of it. */
 export function AlbumView({ api, album }: { api: PageApi; album: AlbumSummary }) {
   const session = useCullSession(api, album.id)
   return (
@@ -13,7 +16,24 @@ export function AlbumView({ api, album }: { api: PageApi; album: AlbumSummary })
         <a href="/">Choose another album</a>
       </header>
       {session?.message && <p role="alert">{session.message}</p>}
-      {session ? <AlbumGrid session={session} /> : <p>Reading photos</p>}
+      {session ? <AlbumScreen api={api} session={session} /> : <p>Reading photos</p>}
     </main>
   )
+}
+
+function AlbumScreen({ api, session }: { api: PageApi; session: CullSession }) {
+  const { screen, setScreen, group } = useScreen(session)
+  if (screen === 'compare' && group) {
+    return (
+      <CompareView
+        // Leaving a group always drops it, so the number left tells one group from the next.
+        key={session.state.groups.length}
+        api={api}
+        session={session}
+        group={group}
+        onClose={() => setScreen('grid')}
+      />
+    )
+  }
+  return <AlbumGrid session={session} onCompare={() => setScreen('compare')} />
 }

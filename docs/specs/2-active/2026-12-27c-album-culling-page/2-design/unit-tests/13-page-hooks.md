@@ -58,7 +58,7 @@ group opens
   opens a loader with its photos
 a photo is hidden
   passes the shown photos on to the same loader
-the group changes, or the view closes
+the view closes, as it does when the group changes
   closes the loader
 ```
 
@@ -78,6 +78,8 @@ several events in one frame
   writes once
 drag
   moves every photo by the same distance
+a press that barely moves
+  is left to be a click
 zoom passes what the preview can show
   switches to the half or full layer
 reset

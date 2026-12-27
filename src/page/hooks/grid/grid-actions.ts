@@ -1,6 +1,6 @@
-import { DEFAULT_GAP_SECONDS } from '../../culling'
-import type { CullSession } from '../session/cull-session'
-import type { Shortcuts } from './use-shortcuts'
+import { DEFAULT_GAP_SECONDS } from '../../../culling'
+import type { CullSession } from '../../session/cull-session'
+import type { Shortcuts } from '../use-shortcuts'
 
 interface PhotoSelection {
   selectedIds: ReadonlySet<string>
@@ -14,6 +14,7 @@ export class GridActions {
     private readonly session: CullSession,
     private readonly selection: PhotoSelection,
     private readonly gapText: string,
+    private readonly onCompare: () => void,
   ) {}
 
   groupByTime(): void {
@@ -38,6 +39,7 @@ export class GridActions {
     const shortcuts = {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
+      Enter: () => this.compare(),
       Escape: () => this.selection.clear(),
     }
     if (focusedId === null) return shortcuts
@@ -46,6 +48,10 @@ export class GridActions {
       p: () => this.togglePick(focusedId),
       ' ': () => this.selection.toggle(focusedId),
     }
+  }
+
+  private compare(): void {
+    if (this.session.state.getCurrentGroup()) this.onCompare()
   }
 
   private togglePick(photoId: string): void {

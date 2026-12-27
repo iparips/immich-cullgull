@@ -15,8 +15,15 @@ const getUpdatedState = (session: CullSession): CullState =>
   vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
 
+const onCompare = vi.fn()
+const renderGrid = (session: CullSession) =>
+  render(<AlbumGrid session={session} onCompare={onCompare} />)
+
 describe('AlbumGrid', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    onCompare.mockClear()
+  })
 
   describe('picking', () => {
     it.each([
@@ -24,7 +31,7 @@ describe('AlbumGrid', () => {
       [['a'], false],
     ])('sets the focused photo picked with P, when the picks are %j', (pickedIds, isPicked) => {
       const session = aCullSession({ state: aCullState({ pickedIds }) })
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       press('p')
 
@@ -33,7 +40,7 @@ describe('AlbumGrid', () => {
 
     it('picks a photo from its button', () => {
       const session = aCullSession()
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       fireEvent.click(screen.getAllByText('Pick')[1])
 
@@ -42,7 +49,7 @@ describe('AlbumGrid', () => {
 
     it('does nothing when the album is empty', () => {
       const session = aCullSession({ state: aCullState({ photos: [] }) })
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       press('p')
       press('ArrowDown')
@@ -53,7 +60,7 @@ describe('AlbumGrid', () => {
 
   describe('moving the focus', () => {
     it('follows the arrow keys and stops at either end', () => {
-      render(<AlbumGrid session={aCullSession()} />)
+      renderGrid(aCullSession())
 
       press('ArrowLeft')
       expect(getFocusedId()).toBe('a')
@@ -64,7 +71,7 @@ describe('AlbumGrid', () => {
     })
 
     it('moves a whole row with the up and down arrows', () => {
-      render(<AlbumGrid session={aCullSession()} />)
+      renderGrid(aCullSession())
       const cells = screen.getAllByRole('listitem')
       cells.forEach((cell, index) =>
         Object.defineProperty(cell, 'offsetTop', { value: index < 2 ? 0 : 200 }),
@@ -78,9 +85,7 @@ describe('AlbumGrid', () => {
 
     it('starts at the current group', () => {
       const groups = [aGroup({ photoIds: ['b', 'c'] })]
-      render(
-        <AlbumGrid session={aCullSession({ state: aCullState({ groups, currentIndex: 0 }) })} />,
-      )
+      renderGrid(aCullSession({ state: aCullState({ groups, currentIndex: 0 }) }))
 
       expect(getFocusedId()).toBe('b')
     })
@@ -89,7 +94,7 @@ describe('AlbumGrid', () => {
   describe('grouping', () => {
     it('groups the photos selected with Space and by click', () => {
       const session = aCullSession()
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       press(' ')
       fireEvent.click(screen.getByAltText('c.jpg'))
@@ -102,7 +107,7 @@ describe('AlbumGrid', () => {
     })
 
     it('takes a photo out of the selection when it is selected again, or Escape clears it', () => {
-      render(<AlbumGrid session={aCullSession()} />)
+      renderGrid(aCullSession())
       const countSelected = () => document.querySelectorAll('[aria-selected="true"]').length
 
       press(' ')
@@ -122,7 +127,7 @@ describe('AlbumGrid', () => {
         aPhoto({ id: 'ab'[index], takenAt: `2026-05-01T10:00:${second || '00'}.000Z` }),
       )
       const session = aCullSession({ state: aCullState({ photos }) })
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       fireEvent.change(screen.getByLabelText('Gap in seconds'), { target: { value: gap } })
       press('a')
@@ -132,7 +137,7 @@ describe('AlbumGrid', () => {
 
     it('groups by time from its button', () => {
       const session = aCullSession()
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       fireEvent.click(screen.getByText('Group by time (A)'))
 
@@ -141,7 +146,7 @@ describe('AlbumGrid', () => {
 
     it('makes no group with G when nothing is selected', () => {
       const session = aCullSession()
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       press('g')
 
@@ -151,7 +156,7 @@ describe('AlbumGrid', () => {
     it("selects a photo's group from its label", () => {
       const groups = [aGroup({ photoIds: ['a'] }), aGroup({ photoIds: ['b', 'c'] })]
       const session = aCullSession({ state: aCullState({ groups }) })
-      render(<AlbumGrid session={session} />)
+      renderGrid(session)
 
       fireEvent.click(screen.getAllByText('Group 2')[0])
 
@@ -165,9 +170,28 @@ describe('AlbumGrid', () => {
     ])('says which of the groups %j is selected', (groups, currentIndex, text) => {
       const state = aCullState({ groups, currentIndex })
 
-      render(<AlbumGrid session={aCullSession({ state })} />)
+      renderGrid(aCullSession({ state }))
 
       expect(screen.getByText(text)).toBeTruthy()
+    })
+  })
+
+  describe('comparing', () => {
+    it('opens the selected group with Enter', () => {
+      const state = aCullState({ groups: [aGroup()], currentIndex: 0 })
+      renderGrid(aCullSession({ state }))
+
+      press('Enter')
+
+      expect(onCompare).toHaveBeenCalledOnce()
+    })
+
+    it('does nothing with Enter when no group is selected', () => {
+      renderGrid(aCullSession())
+
+      press('Enter')
+
+      expect(onCompare).not.toHaveBeenCalled()
     })
   })
 
@@ -175,7 +199,7 @@ describe('AlbumGrid', () => {
     const photos = [aPhoto({ id: 'a', isVideo: true })]
     const otherAlbumNames = { a: ['Photo Frame'] }
 
-    render(<AlbumGrid session={aCullSession({ state: aCullState({ photos }), otherAlbumNames })} />)
+    renderGrid(aCullSession({ state: aCullState({ photos }), otherAlbumNames }))
 
     expect(screen.getByText('Also in Photo Frame')).toBeTruthy()
     expect(screen.getByText('Video')).toBeTruthy()

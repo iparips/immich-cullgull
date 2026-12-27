@@ -1,33 +1,71 @@
-import { cleanup, render, screen } from '@testing-library/react'
-import { beforeEach, afterEach, describe, expect, it } from 'vitest'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { stubResizeObserver } from '../../../testUtils/fake-layout'
 import { AlbumView } from '../album-view'
 
 const album = { id: 'album-1', name: 'Beach Holiday', photoCount: 1 }
+
+const contents = {
+  photos: ['a', 'b'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
+  pickedIds: [],
+  lookedAtIds: [],
+  isTrashOn: true,
+  fullSizePixelBudget: 9,
+}
 
 describe('AlbumView', () => {
   let fake: ReturnType<typeof aPageApi>
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readAlbum.mockResolvedValue({
-      photos: [aPhoto({ fileName: 'IMG_0001.jpg' })],
-      pickedIds: [],
-      lookedAtIds: [],
-      isTrashOn: true,
-      fullSizePixelBudget: 9,
-    })
+    fake.readAlbum.mockResolvedValue(contents)
     fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.markLookedAt.mockResolvedValue()
+    fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
+    stubResizeObserver()
   })
 
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    vi.unstubAllGlobals()
+  })
 
   it('shows the photos once they are read', async () => {
     render(<AlbumView api={fake.api} album={album} />)
 
     expect(screen.getByText('Reading photos')).toBeTruthy()
-    expect(await screen.findByAltText('IMG_0001.jpg')).toBeTruthy()
+    expect(await screen.findByAltText('a.jpg')).toBeTruthy()
+  })
+
+  it('opens the compare view, and returns to the grid after the last group', async () => {
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+
+    fireEvent.keyDown(document.body, { key: 'a' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(document.querySelectorAll('.tile')).toHaveLength(2)
+
+    fireEvent.keyDown(document.body, { key: 'n' })
+    expect(await screen.findByText('No groups yet')).toBeTruthy()
+    expect(document.querySelectorAll('.tile')).toHaveLength(0)
+    expect(fake.markLookedAt).toHaveBeenCalledWith(['a', 'b'])
+  })
+
+  it('returns to the grid from the compare view with Escape, though a group is left', async () => {
+    const photos = ['00', '01', '30', '31'].map((second) =>
+      aPhoto({ id: second, fileName: `${second}.jpg`, takenAt: `2026-05-01T10:00:${second}.000Z` }),
+    )
+    fake.readAlbum.mockResolvedValue({ ...contents, photos })
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('00.jpg')
+
+    fireEvent.keyDown(document.body, { key: 'a' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+
+    expect(await screen.findByText('Group 1 of 1 selected, 2 photos')).toBeTruthy()
   })
 
   it("shows the session's message", async () => {

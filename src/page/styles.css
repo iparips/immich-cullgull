@@ -170,3 +170,112 @@ a {
 .other-albums {
   color: var(--warning);
 }
+
+.album:has(.compare) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.album:has(.compare) header {
+  padding-bottom: 4px;
+}
+
+.compare {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.toolbar .delete:not(:disabled) {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.blocker {
+  color: var(--muted);
+}
+
+/* useViewport sets --columns. */
+.tiles {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 4px;
+  min-height: 0;
+  padding: 0 4px 4px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.tile.picked {
+  border-color: var(--picked);
+}
+
+.tile[aria-current='true'] {
+  outline: 2px solid var(--accent);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  contain: strict;
+}
+
+/* TileLayers sets each one's size, transform and visibility. */
+.stage img,
+.stage canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Every caption takes the same height, so that every photo gets a stage of the same size. */
+.caption,
+.albums {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 4px;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.caption > span,
+.albums > p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.caption button {
+  flex: none;
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.caption .status {
+  color: var(--warning);
+}

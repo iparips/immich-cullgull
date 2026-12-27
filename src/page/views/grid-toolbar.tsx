@@ -6,6 +6,7 @@ interface GridToolbarProps {
   gapText: string
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
+  onCompare: () => void
   onGroupSelected: () => void
 }
 
@@ -37,6 +38,9 @@ export function GridToolbar(props: GridToolbarProps) {
         Group the {props.selectedCount} selected (G)
       </button>
       <span>{describeGroups(props.state)}</span>
+      <button onClick={props.onCompare} disabled={props.state.currentIndex === null}>
+        Compare (Enter)
+      </button>
     </div>
   )
 }

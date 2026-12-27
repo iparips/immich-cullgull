@@ -61,8 +61,14 @@ An album that cannot be read gives a session with no photos and a message saying
 ### Behind The Grid
 
 - useAlbumGrid turns keys and clicks into GridActions. AlbumGrid handles clicks for every AlbumCell, so an album of thousands redraws only the cells that changed.
-- usePhotoFocus holds which photo the keyboard acts on, in both views.
+- usePhotoList holds which photo the keyboard acts on, in both views, and moves it with arrows and clicks.
 - useShortcuts ignores a held key's repeats, except for arrows and zoom, so holding Shift+D cannot delete twice.
+
+### Behind The Side-By-Side View
+
+- useCompareView turns keys and clicks into CompareActions. CompareView is given a key per group, so each group has its own FullSizeLoader, zoom and focus.
+- useViewport drives three classes in src/page/viewport/. ViewportGestures reads the wheel, drags and size changes. ViewportController holds the Viewport and paints at most once a frame. TileLayout measures the tiles, and TileLayers places one photo's layers.
+- DeleteBlocker, in src/page/session/, gives the reason a delete button is disabled, in both views.
 
 ## Components
 
@@ -73,9 +79,9 @@ function App(props: { api: PageApi }): ReactElement {}
 function AlbumPicker(props: { api: PageApi; onChoose: (album: AlbumSummary) => void }): ReactElement {}
 function AlbumView(props: { api: PageApi; album: AlbumSummary }): ReactElement {} // holds the session, shows one of the three below
 function AlbumGrid(props: { session: CullSession; onCompare: () => void; onReview: () => void }): ReactElement {}
-function CompareView(props: { api: PageApi; session: CullSession; onClose: () => void }): ReactElement {}
+function CompareView(props: { api: PageApi; session: CullSession; group: PhotoGroup; onClose: () => void }): ReactElement {}
 function ReviewView(props: { session: CullSession; onClose: () => void }): ReactElement {}
-function PhotoTile(props: { photo: Photo; loader: FullSizeLoader; isPicked: boolean; isFocused: boolean }): ReactElement {}
+function PhotoTile(props: { photo: Photo; loader: FullSizeLoader; otherNames: string[] | null; isPicked: boolean; isFocused: boolean }): ReactElement {}
 function OtherAlbums(props: { names: string[] | null }): ReactElement {} // null reads "Checking other albums"
 ```
 

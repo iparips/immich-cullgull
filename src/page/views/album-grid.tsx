@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { CullState } from '../../culling'
-import { useAlbumGrid } from '../hooks/use-album-grid'
+import { useAlbumGrid } from '../hooks/grid/use-album-grid'
 import type { CullSession } from '../session/cull-session'
 import { AlbumCell } from './album-cell'
 import { GridToolbar } from './grid-toolbar'
@@ -11,9 +11,14 @@ function getGroupIndexes({ groups }: CullState): Map<string, number> {
   return new Map(groups.flatMap(({ photoIds }, index) => photoIds.map((id) => [id, index])))
 }
 
-export function AlbumGrid({ session }: { session: CullSession }) {
+interface AlbumGridProps {
+  session: CullSession
+  onCompare: () => void
+}
+
+export function AlbumGrid({ session, onCompare }: AlbumGridProps) {
   const { state, otherAlbumNames } = session
-  const grid = useAlbumGrid(session)
+  const grid = useAlbumGrid(session, onCompare)
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   return (
     <>
@@ -22,10 +27,11 @@ export function AlbumGrid({ session }: { session: CullSession }) {
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
+        onCompare={onCompare}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
       />
-      <ul className="grid" ref={grid.listRef} onClick={grid.handleClick}>
+      <ul className="grid" ref={grid.list.listRef} onClick={grid.handleClick}>
         {state.album.photos.map((photo) => {
           const groupIndex = groupIndexes.get(photo.id) ?? null
           return (
@@ -37,7 +43,7 @@ export function AlbumGrid({ session }: { session: CullSession }) {
               isInCurrentGroup={groupIndex !== null && groupIndex === state.currentIndex}
               isPicked={state.album.pickedIds.has(photo.id)}
               isSelected={grid.selection.selectedIds.has(photo.id)}
-              isFocused={photo.id === grid.focus.focusedId}
+              isFocused={photo.id === grid.list.focusedId}
             />
           )
         })}
