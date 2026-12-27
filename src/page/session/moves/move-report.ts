@@ -1,6 +1,6 @@
 import type { Photo } from '../../../wire/models/photo'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
-import type { LastMove } from './last-move'
+import type { PhotoMove } from './photo-move'
 
 const MOST_NAMES = 10
 
@@ -19,7 +19,7 @@ export class MoveReport {
     return [moved || 'Nothing was moved.', kept, failure].filter(Boolean).join(' ')
   }
 
-  static describeUndo({ trashedIds, archivedIds }: LastMove): string {
+  static describeUndo({ trashedIds, archivedIds }: PhotoMove): string {
     return MoveReport.joinCounts([
       [trashedIds.length, "restored from Immich's trash."],
       [archivedIds.length, 'taken out of the archive.'],

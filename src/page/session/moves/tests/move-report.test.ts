@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { aPhoto } from '../../../../testUtils/a-photo'
-import { LastMove } from '../last-move'
+import { PhotoMove } from '../photo-move'
 import { MoveReport } from '../move-report'
 
 const nothingMoved = { trashedIds: [], archivedIds: [], keptIds: [], failure: null }
@@ -43,7 +43,7 @@ describe('MoveReport', () => {
         "2 photos restored from Immich's trash. 1 photo taken out of the archive.",
       ],
     ])('counts what came back when photos were %s', (_, archivedIds, expected) => {
-      const move = new LastMove(['a', 'b'], archivedIds, [], [])
+      const move = new PhotoMove(['a', 'b'], archivedIds, [], [])
 
       expect(MoveReport.describeUndo(move)).toBe(expected)
     })

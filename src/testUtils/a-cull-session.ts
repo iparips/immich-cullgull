@@ -59,7 +59,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     isMoving: false,
     fullSizePixelBudget: 400_000_000,
     message: null,
-    lastMove: null,
+    moves: [],
     ...buildMockChanges(),
     ...fields,
   }

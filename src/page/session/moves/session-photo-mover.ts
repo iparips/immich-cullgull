@@ -4,7 +4,7 @@ import type { MarksRequest } from '../../../wire/models/move-requests'
 import type { CullSessionRepository } from '../cull-session-repository'
 import type { GroupMover } from '../group-mover'
 import type { AlbumReloader } from './album-reloader'
-import { LastMove } from './last-move'
+import { PhotoMove } from './photo-move'
 import { MoveReport } from './move-report'
 import type { MoveSender } from './move-sender'
 
@@ -63,11 +63,13 @@ export class SessionPhotoMover {
   private async showOutcome(outcome: MoveOutcome): Promise<void> {
     const { photos, marks } = this.sessionRepository.get().state.album
     const report = MoveReport.describe(outcome, photos)
-    const lastMove = LastMove.build(outcome, marks)
+    const move = PhotoMove.build(outcome, marks)
     this.sessionRepository.changeState((state) =>
       state.replaceAlbum(state.album.remove([...outcome.trashedIds, ...outcome.archivedIds])),
     )
-    if (lastMove) this.sessionRepository.change({ lastMove })
+    if (move) {
+      this.sessionRepository.change({ moves: [...this.sessionRepository.get().moves, move] })
+    }
     if (outcome.keptIds.length > 0) await this.albumReloader.reload()
     this.sessionRepository.addToMessage(report)
   }

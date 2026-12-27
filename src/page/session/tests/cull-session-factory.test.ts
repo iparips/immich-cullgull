@@ -98,7 +98,7 @@ describe('CullSessionFactory', () => {
         toArchiveIds: [],
       })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
-      expect(session).toMatchObject({ lastMove: null, isMoving: false })
+      expect(session).toMatchObject({ moves: [], isMoving: false })
       expect(session.message).toBe("1 photo restored from Immich's trash.")
     })
 
@@ -156,12 +156,14 @@ describe('CullSessionFactory', () => {
 
       await session.undo()
 
-      expect(session.lastMove).toEqual({
-        trashedIds: ['a'],
-        archivedIds: [],
-        culledIds: [],
-        toArchiveIds: [],
-      })
+      expect(session.moves).toEqual([
+        {
+          trashedIds: ['a'],
+          archivedIds: [],
+          culledIds: [],
+          toArchiveIds: [],
+        },
+      ])
       expect(session.message).toBe('The photos could not all be put back. Immich said no')
     })
 
@@ -170,6 +172,26 @@ describe('CullSessionFactory', () => {
       await session.undo()
 
       expect(fake.undo).toHaveBeenCalledOnce()
+    })
+
+    it('takes back an archive, then the delete before it', async () => {
+      fake.archive.mockResolvedValue({
+        trashedIds: [],
+        archivedIds: ['b'],
+        keptIds: [],
+        failure: null,
+      })
+      await session.archivePhotos(['b'])
+
+      await session.undo()
+      await session.undo()
+
+      const noIds = { trashedIds: [], archivedIds: [], culledIds: [], toArchiveIds: [] }
+      expect(fake.undo.mock.calls).toEqual([
+        [{ ...noIds, archivedIds: ['b'] }],
+        [{ ...noIds, trashedIds: ['a'] }],
+      ])
+      expect(session.moves).toEqual([])
     })
 
     it('keeps the last undo when a later delete moves nothing', async () => {
@@ -184,12 +206,14 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled(['a', 'b'])
 
-      expect(session.lastMove).toEqual({
-        trashedIds: ['a'],
-        archivedIds: [],
-        culledIds: [],
-        toArchiveIds: [],
-      })
+      expect(session.moves).toEqual([
+        {
+          trashedIds: ['a'],
+          archivedIds: [],
+          culledIds: [],
+          toArchiveIds: [],
+        },
+      ])
     })
   })
 })
