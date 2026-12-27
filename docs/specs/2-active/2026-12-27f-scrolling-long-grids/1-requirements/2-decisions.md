@@ -1,13 +1,15 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Decisions: Keep a long grid fast
 
-## D1: How does the grid bring in more photos? [open, blocking]
+## D1: How does the grid bring in more photos? [resolved 2026-12-28]
 
-Blocks the design, since each option changes different code.
+### Decision
+
+Option 1. The user went with the recommendation.
 
 ### Problem
 
@@ -55,5 +57,6 @@ Option 1: it feels like infinite scroll, and is the only one that stays quick ho
 
 ## Assumptions
 
+- Hovering is enough to read a long list of album names, since no view would then print it in full. If it is not, the photo's own view needs a taller line for them.
 - It applies to every album, not only the timeline, since they share one grid. If albums should stay as they are, the grid needs two ways to draw.
 - The numbers come from made-up photos with tiny thumbnails. If real thumbnails are what feels slow, loading them needs work of its own.
