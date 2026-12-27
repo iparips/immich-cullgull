@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render } from '@testing-library/react'
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FullSizeLoader } from '../../../compare'
 import { aPhoto } from '../../../testUtils/a-photo'
@@ -15,10 +15,12 @@ describe('useViewport', () => {
   let controls: ViewportControls
   let resizeEverything: () => void
   let rendered: ReturnType<typeof render>
+  let handleCommit: () => void
 
   function Area({ shown = photos }) {
     const ref = useRef<HTMLDivElement>(null)
     controls = useViewport(ref, shown, loader)
+    useLayoutEffect(() => handleCommit())
     return (
       <div ref={ref} data-testid="area">
         {shown.map(({ id }) => (
@@ -48,6 +50,7 @@ describe('useViewport', () => {
     vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(2000)
     stubElementSize(400, 300)
     resizeEverything = stubResizeObserver()
+    handleCommit = () => {}
     loader = new FullSizeLoader(
       { downloadFn: vi.fn(), decodeFn: vi.fn(), onChange: vi.fn() },
       1_000,
@@ -64,6 +67,15 @@ describe('useViewport', () => {
 
   it('shows every photo whole to begin with', () => {
     expect(getTransforms()).toEqual([WHOLE, WHOLE])
+  })
+
+  it('lays out the photos left when the area resizes as soon as one has gone', async () => {
+    handleCommit = () => resizeEverything()
+
+    rendered.rerender(<Area shown={[photos[1]]} />)
+    await nextFrame()
+
+    expect(getTransforms()).toEqual([WHOLE])
   })
 
   describe('zooming with the wheel', () => {

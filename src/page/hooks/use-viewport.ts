@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useState } from 'react'
+import { type RefObject, useEffect, useLayoutEffect, useState } from 'react'
 import type { FullSizeLoader } from '../../compare'
 import type { Photo } from '../../wire/models/photo'
 import { ViewportController } from '../viewport/viewport-controller'
@@ -14,8 +14,9 @@ export function useViewport(
 ): ViewportControls {
   const [controller] = useState(() => new ViewportController())
 
-  // After every render, since a photo may have opened, closed, or left the view.
-  useEffect(() => {
+  // After every render, since a photo may have opened, closed, or left the view. A layout effect,
+  // since the browser can report a resize before an ordinary one runs.
+  useLayoutEffect(() => {
     if (area.current) controller.showPhotos(area.current, photos, loader)
   })
   useEffect(
