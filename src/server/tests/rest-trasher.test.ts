@@ -13,7 +13,7 @@ describe('RestTrasher', () => {
     beforeEach(() => {
       immich = aFakeImmich()
       immich.readPickedIds.mockResolvedValue(['keeper'])
-      trasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.keeperRepository)
+      trasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.markRepository)
     })
 
     describe('when trashing is refused', () => {

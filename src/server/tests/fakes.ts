@@ -9,13 +9,13 @@ import {
   PickRepository,
 } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
-import { KeeperRepository } from '../keeper-repository'
+import { MarkRepository } from '../mark-repository'
 
 function buildServices() {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
   return {
-    keeperRepository: new KeeperRepository(
+    markRepository: new MarkRepository(
       new PickRepository(sender, searcher),
       new FavouriteReader(sender, searcher),
       new PhotoIdRepository('/nowhere'),
@@ -29,15 +29,15 @@ function buildServices() {
 /** The Immich services with every method a test may call replaced by a mock. */
 export function aFakeImmich() {
   const services = buildServices()
-  const { albumReader, keeperRepository, assetTrasher, imageReader } = services
+  const { albumReader, markRepository, assetTrasher, imageReader } = services
   return {
     ...services,
     listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
     readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
     readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
-    readPickedIds: vi.spyOn(keeperRepository, 'readPickedIds').mockResolvedValue([]),
-    pick: vi.spyOn(keeperRepository, 'pick').mockResolvedValue(),
-    unpick: vi.spyOn(keeperRepository, 'unpick').mockResolvedValue(),
+    readPickedIds: vi.spyOn(markRepository, 'readPickedIds').mockResolvedValue([]),
+    pick: vi.spyOn(markRepository, 'pick').mockResolvedValue(),
+    unpick: vi.spyOn(markRepository, 'unpick').mockResolvedValue(),
     isTrashOn: vi.spyOn(assetTrasher, 'isTrashOn').mockResolvedValue(true),
     trash: vi.spyOn(assetTrasher, 'trash').mockResolvedValue(),
     readImage: vi.spyOn(imageReader, 'readImage'),

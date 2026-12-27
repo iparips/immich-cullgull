@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { PhotoIdRepository } from '../../photo-ids'
-import { aPhoto } from '../../testUtils/a-photo'
+import { PhotoIdRepository } from '../../../photo-ids'
+import { aPhoto } from '../../../testUtils/a-photo'
 import { ApiRoutes } from '../api-routes'
-import { RestTrasher } from '../rest-trasher'
-import { aFakeImmich } from './fakes'
+import { RestTrasher } from '../../rest-trasher'
+import { aFakeImmich } from '../../tests/fakes'
 
 const ALBUM = '11111111-1111-4111-8111-111111111111'
 const PHOTO = '22222222-2222-4222-8222-222222222222'
@@ -26,7 +26,7 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.keeperRepository)
+    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.markRepository)
     vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
     routes = new ApiRoutes({ ...immich, lookedAtRepository, restTrasher, fullSizePixelBudget: 9 })
   })

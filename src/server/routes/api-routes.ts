@@ -1,0 +1,31 @@
+import type { ImageSize } from '../../wire/models/image-size'
+import { AlbumRoutes } from './album-routes'
+import { BadRequest } from './bad-request'
+import { PhotoRoutes } from './photo-routes'
+import type { ApiServices, Route } from './route'
+
+export class ApiRoutes {
+  private readonly routes: readonly Route[]
+
+  constructor(services: ApiServices) {
+    this.routes = [...new AlbumRoutes(services).routes, ...new PhotoRoutes(services).routes]
+  }
+
+  /** Null when no route matches. */
+  async handle(request: Request): Promise<Response | null> {
+    const { pathname } = new URL(request.url)
+    const route = this.routes.find(
+      ({ method, path }) => method === request.method && path.test(pathname),
+    )
+    if (!route) return null
+    const [, id, size] = route.path.exec(pathname) ?? []
+    return route
+      .answerFn(request, id, size as ImageSize)
+      .catch((error: unknown) => ApiRoutes.answerBadRequest(error))
+  }
+
+  private static answerBadRequest(error: unknown): Response {
+    if (!(error instanceof BadRequest)) throw error
+    return Response.json({ message: error.message }, { status: 400 })
+  }
+}

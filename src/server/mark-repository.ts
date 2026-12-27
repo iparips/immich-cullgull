@@ -5,7 +5,7 @@ import type { PhotoIdRepository } from '../photo-ids'
  * The photos to keep: those tagged in Immich, and its favourites. A favourite the user unpicked is
  * remembered on this computer, since unpicking never changes the favourite itself.
  */
-export class KeeperRepository {
+export class MarkRepository {
   constructor(
     private readonly pickRepository: PickRepository,
     private readonly favouriteReader: FavouriteReader,

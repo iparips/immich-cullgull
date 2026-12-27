@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ImmichError } from '../../immich'
-import type { ApiRoutes } from '../api-routes'
+import type { ApiRoutes } from '../routes/api-routes'
 import { PageServer } from '../page-server'
 import { RequestGuard } from '../request-guard'
 import { StaticFiles } from '../static-files'

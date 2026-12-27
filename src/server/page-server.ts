@@ -1,6 +1,6 @@
 import { ImmichError } from '../immich'
 import type { TrashOutcome } from '../wire/models/trash-outcome'
-import type { ApiRoutes } from './api-routes'
+import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
 import { TrashRefusal } from './trash-refusal'

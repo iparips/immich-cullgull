@@ -2,15 +2,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AssetSearcher, FavouriteReader, ImmichRequestSender, PickRepository } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
-import { KeeperRepository } from '../keeper-repository'
+import { MarkRepository } from '../mark-repository'
 
-describe('KeeperRepository', () => {
+describe('MarkRepository', () => {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
   const pickRepository = new PickRepository(sender, searcher)
   const favouriteReader = new FavouriteReader(sender, searcher)
   const unpickedFavourites = new PhotoIdRepository('/nowhere')
-  const keepers = new KeeperRepository(pickRepository, favouriteReader, unpickedFavourites)
+  const keepers = new MarkRepository(pickRepository, favouriteReader, unpickedFavourites)
 
   beforeEach(() => {
     vi.restoreAllMocks()
