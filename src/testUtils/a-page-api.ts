@@ -10,6 +10,7 @@ export function aPageApi() {
     readAlbum: vi.spyOn(api, 'readAlbum'),
     readOtherAlbumNames: vi.spyOn(api, 'readOtherAlbumNames'),
     setMark: vi.spyOn(api, 'setMark'),
+    setFavourite: vi.spyOn(api, 'setFavourite'),
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
     applyMarks: vi.spyOn(api, 'applyMarks'),
     archive: vi.spyOn(api, 'archive'),

@@ -145,6 +145,22 @@ describe('PhotoView', () => {
       expect(pressed.map(({ textContent }) => textContent)).toEqual([label])
     })
 
+    it('changes the favourite with F and from the menu, which shows it pressed', () => {
+      const favourite = { ...photos[0], isFavourite: true }
+      const session = aCullSession({ state: aCullState({ photos: [favourite] }) })
+      const { api, downloadFullSize: download } = aPageApi()
+      download.mockReturnValue(new Promise(() => {}))
+      const props = { api, session, photo: favourite, listed: [favourite] }
+      render(<PhotoView {...props} {...{ onShow, onCompare, onClose }} />)
+      const button = screen.getByText('Favourite (F)')
+
+      fireEvent.click(button)
+      press('f')
+
+      expect(button.getAttribute('aria-pressed')).toBe('true')
+      expect(vi.mocked(session.toggleFavourite).mock.calls).toEqual([['a'], ['a']])
+    })
+
     it('takes the cull off with U, and dims a photo that is culled', () => {
       const session = renderPhoto(0, { state: aCullState({ photos, culledIds: ['a'] }) })
 

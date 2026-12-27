@@ -21,4 +21,9 @@ export class FavouriteRepository {
     const { isFavorite } = await this.sender.sendJson<{ isFavorite: boolean }>('GET', path)
     return isFavorite
   }
+
+  async setFavourite(photoId: string, isFavourite: boolean): Promise<void> {
+    const body = { ids: [photoId], isFavorite: isFavourite }
+    await this.sender.sendJson('PATCH', '/api/assets', body)
+  }
 }

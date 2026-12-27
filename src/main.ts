@@ -37,12 +37,16 @@ function readConfig(): ServerConfig {
   }
 }
 
-function buildMarkRepository(sender: ImmichRequestSender, searcher: AssetSearcher): MarkRepository {
+function buildMarkRepository(
+  sender: ImmichRequestSender,
+  searcher: AssetSearcher,
+  favouriteRepository: FavouriteRepository,
+): MarkRepository {
   return new MarkRepository(
     new TagRepository(sender, searcher, 'pick'),
     new TagRepository(sender, searcher, 'to-be-deleted'),
     new FavouritePickRepository(
-      new FavouriteRepository(sender, searcher),
+      favouriteRepository,
       new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
     ),
     new TagRepository(sender, searcher, 'to-be-archived'),
@@ -65,7 +69,8 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
-  const markRepository = buildMarkRepository(sender, searcher)
+  const favouriteRepository = new FavouriteRepository(sender, searcher)
+  const markRepository = buildMarkRepository(sender, searcher, favouriteRepository)
   const archiveRepository = new ArchiveRepository(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
   const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
@@ -77,6 +82,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     ...buildMoveServices(photoTrasher, markRepository, archiveRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
+    favouriteRepository,
   })
 }
 

@@ -46,6 +46,17 @@ describe('CullSessionFactory', () => {
     })
   })
 
+  it('changes the favourite of the photo given in toggleFavourite', async () => {
+    await openAlbum([])
+    fake.setMark.mockResolvedValue()
+    fake.setFavourite.mockResolvedValue()
+
+    await session.toggleFavourite('b')
+
+    expect(fake.setFavourite.mock.calls).toEqual([['b', true]])
+    expect(session.state.album.isFavourite('b')).toBe(true)
+  })
+
   describe('trashCulled', () => {
     it('sends the culled photos and drops them from the album', async () => {
       await openAlbum(['a'])

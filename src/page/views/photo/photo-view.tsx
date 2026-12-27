@@ -10,12 +10,7 @@ export function PhotoView(props: PhotoViewPorts) {
   const { state, otherAlbumNames } = session
   return (
     <section className="compare alone">
-      <PhotoToolbar
-        state={state}
-        mark={state.album.getMark(photo.id)}
-        actions={actions}
-        pane={pane}
-      />
+      <PhotoToolbar {...{ state, photo, actions, pane }} />
       <ShortcutsPane {...pane} />
       <ul className="tiles" ref={areaRef}>
         <PhotoTile

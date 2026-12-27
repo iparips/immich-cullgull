@@ -21,6 +21,8 @@ export interface SessionContents {
 export interface CullSession extends SessionContents {
   /** Adds the mark, or takes it off a photo that has it. */
   toggleMark(photoId: string, mark: ToggledMark): Promise<void>
+  /** Picks a photo it makes a favourite. */
+  toggleFavourite(photoId: string): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
   /** Trashes all of the current group but its picks and the marked, then closes it if all moved. */

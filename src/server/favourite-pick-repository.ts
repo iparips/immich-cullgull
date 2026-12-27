@@ -3,7 +3,7 @@ import type { PhotoIdRepository } from '../photo-ids'
 
 /**
  * Immich's favourites, which count as picked but for those the user unpicked. These are remembered
- * on this computer, since the favourite itself never changes.
+ * on this computer, since unpicking leaves the favourite itself alone.
  */
 export class FavouritePickRepository {
   constructor(

@@ -147,4 +147,14 @@ describe('CullAlbum', () => {
       new CullAlbum([plain, lookedAt], PhotoMarks.build(), new Set(['looked-at'])),
     )
   })
+
+  it('changes one photo alone in setFavourite, and leaves the marks', () => {
+    const changed = album.setFavourite('culled', true)
+
+    expect(photos.filter(({ id }) => changed.isFavourite(id))).toEqual([culled])
+    expect(changed.photos.filter((_, index) => index !== 4)).toEqual(
+      photos.filter((_, index) => index !== 4),
+    )
+    expect(changed.marks).toBe(album.marks)
+  })
 })

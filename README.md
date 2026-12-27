@@ -56,7 +56,7 @@ The key needs these nine permissions:
 - tag.create
 - tag.asset
 
-Only archiving uses asset.update. Without it, everything else still works.
+Only archiving and changing favourites use asset.update. Without it, everything else still works.
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
@@ -70,25 +70,26 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 Press ? in any view of an album to list its shortcuts.
 
-| Key          | In the album grid                                                    | One photo                   | Side by side                  |
-| ------------ | -------------------------------------------------------------------- | --------------------------- | ----------------------------- |
-| Arrows       | Move the focus                                                       | Previous or next photo      | Move the focus                |
-| P            | Pick or unpick                                                       | Pick or unpick              | Pick or unpick                |
-| X            | Cull the photo, or all when several are selected                     | Cull                        | Cull                          |
-| U            | Take the cull off, from one or all selected                          | Take the cull off           | Take out of the group or view |
-| Shift+A      | -                                                                    | Mark to archive, or undo it | Mark to archive, or undo it   |
-| Shift+X      | -                                                                    | -                           | Bring back the culled         |
-| Shift+D      | -                                                                    | -                           | Delete the unpicked           |
-| Enter        | Open the selected photos, or else the selected group or the next one | Open its group              | -                             |
-| Space        | Select                                                               | -                           | -                             |
-| G            | Group the selected                                                   | -                           | -                             |
-| A            | Auto group by time                                                   | -                           | -                             |
-| R            | Show only the unpicked, or all                                       | -                           | -                             |
-| N            | -                                                                    | -                           | Next group                    |
-| +, -, 0      | -                                                                    | Zoom in, out, reset         | Zoom in, out, reset           |
-| Shift+arrows | -                                                                    | Move the zoomed area        | Move the zoomed area          |
-| Escape       | Clear the selection                                                  | Back to the grid            | Back to the grid              |
-| ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts  | Show or hide the shortcuts    |
+| Key          | In the album grid                                                    | One photo                    | Side by side                  |
+| ------------ | -------------------------------------------------------------------- | ---------------------------- | ----------------------------- |
+| Arrows       | Move the focus                                                       | Previous or next photo       | Move the focus                |
+| P            | Pick or unpick                                                       | Pick or unpick               | Pick or unpick                |
+| X            | Cull the photo, or all when several are selected                     | Cull                         | Cull                          |
+| U            | Take the cull off, from one or all selected                          | Take the cull off            | Take out of the group or view |
+| F            | -                                                                    | Make a favourite, or undo it | Make a favourite, or undo it  |
+| Shift+A      | -                                                                    | Mark to archive, or undo it  | Mark to archive, or undo it   |
+| Shift+X      | -                                                                    | -                            | Bring back the culled         |
+| Shift+D      | -                                                                    | -                            | Delete the unpicked           |
+| Enter        | Open the selected photos, or else the selected group or the next one | Open its group               | -                             |
+| Space        | Select                                                               | -                            | -                             |
+| G            | Group the selected                                                   | -                            | -                             |
+| A            | Auto group by time                                                   | -                            | -                             |
+| R            | Show only the unpicked, or all                                       | -                            | -                             |
+| N            | -                                                                    | -                            | Next group                    |
+| +, -, 0      | -                                                                    | Zoom in, out, reset          | Zoom in, out, reset           |
+| Shift+arrows | -                                                                    | Move the zoomed area         | Move the zoomed area          |
+| Escape       | Clear the selection                                                  | Back to the grid             | Back to the grid              |
+| ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts   | Show or hide the shortcuts    |
 
 To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
 
@@ -101,7 +102,7 @@ You can also zoom with the wheel or a pinch, and drag to move.
 ## The Four Kinds Of Button
 
 - View filters, sorts and groups the photos in the grid. It changes no photo.
-- Plan marks photos as picked, culled or to be archived. Nothing leaves the album.
+- Plan marks photos as picked, culled or to be archived, and changes favourites. Nothing leaves the album.
 - Act deletes or archives the photos you marked, and says how many.
 - Undo takes back the last delete or archive.
 
@@ -111,7 +112,7 @@ There are two ways to plan. Pick the keepers, then press "Delete the unpicked". 
 
 A pick is a tag named "pick" in Immich, so you can see and search for your picks there too. Immich also writes the tag to the photo's .xmp file.
 
-A favourite in Immich counts as picked until you unpick it, and picking never changes the favourite itself. The page remembers favourites you unpicked in state/unpicked-favourites.txt. Deleting that file picks them again.
+A favourite in Immich counts as picked until you unpick it, and picking never changes the favourite itself. The page remembers favourites you unpicked in state/unpicked-favourites.txt. Deleting that file picks them again. When viewing or comparing photos, F or the star makes one a favourite in Immich, or takes that off. A new favourite is picked too. One that stops being a favourite keeps its pick.
 
 Because favourites are keepers, an album holding one can be deleted down to it without you picking anything else.
 

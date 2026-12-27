@@ -29,4 +29,16 @@ describe('FavouriteRepository', () => {
     expect(sendJson).toHaveBeenCalledWith('GET', '/api/assets/photo-1')
     expect(isFavourite).toBe(true)
   })
+
+  it.each([true, false])('sends isFavourite %s for the photo from setFavourite', async (value) => {
+    const { sender, sendJson } = aFakeSender()
+    sendJson.mockResolvedValue(null)
+    const { searcher } = aFakeSearcher(sender, [])
+
+    await new FavouriteRepository(sender, searcher).setFavourite('photo-1', value)
+
+    expect(sendJson.mock.calls).toEqual([
+      ['PATCH', '/api/assets', { ids: ['photo-1'], isFavorite: value }],
+    ])
+  })
 })

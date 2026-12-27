@@ -13,12 +13,15 @@ interface PhotoPlanSectionProps {
   /** Null when there is no photo to mark. */
   mark: PhotoMark | null
   onToggle: (mark: ToggledMark) => void
+  isFavourite: boolean
+  onToggleFavourite: () => void
   /** The button that takes the photo out, side by side. */
   children?: ReactNode
 }
 
 /** Marks one photo, and shows the mark it has. */
-export function PhotoPlanSection({ mark, onToggle, children }: PhotoPlanSectionProps) {
+export function PhotoPlanSection(props: PhotoPlanSectionProps) {
+  const { mark, onToggle, isFavourite, onToggleFavourite, children } = props
   return (
     <ControlSection kind="Plan">
       {MARK_BUTTONS.map((button) => (
@@ -32,6 +35,14 @@ export function PhotoPlanSection({ mark, onToggle, children }: PhotoPlanSectionP
           {button.label}
         </button>
       ))}
+      <button
+        data-action="favourite"
+        aria-pressed={isFavourite}
+        disabled={mark === null}
+        onClick={onToggleFavourite}
+      >
+        Favourite (F)
+      </button>
       {children}
     </ControlSection>
   )

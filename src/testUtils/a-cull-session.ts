@@ -37,6 +37,7 @@ const aMockChange = () => vi.fn(() => Promise.resolve())
 function buildMockChanges() {
   return {
     toggleMark: aMockChange(),
+    toggleFavourite: aMockChange(),
     update: vi.fn(),
     moveOn: aMockChange(),
     trashGroupUnpicked: aMockChange(),

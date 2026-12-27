@@ -18,7 +18,8 @@ type MoveChanges = Pick<
   | 'archivePhotos'
   | 'undo'
 >
-type SessionChanges = MoveChanges & Pick<CullSession, 'toggleMark' | 'update' | 'moveOn'>
+type SessionChanges = MoveChanges &
+  Pick<CullSession, 'toggleMark' | 'toggleFavourite' | 'update' | 'moveOn'>
 
 export class CullSessionFactory {
   /** Opens an album, passing on its session once it is read and after every change. */
@@ -43,6 +44,7 @@ export class CullSessionFactory {
     const groupMover = new GroupMover(api, sessionRepository)
     return {
       toggleMark: (photoId, mark) => markSaver.toggle(photoId, mark),
+      toggleFavourite: (photoId) => markSaver.toggleFavourite(photoId),
       moveOn: () => groupMover.moveOn(),
       ...CullSessionFactory.buildMoveChanges(api, albumId, sessionRepository, groupMover),
       update: (changeFn) => {

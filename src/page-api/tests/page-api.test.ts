@@ -57,6 +57,15 @@ describe('PageApi', () => {
       })
     })
 
+    it('sends isFavourite from setFavourite', async () => {
+      await api.setFavourite('photo-1', false)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/favourites/photo-1', {
+        method: 'PUT',
+        body: '{"isFavourite":false}',
+      })
+    })
+
     it('sends the photos from archive, and returns the outcome', async () => {
       const outcome = { trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null }
       fetchFn.mockResolvedValue(Response.json(outcome))

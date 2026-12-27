@@ -17,6 +17,7 @@ interface CompareToolbarProps {
 
 export function CompareToolbar(props: CompareToolbarProps) {
   const { session, comparison, focusedId, actions, pane } = props
+  const { album } = session.state
   const culledCount = actions.rest.culledIds.length
   const onFocused = (actFn: (photoId: string) => void) => {
     if (focusedId !== null) actFn(focusedId)
@@ -30,8 +31,10 @@ export function CompareToolbar(props: CompareToolbarProps) {
       {comparison.isGroup && <button onClick={() => actions.openNext()}>Next group (N)</button>}
       <button onClick={pane.toggle}>Shortcuts (?)</button>
       <PhotoPlanSection
-        mark={focusedId === null ? null : session.state.album.getMark(focusedId)}
+        mark={focusedId === null ? null : album.getMark(focusedId)}
         onToggle={(mark) => onFocused((id) => actions.toggleMark(id, mark))}
+        isFavourite={focusedId !== null && album.isFavourite(focusedId)}
+        onToggleFavourite={() => onFocused((id) => actions.toggleFavourite(id))}
       >
         <button onClick={() => onFocused((id) => actions.takeOut(id))} disabled={!focusedId}>
           {comparison.isGroup ? 'Ungroup' : 'Take out'} (U)

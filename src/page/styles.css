@@ -61,6 +61,11 @@ button[data-action='archive'][aria-pressed='true'] {
   color: var(--accent);
 }
 
+button[data-action='favourite'][aria-pressed='true'] {
+  border-color: var(--star);
+  color: var(--star);
+}
+
 button[aria-pressed='true'] {
   border-color: var(--picked);
   color: var(--picked);
