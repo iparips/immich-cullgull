@@ -69,6 +69,7 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
           onShow={(photoId) => screens.showPhotos([photoId])}
           onCompare={screens.showGroup}
           onClose={screens.showGrid}
+          onArchived={(nextId) => screens.replaceViewed(viewed.id, nextId)}
         />
       </>
     )

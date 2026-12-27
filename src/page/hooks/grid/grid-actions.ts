@@ -56,6 +56,9 @@ export class GridActions {
       }),
       ...(focusedId === null ? [] : [select(focusedId)]),
       new Shortcut('Group the selected', { g: () => this.selected.group() }),
+      new Shortcut('Archive the selected', {
+        'Shift+A': () => this.selected.buildArchive().run(),
+      }),
       new Shortcut('Auto group by time', { a: () => this.groupByTime() }),
       new Shortcut('Show only the unpicked, or all', {
         r: () => this.arranging.onToggleUnpicked(),

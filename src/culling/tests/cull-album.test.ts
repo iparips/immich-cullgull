@@ -122,22 +122,18 @@ describe('CullAlbum', () => {
     ['picked', 'culled', 'culled'],
     ['picked', 'picked', 'none'],
     ['culled', 'culled', 'none'],
-    ['marked', 'to-archive', 'none'],
     ['marked', 'culled', 'culled'],
   ] as const)('toggles %s with %s to %s in getToggledMark', (id, mark, expected) => {
     expect(album.getToggledMark(id, mark)).toBe(expected)
   })
 
-  it.each(['culled', 'to-archive'] as const)(
-    'makes a favourite picked again when it is no longer %s',
-    (mark) => {
-      const favourite = aPhoto({ id: 'favourite', isFavourite: true })
-      const marks = PhotoMarks.build().setMark('favourite', mark)
-      const album = new CullAlbum([favourite], marks, new Set())
+  it('makes a favourite picked again when it is no longer culled', () => {
+    const favourite = aPhoto({ id: 'favourite', isFavourite: true })
+    const marks = PhotoMarks.build().setMark('favourite', 'culled')
+    const album = new CullAlbum([favourite], marks, new Set())
 
-      expect(album.getToggledMark('favourite', mark)).toBe('picked')
-    },
-  )
+    expect(album.getToggledMark('favourite', 'culled')).toBe('picked')
+  })
 
   it('keeps the earlier looked-at photos and adds these on markLookedAt', () => {
     expect(album.markLookedAt(['plain']).lookedAtIds).toEqual(new Set(['looked-at', 'plain']))

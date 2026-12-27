@@ -117,7 +117,7 @@ describe('CompareView', () => {
       const buttons = within(screen.getByLabelText('Plan')).getAllByRole<HTMLButtonElement>(
         'button',
       )
-      expect(buttons.map(({ disabled }) => disabled)).toEqual([true, true, true, true, true])
+      expect(buttons.map(({ disabled }) => disabled)).toEqual([true, true, true, true])
     })
   })
 
@@ -125,13 +125,13 @@ describe('CompareView', () => {
     ['Shift+A', () => press('A', true)],
     ['the toolbar button', () => fireEvent.click(screen.getByText('Archive (Shift+A)'))],
     ["the photo's button", () => fireEvent.click(screen.getAllByText('Archive')[1])],
-  ])('marks a photo to archive with %s', (_, actFn) => {
+  ])('archives a photo with %s', (_, actFn) => {
     const session = renderGroup(aGroup({ photoIds: ['a', 'b'] }))
 
     press('ArrowRight')
     actFn()
 
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['b', 'to-archive']])
+    expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[['b']]])
   })
 
   it('keeps a photo marked to archive in the view, and says so', () => {
@@ -247,15 +247,6 @@ describe('CompareView', () => {
       fireEvent.click(screen.getByText('Delete the 2 culled'))
 
       expect(session.trashCulled).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
-    })
-
-    it('archives the marked among its own photos', () => {
-      const state = aCullState({ photos, toArchiveIds: ['a', 'h'], groups: [group] })
-      const session = renderGroup(group, [], { state })
-
-      fireEvent.click(screen.getByText('Archive the 1 marked'))
-
-      expect(session.archiveMarked).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
     })
 
     it('does nothing on Shift+D with no pick, and says why', () => {

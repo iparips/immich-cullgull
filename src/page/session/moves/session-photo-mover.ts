@@ -1,6 +1,5 @@
 import { GroupRest } from '../../../culling'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
-import type { MarksRequest } from '../../../wire/models/move-requests'
 import type { CullSessionRepository } from '../cull-session-repository'
 import type { GroupMover } from '../group-mover'
 import type { AlbumReloader } from './album-reloader'
@@ -35,29 +34,21 @@ export class SessionPhotoMover {
   async trashCulled(photoIds: readonly string[]): Promise<void> {
     const { culledIds } = this.sessionRepository.get().state.album
     const trashIds = photoIds.filter((id) => culledIds.has(id))
-    await this.sendAndShow({ trashIds, archiveIds: [], keeperIds: [] })
+    const request = { trashIds, archiveIds: [], keeperIds: [] }
+    const outcome = await this.moveSender.applyMarks(request)
+    if (outcome) await this.showOutcome(outcome)
   }
 
-  async archiveMarked(photoIds: readonly string[]): Promise<void> {
-    const { toArchiveIds } = this.sessionRepository.get().state.album
-    const archiveIds = photoIds.filter((id) => toArchiveIds.has(id))
-    await this.sendAndShow({ trashIds: [], archiveIds, keeperIds: [] })
-  }
-
-  async archivePhotos(photoIds: readonly string[]): Promise<void> {
+  async archivePhotos(photoIds: readonly string[]): Promise<boolean> {
     const outcome = await this.moveSender.archive(photoIds)
     if (outcome) await this.showOutcome(outcome)
+    return outcome?.keptIds.length === 0
   }
 
   /** Null when nothing may be trashed, or as from MoveSender.applyMarks. */
   private async sendTrashOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
     const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
     return rest.canBeTrashed() ? this.moveSender.applyMarks(rest.buildTrashRequest()) : null
-  }
-
-  private async sendAndShow(request: MarksRequest): Promise<void> {
-    const outcome = await this.moveSender.applyMarks(request)
-    if (outcome) await this.showOutcome(outcome)
   }
 
   private async showOutcome(outcome: MoveOutcome): Promise<void> {

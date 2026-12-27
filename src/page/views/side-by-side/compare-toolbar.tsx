@@ -40,7 +40,7 @@ export function CompareToolbar(props: CompareToolbarProps) {
           {comparison.isGroup ? 'Ungroup' : 'Take out'} (U)
         </button>
       </PhotoPlanSection>
-      <ActSection actions={actions.moveActions} />
+      <ActSection actions={[...actions.moveActions, actions.buildArchive(focusedId)]} />
       <UndoSection session={session}>
         <button onClick={() => actions.bringBackCulled()} disabled={culledCount === 0}>
           Bring back the culled (Shift+X)

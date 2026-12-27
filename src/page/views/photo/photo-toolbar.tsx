@@ -1,18 +1,21 @@
 import type { PhotoActions } from '../../hooks/photo/photo-actions'
 import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
-import type { CullState } from '../../../culling'
 import type { Photo } from '../../../wire/models/photo'
+import type { CullSession } from '../../session/cull-session'
 import { GroupColour } from '../group-colour'
+import { ActSection } from '../sections/act-section'
 import { PhotoPlanSection } from '../sections/photo-plan-section'
+import { UndoSection } from '../sections/undo-section'
 
 interface PhotoToolbarProps {
-  state: CullState
+  session: CullSession
   photo: Photo
   actions: PhotoActions
   pane: ShortcutsPaneState
 }
 
-export function PhotoToolbar({ state, photo, actions, pane }: PhotoToolbarProps) {
+export function PhotoToolbar({ session, photo, actions, pane }: PhotoToolbarProps) {
+  const { state } = session
   const { previous, next, groupIndex, position } = actions
   return (
     <div className="toolbar">
@@ -41,6 +44,8 @@ export function PhotoToolbar({ state, photo, actions, pane }: PhotoToolbarProps)
         isFavourite={photo.isFavourite}
         onToggleFavourite={() => actions.toggleFavourite()}
       />
+      <ActSection actions={[actions.archive]} />
+      <UndoSection session={session} />
     </div>
   )
 }

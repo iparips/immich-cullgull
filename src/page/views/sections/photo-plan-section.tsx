@@ -6,7 +6,6 @@ import { ControlSection } from './control-section'
 const MARK_BUTTONS: readonly { mark: ToggledMark; action: string; label: string }[] = [
   { mark: 'picked', action: 'pick', label: 'Pick (P)' },
   { mark: 'culled', action: 'cull', label: 'Cull (X)' },
-  { mark: 'to-archive', action: 'archive', label: 'Archive (Shift+A)' },
 ]
 
 interface PhotoPlanSectionProps {

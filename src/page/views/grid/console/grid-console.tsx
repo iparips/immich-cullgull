@@ -5,6 +5,7 @@ import type { MoveAction } from '../../../hooks/move-actions/move-action'
 import { MoveActionFactory } from '../../../hooks/move-actions/move-action-factory'
 import type { CullSession } from '../../../session/cull-session'
 import { ActSection } from '../../sections/act-section'
+import { ControlSection } from '../../sections/control-section'
 import { UndoSection } from '../../sections/undo-section'
 import { OpenButtons } from './open-buttons'
 import { PlanSelectedSection } from './plan-selected-section'
@@ -25,19 +26,23 @@ export function GridConsole(props: GridConsoleProps) {
   const { album } = session.state
   return (
     <aside className="console">
-      <p>
-        {album.photos.length} photos, {album.pickedIds.size} picked
-      </p>
-      <p className="count">{describeGroups(session.state)}</p>
-      <OpenButtons grid={grid} />
+      <ControlSection kind="Album">
+        <p>
+          {album.photos.length} photos, {album.pickedIds.size} picked
+        </p>
+        <p className="count">{describeGroups(session.state)}</p>
+        <OpenButtons grid={grid} />
+      </ControlSection>
       <ViewSection {...{ session, arrangement, onArrange, grid }} />
       <PlanSelectedSection
         selected={grid.actions.selected}
         selectedCount={grid.selection.selectedIds.size}
       />
       <ActSection actions={buildMoveActions(props)} />
-      <UndoSection session={session} />
-      {session.message && <p role="alert">{session.message}</p>}
+      <div className="console-foot">
+        <UndoSection session={session} />
+        {session.message && <p role="alert">{session.message}</p>}
+      </div>
     </aside>
   )
 }
@@ -49,7 +54,7 @@ function describeGroups({ groups, currentIndex }: CullState): string {
   return `Group ${currentIndex + 1} of ${groups.length} selected, ${photoCount} photos`
 }
 
-/** The culled and the marked go whatever the year, and the unpicked only from the year chosen. */
+/** The culled go whatever the year, and the unpicked only from the year chosen. */
 function buildMoveActions(props: GridConsoleProps): MoveAction[] {
   const { session, canDeleteUnpicked, grid } = props
   const { year } = props.arrangement
@@ -57,11 +62,7 @@ function buildMoveActions(props: GridConsoleProps): MoveAction[] {
   const albumIds = album.photos.map(({ id }) => id)
   const yearIds = album.getPhotosOf(year).map(({ id }) => id)
   const factory = new MoveActionFactory(session)
-  const actions = [
-    factory.buildTrashCulled(albumIds),
-    factory.buildArchiveSelected([...grid.selection.selectedIds]),
-    factory.buildArchiveMarked(albumIds),
-  ]
+  const actions = [factory.buildTrashCulled(albumIds), grid.actions.selected.buildArchive()]
   if (!canDeleteUnpicked) return actions
   const labelEnd = year === null ? '' : ` of ${year}`
   const trashFn = () => void session.trashUnpicked(yearIds)

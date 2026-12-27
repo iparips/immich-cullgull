@@ -26,17 +26,16 @@ export class MoveActionFactory {
     return this.buildTrash({ label, count }, () => void this.session.trashCulled(photoIds))
   }
 
-  buildArchiveMarked(photoIds: readonly string[]): MoveAction {
-    const { toArchiveIds } = this.session.state.album
-    const count = photoIds.filter((id) => toArchiveIds.has(id)).length
-    const label = describe('Archive', count, 'marked')
-    return this.buildArchive({ label, count }, () => void this.session.archiveMarked(photoIds))
+  /** One open photo, or null when none is left. */
+  buildArchivePhoto(photoId: string | null, archiveFn: (photoId: string) => void): MoveAction {
+    const button = { label: 'Archive (Shift+A)', count: photoId === null ? 0 : 1 }
+    return this.buildArchive(button, () => photoId !== null && archiveFn(photoId))
   }
 
   /** Whatever their marks. */
   buildArchiveSelected(photoIds: readonly string[]): MoveAction {
     const count = photoIds.length
-    const label = describe('Archive', count, 'selected')
+    const label = `${describe('Archive', count, 'selected')} (Shift+A)`
     return this.buildArchive({ label, count }, () => void this.session.archivePhotos(photoIds))
   }
 

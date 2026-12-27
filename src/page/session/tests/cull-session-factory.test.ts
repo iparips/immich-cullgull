@@ -102,15 +102,15 @@ describe('CullSessionFactory', () => {
       expect(session.message).toBe("1 photo restored from Immich's trash.")
     })
 
-    it('sends a photo archived for its mark as archived and as marked, and says it came back', async () => {
-      fake.applyMarks.mockResolvedValue({
+    it('sends a photo marked to archive as archived and as marked, and says it came back', async () => {
+      fake.archive.mockResolvedValue({
         trashedIds: [],
         archivedIds: ['b'],
         keptIds: [],
         failure: null,
       })
       await openAlbum([], 'album-1', ['b'])
-      await session.archiveMarked(['a', 'b'])
+      await session.archivePhotos(['b'])
 
       await session.undo()
 

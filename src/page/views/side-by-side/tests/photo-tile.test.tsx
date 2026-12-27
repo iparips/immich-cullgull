@@ -33,9 +33,9 @@ describe('PhotoTile', () => {
   })
 
   it.each([
-    ['has', true, ['Pick', 'Cull', 'Archive', '☆']],
+    ['has', true, ['Pick', 'Cull', '☆', 'Archive']],
     ['leaves out', false, []],
-  ])('%s the buttons that mark it when hasMarkButtons is %s', (_, hasMarkButtons, expected) => {
+  ])('%s the buttons that change it when hasMarkButtons is %s', (_, hasMarkButtons, expected) => {
     const buttons = renderTile('ready', null, { hasMarkButtons }).querySelectorAll('[data-action]')
 
     expect([...buttons].map(({ textContent }) => textContent)).toEqual(expected)

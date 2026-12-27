@@ -124,9 +124,9 @@ describe('MarkSaver', () => {
       fake.setFavourite.mockRejectedValue(new Error('Immich said no'))
       const saver = new MarkSaver(fake.api, sessionRepository)
 
-      await Promise.all([saver.toggleFavourite('a'), saver.toggle('a', 'to-archive')])
+      await Promise.all([saver.toggleFavourite('a'), saver.toggle('a', 'culled')])
 
-      expect(getShown()).toEqual({ mark: 'to-archive', isFavourite: false })
+      expect(getShown()).toEqual({ mark: 'culled', isFavourite: false })
       expect(sessionRepository.get().message).toBe(
         'The change was not saved, so it is undone. Immich said no',
       )

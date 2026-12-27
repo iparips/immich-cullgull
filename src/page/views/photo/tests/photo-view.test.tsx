@@ -18,7 +18,8 @@ const groups = [aGroup({ photoIds: ['x', 'y'] }), aGroup({ photoIds: ['a', 'b'] 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
 
 describe('PhotoView', () => {
-  const [onShow, onCompare, onClose] = [vi.fn(), vi.fn(), vi.fn()]
+  const [onShow, onCompare, onClose, onArchived] = [vi.fn(), vi.fn(), vi.fn(), vi.fn()]
+  const screens = { onShow, onCompare, onClose, onArchived }
   let downloadFullSize: ReturnType<typeof aPageApi>['downloadFullSize']
 
   const renderPhoto = (
@@ -30,7 +31,7 @@ describe('PhotoView', () => {
     downloadFullSize = fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
     const session = aCullSession({ state: aCullState({ photos, groups }), ...fields })
     const photo = photos[index]
-    render(<PhotoView api={fake.api} {...{ session, photo, listed, onShow, onCompare, onClose }} />)
+    render(<PhotoView api={fake.api} {...{ session, photo, listed, ...screens }} />)
     return session
   }
 
@@ -110,23 +111,22 @@ describe('PhotoView', () => {
   })
 
   describe('marking', () => {
-    it('has a Plan section and no other, and no button that marks under the photo', () => {
+    it('has its sections in order, and no button that marks under the photo', () => {
       renderPhoto(0)
 
       const sections = [...document.querySelectorAll<HTMLElement>('.control-section')]
-      expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['Plan'])
+      expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['Plan', 'Act', 'Undo'])
       expect(document.querySelectorAll('.tile [data-action]')).toHaveLength(0)
     })
 
     it.each([
       ['Pick (P)', 'p', 'picked'],
       ['Cull (X)', 'x', 'culled'],
-      ['Archive (Shift+A)', 'A', 'to-archive'],
     ])('marks the photo from "%s" and with its key', (label, key, mark) => {
       const session = renderPhoto(0)
 
       fireEvent.click(screen.getByText(label))
-      fireEvent.keyDown(document.body, { key, shiftKey: key === 'A' })
+      fireEvent.keyDown(document.body, { key })
 
       expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
         ['a', mark],
@@ -137,7 +137,6 @@ describe('PhotoView', () => {
     it.each([
       ['Pick (P)', { pickedIds: ['a'] }],
       ['Cull (X)', { culledIds: ['a'] }],
-      ['Archive (Shift+A)', { toArchiveIds: ['a'] }],
     ])('shows "%s" alone pressed for %j', (label, marks) => {
       renderPhoto(0, { state: aCullState({ photos, ...marks }) })
 
@@ -151,7 +150,7 @@ describe('PhotoView', () => {
       const { api, downloadFullSize: download } = aPageApi()
       download.mockReturnValue(new Promise(() => {}))
       const props = { api, session, photo: favourite, listed: [favourite] }
-      render(<PhotoView {...props} {...{ onShow, onCompare, onClose }} />)
+      render(<PhotoView {...props} {...screens} />)
       const button = screen.getByText('Favourite (F)')
 
       fireEvent.click(button)
@@ -168,6 +167,37 @@ describe('PhotoView', () => {
 
       expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'culled']])
       expect(document.querySelector('.tile')?.className).toBe('tile culled')
+    })
+  })
+
+  describe('archiving', () => {
+    it.each([
+      ['the next photo', 0, photos, 'b'],
+      ['the previous photo when it is the last', 2, photos, 'b'],
+      ['the grid when it is the only one', 0, [photos[0]], null],
+    ])('archives with Shift+A, then asks for %s', async (_, index, listed, nextId) => {
+      const session = renderPhoto(index, {}, listed)
+
+      fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })
+
+      await expect.poll(() => onArchived.mock.calls).toEqual([[nextId]])
+      expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[[photos[index].id]]])
+    })
+
+    it('stays at the photo when it was not archived', async () => {
+      const archivePhotos = vi.fn(() => Promise.resolve(false))
+      renderPhoto(0, { archivePhotos })
+
+      fireEvent.click(screen.getByText('Archive (Shift+A)'))
+      await archivePhotos.mock.results[0].value
+
+      expect(onArchived).not.toHaveBeenCalled()
+    })
+
+    it('says that a photo was marked to archive', () => {
+      renderPhoto(0, { state: aCullState({ photos, toArchiveIds: ['a'] }) })
+
+      expect(screen.getByText('To archive')).toBeTruthy()
     })
   })
 
