@@ -43,6 +43,8 @@ function buildMockChanges() {
     finishPhotos: aMockChange(),
     trashUnpicked: aMockChange(),
     trashCulled: aMockChange(),
+    archiveMarked: aMockChange(),
+    archivePhotos: aMockChange(),
     undo: aMockChange(),
   }
 }

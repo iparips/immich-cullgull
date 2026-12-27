@@ -110,6 +110,26 @@ describe('CullSessionFactory', () => {
       )
     })
 
+    it('sends the culled archived from the grid as archived and as culled', async () => {
+      await openAlbum(['a'])
+      fake.archive.mockResolvedValue({
+        trashedIds: [],
+        archivedIds: ['a'],
+        keptIds: [],
+        failure: null,
+      })
+      await session.archivePhotos(['a'])
+
+      await session.undo()
+
+      expect(fake.undo).toHaveBeenCalledWith({
+        trashedIds: [],
+        archivedIds: ['a'],
+        culledIds: ['a'],
+        toArchiveIds: [],
+      })
+    })
+
     it('keeps the order chosen before it', async () => {
       session.update((state) => state.sortPhotos('newest'))
 

@@ -18,7 +18,7 @@ export function AlbumGrid(props: AlbumGridProps) {
         onYearChange={props.onYearChange}
         onSort={grid.sortPhotos}
         canDeleteUnpicked={props.canDeleteUnpicked}
-        selectedCount={grid.selection.selectedIds.size}
+        selectedIds={grid.selection.selectedIds}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
         onCompareGroup={() => grid.actions.compareGroup()}

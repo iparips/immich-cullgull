@@ -1,11 +1,13 @@
 import type { CullState } from '../../../culling'
+import { ArchiveMarkedButton } from './archive-marked-button'
+import { ArchiveSelectedButton } from './archive-selected-button'
 import { ListControls, type ListControlsProps } from './list-controls'
 import { TrashCulledButton } from './trash-culled-button'
 import { TrashUnpickedButton } from './trash-unpicked-button'
 
 interface GridToolbarProps extends ListControlsProps {
   canDeleteUnpicked: boolean
-  selectedCount: number
+  selectedIds: ReadonlySet<string>
   gapText: string
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
@@ -24,7 +26,7 @@ function describeGroups({ groups, currentIndex }: CullState): string {
 }
 
 export function GridToolbar(props: GridToolbarProps) {
-  const { selectedCount } = props
+  const selectedCount = props.selectedIds.size
   const { state } = props.session
   const { photos, pickedIds } = state.album
   return (
@@ -66,6 +68,8 @@ export function GridToolbar(props: GridToolbarProps) {
       </button>
       {props.canDeleteUnpicked && <TrashUnpickedButton session={props.session} year={props.year} />}
       <TrashCulledButton session={props.session} />
+      <ArchiveMarkedButton session={props.session} />
+      <ArchiveSelectedButton session={props.session} selectedIds={props.selectedIds} />
     </div>
   )
 }

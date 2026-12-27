@@ -11,7 +11,13 @@ import { SessionUndoer } from './moves/session-undoer'
 
 type MoveChanges = Pick<
   CullSession,
-  'finishGroup' | 'finishPhotos' | 'trashUnpicked' | 'trashCulled' | 'undo'
+  | 'finishGroup'
+  | 'finishPhotos'
+  | 'trashUnpicked'
+  | 'trashCulled'
+  | 'archiveMarked'
+  | 'archivePhotos'
+  | 'undo'
 >
 type SessionChanges = MoveChanges & Pick<CullSession, 'toggleMark' | 'update' | 'moveOn'>
 
@@ -61,6 +67,8 @@ export class CullSessionFactory {
       finishPhotos: (photoIds) => photoMover.finishPhotos(photoIds),
       trashUnpicked: (photoIds) => photoMover.trashUnpicked(photoIds),
       trashCulled: () => photoMover.trashCulled(),
+      archiveMarked: () => photoMover.archiveMarked(),
+      archivePhotos: (photoIds) => photoMover.archivePhotos(photoIds),
       undo: () => undoer.undo(),
     }
   }

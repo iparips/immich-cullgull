@@ -28,13 +28,19 @@ export class PhotoMover {
       archived.failure === null
         ? await this.photoTrasher.trash(albumId, trashIds)
         : new MovedPhotos([], archived.failure)
-    const movedIds = new Set([...archived.movedIds, ...trashed.movedIds])
-    return {
-      trashedIds: trashed.movedIds,
-      archivedIds: archived.movedIds,
-      keptIds: [...request.trashIds, ...request.archiveIds].filter((id) => !movedIds.has(id)),
-      failure: trashed.failure,
-    }
+    const keptIds = PhotoMover.findKept(
+      [...request.trashIds, ...request.archiveIds],
+      [...archived.movedIds, ...trashed.movedIds],
+    )
+    const { failure } = trashed
+    return { trashedIds: trashed.movedIds, archivedIds: archived.movedIds, keptIds, failure }
+  }
+
+  /** Needs no marks read, since each photo was chosen by hand. */
+  async archive(albumId: string, photoIds: string[]): Promise<MoveOutcome> {
+    const { movedIds, failure } = await this.photoArchiver.archive(albumId, photoIds)
+    const keptIds = PhotoMover.findKept(photoIds, movedIds)
+    return { trashedIds: [], archivedIds: movedIds, keptIds, failure }
   }
 
   /** The photos asked for on which the page and Immich still agree. */
@@ -55,6 +61,11 @@ export class PhotoMover {
       trashIds: trashIds.filter((id) => (hasKeepers ? !spared.has(id) : culled.has(id))),
       archiveIds: archiveIds.filter((id) => toArchive.has(id)),
     }
+  }
+
+  private static findKept(askedIds: string[], movedIds: string[]): string[] {
+    const moved = new Set(movedIds)
+    return askedIds.filter((id) => !moved.has(id))
   }
 
   private static refuseWhenNoneIsPicked(keeperIds: string[], pickedIds: string[]): void {

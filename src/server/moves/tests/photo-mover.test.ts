@@ -193,4 +193,25 @@ describe('PhotoMover', () => {
       })
     })
   })
+
+  describe('archive', () => {
+    it('archives a photo without reading any marks', async () => {
+      const outcome = await photoMover.archive('album-1', ['a'])
+
+      expect(immich.archive.mock.calls).toEqual([[['a']]])
+      expect(immich.readMarks).not.toHaveBeenCalled()
+      expect(outcome).toEqual({ trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null })
+    })
+
+    it('reports the photos kept, with the failure, when archiving fails', async () => {
+      immich.archive.mockRejectedValue(new Error('Immich said no'))
+
+      expect(await photoMover.archive('album-1', ['a'])).toEqual({
+        trashedIds: [],
+        archivedIds: [],
+        keptIds: ['a'],
+        failure: 'Immich said no',
+      })
+    })
+  })
 })

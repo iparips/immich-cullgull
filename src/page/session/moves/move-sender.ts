@@ -18,6 +18,12 @@ export class MoveSender {
     return this.send(() => this.api.applyMarks(this.albumId, request))
   }
 
+  /** Null as from applyMarks. */
+  async archive(photoIds: readonly string[]): Promise<MoveOutcome | null> {
+    if (photoIds.length === 0) return null
+    return this.send(() => this.api.archive(this.albumId, photoIds))
+  }
+
   private async send(sendFn: () => Promise<MoveOutcome>): Promise<MoveOutcome | null> {
     if (this.sessionRepository.get().isMoving) return null
     this.sessionRepository.change({ isMoving: true, message: null })

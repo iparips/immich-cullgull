@@ -18,6 +18,11 @@ export class AlbumRoutes {
       path: /^\/api\/albums\/([^/]+)\/apply-marks$/,
       answerFn: (request, id) => this.applyMarks(request, id),
     },
+    {
+      method: 'POST',
+      path: /^\/api\/albums\/([^/]+)\/archive$/,
+      answerFn: (request, id) => this.archive(request, id),
+    },
   ]
 
   constructor(private readonly services: ApiServices) {}
@@ -56,5 +61,12 @@ export class AlbumRoutes {
       keeperIds: RequestIds.checkAll(body.keeperIds),
     })
     return Response.json(outcome)
+  }
+
+  private async archive(request: Request, id: string): Promise<Response> {
+    const albumId = RequestIds.checkAlbum(id)
+    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
+    const checkedIds = RequestIds.checkAll(photoIds)
+    return Response.json(await this.services.photoMover.archive(albumId, checkedIds))
   }
 }

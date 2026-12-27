@@ -255,4 +255,26 @@ describe('SessionPhotoMover', () => {
       expect(session.isMoving).toBe(false)
     })
   })
+
+  it('sends the marked photos alone, with no keeper, from archiveMarked', async () => {
+    await openAlbum({ pickedIds: ['a'], culledIds: ['b'], toArchiveIds: ['c', 'x'] })
+
+    await session.archiveMarked()
+
+    expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
+      trashIds: [],
+      archiveIds: ['c', 'x'],
+      keeperIds: [],
+    })
+  })
+
+  it('sends the photos given whatever their marks, and drops them, from archivePhotos', async () => {
+    await openAlbum({ pickedIds: ['a'], culledIds: ['b'] })
+    fake.archive.mockResolvedValue({ ...nothingMoved, archivedIds: ['a', 'b'] })
+
+    await session.archivePhotos(['a', 'b'])
+
+    expect(fake.archive).toHaveBeenCalledWith('album-1', ['a', 'b'])
+    expect(getAlbumIds()).toEqual(['c', 'x', 'y'])
+  })
 })

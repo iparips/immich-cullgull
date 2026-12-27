@@ -115,9 +115,10 @@ Earlier versions named this tag "cull". If you used one, rename the tag before y
 
 ## Archiving
 
-Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The button is on each photo when you view or compare it. Nothing is archived until you finish the photo's group.
+Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The button is on each photo when you view or compare it. Nothing is archived until you finish the photo's group, or press "Archive the marked" in the album grid.
 
 - A photo has one mark at most: picked, culled or to be archived.
+- In the grid you can also select photos and press "Archive the selected", whatever their marks. An archived photo keeps its pick, but loses a cull or a mark to archive.
 - Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
 

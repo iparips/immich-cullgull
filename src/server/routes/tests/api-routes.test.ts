@@ -13,6 +13,16 @@ const ALBUM = '11111111-1111-4111-8111-111111111111'
 const PHOTO = '22222222-2222-4222-8222-222222222222'
 const OTHER = '33333333-3333-4333-8333-333333333333'
 
+function buildMoveServices(immich: ReturnType<typeof aFakeImmich>) {
+  const { markRepository, archiveRepository } = immich
+  const trasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
+  const archiver = new PhotoArchiver(archiveRepository, markRepository)
+  return {
+    photoMover: new PhotoMover(trasher, markRepository, archiveRepository, archiver),
+    moveUndoer: new MoveUndoer(trasher, markRepository, archiver),
+  }
+}
+
 describe('ApiRoutes', () => {
   let immich: ReturnType<typeof aFakeImmich>
   let lookedAtRepository: PhotoIdRepository
@@ -30,12 +40,9 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    const { markRepository, archiveRepository } = immich
-    const trasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
-    const archiver = new PhotoArchiver(archiveRepository, markRepository)
-    photoMover = new PhotoMover(trasher, markRepository, archiveRepository, archiver)
-    moveUndoer = new MoveUndoer(trasher, markRepository, archiver)
+    ;({ photoMover, moveUndoer } = buildMoveServices(immich))
     vi.spyOn(photoMover, 'applyMarks')
+    vi.spyOn(photoMover, 'archive')
     vi.spyOn(moveUndoer, 'undo').mockResolvedValue()
     routes = new ApiRoutes({
       ...immich,
@@ -121,6 +128,16 @@ describe('ApiRoutes', () => {
     })
   })
 
+  it('passes on the photos from archive, and returns the outcome', async () => {
+    const outcome = { trashedIds: [], archivedIds: [PHOTO], keptIds: [], failure: null }
+    vi.mocked(photoMover.archive).mockResolvedValue(outcome)
+
+    const response = await send('POST', `/api/albums/${ALBUM}/archive`, { photoIds: [PHOTO] })
+
+    expect(photoMover.archive).toHaveBeenCalledWith(ALBUM, [PHOTO])
+    expect(await response?.json()).toEqual(outcome)
+  })
+
   it('undoes the move given', async () => {
     const request = {
       trashedIds: [PHOTO],
@@ -182,6 +199,7 @@ describe('ApiRoutes', () => {
       ],
       ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO], keeperIds: [] }],
       ['POST', '/api/looked-at', undefined],
+      ['POST', `/api/albums/${ALBUM}/archive`, { photoIds: [7] }],
       ['POST', '/api/undo', { trashedIds: [PHOTO], archivedIds: [], culledIds: [] }],
     ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
       const response = await send(method, path, body)
@@ -192,6 +210,7 @@ describe('ApiRoutes', () => {
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
       expect(moveUndoer.undo).not.toHaveBeenCalled()
       expect(photoMover.applyMarks).not.toHaveBeenCalled()
+      expect(photoMover.archive).not.toHaveBeenCalled()
     })
   })
 

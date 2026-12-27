@@ -107,6 +107,17 @@ describe('PageServer', () => {
         expect(response.status).toBe(200)
       })
 
+      it('logs the counts of an archive too', async () => {
+        const outcome = { trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null }
+        routes.handle.mockResolvedValue(Response.json(outcome))
+
+        await send('/api/albums/album-1/archive', { method: 'POST' })
+
+        expect(logger.info).toHaveBeenCalledWith(
+          'Moved: album album-1, trashed 0, archived 1, kept 0',
+        )
+      })
+
       it('logs no counts when the request was malformed', async () => {
         routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
 

@@ -36,6 +36,10 @@ export class PageApi {
     return this.postJson(`/api/albums/${albumId}/apply-marks`, request)
   }
 
+  archive(albumId: string, photoIds: readonly string[]): Promise<MoveOutcome> {
+    return this.postJson(`/api/albums/${albumId}/archive`, { photoIds })
+  }
+
   async undo(request: UndoRequest): Promise<void> {
     await this.send('/api/undo', { method: 'POST', body: JSON.stringify(request) })
   }

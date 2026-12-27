@@ -121,6 +121,17 @@ describe('AlbumGrid', () => {
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
     })
 
+    it('archives the photos selected', () => {
+      const session = aCullSession()
+      renderGrid(session)
+
+      fireEvent.click(screen.getByAltText('a.jpg'))
+      fireEvent.click(screen.getByAltText('c.jpg'))
+      fireEvent.click(screen.getByText('Archive the 2 selected'))
+
+      expect(session.archivePhotos).toHaveBeenCalledWith(['a', 'c'])
+    })
+
     it('takes a photo out of the selection when it is selected again, or Escape clears it', () => {
       renderGrid(aCullSession())
       const countSelected = () => document.querySelectorAll('[aria-selected="true"]').length

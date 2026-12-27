@@ -5,7 +5,7 @@ import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
 import { MoveRefusal } from './moves/move-refusal'
 
-const MOVE_PATH = /^\/api\/albums\/([^/]+)\/apply-marks$/
+const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
 const CLIENT_CLOSED_REQUEST = 499
 
 export type Logger = Pick<Console, 'info' | 'warn' | 'error'>

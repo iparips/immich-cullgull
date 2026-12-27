@@ -30,6 +30,10 @@ export interface CullSession extends SessionContents {
   /** Trashes those of these photos neither picked nor marked to archive. */
   trashUnpicked(photoIds: readonly string[]): Promise<void>
   trashCulled(): Promise<void>
+  /** Archives every photo marked for it, whatever the year. */
+  archiveMarked(): Promise<void>
+  /** Archives these photos, whatever their marks. */
+  archivePhotos(photoIds: readonly string[]): Promise<void>
   /** Takes back what the last press moved, marks included. */
   undo(): Promise<void>
 }

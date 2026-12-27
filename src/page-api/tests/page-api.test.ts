@@ -57,6 +57,19 @@ describe('PageApi', () => {
       })
     })
 
+    it('sends the photos from archive, and returns the outcome', async () => {
+      const outcome = { trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null }
+      fetchFn.mockResolvedValue(Response.json(outcome))
+
+      const answer = await api.archive('album-1', ['a'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/archive', {
+        method: 'POST',
+        body: '{"photoIds":["a"]}',
+      })
+      expect(answer).toEqual(outcome)
+    })
+
     it('sends the four lists from undo', async () => {
       await api.undo({
         trashedIds: ['a'],

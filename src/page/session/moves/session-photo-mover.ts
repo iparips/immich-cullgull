@@ -41,6 +41,16 @@ export class SessionPhotoMover {
     await this.sendAndShow({ trashIds, archiveIds: [], keeperIds: [] })
   }
 
+  async archiveMarked(): Promise<void> {
+    const archiveIds = [...this.sessionRepository.get().state.album.toArchiveIds]
+    await this.sendAndShow({ trashIds: [], archiveIds, keeperIds: [] })
+  }
+
+  async archivePhotos(photoIds: readonly string[]): Promise<void> {
+    const outcome = await this.moveSender.archive(photoIds)
+    if (outcome) await this.showOutcome(outcome)
+  }
+
   private sendMarksOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
     const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
     return this.moveSender.applyMarks(rest.buildMarksRequest())
