@@ -62,7 +62,7 @@ export class PhotoActions {
   }
 
   toggleArchive(): void {
-    void this.session.toggleMark(this.photoId, 'archived')
+    void this.session.toggleMark(this.photoId, 'to-archive')
   }
 
   buildShortcuts(): Shortcuts {

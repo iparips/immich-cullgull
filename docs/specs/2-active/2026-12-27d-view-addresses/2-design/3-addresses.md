@@ -27,7 +27,7 @@ How the address decides what shows, and what happens when it leads nowhere.
 
 - ALBUM and PHOTO are Immich IDs. GROUP is the ID in [4-groups.md](4-groups.md).
 - "Photos not in an album" has the address /album/no-album, from NO_ALBUM_ID. AlbumScreen compares the address's album ID with it to set canDeleteUnpicked.
-- The grid's filter ends every address inside an album, as in `?show=unpicked&year=2021`. The year follows option 1 of D9 in [6-decisions.md](6-decisions.md).
+- The grid's filter ends every address inside an album, as in `?show=unpicked&year=2021`. The year is a parameter per D9 in [6-decisions.md](6-decisions.md).
 - An ID holds only letters, digits, hyphens and underscores. The album's ID goes into a request path, so a crafted address must not reach another one.
 
 AlbumAddress (new) reads and writes these. It is a value, and null stands for the list of albums. Each of its move methods keeps the album and the filter, so no caller has to carry them.

@@ -26,8 +26,11 @@ export class PhotoTrasher {
     const allowedIds = photoIds.filter(canTrashFn)
     const { finishedCount, failure } = await this.sendBatches(allowedIds)
     if (failure === null) return PhotoTrasher.buildOutcome(photoIds, new Set(allowedIds), null)
-    const finishedIds = new Set(allowedIds.slice(0, finishedCount))
-    return this.buildOutcomeFromAlbum(albumId, photoIds, finishedIds, failure)
+    const finishedIds = allowedIds.slice(0, finishedCount)
+    const movedIds = await this.findMovedIds(albumId, allowedIds)
+    if (movedIds) return PhotoTrasher.buildOutcome(photoIds, movedIds, failure)
+    const message = `${failure}. The album could not be read again, so reload the page.`
+    return PhotoTrasher.buildOutcome(photoIds, new Set(finishedIds), message)
   }
 
   /** Throws at the first batch Immich refuses. Restoring them all again is safe. */
@@ -54,21 +57,17 @@ export class PhotoTrasher {
     return this.sendBatches(photoIds, finishedCount + batch.length)
   }
 
-  /** One bad ID fails a whole batch without being named, so the album says what moved. */
-  private async buildOutcomeFromAlbum(
-    albumId: string,
-    photoIds: string[],
-    finishedIds: Set<string>,
-    failure: string,
-  ): Promise<TrashOutcome> {
+  /**
+   * One bad ID fails a whole batch without being named, so the album says what moved. Null when it
+   * cannot be read.
+   */
+  private async findMovedIds(albumId: string, sentIds: string[]): Promise<Set<string> | null> {
     try {
       const photos = await this.albumReader.readPhotos(albumId)
       const albumIds = new Set(photos.map(({ id }) => id))
-      const movedIds = new Set(photoIds.filter((id) => !albumIds.has(id)))
-      return PhotoTrasher.buildOutcome(photoIds, movedIds, failure)
+      return new Set(sentIds.filter((id) => !albumIds.has(id)))
     } catch {
-      const message = `${failure}. The album could not be read again, so reload the page.`
-      return PhotoTrasher.buildOutcome(photoIds, finishedIds, message)
+      return null
     }
   }
 

@@ -18,7 +18,7 @@ const contents: AlbumContents = {
   photos,
   pickedIds: [],
   culledIds: [],
-  archivedIds: [],
+  toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   fullSizePixelBudget: 9,

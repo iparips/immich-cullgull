@@ -136,16 +136,16 @@ describe('PhotoView', () => {
     expect(document.querySelector('.tile')?.className).toBe('tile culled')
   })
 
-  it('archives the photo with Shift+A and from its button, and shows one that is archived', () => {
-    const state = aCullState({ photos, archivedIds: ['a'] })
+  it('marks the photo to archive with Shift+A and from its button, and shows one marked so', () => {
+    const state = aCullState({ photos, toArchiveIds: ['a'] })
     const session = renderPhoto(0, { state })
 
     fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })
-    fireEvent.click(screen.getByText('Archived'))
+    fireEvent.click(screen.getByText('To archive'))
 
     expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-      ['a', 'archived'],
-      ['a', 'archived'],
+      ['a', 'to-archive'],
+      ['a', 'to-archive'],
     ])
   })
 

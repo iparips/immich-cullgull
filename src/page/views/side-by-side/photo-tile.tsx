@@ -25,7 +25,7 @@ interface PhotoTileProps {
   otherNames: string[] | null
   isPicked: boolean
   isCulled: boolean
-  isArchived: boolean
+  isToArchive: boolean
   isFocused: boolean
 }
 
@@ -47,7 +47,7 @@ export function PhotoTile(props: PhotoTileProps) {
       </div>
       <div className="caption">
         <MarkButtons isPicked={isPicked} isCulled={isCulled} />
-        <ArchiveButton isArchived={props.isArchived} />
+        <ArchiveButton isToArchive={props.isToArchive} />
         <FavouriteStar photo={photo} />
         <span title={photo.fileName}>{photo.fileName}</span>
         <CopyNameButton fileName={photo.fileName} />

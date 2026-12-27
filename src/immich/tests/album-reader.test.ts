@@ -43,14 +43,17 @@ describe('AlbumReader', () => {
   })
 
   describe('readPhotos', () => {
-    it('returns photos oldest first', async () => {
+    it('returns the photos not archived, oldest first', async () => {
       const later = aPhoto({ id: 'a', takenAt: '2026-05-01T10:00:05.000Z' })
       const earlier = aPhoto({ id: 'b', takenAt: '2026-05-01T10:00:01.000Z' })
       findPhotos.mockResolvedValue([later, earlier])
 
       const photos = await reader.readPhotos('album-1')
 
-      expect(findPhotos).toHaveBeenCalledWith({ albumIds: { any: ['album-1'] } })
+      expect(findPhotos).toHaveBeenCalledWith({
+        albumIds: { any: ['album-1'] },
+        visibility: { eq: 'timeline' },
+      })
       expect(photos).toEqual([earlier, later])
     })
 

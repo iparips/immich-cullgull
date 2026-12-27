@@ -38,7 +38,7 @@ export class CompareActions {
   }
 
   toggleArchive(photoId: string): void {
-    void this.session.toggleMark(photoId, 'archived')
+    void this.session.toggleMark(photoId, 'to-archive')
   }
 
   /** Takes the cull off every photo here, so that they show again. */

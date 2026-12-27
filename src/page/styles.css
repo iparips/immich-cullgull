@@ -102,7 +102,7 @@ a {
   min-width: 0;
 }
 
-.archived {
+.to-archive {
   color: var(--accent);
 }
 

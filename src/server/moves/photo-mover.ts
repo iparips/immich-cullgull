@@ -1,3 +1,4 @@
+import type { ArchiveRepository } from '../../immich'
 import type { TrashOutcome } from '../../wire/models/trash-outcome'
 import type { TrashRequest } from '../../wire/models/trash-request'
 import type { MarkRepository } from '../mark-repository'
@@ -9,15 +10,19 @@ export class PhotoMover {
   constructor(
     private readonly photoTrasher: PhotoTrasher,
     private readonly markRepository: MarkRepository,
+    private readonly archiveRepository: ArchiveRepository,
   ) {}
 
   /** Throws MoveRefusal, having trashed nothing, when trashing would not be safe. */
   async trash(albumId: string, { photoIds, keeperIds }: TrashRequest): Promise<TrashOutcome> {
-    const { pickedIds, archivedIds } = await this.markRepository.readMarks(albumId)
+    const [{ pickedIds, toArchiveIds }, archivedIds] = await Promise.all([
+      this.markRepository.readMarks(albumId),
+      this.archiveRepository.readArchivedIds(albumId),
+    ])
     if (!keeperIds.some((id) => pickedIds.includes(id))) {
       throw new MoveRefusal('Nothing was trashed: none of the picks is still picked in Immich.')
     }
-    const kept = new Set([...pickedIds, ...archivedIds])
+    const kept = new Set([...pickedIds, ...toArchiveIds, ...archivedIds])
     return this.photoTrasher.trash(albumId, photoIds, (id) => !kept.has(id))
   }
 

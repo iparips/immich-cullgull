@@ -2,9 +2,9 @@ import { TIMELINE_ID } from '../wire/models/timeline'
 import type { AssetFilter } from './asset-searcher'
 
 export class ScopeFilter {
-  /** Finds an album's photos, or for TIMELINE_ID every photo in the timeline. */
+  /** Finds an album's photos, or for TIMELINE_ID every one. Leaves out archived photos. */
   static build(albumId: string): AssetFilter {
-    if (albumId !== TIMELINE_ID) return { albumIds: { any: [albumId] } }
-    return { visibility: { eq: 'timeline' } }
+    const visibility = { eq: 'timeline' } as const
+    return albumId === TIMELINE_ID ? { visibility } : { albumIds: { any: [albumId] }, visibility }
   }
 }

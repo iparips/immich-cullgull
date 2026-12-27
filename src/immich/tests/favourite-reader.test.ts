@@ -13,6 +13,7 @@ describe('FavouriteReader', () => {
 
     expect(findPhotos).toHaveBeenCalledWith({
       albumIds: { any: ['album-1'] },
+      visibility: { eq: 'timeline' },
       isFavorite: { eq: true },
     })
     expect(favouriteIds).toEqual(['photo-1'])

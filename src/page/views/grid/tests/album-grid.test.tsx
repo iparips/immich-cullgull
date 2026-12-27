@@ -55,10 +55,10 @@ describe('AlbumGrid', () => {
       ])
     })
 
-    it('says which photos are archived', () => {
-      renderGrid(aCullSession({ state: aCullState({ archivedIds: ['b'] }) }))
+    it('says which photos are marked to archive', () => {
+      renderGrid(aCullSession({ state: aCullState({ toArchiveIds: ['b'] }) }))
 
-      const cell = screen.getByText('Archived').closest<HTMLElement>('li')
+      const cell = screen.getByText('To archive').closest<HTMLElement>('li')
       expect(cell?.dataset.photoId).toBe('b')
     })
 

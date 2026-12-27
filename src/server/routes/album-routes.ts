@@ -41,10 +41,8 @@ export class AlbumRoutes {
     ])
     const photoIds = photos.map((photo) => photo.id)
     const lookedAtIds = photoIds.filter((id) => allLookedAtIds.has(id))
-    const allArchivedIds = new Set(marks.archivedIds)
-    const archivedIds = photoIds.filter((id) => allArchivedIds.has(id))
     const { fullSizePixelBudget } = this.services
-    const contents = { photos, ...marks, archivedIds, lookedAtIds, isTrashOn, fullSizePixelBudget }
+    const contents = { photos, ...marks, lookedAtIds, isTrashOn, fullSizePixelBudget }
     return Response.json(contents satisfies AlbumContents)
   }
 

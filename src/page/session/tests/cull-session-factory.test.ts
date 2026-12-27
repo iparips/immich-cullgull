@@ -14,7 +14,7 @@ describe('CullSessionFactory', () => {
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
       culledIds,
-      archivedIds: [],
+      toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
       fullSizePixelBudget: 9,

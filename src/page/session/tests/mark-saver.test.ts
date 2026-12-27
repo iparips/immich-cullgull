@@ -21,7 +21,7 @@ describe('MarkSaver', () => {
         photos: [aPhoto({ id: 'a' })],
         pickedIds: [],
         culledIds: [],
-        archivedIds: [],
+        toArchiveIds: [],
         lookedAtIds: [],
         isTrashOn: true,
         fullSizePixelBudget: 9,

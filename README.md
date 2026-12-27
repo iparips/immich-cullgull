@@ -24,7 +24,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 
 - Groups photos taken within seconds of each other, or photos you select by hand, and gives each group a colour.
 - Shows a whole group, or any photos you select, side by side at full size. Zooming or moving one photo does the same to all of them.
-- Marks each photo as a keeper, to be deleted, or archived. Immich favourites show a star and start out as keepers.
+- Marks each photo as a keeper, to be deleted, or to be archived. Immich favourites show a star and start out as keepers.
 - Moves the photos you did not keep to Immich's trash, with an undo. It names the other albums a photo is in first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
@@ -68,7 +68,7 @@ The page answers only on the computer it runs on. Other devices on your network 
 | Arrows       | Move focus                                         | Left and right: previous, next | Move focus                    |
 | P            | Pick or unpick                                     | Pick or unpick                 | Pick or unpick                |
 | C            | Cull, or undo it                                   | Cull, or undo it               | Cull                          |
-| Shift+A      | -                                                  | Archive, or undo it            | Archive, or undo it           |
+| Shift+A      | -                                                  | Mark to archive, or undo it    | Mark to archive, or undo it   |
 | Shift+C      | -                                                  | -                              | Bring back the culled         |
 | F            | View the selected photo, or compare several        | -                              | -                             |
 | Space        | Select, to view or group                           | -                              | -                             |
@@ -103,7 +103,9 @@ Picks stay after a cull. A photo picked in one album counts as picked in every a
 
 ## Culls
 
-Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted until you press "Delete the culled" in the album grid, which needs no pick.
+Cull marks a photo for deletion, as the tag "to-be-deleted" in Immich. Nothing is deleted until you press "Delete the culled" in the album grid, which needs no pick.
+
+Earlier versions named this tag "cull". If you used one, rename the tag before you cull anything here: in Immich, open Tags, choose "cull", press "Edit tag" and name it "to-be-deleted". If the sidebar has no Tags, switch on Tags and its Sidebar option under Account Settings, Features. Until then, photos you culled earlier show no mark, and "Delete the culled" leaves them alone.
 
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
 - Side by side, a culled photo leaves the view. "Bring back the culled" undoes every cull among the photos you are comparing.
@@ -112,15 +114,16 @@ Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted
 
 ## Archiving
 
-Archive moves a photo to Immich's archive at once. The photo leaves Immich's timeline, but stays in its albums. The button is on each photo when you view or compare it, and the grid says which photos are archived.
+Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The button is on each photo when you view or compare it.
 
-- An archived photo is kept: "Delete the rest" and "Delete the unpicked" leave it alone. It does not count as a pick, so you still need one before deleting.
-- A photo is picked, culled or archived, never two at once. Picking or culling an archived photo takes it out of the archive.
-- A photo you had already archived in Immich shows as archived here, even if it is also a favourite or a pick.
+- A photo has one mark at most: picked, culled or to be archived.
+- "Delete the rest" and "Delete the unpicked" leave a marked photo alone. It does not count as a pick, so you still need one before deleting.
+- Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
+- To get a photo back later, open Archive in Immich, select the photo and unarchive it.
 
 ## The Timeline
 
-"All photos in the timeline", above the list of albums, opens the photos that Immich shows under Photos, in an album or not. Archived photos are left out, so one you archive here is gone the next time you open it.
+"All photos in the timeline", above the list of albums, opens the photos that Immich shows under Photos, in an album or not. Archived photos are left out.
 
 - Each photo names the albums it is in. Deleting one removes it from them all.
 - Deleting waits until every album has been checked for those names, which takes longer here than in one album.
@@ -141,7 +144,7 @@ Choose a year above the grid to see only its photos, and "Oldest first" or "Newe
 - Deleting a photo removes it from every album it is in, not only the one you are culling.
 - "Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
-- "Delete the unpicked" in the album grid takes every photo that is not picked or archived, those you have not looked at included. To check them first, use "Show unpicked".
+- "Delete the unpicked" in the album grid takes every photo that is not picked or marked to archive, those you have not looked at included. To check them first, use "Show unpicked".
 - "Undo delete" restores the last delete, whichever button made it. It goes when you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 

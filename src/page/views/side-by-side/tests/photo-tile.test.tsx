@@ -20,7 +20,7 @@ describe('PhotoTile', () => {
         otherNames={[]}
         isPicked={false}
         isCulled={false}
-        isArchived={false}
+        isToArchive={false}
         isFocused={false}
       />,
     ).container

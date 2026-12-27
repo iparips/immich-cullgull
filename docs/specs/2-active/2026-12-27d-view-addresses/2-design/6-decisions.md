@@ -7,9 +7,11 @@ updated: 2026-12-27
 
 D1 to D8 are in the [requirements decisions](../1-requirements/decisions/1-index.md).
 
-## D9: Is the year chosen in the grid part of the address? [open, blocking]
+## D9: Is the year chosen in the grid part of the address? [resolved 2026-12-27]
 
-Blocks the build's step 5, the addresses. The design is written for option 1, and option 2 takes the year out of GridFilter.
+### Decision
+
+Option 1. The user: it is part of the address, but as a filter, like a parameter. So 2021 is `?year=2021` at the end of the address, as "Show unpicked" is `?show=unpicked`.
 
 ### Problem
 

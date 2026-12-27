@@ -32,7 +32,7 @@ Each view of the culling page gets its own address, so the browser's back and fo
 | Leaving a group by going back   | Not possible                                     | The group stays, and its photos do not count as looked at          |
 | After "Next group"              | The next group shows                             | The same, as a new step                                            |
 | Ungrouping a group's last photo | An empty group stays on screen                   | The group is dropped, and the grid shows                           |
-| "Show unpicked", and the year   | React state in AlbumScreen                       | Part of the address, the year subject to D9                        |
+| "Show unpicked", and the year   | React state in AlbumScreen                       | Parameters at the end of the address, per D9                       |
 | Dropping an unwanted group      | Reload                                           | "Delete group, keep photos" in the grid                            |
 | Server, for a path under /album | 404                                              | The page                                                           |
 | An album that cannot be read    | Its message, above an empty grid                 | Its message alone. The address and the stored groups stay          |

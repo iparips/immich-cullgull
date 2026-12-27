@@ -4,7 +4,7 @@ export interface AlbumContents {
   photos: Photo[]
   pickedIds: string[]
   culledIds: string[]
-  archivedIds: string[]
+  toArchiveIds: string[]
   lookedAtIds: string[]
   isTrashOn: boolean
   /** How many pixels of full-size photos the page may hold open at once. */

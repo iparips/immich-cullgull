@@ -1,12 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import {
-  ArchiveRepository,
-  AssetSearcher,
-  FavouriteReader,
-  ImmichRequestSender,
-  TagRepository,
-} from '../../immich'
+import { AssetSearcher, FavouriteReader, ImmichRequestSender, TagRepository } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
 import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
@@ -15,12 +9,12 @@ describe('MarkRepository', () => {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
   const pickTag = new TagRepository(sender, searcher, 'pick')
-  const cullTag = new TagRepository(sender, searcher, 'cull')
+  const cullTag = new TagRepository(sender, searcher, 'to-be-deleted')
   const favouriteReader = new FavouriteReader(sender, searcher)
   const unpickedFavourites = new PhotoIdRepository('/nowhere')
   const favouritePicks = new FavouritePickRepository(favouriteReader, unpickedFavourites)
-  const archive = new ArchiveRepository(sender, searcher)
-  const marks = new MarkRepository(pickTag, cullTag, favouritePicks, archive)
+  const toArchiveTag = new TagRepository(sender, searcher, 'to-be-archived')
+  const marks = new MarkRepository(pickTag, cullTag, favouritePicks, toArchiveTag)
   let changes: string[]
 
   beforeEach(() => {
@@ -33,9 +27,9 @@ describe('MarkRepository', () => {
     vi.spyOn(pickTag, 'untag').mockImplementation(record('remove pick'))
     vi.spyOn(cullTag, 'tag').mockImplementation(record('add cull'))
     vi.spyOn(cullTag, 'untag').mockImplementation(record('remove cull'))
-    vi.spyOn(archive, 'readArchivedIds').mockResolvedValue([])
-    vi.spyOn(archive, 'archive').mockImplementation(record('archive'))
-    vi.spyOn(archive, 'unarchive').mockImplementation(record('unarchive'))
+    vi.spyOn(toArchiveTag, 'readTaggedIds').mockResolvedValue([])
+    vi.spyOn(toArchiveTag, 'tag').mockImplementation(record('add to-archive'))
+    vi.spyOn(toArchiveTag, 'untag').mockImplementation(record('remove to-archive'))
     vi.spyOn(favouriteReader, 'readFavouriteIds').mockResolvedValue(['both', 'favourite'])
     vi.spyOn(favouriteReader, 'isFavourite').mockResolvedValue(false)
     vi.spyOn(unpickedFavourites, 'readAll').mockResolvedValue(new Set())
@@ -64,25 +58,33 @@ describe('MarkRepository', () => {
 
       expect(culledIds).toEqual(['culled'])
     })
-  })
 
-  it('returns an archived photo from readMarks as only that, though picked or culled too', async () => {
-    vi.mocked(cullTag.readTaggedIds).mockResolvedValue(['culled'])
-    vi.mocked(archive.readArchivedIds).mockResolvedValue(['tagged', 'favourite', 'culled'])
+    it('returns a photo marked to archive as only that when it is culled too', async () => {
+      vi.mocked(cullTag.readTaggedIds).mockResolvedValue(['marked'])
+      vi.mocked(toArchiveTag.readTaggedIds).mockResolvedValue(['marked'])
 
-    expect(await marks.readMarks('album-1')).toEqual({
-      pickedIds: ['both'],
-      culledIds: [],
-      archivedIds: ['tagged', 'favourite', 'culled'],
+      const { culledIds, toArchiveIds } = await marks.readMarks('album-1')
+
+      expect(culledIds).toEqual([])
+      expect(toArchiveIds).toEqual(['marked'])
+    })
+
+    it('returns a photo marked to archive as only picked when it is picked too', async () => {
+      vi.mocked(toArchiveTag.readTaggedIds).mockResolvedValue(['tagged'])
+
+      const { pickedIds, toArchiveIds } = await marks.readMarks('album-1')
+
+      expect(pickedIds).toEqual(['tagged', 'both', 'favourite'])
+      expect(toArchiveIds).toEqual([])
     })
   })
 
   describe('setMark', () => {
     it.each([
-      ['picked', ['add pick', 'remove cull', 'unarchive']],
-      ['culled', ['add cull', 'remove pick', 'unarchive']],
-      ['archived', ['archive', 'remove cull']],
-      ['none', ['remove pick', 'remove cull', 'unarchive']],
+      ['picked', ['add pick', 'remove cull', 'remove to-archive']],
+      ['culled', ['add cull', 'remove pick', 'remove to-archive']],
+      ['to-archive', ['add to-archive', 'remove pick', 'remove cull']],
+      ['none', ['remove pick', 'remove cull', 'remove to-archive']],
     ] as const)('changes the tags for %s in the order %j', async (mark, expected) => {
       await marks.setMark('photo-1', mark)
 
@@ -92,7 +94,7 @@ describe('MarkRepository', () => {
     it('remembers a favourite that is no longer picked', async () => {
       vi.mocked(favouriteReader.isFavourite).mockResolvedValue(true)
 
-      await marks.setMark('photo-1', 'culled')
+      await marks.setMark('photo-1', 'to-archive')
 
       expect(unpickedFavourites.add).toHaveBeenCalledWith(['photo-1'])
     })

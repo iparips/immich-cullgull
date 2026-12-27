@@ -121,23 +121,23 @@ describe('CompareView', () => {
     ['Shift+A', () => press('A', true)],
     ['the toolbar button', () => fireEvent.click(screen.getByText('Archive (Shift+A)'))],
     ["the photo's button", () => fireEvent.click(screen.getAllByText('Archive')[1])],
-  ])('archives a photo with %s', (_, actFn) => {
+  ])('marks a photo to archive with %s', (_, actFn) => {
     const session = renderGroup(aGroup({ photoIds: ['a', 'b'] }))
 
     press('ArrowRight')
     actFn()
 
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['b', 'archived']])
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['b', 'to-archive']])
   })
 
-  it('keeps an archived photo in the view, and says so', () => {
+  it('keeps a photo marked to archive in the view, and says so', () => {
     const group = aGroup({ photoIds: ['a', 'b'] })
-    const state = aCullState({ photos, archivedIds: ['b'], groups: [group], currentIndex: 0 })
+    const state = aCullState({ photos, toArchiveIds: ['b'], groups: [group], currentIndex: 0 })
 
     renderGroup(group, [], { state })
 
     expect(getShownNames()).toEqual(['a.jpg', 'b.jpg'])
-    expect(screen.getAllByText('Archived')).toHaveLength(1)
+    expect(screen.getAllByText('To archive')).toHaveLength(1)
   })
 
   it('keeps the focus on its photo when a culled one before it comes back', () => {

@@ -12,7 +12,7 @@ Active.
 | Stage        | Reviewed   | Findings                       |
 |--------------|------------|--------------------------------|
 | Requirements | 2026-12-27 | 10: 8 fixed, 2 parked (D7, D8) |
-| Design       | 2026-12-27 | 9: 8 fixed, 1 parked (D9)      |
+| Design       | 2026-12-27 | 9: 9 fixed                     |
 | Build        | no         |                                |
 
 The browser's back button works in the culling page, and each view has an address that can be reloaded or bookmarked.
@@ -28,5 +28,5 @@ The browser's back button works in the culling page, and each view has an addres
 - [interfaces](2-design/interfaces/1-index.md) - every new and changed type
 - [unit-tests](2-design/unit-tests/1-index.md) - the test plan
 - [5-tasks.md](2-design/5-tasks.md) - the build order, the build flag and the README text
-- [6-decisions.md](2-design/6-decisions.md) - one open decision, D9, and the assumptions
+- [6-decisions.md](2-design/6-decisions.md) - D9, settled, and the assumptions
 - [7-review.md](2-design/7-review.md) - what the design review found and how each finding was settled

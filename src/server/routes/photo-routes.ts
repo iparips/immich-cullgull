@@ -4,7 +4,7 @@ import { BadRequest } from './bad-request'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'archived', 'none']
+const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'to-archive', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
 /** Marking single photos, and reading their images. */

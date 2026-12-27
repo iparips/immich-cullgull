@@ -13,8 +13,8 @@ describe('GroupRest', () => {
       expect(GroupRest.build(group.photoIds, album)).toEqual(new GroupRest(['b', 'c'], 1, ['a']))
     })
 
-    it('leaves an archived photo out, without counting it as a pick', () => {
-      const { album } = aCullState({ archivedIds: ['a'] })
+    it('leaves a photo marked to archive out, without counting it as a pick', () => {
+      const { album } = aCullState({ toArchiveIds: ['a'] })
 
       expect(GroupRest.build(group.photoIds, album)).toEqual(new GroupRest(['b', 'c'], 0, []))
     })

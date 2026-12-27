@@ -12,10 +12,11 @@ describe('PhotoMover', () => {
 
   beforeEach(() => {
     immich = aFakeImmich()
-    immich.readMarks.mockResolvedValue({ pickedIds: ['keeper'], culledIds: [], archivedIds: [] })
+    immich.readMarks.mockResolvedValue({ pickedIds: ['keeper'], culledIds: [], toArchiveIds: [] })
     photoMover = new PhotoMover(
       new PhotoTrasher(immich.assetTrasher, immich.albumReader),
       immich.markRepository,
+      immich.archiveRepository,
     )
   })
 
@@ -56,7 +57,7 @@ describe('PhotoMover', () => {
         immich.readMarks.mockResolvedValue({
           pickedIds: ['keeper', 'b'],
           culledIds: [],
-          archivedIds: [],
+          toArchiveIds: [],
         })
 
         const outcome = await photoMover.trash('album-1', {
@@ -69,12 +70,24 @@ describe('PhotoMover', () => {
       })
     })
 
-    it('leaves out an archived photo, and reports it kept', async () => {
+    it('leaves out a photo marked to archive since, and reports it kept', async () => {
       immich.readMarks.mockResolvedValue({
         pickedIds: ['keeper'],
         culledIds: [],
-        archivedIds: ['b'],
+        toArchiveIds: ['b'],
       })
+
+      const outcome = await photoMover.trash('album-1', {
+        photoIds: ['a', 'b'],
+        keeperIds: ['keeper'],
+      })
+
+      expect(immich.trash.mock.calls).toEqual([[['a']]])
+      expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
+    })
+
+    it('leaves out a photo archived in Immich since, and reports it kept', async () => {
+      immich.readArchivedIds.mockResolvedValue(['b'])
 
       const outcome = await photoMover.trash('album-1', {
         photoIds: ['a', 'b'],
@@ -113,6 +126,19 @@ describe('PhotoMover', () => {
         })
       })
 
+      it('reports a photo it spared as kept when a batch fails, though the album hides it', async () => {
+        immich.readArchivedIds.mockResolvedValue(['b'])
+        immich.trash.mockRejectedValue(new Error('Immich said no'))
+        immich.readPhotos.mockResolvedValue([aPhoto({ id: 'a' })])
+
+        const outcome = await photoMover.trash('album-1', {
+          photoIds: ['a', 'b'],
+          keeperIds: ['keeper'],
+        })
+
+        expect(outcome).toEqual({ movedIds: [], keptIds: ['a', 'b'], failure: 'Immich said no' })
+      })
+
       it('reports only finished batches as moved when the album cannot be read after a failure', async () => {
         immich.trash.mockResolvedValueOnce().mockRejectedValueOnce(new Error('Immich said no'))
         immich.readPhotos.mockRejectedValue(new Error('gone'))
@@ -128,7 +154,7 @@ describe('PhotoMover', () => {
 
   describe('trashCulled', () => {
     it('trashes what is still culled with nothing picked, and reports the rest kept', async () => {
-      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], archivedIds: [] })
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], toArchiveIds: [] })
 
       const outcome = await photoMover.trashCulled('album-1', ['a', 'b'])
 
@@ -138,7 +164,7 @@ describe('PhotoMover', () => {
     })
 
     it("trashes nothing when Immich's trash is off", async () => {
-      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], archivedIds: [] })
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], toArchiveIds: [] })
       immich.isTrashOn.mockResolvedValue(false)
 
       await expect(photoMover.trashCulled('album-1', ['a'])).rejects.toThrow(MoveRefusal)

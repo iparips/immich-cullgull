@@ -30,7 +30,7 @@ describe('ApiRoutes', () => {
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
     photoTrasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
     vi.spyOn(photoTrasher, 'restore').mockResolvedValue()
-    photoMover = new PhotoMover(photoTrasher, immich.markRepository)
+    photoMover = new PhotoMover(photoTrasher, immich.markRepository, immich.archiveRepository)
     vi.spyOn(photoMover, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
     vi.spyOn(photoMover, 'trashCulled')
     routes = new ApiRoutes({
@@ -58,8 +58,8 @@ describe('ApiRoutes', () => {
     it("returns an album's photos, marks, looked-at IDs, trash state and pixel budget", async () => {
       const photo = aPhoto({ id: PHOTO })
       immich.readPhotos.mockResolvedValue([photo])
-      const marks = { pickedIds: ['p'], culledIds: ['c'] }
-      immich.readMarks.mockResolvedValue({ ...marks, archivedIds: [PHOTO, OTHER] })
+      const marks = { pickedIds: ['p'], culledIds: ['c'], toArchiveIds: ['t'] }
+      immich.readMarks.mockResolvedValue(marks)
       vi.mocked(lookedAtRepository.readAll).mockResolvedValue(new Set([PHOTO, OTHER]))
 
       const response = await send('GET', `/api/albums/${ALBUM}`)
@@ -68,7 +68,6 @@ describe('ApiRoutes', () => {
       expect(await response?.json()).toEqual({
         photos: [photo],
         ...marks,
-        archivedIds: [PHOTO],
         lookedAtIds: [PHOTO],
         isTrashOn: true,
         fullSizePixelBudget: 9,
@@ -92,7 +91,7 @@ describe('ApiRoutes', () => {
   })
 
   describe('changes', () => {
-    it.each(['picked', 'culled', 'archived', 'none'])('marks a photo %s', async (mark) => {
+    it.each(['picked', 'culled', 'to-archive', 'none'])('marks a photo %s', async (mark) => {
       const response = await send('PUT', `/api/marks/${PHOTO}`, { mark })
 
       expect(immich.setMark).toHaveBeenCalledWith(PHOTO, mark)
@@ -163,7 +162,7 @@ describe('ApiRoutes', () => {
     it.each([
       ['GET', '/api/albums/not-a-uuid', undefined],
       ['PUT', '/api/marks/..%2F..%2Fusers', { mark: 'picked' }],
-      ['PUT', `/api/marks/${PHOTO}`, { mark: 'starred' }],
+      ['PUT', `/api/marks/${PHOTO}`, { mark: 'archived' }],
       ['POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [7] }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
       ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO], keeperIds: [7] }],

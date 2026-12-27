@@ -7,13 +7,15 @@ updated: 2026-12-27
 
 ## Design Review
 
-2026-12-27. The reviewer's verdict was not ready. Eight findings are fixed and one is parked, as D9, so the stage is not ready until the user settles it.
+2026-12-27. The reviewer's verdict was not ready. All nine findings are settled, the last by the user's answer to D9.
 
-### Des-1: D9 is still open [parked]
+The code has changed since the review. Before the build starts, check the design's line numbers and names against it, "Photos not in an album" above all: the whole timeline has replaced it.
+
+### Des-1: D9 is still open [fixed]
 
 The design puts the chosen year in the address on a recommendation alone.
 
-Parked: D9 in [6-decisions.md](6-decisions.md), now marked blocking.
+Fixed: the user settled D9 in [6-decisions.md](6-decisions.md) as the design has it.
 
 ### Des-2: Holding an arrow key is not safe in Chromium [fixed]
 

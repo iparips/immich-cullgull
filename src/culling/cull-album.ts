@@ -19,8 +19,8 @@ export class CullAlbum {
     return this.marks.culledIds
   }
 
-  get archivedIds(): ReadonlySet<string> {
-    return this.marks.archivedIds
+  get toArchiveIds(): ReadonlySet<string> {
+    return this.marks.toArchiveIds
   }
 
   /** A favourite is picked before anyone has looked at it, so it is still offered beside the rest. */
@@ -30,7 +30,7 @@ export class CullAlbum {
         !isVideo &&
         !this.lookedAtIds.has(id) &&
         !this.culledIds.has(id) &&
-        !this.archivedIds.has(id) &&
+        !this.toArchiveIds.has(id) &&
         (isFavourite || !this.pickedIds.has(id)),
     )
   }
@@ -57,12 +57,12 @@ export class CullAlbum {
 
   /** True for a photo that deleting the unpicked leaves alone. */
   isKept(photoId: string): boolean {
-    return this.pickedIds.has(photoId) || this.archivedIds.has(photoId)
+    return this.pickedIds.has(photoId) || this.toArchiveIds.has(photoId)
   }
 
   getMark(photoId: string): PhotoMark {
     if (this.pickedIds.has(photoId)) return 'picked'
-    if (this.archivedIds.has(photoId)) return 'archived'
+    if (this.toArchiveIds.has(photoId)) return 'to-archive'
     return this.culledIds.has(photoId) ? 'culled' : 'none'
   }
 

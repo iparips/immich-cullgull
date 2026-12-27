@@ -43,6 +43,7 @@ describe('TagRepository', () => {
 
       expect(findPhotos).toHaveBeenCalledWith({
         albumIds: { any: ['album-1'] },
+        visibility: { eq: 'timeline' },
         tagIds: { any: ['tag-1'] },
       })
       expect(taggedIds).toEqual(['photo-1'])

@@ -11,7 +11,7 @@ const contents = {
   photos: ['a', 'b'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
   pickedIds: [],
   culledIds: [],
-  archivedIds: [],
+  toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   fullSizePixelBudget: 9,
