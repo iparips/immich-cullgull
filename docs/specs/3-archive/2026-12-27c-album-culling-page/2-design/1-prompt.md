@@ -8,7 +8,7 @@ updated: 2026-12-27
 Spent: it started the session that wrote this design.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-27c-album-culling-page. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-27c-album-culling-page. This is design only: write no production code and change nothing outside the spec folder.
 
 The user's Immich is live and holds their real photo library. Read from it only: do not tag, trash or edit any photo or album, and do not restart or reconfigure its containers.
 

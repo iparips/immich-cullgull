@@ -8,7 +8,7 @@ updated: 2026-12-27
 Starts the build's review session in a fresh tab, from the immich-keepers repo.
 
 ```text
-Review the build of the spec in docs/specs/2-active/2026-12-27c-album-culling-page. You did not write this code: read it cold, against the spec.
+Review the build of the spec in docs/specs/3-archive/2026-12-27c-album-culling-page. You did not write this code: read it cold, against the spec.
 
 Load the sdd skill and run its Review Build workflow. The build reviewer the skill resolves owns the checks; Review Build owns verifying, fixing and recording what they find.
 

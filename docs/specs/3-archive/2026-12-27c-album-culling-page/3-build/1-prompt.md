@@ -8,7 +8,7 @@ updated: 2026-12-27
 Starts a fresh session that builds the album culling page. Open it from the immich-keepers repo, which must hold this spec. Paste the block, or pass this file to new-agent-tab.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-27c-album-culling-page: a local page for culling an Immich album, and its server. This repo, immich-keepers, is where all of it goes.
+Build the spec in docs/specs/3-archive/2026-12-27c-album-culling-page: a local page for culling an Immich album, and its server. This repo, immich-keepers, is where all of it goes.
 
 Read up front: index.md, 1-requirements/1-requirements.md, everything in 1-requirements/decisions, then in 2-design: 2-design.md, 5-tasks.md, 6-decisions.md and interfaces/1-index.md. Read 3-server-and-immich.md before step 2 and 4-loading-and-zoom.md before step 5. Read each package's interfaces and unit-tests files just before its step.
 
