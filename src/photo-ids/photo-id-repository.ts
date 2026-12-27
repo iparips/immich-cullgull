@@ -1,8 +1,8 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-/** Looked-at photos, one ID per line in a file, kept until the file is deleted. */
-export class LookedAtRepository {
+/** Photo IDs, one per line in a file, kept until the file is deleted. */
+export class PhotoIdRepository {
   constructor(private readonly filePath: string) {}
 
   async readAll(): Promise<Set<string>> {

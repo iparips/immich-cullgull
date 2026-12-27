@@ -1,9 +1,9 @@
 import type { AlbumReader, AssetTrasher, ImageReader, PickRepository } from '../immich'
+import type { PhotoIdRepository } from '../photo-ids'
 import type { AlbumContents } from '../wire/models/album-contents'
 import type { ImageSize } from '../wire/models/image-size'
 import type { TrashRequest } from '../wire/models/trash-request'
 import { BadRequest } from './bad-request'
-import type { LookedAtRepository } from './looked-at-repository'
 import { RequestIds } from './request-ids'
 import type { RestTrasher } from './rest-trasher'
 
@@ -14,7 +14,7 @@ interface ApiServices {
   pickRepository: PickRepository
   assetTrasher: AssetTrasher
   imageReader: ImageReader
-  lookedAtRepository: LookedAtRepository
+  lookedAtRepository: PhotoIdRepository
   restTrasher: RestTrasher
   fullSizePixelBudget: number
 }

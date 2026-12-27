@@ -1,5 +1,4 @@
 export { ApiRoutes } from './api-routes'
-export { LookedAtRepository } from './looked-at-repository'
 export { PageServer } from './page-server'
 export { RequestGuard } from './request-guard'
 export { RestTrasher } from './rest-trasher'

@@ -6,9 +6,9 @@ import {
   ImmichRequestSender,
   PickRepository,
 } from './immich'
+import { PhotoIdRepository } from './photo-ids'
 import {
   ApiRoutes,
-  LookedAtRepository,
   PAGE_PORT,
   PageServer,
   RequestGuard,
@@ -41,7 +41,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     pickRepository,
     assetTrasher,
     imageReader: new ImageReader(sender),
-    lookedAtRepository: new LookedAtRepository(`${REPO_ROOT}/state/looked-at.txt`),
+    lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     restTrasher: new RestTrasher(assetTrasher, albumReader, pickRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
