@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { PhotoMarks } from '../../../../culling'
-import { LastMove } from '../last-move'
+import { PhotoMove } from '../photo-move'
 
-describe('LastMove', () => {
+describe('PhotoMove', () => {
   describe('build', () => {
     const marks = PhotoMarks.build({
       pickedIds: ['picked'],
@@ -13,7 +13,7 @@ describe('LastMove', () => {
     it('returns null when nothing moved', () => {
       const outcome = { trashedIds: [], archivedIds: [], keptIds: ['culled'], failure: null }
 
-      expect(LastMove.build(outcome, marks)).toBeNull()
+      expect(PhotoMove.build(outcome, marks)).toBeNull()
     })
 
     it('lists the marks of the archived photos, and not of the trashed', () => {
@@ -24,8 +24,8 @@ describe('LastMove', () => {
         failure: null,
       }
 
-      expect(LastMove.build(outcome, marks)).toEqual(
-        new LastMove(['trashed'], ['picked', 'culled', 'marked'], ['culled'], ['marked']),
+      expect(PhotoMove.build(outcome, marks)).toEqual(
+        new PhotoMove(['trashed'], ['picked', 'culled', 'marked'], ['culled'], ['marked']),
       )
     })
   })

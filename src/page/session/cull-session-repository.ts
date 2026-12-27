@@ -10,7 +10,7 @@ const NOTHING_READ_YET: SessionContents = {
   isMoving: false,
   fullSizePixelBudget: 0,
   message: null,
-  lastMove: null,
+  moves: [],
 }
 
 /** Holds the open album's session, and passes on a new copy of it after every change. */

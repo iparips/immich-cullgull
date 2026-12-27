@@ -29,7 +29,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Groups photos taken within seconds of each other, or photos you select by hand, and gives each group a colour.
 - Shows a whole group, or any photos you select, side by side at full size. Zooming or moving one photo does the same to all of them.
 - Marks each photo as a keeper, to be deleted, or to be archived. Immich favourites show a star and start out as keepers.
-- Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. One undo takes a delete back. The other albums a photo is in show first.
+- Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes deletes back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
@@ -104,7 +104,7 @@ You can also zoom with the wheel or a pinch, and drag to move.
 - View filters, sorts and groups the photos in the grid. It changes no photo.
 - Plan marks photos as picked, culled or to be archived, and changes favourites. Nothing leaves the album.
 - Act deletes or archives the photos you marked, and says how many.
-- Undo takes back the last delete or archive.
+- Undo takes back the deletes and archives one at a time, the latest first.
 
 There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 
@@ -177,7 +177,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - "Delete the unpicked" side by side takes only the photos you are comparing.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
 - "Delete the unpicked" in the album grid takes every photo that is not picked or marked to archive, those you have not looked at included. To check them first, choose "Unpicked".
-- The undo button, in the grid and side by side, takes back the last delete or archive. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
+- The undo button, in the grid and side by side, takes back the latest delete or archive, then the one before it. It names what comes next. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 
 ## Memory

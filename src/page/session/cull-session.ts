@@ -1,7 +1,7 @@
 import type { CullState } from '../../culling'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
 import type { ToggledMark } from '../../wire/models/photo-mark'
-import type { LastMove } from './moves/last-move'
+import type { PhotoMove } from './moves/photo-move'
 
 export interface SessionContents {
   state: CullState
@@ -13,8 +13,8 @@ export interface SessionContents {
   isMoving: boolean
   fullSizePixelBudget: number
   message: string | null
-  /** What the last press moved, until it is undone. */
-  lastMove: LastMove | null
+  /** What each press moved and is not undone yet, the latest last. */
+  moves: readonly PhotoMove[]
 }
 
 /** One open album and every change the page can make to it. */
@@ -38,6 +38,6 @@ export interface CullSession extends SessionContents {
   archiveMarked(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. */
   archivePhotos(photoIds: readonly string[]): Promise<void>
-  /** Takes back what the last press moved, marks included. */
+  /** Takes back the latest of the moves, marks included. */
   undo(): Promise<void>
 }

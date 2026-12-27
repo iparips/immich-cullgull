@@ -7,7 +7,7 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
-import { LastMove } from '../../../session/moves/last-move'
+import { PhotoMove } from '../../../session/moves/photo-move'
 import { GroupComparison } from '../../../hooks/side-by-side/group-comparison'
 import { CompareView } from '../compare-view'
 
@@ -214,8 +214,8 @@ describe('CompareView', () => {
   })
 
   it('undoes the last delete from the Undo section', () => {
-    const lastMove = new LastMove(['x'], [], [], [])
-    const session = renderGroup(aGroup(), [], { lastMove })
+    const moves = [new PhotoMove(['x'], [], [], [])]
+    const session = renderGroup(aGroup(), [], { moves })
 
     fireEvent.click(screen.getByText('Undo delete (1)'))
 
