@@ -53,8 +53,8 @@ export interface CullSession extends SessionContents {
   trashUnpicked(photoIds: readonly string[]): Promise<boolean> // returned void
   /** Trashes those of these photos that are culled. */
   trashCulled(photoIds: readonly string[]): Promise<void> // took nothing
-  /** Archives those of these photos marked for it. */
-  archiveMarked(photoIds: readonly string[]): Promise<void> // took nothing
+  /** True when all of them were archived. */
+  archivePhotos(photoIds: readonly string[]): Promise<boolean> // returned void
 }
 ```
 

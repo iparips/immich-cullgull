@@ -15,9 +15,12 @@ Plan only, in the menu. No buttons on the photo
 
 ```text
 one photo
-  has a Plan section and no other
+  has Plan, Act and Undo
   marks the photo from each button, and shows its mark pressed
   has no Pick, Cull or Archive button under the photo
+archiving the open photo
+  shows the next, the previous after the last, or the grid when none is left
+  stays at a photo moved to before Immich answers, and at one that Immich refused
 ```
 
 photo-tile.test.tsx passes hasMarkButtons, and gains one case without them.

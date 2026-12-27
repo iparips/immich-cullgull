@@ -40,12 +40,10 @@ sections in order, each always there
 
 ```text
 nothing marked, selected or moved
-  has View, Plan, Act and Undo, in that order
+  has Album, View, Plan, Act and Undo, in that order
   has every Act and Undo button, disabled
 photos culled
   "Delete the 2 culled" passes every photo in the album, though a year is chosen
-photos marked to archive
-  "Archive the 1 marked" passes every photo in the album
 a year is chosen
   "Delete the 4 unpicked of 2024" passes that year's photos alone
 the timeline

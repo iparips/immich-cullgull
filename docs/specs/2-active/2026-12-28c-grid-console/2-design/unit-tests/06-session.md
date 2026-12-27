@@ -56,7 +56,7 @@ nothing is picked
   sends nothing and answers false
 ```
 
-### trashCulled and archiveMarked
+### trashCulled
 
 ```text
 the photos given that have the mark, with no keepers
@@ -65,15 +65,13 @@ the photos given that have the mark, with no keepers
 ```text
 trashCulled
   sends the culled among those given, and none culled elsewhere
-archiveMarked
-  sends the marked among those given, and none marked elsewhere
 a group whose photos are all culled, then trashCulled
   drops the group and selects the next
 ```
 
 ### finishPhotos
 
-It goes, and so does its case "sends a photo marked to archive from finishPhotos". The cases on trashUnpicked and archiveMarked take its place.
+It goes, and so does its case "sends a photo marked to archive from finishPhotos". The cases on trashUnpicked take its place.
 
 ## GroupMover
 
@@ -97,4 +95,4 @@ passes each method's arguments on to SessionPhotoMover
 
 Covered by the cases above, which all go through CullSessionFactory.open. Its present cases pass the photo IDs to trashCulled.
 
-The case on undoing "sends both lists" goes by finishPhotos, and one press no longer moves both ways. It becomes: after archiveMarked, undo sends the archived photo as archived and as marked to archive, and says that it was taken out of the archive.
+The case on undoing "sends both lists" goes by finishPhotos, and one press no longer moves both ways. It becomes: after archivePhotos, undo sends the archived photo as archived and as marked to archive, and says that it was taken out of the archive.

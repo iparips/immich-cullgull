@@ -83,7 +83,7 @@ export class MoveAction { // new
   constructor(readonly button: { label: string; count: number; isDelete: boolean }, readonly blocker: string | null, private readonly moveFn: () => void) {}
   /** Nothing while blocked. */
   run(): void {}
-  /** The first blocker among those with photos to move, or null. */
+  /** The first blocker among the deletes with photos to move, or null. */
   static findBlockerToShow(actions: readonly MoveAction[]): string | null {}
 }
 
@@ -93,7 +93,7 @@ export class MoveActionFactory { // new
   /** labelEnd is such as ' of 2024' or ' (Shift+D)'. */
   buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd?: string): MoveAction {}
   buildTrashCulled(photoIds: readonly string[]): MoveAction {}
-  buildArchiveMarked(photoIds: readonly string[]): MoveAction {}
+  buildArchivePhoto(photoId: string | null, archiveFn: (photoId: string) => void): MoveAction {}
   buildArchiveSelected(photoIds: readonly string[]): MoveAction {}
 }
 ```
