@@ -37,6 +37,7 @@ export function AlbumGrid(props: AlbumGridProps) {
         photoIds={grid.photoIds}
         selectedIds={grid.selection.selectedIds}
         focusedId={grid.list.focusedId}
+        returnPlace={grid.returnPlace}
         onClick={grid.handleClick}
         onDoubleClick={grid.handleDoubleClick}
       />

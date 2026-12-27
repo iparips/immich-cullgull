@@ -45,6 +45,12 @@ export class GridScreen {
     return offset >= this.toolbarHeight && offset + GridRows.CELL_HEIGHT <= this.height
   }
 
+  /** Whether any of the photo's cell would be in the window once scrolled that far. */
+  isPartlyShownAfter(distance: number, index: number): boolean {
+    const offset = this.getOffset(index) - distance
+    return offset + GridRows.CELL_HEIGHT > this.toolbarHeight && offset < this.height
+  }
+
   /** How far to scroll to bring a cell at that offset into view, moving as little as possible. */
   getScrollTo(offset: number): number {
     const pastTop = offset - this.toolbarHeight - SPACE_ABOVE

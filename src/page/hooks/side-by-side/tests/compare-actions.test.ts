@@ -19,7 +19,7 @@ describe('CompareActions', () => {
     const session = aCullSession()
     const actions = new CompareActions(
       session,
-      new GroupComparison(session, aGroup()),
+      new GroupComparison(session, aGroup(), vi.fn()),
       controls,
       vi.fn(),
     )

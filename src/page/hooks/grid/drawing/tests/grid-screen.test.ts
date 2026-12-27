@@ -48,6 +48,16 @@ describe('GridScreen', () => {
     expect(measureAt(top).isWhollyShown(0)).toBe(isShown)
   })
 
+  it.each([
+    ['true for the last pixel below the toolbar', CELL_HEIGHT - TOOLBAR_HEIGHT - 1, 0, true],
+    ['false once under the toolbar', CELL_HEIGHT - TOOLBAR_HEIGHT, 0, false],
+    ["true for the first pixel at the window's end", -767, 0, true],
+    ["false past the window's end", -768, 0, false],
+    ['true for a distance that brings it in', -768, 1, true],
+  ])('says a photo is partly shown after a scroll: %s', (_, top, distance, isShown) => {
+    expect(measureAt(top).isPartlyShownAfter(distance, 0)).toBe(isShown)
+  })
+
   describe('getScrollTo', () => {
     const highest = TOOLBAR_HEIGHT + 8
     const lowest = 768 - 16 - CELL_HEIGHT

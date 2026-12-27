@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { stubGridLayout } from '../../../../../testUtils/fake-layout'
+import { GridPlace } from '../grid-place'
 import { GridScroller } from '../grid-scroller'
 
 const GRID_TOP = 100
@@ -147,6 +148,63 @@ describe('GridScroller', () => {
 
         expect(window.scrollY).toBe(GRID_TOP + 3 * ROW_HEIGHT + 304 + 16 - 768)
       })
+    })
+  })
+
+  describe('settle, with a place to return to', () => {
+    // Photo 40 starts row 10, with 20px of it above the window.
+    const place = new GridPlace(photoIds, '0', { index: 40, offset: -20 })
+    const settleAt = (returnPlace: GridPlace, listedIds: readonly string[] = photoIds) => {
+      scroller = new GridScroller(returnPlace)
+      return scroller.settle(list, listedIds, '0')
+    }
+
+    it('puts the held photo back at its height, from the very top', () => {
+      settleAt(place)
+
+      expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT + 20)
+    })
+
+    it('puts it back at its height when photos above it have gone', () => {
+      settleAt(place, photoIds.slice(8))
+
+      expect(window.scrollY).toBe(GRID_TOP + 8 * ROW_HEIGHT + 20)
+    })
+
+    it('holds the photo that follows when the held one has gone', () => {
+      settleAt(
+        place,
+        photoIds.filter((_, index) => index < 36 || index > 40),
+      )
+
+      // Photo 41 is now the 36th, which starts row 9.
+      expect(window.scrollY).toBe(GRID_TOP + 9 * ROW_HEIGHT + 20)
+    })
+
+    it('leaves the page there when only part of a compared photo shows', () => {
+      settleAt(place.setCompared(['10', '48']))
+
+      expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT + 20)
+    })
+
+    it('scrolls on to the first compared photo when none would show', () => {
+      settleAt(place.setCompared(['80', '81']))
+
+      expect(window.scrollY).toBe(GRID_TOP + 20 * ROW_HEIGHT + 304 + 16 - 768)
+    })
+
+    it('scrolls to a new focus after that, as without a place', () => {
+      settleAt(place)
+
+      scroller.settle(list, photoIds, '80')
+
+      expect(window.scrollY).toBe(GRID_TOP + 20 * ROW_HEIGHT + 304 + 16 - 768)
+    })
+
+    it('does nothing in an empty grid', () => {
+      settleAt(place, [])
+
+      expect(window.scrollY).toBe(0)
     })
   })
 

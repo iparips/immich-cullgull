@@ -3,8 +3,10 @@ export interface Comparison {
   readonly photoIds: readonly string[]
   readonly isGroup: boolean
   takeOut(photoId: string): void
-  /** A group gives way to the next once all have moved. */
+  /** Closes the view once all have moved. */
   trashUnpicked(): void
-  /** Leaves these photos. A group is then marked looked at, and the next one shows. */
-  moveOn(): void
+  /** Marks a group looked at, on the way to the grid. */
+  leave(): void
+  /** Leaves a group for the next one. */
+  openNext(): void
 }

@@ -33,7 +33,7 @@ interface AlbumScreenProps {
 }
 
 function AlbumScreen({ api, session, album: { id: albumId } }: AlbumScreenProps) {
-  const { screen, viewedId, comparison, ...screens } = useScreen(session)
+  const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
   const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
   const [year, setYear] = useState<number | null>(null)
   const { album, groups } = session.state
@@ -73,6 +73,8 @@ function AlbumScreen({ api, session, album: { id: albumId } }: AlbumScreenProps)
       onYearChange={setYear}
       // The timeline can be the whole library, so only a group's rest or the culled go.
       canDeleteUnpicked={albumId !== TIMELINE_ID}
+      returnPlace={returnPlace}
+      onLeave={screens.keepGridPlace}
       onCompare={screens.showGroup}
       onView={screens.showPhotos}
       onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}

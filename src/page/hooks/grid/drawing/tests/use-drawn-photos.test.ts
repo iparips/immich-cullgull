@@ -2,6 +2,7 @@ import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { stubGridLayout } from '../../../../../testUtils/fake-layout'
 import type { DrawnPhotos } from '../drawn-photos'
+import { GridPlace } from '../grid-place'
 import { useDrawnPhotos } from '../use-drawn-photos'
 
 const photoIds = Array.from({ length: 100 }, (_, index) => `${index}`)
@@ -12,7 +13,7 @@ describe('useDrawnPhotos', () => {
   let list: HTMLUListElement
 
   const renderDrawn = (focusedId = '0') =>
-    renderHook(() => useDrawnPhotos({ current: list }, photoIds, focusedId))
+    renderHook(() => useDrawnPhotos({ current: list }, photoIds, focusedId, null))
 
   beforeEach(() => {
     removeLayout = stubGridLayout(4)
@@ -42,7 +43,7 @@ describe('useDrawnPhotos', () => {
       })
 
       renderHook(() => {
-        const drawn = useDrawnPhotos({ current: list }, photoIds, '80')
+        const drawn = useDrawnPhotos({ current: list }, photoIds, '80', null)
         results.push(drawn)
       })
 
@@ -79,6 +80,33 @@ describe('useDrawnPhotos', () => {
     act(() => window.dispatchEvent(new Event('resize')))
 
     expect(getRange(result.current)).toEqual({ start: 0, end: 25 })
+  })
+
+  describe('with a place to return to', () => {
+    // Photo 80 starts row 20, which was 20px down the window.
+    const renderReturning = () => {
+      const initialProps = new GridPlace(photoIds, '0', { index: 80, offset: 20 })
+      return renderHook(
+        (place: GridPlace) => useDrawnPhotos({ current: list }, photoIds, '0', place),
+        { initialProps },
+      )
+    }
+
+    it('draws the rows there on the first render', () => {
+      const { result } = renderReturning()
+
+      expect(window.scrollY).toBe(100 + 20 * 314 - 20)
+      expect(getRange(result.current)).toEqual({ start: 68, end: 100 })
+    })
+
+    it('does not scroll to another place on a later render', () => {
+      const { rerender } = renderReturning()
+      const before = window.scrollY
+
+      rerender(new GridPlace(photoIds, '0', { index: 0, offset: 100 }))
+
+      expect(window.scrollY).toBe(before)
+    })
   })
 
   it('no longer listens to the window once unmounted', () => {

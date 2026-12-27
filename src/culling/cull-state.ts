@@ -57,7 +57,12 @@ export class CullState {
     )
   }
 
+  /** Drops the group instead when it is empty, and selects the next. */
   replaceCurrentGroup(group: PhotoGroup): CullState {
+    if (group.photoIds.length === 0 && this.currentIndex !== null) {
+      const others = this.groups.filter((_, index) => index !== this.currentIndex)
+      return this.buildSelecting(others, this.currentIndex)
+    }
     const groups = this.groups.map((other, index) => (index === this.currentIndex ? group : other))
     return new CullState(this.album, groups, this.currentIndex)
   }

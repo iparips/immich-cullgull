@@ -3,8 +3,10 @@ import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CullState } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
+import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubGridLayout } from '../../../../testUtils/fake-layout'
+import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
 import { AlbumGrid } from '../album-grid'
 
 const getDrawnIds = () => screen.getAllByRole('listitem').map((cell) => cell.dataset.photoId)
@@ -31,14 +33,22 @@ const photos = Array.from({ length: 1000 }, (_, index) =>
   }),
 )
 
+interface TestGridProps {
+  initial: CullState
+  viewedId?: string
+  returnPlace?: GridPlace
+}
+
 /** Keeps the changed state, as the session does. */
-function TestGrid({ initial, ...fields }: { initial: CullState; viewedId?: string }) {
+function TestGrid({ initial, ...fields }: TestGridProps) {
   const [state, setState] = useState(initial)
   const session = aCullSession({ state, update: (changeFn) => setState(changeFn) })
   return (
     <AlbumGrid
       session={session}
       viewedId={null}
+      returnPlace={null}
+      onLeave={vi.fn()}
       isUnpickedOnly={false}
       year={null}
       onYearChange={vi.fn()}
@@ -105,6 +115,51 @@ describe('AlbumGrid with more photos than fit near the screen', () => {
     expect(getFocusedId()).toBe('1')
   })
 
+  describe('with a place to return to, and a selected group elsewhere', () => {
+    const photoIds = photos.map(({ id }) => id)
+    // Photo 400 starts row 100, which was 20px down the window.
+    const place = new GridPlace(photoIds, '0', { index: 400, offset: 20 }, ['405'])
+    const renderReturning = (groupIds: string[]) => {
+      const groups = [aGroup({ photoIds: groupIds, isMadeByHand: true })]
+      const initial = aCullState({ photos, groups, currentIndex: 0 })
+      render(<TestGrid initial={initial} returnPlace={place} />)
+    }
+
+    it('shows the place, and leaves the focus there', () => {
+      renderReturning(['900', '901'])
+
+      expect(window.scrollY).toBe(100 + 100 * 314 - 20)
+      expect(getFocusedId()).toBe('405')
+    })
+
+    it('goes to the first photo of another group that "Auto group" selects', () => {
+      renderReturning(['900', '901'])
+
+      fireEvent.keyDown(document.body, { key: 'a' })
+
+      expect(getFocusedId()).toBe('0')
+    })
+
+    it('stays put when "Auto group" selects a group with the same first photo', () => {
+      renderReturning(['0', '1'])
+      const before = window.scrollY
+
+      fireEvent.keyDown(document.body, { key: 'a' })
+
+      expect(getFocusedId()).toBe('405')
+      expect(window.scrollY).toBe(before)
+    })
+
+    it('goes to the first photo of a new order', () => {
+      renderReturning(['900', '901'])
+
+      chooseNewestFirst()
+
+      expect(getFocusedId()).toBe(lastId)
+      expect(getDrawnIds()[0]).toBe(lastId)
+    })
+  })
+
   it('stops loading the thumbnails scrolled past', () => {
     render(<TestGrid initial={aCullState({ photos })} />)
     const image = screen.getByAltText('0.jpg')
@@ -135,7 +190,7 @@ describe('AlbumGrid while photos are being trashed', () => {
       <AlbumGrid
         {...{ session, viewedId: null, isUnpickedOnly: false, year: null, canDeleteUnpicked: true }}
         {...{ onYearChange: vi.fn(), onCompare: vi.fn(), onView: vi.fn() }}
-        onToggleUnpicked={vi.fn()}
+        {...{ onToggleUnpicked: vi.fn(), onLeave: vi.fn(), returnPlace: null }}
       />,
     )
 

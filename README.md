@@ -28,7 +28,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Groups photos taken within seconds of each other, or photos you select by hand, and gives each group a colour.
 - Shows a whole group, or any photos you select, side by side at full size. Zooming or moving one photo does the same to all of them.
 - Marks each photo as a keeper, to be deleted, or to be archived. Immich favourites show a star and start out as keepers.
-- Deletes a group's unpicked photos, or only the culled ones, with one button each. One undo takes a delete back. The other albums a photo is in show first.
+- Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. One undo takes a delete back. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
@@ -129,9 +129,11 @@ Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The
 
 Side by side, each button does one thing and says how many photos it takes.
 
-- "Delete the unpicked" keeps the picks and the photos marked to archive, and deletes the rest, culled ones included. It needs a pick, and opens the next group.
+- "Delete the unpicked" keeps the picks and the photos marked to archive, and deletes the rest, culled ones included. It needs a pick, and closes the group.
 - "Delete the culled" deletes only those. The group stays open while photos are left in it.
 - "Archive the marked" archives the photos marked for that, and leaves the group open too.
+
+Closing a group takes you back to its place in the album grid. "Next group" opens the next one instead.
 
 A message naming 403 means the API key lacks asset.update.
 

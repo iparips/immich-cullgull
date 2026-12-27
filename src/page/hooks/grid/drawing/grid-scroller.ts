@@ -1,4 +1,5 @@
 import type { DrawnPhotos } from './drawn-photos'
+import type { GridPlace } from './grid-place'
 import { GridScreen } from './grid-screen'
 
 /** Scrolls the page to a new focus, and otherwise holds one photo at its height on screen. */
@@ -9,13 +10,14 @@ export class GridScroller {
   private scrollY = 0
   private windowHeight = 0
 
+  /** Null when the grid has no place to return to. It is used once, by the first settle. */
+  constructor(private returnPlace: GridPlace | null = null) {}
+
   /** After a render or a resize: scrolls where needed, and returns what to draw there. */
   settle(list: HTMLElement, photoIds: readonly string[], focusedId: string | null): DrawnPhotos {
     const screen = GridScreen.measure(list, photoIds.length)
-    const distance =
-      focusedId === this.focusedId
-        ? this.getScrollToHeld(screen, photoIds)
-        : GridScroller.getScrollToFocused(screen, photoIds, focusedId)
+    const distance = this.getDistance(screen, photoIds, focusedId)
+    this.returnPlace = null
     if (Math.abs(distance) >= 1) window.scrollBy(0, distance)
     return this.follow(list, photoIds, focusedId)
   }
@@ -32,6 +34,33 @@ export class GridScroller {
     this.scrollY = window.scrollY
     this.windowHeight = screen.height
     return screen.findDrawn()
+  }
+
+  private getDistance(
+    screen: GridScreen,
+    photoIds: readonly string[],
+    focusedId: string | null,
+  ): number {
+    if (this.returnPlace) return GridScroller.getScrollToPlace(screen, photoIds, this.returnPlace)
+    return focusedId === this.focusedId
+      ? this.getScrollToHeld(screen, photoIds)
+      : GridScroller.getScrollToFocused(screen, photoIds, focusedId)
+  }
+
+  /** Puts the held row back at its height, then goes on to the photos compared if none shows. */
+  private static getScrollToPlace(
+    screen: GridScreen,
+    photoIds: readonly string[],
+    place: GridPlace,
+  ): number {
+    const heldId = place.findHeld(photoIds)
+    if (heldId === null) return 0
+    const distance = screen.getOffset(photoIds.indexOf(heldId)) - place.held.offset
+    const compared = place.findCompared(photoIds).map((id) => photoIds.indexOf(id))
+    const isInPlace =
+      compared.length === 0 || compared.some((index) => screen.isPartlyShownAfter(distance, index))
+    if (isInPlace) return distance
+    return distance + screen.getScrollTo(screen.getOffset(compared[0]) - distance)
   }
 
   private static getScrollToFocused(

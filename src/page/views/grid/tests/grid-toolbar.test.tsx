@@ -16,7 +16,7 @@ describe('GridToolbar', () => {
       <AlbumGrid
         {...{ session, year, viewedId: null, isUnpickedOnly: false, canDeleteUnpicked: true }}
         {...{ onCompare: vi.fn(), onView: vi.fn(), onToggleUnpicked: vi.fn() }}
-        onYearChange={vi.fn()}
+        {...{ onYearChange: vi.fn(), onLeave: vi.fn(), returnPlace: null }}
       />,
     )
 

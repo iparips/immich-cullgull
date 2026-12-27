@@ -3,16 +3,22 @@ import type { Shortcuts } from './use-shortcuts'
 
 type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
 
-/**
- * A list of photos, one of which the keyboard acts on. Arrows and clicks move that focus, and so
- * does a new startId.
- */
-export function usePhotoList(photoIds: readonly string[], startId: string | null) {
+interface PhotoListPorts {
+  /** The first photo with the focus. The first listed when null. */
+  initialId: string | null
+  /** Takes the focus whenever it changes, but not at the start. */
+  startId: string | null
+}
+
+/** A list of photos, one of which the keyboard acts on. Arrows and clicks move that focus. */
+export function usePhotoList(photoIds: readonly string[], { initialId, startId }: PhotoListPorts) {
   const listRef = useRef<HTMLUListElement>(null)
-  const { focusedId, focus, moveBy } = useFocus(photoIds)
+  const lastStartId = useRef(startId)
+  const { focusedId, focus, moveBy } = useFocus(photoIds, initialId)
 
   useEffect(() => {
-    if (startId !== null) focus(startId)
+    if (startId !== null && startId !== lastStartId.current) focus(startId)
+    lastStartId.current = startId
   }, [startId])
 
   return {
@@ -28,8 +34,11 @@ export function usePhotoList(photoIds: readonly string[], startId: string | null
   }
 }
 
-function useFocus(photoIds: readonly string[]) {
-  const [last, setLast] = useState({ id: photoIds[0], index: 0 })
+function useFocus(photoIds: readonly string[], initialId: string | null) {
+  const [last, setLast] = useState(() => {
+    const initialIndex = initialId === null ? 0 : Math.max(0, photoIds.indexOf(initialId))
+    return { id: photoIds[initialIndex], index: initialIndex }
+  })
   const foundIndex = photoIds.indexOf(last.id)
   // The focused photo can be hidden or trashed, and the one that takes its place gets the focus.
   const index = foundIndex >= 0 ? foundIndex : Math.min(last.index, photoIds.length - 1)
