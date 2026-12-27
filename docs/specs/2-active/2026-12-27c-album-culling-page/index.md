@@ -35,3 +35,4 @@ A local web page for comparing similar photos in an Immich album, picking the ke
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, and the gate findings it cleared
 - [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
 - [review-test-coverage](3-build/review-test-coverage/1-index.md) - which branches the tests reach, and the gaps
+- [5-changes-after-review.md](3-build/5-changes-after-review.md) - what the user changed after the build review, which overrides the files above
