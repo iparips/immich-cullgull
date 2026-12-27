@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Build Review Prompt
 
-Paste the block into a fresh session at the repo root to review the build.
+Paste the block into a fresh session at the root of the worktree that has the branch grid-console checked out. The user asked for a pull request once the review is ready, which Review Build raises.
 
 ```text
 Review the build of the spec in docs/specs/2-active/2026-12-28c-grid-console. You did not write this code: read it cold, against the spec.
