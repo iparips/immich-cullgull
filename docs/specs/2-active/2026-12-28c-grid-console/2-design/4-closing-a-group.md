@@ -11,9 +11,9 @@ updated: 2026-12-28
 |---------------------|------------------------------------|----------------------------------------|----------------------------------|
 | Delete the unpicked | All but the picks and the marked   | The same, of the year chosen           | Closes, once all have moved      |
 | Delete the culled   | The culled here                    | Every culled photo, whatever the year  | Stays open while photos are left |
-| Archive the marked  | Those marked to archive here       | Every marked photo, whatever the year  | Stays open while photos are left |
+| Archive             | The one with the focus             | The selected, whatever their marks     | Stays open while photos are left |
 
-SessionPhotoMover.trashCulled and SessionPhotoMover.archiveMarked gain the photos to look among. The grid passes the whole album, and the side-by-side view the photos compared.
+SessionPhotoMover.trashCulled gains the photos to look among. The grid passes the whole album, and the side-by-side view the photos compared.
 
 ## How A Group Closes
 

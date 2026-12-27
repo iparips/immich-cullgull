@@ -11,13 +11,13 @@ The view of one photo and the side-by-side view share one pattern. The menu keep
 
 | Section   | What it holds                                               | One photo | Side by side |
 |-----------|-------------------------------------------------------------|-----------|--------------|
-| Plan      | Pick, Cull, Archive, Favourite, and Ungroup or Take out     | yes       | yes          |
-| Act       | Delete the unpicked, Delete the culled, Archive the marked  | no        | yes          |
-| Undo      | Bring back the culled, Undo delete or archive               | no        | yes          |
+| Plan      | Pick, Cull, Favourite, and Ungroup or Take out              | yes       | yes          |
+| Act       | Delete the unpicked, Delete the culled, Archive             | yes       | yes          |
+| Undo      | Bring back the culled, Undo delete or archive               | yes       | yes          |
 
-- Ungroup and Take out are only there side by side.
-- With one photo open there is only Plan, so the undo button that shows there today goes. After a delete, the user undoes it from the grid or side by side.
-- Plan acts on the open photo or, side by side, on the one with the focus.
+- With one photo open there is no Ungroup, Take out, Bring back or delete.
+- Archive takes the open photo at once, per D9, then shows the next one. Side by side it takes the photo with the focus, and each photo also has the button itself.
+- Plan and Archive act on the open photo or, side by side, on the one with the focus.
 - Deleting and archiving become separate buttons. One button does both today.
 
 ## Changing Favourites

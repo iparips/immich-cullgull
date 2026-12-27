@@ -8,6 +8,7 @@ updated: 2026-12-28
 The layout, labels and order of the controls, with made-up photos. Where a picture and [5-controls.md](../5-controls.md) differ, the text wins. Sizes, spacing and exact colours are the builder's, within its styles.
 
 - Outlined buttons change the view, plan, undo or move around. A green outline is one that is pressed.
+- They were drawn before archiving at once, D9 in [archiving and undo](../../1-requirements/decisions/7-archiving-and-undo.md). "Archive the marked" has gone, one open photo has Act and Undo too, and the console's first section is named Album.
 - Blue buttons archive, and orange ones delete.
 - A star button on a photo is filled for a favourite.
 - A dashed outline is a disabled button.

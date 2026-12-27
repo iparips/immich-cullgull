@@ -17,7 +17,7 @@ The user asked for:
 
 - A console at the top right to filter by year and by picked, unpicked, culled or all, to sort, and to group by month under year and month headings.
 - Actions there to auto group by time, group the selected, delete the culled, unpick the selected and archive the selected.
-- Top menus when viewing photos that keep planning, carrying out and undoing apart, with only planning for a single photo.
+- Top menus when viewing photos that keep planning, carrying out and undoing apart.
 - A way to make a photo a favourite, or no longer one, when viewing one photo or comparing several. While comparing, the user sometimes likes a photo better than the present favourite.
 - Shift and ? to show the shortcuts, and Enter rather than F to view or compare.
 
@@ -34,13 +34,13 @@ Three parts, each with its own file or section:
 Every control that acts on photos belongs to one of four kinds, and each view keeps the kinds visibly apart:
 
 - View: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
-- Plan: mark photos as picked, culled or to be archived. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
-- Act: delete the culled or the unpicked, and archive. Only these take photos out of the album view.
-- Undo: take back the last delete or archive, or bring back the culled side by side.
+- Plan: mark photos as picked or culled. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
+- Act: delete the culled or the unpicked, and archive the open or selected photos at once, per D9. Only these take photos out of the album view.
+- Undo: take back the deletes and archives one at a time, the latest first, per D10, or bring back the culled side by side.
 
 The page itself makes the kinds clear, so that a user can tell what a button will do before pressing it:
 
-- Each kind is a section with its name showing: "View", "Plan", "Act" and "Undo". The user chose these names.
+- Each kind is a section with its name showing: "View", "Plan", "Act" and "Undo". The user chose these names. In the grid, a section named "Album" comes before them, with the counts and the buttons that open photos.
 - The sections come in that order and look the same wherever they show.
 - Act buttons look different from Plan buttons, and the ones that delete stand out most.
 - Plan and Act read as two steps.

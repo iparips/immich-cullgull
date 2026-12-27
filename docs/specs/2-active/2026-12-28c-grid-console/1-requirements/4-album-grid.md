@@ -32,13 +32,12 @@ Plan:
 Act:
 
 - Delete the culled.
-- Archive the selected, at once and whatever their marks, as now.
-- Archive the marked, as now.
+- Archive the selected, at once and whatever their marks, from the button or with Shift+A.
 - Delete the unpicked, as now, per D1. It keeps to the year chosen, needs a pick, and is not in the timeline.
 
 Undo:
 
-- Undo the last delete or archive. The button moves here from the page header.
+- Undo the latest delete or archive, then the one before it. The button moves here from the page header, and stays in sight at the foot of the console.
 
 Each photo in the grid keeps its own Pick and Cull buttons.
 

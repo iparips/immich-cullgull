@@ -25,13 +25,11 @@ The console starts beside the album's header, not below it. Below it, the consol
 
 From the top:
 
-1. Counts of photos, picks and groups.
-2. "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2", then "Shortcuts (?)".
-3. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", the auto group line, "Group the 3 selected (G)".
-4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
-5. Act: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
-6. Undo: "Undo delete (5)".
-7. The session's message, stuck to the foot of the console.
+1. Album: counts of photos, picks and groups, then "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2", then "Shortcuts (?)".
+2. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", the auto group line, "Group the 3 selected (G)".
+3. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
+4. Act: "Delete the 7 culled", "Archive the 3 selected (Shift+A)", "Delete the 280 unpicked".
+5. Undo: "Undo delete (5)", then the session's message. Both stick to the foot of the console, which scrolls behind them.
 
 - The message sits there because the grid can now show far down the page, where one above the photos is out of sight.
 - The filter and the month switch are buttons, not a select and a checkbox. useShortcuts ignores every key while a field has the focus, so R or Enter would do nothing after a click on one.
@@ -49,7 +47,7 @@ ControlSection (new) draws every section in every view: a heading with the kind'
 - A line parts Act from Plan, above it in the console and before it in a menu, so that it reads as the next step.
 - A disabled button keeps its place. It drops the number from its label when that is zero: "Delete the culled".
 
-Each Act button has the reason it is disabled as its title. One line under the section shows the first reason among the buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Today each button shows its own, which would repeat it four times.
+Each Act button has the reason it is disabled as its title. One line under the section shows the first reason among the delete buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Archiving only ever waits a moment, so its reasons would flicker. Today each button shows its own, which would repeat it four times.
 
 ## The Top Menu
 
@@ -57,13 +55,14 @@ Moving around comes first, then the sections, in one wrapping row.
 
 | View         | Moving around                                                | Sections              |
 |--------------|--------------------------------------------------------------|-----------------------|
-| One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan                  |
+| One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan, Act, Undo       |
 | Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Act, Undo       |
 
-- Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X), Archive (Shift+A) and Favourite (F). Each shows pressed when it holds for the photo.
+- Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Favourite (F). Each shows pressed when it holds for the photo.
 - Side by side it also has "Ungroup (U)" or "Take out (U)". With no photo left in view, all are disabled.
 - In the view of one photo, PhotoTile no longer shows its own buttons, only the star of a favourite.
-- Side by side, each photo has a star button after its other three: ★ for a favourite, ☆ for any other. How it is saved is in [9-favourites.md](interfaces/9-favourites.md).
+- Side by side, each photo has a star button after Pick and Cull: ★ for a favourite, ☆ for any other. How it is saved is in [9-favourites.md](interfaces/9-favourites.md).
+- Archive (Shift+A) is in Act. It takes the open photo or the one with the focus, and each photo side by side has the button too.
 - Shift+D presses "Delete the 5 unpicked (Shift+D)".
 
 ## What Enter Opens In The Grid
@@ -103,7 +102,7 @@ The labels, in the order shown, are in [the README's table](7-readme-text.md).
 In src/page/styles.css:
 
 - .album, while it holds .grid-layout: a CSS grid with a column for the photos and one of 250px for the console. .grid-layout (new) is display contents, so that the list and the console are its items.
-- .console (new): position sticky, top 0, height 100vh, overflow-y auto, over both rows of its column. Its message is sticky at the bottom.
+- .console (new): position sticky, top 0, height 100vh, overflow-y auto, over both rows of its column. Its foot, .console-foot, is sticky at the bottom with Undo and the message.
 - .cell takes height var(--cell-height), and .month-heading takes var(--heading-height) and grid-column 1 / -1. Both variables are set by PhotoCells, in place of gridAutoRows.
 - .control-section (new), with the colours of 5-controls.md by data-kind and .delete.
 - .toolbar stays for the other two views, and loses position sticky and its rules for the gap field.

@@ -23,7 +23,7 @@ The sections not named here stay as they are. The commits that change behaviour 
 
 The bullet that starts "Finishes a group with one button" becomes:
 
-> - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. One undo takes a delete back. The other albums a photo is in show first.
+> - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes deletes and archives back, one at a time. The other albums a photo is in show first.
 
 After the bullet on years, add:
 
@@ -44,7 +44,7 @@ Its table becomes the one below. The pane's labels are the words in each cell.
 | X            | Cull the photo, or all when several are selected                       | Cull                         | Cull                          |
 | U            | Take the cull off, from one or all selected                            | Take the cull off            | Take out of the group or view |
 | F            | -                                                                      | Make a favourite, or undo it | Make a favourite, or undo it  |
-| Shift+A      | -                                                                      | Mark to archive, or undo it  | Mark to archive, or undo it   |
+| Shift+A      | Archive the selected                                                   | Archive                      | Archive                       |
 | Shift+X      | -                                                                      | -                            | Bring back the culled         |
 | Shift+D      | -                                                                      | -                            | Delete the unpicked           |
 | Enter        | Open the selected photos, or else the selected group or the next one   | Open its group               | -                             |
@@ -69,16 +69,18 @@ The two paragraphs that start "With one photo selected" and "A group is a shorth
 A new section after Keyboard Shortcuts. The README's Table of Contents gains it as number 5, and the entries after it move down one:
 
 > - View filters, sorts and groups the photos in the grid. It changes no photo.
-> - Plan marks photos as picked, culled or to be archived, and changes favourites. Nothing leaves the album.
-> - Act deletes or archives the photos you marked, and says how many.
-> - Undo takes back the last delete or archive.
+> - Plan marks photos as picked or culled, and changes favourites. Nothing leaves the album.
+> - Act deletes the photos you marked, or archives those open or selected, at once.
+> - Undo takes back the deletes and archives one at a time, the latest first.
+>
+> In the album grid, a section named Album comes first. It counts the photos and groups, and opens them.
 >
 > There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 
 ## Culls And Archiving
 
 - In Culls, the sentence that starts "Nothing is deleted until you finish its group" becomes "Nothing is deleted until you press "Delete the culled" or "Delete the unpicked"".
-- In Archiving, "The button is on each photo when you view or compare it. Nothing is archived until you finish the photo's group, or press "Archive the marked" in the album grid" becomes "The button shows when you view or compare a photo. Nothing is archived until you press "Archive the marked"".
+- Archiving says that it happens at once and can be undone, what it takes in each view, and what becomes of photos marked by an earlier version.
 
 ## Finishing A Group
 
@@ -86,9 +88,8 @@ The whole section becomes:
 
 > Side by side, each button does one thing and says how many photos it takes.
 >
-> - "Delete the unpicked" keeps the picks and the photos marked to archive, and deletes the rest, culled ones included. It needs a pick, and closes the group.
+> - "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. It needs a pick, and closes the group.
 > - "Delete the culled" deletes only those. The group stays open while photos are left in it.
-> - "Archive the marked" archives the photos marked for that, and leaves the group open too.
 >
 > Closing a group takes you back to its place in the album grid. "Next group" opens the next one instead.
 >
@@ -110,7 +111,7 @@ The whole section becomes:
 
 - ""Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone" becomes ""Delete the unpicked" side by side takes only the photos you are comparing".
 - "To check them first, use "Show unpicked"" becomes "To check them first, choose "Unpicked"".
-- The sentence that starts "One undo button takes back" becomes "The undo button, in the grid and side by side, takes back the last delete or archive". The later sentence "It goes when you reload the page or open another album" becomes "It has nothing to undo once you reload the page or open another album".
+- The sentence that starts "One undo button takes back" becomes "The undo button, in every view, takes back the latest delete or archive, then the one before it. It names what comes next". The later sentence "It goes when you reload the page or open another album" becomes "It has nothing to undo once you reload the page or open another album".
 
 ## Setup, Picks And Starting Again
 

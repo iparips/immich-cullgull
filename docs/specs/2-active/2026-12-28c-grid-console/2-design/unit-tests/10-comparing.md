@@ -47,8 +47,8 @@ a group with one pick, two culled and one unmarked
   offers "Delete the 3 unpicked (Shift+D)" and "Delete the 2 culled"
   deletes the unpicked from the button and with Shift+D
   deletes the culled among its own photos
-a photo marked to archive
-  "Archive the 1 marked" archives among its own photos
+a photo with the focus
+  is archived with Shift+A, the menu's button and its own
 no pick
   does nothing on Shift+D, and shows why
 a pick in the menu

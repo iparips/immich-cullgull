@@ -59,6 +59,14 @@ When  the user presses the undo button in the console
 Then  the photos are back in the album in Immich, with their marks
 ```
 
+### Undo steps back through a delete and an archive
+
+```gherkin
+Given five photos just deleted, then two others archived with Shift+A
+When  the user presses the undo button twice
+Then  the two archived photos come back first, then the five deleted ones, in the album and in Immich
+```
+
 ### A better photo becomes the favourite
 
 ```gherkin
