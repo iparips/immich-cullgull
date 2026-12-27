@@ -21,7 +21,7 @@ export function AlbumGrid(props: AlbumGridPorts) {
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
-        onCompare={() => grid.actions.compare()}
+        onCompareGroup={() => grid.actions.compareGroup()}
         onView={() => grid.actions.view(grid.list.focusedId)}
         isUnpickedOnly={props.isUnpickedOnly}
         onToggleUnpicked={props.onToggleUnpicked}

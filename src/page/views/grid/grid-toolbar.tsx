@@ -9,7 +9,7 @@ interface GridToolbarProps {
   gapText: string
   onGapChange: (gapText: string) => void
   onGroupByTime: () => void
-  onCompare: () => void
+  onCompareGroup: () => void
   onView: () => void
   isUnpickedOnly: boolean
   onToggleUnpicked: () => void
@@ -42,16 +42,19 @@ export function GridToolbar(props: GridToolbarProps) {
         />
       </label>
       <button onClick={props.onView} disabled={photos.length === 0}>
-        {selectedCount > 1 ? `View the ${selectedCount} selected (F)` : 'View (F)'}
+        {selectedCount > 1 ? `Compare the ${selectedCount} selected (F)` : 'View (F)'}
       </button>
       <button onClick={props.onGroupByTime}>Group by time (A)</button>
       <button onClick={props.onGroupSelected} disabled={selectedCount < 2}>
         Group the {selectedCount} selected (G)
       </button>
       <span>{describeGroups(state)}</span>
-      <button onClick={props.onCompare} disabled={state.groups.length === 0 && selectedCount < 2}>
-        Compare (Enter)
-      </button>
+      {state.groups.length > 0 && (
+        <button onClick={props.onCompareGroup}>
+          Compare group {(state.currentIndex ?? 0) + 1}
+          {selectedCount === 0 && ' (Enter)'}
+        </button>
+      )}
       <button onClick={props.onToggleUnpicked}>
         {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>

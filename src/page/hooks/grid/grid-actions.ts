@@ -43,9 +43,8 @@ export class GridActions {
     else if (focusedId !== null) this.screens.onView([focusedId])
   }
 
-  /** Compares the selected photos, or a group when fewer than two are selected. */
-  compare(): void {
-    if (this.selection.selectedIds.size > 1) return this.view(null)
+  /** Opens the current group, or else the first. */
+  compareGroup(): void {
     if (this.session.state.groups.length === 0 || this.session.isTrashing) return
     this.session.update((state) => state.selectAnyGroup())
     this.screens.onCompare()
@@ -68,7 +67,7 @@ export class GridActions {
     const shortcuts = {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
-      Enter: () => this.compare(),
+      Enter: () => this.openSelectionOrGroup(),
       r: () => this.screens.onToggleUnpicked(),
       Escape: () => this.selection.clear(),
     }
@@ -80,6 +79,11 @@ export class GridActions {
       ' ': () => this.selection.toggle(focusedId),
       f: () => this.view(focusedId),
     }
+  }
+
+  private openSelectionOrGroup(): void {
+    if (this.selection.selectedIds.size > 0) this.view(null)
+    else this.compareGroup()
   }
 
   private selectGroupOf(photoId: string): void {

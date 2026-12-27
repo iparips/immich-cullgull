@@ -89,7 +89,7 @@ describe('AlbumView', () => {
 
     fireEvent.click(await screen.findByAltText('a.jpg'))
     fireEvent.click(screen.getByAltText('b.jpg'))
-    fireEvent.click(screen.getByText('View the 2 selected (F)'))
+    fireEvent.click(screen.getByText('Compare the 2 selected (F)'))
     expect(document.querySelectorAll('.tile')).toHaveLength(2)
 
     fireEvent.keyDown(document.body, { key: 'u' })

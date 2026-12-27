@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
+import { aGroup } from '../../../../testUtils/a-group'
 import { AlbumGrid } from '../album-grid'
 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
@@ -48,8 +49,27 @@ describe('AlbumGrid', () => {
       expect(onView.mock.calls).toEqual([[['a']]])
     })
 
+    it('opens the selected photo with Enter, and the group only from its button', () => {
+      const state = aCullState({ groups: [aGroup(), aGroup()], currentIndex: 1 })
+      render(buildGrid({ session: aCullSession({ state }) }))
+
+      select('c')
+      press('Enter')
+      expect(onView.mock.calls).toEqual([[['c']]])
+      expect(onCompare).not.toHaveBeenCalled()
+
+      fireEvent.click(screen.getByText('Compare group 2'))
+      expect(onCompare).toHaveBeenCalledOnce()
+    })
+
+    it('offers no group to compare when there are none', () => {
+      render(buildGrid())
+
+      expect(screen.queryByText(/^Compare group/)).toBeNull()
+    })
+
     it.each([
-      ['the view button', () => fireEvent.click(screen.getByText('View the 2 selected (F)'))],
+      ['its button', () => fireEvent.click(screen.getByText('Compare the 2 selected (F)'))],
       ['Enter', () => press('Enter')],
     ])('opens every selected photo with %s, making no group', (_, actFn) => {
       render(buildGrid())
