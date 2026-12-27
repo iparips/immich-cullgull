@@ -6,7 +6,6 @@ import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { MarkButtons } from '../mark-buttons'
 import { OtherAlbums } from '../other-albums'
-import { ArchiveButton } from './archive-button'
 import { FavouriteButton } from './favourite-button'
 
 type FullSizeStatus = ReturnType<FullSizeLoader['getStatus']>
@@ -52,12 +51,15 @@ export function PhotoTile(props: PhotoTileProps) {
         {props.hasMarkButtons ? (
           <>
             <MarkButtons isPicked={isPicked} isCulled={isCulled} />
-            <ArchiveButton isToArchive={props.isToArchive} />
             <FavouriteButton isFavourite={photo.isFavourite} />
+            <button data-action="archive" title="Shift+A">
+              Archive
+            </button>
           </>
         ) : (
           <FavouriteStar photo={photo} />
         )}
+        {props.isToArchive && <span className="to-archive">To archive</span>}
         <span title={photo.fileName}>{photo.fileName}</span>
         <CopyNameButton fileName={photo.fileName} />
         {label && (

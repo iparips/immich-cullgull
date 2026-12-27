@@ -29,7 +29,8 @@ describe('GridConsole', () => {
     renderGrid(aCullSession())
 
     const sections = [...document.querySelectorAll<HTMLElement>('.console [data-kind]')]
-    expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['View', 'Plan', 'Act', 'Undo'])
+    const kinds = sections.map(({ dataset }) => dataset.kind)
+    expect(kinds).toEqual(['Album', 'View', 'Plan', 'Act', 'Undo'])
   })
 
   it('has every Act and Undo button, disabled, when nothing is marked, selected or moved', () => {
@@ -37,8 +38,7 @@ describe('GridConsole', () => {
 
     expect(getButtons('Act')).toEqual([
       ['Delete the culled', true],
-      ['Archive the selected', true],
-      ['Archive the marked', true],
+      ['Archive the selected (Shift+A)', true],
       ['Delete the 3 unpicked', true],
     ])
     expect(getButtons('Undo')).toEqual([['Undo delete or archive', true]])
@@ -51,15 +51,6 @@ describe('GridConsole', () => {
     fireEvent.click(screen.getByText('Delete the 1 culled'))
 
     expect(session.trashCulled).toHaveBeenCalledWith(albumIds)
-  })
-
-  it('archives the marked of the whole album, though a year is chosen', () => {
-    const session = aCullSession({ state: aCullState({ photos, toArchiveIds: ['2019'] }) })
-    renderGrid(session, 2020)
-
-    fireEvent.click(screen.getByText('Archive the 1 marked'))
-
-    expect(session.archiveMarked).toHaveBeenCalledWith(albumIds)
   })
 
   it('deletes the unpicked of the year chosen alone', () => {

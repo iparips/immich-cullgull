@@ -28,7 +28,7 @@ export function useCompareView({ api, session, comparison, onClose }: CompareVie
   const handleClick = list.buildClickHandler((photoId, action) => {
     if (action === 'pick') actions.toggleMark(photoId, 'picked')
     if (action === 'cull') actions.toggleMark(photoId, 'culled')
-    if (action === 'archive') actions.toggleMark(photoId, 'to-archive')
+    if (action === 'archive') actions.buildArchive(photoId).run()
     if (action === 'favourite') actions.toggleFavourite(photoId)
   })
   return { list, shown, loader, actions, pane, handleClick }

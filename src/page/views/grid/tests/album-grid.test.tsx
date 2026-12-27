@@ -130,15 +130,18 @@ describe('AlbumGrid', () => {
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
     })
 
-    it('archives the photos selected', () => {
+    it.each([
+      ['its button', () => fireEvent.click(screen.getByText('Archive the 2 selected (Shift+A)'))],
+      ['Shift+A', () => fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })],
+    ])('archives the photos selected with %s', (_, actFn) => {
       const session = aCullSession()
       renderGrid(session)
 
       fireEvent.click(screen.getByAltText('a.jpg'))
       fireEvent.click(screen.getByAltText('c.jpg'))
-      fireEvent.click(screen.getByText('Archive the 2 selected'))
+      actFn()
 
-      expect(session.archivePhotos).toHaveBeenCalledWith(['a', 'c'])
+      expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[['a', 'c']]])
     })
 
     it('takes a photo out of the selection when it is selected again, or Escape clears it', () => {

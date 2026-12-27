@@ -14,9 +14,15 @@ export class MoveAction {
     private readonly moveFn: () => void,
   ) {}
 
-  /** The first blocker among those with photos to move, or null. */
+  /**
+   * The first blocker among the deletes with photos to move, or null. Archiving only ever waits a
+   * moment, and its button is always there, so its blockers would flicker.
+   */
   static findBlockerToShow(actions: readonly MoveAction[]): string | null {
-    return actions.find(({ button, blocker }) => button.count > 0 && blocker)?.blocker ?? null
+    return (
+      actions.find(({ button, blocker }) => button.isDelete && button.count > 0 && blocker)
+        ?.blocker ?? null
+    )
   }
 
   /** Does nothing while blocked. */

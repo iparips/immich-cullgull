@@ -245,18 +245,6 @@ describe('SessionPhotoMover', () => {
     })
   })
 
-  it('sends the marked among those given alone, with no keeper, from archiveMarked', async () => {
-    await openAlbum({ pickedIds: ['a'], culledIds: ['b'], toArchiveIds: ['c', 'x'] })
-
-    await session.archiveMarked(['a', 'b', 'c'])
-
-    expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
-      trashIds: [],
-      archiveIds: ['c'],
-      keeperIds: [],
-    })
-  })
-
   describe('trashCulled', () => {
     it('sends the culled among those given alone, with no keeper', async () => {
       await openAlbum({ pickedIds: ['a'], culledIds: ['b', 'x'] })
@@ -284,9 +272,16 @@ describe('SessionPhotoMover', () => {
     await openAlbum({ pickedIds: ['a'], culledIds: ['b'] })
     fake.archive.mockResolvedValue({ ...nothingMoved, archivedIds: ['a', 'b'] })
 
-    await session.archivePhotos(['a', 'b'])
+    expect(await session.archivePhotos(['a', 'b'])).toBe(true)
 
     expect(fake.archive).toHaveBeenCalledWith('album-1', ['a', 'b'])
     expect(getAlbumIds()).toEqual(['c', 'x', 'y'])
+  })
+
+  it('answers false from archivePhotos when Immich refuses', async () => {
+    await openAlbum({})
+    fake.archive.mockResolvedValue({ ...nothingMoved, keptIds: ['a'], failure: 'Immich said no' })
+
+    expect(await session.archivePhotos(['a'])).toBe(false)
   })
 })

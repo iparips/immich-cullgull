@@ -11,7 +11,7 @@ import type { Comparison } from './comparison'
 /** What each key and button in the side-by-side view does. */
 export class CompareActions {
   readonly rest: GroupRest
-  /** The unpicked, the culled, then the marked. */
+  /** Deletes the unpicked, then the culled. */
   readonly moveActions: readonly MoveAction[]
 
   constructor(
@@ -30,6 +30,13 @@ export class CompareActions {
 
   toggleFavourite(photoId: string): void {
     void this.session.toggleFavourite(photoId)
+  }
+
+  buildArchive(photoId: string | null): MoveAction {
+    return new MoveActionFactory(this.session).buildArchivePhoto(
+      photoId,
+      (id) => void this.session.archivePhotos([id]),
+    )
   }
 
   /** Takes the cull off every photo here, so that they show again. */
@@ -70,9 +77,7 @@ export class CompareActions {
       new Shortcut('Cull', { x: () => this.toggleMark(photoId, 'culled') }),
       new Shortcut('Take out of the group or view', { u: () => this.takeOut(photoId) }),
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite(photoId) }),
-      new Shortcut('Mark to archive, or undo it', {
-        'Shift+A': () => this.toggleMark(photoId, 'to-archive'),
-      }),
+      new Shortcut('Archive', { 'Shift+A': () => this.buildArchive(photoId).run() }),
     ]
   }
 
@@ -82,7 +87,6 @@ export class CompareActions {
     return [
       factory.buildTrashUnpicked(photoIds, () => comparison.trashUnpicked(), ' (Shift+D)'),
       factory.buildTrashCulled(photoIds),
-      factory.buildArchiveMarked(photoIds),
     ]
   }
 }

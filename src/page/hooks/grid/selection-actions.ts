@@ -1,5 +1,7 @@
 import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
+import type { MoveAction } from '../move-actions/move-action'
+import { MoveActionFactory } from '../move-actions/move-action-factory'
 import type { PhotoSelection } from './use-photo-selection'
 
 /** What the console does to the selected photos. Marking them leaves them selected. */
@@ -26,6 +28,10 @@ export class SelectionActions {
 
   unpick(): void {
     this.toggle('picked', this.findPicked())
+  }
+
+  buildArchive(): MoveAction {
+    return new MoveActionFactory(this.session).buildArchiveSelected([...this.selection.selectedIds])
   }
 
   hasUnpicked(): boolean {

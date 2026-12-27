@@ -43,8 +43,7 @@ function buildMockChanges() {
     trashGroupUnpicked: aMockChange(),
     trashUnpicked: vi.fn(() => Promise.resolve(true)),
     trashCulled: aMockChange(),
-    archiveMarked: aMockChange(),
-    archivePhotos: aMockChange(),
+    archivePhotos: vi.fn(() => Promise.resolve(true)),
     undo: aMockChange(),
   }
 }

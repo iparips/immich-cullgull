@@ -2,6 +2,8 @@ import type { Photo } from '../../../wire/models/photo'
 import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
 import { GroupOpener } from '../group-opener'
+import type { MoveAction } from '../move-actions/move-action'
+import { MoveActionFactory } from '../move-actions/move-action-factory'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
 import type { ViewportControls } from '../use-viewport'
@@ -11,6 +13,8 @@ export interface PhotoScreens {
   onShow: (photoId: string) => void
   onCompare: (groupIds: readonly string[]) => void
   onClose: () => void
+  /** Given the photo to show instead, or null when none is left. */
+  onArchived: (nextId: string | null) => void
 }
 
 export interface ListedPhoto {
@@ -25,6 +29,7 @@ export class PhotoActions {
   readonly previous: Photo | undefined
   readonly next: Photo | undefined
   readonly position: string
+  readonly archive: MoveAction
   private readonly photoId: string
 
   constructor(
@@ -39,6 +44,10 @@ export class PhotoActions {
     this.next = listed[index + 1]
     this.position = `${index + 1} of ${listed.length}`
     this.groupIndex = session.state.findGroupIndex(photo.id)
+    this.archive = new MoveActionFactory(session).buildArchivePhoto(
+      photo.id,
+      () => void this.archivePhoto(),
+    )
   }
 
   show(photo: Photo | undefined): void {
@@ -83,9 +92,12 @@ export class PhotoActions {
         takeOff: 'Take the cull off',
       }),
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
-      new Shortcut('Mark to archive, or undo it', {
-        'Shift+A': () => this.toggleMark('to-archive'),
-      }),
+      new Shortcut('Archive', { 'Shift+A': () => this.archive.run() }),
     ]
+  }
+
+  private async archivePhoto(): Promise<void> {
+    const hasMoved = await this.session.archivePhotos([this.photoId])
+    if (hasMoved) this.screens.onArchived((this.next ?? this.previous)?.id ?? null)
   }
 }

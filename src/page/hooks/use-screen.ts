@@ -27,6 +27,11 @@ const START: Place = { screen: 'grid', viewedId: null, comparedIds: [], isGroup:
 const leaveCompare = (place: Place): Place =>
   place.screen === 'compare' ? { ...place, screen: 'grid' } : place
 
+const leaveComparing =
+  (comparedIds: PhotoIds) =>
+  (now: Place): Place =>
+    now.comparedIds === comparedIds ? leaveCompare(now) : now
+
 /** Which view of the album shows. Comparing ends when no photos are left to compare. */
 export function useScreen(session: CullSession) {
   const [place, setPlace] = useState(START)
@@ -35,8 +40,7 @@ export function useScreen(session: CullSession) {
     onOpenNext: showGroup,
     onChange: (comparedIds) => setPlace({ ...place, comparedIds }),
     // A delete that finishes late must not close another comparison opened since.
-    onClose: () =>
-      setPlace((now) => (now.comparedIds === place.comparedIds ? leaveCompare(now) : now)),
+    onClose: () => setPlace(leaveComparing(place.comparedIds)),
   })
   const hasComparison = comparison !== null
 
@@ -49,6 +53,8 @@ export function useScreen(session: CullSession) {
     ...useGridPlace(place),
     showGrid: () => setPlace({ ...place, screen: 'grid' }),
     showPhotos: (photoIds: PhotoIds) => setPlace(buildPlace(photoIds)),
+    /** Does nothing once another photo or view shows. With no next photo, the grid shows. */
+    replaceViewed: (from: string, to: string | null) => setPlace(replaceViewed(from, to)),
   }
 }
 
@@ -68,6 +74,13 @@ function buildPlace(photoIds: PhotoIds): Place {
   if (photoIds.length > 1) return buildComparePlace(photoIds, false)
   return { screen: 'photo', viewedId: photoIds[0], comparedIds: [], isGroup: false }
 }
+
+const replaceViewed =
+  (fromId: string, nextId: string | null) =>
+  (now: Place): Place => {
+    if (now.screen !== 'photo' || now.viewedId !== fromId) return now
+    return nextId === null ? { ...now, screen: 'grid', viewedId: null } : buildPlace([nextId])
+  }
 
 function buildComparePlace(comparedIds: PhotoIds, isGroup: boolean): Place {
   return { screen: 'compare', viewedId: null, comparedIds, isGroup }

@@ -170,7 +170,7 @@ describe('AlbumView', () => {
     expect(screen.queryByText(link)).toBeNull()
   })
 
-  it('has an undo button in the grid and side by side, but never in the header', async () => {
+  it('has an undo button in every view, but never in the header', async () => {
     const getUndoCounts = () =>
       ['main', 'header'].map(
         (selector) =>
@@ -183,7 +183,7 @@ describe('AlbumView', () => {
     expect(getUndoCounts()).toEqual([1, 0])
 
     fireEvent.doubleClick(screen.getByAltText('a.jpg'))
-    expect(getUndoCounts()).toEqual([0, 0])
+    expect(getUndoCounts()).toEqual([1, 0])
 
     fireEvent.keyDown(document.body, { key: 'Escape' })
     fireEvent.keyDown(document.body, { key: 'a' })
