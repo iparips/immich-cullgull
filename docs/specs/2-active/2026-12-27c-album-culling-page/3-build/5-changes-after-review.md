@@ -31,7 +31,7 @@ Picking still never changes a photo's favourite mark.
 - One photo can fill the window, with the arrow keys moving to the next. It says which group it is in, and opens that group. A picked photo has a pale green background there.
 - Favourites show a star, and each group has one of eight colours.
 - Shift and a click selects a range in the grid.
-- View opens one selected photo alone, or several side by side. Comparing photos this way makes no group, changes none and marks nothing as looked at.
+- View opens one selected photo alone, or several side by side. Double-clicking a photo opens it alone. Comparing photos this way makes no group, changes none and marks nothing as looked at.
 - The arrow keys keep to the unpicked photos while the grid shows only those.
 - "Undo delete" restores what the last delete moved, until the page is reloaded or another album is opened.
 

@@ -66,7 +66,7 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
 
-View opens one selected photo across the window, and several side by side. They need no group, and any groups they are in stay as they are. A group is a shorthand for photos to compare: with fewer than two photos selected, Compare opens the group marked as selected, or else the first.
+View opens one selected photo across the window, and several side by side. Double-clicking a photo opens it alone. They need no group, and any groups they are in stay as they are. A group is a shorthand for photos to compare: with fewer than two photos selected, Compare opens the group marked as selected, or else the first.
 
 You can also zoom with the wheel or a pinch, and drag to move.
 

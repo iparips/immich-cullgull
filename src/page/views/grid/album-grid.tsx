@@ -28,7 +28,12 @@ export function AlbumGrid(props: AlbumGridPorts) {
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
       />
-      <ul className="grid" ref={grid.list.listRef} onClick={grid.handleClick}>
+      <ul
+        className="grid"
+        ref={grid.list.listRef}
+        onClick={grid.handleClick}
+        onDoubleClick={grid.handleDoubleClick}
+      >
         {grid.listed.map((photo) => {
           const groupIndex = groupIndexes.get(photo.id) ?? null
           return (

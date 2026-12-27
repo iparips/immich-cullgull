@@ -59,6 +59,11 @@ export class GridActions {
     else this.selection.toggle(photoId)
   }
 
+  /** Opens that photo alone, whatever is selected. Its two clicks leave the selection as it was. */
+  handleDoubleClick(photoId: string, action: string | undefined): void {
+    if (action === undefined) this.screens.onView([photoId])
+  }
+
   buildShortcuts(focusedId: string | null): Shortcuts {
     const shortcuts = {
       g: () => this.groupSelected(),

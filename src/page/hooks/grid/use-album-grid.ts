@@ -26,8 +26,13 @@ export function useAlbumGrid({ session, viewedId, isUnpickedOnly, ...screens }: 
   }, [])
   const actions = new GridActions(session, selection, gapText, screens)
   useShortcuts({ ...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId) })
-  const handleClick = list.buildClickHandler((...click) => actions.handleClick(...click))
-  return { listed, list, gapText, setGapText, selection, actions, handleClick }
+  return {
+    ...{ listed, list, gapText, setGapText, selection, actions },
+    handleClick: list.buildClickHandler((...click) => actions.handleClick(...click)),
+    handleDoubleClick: list.buildClickHandler((id, action) =>
+      actions.handleDoubleClick(id, action),
+    ),
+  }
 }
 
 /** The photo itself, or the next one listed when it was picked and only the unpicked show. */

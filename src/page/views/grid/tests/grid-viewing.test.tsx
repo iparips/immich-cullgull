@@ -62,6 +62,23 @@ describe('AlbumGrid', () => {
       expect(session.update).not.toHaveBeenCalled()
     })
 
+    it('opens a photo alone when it is double-clicked, whatever is selected', () => {
+      render(buildGrid())
+
+      select('a')
+      fireEvent.doubleClick(screen.getByAltText('c.jpg'))
+
+      expect(onView.mock.calls).toEqual([[['c']]])
+    })
+
+    it('opens nothing when a button on a photo is double-clicked', () => {
+      render(buildGrid())
+
+      fireEvent.doubleClick(screen.getAllByText('Cull')[0])
+
+      expect(onView).not.toHaveBeenCalled()
+    })
+
     it('opens nothing when the album is empty', () => {
       render(buildGrid({ session: aCullSession({ state: aCullState({ photos: [] }) }) }))
 
