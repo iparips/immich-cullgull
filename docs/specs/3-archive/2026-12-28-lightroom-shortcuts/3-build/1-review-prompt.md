@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to review the build.
 
 ```text
-Review the build of the spec in docs/specs/2-active/2026-12-28-lightroom-shortcuts. You did not write this code: read it cold, against the spec.
+Review the build of the spec in docs/specs/3-archive/2026-12-28-lightroom-shortcuts. You did not write this code: read it cold, against the spec.
 
 Load the sdd skill and run its Review Build workflow. The build reviewer the skill resolves owns the checks; Review Build owns verifying, fixing and recording what they find.
 
