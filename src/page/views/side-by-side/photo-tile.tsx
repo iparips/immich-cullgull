@@ -57,7 +57,7 @@ export function PhotoTile(props: PhotoTileProps) {
           </span>
         )}
       </div>
-      <div className="albums" title={otherNames?.join(', ')}>
+      <div className="albums">
         <OtherAlbums names={otherNames} />
       </div>
     </li>

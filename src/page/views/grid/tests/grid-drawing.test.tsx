@@ -57,6 +57,13 @@ describe('AlbumGrid with more photos than it draws at once', () => {
     expect(countCells()).toBe(photos.length)
   })
 
+  it('gives every row the height and gap of GridRows', () => {
+    render(<TestGrid initial={aCullState({ photos })} />)
+
+    const { gridAutoRows, rowGap } = screen.getByRole('list').style
+    expect({ gridAutoRows, rowGap }).toEqual({ gridAutoRows: '304px', rowGap: '10px' })
+  })
+
   it('draws as far as the photo it starts at', () => {
     render(<TestGrid initial={aCullState({ photos })} viewedId={lastId} />)
 

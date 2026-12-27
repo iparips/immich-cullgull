@@ -53,7 +53,8 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         {props.isToArchive && <span className="to-archive">To archive</span>}
       </div>
       <p className="file-name">
-        {photo.fileName} <CopyNameButton fileName={photo.fileName} />
+        <span title={photo.fileName}>{photo.fileName}</span>
+        <CopyNameButton fileName={photo.fileName} />
       </p>
       <OtherAlbums names={props.otherNames} />
     </li>

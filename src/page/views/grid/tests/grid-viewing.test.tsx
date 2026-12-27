@@ -29,6 +29,12 @@ describe('AlbumGrid', () => {
     vi.clearAllMocks()
   })
 
+  it('has the whole of a file name in its title', () => {
+    render(buildGrid())
+
+    expect(screen.getByText('a.jpg').title).toBe('a.jpg')
+  })
+
   describe('viewing', () => {
     it.each([
       ['F', () => press('f')],

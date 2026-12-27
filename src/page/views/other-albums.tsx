@@ -2,5 +2,10 @@
 export function OtherAlbums({ names }: { names: string[] | null }) {
   if (names === null) return <p className="other-albums">Checking other albums</p>
   if (names.length === 0) return null
-  return <p className="other-albums">Also in {names.join(', ')}</p>
+  const joinedNames = names.join(', ')
+  return (
+    <p className="other-albums" title={joinedNames}>
+      Also in {joinedNames}
+    </p>
+  )
 }
