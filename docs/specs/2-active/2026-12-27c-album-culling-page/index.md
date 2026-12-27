@@ -32,3 +32,4 @@ A local web page for comparing similar photos in an Immich album, picking the ke
 - [unit-tests](2-design/unit-tests/01-index.md) - the test plan
 - [build prompt](3-build/1-prompt.md) - starts the build session
 - [build review prompt](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, and the gate findings it cleared
