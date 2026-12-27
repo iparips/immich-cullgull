@@ -17,8 +17,8 @@ export class GroupComparison implements Comparison {
     this.session.update((state) => state.replaceCurrentGroup(this.group.remove([photoId])))
   }
 
-  trashRest(): void {
-    void this.session.trashRestOfGroup()
+  finish(): void {
+    void this.session.finishGroup()
   }
 
   moveOn(): void {

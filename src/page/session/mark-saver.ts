@@ -18,8 +18,8 @@ export class MarkSaver {
 
   /** Shows the mark at once, and goes back to what Immich holds when the last change fails. */
   async toggle(photoId: string, toggled: ToggledMark): Promise<void> {
-    const { isTrashing, state } = this.sessionRepository.get()
-    if (isTrashing) return
+    const { isMoving, state } = this.sessionRepository.get()
+    if (isMoving) return
     if (!this.savedMarks.has(photoId)) {
       this.savedMarks.set(photoId, state.album.getMark(photoId))
     }

@@ -177,7 +177,7 @@ describe('useCullSession', () => {
       fake.trash.mockResolvedValue({ movedIds: ['a', 'c'], keptIds: [], failure: null })
       await openWithPick()
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(fake.trash).toHaveBeenCalledWith('album-1', { photoIds: ['a', 'c'], keeperIds: ['b'] })
       expect(fake.markLookedAt).toHaveBeenCalledWith(['a', 'b', 'c'])
@@ -191,7 +191,7 @@ describe('useCullSession', () => {
       await openWithPick()
       fake.readAlbum.mockResolvedValue({ ...contents, photos: photos.slice(1), pickedIds: ['b'] })
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(fake.markLookedAt).not.toHaveBeenCalled()
       expect(getSession().state.getCurrentGroup()?.photoIds).toEqual(['b', 'c'])
@@ -206,7 +206,7 @@ describe('useCullSession', () => {
       await openWithPick()
       fake.readAlbum.mockRejectedValue(new Error('gone'))
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])
       expect(getSession().message).toBe(
@@ -218,28 +218,28 @@ describe('useCullSession', () => {
       fake.trash.mockRejectedValue(new Error('Trash is off.'))
       await openWithPick()
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(fake.readAlbum).toHaveBeenCalledTimes(2)
       expect(getSession().message).toBe('Trash is off.')
-      expect(getSession().isTrashing).toBe(false)
+      expect(getSession().isMoving).toBe(false)
     })
 
     it('ignores every other change until the trash is done', async () => {
       const trashing = Promise.withResolvers<never>()
       fake.trash.mockReturnValue(trashing.promise)
       await openWithPick()
-      act(() => void getSession().trashRestOfGroup())
+      act(() => void getSession().finishGroup())
       const { state } = getSession()
 
       await settle(() => {
-        void getSession().trashRestOfGroup()
+        void getSession().finishGroup()
         void getSession().toggleMark('a', 'picked')
         void getSession().moveOn()
         getSession().update((current) => current.groupByHand(['x', 'y']))
       })
 
-      expect(getSession().isTrashing).toBe(true)
+      expect(getSession().isMoving).toBe(true)
       expect(getSession().state).toBe(state)
       expect(fake.trash).toHaveBeenCalledOnce()
     })
@@ -250,19 +250,19 @@ describe('useCullSession', () => {
       await openWithPick()
       fake.readAlbum.mockReturnValue(reloading.promise)
 
-      await settle(() => void getSession().trashRestOf(['a', 'b']))
+      await settle(() => void getSession().trashUnpicked(['a', 'b']))
       await settle(() => void getSession().toggleMark('c', 'picked'))
       expect(fake.setMark).not.toHaveBeenCalled()
 
       await settle(() => reloading.resolve(contents))
-      expect(getSession().isTrashing).toBe(false)
+      expect(getSession().isMoving).toBe(false)
     })
 
     it('sends nothing for a group with no pick', async () => {
       await openAlbum()
       act(() => getSession().update((state) => state.groupByTime(10)))
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(fake.trash).not.toHaveBeenCalled()
     })
@@ -270,7 +270,7 @@ describe('useCullSession', () => {
     it('sends nothing for a group when none is selected', async () => {
       await openAlbum({ pickedIds: ['b'] })
 
-      await act(() => getSession().trashRestOfGroup())
+      await act(() => getSession().finishGroup())
 
       expect(fake.trash).not.toHaveBeenCalled()
     })
@@ -279,7 +279,7 @@ describe('useCullSession', () => {
       fake.trash.mockResolvedValue({ movedIds: ['a'], keptIds: [], failure: null })
       await openWithPick()
 
-      await act(() => getSession().trashRestOf(['a', 'b']))
+      await act(() => getSession().trashUnpicked(['a', 'b']))
 
       expect(fake.trash).toHaveBeenCalledWith('album-1', { photoIds: ['a'], keeperIds: ['b'] })
       expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])

@@ -48,7 +48,7 @@ export class PhotoActions {
 
   viewGroup(): void {
     const { groupIndex, session } = this
-    if (groupIndex === null || session.isTrashing) return
+    if (groupIndex === null || session.isMoving) return
     session.update((state) => state.selectGroup(groupIndex))
     this.screens.onCompare()
   }

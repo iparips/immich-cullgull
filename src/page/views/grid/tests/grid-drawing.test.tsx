@@ -78,7 +78,7 @@ describe('AlbumGrid while photos are being trashed', () => {
   afterEach(cleanup)
 
   it('leaves the order and the focus alone', () => {
-    const session = aCullSession({ isTrashing: true })
+    const session = aCullSession({ isMoving: true })
     render(
       <AlbumGrid
         {...{ session, viewedId: null, isUnpickedOnly: false, year: null, canDeleteUnpicked: true }}

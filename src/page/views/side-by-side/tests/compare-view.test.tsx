@@ -190,7 +190,7 @@ describe('CompareView', () => {
 
       expect(getDeleteButton().textContent).toBe('Delete the rest (8, 3 culled)')
       fireEvent.click(getDeleteButton())
-      expect(session.trashRestOfGroup).toHaveBeenCalledOnce()
+      expect(session.finishGroup).toHaveBeenCalledOnce()
     })
 
     it.each<[string, string[], Partial<CullSession>]>([
@@ -199,13 +199,13 @@ describe('CompareView', () => {
       ['Saving picks and culls', ['a'], { hasUnsavedMarks: true }],
       ['Checking other albums', ['a'], { otherAlbumNames: null }],
       ["Immich's trash is off", ['a'], { isTrashOn: false }],
-      ['Moving photos to or from the trash', ['a'], { isTrashing: true }],
+      ['Moving photos to or from the trash', ['a'], { isMoving: true }],
     ])('is disabled, even from Shift+D, saying "%s"', (reason, pickedIds, fields) => {
       const session = renderGroup(nine, pickedIds, fields)
 
       press('D', true)
 
-      expect(session.trashRestOfGroup).not.toHaveBeenCalled()
+      expect(session.finishGroup).not.toHaveBeenCalled()
       expect(getDeleteButton().disabled).toBe(true)
       expect(document.querySelector('.blocker')?.textContent).toBe(reason)
     })

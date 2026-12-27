@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it, vi } from 'vitest'
 import { PhotoTrasher } from '../photo-trasher'
-import { aFakeImmich } from './fakes'
+import { aFakeImmich } from '../../tests/fakes'
 
 it('restores in batches of up to 500 from PhotoTrasher.restore', async () => {
   const immich = aFakeImmich()

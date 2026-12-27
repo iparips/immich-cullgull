@@ -1,4 +1,4 @@
-import type { CullSession } from './cull-session'
+import type { CullSession } from '../cull-session'
 
 interface PlannedDelete {
   photoCount: number
@@ -6,14 +6,14 @@ interface PlannedDelete {
   keeperCount: number | null
 }
 
-export class DeleteBlocker {
+export class MoveBlocker {
   /** Why nothing may be deleted yet, or null when it may. */
   static findReason(
     session: CullSession,
     { photoCount, keeperCount }: PlannedDelete,
   ): string | null {
     const reasons: [boolean, string][] = [
-      [session.isTrashing, 'Moving photos to or from the trash'],
+      [session.isMoving, 'Moving photos to or from the trash'],
       [!session.isTrashOn, "Immich's trash is off"],
       [keeperCount === 0, 'Pick a photo to keep first'],
       [photoCount === 0, 'Nothing to delete'],

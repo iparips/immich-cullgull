@@ -9,7 +9,7 @@ export interface SessionContents {
   hasUnsavedMarks: boolean
   isTrashOn: boolean
   /** True while photos move to or from the trash. Every change is ignored meanwhile. */
-  isTrashing: boolean
+  isMoving: boolean
   fullSizePixelBudget: number
   message: string | null
   /** What the last delete moved, until it is undone. */
@@ -23,10 +23,10 @@ export interface CullSession extends SessionContents {
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
   /** Trashes the unpicked photos in the current group. */
-  trashRestOfGroup(): Promise<void>
+  finishGroup(): Promise<void>
   /** Trashes the unpicked among these photos. */
-  trashRestOf(photoIds: readonly string[]): Promise<void>
+  trashUnpicked(photoIds: readonly string[]): Promise<void>
   trashCulled(): Promise<void>
   /** Restores what the last delete moved. */
-  undoTrash(): Promise<void>
+  undo(): Promise<void>
 }

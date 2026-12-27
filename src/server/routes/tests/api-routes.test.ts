@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PhotoIdRepository } from '../../../photo-ids'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { ApiRoutes } from '../api-routes'
-import { PhotoTrasher } from '../../photo-trasher'
-import { RestTrasher } from '../../rest-trasher'
+import { PhotoTrasher } from '../../moves/photo-trasher'
+import { PhotoMover } from '../../moves/photo-mover'
 import { aFakeImmich } from '../../tests/fakes'
 
 const ALBUM = '11111111-1111-4111-8111-111111111111'
@@ -15,7 +15,7 @@ describe('ApiRoutes', () => {
   let immich: ReturnType<typeof aFakeImmich>
   let lookedAtRepository: PhotoIdRepository
   let photoTrasher: PhotoTrasher
-  let restTrasher: RestTrasher
+  let photoMover: PhotoMover
   let routes: ApiRoutes
 
   const send = (method: string, path: string, body?: unknown) =>
@@ -30,14 +30,14 @@ describe('ApiRoutes', () => {
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
     photoTrasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
     vi.spyOn(photoTrasher, 'restore').mockResolvedValue()
-    restTrasher = new RestTrasher(photoTrasher, immich.markRepository)
-    vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
-    vi.spyOn(restTrasher, 'trashCulled')
+    photoMover = new PhotoMover(photoTrasher, immich.markRepository)
+    vi.spyOn(photoMover, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
+    vi.spyOn(photoMover, 'trashCulled')
     routes = new ApiRoutes({
       ...immich,
       lookedAtRepository,
       photoTrasher,
-      restTrasher,
+      photoMover,
       fullSizePixelBudget: 9,
     })
   })
@@ -108,12 +108,12 @@ describe('ApiRoutes', () => {
 
     it('returns the outcome of a trash', async () => {
       const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
-      vi.mocked(restTrasher.trash).mockResolvedValue(outcome)
+      vi.mocked(photoMover.trash).mockResolvedValue(outcome)
       const request = { photoIds: [PHOTO], keeperIds: [OTHER] }
 
       const response = await send('POST', `/api/albums/${ALBUM}/trash`, request)
 
-      expect(restTrasher.trash).toHaveBeenCalledWith(ALBUM, request)
+      expect(photoMover.trash).toHaveBeenCalledWith(ALBUM, request)
       expect(await response?.json()).toEqual(outcome)
     })
   })
@@ -127,11 +127,11 @@ describe('ApiRoutes', () => {
 
   it('returns the outcome of trashing the culled', async () => {
     const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
-    vi.mocked(restTrasher.trashCulled).mockResolvedValue(outcome)
+    vi.mocked(photoMover.trashCulled).mockResolvedValue(outcome)
 
     const response = await send('POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [PHOTO] })
 
-    expect(restTrasher.trashCulled).toHaveBeenCalledWith(ALBUM, [PHOTO])
+    expect(photoMover.trashCulled).toHaveBeenCalledWith(ALBUM, [PHOTO])
     expect(await response?.json()).toEqual(outcome)
   })
 
@@ -178,8 +178,8 @@ describe('ApiRoutes', () => {
       expect(immich.setMark).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
       expect(photoTrasher.restore).not.toHaveBeenCalled()
-      expect(restTrasher.trash).not.toHaveBeenCalled()
-      expect(restTrasher.trashCulled).not.toHaveBeenCalled()
+      expect(photoMover.trash).not.toHaveBeenCalled()
+      expect(photoMover.trashCulled).not.toHaveBeenCalled()
     })
   })
 

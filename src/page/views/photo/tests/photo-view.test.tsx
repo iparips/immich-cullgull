@@ -101,7 +101,7 @@ describe('PhotoView', () => {
     })
 
     it('does not open while photos are being trashed', () => {
-      renderPhoto(0, { isTrashing: true })
+      renderPhoto(0, { isMoving: true })
 
       press('Enter')
 

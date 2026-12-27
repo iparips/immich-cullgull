@@ -13,7 +13,7 @@ describe('TrashUnpickedButton', () => {
 
     fireEvent.click(screen.getByText('Delete the 2 unpicked'))
 
-    expect(session.trashRestOf).toHaveBeenCalledWith(['a', 'b', 'c'])
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b', 'c'])
   })
 
   it('trashes the unpicked of the year shown alone', () => {
@@ -25,7 +25,7 @@ describe('TrashUnpickedButton', () => {
 
     fireEvent.click(screen.getByText('Delete the 1 unpicked of 2020'))
 
-    expect(session.trashRestOf).toHaveBeenCalledWith(['2020', '2020b'])
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['2020', '2020b'])
   })
 
   it('is disabled and says why when nothing is picked', () => {

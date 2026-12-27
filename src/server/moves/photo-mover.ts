@@ -1,21 +1,21 @@
-import type { TrashOutcome } from '../wire/models/trash-outcome'
-import type { TrashRequest } from '../wire/models/trash-request'
-import type { MarkRepository } from './mark-repository'
+import type { TrashOutcome } from '../../wire/models/trash-outcome'
+import type { TrashRequest } from '../../wire/models/trash-request'
+import type { MarkRepository } from '../mark-repository'
 import type { PhotoTrasher } from './photo-trasher'
-import { TrashRefusal } from './trash-refusal'
+import { MoveRefusal } from './move-refusal'
 
 /** Reads the marks again before trashing, since they can change after the page loaded. */
-export class RestTrasher {
+export class PhotoMover {
   constructor(
     private readonly photoTrasher: PhotoTrasher,
     private readonly markRepository: MarkRepository,
   ) {}
 
-  /** Throws TrashRefusal, having trashed nothing, when trashing would not be safe. */
+  /** Throws MoveRefusal, having trashed nothing, when trashing would not be safe. */
   async trash(albumId: string, { photoIds, keeperIds }: TrashRequest): Promise<TrashOutcome> {
     const { pickedIds, archivedIds } = await this.markRepository.readMarks(albumId)
     if (!keeperIds.some((id) => pickedIds.includes(id))) {
-      throw new TrashRefusal('Nothing was trashed: none of the picks is still picked in Immich.')
+      throw new MoveRefusal('Nothing was trashed: none of the picks is still picked in Immich.')
     }
     const kept = new Set([...pickedIds, ...archivedIds])
     return this.photoTrasher.trash(albumId, photoIds, (id) => !kept.has(id))

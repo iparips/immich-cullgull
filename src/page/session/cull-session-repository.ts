@@ -7,7 +7,7 @@ const NOTHING_READ_YET: SessionContents = {
   otherAlbumNames: null,
   hasUnsavedMarks: false,
   isTrashOn: false,
-  isTrashing: false,
+  isMoving: false,
   fullSizePixelBudget: 0,
   message: null,
   trashedIds: [],

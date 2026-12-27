@@ -5,7 +5,7 @@ import type { ApiRoutes } from '../routes/api-routes'
 import { PageServer } from '../page-server'
 import { RequestGuard } from '../request-guard'
 import { StaticFiles } from '../static-files'
-import { TrashRefusal } from '../trash-refusal'
+import { MoveRefusal } from '../moves/move-refusal'
 
 describe('PageServer', () => {
   describe('handle', () => {
@@ -67,7 +67,7 @@ describe('PageServer', () => {
       const trash = () => send('/api/albums/album-1/trash', { method: 'POST' })
 
       it('answers 409 with the reason when it is refused', async () => {
-        routes.handle.mockRejectedValue(new TrashRefusal('Trash is off.'))
+        routes.handle.mockRejectedValue(new MoveRefusal('Trash is off.'))
 
         const response = await trash()
 

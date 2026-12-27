@@ -61,7 +61,7 @@ describe('CullSessionFactory', () => {
     })
   })
 
-  describe('undoTrash', () => {
+  describe('undo', () => {
     beforeEach(async () => {
       fake.restore.mockResolvedValue()
       await openAlbum(['a'])
@@ -71,18 +71,18 @@ describe('CullSessionFactory', () => {
     it('restores what the last delete moved, and shows it again', async () => {
       expect(session.trashedIds).toEqual(['a'])
 
-      await session.undoTrash()
+      await session.undo()
 
       expect(fake.restore).toHaveBeenCalledWith(['a'])
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
-      expect(session).toMatchObject({ trashedIds: [], isTrashing: false })
+      expect(session).toMatchObject({ trashedIds: [], isMoving: false })
       expect(session.message).toBe("1 photo restored from Immich's trash.")
     })
 
     it('keeps the order chosen before it', async () => {
       session.update((state) => state.sortPhotos('newest'))
 
-      await session.undoTrash()
+      await session.undo()
 
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['b', 'a'])
     })
@@ -90,15 +90,15 @@ describe('CullSessionFactory', () => {
     it('says so and can be tried again when restoring fails', async () => {
       fake.restore.mockRejectedValue(new Error('Immich said no'))
 
-      await session.undoTrash()
+      await session.undo()
 
       expect(session.trashedIds).toEqual(['a'])
       expect(session.message).toBe('The photos could not all be restored. Immich said no')
     })
 
     it('sends nothing once it is undone', async () => {
-      await session.undoTrash()
-      await session.undoTrash()
+      await session.undo()
+      await session.undo()
 
       expect(fake.restore).toHaveBeenCalledOnce()
     })

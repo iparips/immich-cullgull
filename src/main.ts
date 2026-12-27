@@ -17,7 +17,7 @@ import {
   PageServer,
   PhotoTrasher,
   RequestGuard,
-  RestTrasher,
+  PhotoMover,
   ServerConfig,
   StaticFiles,
 } from './server'
@@ -61,7 +61,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     photoTrasher,
-    restTrasher: new RestTrasher(photoTrasher, markRepository),
+    photoMover: new PhotoMover(photoTrasher, markRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
 }

@@ -44,7 +44,7 @@ describe('CompareView of photos in no group', () => {
   it('deletes the rest of them', () => {
     fireEvent.click(screen.getByText('Delete the rest (1)'))
 
-    expect(session.trashRestOf).toHaveBeenCalledWith(['a', 'b'])
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b'])
   })
 
   it('closes without marking a group looked at, and offers no next group', () => {

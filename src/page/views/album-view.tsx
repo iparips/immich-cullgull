@@ -8,7 +8,7 @@ import type { ChosenAlbum } from './album-picker'
 import { AlbumGrid } from './grid/album-grid'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
-import { UndoTrashButton } from './undo-trash-button'
+import { UndoButton } from './undo-button'
 
 /** Holds the open album's session, and shows one view of it. */
 export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) {
@@ -18,7 +18,7 @@ export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) 
       <header>
         <h1>{album.name}</h1>
         <a href="/">Choose another album</a>
-        {session && <UndoTrashButton session={session} />}
+        {session && <UndoButton session={session} />}
       </header>
       {session?.message && <p role="alert">{session.message}</p>}
       {session ? <AlbumScreen {...{ api, session, album }} /> : <p>Reading photos</p>}

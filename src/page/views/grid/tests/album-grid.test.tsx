@@ -242,7 +242,7 @@ describe('AlbumGrid', () => {
 
     it('does nothing with Enter while photos are being trashed', () => {
       const state = aCullState({ groups: [aGroup()], currentIndex: 0 })
-      renderGrid(aCullSession({ state, isTrashing: true }))
+      renderGrid(aCullSession({ state, isMoving: true }))
 
       press('Enter')
 

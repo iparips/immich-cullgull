@@ -51,7 +51,7 @@ export class GridActions {
 
   /** Opens the current group, or else the first. */
   compareGroup(): void {
-    if (this.session.state.groups.length === 0 || this.session.isTrashing) return
+    if (this.session.state.groups.length === 0 || this.session.isMoving) return
     this.session.update((state) => state.selectAnyGroup())
     this.screens.onCompare()
   }

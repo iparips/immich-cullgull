@@ -1,6 +1,6 @@
 import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
-import { DeleteBlocker } from '../../session/delete-blocker'
+import { MoveBlocker } from '../../session/moves/move-blocker'
 
 interface TrashUnpickedButtonProps {
   session: CullSession
@@ -12,7 +12,7 @@ export function TrashUnpickedButton({ session, year }: TrashUnpickedButtonProps)
   const { album } = session.state
   const photoIds = album.getPhotosOf(year).map(({ id }) => id)
   const rest = GroupRest.build(photoIds, album)
-  const blocker = DeleteBlocker.findReason(session, {
+  const blocker = MoveBlocker.findReason(session, {
     photoCount: rest.photoIds.length,
     keeperCount: rest.keeperIds.length,
   })
@@ -22,7 +22,7 @@ export function TrashUnpickedButton({ session, year }: TrashUnpickedButtonProps)
         className="delete"
         title={blocker ?? undefined}
         disabled={blocker !== null}
-        onClick={() => void session.trashRestOf(photoIds)}
+        onClick={() => void session.trashUnpicked(photoIds)}
       >
         Delete the {rest.photoIds.length} unpicked{year !== null && ` of ${year}`}
       </button>

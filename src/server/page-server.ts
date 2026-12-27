@@ -3,7 +3,7 @@ import type { TrashOutcome } from '../wire/models/trash-outcome'
 import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
-import { TrashRefusal } from './trash-refusal'
+import { MoveRefusal } from './moves/move-refusal'
 
 const TRASH_PATH = /^\/api\/albums\/([^/]+)\/trash(?:-culled)?$/
 const CLIENT_CLOSED_REQUEST = 499
@@ -49,7 +49,7 @@ export class PageServer {
 
   private answerError(request: Request, error: unknown): Response {
     if (request.signal.aborted) return new Response(null, { status: CLIENT_CLOSED_REQUEST })
-    if (error instanceof TrashRefusal) return this.refuse(request, 409, error.message)
+    if (error instanceof MoveRefusal) return this.refuse(request, 409, error.message)
     if (error instanceof ImmichError) {
       const call = PageServer.describeCall(request)
       this.logger.error(`Immich call failed: ${call}, status ${error.status}: ${error.message}`)

@@ -1,6 +1,6 @@
 import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
-import { DeleteBlocker } from '../../session/delete-blocker'
+import { MoveBlocker } from '../../session/moves/move-blocker'
 import type { Shortcuts } from '../use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../zoom-shortcuts'
@@ -19,14 +19,14 @@ export class CompareActions {
     this.rest = GroupRest.build(comparison.photoIds, session.state.album)
   }
 
-  findDeleteBlocker(): string | null {
+  findFinishBlocker(): string | null {
     const { photoIds, keeperIds } = this.rest
     const planned = { photoCount: photoIds.length, keeperCount: keeperIds.length }
-    return DeleteBlocker.findReason(this.session, planned)
+    return MoveBlocker.findReason(this.session, planned)
   }
 
-  deleteRest(): void {
-    if (this.findDeleteBlocker() === null) this.comparison.trashRest()
+  finish(): void {
+    if (this.findFinishBlocker() === null) this.comparison.finish()
   }
 
   togglePick(photoId: string): void {
@@ -66,7 +66,7 @@ export class CompareActions {
       ...ZoomShortcuts.build(this.controls),
       ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
       'Shift+C': () => this.bringBackCulled(),
-      'Shift+D': () => this.deleteRest(),
+      'Shift+D': () => this.finish(),
       n: () => this.moveOn(),
       Escape: () => this.close(),
     }

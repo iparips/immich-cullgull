@@ -1,6 +1,6 @@
-import type { AlbumReader, AssetTrasher } from '../immich'
-import type { TrashOutcome } from '../wire/models/trash-outcome'
-import { TrashRefusal } from './trash-refusal'
+import type { AlbumReader, AssetTrasher } from '../../immich'
+import type { TrashOutcome } from '../../wire/models/trash-outcome'
+import { MoveRefusal } from './move-refusal'
 
 const TRASH_BATCH_SIZE = 500
 
@@ -40,7 +40,7 @@ export class PhotoTrasher {
   /** With its trash off, Immich would delete the photos for good that night. */
   private async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return
-    throw new TrashRefusal("Nothing was trashed: Immich's trash is turned off.")
+    throw new MoveRefusal("Nothing was trashed: Immich's trash is turned off.")
   }
 
   private async sendBatches(photoIds: string[], finishedCount = 0): Promise<SentBatches> {

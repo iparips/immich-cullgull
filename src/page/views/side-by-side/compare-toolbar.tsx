@@ -9,7 +9,7 @@ interface CompareToolbarProps {
 
 export function CompareToolbar({ comparison, focusedId, actions }: CompareToolbarProps) {
   const { photoIds, culledCount } = actions.rest
-  const blocker = actions.findDeleteBlocker()
+  const blocker = actions.findFinishBlocker()
   const culled = culledCount > 0 ? `, ${culledCount} culled` : ''
   const onFocused = (actFn: (photoId: string) => void) => () => focusedId && actFn(focusedId)
   return (
@@ -30,7 +30,7 @@ export function CompareToolbar({ comparison, focusedId, actions }: CompareToolba
       <button
         className="delete"
         title="Shift+D"
-        onClick={() => actions.deleteRest()}
+        onClick={() => actions.finish()}
         disabled={blocker !== null}
       >
         Delete the rest ({photoIds.length}

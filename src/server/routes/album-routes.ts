@@ -57,7 +57,7 @@ export class AlbumRoutes {
   private async trash(request: Request, id: string): Promise<Response> {
     const albumId = RequestIds.checkAlbum(id)
     const body = await RequestIds.readBody<TrashRequest>(request)
-    const outcome = await this.services.restTrasher.trash(albumId, {
+    const outcome = await this.services.photoMover.trash(albumId, {
       photoIds: RequestIds.checkAll(body.photoIds),
       keeperIds: RequestIds.checkAll(body.keeperIds),
     })
@@ -68,6 +68,6 @@ export class AlbumRoutes {
     const albumId = RequestIds.checkAlbum(id)
     const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
     const checkedIds = RequestIds.checkAll(photoIds)
-    return Response.json(await this.services.restTrasher.trashCulled(albumId, checkedIds))
+    return Response.json(await this.services.photoMover.trashCulled(albumId, checkedIds))
   }
 }

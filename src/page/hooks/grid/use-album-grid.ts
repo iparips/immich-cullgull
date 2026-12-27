@@ -49,7 +49,7 @@ function buildSortHandler(
   focusFn: (photoId: string) => void,
 ) {
   return (order: PhotoOrder) => {
-    if (session.isTrashing) return
+    if (session.isMoving) return
     session.update((state) => state.sortPhotos(order))
     focusFn(photoIds[photoIds.length - 1])
   }
