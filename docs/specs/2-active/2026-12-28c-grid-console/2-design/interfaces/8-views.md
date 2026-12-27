@@ -97,6 +97,7 @@ interface GridConsoleProps { // new
 ```typescript
 // photo/photo-toolbar.tsx
 interface PhotoToolbarProps {
+  photo: Photo // new, for its mark and whether it is a favourite
   pane: ShortcutsPaneState // new
 }
 

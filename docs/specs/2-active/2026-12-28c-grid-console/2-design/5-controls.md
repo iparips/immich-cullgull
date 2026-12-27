@@ -19,7 +19,9 @@ The [wireframes](wireframes/1-index.md) show all of this.
 
 ## The Grid's Console
 
-The list and the console sit side by side in a flex row. The console is sticky at the top of the window, 250px wide, and as tall as the window at most, with its own scrollbar beyond that. The window still scrolls the photos.
+The list and the console sit side by side. The console is sticky at the top of the window, 250px wide and as tall as the window, with its own scrollbar beyond that. The window still scrolls the photos.
+
+The console starts beside the album's header, not below it. Below it, the console's foot would hang under the end of the window at the top of the page, and hide the message there.
 
 From the top:
 
@@ -91,8 +93,8 @@ Shortcut (new) holds a label and the keys that do it, with what each key does. V
 - While it is open, ? and Escape close it, and the view's other keys do nothing. The page does not scroll on them either.
 - When the browser closes the dialog itself, the pane's state follows. It is not toggled twice.
 - The pane is a dialog element opened with showModal, so the buttons behind it cannot be reached. happy-dom supports it.
-- KeyNames (new) turns names into signs: "ArrowLeft" shows as ←, and " " as Space. "=" is left out, being + without Shift.
-- A key that does nothing in the view's present state, such as P in an empty grid, is in neither.
+- KeyNames (new) turns names into signs: "ArrowLeft" shows as ←, and " " as Space. "=" is left out, being + without Shift. Digits come last on a line, since an object lists its number keys first.
+- A key that does nothing in the view's present state is in neither. Examples are P in an empty grid, N beside photos compared without a group, and Enter on a photo in no group.
 
 The labels, in the order shown, are in [the README's table](7-readme-text.md).
 
@@ -100,8 +102,8 @@ The labels, in the order shown, are in [the README's table](7-readme-text.md).
 
 In src/page/styles.css:
 
-- .grid-layout (new): display flex, align-items flex-start. .grid inside it takes flex 1 and min-width 0.
-- .console (new): position sticky, top 0, width 250px, max-height 100vh, overflow-y auto. Its message is sticky at the bottom.
+- .album, while it holds .grid-layout: a CSS grid with a column for the photos and one of 250px for the console. .grid-layout (new) is display contents, so that the list and the console are its items.
+- .console (new): position sticky, top 0, height 100vh, overflow-y auto, over both rows of its column. Its message is sticky at the bottom.
 - .cell takes height var(--cell-height), and .month-heading takes var(--heading-height) and grid-column 1 / -1. Both variables are set by PhotoCells, in place of gridAutoRows.
 - .control-section (new), with the colours of 5-controls.md by data-kind and .delete.
 - .toolbar stays for the other two views, and loses position sticky and its rules for the gap field.

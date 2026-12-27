@@ -32,7 +32,9 @@ One entry per method that changes, with the logic its tests assert against, then
 
 usePhotoView is covered by photo-view.test.tsx, and useCompareView by compare-view.test.tsx. The cases on the menu, the keys and the pane in 7, 10, 11 and 12 reach every line they change, so they have no entry of their own.
 
-## New Test Helper
+## New Test Helpers
+
+albumGridProps in src/testUtils/album-grid-props.ts (new) gives AlbumGrid every prop but its session.
 
 aGridListing in src/testUtils/a-grid-listing.ts (new) builds a GridListing from photo IDs and the starts of its months. The tests of GridScreen, GridScroller, GridPlace and useDrawnPhotos use it where they pass IDs today.
 

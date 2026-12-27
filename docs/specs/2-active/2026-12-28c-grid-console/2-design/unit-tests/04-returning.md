@@ -65,4 +65,4 @@ no photos are listed
   does not call it
 ```
 
-The count of cells stays covered by the side-by-side view's tests. "moves a whole row" in album-grid.test.tsx now takes its columns from stubGridLayout.
+The count of cells is covered by a new case in compare-view.test.tsx, "moves a whole row with the up and down arrows". "moves a whole row" in album-grid.test.tsx now takes its columns from stubGridLayout.
