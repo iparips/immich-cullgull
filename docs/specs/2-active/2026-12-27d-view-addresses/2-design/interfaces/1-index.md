@@ -1,0 +1,13 @@
+---
+created: 2026-12-27
+updated: 2026-12-27
+---
+
+# Interfaces
+
+Every new and changed type, in build order. Value classes are immutable: a method that changes one returns a new instance.
+
+- [2-groups.md](2-groups.md) - groups by id, the session, and opening and deleting groups in the grid
+- [3-storing-groups.md](3-storing-groups.md) - keeping groups in the browser
+- [4-addresses.md](4-addresses.md) - the address, and the hooks that follow it
+- [5-views-and-server.md](5-views-and-server.md) - what the views take, and what the server answers

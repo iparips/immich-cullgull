@@ -19,6 +19,5 @@ Eight decisions, all settled.
 - The list of albums is outside any album, so going there drops "Undo delete" but keeps the groups. If "Undo delete" should survive too, it has to be stored with them.
 - The page stays at http://localhost:2285, on the user's own computer. If other devices were to open these addresses, the server would need a sign-in, which it does not have.
 - A group is processed once the user finishes it with "Next group", with "Back to the grid", or by deleting the rest. If only deleting should count, finished groups would keep coming back.
-- The browser keeps a small note with each step in a tab's history, and it survives a reload. A comparison's photos would go there. If that fails, a reloaded comparison opens the grid.
 - Groups are kept per album, in one browser, and with one album open in two tabs the last change wins. If other browsers should have them, the server has to store them.
-- Zoom, the selection in the grid and the gap in seconds are not part of an address. If they should survive a reload, they need somewhere to be kept.
+- Zoom, the selection in the grid, the gap in seconds, and the filter and order of the list of albums are not part of an address. If they should survive a reload, they need somewhere to be kept.

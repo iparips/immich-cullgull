@@ -12,7 +12,7 @@ Active.
 | Stage        | Reviewed   | Findings                       |
 |--------------|------------|--------------------------------|
 | Requirements | 2026-12-27 | 10: 8 fixed, 2 parked (D7, D8) |
-| Design       | no         |                                |
+| Design       | 2026-12-27 | 9: 8 fixed, 1 parked (D9)      |
 | Build        | no         |                                |
 
 The browser's back button works in the culling page, and each view has an address that can be reloaded or bookmarked.
@@ -21,4 +21,12 @@ The browser's back button works in the culling page, and each view has an addres
 - [decisions](1-requirements/decisions/1-index.md) - eight settled decisions, and the assumptions
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand once it is built
 - [3-review.md](1-requirements/3-review.md) - what the requirements review found and how each finding was settled
-- [1-prompt.md](2-design/1-prompt.md) - starts the design session
+- [1-prompt.md](2-design/1-prompt.md) - started the design session, now spent
+- [2-design.md](2-design/2-design.md) - what changes, the flow of finishing or leaving a group, and the code it touches
+- [3-addresses.md](2-design/3-addresses.md) - what each address looks like, how it decides what shows, and what happens when it leads nowhere
+- [4-groups.md](2-design/4-groups.md) - what identifies a group, when groups are stored, read and dropped, and the "Delete group" button
+- [interfaces](2-design/interfaces/1-index.md) - every new and changed type
+- [unit-tests](2-design/unit-tests/1-index.md) - the test plan
+- [5-tasks.md](2-design/5-tasks.md) - the build order, the build flag and the README text
+- [6-decisions.md](2-design/6-decisions.md) - one open decision, D9, and the assumptions
+- [7-review.md](2-design/7-review.md) - what the design review found and how each finding was settled

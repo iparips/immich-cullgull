@@ -14,8 +14,9 @@ The user asked for the back button to work, with an address for each view: the l
 ## In Scope
 
 - These views each have an address: the list of albums, an album's grid, one photo, a group, and a comparison of selected photos.
+- "Photos not in an album" works like an album here, so its views have addresses and its groups are kept.
 - The browser's back and forward buttons work as on any website. Every change of address adds a step, including "Back to the grid", "Next group" and "Show unpicked", per D7 and D8.
-- Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md).
+- Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md). Chrome keeps 50 steps in a tab, so it retraces no more than 49.
 - Going back from a group only leaves it: the group stays, and its photos do not count as looked at, per D1. "Next group" and the on-screen "Back to the grid" still finish a group.
 - Groups are kept in the browser, so a reload, or closing the page, loses none of them, per D2.
 - A kept group goes once the user has finished it, or has ungrouped its last photo. A photo deleted since is left out of its group.
@@ -38,7 +39,7 @@ The user asked for the back button to work, with an address for each view: the l
 - src/page/hooks/use-screen.ts - open first: it decides which view of an album shows, and would follow the address instead
 - src/page/views/album-view.tsx - open when moving "Show unpicked" into the address. It also tells one group from the next by how many are left, which fails once the user can leave a group unfinished
 - src/culling/cull-state.ts - open when keeping groups, since it holds them today
-- src/page/views/app.tsx - open when giving the list of albums and the album their addresses, since it holds the chosen album
+- src/page/views/app.tsx - open when giving the list of albums and the album their addresses, since it holds the chosen album. The list of albums is in album-picker.tsx beside it
 - src/server/static-files.ts - open when serving the page at the new addresses. It answers 404 for them, as it only knows files
 - src/page/index.html - open with it: the built page loads its script and styles by relative path, which breaks at an address with more than one part
 
