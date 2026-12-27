@@ -14,7 +14,7 @@ Read in order: index.md, then in 1-requirements: 1-requirements.md, the decision
 
 The change: the user selects screenshots in the grid, a model hosted by Mistral reads them, and a new screen shows a markdown list. One button copies the list and archives the screenshots that gave a pick.
 
-Load the sdd skill and run its Write Design workflow, which ends with the design review and the build handover. Repo conventions are in AGENTS.md. Drop any design-format.md section with no content here, rather than inventing some.
+Load the sdd skill and run its Write Design workflow, which ends with the design review and the build handover. Stay on main: the user asked for the design there. Another session is writing a different spec in this checkout, so commit this spec's folder alone, and do not start the build session while another session is working here. Repo conventions are in AGENTS.md. Drop any design-format.md section with no content here, rather than inventing some.
 
 Verify before trusting, all read on 2026-12-28:
 - useCopy (page hooks) does not tell its caller whether the copy worked.
