@@ -24,7 +24,7 @@ export interface ScreenOpeners { // moved from grid-actions.ts, without onToggle
   onCompare: (groupIds: readonly string[]) => void // took nothing
   onView: (photoIds: readonly string[]) => void
 }
-/** What View, Compare and Enter open from the grid. */
+/** What Open, Compare and Enter open from the grid. */
 export class GridOpener { // new
   /** The group that "Compare group" opens, or null with no groups. */
   readonly groupIndex: number | null

@@ -46,7 +46,7 @@ Its table becomes the one below. The pane's labels are the words in each cell.
 | Shift+A      | -                                                                      | Mark to archive, or undo it  | Mark to archive, or undo it   |
 | Shift+X      | -                                                                      | -                            | Bring back the culled         |
 | Shift+D      | -                                                                      | -                            | Delete the unpicked           |
-| Enter        | Open the selected photos, or else the selected group or the next one   | View its group               | -                             |
+| Enter        | Open the selected photos, or else the selected group or the next one   | Open its group               | -                             |
 | Space        | Select                                                                 | -                            | -                             |
 | G            | Group the selected                                                     | -                            | -                             |
 | A            | Auto group by time                                                     | -                            | -                             |

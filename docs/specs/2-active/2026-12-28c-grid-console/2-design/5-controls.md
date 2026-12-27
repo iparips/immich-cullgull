@@ -24,7 +24,7 @@ The list and the console sit side by side in a flex row. The console is sticky a
 From the top:
 
 1. Counts of photos, picks and groups.
-2. "View", or "Compare the 3 selected", then "Compare group 2", then "Shortcuts (?)".
+2. "Open (Enter)", or "Compare the 3 selected", then "Compare group 2", then "Shortcuts (?)".
 3. View: year, order, a row of "All", "Unpicked (R)" and "Picked", "Group by month", the auto group line, "Group the 3 selected (G)".
 4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
 5. Act: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
@@ -33,6 +33,7 @@ From the top:
 
 - The message sits there because the grid can now show far down the page, where one above the photos is out of sight.
 - The filter and the month switch are buttons, not a select and a checkbox. useShortcuts ignores every key while a field has the focus, so R or Enter would do nothing after a click on one.
+- "Open" is today's "View" button, and "Open group 2" the one-photo menu's "View group 2". The old names would clash with the View section.
 - With no groups, "Compare group" is there without a number, disabled.
 - "(X)" shows only with several selected, since with one X acts on the focused photo.
 - The auto group line reads "Auto group (A) photos taken within [10] seconds of each other". Only its first words are the button.
@@ -54,7 +55,7 @@ Moving around comes first, then the sections, in one wrapping row.
 
 | View         | Moving around                                                | Sections              |
 |--------------|--------------------------------------------------------------|-----------------------|
-| One photo    | Back, Previous, Next, position, View group, Shortcuts        | Plan                  |
+| One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan                  |
 | Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Act, Undo       |
 
 - Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Archive (Shift+A), shown pressed when the photo has that mark.

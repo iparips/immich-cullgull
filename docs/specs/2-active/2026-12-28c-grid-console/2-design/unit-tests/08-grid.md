@@ -45,7 +45,7 @@ Enter
 F
   does nothing
 the labels
-  put "(Enter)" on "View" with a photo selected, and on "Compare group 2" without
+  put "(Enter)" on "Open" with a photo selected, and on "Compare group 2" without
 the grid is left, by each of the ways above
   tells onLeave its place before the view opens
 ```

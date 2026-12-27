@@ -12,7 +12,7 @@ The controls move from the row above the photos to a panel down the right side, 
 Above the four sections:
 
 - The counts of photos, picks and groups, as now.
-- "View", or "Compare" with several selected, and "Compare group". They only open a view, so they belong to none of the four kinds.
+- "Open", or "Compare" with several selected, and "Compare group". They only open a view, so they belong to none of the four kinds.
 - The button that does what Enter would do names it, as in "Compare group 2 (Enter)".
 
 View:
