@@ -5,7 +5,11 @@ updated: 2026-12-27
 
 # Decisions: What an address holds
 
-## D3: Does an address name a photo by its number or its Immich ID? [open]
+## D3: Does an address name a photo by its number or its Immich ID? [resolved 2026-12-27]
+
+### Decision
+
+Option 1, the Immich ID. The user: it is more stable.
 
 ### Problem
 
@@ -37,7 +41,11 @@ Cons
 
 Option 1: photos are deleted here all the time, so numbers would keep pointing at the wrong one. The view already says "5 of 200".
 
-## D5: Is "Show unpicked" part of the address? [open]
+## D5: Is "Show unpicked" part of the address? [resolved 2026-12-27]
+
+### Decision
+
+Option 1, part of the address. The user: it is a filter on the grid.
 
 ### Problem
 

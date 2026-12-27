@@ -5,10 +5,10 @@ updated: 2026-12-27
 
 # Decisions: Give each view its own address
 
-Three open decisions, none blocking, and three settled ones.
+One open decision, not blocking, and five settled ones.
 
-- [3-addresses.md](3-addresses.md) - open. D3: how an address names a photo. D5: whether "Show unpicked" is part of the address
 - [4-groups.md](4-groups.md) - D6, open: how the user gets rid of groups. D2, settled: groups are kept in the browser
+- [3-addresses.md](3-addresses.md) - settled. D3: an address names a photo by its Immich ID. D5: "Show unpicked" is part of the address
 - [2-back-button.md](2-back-button.md) - settled. D1: going back never finishes a group. D4: going back retraces every photo
 
 ## Assumptions
