@@ -14,7 +14,6 @@ const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i']
 const photos = ids.map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
 const press = (key: string, shiftKey = false) => fireEvent.keyDown(document.body, { key, shiftKey })
 const getShownNames = () => screen.queryAllByRole('img').map((image) => image.getAttribute('alt'))
-const getFinishButton = () => screen.getByTitle<HTMLButtonElement>('Shift+D')
 const getUpdatedGroup = (session: CullSession) =>
   vi.mocked(session.update).mock.lastCall?.[0](session.state).getCurrentGroup()
 
@@ -174,63 +173,49 @@ describe('CompareView', () => {
     })
   })
 
-  describe('finishing the group', () => {
-    const nine = aGroup({ photoIds: ids })
-
-    it('counts the unpicked photos and how many of them are culled', () => {
-      const culledIds = ['g', 'h', 'i']
-      const state = aCullState({
-        photos,
-        pickedIds: ['a'],
-        culledIds,
-        groups: [nine],
-        currentIndex: 0,
-      })
-      const session = renderGroup(nine, [], { state })
-
-      expect(getFinishButton().textContent).toBe('Delete the rest (8, 3 culled)')
-      fireEvent.click(getFinishButton())
-      expect(session.finishGroup).toHaveBeenCalledOnce()
-    })
+  describe('deleting and archiving', () => {
+    const group = aGroup({ photoIds: ['a', 'b', 'c', 'd'] })
+    const renderMarked = (fields: Partial<CullSession> = {}) => {
+      const marks = { pickedIds: ['a'], culledIds: ['b', 'c', 'i'], toArchiveIds: ['h'] }
+      const state = aCullState({ photos, ...marks, groups: [group], currentIndex: 0 })
+      return renderGroup(group, [], { state, ...fields })
+    }
 
     it.each([
-      ['the button', () => fireEvent.click(screen.getByText('Delete the 1 culled'))],
+      ['its button', () => fireEvent.click(screen.getByText('Delete the 3 unpicked (Shift+D)'))],
       ['Shift+D', () => press('D', true)],
-    ])('needs no pick to delete a culled photo with %s', (_, actFn) => {
-      const state = aCullState({ photos, culledIds: ['a'], groups: [nine], currentIndex: 0 })
-      const session = renderGroup(nine, [], { state })
+    ])('deletes the unpicked, the culled included, with %s', (_, actFn) => {
+      const session = renderMarked()
 
       actFn()
 
-      expect(session.finishGroup).toHaveBeenCalledOnce()
+      expect(session.trashGroupUnpicked).toHaveBeenCalledOnce()
     })
 
-    it("archives with Immich's trash off, from a button that does not look like a delete", () => {
-      const state = aCullState({ photos, toArchiveIds: ['a'], groups: [nine], currentIndex: 0 })
-      const session = renderGroup(nine, [], { state, isTrashOn: false })
-      const button = screen.getByText('Archive the 1 marked')
+    it('deletes the culled among its own photos', () => {
+      const session = renderMarked()
 
-      fireEvent.click(button)
+      fireEvent.click(screen.getByText('Delete the 2 culled'))
 
-      expect(session.finishGroup).toHaveBeenCalledOnce()
-      expect(button.className).toBe('')
+      expect(session.trashCulled).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
     })
 
-    it.each<[string, string[], Partial<CullSession>]>([
-      ['Pick, cull or archive a photo first', [], {}],
-      ['Nothing to delete or archive', ids, {}],
-      ['Saving marks', ['a'], { hasUnsavedMarks: true }],
-      ['Checking other albums', ['a'], { otherAlbumNames: null }],
-      ["Immich's trash is off", ['a'], { isTrashOn: false }],
-      ['Moving photos', ['a'], { isMoving: true }],
-    ])('is disabled, even from Shift+D, saying "%s"', (reason, pickedIds, fields) => {
-      const session = renderGroup(nine, pickedIds, fields)
+    it('archives the marked among its own photos', () => {
+      const state = aCullState({ photos, toArchiveIds: ['a', 'h'], groups: [group] })
+      const session = renderGroup(group, [], { state })
+
+      fireEvent.click(screen.getByText('Archive the 1 marked'))
+
+      expect(session.archiveMarked).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
+    })
+
+    it('does nothing on Shift+D with no pick, and says why', () => {
+      const session = renderGroup(group)
 
       press('D', true)
 
-      expect(session.finishGroup).not.toHaveBeenCalled()
-      expect(getFinishButton().disabled).toBe(true)
-      expect(document.querySelector('.blocker')?.textContent).toBe(reason)
+      expect(session.trashGroupUnpicked).not.toHaveBeenCalled()
+      expect(screen.getByText('Pick a photo to keep first')).toBeTruthy()
     })
   })
 

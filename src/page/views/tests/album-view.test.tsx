@@ -142,7 +142,7 @@ describe('AlbumView', () => {
   })
 
   it.each([
-    ['album-1', ['Delete the 1 unpicked', 'Delete the 1 culled']],
+    ['album-1', ['Delete the 1 culled', 'Delete the 1 unpicked']],
     ['timeline', ['Delete the 1 culled']],
   ])('offers in the grid of %s to delete %j', async (id, expected) => {
     fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'], culledIds: ['b'] })

@@ -40,35 +40,14 @@ describe('GroupRest', () => {
     })
   })
 
-  describe('hasMarks', () => {
-    it.each([
-      ['no mark', new GroupRest(['a'], [], [], []), false],
-      ['a pick', new GroupRest([], [], ['a'], []), true],
-      ['a cull', new GroupRest(['a'], ['a'], [], []), true],
-      ['a mark to archive', new GroupRest([], [], [], ['a']), true],
-    ])('with %s returns the right answer', (_, rest, expected) => {
-      expect(rest.hasMarks()).toBe(expected)
-    })
-  })
-
-  describe('buildMarksRequest', () => {
-    it('trashes the unmarked and the culled when there is a pick', () => {
+  describe('buildTrashRequest', () => {
+    it('trashes the unmarked and the culled, names the pick, and archives nothing', () => {
       const rest = new GroupRest(['culled', 'plain'], ['culled'], ['picked'], ['marked'])
 
-      expect(rest.buildMarksRequest()).toEqual({
+      expect(rest.buildTrashRequest()).toEqual({
         trashIds: ['culled', 'plain'],
-        archiveIds: ['marked'],
+        archiveIds: [],
         keeperIds: ['picked'],
-      })
-    })
-
-    it('trashes the culled alone when there is no pick', () => {
-      const rest = new GroupRest(['culled', 'plain'], ['culled'], [], ['marked'])
-
-      expect(rest.buildMarksRequest()).toEqual({
-        trashIds: ['culled'],
-        archiveIds: ['marked'],
-        keeperIds: [],
       })
     })
   })

@@ -1,6 +1,6 @@
 import type { CompareActions } from '../../hooks/side-by-side/compare-actions'
 import type { Comparison } from '../../hooks/side-by-side/comparison'
-import { FinishLabel } from '../../hooks/side-by-side/finish-label'
+import { ActSection } from '../sections/act-section'
 
 interface CompareToolbarProps {
   comparison: Comparison
@@ -9,10 +9,7 @@ interface CompareToolbarProps {
 }
 
 export function CompareToolbar({ comparison, focusedId, actions }: CompareToolbarProps) {
-  const { rest } = actions
-  const culledCount = rest.culledIds.length
-  const isDelete = rest.buildMarksRequest().trashIds.length > 0
-  const blocker = actions.findFinishBlocker()
+  const culledCount = actions.rest.culledIds.length
   const onFocused = (actFn: (photoId: string) => void) => () => focusedId && actFn(focusedId)
   return (
     <div className="toolbar">
@@ -29,15 +26,7 @@ export function CompareToolbar({ comparison, focusedId, actions }: CompareToolba
         {comparison.isGroup ? 'Ungroup' : 'Take out'} (U)
       </button>
       {comparison.isGroup && <button onClick={() => actions.moveOn()}>Next group (N)</button>}
-      <button
-        className={isDelete ? 'delete' : undefined}
-        title="Shift+D"
-        onClick={() => actions.finish()}
-        disabled={blocker !== null}
-      >
-        {FinishLabel.describe(rest)}
-      </button>
-      {blocker && <span className="blocker">{blocker}</span>}
+      <ActSection actions={actions.moveActions} />
     </div>
   )
 }

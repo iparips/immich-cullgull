@@ -41,10 +41,10 @@ describe('CompareView of photos in no group', () => {
     expect(session.update).not.toHaveBeenCalled()
   })
 
-  it('finishes them, and no group', () => {
-    fireEvent.click(screen.getByText('Delete the rest (1)'))
+  it('deletes the unpicked among them, and no group', () => {
+    fireEvent.click(screen.getByText('Delete the 1 unpicked (Shift+D)'))
 
-    expect(session.finishPhotos).toHaveBeenCalledWith(['a', 'b'])
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b'])
   })
 
   it('closes without marking a group looked at, and offers no next group', () => {
