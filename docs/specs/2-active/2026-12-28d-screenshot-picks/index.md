@@ -26,6 +26,7 @@ The user selects screenshots in the grid, a model hosted by Mistral reads them, 
 - [3-reading-screenshots.md](2-design/3-reading-screenshots.md) - what the model is asked, and how each answer is tied to its screenshot, checked and merged
 - [4-sending-to-mistral.md](2-design/4-sending-to-mistral.md) - the image size, the request, its failures, and the log
 - [5-weekly-picks-screen.md](2-design/5-weekly-picks-screen.md) - the button, the screen, the selection, the markdown, and the two unbuilt specs it meets
+- [wireframes](2-design/wireframes/1-index.md) - what the grid and each state of the new screen look like
 - [interfaces](2-design/interfaces/1-index.md) - every new and changed type
 - [unit-tests](2-design/unit-tests/1-index.md) - the test plan
 - [6-tasks.md](2-design/6-tasks.md) - the build order, and what to check by hand while building

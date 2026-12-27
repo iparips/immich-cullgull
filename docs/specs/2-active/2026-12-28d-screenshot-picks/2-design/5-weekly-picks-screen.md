@@ -33,6 +33,7 @@ WeeklyPicksView (new) replaces the grid, as the other views do. The album's head
 | Failed  | The reason as an alert, "Try again" and "Back to the grid (Esc)"                                |
 | Read    | The list, what was left out, the screenshots, "Copy and archive 9" and "Back to the grid (Esc)" |
 
+- The way back to the grid is at the top. Under it, the left column holds the rest, with "Copy and archive" above the list and what was left out below it. The [wireframes](wireframes/1-index.md) show each state.
 - Escape does what "Cancel" or "Back to the grid" does. Leaving aborts a reading under way.
 - The list is the markdown itself in a pre element, so what shows is what is copied.
 - The screenshots stand beside it in the grid's order, at preview size. Each has a caption: the name of its pick, "No pick found" or "Answer could not be used".
@@ -89,7 +90,7 @@ The grid console is built first, and this design is brought up to date with its 
 
 [Grid console](../../2026-12-28c-grid-console/index.md), what it changes here:
 
-- The button goes above the four sections, beside "Open" and "Compare", since it opens a view. It is always there, and disabled with nothing selected.
+- The button goes above the four sections, beside "Open" and "Compare", since it opens a view. It is always there. With nothing selected it is disabled, and reads "Send to Mistral for weekly picks".
 - The undo button is in the grid's Undo section, so this screen has none. After a partial failure, the user goes back to the grid to undo.
 - Its useScreen gains screenshots, showWeeklyPicks and closeWeeklyPicks in the same way. returnPlace is null after this screen, so viewedId decides where the grid opens.
 - It deletes MoveButton, so CopyAndArchiveButton needs another way to show its button and blocker. ActSection and MoveAction do that there.

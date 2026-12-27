@@ -16,6 +16,7 @@ The user sends selected screenshots to a model at Mistral, and gets a markdown l
 - [3-reading-screenshots.md](3-reading-screenshots.md) - what the model is asked, how each answer ties to its screenshot, and how answers are checked and merged
 - [4-sending-to-mistral.md](4-sending-to-mistral.md) - the image size, the request, what happens when it fails or is cancelled, and the log
 - [5-weekly-picks-screen.md](5-weekly-picks-screen.md) - the button, the screen, keeping the selection, the markdown, and the two unbuilt specs this one meets
+- [wireframes](wireframes/1-index.md) - what the grid and each state of the new screen look like
 - [interfaces](interfaces/1-index.md) - every new and changed type
 - [unit-tests](unit-tests/1-index.md) - the test plan
 - [6-tasks.md](6-tasks.md) - the build order, and what to check by hand while building

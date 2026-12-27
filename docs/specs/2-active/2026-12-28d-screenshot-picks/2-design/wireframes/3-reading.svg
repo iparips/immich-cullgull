@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" font-family="system-ui, sans-serif" role="img"><title>The weekly picks screen while Mistral reads</title><rect width="1140" height="800" fill="#16181b"/>
+<text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Things To Look Up</text>
+<text x="190" y="30" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Choose another album</text>
+<rect x="16" y="46" width="64" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="48.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cancel</text>
+<rect x="88" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="140.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
+<text x="16" y="106" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Mistral is reading 5 screenshots</text>
+<rect x="580" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 88L752 388" stroke="#454c55" stroke-width="1"/>
+<path d="M752 88L580 388" stroke="#454c55" stroke-width="1"/>
+<rect x="766" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 88L938 388" stroke="#454c55" stroke-width="1"/>
+<path d="M938 88L766 388" stroke="#454c55" stroke-width="1"/>
+<rect x="952" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M952 88L1124 388" stroke="#454c55" stroke-width="1"/>
+<path d="M1124 88L952 388" stroke="#454c55" stroke-width="1"/>
+<rect x="580" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 444L752 744" stroke="#454c55" stroke-width="1"/>
+<path d="M752 444L580 744" stroke="#454c55" stroke-width="1"/>
+<rect x="766" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 444L938 744" stroke="#454c55" stroke-width="1"/>
+<path d="M938 444L766 744" stroke="#454c55" stroke-width="1"/>
+</svg>
