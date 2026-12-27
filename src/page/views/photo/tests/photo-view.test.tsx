@@ -79,7 +79,7 @@ describe('PhotoView', () => {
 
   describe('the group', () => {
     it.each([
-      ['its button', () => fireEvent.click(screen.getByText('View group 2, 2 photos (Enter)'))],
+      ['its button', () => fireEvent.click(screen.getByText('Open group 2, 2 photos (Enter)'))],
       ['Enter', () => press('Enter')],
     ])('is selected and opened with %s', (_, actFn) => {
       const session = renderPhoto(0)
@@ -109,52 +109,50 @@ describe('PhotoView', () => {
     })
   })
 
-  it('picks the photo with P and from its button, and nothing by clicking the photo', () => {
-    const session = renderPhoto(0)
+  describe('marking', () => {
+    it('has a Plan section and no other, and no button that marks under the photo', () => {
+      renderPhoto(0)
 
-    press('p')
-    fireEvent.click(screen.getByText('Pick'))
-    fireEvent.click(screen.getByAltText('IMG_0001.jpg'))
+      const sections = [...document.querySelectorAll<HTMLElement>('.control-section')]
+      expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['Plan'])
+      expect(document.querySelectorAll('.tile [data-action]')).toHaveLength(0)
+    })
 
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-      ['a', 'picked'],
-      ['a', 'picked'],
-    ])
-  })
+    it.each([
+      ['Pick (P)', 'p', 'picked'],
+      ['Cull (X)', 'x', 'culled'],
+      ['Archive (Shift+A)', 'A', 'to-archive'],
+    ])('marks the photo from "%s" and with its key', (label, key, mark) => {
+      const session = renderPhoto(0)
 
-  it('culls the photo with X', () => {
-    const session = renderPhoto(0)
+      fireEvent.click(screen.getByText(label))
+      fireEvent.keyDown(document.body, { key, shiftKey: key === 'A' })
 
-    press('x')
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+        ['a', mark],
+        ['a', mark],
+      ])
+    })
 
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'culled']])
-  })
+    it.each([
+      ['Pick (P)', { pickedIds: ['a'] }],
+      ['Cull (X)', { culledIds: ['a'] }],
+      ['Archive (Shift+A)', { toArchiveIds: ['a'] }],
+    ])('shows "%s" alone pressed for %j', (label, marks) => {
+      renderPhoto(0, { state: aCullState({ photos, ...marks }) })
 
-  it('takes the cull off with U and from its button, and shows one that is culled', () => {
-    const state = aCullState({ photos, culledIds: ['a'] })
-    const session = renderPhoto(0, { state })
+      const pressed = [...document.querySelectorAll('[aria-pressed="true"]')]
+      expect(pressed.map(({ textContent }) => textContent)).toEqual([label])
+    })
 
-    press('u')
-    fireEvent.click(screen.getByText('Culled'))
+    it('takes the cull off with U, and dims a photo that is culled', () => {
+      const session = renderPhoto(0, { state: aCullState({ photos, culledIds: ['a'] }) })
 
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-      ['a', 'culled'],
-      ['a', 'culled'],
-    ])
-    expect(document.querySelector('.tile')?.className).toBe('tile culled')
-  })
+      press('u')
 
-  it('marks the photo to archive with Shift+A and from its button, and shows one marked so', () => {
-    const state = aCullState({ photos, toArchiveIds: ['a'] })
-    const session = renderPhoto(0, { state })
-
-    fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })
-    fireEvent.click(screen.getByText('To archive'))
-
-    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-      ['a', 'to-archive'],
-      ['a', 'to-archive'],
-    ])
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'culled']])
+      expect(document.querySelector('.tile')?.className).toBe('tile culled')
+    })
   })
 
   it('goes back to the grid with Escape and from its button', () => {

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { aCullSession } from '../../../testUtils/a-cull-session'
-import { LastMove } from '../../session/moves/last-move'
+import { aCullSession } from '../../../../testUtils/a-cull-session'
+import { LastMove } from '../../../session/moves/last-move'
 import { UndoButton } from '../undo-button'
 
 describe('UndoButton', () => {
@@ -28,10 +28,11 @@ describe('UndoButton', () => {
     expect(getButton()?.textContent).toBe(label)
   })
 
-  it('is missing when there is nothing to undo', () => {
+  it('is disabled when there is nothing to undo', () => {
     render(<UndoButton session={aCullSession()} />)
 
-    expect(getButton()).toBeNull()
+    expect(getButton()?.textContent).toBe('Undo delete or archive')
+    expect(getButton()?.disabled).toBe(true)
   })
 
   it.each([{ isMoving: true }, { hasUnsavedMarks: true }])('is disabled during %j', (fields) => {

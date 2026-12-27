@@ -12,16 +12,17 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 2. [Setup](#setup)
 3. [Starting And Stopping](#starting-and-stopping)
 4. [Keyboard Shortcuts](#keyboard-shortcuts)
-5. [Picks](#picks)
-6. [Culls](#culls)
-7. [Archiving](#archiving)
-8. [Finishing A Group](#finishing-a-group)
-9. [The Timeline](#the-timeline)
-10. [Years And Order](#years-and-order)
-11. [Deleting And Restoring](#deleting-and-restoring)
-12. [Memory](#memory)
-13. [Starting Again](#starting-again)
-14. [Licence](#licence)
+5. [The Three Kinds Of Button](#the-three-kinds-of-button)
+6. [Picks](#picks)
+7. [Culls](#culls)
+8. [Archiving](#archiving)
+9. [Finishing A Group](#finishing-a-group)
+10. [The Timeline](#the-timeline)
+11. [Years And Order](#years-and-order)
+12. [Deleting And Restoring](#deleting-and-restoring)
+13. [Memory](#memory)
+14. [Starting Again](#starting-again)
+15. [Licence](#licence)
 
 ## What It Does
 
@@ -97,6 +98,14 @@ A group is a shorthand for photos to compare. "Compare group" opens the group ma
 
 You can also zoom with the wheel or a pinch, and drag to move.
 
+## The Three Kinds Of Button
+
+- Plan marks photos as picked, culled or to be archived. Nothing leaves the album.
+- Act deletes or archives the photos you marked, and says how many.
+- Undo takes back the last delete or archive.
+
+There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
+
 ## Picks
 
 A pick is a tag named "pick" in Immich, so you can see and search for your picks there too. Immich also writes the tag to the photo's .xmp file.
@@ -121,7 +130,7 @@ Earlier versions named this tag "cull". If you used one, rename the tag before y
 
 ## Archiving
 
-Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The button is on each photo when you view or compare it. Nothing is archived until you press "Archive the marked".
+Archive marks a photo to be archived, as the tag "to-be-archived" in Immich. The button shows when you view or compare a photo. Nothing is archived until you press "Archive the marked".
 
 - A photo has one mark at most: picked, culled or to be archived.
 - In the grid you can also select photos and press "Archive the selected", whatever their marks. An archived photo keeps its pick, but loses a cull or a mark to archive.
@@ -164,7 +173,7 @@ Choose a year above the grid to see only its photos, and "Oldest first" or "Newe
 - "Delete the unpicked" side by side takes only the photos you are comparing.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
 - "Delete the unpicked" in the album grid takes every photo that is not picked or marked to archive, those you have not looked at included. To check them first, use "Show unpicked".
-- One undo button takes back the last delete or archive, whichever button made it. The photos return with their marks. It goes when you reload the page or open another album.
+- The undo button, in the grid and side by side, takes back the last delete or archive. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 
 ## Memory

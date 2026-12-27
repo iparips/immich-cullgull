@@ -4,24 +4,25 @@ import { TIMELINE_ID } from '../../wire/models/timeline'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
+import { AlbumHeader } from './album-header'
 import type { ChosenAlbum } from './album-picker'
 import { AlbumGrid } from './grid/album-grid'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
-import { UndoButton } from './undo-button'
 
 /** Holds the open album's session, and shows one view of it. */
 export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) {
   const session = useCullSession(api, album.id)
   return (
     <main className="album">
-      <header>
-        <h1>{album.name}</h1>
-        <a href="/">Choose another album</a>
-        {session && <UndoButton session={session} />}
-      </header>
-      {session?.message && <p role="alert">{session.message}</p>}
-      {session ? <AlbumScreen {...{ api, session, album }} /> : <p>Reading photos</p>}
+      {session ? (
+        <AlbumScreen {...{ api, session, album }} />
+      ) : (
+        <>
+          <AlbumHeader name={album.name} hasAlbumsLink />
+          <p>Reading photos</p>
+        </>
+      )}
     </main>
   )
 }
@@ -32,52 +33,58 @@ interface AlbumScreenProps {
   album: ChosenAlbum
 }
 
-function AlbumScreen({ api, session, album: { id: albumId } }: AlbumScreenProps) {
+function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
   const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
   const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
   const [year, setYear] = useState<number | null>(null)
   const { album, groups } = session.state
   const viewed = album.photos.find(({ id }) => id === viewedId)
+  const message = session.message && <p role="alert">{session.message}</p>
   if (screen === 'compare' && comparison) {
     return (
-      <CompareView
-        // Leaving a group always drops it, so the number left tells one group from the next.
-        key={comparison.isGroup ? groups.length : 'selection'}
-        api={api}
-        session={session}
-        comparison={comparison}
-        onClose={screens.showGrid}
-      />
+      <>
+        <AlbumHeader name={name} hasAlbumsLink={false} />
+        {message}
+        <CompareView
+          // Leaving a group always drops it, so the number left tells one group from the next.
+          key={comparison.isGroup ? groups.length : 'selection'}
+          {...{ api, session, comparison }}
+          onClose={screens.showGrid}
+        />
+      </>
     )
   }
   if (screen === 'photo' && viewed) {
     return (
-      <PhotoView
-        key={viewed.id}
-        api={api}
-        session={session}
-        photo={viewed}
-        listed={album.getListedPhotos(isUnpickedOnly, viewed.id, year)}
-        onShow={(photoId) => screens.showPhotos([photoId])}
-        onCompare={screens.showGroup}
-        onClose={screens.showGrid}
-      />
+      <>
+        <AlbumHeader name={name} hasAlbumsLink />
+        {message}
+        <PhotoView
+          key={viewed.id}
+          {...{ api, session }}
+          photo={viewed}
+          listed={album.getListedPhotos(isUnpickedOnly, viewed.id, year)}
+          onShow={(photoId) => screens.showPhotos([photoId])}
+          onCompare={screens.showGroup}
+          onClose={screens.showGrid}
+        />
+      </>
     )
   }
   return (
-    <AlbumGrid
-      session={session}
-      viewedId={viewedId}
-      isUnpickedOnly={isUnpickedOnly}
-      year={year}
-      onYearChange={setYear}
-      // The timeline can be the whole library, so only a group's rest or the culled go.
-      canDeleteUnpicked={albumId !== TIMELINE_ID}
-      returnPlace={returnPlace}
-      onLeave={screens.keepGridPlace}
-      onCompare={screens.showGroup}
-      onView={screens.showPhotos}
-      onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}
-    />
+    <>
+      <AlbumHeader name={name} hasAlbumsLink />
+      {message}
+      <AlbumGrid
+        {...{ session, viewedId, isUnpickedOnly, year, returnPlace }}
+        onYearChange={setYear}
+        // The timeline can be the whole library, so only a group's rest or the culled go.
+        canDeleteUnpicked={albumId !== TIMELINE_ID}
+        onLeave={screens.keepGridPlace}
+        onCompare={screens.showGroup}
+        onView={screens.showPhotos}
+        onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}
+      />
+    </>
   )
 }

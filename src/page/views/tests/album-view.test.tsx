@@ -154,6 +154,22 @@ describe('AlbumView', () => {
     expect(buttons.map(({ textContent }) => textContent)).toEqual(expected)
   })
 
+  it('links to the other albums in the grid and for one photo, but not side by side', async () => {
+    const link = 'Choose another album'
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    expect(screen.queryByText(link)).toBeTruthy()
+
+    fireEvent.doubleClick(screen.getByAltText('a.jpg'))
+    expect(screen.queryByText(link)).toBeTruthy()
+
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    fireEvent.keyDown(document.body, { key: 'a' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(document.querySelectorAll('.tile')).toHaveLength(2)
+    expect(screen.queryByText(link)).toBeNull()
+  })
+
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 

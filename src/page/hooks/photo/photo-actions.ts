@@ -1,4 +1,5 @@
 import type { Photo } from '../../../wire/models/photo'
+import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
@@ -54,16 +55,8 @@ export class PhotoActions {
     this.screens.onCompare(session.state.groups[groupIndex].photoIds)
   }
 
-  togglePick(): void {
-    void this.session.toggleMark(this.photoId, 'picked')
-  }
-
-  toggleCull(): void {
-    void this.session.toggleMark(this.photoId, 'culled')
-  }
-
-  toggleArchive(): void {
-    void this.session.toggleMark(this.photoId, 'to-archive')
+  toggleMark(mark: ToggledMark): void {
+    void this.session.toggleMark(this.photoId, mark)
   }
 
   buildShortcuts(): readonly Shortcut[] {
@@ -73,12 +66,14 @@ export class PhotoActions {
         ArrowLeft: () => this.show(this.previous),
         ArrowRight: () => this.show(this.next),
       }),
-      new Shortcut('Pick or unpick', { p: () => this.togglePick() }),
+      new Shortcut('Pick or unpick', { p: () => this.toggleMark('picked') }),
       ...CullShortcuts.build(this.session, [this.photoId], {
         cull: 'Cull',
         takeOff: 'Take the cull off',
       }),
-      new Shortcut('Mark to archive, or undo it', { 'Shift+A': () => this.toggleArchive() }),
+      new Shortcut('Mark to archive, or undo it', {
+        'Shift+A': () => this.toggleMark('to-archive'),
+      }),
       ...(this.groupIndex === null ? [] : [openGroup]),
       ...ZoomShortcuts.build(this.controls),
       new Shortcut('Back to the grid', { Escape: () => this.close() }),
