@@ -57,6 +57,10 @@ export class PhotoActions {
     void this.session.toggleMark(this.photoId, mark)
   }
 
+  toggleFavourite(): void {
+    void this.session.toggleFavourite(this.photoId)
+  }
+
   buildShortcuts(): readonly Shortcut[] {
     const openGroup = new Shortcut('Open its group', { Enter: () => this.viewGroup() })
     return [
@@ -64,17 +68,24 @@ export class PhotoActions {
         ArrowLeft: () => this.show(this.previous),
         ArrowRight: () => this.show(this.next),
       }),
+      ...this.buildMarkShortcuts(),
+      ...(this.groupIndex === null ? [] : [openGroup]),
+      ...ZoomShortcuts.build(this.controls),
+      new Shortcut('Back to the grid', { Escape: () => this.close() }),
+    ]
+  }
+
+  private buildMarkShortcuts(): readonly Shortcut[] {
+    return [
       new Shortcut('Pick or unpick', { p: () => this.toggleMark('picked') }),
       ...CullShortcuts.build(this.session, [this.photoId], {
         cull: 'Cull',
         takeOff: 'Take the cull off',
       }),
+      new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
       new Shortcut('Mark to archive, or undo it', {
         'Shift+A': () => this.toggleMark('to-archive'),
       }),
-      ...(this.groupIndex === null ? [] : [openGroup]),
-      ...ZoomShortcuts.build(this.controls),
-      new Shortcut('Back to the grid', { Escape: () => this.close() }),
     ]
   }
 }

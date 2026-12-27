@@ -28,6 +28,11 @@ export class PageApi {
     await this.send(`/api/marks/${photoId}`, { method: 'PUT', body: JSON.stringify({ mark }) })
   }
 
+  async setFavourite(photoId: string, isFavourite: boolean): Promise<void> {
+    const body = JSON.stringify({ isFavourite })
+    await this.send(`/api/favourites/${photoId}`, { method: 'PUT', body })
+  }
+
   async markLookedAt(photoIds: readonly string[]): Promise<void> {
     await this.send('/api/looked-at', { method: 'POST', body: JSON.stringify({ photoIds }) })
   }

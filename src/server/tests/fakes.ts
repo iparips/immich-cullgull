@@ -16,20 +16,19 @@ import { MarkRepository } from '../mark-repository'
 function buildServices() {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
+  const favouriteRepository = new FavouriteRepository(sender, searcher)
   return {
     markRepository: new MarkRepository(
       new TagRepository(sender, searcher, 'pick'),
       new TagRepository(sender, searcher, 'to-be-deleted'),
-      new FavouritePickRepository(
-        new FavouriteRepository(sender, searcher),
-        new PhotoIdRepository('/nowhere'),
-      ),
+      new FavouritePickRepository(favouriteRepository, new PhotoIdRepository('/nowhere')),
       new TagRepository(sender, searcher, 'to-be-archived'),
     ),
     archiveRepository: new ArchiveRepository(sender, searcher),
     albumReader: new AlbumReader(sender, searcher),
     assetTrasher: new AssetTrasher(sender),
     imageReader: new ImageReader(sender),
+    favouriteRepository,
   }
 }
 
@@ -48,6 +47,7 @@ function mockMarks(markRepository: MarkRepository) {
 export function aFakeImmich() {
   const services = buildServices()
   const { albumReader, markRepository, archiveRepository, assetTrasher, imageReader } = services
+  const { favouriteRepository } = services
   return {
     ...services,
     listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
@@ -60,6 +60,7 @@ export function aFakeImmich() {
     isTrashOn: vi.spyOn(assetTrasher, 'isTrashOn').mockResolvedValue(true),
     trash: vi.spyOn(assetTrasher, 'trash').mockResolvedValue(),
     restore: vi.spyOn(assetTrasher, 'restore').mockResolvedValue(),
+    setFavourite: vi.spyOn(favouriteRepository, 'setFavourite').mockResolvedValue(),
     readImage: vi.spyOn(imageReader, 'readImage'),
   }
 }

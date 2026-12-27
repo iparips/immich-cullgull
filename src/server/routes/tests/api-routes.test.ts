@@ -109,6 +109,13 @@ describe('ApiRoutes', () => {
       expect(response?.status).toBe(204)
     })
 
+    it.each([true, false])('makes a photo a favourite: %s', async (isFavourite) => {
+      const response = await send('PUT', `/api/favourites/${PHOTO}`, { isFavourite })
+
+      expect(immich.setFavourite).toHaveBeenCalledWith(PHOTO, isFavourite)
+      expect(response?.status).toBe(204)
+    })
+
     it('adds the looked-at IDs', async () => {
       const response = await send('POST', '/api/looked-at', { photoIds: [PHOTO] })
 
@@ -181,6 +188,8 @@ describe('ApiRoutes', () => {
       ['GET', '/api/albums/not-a-uuid', undefined],
       ['PUT', '/api/marks/..%2F..%2Fusers', { mark: 'picked' }],
       ['PUT', `/api/marks/${PHOTO}`, { mark: 'archived' }],
+      ['PUT', '/api/favourites/not-a-uuid', { isFavourite: true }],
+      ['PUT', `/api/favourites/${PHOTO}`, { isFavourite: 'yes' }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
       [
         'POST',
@@ -207,6 +216,7 @@ describe('ApiRoutes', () => {
       expect(response?.status).toBe(400)
       expect(immich.readPhotos).not.toHaveBeenCalled()
       expect(immich.setMark).not.toHaveBeenCalled()
+      expect(immich.setFavourite).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
       expect(moveUndoer.undo).not.toHaveBeenCalled()
       expect(photoMover.applyMarks).not.toHaveBeenCalled()

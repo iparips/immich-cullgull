@@ -117,7 +117,7 @@ describe('CompareView', () => {
       const buttons = within(screen.getByLabelText('Plan')).getAllByRole<HTMLButtonElement>(
         'button',
       )
-      expect(buttons.map(({ disabled }) => disabled)).toEqual([true, true, true, true])
+      expect(buttons.map(({ disabled }) => disabled)).toEqual([true, true, true, true, true])
     })
   })
 
@@ -201,6 +201,16 @@ describe('CompareView', () => {
     expect(getFocusedIndex()).toBe(2)
     press('ArrowUp')
     expect(getFocusedIndex()).toBe(0)
+  })
+
+  it("changes the focused photo's favourite with F and from the menu, and another from its star", () => {
+    const session = renderGroup(aGroup({ photoIds: ['a', 'b'] }))
+
+    press('f')
+    fireEvent.click(screen.getByText('Favourite (F)'))
+    fireEvent.click(screen.getAllByLabelText('Favourite')[1])
+
+    expect(vi.mocked(session.toggleFavourite).mock.calls).toEqual([['a'], ['a'], ['b']])
   })
 
   it('undoes the last delete from the Undo section', () => {

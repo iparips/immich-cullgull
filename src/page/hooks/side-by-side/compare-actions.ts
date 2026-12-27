@@ -28,6 +28,10 @@ export class CompareActions {
     void this.session.toggleMark(photoId, mark)
   }
 
+  toggleFavourite(photoId: string): void {
+    void this.session.toggleFavourite(photoId)
+  }
+
   /** Takes the cull off every photo here, so that they show again. */
   bringBackCulled(): void {
     const { culledIds } = this.session.state.album
@@ -65,6 +69,7 @@ export class CompareActions {
       new Shortcut('Pick or unpick', { p: () => this.toggleMark(photoId, 'picked') }),
       new Shortcut('Cull', { x: () => this.toggleMark(photoId, 'culled') }),
       new Shortcut('Take out of the group or view', { u: () => this.takeOut(photoId) }),
+      new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite(photoId) }),
       new Shortcut('Mark to archive, or undo it', {
         'Shift+A': () => this.toggleMark(photoId, 'to-archive'),
       }),

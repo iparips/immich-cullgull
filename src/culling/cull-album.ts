@@ -72,8 +72,11 @@ export class CullAlbum {
   /** The mark, or what replaces it when the photo has it already. A favourite goes back to picked. */
   getToggledMark(photoId: string, mark: ToggledMark): PhotoMark {
     if (this.getMark(photoId) !== mark) return mark
-    const isFavourite = this.photos.some((photo) => photo.id === photoId && photo.isFavourite)
-    return mark !== 'picked' && isFavourite ? 'picked' : 'none'
+    return mark !== 'picked' && this.isFavourite(photoId) ? 'picked' : 'none'
+  }
+
+  isFavourite(photoId: string): boolean {
+    return this.photos.some((photo) => photo.id === photoId && photo.isFavourite)
   }
 
   /** The year's photos that pass the filter, with shownId among them whatever its mark. */
@@ -95,6 +98,14 @@ export class CullAlbum {
       this.lookedAtIds,
       this.order,
     )
+  }
+
+  /** Leaves the marks alone. */
+  setFavourite(photoId: string, isFavourite: boolean): CullAlbum {
+    const photos = this.photos.map((photo) =>
+      photo.id === photoId ? { ...photo, isFavourite } : photo,
+    )
+    return new CullAlbum(photos, this.marks, this.lookedAtIds, this.order)
   }
 
   markLookedAt(photoIds: readonly string[]): CullAlbum {

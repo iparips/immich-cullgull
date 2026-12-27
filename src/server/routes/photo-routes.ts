@@ -8,13 +8,18 @@ import type { ApiServices, Route } from './route'
 const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'to-archive', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
-/** Marking photos, undoing a move, and reading images. */
+/** Marking photos, changing favourites, undoing a move, and reading images. */
 export class PhotoRoutes {
   readonly routes: readonly Route[] = [
     {
       method: 'PUT',
       path: /^\/api\/marks\/([^/]+)$/,
       answerFn: (request, id) => this.setMark(request, id),
+    },
+    {
+      method: 'PUT',
+      path: /^\/api\/favourites\/([^/]+)$/,
+      answerFn: (request, id) => this.setFavourite(request, id),
     },
     {
       method: 'POST',
@@ -37,6 +42,16 @@ export class PhotoRoutes {
     const known = MARKS.find((candidate) => candidate === mark)
     if (!known) throw new BadRequest('The mark in the request is not valid.')
     await this.services.markRepository.setMark(photoId, known)
+    return new Response(null, { status: 204 })
+  }
+
+  private async setFavourite(request: Request, id: string): Promise<Response> {
+    const photoId = RequestIds.check(id)
+    const { isFavourite } = await RequestIds.readBody<{ isFavourite: unknown }>(request)
+    if (typeof isFavourite !== 'boolean') {
+      throw new BadRequest('The favourite in the request is not valid.')
+    }
+    await this.services.favouriteRepository.setFavourite(photoId, isFavourite)
     return new Response(null, { status: 204 })
   }
 

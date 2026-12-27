@@ -1,4 +1,4 @@
-import type { AlbumReader, AssetTrasher, ImageReader } from '../../immich'
+import type { AlbumReader, AssetTrasher, FavouriteRepository, ImageReader } from '../../immich'
 import type { PhotoIdRepository } from '../../photo-ids'
 import type { ImageSize } from '../../wire/models/image-size'
 import type { MarkRepository } from '../mark-repository'
@@ -14,6 +14,7 @@ export interface ApiServices {
   photoMover: PhotoMover
   moveUndoer: MoveUndoer
   fullSizePixelBudget: number
+  favouriteRepository: FavouriteRepository
 }
 
 export interface Route {

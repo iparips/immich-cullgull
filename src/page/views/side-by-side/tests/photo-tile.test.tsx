@@ -1,4 +1,5 @@
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DecodedPhoto, FullSizeLoader } from '../../../../compare'
 import { aPhoto } from '../../../../testUtils/a-photo'
@@ -10,15 +11,15 @@ describe('PhotoTile', () => {
   const renderTile = (
     status: Status,
     decoded: DecodedPhoto | null = null,
-    hasMarkButtons = true,
+    fields: Partial<ComponentProps<typeof PhotoTile>> = {},
   ) => {
     const ports = { downloadFn: vi.fn(), decodeFn: vi.fn(), onChange: vi.fn() }
     const loader = new FullSizeLoader(ports, 1_000)
     vi.spyOn(loader, 'getStatus').mockReturnValue(status)
     vi.spyOn(loader, 'getDecoded').mockReturnValue(decoded)
     const marks = { isPicked: false, isCulled: false, isToArchive: false, isFocused: false }
-    const props = { ...marks, photo: aPhoto({ id: 'a' }), loader, otherNames: [], hasMarkButtons }
-    return render(<PhotoTile {...props} />).container
+    const props = { ...marks, photo: aPhoto({ id: 'a' }), loader, otherNames: [] }
+    return render(<PhotoTile {...props} hasMarkButtons {...fields} />).container
   }
 
   afterEach(cleanup)
@@ -32,12 +33,22 @@ describe('PhotoTile', () => {
   })
 
   it.each([
-    ['has', true, ['Pick', 'Cull', 'Archive']],
+    ['has', true, ['Pick', 'Cull', 'Archive', '☆']],
     ['leaves out', false, []],
   ])('%s the buttons that mark it when hasMarkButtons is %s', (_, hasMarkButtons, expected) => {
-    const buttons = renderTile('ready', null, hasMarkButtons).querySelectorAll('[data-action]')
+    const buttons = renderTile('ready', null, { hasMarkButtons }).querySelectorAll('[data-action]')
 
     expect([...buttons].map(({ textContent }) => textContent)).toEqual(expected)
+  })
+
+  it.each([
+    ['a button', true, 'BUTTON'],
+    ['a plain star', false, 'SPAN'],
+  ])('shows a favourite with %s when hasMarkButtons is %s', (_, hasMarkButtons, tagName) => {
+    renderTile('ready', null, { hasMarkButtons, photo: aPhoto({ id: 'a', isFavourite: true }) })
+
+    const star = screen.getByLabelText('Favourite')
+    expect({ tagName: star.tagName, text: star.textContent }).toEqual({ tagName, text: '★' })
   })
 
   it('adds the canvases once the photo is opened', () => {
