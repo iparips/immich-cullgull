@@ -1,4 +1,4 @@
-import type { FavouriteReader } from '../immich'
+import type { FavouriteRepository } from '../immich'
 import type { PhotoIdRepository } from '../photo-ids'
 
 /**
@@ -7,13 +7,13 @@ import type { PhotoIdRepository } from '../photo-ids'
  */
 export class FavouritePickRepository {
   constructor(
-    private readonly favouriteReader: FavouriteReader,
+    private readonly favouriteRepository: FavouriteRepository,
     private readonly unpickedFavourites: PhotoIdRepository,
   ) {}
 
   async readPickedIds(albumId: string): Promise<string[]> {
     const [favouriteIds, unpickedIds] = await Promise.all([
-      this.favouriteReader.readFavouriteIds(albumId),
+      this.favouriteRepository.readFavouriteIds(albumId),
       this.unpickedFavourites.readAll(),
     ])
     return favouriteIds.filter((id) => !unpickedIds.has(id))
@@ -21,7 +21,7 @@ export class FavouritePickRepository {
 
   /** Does nothing to a photo that is not a favourite. */
   async unpick(photoId: string): Promise<void> {
-    if (await this.favouriteReader.isFavourite(photoId)) {
+    if (await this.favouriteRepository.isFavourite(photoId)) {
       await this.unpickedFavourites.add([photoId])
     }
   }

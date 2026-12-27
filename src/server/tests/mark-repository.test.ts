@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { AssetSearcher, FavouriteReader, ImmichRequestSender, TagRepository } from '../../immich'
+import {
+  AssetSearcher,
+  FavouriteRepository,
+  ImmichRequestSender,
+  TagRepository,
+} from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
 import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
@@ -10,9 +15,9 @@ describe('MarkRepository', () => {
   const searcher = new AssetSearcher(sender)
   const pickTag = new TagRepository(sender, searcher, 'pick')
   const cullTag = new TagRepository(sender, searcher, 'to-be-deleted')
-  const favouriteReader = new FavouriteReader(sender, searcher)
+  const favouriteRepository = new FavouriteRepository(sender, searcher)
   const unpickedFavourites = new PhotoIdRepository('/nowhere')
-  const favouritePicks = new FavouritePickRepository(favouriteReader, unpickedFavourites)
+  const favouritePicks = new FavouritePickRepository(favouriteRepository, unpickedFavourites)
   const toArchiveTag = new TagRepository(sender, searcher, 'to-be-archived')
   const marks = new MarkRepository(pickTag, cullTag, favouritePicks, toArchiveTag)
   let changes: string[]
@@ -30,8 +35,8 @@ describe('MarkRepository', () => {
     vi.spyOn(toArchiveTag, 'readTaggedIds').mockResolvedValue([])
     vi.spyOn(toArchiveTag, 'tag').mockImplementation(record('add to-archive'))
     vi.spyOn(toArchiveTag, 'untag').mockImplementation(record('remove to-archive'))
-    vi.spyOn(favouriteReader, 'readFavouriteIds').mockResolvedValue(['both', 'favourite'])
-    vi.spyOn(favouriteReader, 'isFavourite').mockResolvedValue(false)
+    vi.spyOn(favouriteRepository, 'readFavouriteIds').mockResolvedValue(['both', 'favourite'])
+    vi.spyOn(favouriteRepository, 'isFavourite').mockResolvedValue(false)
     vi.spyOn(unpickedFavourites, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(unpickedFavourites, 'add').mockResolvedValue()
   })
@@ -92,7 +97,7 @@ describe('MarkRepository', () => {
     })
 
     it('remembers a favourite that is no longer picked', async () => {
-      vi.mocked(favouriteReader.isFavourite).mockResolvedValue(true)
+      vi.mocked(favouriteRepository.isFavourite).mockResolvedValue(true)
 
       await marks.setMark('photo-1', 'to-archive')
 
