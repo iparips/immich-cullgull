@@ -5,9 +5,11 @@ updated: 2026-12-27
 
 # Decisions: The back button
 
-## D1: Does the browser's back button finish a group? [open, blocking]
+## D1: Does the browser's back button finish a group? [resolved 2026-12-27]
 
-Blocks the design of how views follow the address.
+### Decision
+
+Option 1, going back only leaves the view. The user took the recommendation.
 
 ### Problem
 
@@ -41,7 +43,11 @@ Cons
 
 Option 1: the browser's back button is easy to press by accident, so it should change nothing.
 
-## D4: Does going back retrace every photo the user stepped through? [open]
+## D4: Does going back retrace every photo the user stepped through? [resolved 2026-12-27]
+
+### Decision
+
+Option 2, go back one photo. The user: the back button retraces every photo.
 
 ### Problem
 

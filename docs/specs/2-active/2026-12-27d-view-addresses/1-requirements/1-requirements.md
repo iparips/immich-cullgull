@@ -15,13 +15,15 @@ The user asked for the back button to work, with an address for each view: the l
 
 - These views each have an address: the list of albums, an album's grid, one photo, a group, and a comparison of selected photos.
 - The browser's back and forward buttons move between the views the user opened.
+- Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md).
+- Going back from a group only leaves it: the group stays, and its photos do not count as looked at, per D1. "Next group" and the on-screen "Back to the grid" still finish a group.
 - Moving between views of one album keeps its groups, its unsaved picks and "Undo delete". It does not read the album from Immich again.
 - Going back to the grid starts at the photo last viewed, as "Back to the grid" does.
 - Reloading an album's address, or opening it from a bookmark, opens that album. A photo's address opens that photo.
 - An address that no longer leads anywhere, such as that of a deleted photo, opens the nearest view that exists and says why.
 - The keyboard shortcuts and the buttons on the page keep working as they do.
 
-What happens to a group when the user goes back, and what its address opens after a reload, are in [the decisions](decisions/1-index.md).
+What a group's address opens after a reload is still open, as D2.
 
 ## References
 
