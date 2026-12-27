@@ -49,6 +49,18 @@ describe('GridScreen', () => {
     expect(measureAt(top).isWhollyShown(0)).toBe(isShown)
   })
 
+  it("counts a photo at the window's very top as wholly shown, whatever stands before the list", () => {
+    const screenAtTop = measureAt(0)
+    const header = document.createElement('header')
+    header.getBoundingClientRect = () => DOMRect.fromRect({ height: 40 })
+    document.body.prepend(header)
+
+    expect(GridScreen.measure(document.querySelector('ul') as HTMLElement, listing)).toEqual(
+      screenAtTop,
+    )
+    expect(screenAtTop.isWhollyShown(0)).toBe(true)
+  })
+
   it.each([
     ['true for the last pixel in the window', CELL_HEIGHT - 1, 0, true],
     ['false once above the window', CELL_HEIGHT, 0, false],

@@ -6,7 +6,8 @@ const MOUSE = { detail: 1 }
 const KEY = { detail: 0 }
 
 describe('useBlurOnClick', () => {
-  const focusedAtClick = vi.fn()
+  const onPress = vi.fn()
+  const getButton = () => screen.getByText('Press').closest('button') as HTMLButtonElement
   const isFocused = (element: HTMLElement) => document.activeElement === element
 
   function Page() {
@@ -14,9 +15,10 @@ describe('useBlurOnClick', () => {
     return (
       <>
         <input aria-label="gap" />
-        <button onClick={() => focusedAtClick(document.activeElement?.tagName)}>
+        <button onClick={onPress}>
           <span>Press</span>
         </button>
+        <button onClick={(event) => event.stopPropagation()}>Copy</button>
       </>
     )
   }
@@ -28,18 +30,27 @@ describe('useBlurOnClick', () => {
 
   afterEach(cleanup)
 
-  it('takes the focus from a button clicked with the mouse, after its own handler', () => {
-    const button = screen.getByRole('button')
+  it('takes the focus from a button clicked with the mouse, which still acts', () => {
+    const button = getButton()
     button.focus()
 
     fireEvent.click(screen.getByText('Press'), MOUSE)
 
-    expect(focusedAtClick).toHaveBeenCalledWith('BUTTON')
+    expect(onPress).toHaveBeenCalledOnce()
+    expect(isFocused(button)).toBe(false)
+  })
+
+  it('takes the focus from a button that keeps its clicks to itself', () => {
+    const button = screen.getByText('Copy')
+    button.focus()
+
+    fireEvent.click(button, MOUSE)
+
     expect(isFocused(button)).toBe(false)
   })
 
   it('leaves the focus on a button pressed with a key', () => {
-    const button = screen.getByRole('button')
+    const button = getButton()
     button.focus()
 
     fireEvent.click(button, KEY)

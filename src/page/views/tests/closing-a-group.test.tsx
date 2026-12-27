@@ -172,6 +172,26 @@ describe('closing a group', () => {
       expect(getDrawnIds()).not.toContain('0')
     })
 
+    it('stays at the group when it was left before its delete finished', async () => {
+      await openAlbum(['1', '801'], {}, 1000)
+      const moving = Promise.withResolvers<MoveOutcome>()
+      fake.applyMarks.mockReturnValue(moving.promise)
+      press('Enter')
+      goToTop()
+      press('p')
+      await clickOnceReady('Delete the 1 unpicked (Shift+D)')
+      press('Escape')
+
+      await act(async () => {
+        moving.resolve({ trashedIds: ['1'], archivedIds: [], keptIds: [], failure: null })
+        await moving.promise
+      })
+
+      expect(screen.getByText('Group 1 of 1 selected, 2 photos')).toBeTruthy()
+      expect(getIds('[aria-current="true"]')).toEqual(['0'])
+      expect(window.scrollY).toBe(0)
+    })
+
     it('draws a group opened from one photo', async () => {
       await openAlbum(['801'], {}, 1000)
       fireEvent.doubleClick(screen.getByAltText('800.jpg'))
@@ -204,6 +224,17 @@ describe('closing a group', () => {
       press('Escape')
 
       expect(window.scrollY).toBe(3000)
+    })
+
+    it('shows the grid after deleting the unpicked, with the pick still there', async () => {
+      await openAlbum([], { pickedIds: ['0'] })
+      answerMove({ trashedIds: ['1'] })
+      compare('0', '1')
+
+      press('D', true)
+      await waitFor(() => expect(isGridShown()).toBe(true))
+
+      expect(getDrawnIds()).toEqual(['0', '2', '3', '4', '5', '6', '7'])
     })
 
     it('leaves others open when a delete finishes after they were opened', async () => {

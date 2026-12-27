@@ -3,8 +3,9 @@ import { useEffect } from 'react'
 /** A button clicked with the mouse gives up the focus, or the next Enter would press it again. */
 export function useBlurOnClick(): void {
   useEffect(() => {
-    window.addEventListener('click', blurClickedButton)
-    return () => window.removeEventListener('click', blurClickedButton)
+    // On the way down, since a button may keep its clicks from reaching the window.
+    window.addEventListener('click', blurClickedButton, { capture: true })
+    return () => window.removeEventListener('click', blurClickedButton, { capture: true })
   }, [])
 }
 
