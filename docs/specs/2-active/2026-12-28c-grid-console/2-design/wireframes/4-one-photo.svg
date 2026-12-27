@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 620" width="1140" height="620" font-family="system-ui, sans-serif" role="img"><title>One photo: moving around, then Plan alone</title><rect width="1140" height="620" fill="#16181b"/>
+<text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Beach Holiday</text>
+<text x="150" y="30" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Choose another album</text>
+<rect x="16" y="46" width="163" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="97.5" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
+<rect x="187" y="46" width="98" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="236.0" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Previous (←)</text>
+<rect x="293" y="46" width="72" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="329.0" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Next (→)</text>
+<text x="377" y="63" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">5 of 480</text>
+<rect x="439" y="46" width="215" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="546.5" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">View group 2, 2 photos (Enter)</text>
+<rect x="662" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="714.0" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
+<text x="16" y="100" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Plan</text>
+<rect x="16" y="108" width="72" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="52.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick (P)</text>
+<rect x="96" y="108" width="72" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="132.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull (X)</text>
+<rect x="176" y="108" width="130" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="241.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive (Shift+A)</text>
+<rect x="16" y="150" width="1108" height="455" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
+<rect x="24" y="158" width="1092" height="411" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M24 158L1116 569" stroke="#454c55" stroke-width="1"/>
+<path d="M1116 158L24 569" stroke="#454c55" stroke-width="1"/>
+<text x="24" y="591" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0005.jpg</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700" font-family="system-ui, sans-serif" role="img"><title>Side by side: moving around, then Plan, Carry out and Undo</title><rect width="1140" height="700" fill="#16181b"/>
+<text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Beach Holiday</text>
+<rect x="16" y="46" width="163" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="97.5" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
+<text x="191" y="63" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">8 photos, 3 culled</text>
+<rect x="313" y="46" width="111" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="368.5" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Next group (N)</text>
+<rect x="432" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="484.0" y="63.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
+<text x="16" y="100" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Plan</text>
+<rect x="16" y="108" width="72" height="26" rx="6" fill="#22262b" stroke="#5fd08a" stroke-width="1" />
+<text x="52.0" y="125.0" fill="#5fd08a" font-size="12" text-anchor="middle" font-weight="400">Pick (P)</text>
+<rect x="96" y="108" width="72" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="132.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull (X)</text>
+<rect x="176" y="108" width="130" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="241.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive (Shift+A)</text>
+<rect x="314" y="108" width="92" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="360.0" y="125.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Ungroup (U)</text>
+<path d="M420 88L420 136" stroke="#e8eaed" stroke-width="2"/>
+<text x="434" y="100" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Carry out</text>
+<rect x="434" y="108" width="222" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1" />
+<text x="545.0" y="125.0" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 7 unpicked (Shift+D)</text>
+<rect x="664" y="108" width="144" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1" />
+<text x="736.0" y="125.0" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 3 culled</text>
+<rect x="816" y="108" width="137" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="884.5" y="125.0" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Archive the marked</text>
+<text x="16" y="162" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="600">Undo</text>
+<rect x="16" y="170" width="222" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="127.0" y="187.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Bring back the culled (Shift+X)</text>
+<rect x="246" y="170" width="163" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="327.5" y="187.0" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Undo delete or archive</text>
+<rect x="16" y="214" width="364" height="232" rx="6" fill="#22262b" stroke="#5fd08a" stroke-width="2" />
+<rect x="13" y="211" width="370" height="238" rx="8" fill="none" stroke="#7db4ff" stroke-width="2" />
+<rect x="24" y="222" width="348" height="188" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M24 222L372 410" stroke="#454c55" stroke-width="1"/>
+<path d="M372 222L24 410" stroke="#454c55" stroke-width="1"/>
+<rect x="24" y="418" width="59" height="20" rx="6" fill="#22262b" stroke="#5fd08a" stroke-width="1" />
+<text x="53.5" y="432.0" fill="#5fd08a" font-size="12" text-anchor="middle" font-weight="400">Picked</text>
+<rect x="87" y="418" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="110.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull</text>
+<rect x="137" y="418" width="66" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="170.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive</text>
+<text x="211" y="432" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0011.jpg</text>
+<rect x="388" y="214" width="364" height="232" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
+<rect x="396" y="222" width="348" height="188" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M396 222L744 410" stroke="#454c55" stroke-width="1"/>
+<path d="M744 222L396 410" stroke="#454c55" stroke-width="1"/>
+<rect x="396" y="418" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="419.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick</text>
+<rect x="446" y="418" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="469.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull</text>
+<rect x="496" y="418" width="66" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="529.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive</text>
+<text x="570" y="432" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0012.jpg</text>
+<rect x="760" y="214" width="364" height="232" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
+<rect x="768" y="222" width="348" height="188" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M768 222L1116 410" stroke="#454c55" stroke-width="1"/>
+<path d="M1116 222L768 410" stroke="#454c55" stroke-width="1"/>
+<rect x="768" y="418" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="791.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick</text>
+<rect x="818" y="418" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="841.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull</text>
+<rect x="868" y="418" width="66" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="901.0" y="432.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive</text>
+<text x="942" y="432" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0013.jpg</text>
+<rect x="16" y="454" width="364" height="232" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
+<rect x="24" y="462" width="348" height="188" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M24 462L372 650" stroke="#454c55" stroke-width="1"/>
+<path d="M372 462L24 650" stroke="#454c55" stroke-width="1"/>
+<rect x="24" y="658" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="47.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick</text>
+<rect x="74" y="658" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="97.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull</text>
+<rect x="124" y="658" width="66" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="157.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive</text>
+<text x="198" y="672" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0014.jpg</text>
+<rect x="388" y="454" width="364" height="232" rx="6" fill="#22262b" stroke="none" stroke-width="2" />
+<rect x="396" y="462" width="348" height="188" rx="4" fill="#2d3239" stroke="none" stroke-width="1" />
+<path d="M396 462L744 650" stroke="#454c55" stroke-width="1"/>
+<path d="M744 462L396 650" stroke="#454c55" stroke-width="1"/>
+<rect x="396" y="658" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="419.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick</text>
+<rect x="446" y="658" width="46" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="469.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull</text>
+<rect x="496" y="658" width="66" height="20" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
+<text x="529.0" y="672.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Archive</text>
+<text x="570" y="672" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">IMG_0015.jpg</text>
+</svg>
