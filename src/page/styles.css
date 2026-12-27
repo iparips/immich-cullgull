@@ -211,6 +211,10 @@ a {
   grid-template-columns: 1fr 1fr;
 }
 
+.mark-filter button {
+  padding-inline: 6px;
+}
+
 .auto-group input {
   width: 60px;
 }
