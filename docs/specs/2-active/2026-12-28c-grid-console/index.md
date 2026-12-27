@@ -15,11 +15,13 @@ Active.
 | Design       | 2026-12-28 | 10: 10 fixed             |
 | Build        | no         |                          |
 
-The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to that group's place in the grid.
+The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to that group's place in the grid. With photos open, the user can also change favourites.
+
+Favourites were added after both reviews, so neither covers them.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what changes in each view
 - [4-album-grid.md](1-requirements/4-album-grid.md) - the console, the month headings and what Enter opens
-- [5-viewing-photos.md](1-requirements/5-viewing-photos.md) - the top menu, deleting from a group, and leaving it
+- [5-viewing-photos.md](1-requirements/5-viewing-photos.md) - the top menu, changing favourites, deleting from a group, and leaving it
 - [decisions](1-requirements/decisions/1-index.md) - six settled decisions, and the assumptions
 - [3-acceptance-criteria.md](1-requirements/3-acceptance-criteria.md) - the checks to run by hand once it is built
 - [6-review.md](1-requirements/6-review.md) - what the requirements review found and how each finding was settled
@@ -31,9 +33,9 @@ The album grid gets a console on the right and can show its photos by month. The
 - [5-controls.md](2-design/5-controls.md) - the console, the menus, Enter, the shortcuts pane and the styles
 - [interfaces](2-design/interfaces/1-index.md) - every new and changed type
 - [unit-tests](2-design/unit-tests/01-index.md) - the test plan
-- [6-tasks.md](2-design/6-tasks.md) - the build order, in three parts that can each ship alone
+- [6-tasks.md](2-design/6-tasks.md) - the build order, in four parts that can each ship alone
 - [7-readme-text.md](2-design/7-readme-text.md) - the README's new text
-- [8-decisions.md](2-design/8-decisions.md) - D7, settled, and the assumptions
+- [8-decisions.md](2-design/8-decisions.md) - D8, open, D7, settled, and the assumptions
 - [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

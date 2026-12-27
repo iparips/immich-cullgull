@@ -17,7 +17,7 @@ The sections not named here stay as they are. The commits that change behaviour 
 6. [The Timeline](#the-timeline)
 7. [Years And Order](#years-and-order)
 8. [Deleting And Restoring](#deleting-and-restoring)
-9. [Starting Again](#starting-again)
+9. [Setup, Picks And Starting Again](#setup-picks-and-starting-again)
 
 ## What It Does
 
@@ -43,6 +43,7 @@ Its table becomes the one below. The pane's labels are the words in each cell.
 | P            | Pick or unpick                                                         | Pick or unpick               | Pick or unpick                |
 | X            | Cull the photo, or all when several are selected                       | Cull                         | Cull                          |
 | U            | Take the cull off, from one or all selected                            | Take the cull off            | Take out of the group or view |
+| F            | -                                                                      | Make a favourite, or undo it | Make a favourite, or undo it  |
 | Shift+A      | -                                                                      | Mark to archive, or undo it  | Mark to archive, or undo it   |
 | Shift+X      | -                                                                      | -                            | Bring back the culled         |
 | Shift+D      | -                                                                      | -                            | Delete the unpicked           |
@@ -68,7 +69,7 @@ The two paragraphs that start "With one photo selected" and "A group is a shorth
 A new section after Keyboard Shortcuts. The README's Table of Contents gains it as number 5, and the entries after it move down one:
 
 > - View filters, sorts and groups the photos in the grid. It changes no photo.
-> - Plan marks photos as picked, culled or to be archived. Nothing leaves the album.
+> - Plan marks photos as picked, culled or to be archived, and changes favourites. Nothing leaves the album.
 > - Act deletes or archives the photos you marked, and says how many.
 > - Undo takes back the last delete or archive.
 >
@@ -111,6 +112,8 @@ The whole section becomes:
 - "To check them first, use "Show unpicked"" becomes "To check them first, choose "Unpicked"".
 - The sentence that starts "One undo button takes back" becomes "The undo button, in the grid and side by side, takes back the last delete or archive".
 
-## Starting Again
+## Setup, Picks And Starting Again
 
-"when it groups by time" becomes "when it auto groups".
+- In Setup, "Only archiving uses asset.update" becomes "Only archiving and changing favourites use asset.update".
+- In Picks, the paragraph on favourites gains at its end: "When viewing or comparing photos, F or the star makes one a favourite in Immich, or takes that off. A new favourite is picked too. One that stops being a favourite keeps its pick."
+- In Starting Again, "when it groups by time" becomes "when it auto groups".

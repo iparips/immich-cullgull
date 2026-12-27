@@ -18,6 +18,7 @@ The user asked for:
 - A console at the top right to filter by year and by picked, unpicked or all, to sort, and to group by month under year and month headings.
 - Actions there to auto group by time, group the selected, delete the culled, unpick the selected and archive the selected.
 - Top menus when viewing photos that keep planning, carrying out and undoing apart, with only planning for a single photo.
+- A way to make a photo a favourite, or no longer one, when viewing one photo or comparing several. While comparing, the user sometimes likes a photo better than the present favourite.
 - Shift and ? to show the shortcuts, and Enter rather than F to view or compare.
 
 ## In Scope
@@ -33,7 +34,7 @@ Three parts, each with its own file or section:
 Every control that acts on photos belongs to one of four kinds, and each view keeps the kinds visibly apart:
 
 - View: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
-- Plan: mark photos as picked, culled or to be archived. Side by side, it also takes a photo out of the comparison. It archives and deletes nothing.
+- Plan: mark photos as picked, culled or to be archived. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
 - Act: delete the culled or the unpicked, and archive. Only these take photos out of the album view.
 - Undo: take back the last delete or archive, or bring back the culled side by side.
 

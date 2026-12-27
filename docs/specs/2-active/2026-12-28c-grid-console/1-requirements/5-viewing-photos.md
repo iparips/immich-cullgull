@@ -11,13 +11,22 @@ The view of one photo and the side-by-side view share one pattern. The menu keep
 
 | Section   | What it holds                                               | One photo | Side by side |
 |-----------|-------------------------------------------------------------|-----------|--------------|
-| Plan      | Pick, Cull, Archive. Side by side, also Ungroup or Take out | yes       | yes          |
+| Plan      | Pick, Cull, Archive, Favourite, and Ungroup or Take out     | yes       | yes          |
 | Act       | Delete the unpicked, Delete the culled, Archive the marked  | no        | yes          |
 | Undo      | Bring back the culled, Undo delete or archive               | no        | yes          |
 
+- Ungroup and Take out are only there side by side.
 - With one photo open there is only Plan, so the undo button that shows there today goes. After a delete, the user undoes it from the grid or side by side.
 - Plan acts on the open photo or, side by side, on the one with the focus.
 - Deleting and archiving become separate buttons. One button does both today.
+
+## Changing Favourites
+
+- With one photo open, or side by side, the user can make a photo a favourite in Immich, or take that off. Side by side, each photo also has the button itself.
+- F does the same, for the open photo or the one with the focus.
+- A photo made a favourite is picked too, and loses its cull or its mark to archive, since favourites count as picked.
+- Taking the favourite off leaves the pick, per D8 in [the design's decisions](../2-design/8-decisions.md).
+- The change shows at once. When Immich refuses it, the page goes back to what Immich holds and says why.
 
 ## Deleting From A Group, And Leaving It
 

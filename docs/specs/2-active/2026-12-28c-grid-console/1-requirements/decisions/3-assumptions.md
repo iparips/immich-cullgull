@@ -18,6 +18,8 @@ updated: 2026-12-28
 - A photo's month follows the time zone of the browser, as its year does now. If it should follow where the photo was taken, the page needs that from Immich.
 - A group for comparing may span two months. It stays one group, with its photos under both headings. If months should split groups, "Group by time" changes too.
 - With one photo open, its Pick, Cull and Archive buttons move from below it to the top menu. Side by side, each photo keeps its own as well, since they show its mark. If the menu should be the only place, each photo needs another sign of its mark.
+- The grid shows the star, but has no button or key to change it, since only the other two views were asked for. If the grid should have it, the console gains a button for the selected photos.
+- Changing a favourite is undone by pressing the button again, not by the undo button. If undo should cover it, the page must remember each change.
 - Undo covers culls, deletes and archiving, as now. If it should also step back through picks and marks, the page must remember each change.
 - While the shortcuts pane is open, the other keys do nothing. If they should work, Escape has two meanings at once.
 - "Delete the unpicked" needs a pick, as "Delete the rest" does now. If it should work without one, a single press could delete a whole group.

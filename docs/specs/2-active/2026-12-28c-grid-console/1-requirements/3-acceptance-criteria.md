@@ -58,3 +58,11 @@ Given a group whose unpicked photos were just deleted
 When  the user presses the undo button in the console
 Then  the photos are back in the album in Immich, with their marks
 ```
+
+### A better photo becomes the favourite
+
+```gherkin
+Given a group side by side, where one photo is a favourite and the user likes another better
+When  the user makes the other a favourite, then takes the favourite off the first
+Then  Immich shows only the other as a favourite, and both photos are still picked here
+```

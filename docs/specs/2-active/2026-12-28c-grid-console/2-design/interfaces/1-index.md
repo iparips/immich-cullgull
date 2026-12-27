@@ -14,6 +14,7 @@ Every type, method and prop this change adds or changes. A comment marks each as
 - [6-grid-hooks.md](6-grid-hooks.md) - what the grid lists, opens and does to the selected
 - [7-screens-and-comparing.md](7-screens-and-comparing.md) - which view shows, and the buttons side by side
 - [8-views.md](8-views.md) - the console, the menus and the pane
+- [9-favourites.md](9-favourites.md) - changing a favourite, from the button to Immich
 
 ## Limits To Keep To
 

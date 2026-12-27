@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Grid Console Build Order
 
-## Three Parts That Can Each Ship
+## Four Parts That Can Each Ship
 
 Build it in one session, in the order below, and review it once. Each part leaves the page whole, so the user can take it after any of them.
 
@@ -14,8 +14,9 @@ Build it in one session, in the order below, and review it once. Each part leave
 | 1. Deleting and closing | Separate delete buttons, and the grid at the group just closed     | Nothing |
 | 2. The controls         | The console, the sections in both menus, Enter, the shortcuts pane | Part 1  |
 | 3. Month headings       | "Group by month"                                                   | Part 2  |
+| 4. Favourites           | Changing a favourite, side by side and with one photo open         | Part 2  |
 
-Three separate specs would cost more than they save. Parts 1 and 2 both change the side-by-side menu, and parts 2 and 3 both change GridScreen. Part 1 comes first because it fixes what the user meets most.
+Parts 3 and 4 share nothing, so either can come first. Separate specs would cost more than they save. Parts 1 and 2 both change the side-by-side menu, and parts 2 and 3 both change GridScreen. Part 1 comes first because it fixes what the user meets most.
 
 ## The Commits
 
@@ -38,6 +39,11 @@ Each is one commit that leaves the tests green. fallow fails code that nothing u
 
 8. The rows: GridListing, PhotoMonth, the changes to GridRows, DrawnPhotos and GridScreen.getScrollTo, usePhotoList.findInNextRowFn, MonthHeading, and "Group by month".
 
+### Part 4
+
+9. Rename FavouriteReader to FavouriteRepository, as [9-favourites.md](interfaces/9-favourites.md) shows. Nothing else changes.
+10. Favourites, from the request to Immich through to the buttons and F.
+
 ## To Check In Chrome
 
 happy-dom does no layout, so check these by hand in headless Chrome, with made-up photos and a stand-in server:
@@ -45,6 +51,7 @@ happy-dom does no layout, so check these by hand in headless Chrome, with made-u
 - Closing a group far down 40,000 photos, on screen and off, with photos above it deleted. The first frame painted must already be in place.
 - Up and down across month ends, and the first and last month in view.
 - Moving, picking and selecting with months on, in 40,000 photos: under 0.1 s to the next paint. The last build took 24 ms at most.
+- Changing a favourite while zoomed in, with one photo and side by side: the zoom stays and no picture loads again.
 - A window shorter than the console: the console scrolls by itself, and its message stays in sight.
 - Enter after clicking each kind of button opens a view, and Enter on a button reached by Tab presses it.
 
