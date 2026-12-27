@@ -13,7 +13,7 @@ A new folder, sections.
 
 ```typescript
 // sections/control-section.tsx
-type ControlKind = 'Arrange' | 'Plan' | 'Carry out' | 'Undo'
+type ControlKind = 'View' | 'Plan' | 'Act' | 'Undo'
 export function ControlSection(props: { kind: ControlKind; children: ReactNode }): JSX.Element {} // new
 
 // sections/photo-plan-section.tsx
@@ -25,8 +25,8 @@ interface PhotoPlanSectionProps { // new
   children?: ReactNode
 }
 
-// sections/carry-out-section.tsx
-export function CarryOutSection(props: { actions: readonly CarryOutAction[] }): JSX.Element {} // new
+// sections/act-section.tsx
+export function ActSection(props: { actions: readonly MoveAction[] }): JSX.Element {} // new
 
 // sections/undo-section.tsx
 /** children come before the undo button. */
@@ -82,7 +82,7 @@ interface GridConsoleProps { // new
   grid: AlbumGridState
 }
 
-// grid/console/open-buttons.tsx, arrange-section.tsx, mark-filter-buttons.tsx, plan-selected-section.tsx
+// grid/console/open-buttons.tsx, view-section.tsx, mark-filter-buttons.tsx, plan-selected-section.tsx
 // new, each a part of GridConsole that takes what it shows from the same props
 
 // grid/console/list-controls.tsx, moved from grid
@@ -90,7 +90,7 @@ interface GridConsoleProps { // new
 
 - AlbumGridState (new) is ReturnType of useAlbumGrid, exported from grid/use-album-grid.ts.
 - PhotoCells keeps its key of order and year.
-- These go: grid-toolbar.tsx, move-button.tsx, and the four files archive-marked-button.tsx, archive-selected-button.tsx, trash-culled-button.tsx and trash-unpicked-button.tsx. CarryOutSection does their work.
+- These go: grid-toolbar.tsx, move-button.tsx, and the four files archive-marked-button.tsx, archive-selected-button.tsx, trash-culled-button.tsx and trash-unpicked-button.tsx. ActSection does their work.
 
 ## The Other Two Views
 

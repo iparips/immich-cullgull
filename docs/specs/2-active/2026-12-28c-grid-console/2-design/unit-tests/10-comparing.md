@@ -5,9 +5,9 @@ updated: 2026-12-28
 
 # Tests For Comparing
 
-## CarryOutAction and CarryOutActionFactory
+## MoveAction and MoveActionFactory
 
-Test file: src/page/hooks/carry-out/tests/carry-out-action-factory.test.ts (new)
+Test file: src/page/hooks/move-actions/tests/move-action-factory.test.ts (new)
 
 ```text
 label: verb, the count when above 0, noun, then labelEnd

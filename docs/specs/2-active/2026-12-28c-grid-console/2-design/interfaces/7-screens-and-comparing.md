@@ -63,7 +63,7 @@ export class SelectionComparison implements Comparison {
 // side-by-side/compare-actions.ts
 export class CompareActions {
   /** The unpicked, the culled, then the marked. */
-  readonly carryOut: readonly CarryOutAction[] // new
+  readonly moveActions: readonly MoveAction[] // new
   toggleMark(photoId: string, mark: ToggledMark): void {} // replaces togglePick, toggleCull and toggleArchive
   openNext(): void {} // replaces moveOn
 }
@@ -74,28 +74,28 @@ export class CompareActions {
 - CompareActions.finish and CompareActions.findFinishBlocker go, and so do finish-label.ts and its test.
 - GroupComparison.openNext does nothing while photos move. It passes the next group's IDs on only when there is one.
 
-## Carrying Out
+## Acting
 
 ```typescript
-// carry-out/carry-out-action.ts
+// move-actions/move-action.ts
 /** A button that takes photos out of the album, and why it may not be pressed. */
-export class CarryOutAction { // new
+export class MoveAction { // new
   constructor(readonly button: { label: string; count: number; isDelete: boolean }, readonly blocker: string | null, private readonly moveFn: () => void) {}
   /** Nothing while blocked. */
   run(): void {}
   /** The first blocker among those with photos to move, or null. */
-  static findBlockerToShow(actions: readonly CarryOutAction[]): string | null {}
+  static findBlockerToShow(actions: readonly MoveAction[]): string | null {}
 }
 
-// carry-out/carry-out-action-factory.ts
-export class CarryOutActionFactory { // new
+// move-actions/move-action-factory.ts
+export class MoveActionFactory { // new
   constructor(session: CullSession) {}
   /** labelEnd is such as ' of 2024' or ' (Shift+D)'. */
-  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd?: string): CarryOutAction {}
-  buildTrashCulled(photoIds: readonly string[]): CarryOutAction {}
-  buildArchiveMarked(photoIds: readonly string[]): CarryOutAction {}
-  buildArchiveSelected(photoIds: readonly string[]): CarryOutAction {}
+  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd?: string): MoveAction {}
+  buildTrashCulled(photoIds: readonly string[]): MoveAction {}
+  buildArchiveMarked(photoIds: readonly string[]): MoveAction {}
+  buildArchiveSelected(photoIds: readonly string[]): MoveAction {}
 }
 ```
 
-CompareActions and GridConsole each construct a CarryOutActionFactory from their session.
+CompareActions and GridConsole each construct a MoveActionFactory from their session.

@@ -7,12 +7,12 @@ updated: 2026-12-28
 
 ## The Top Menu When Viewing Photos
 
-The view of one photo and the side-by-side view share one pattern. The menu keeps its controls for moving around, such as "Back to the grid", then the sections below. Arrange belongs to the grid alone.
+The view of one photo and the side-by-side view share one pattern. The menu keeps its controls for moving around, such as "Back to the grid", then the sections below. View belongs to the grid alone.
 
 | Section   | What it holds                                               | One photo | Side by side |
 |-----------|-------------------------------------------------------------|-----------|--------------|
 | Plan      | Pick, Cull, Archive. Side by side, also Ungroup or Take out | yes       | yes          |
-| Carry out | Delete the unpicked, Delete the culled, Archive the marked  | no        | yes          |
+| Act       | Delete the unpicked, Delete the culled, Archive the marked  | no        | yes          |
 | Undo      | Bring back the culled, Undo delete or archive               | no        | yes          |
 
 - With one photo open there is only Plan, so the undo button that shows there today goes. After a delete, the user undoes it from the grid or side by side.

@@ -146,7 +146,7 @@
 <text x="909.0" y="103.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Compare group 2</text>
 <rect x="976" y="86" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
 <text x="1028.0" y="103.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
-<text x="850" y="138" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Arrange</text>
+<text x="850" y="138" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">View</text>
 <rect x="850" y="148" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
 <text x="915.5" y="165.0" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">All years  v</text>
 <rect x="989" y="148" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" />
@@ -175,7 +175,7 @@
 <rect x="850" y="440" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="985.0" y="457.0" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Unpick the 3 selected</text>
 <path d="M850 484L1120 484" stroke="#e8eaed" stroke-width="2"/>
-<text x="850" y="502" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Carry out</text>
+<text x="850" y="502" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Act</text>
 <rect x="850" y="512" width="270" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1" />
 <text x="985.0" y="529.0" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 7 culled</text>
 <rect x="850" y="544" width="270" height="26" rx="6" fill="#7db4ff" stroke="#7db4ff" stroke-width="1" />

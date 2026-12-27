@@ -9,7 +9,7 @@ Every class in these design files belongs to this repo's culling page, unless sa
 
 ## Goal
 
-The page's controls are sorted into Arrange, Plan, Carry out and Undo, and deleting is split so that each button does one thing. The grid can show months, and closing a group returns to that group. The [requirements](../1-requirements/1-requirements.md) hold the scope.
+The page's controls are sorted into View, Plan, Act and Undo, and deleting is split so that each button does one thing. The grid can show months, and closing a group returns to that group. The [requirements](../1-requirements/1-requirements.md) hold the scope.
 
 ### The Other Design Files
 

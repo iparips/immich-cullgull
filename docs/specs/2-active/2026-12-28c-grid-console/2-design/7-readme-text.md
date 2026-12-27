@@ -67,9 +67,9 @@ The two paragraphs that start "With one photo selected" and "A group is a shorth
 
 A new section after Keyboard Shortcuts. The README's Table of Contents gains it as number 5, and the entries after it move down one:
 
-> - Arrange filters, sorts and groups the photos in the grid. It changes no photo.
+> - View filters, sorts and groups the photos in the grid. It changes no photo.
 > - Plan marks photos as picked, culled or to be archived. Nothing leaves the album.
-> - Carry out deletes or archives the photos you marked, and says how many.
+> - Act deletes or archives the photos you marked, and says how many.
 > - Undo takes back the last delete or archive.
 >
 > There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".

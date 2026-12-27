@@ -23,7 +23,7 @@ Each is one commit that leaves the tests green. fallow fails code that nothing u
 
 ### Part 1
 
-1. Split the delete. GroupRest.buildTrashRequest, the changed methods of CullSession, SessionPhotoMover and GroupMover, CarryOutAction, its factory, and CarryOutSection. ControlSection comes with it. CarryOutSection replaces the grid's four move buttons inside GridToolbar, and the one button in CompareToolbar. FinishLabel goes. The next group still opens after a delete.
+1. Split the delete. GroupRest.buildTrashRequest, the changed methods of CullSession, SessionPhotoMover and GroupMover, MoveAction, its factory, and ActSection. ControlSection comes with it. ActSection replaces the grid's four move buttons inside GridToolbar, and the one button in CompareToolbar. FinishLabel goes. The next group still opens after a delete.
 2. Close to the grid. The change to CullState.replaceCurrentGroup, useScreen's IDs, both comparisons, and usePhotoList's initialId. GridPlace, GridScreen.isPartlyShownAfter, and the place in GridScroller, useDrawnPhotos and PhotoCells. AlbumGridPorts gains returnPlace and onLeave. ScreenOpeners.onCompare and PhotoScreens.onCompare pass the group's IDs.
 
 ### Part 2
@@ -54,6 +54,6 @@ happy-dom does no layout, so check these by hand in headless Chrome, with made-u
 
 - useScreen, which it rewrites, now closes a group by comparing IDs. Its group IDs can replace that.
 - Its "Show unpicked" address parameter becomes one of three filters, and may take the month switch.
-- Its "Delete group, keep photos" button goes under Arrange.
+- Its "Delete group, keep photos" button goes under View.
 - Its rule that the next group opens after a delete is overtaken by this spec.
 - Going back with the browser must also return to the group, through GridPlace.
