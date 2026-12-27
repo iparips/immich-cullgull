@@ -2,7 +2,7 @@ import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
-import type { Shortcuts } from '../shortcuts/use-shortcuts'
+import { Shortcut } from '../shortcuts/shortcut'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 import type { Comparison } from './comparison'
@@ -55,24 +55,27 @@ export class CompareActions {
     this.onClose()
   }
 
-  buildShortcuts(focusedId: string | null): Shortcuts {
-    return {
+  buildShortcuts(focusedId: string | null): readonly Shortcut[] {
+    const nextGroup = new Shortcut('Next group', { n: () => this.openNext() })
+    return [
+      ...(focusedId === null ? [] : this.buildPhotoShortcuts(focusedId)),
+      new Shortcut('Bring back the culled', { 'Shift+X': () => this.bringBackCulled() }),
+      new Shortcut('Delete the unpicked', { 'Shift+D': () => this.moveActions[0].run() }),
+      ...(this.comparison.isGroup ? [nextGroup] : []),
       ...ZoomShortcuts.build(this.controls),
-      ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
-      'Shift+X': () => this.bringBackCulled(),
-      'Shift+D': () => this.moveActions[0].run(),
-      n: () => this.openNext(),
-      Escape: () => this.close(),
-    }
+      new Shortcut('Back to the grid', { Escape: () => this.close() }),
+    ]
   }
 
-  private buildPhotoShortcuts(photoId: string): Shortcuts {
-    return {
-      p: () => this.togglePick(photoId),
-      x: () => this.toggleCull(photoId),
-      'Shift+A': () => this.toggleArchive(photoId),
-      u: () => this.takeOut(photoId),
-    }
+  private buildPhotoShortcuts(photoId: string): readonly Shortcut[] {
+    return [
+      new Shortcut('Pick or unpick', { p: () => this.togglePick(photoId) }),
+      new Shortcut('Cull', { x: () => this.toggleCull(photoId) }),
+      new Shortcut('Take out of the group or view', { u: () => this.takeOut(photoId) }),
+      new Shortcut('Mark to archive, or undo it', {
+        'Shift+A': () => this.toggleArchive(photoId),
+      }),
+    ]
   }
 
   private static buildMoveActions(session: CullSession, comparison: Comparison): MoveAction[] {

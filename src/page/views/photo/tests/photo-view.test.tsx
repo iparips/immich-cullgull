@@ -166,6 +166,17 @@ describe('PhotoView', () => {
     expect(onClose).toHaveBeenCalledTimes(2)
   })
 
+  it.each([
+    ['from its button', () => fireEvent.click(screen.getByText('Shortcuts (?)'))],
+    ['with ?', () => press('?')],
+  ])('lists its shortcuts %s', (_, actFn) => {
+    renderPhoto(0)
+
+    actFn()
+
+    expect(screen.getByRole('dialog').textContent).toContain('Open its group')
+  })
+
   it('marks a favourite with a star, and no other photo', () => {
     renderPhoto(1)
     expect(screen.queryByLabelText('Favourite')).toBeTruthy()

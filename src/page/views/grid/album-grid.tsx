@@ -1,4 +1,5 @@
 import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
+import { ShortcutsPane } from '../shortcuts-pane'
 import { GridToolbar } from './grid-toolbar'
 import { PhotoCells } from './photo-cells'
 
@@ -27,7 +28,9 @@ export function AlbumGrid(props: AlbumGridProps) {
         onToggleUnpicked={props.onToggleUnpicked}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}
+        onToggleShortcuts={grid.pane.toggle}
       />
+      <ShortcutsPane {...grid.pane} />
       <PhotoCells
         // Made afresh in a new order or year, so that it scrolls to the focused photo.
         key={`${props.session.state.album.order} ${props.year}`}

@@ -219,6 +219,14 @@ describe('CompareView', () => {
     })
   })
 
+  it('lists its shortcuts with ?, Next group among them', () => {
+    renderGroup(aGroup())
+
+    press('?', true)
+
+    expect(screen.getByRole('dialog').textContent).toContain('Next group')
+  })
+
   describe('leaving the group', () => {
     it.each([
       ['N', () => press('n'), 0],

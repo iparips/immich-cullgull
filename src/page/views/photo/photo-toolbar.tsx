@@ -1,13 +1,15 @@
 import type { PhotoActions } from '../../hooks/photo/photo-actions'
+import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
 import type { CullState } from '../../../culling'
 import { GroupColour } from '../group-colour'
 
 interface PhotoToolbarProps {
   state: CullState
   actions: PhotoActions
+  pane: ShortcutsPaneState
 }
 
-export function PhotoToolbar({ state, actions }: PhotoToolbarProps) {
+export function PhotoToolbar({ state, actions, pane }: PhotoToolbarProps) {
   const { previous, next, groupIndex, position } = actions
   return (
     <div className="toolbar">
@@ -29,6 +31,7 @@ export function PhotoToolbar({ state, actions }: PhotoToolbarProps) {
           View group {groupIndex + 1}, {state.groups[groupIndex].photoIds.length} photos (Enter)
         </button>
       )}
+      <button onClick={pane.toggle}>Shortcuts (?)</button>
     </div>
   )
 }

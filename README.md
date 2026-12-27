@@ -66,25 +66,28 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 ## Keyboard Shortcuts
 
-| Key          | In the album grid                                  | One photo                      | Side by side                  |
-| ------------ | -------------------------------------------------- | ------------------------------ | ----------------------------- |
-| Arrows       | Move focus                                         | Left and right: previous, next | Move focus                    |
-| P            | Pick or unpick                                     | Pick or unpick                 | Pick or unpick                |
-| X            | Cull the photo, or all when several are selected   | Cull                           | Cull                          |
-| Shift+A      | -                                                  | Mark to archive, or undo it    | Mark to archive, or undo it   |
-| Shift+X      | -                                                  | -                              | Bring back the culled         |
-| F            | View the selected photo, or compare several        | -                              | -                             |
-| Space        | Select, to view or group                           | -                              | -                             |
-| G            | Group the selected photos                          | -                              | -                             |
-| A            | Group by time                                      | -                              | -                             |
-| Enter        | The same, or compare a group when none is selected | View its group                 | -                             |
-| R            | Show only the unpicked, or all                     | -                              | -                             |
-| U            | Take the cull off, from one or all selected        | Take the cull off              | Take out of the group or view |
-| +, -, 0      | -                                                  | Zoom in, out, reset            | Zoom in, out, reset           |
-| Shift+arrows | -                                                  | Move the zoomed area           | Move the zoomed area          |
-| Shift+D      | -                                                  | -                              | Delete the unpicked           |
-| N            | -                                                  | -                              | Next group                    |
-| Escape       | Clear the selection                                | Back to the grid               | Back to the grid              |
+Press ? in any view of an album to list its shortcuts.
+
+| Key          | In the album grid                                | One photo                   | Side by side                  |
+| ------------ | ------------------------------------------------ | --------------------------- | ----------------------------- |
+| Arrows       | Move the focus                                   | Previous or next photo      | Move the focus                |
+| P            | Pick or unpick                                   | Pick or unpick              | Pick or unpick                |
+| X            | Cull the photo, or all when several are selected | Cull                        | Cull                          |
+| U            | Take the cull off, from one or all selected      | Take the cull off           | Take out of the group or view |
+| F            | View the selected photo, or compare several      | -                           | -                             |
+| Shift+A      | -                                                | Mark to archive, or undo it | Mark to archive, or undo it   |
+| Shift+X      | -                                                | -                           | Bring back the culled         |
+| Shift+D      | -                                                | -                           | Delete the unpicked           |
+| Enter        | Compare the selected, or else a group            | Open its group              | -                             |
+| Space        | Select                                           | -                           | -                             |
+| G            | Group the selected                               | -                           | -                             |
+| A            | Group by time                                    | -                           | -                             |
+| R            | Show only the unpicked, or all                   | -                           | -                             |
+| N            | -                                                | -                           | Next group                    |
+| +, -, 0      | -                                                | Zoom in, out, reset         | Zoom in, out, reset           |
+| Shift+arrows | -                                                | Move the zoomed area        | Move the zoomed area          |
+| Escape       | Clear the selection                              | Back to the grid            | Back to the grid              |
+| ?            | Show or hide the shortcuts                       | Show or hide the shortcuts  | Show or hide the shortcuts    |
 
 To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
 

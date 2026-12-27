@@ -15,6 +15,7 @@ interface GridToolbarProps extends ListControlsProps {
   isUnpickedOnly: boolean
   onToggleUnpicked: () => void
   onGroupSelected: () => void
+  onToggleShortcuts: () => void
 }
 
 function describeGroups({ groups, currentIndex }: CullState): string {
@@ -82,6 +83,7 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onToggleUnpicked}>
         {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>
+      <button onClick={props.onToggleShortcuts}>Shortcuts (?)</button>
       <ActSection actions={buildMoveActions(props)} />
     </div>
   )
