@@ -1,0 +1,45 @@
+{
+  "name": "immich-keepers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local web page for culling an Immich album by picking keepers. Unofficial, not affiliated with Immich.",
+  "license": "MIT",
+  "author": "Ilya Paripsa",
+  "type": "module",
+  "packageManager": "bun@1.3.13",
+  "scripts": {
+    "start": "bun run build && bun src/main.ts",
+    "build": "bun build src/page/index.html --outdir dist --minify",
+    "verify": "bun run typecheck && bun run test:coverage && bun run lint && bun run lint:fallow && bun run format && bun run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "lint:fallow": "fallow dead-code --quiet && fallow health --complexity --coverage coverage/coverage-final.json --quiet && fallow dupes --fail-on-issues --quiet && fallow security --fail-on-issues --quiet",
+    "format": "prettier --write . --log-level warn",
+    "test": "vitest run --reporter=verbose --no-watch",
+    "test:coverage": "vitest run --coverage --no-watch --reporter=dot && bun scripts/coverage-gate.mjs",
+    "report": "bun node_modules/tyto-code-health/bin/tyto-code-health.mjs",
+    "report:branch": "bun run report --base origin/main"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.0.0",
+    "@testing-library/react": "^16.0.0",
+    "@types/bun": "^1.5.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "^10.17.0",
+    "fallow": "3.57.0",
+    "fallow-type-aware": "3.57.0",
+    "happy-dom": "21.0.4",
+    "prettier": "^3.10.0",
+    "typescript": "^6.0.0",
+    "typescript-eslint": "8.74.0",
+    "tyto-code-health": "github:iparips/tyto-code-health-js#0.2.1",
+    "vitest": "4.1.12"
+  }
+}
