@@ -75,13 +75,13 @@ describe('AlbumView', () => {
     render(<AlbumView api={fake.api} album={album} />)
     await screen.findByAltText('a.jpg')
 
-    fireEvent.click(screen.getByText('Show unpicked (R)'))
+    fireEvent.click(screen.getByText('Unpicked (R)'))
     fireEvent.keyDown(document.body, { key: 'Enter' })
     expect(screen.getByText('1 of 1')).toBeTruthy()
 
     fireEvent.keyDown(document.body, { key: 'Escape' })
     expect(screen.queryByAltText('a.jpg')).toBeNull()
-    fireEvent.click(screen.getByText('Show all (R)'))
+    fireEvent.click(screen.getByText('All'))
     expect(screen.getByAltText('a.jpg')).toBeTruthy()
   })
 
@@ -168,6 +168,20 @@ describe('AlbumView', () => {
     fireEvent.keyDown(document.body, { key: 'Enter' })
     expect(document.querySelectorAll('.tile')).toHaveLength(2)
     expect(screen.queryByText(link)).toBeNull()
+  })
+
+  it('shows the message in the console in the grid, and above an open photo', async () => {
+    fake.setMark.mockRejectedValue(new Error('Immich said no'))
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+
+    fireEvent.keyDown(document.body, { key: 'p' })
+    expect((await screen.findByRole('alert')).closest('.console')).toBeTruthy()
+
+    fireEvent.doubleClick(screen.getByAltText('a.jpg'))
+    expect(
+      screen.getByRole('alert').nextElementSibling?.contains(screen.getByText('1 of 2')),
+    ).toBeTruthy()
   })
 
   it("shows the session's message", async () => {

@@ -123,9 +123,6 @@ a {
 }
 
 .toolbar {
-  position: sticky;
-  z-index: 1;
-  top: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -138,9 +135,85 @@ a {
   padding: 6px 0;
 }
 
-.toolbar input {
-  width: 70px;
-  margin-left: 6px;
+/* The console starts beside the header, so that it is never taller than what the window shows. */
+.album:has(.grid-layout) {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) 250px;
+}
+
+.grid-layout {
+  display: contents;
+}
+
+.console {
+  position: sticky;
+  top: 0;
+  display: flex;
+  grid-area: 1 / 2 / span 2;
+  flex-direction: column;
+  align-self: start;
+  gap: 8px;
+  height: 100vh;
+  border-left: 1px solid #454c55;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.console > * {
+  flex: none;
+}
+
+.console p {
+  margin: 0;
+}
+
+.console button,
+.console select {
+  flex: 1 0 auto;
+}
+
+.console .control-section {
+  margin-top: 8px;
+}
+
+.console .control-section[data-kind='Act'] {
+  border-top: 1px solid #454c55;
+  border-left: 0;
+  padding: 12px 0 0;
+}
+
+.console .control-section[data-kind='Plan'] button,
+.console .control-section[data-kind='Act'] button {
+  flex-basis: 100%;
+}
+
+.open-buttons,
+.mark-filter,
+.auto-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mark-filter,
+.auto-group {
+  flex-basis: 100%;
+}
+
+.mark-filter button {
+  padding-inline: 6px;
+}
+
+.auto-group input {
+  width: 60px;
+}
+
+/* At the foot of the window, however far the console is scrolled. */
+.console [role='alert'] {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
 }
 
 .grid {

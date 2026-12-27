@@ -3,13 +3,8 @@ import type { CullSession } from '../../session/cull-session'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
 import type { GridOpener } from './grid-opener'
-
-interface PhotoSelection {
-  selectedIds: ReadonlySet<string>
-  toggle(photoId: string): void
-  selectTo(photoId: string): void
-  clear(): void
-}
+import { SelectionActions } from './selection-actions'
+import type { PhotoSelection } from './use-photo-selection'
 
 interface Arranging {
   gapText: string
@@ -20,23 +15,22 @@ interface Arranging {
 
 /** What each key, button and click in the album grid does. */
 export class GridActions {
+  readonly selected: SelectionActions
+
   constructor(
     private readonly session: CullSession,
     private readonly selection: PhotoSelection,
     private readonly opener: GridOpener,
     private readonly arranging: Arranging,
-  ) {}
+  ) {
+    this.selected = new SelectionActions(session, selection)
+  }
 
   groupByTime(): void {
     const gapSeconds = Number(this.arranging.gapText)
     this.session.update((state) =>
       state.groupByTime(gapSeconds > 0 ? gapSeconds : DEFAULT_GAP_SECONDS, this.arranging.year),
     )
-  }
-
-  groupSelected(): void {
-    this.session.update((state) => state.groupByHand([...this.selection.selectedIds]))
-    this.selection.clear()
   }
 
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
@@ -61,8 +55,8 @@ export class GridActions {
         Enter: () => this.opener.openWithEnter(),
       }),
       ...(focusedId === null ? [] : [select(focusedId)]),
-      new Shortcut('Group the selected', { g: () => this.groupSelected() }),
-      new Shortcut('Group by time', { a: () => this.groupByTime() }),
+      new Shortcut('Group the selected', { g: () => this.selected.group() }),
+      new Shortcut('Auto group by time', { a: () => this.groupByTime() }),
       new Shortcut('Show only the unpicked, or all', {
         r: () => this.arranging.onToggleUnpicked(),
       }),

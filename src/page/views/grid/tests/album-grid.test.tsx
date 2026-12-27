@@ -5,6 +5,7 @@ import type { CullState } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { albumGridProps } from '../../../../testUtils/album-grid-props'
 import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 
@@ -17,22 +18,9 @@ const getUpdatedState = (session: CullSession): CullState =>
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
 
 const onCompare = vi.fn()
-const onToggleUnpicked = vi.fn()
 const onView = vi.fn()
 const renderGrid = (session: CullSession, fields: Partial<ComponentProps<typeof AlbumGrid>> = {}) =>
-  render(
-    <AlbumGrid
-      {...{ session, onCompare, onView, onToggleUnpicked }}
-      viewedId={null}
-      returnPlace={null}
-      onLeave={vi.fn()}
-      isUnpickedOnly={false}
-      year={null}
-      onYearChange={vi.fn()}
-      canDeleteUnpicked
-      {...fields}
-    />,
-  )
+  render(<AlbumGrid {...albumGridProps()} {...{ session, onCompare, onView }} {...fields} />)
 
 describe('AlbumGrid', () => {
   afterEach(() => {
@@ -177,7 +165,7 @@ describe('AlbumGrid', () => {
       const session = aCullSession({ state: aCullState({ photos }) })
       renderGrid(session)
 
-      fireEvent.change(screen.getByLabelText('Gap in seconds'), { target: { value: gap } })
+      fireEvent.change(screen.getByLabelText(/^Most seconds/), { target: { value: gap } })
       press('a')
 
       expect(getGroupedIds(getUpdatedState(session))).toEqual(expected)
@@ -187,7 +175,7 @@ describe('AlbumGrid', () => {
       const session = aCullSession()
       renderGrid(session)
 
-      fireEvent.click(screen.getByText('Group by time (A)'))
+      fireEvent.click(screen.getByText('Auto group (A)'))
 
       expect(getGroupedIds(getUpdatedState(session))).toEqual([['a', 'b', 'c']])
     })

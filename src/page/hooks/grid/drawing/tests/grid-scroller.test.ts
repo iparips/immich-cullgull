@@ -130,7 +130,7 @@ describe('GridScroller', () => {
     })
 
     describe('when the page is at the very top', () => {
-      it('does not scroll when the toolbar grows', () => {
+      it('does not scroll when the header grows', () => {
         scroller.settle(list, photoIds, '0')
         list.getBoundingClientRect = () => DOMRect.fromRect({ y: GRID_TOP + 41 })
 

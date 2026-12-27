@@ -1,4 +1,4 @@
-export { CullAlbum } from './cull-album'
+export { CullAlbum, type MarkFilter } from './cull-album'
 export { CullState } from './cull-state'
 export { GroupRest } from './group-rest'
 export { PhotoGroup } from './photo-group'

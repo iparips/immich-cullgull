@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest'
+import { GridArrangement } from '../grid-arrangement'
+
+describe('GridArrangement', () => {
+  const arrangement = new GridArrangement('picked', 2024)
+
+  it('changes the filter alone with setFilter', () => {
+    expect(arrangement.setFilter('all')).toEqual({ filter: 'all', year: 2024 })
+  })
+
+  it('changes the year alone with setYear', () => {
+    expect(arrangement.setYear(null)).toEqual({ filter: 'picked', year: null })
+  })
+
+  it.each([
+    ['all', 'unpicked'],
+    ['picked', 'unpicked'],
+    ['unpicked', 'all'],
+  ] as const)('goes from %s to %s with toggleUnpicked', (filter, expected) => {
+    expect(new GridArrangement(filter).toggleUnpicked().filter).toBe(expected)
+  })
+})
