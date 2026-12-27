@@ -13,6 +13,7 @@ export function aPageApi() {
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
     trash: vi.spyOn(api, 'trash'),
     trashCulled: vi.spyOn(api, 'trashCulled'),
+    restore: vi.spyOn(api, 'restore'),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

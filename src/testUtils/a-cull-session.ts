@@ -35,12 +35,14 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     isTrashing: false,
     fullSizePixelBudget: 400_000_000,
     message: null,
+    trashedIds: [],
     toggleMark: vi.fn(() => Promise.resolve()),
     update: vi.fn(),
     moveOn: vi.fn(() => Promise.resolve()),
     trashRestOfGroup: vi.fn(() => Promise.resolve()),
     trashSelection: vi.fn(() => Promise.resolve()),
     trashCulled: vi.fn(() => Promise.resolve()),
+    undoTrash: vi.fn(() => Promise.resolve()),
     ...fields,
   }
 }

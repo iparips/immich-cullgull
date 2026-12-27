@@ -11,4 +11,9 @@ export class AssetTrasher {
   async trash(photoIds: string[]): Promise<void> {
     await this.sender.sendJson('DELETE', '/api/assets', { ids: photoIds })
   }
+
+  /** Photos not in the trash are left as they are. */
+  async restore(photoIds: string[]): Promise<void> {
+    await this.sender.sendJson('POST', '/api/trash/restore/assets', { ids: photoIds })
+  }
 }

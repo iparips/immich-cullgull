@@ -30,6 +30,13 @@ export class PhotoTrasher {
     return this.buildOutcomeFromAlbum(albumId, photoIds, finishedIds, failure)
   }
 
+  /** Throws at the first batch Immich refuses. Restoring them all again is safe. */
+  async restore(photoIds: string[]): Promise<void> {
+    if (photoIds.length === 0) return
+    await this.assetTrasher.restore(photoIds.slice(0, TRASH_BATCH_SIZE))
+    return this.restore(photoIds.slice(TRASH_BATCH_SIZE))
+  }
+
   /** With its trash off, Immich would delete the photos for good that night. */
   private async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return

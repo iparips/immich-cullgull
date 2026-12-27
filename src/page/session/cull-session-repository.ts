@@ -10,6 +10,7 @@ const NOTHING_READ_YET: SessionContents = {
   isTrashing: false,
   fullSizePixelBudget: 0,
   message: null,
+  trashedIds: [],
 }
 
 /** Holds the open album's session, and passes on a new copy of it after every change. */

@@ -7,10 +7,12 @@ export interface SessionContents {
   otherAlbumNames: OtherAlbumNames | null
   hasUnsavedMarks: boolean
   isTrashOn: boolean
-  /** While true, every change is ignored. */
+  /** True while photos move to or from the trash. Every change is ignored meanwhile. */
   isTrashing: boolean
   fullSizePixelBudget: number
   message: string | null
+  /** What the last delete moved, until it is undone. */
+  trashedIds: readonly string[]
 }
 
 /** One open album and every change the page can make to it. */
@@ -22,4 +24,6 @@ export interface CullSession extends SessionContents {
   trashRestOfGroup(): Promise<void>
   trashSelection(photoIds: string[]): Promise<void>
   trashCulled(): Promise<void>
+  /** Restores what the last delete moved. */
+  undoTrash(): Promise<void>
 }

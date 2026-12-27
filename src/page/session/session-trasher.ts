@@ -39,6 +39,22 @@ export class SessionTrasher {
     if (outcome) await this.showOutcome(outcome)
   }
 
+  /** Waits for unsaved marks, which reading the album again would lose. */
+  async undoTrash(): Promise<void> {
+    const { trashedIds, isTrashing, hasUnsavedMarks } = this.sessionRepository.get()
+    if (isTrashing || hasUnsavedMarks || trashedIds.length === 0) return
+    this.sessionRepository.change({ isTrashing: true, message: null })
+    try {
+      await this.api.restore(trashedIds)
+      const message = TrashReport.describeRestore(trashedIds.length)
+      this.sessionRepository.change({ trashedIds: [], message })
+    } catch (error) {
+      const message = `The photos could not all be restored. ${(error as Error).message}`
+      this.sessionRepository.change({ message })
+    }
+    await this.reloadAlbum()
+  }
+
   private trashRest(request: TrashRequest): Promise<TrashOutcome | null> {
     return this.trash(() => this.api.trash(this.albumId, request))
   }
@@ -64,6 +80,9 @@ export class SessionTrasher {
     this.sessionRepository.changeState((state) =>
       state.replaceAlbum(state.album.remove(outcome.movedIds)),
     )
+    if (outcome.movedIds.length > 0) {
+      this.sessionRepository.change({ trashedIds: outcome.movedIds })
+    }
     if (outcome.keptIds.length > 0) await this.reloadAlbum()
     this.sessionRepository.addToMessage(report)
   }

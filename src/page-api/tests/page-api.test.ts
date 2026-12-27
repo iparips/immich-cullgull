@@ -70,6 +70,15 @@ describe('PageApi', () => {
       expect(answer).toEqual(outcome)
     })
 
+    it('sends the IDs from restore', async () => {
+      await api.restore(['a'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/restore', {
+        method: 'POST',
+        body: '{"photoIds":["a"]}',
+      })
+    })
+
     it('sends the IDs from markLookedAt', async () => {
       await api.markLookedAt(['a', 'b'])
 

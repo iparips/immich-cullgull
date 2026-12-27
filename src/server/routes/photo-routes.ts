@@ -20,6 +20,7 @@ export class PhotoRoutes {
       path: /^\/api\/looked-at$/,
       answerFn: (request) => this.markLookedAt(request),
     },
+    { method: 'POST', path: /^\/api\/restore$/, answerFn: (request) => this.restore(request) },
     {
       method: 'GET',
       path: /^\/api\/photos\/([^/]+)\/(thumbnail|preview|full-size)$/,
@@ -41,6 +42,12 @@ export class PhotoRoutes {
   private async markLookedAt(request: Request): Promise<Response> {
     const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
     await this.services.lookedAtRepository.add(RequestIds.checkAll(photoIds))
+    return new Response(null, { status: 204 })
+  }
+
+  private async restore(request: Request): Promise<Response> {
+    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
+    await this.services.photoTrasher.restore(RequestIds.checkAll(photoIds))
     return new Response(null, { status: 204 })
   }
 

@@ -13,7 +13,7 @@ export class DeleteBlocker {
     { photoCount, keeperCount }: PlannedDelete,
   ): string | null {
     const reasons: [boolean, string][] = [
-      [session.isTrashing, 'Moving photos to the trash'],
+      [session.isTrashing, 'Moving photos to or from the trash'],
       [!session.isTrashOn, "Immich's trash is off"],
       [keeperCount === 0, 'Pick a photo to keep first'],
       [photoCount === 0, 'Nothing to delete'],

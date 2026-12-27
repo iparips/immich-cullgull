@@ -8,7 +8,13 @@ import { SessionTrasher } from './session-trasher'
 
 type SessionChanges = Pick<
   CullSession,
-  'toggleMark' | 'update' | 'moveOn' | 'trashRestOfGroup' | 'trashSelection' | 'trashCulled'
+  | 'toggleMark'
+  | 'update'
+  | 'moveOn'
+  | 'trashRestOfGroup'
+  | 'trashSelection'
+  | 'trashCulled'
+  | 'undoTrash'
 >
 
 export class CullSessionFactory {
@@ -39,6 +45,7 @@ export class CullSessionFactory {
       trashRestOfGroup: () => trasher.trashRestOfGroup(),
       trashSelection: (photoIds) => trasher.trashSelection(photoIds),
       trashCulled: () => trasher.trashCulled(),
+      undoTrash: () => trasher.undoTrash(),
       update: (changeFn) => {
         if (!sessionRepository.get().isTrashing) sessionRepository.changeState(changeFn)
       },

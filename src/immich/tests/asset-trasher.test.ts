@@ -24,4 +24,15 @@ describe('AssetTrasher', () => {
       ['DELETE', '/api/assets', { ids: ['photo-1', 'photo-2'] }],
     ])
   })
+
+  it('names the photos to restore, since Immich would otherwise restore its whole trash', async () => {
+    const { sender, sendJson } = aFakeSender()
+    sendJson.mockResolvedValue({ count: 1 })
+
+    await new AssetTrasher(sender).restore(['photo-1'])
+
+    expect(sendJson.mock.calls).toEqual([
+      ['POST', '/api/trash/restore/assets', { ids: ['photo-1'] }],
+    ])
+  })
 })

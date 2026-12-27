@@ -172,7 +172,7 @@ describe('CompareView', () => {
       ['Saving picks and culls', ['a'], { hasUnsavedMarks: true }],
       ['Checking other albums', ['a'], { otherAlbumNames: null }],
       ["Immich's trash is off", ['a'], { isTrashOn: false }],
-      ['Moving photos to the trash', ['a'], { isTrashing: true }],
+      ['Moving photos to or from the trash', ['a'], { isTrashing: true }],
     ])('is disabled, even from Shift+D, saying "%s"', (reason, pickedIds, fields) => {
       const session = renderGroup(nine, pickedIds, fields)
 

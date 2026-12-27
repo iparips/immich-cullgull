@@ -48,13 +48,15 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const albumReader = new AlbumReader(sender, searcher)
   const markRepository = buildMarkRepository(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
+  const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
   return new ApiRoutes({
     albumReader,
     markRepository,
     assetTrasher,
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
-    restTrasher: new RestTrasher(new PhotoTrasher(assetTrasher, albumReader), markRepository),
+    photoTrasher,
+    restTrasher: new RestTrasher(photoTrasher, markRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
 }

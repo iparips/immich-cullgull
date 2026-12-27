@@ -40,6 +40,10 @@ export class PageApi {
     return this.postJson(`/api/albums/${albumId}/trash-culled`, { photoIds })
   }
 
+  async restore(photoIds: readonly string[]): Promise<void> {
+    await this.send('/api/restore', { method: 'POST', body: JSON.stringify({ photoIds }) })
+  }
+
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {
     const response = await this.send(PageApi.getImageUrl(photo, 'full-size'), { signal })
     return response.blob()

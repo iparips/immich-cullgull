@@ -14,6 +14,7 @@ const OTHER = '33333333-3333-4333-8333-333333333333'
 describe('ApiRoutes', () => {
   let immich: ReturnType<typeof aFakeImmich>
   let lookedAtRepository: PhotoIdRepository
+  let photoTrasher: PhotoTrasher
   let restTrasher: RestTrasher
   let routes: ApiRoutes
 
@@ -27,13 +28,18 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    restTrasher = new RestTrasher(
-      new PhotoTrasher(immich.assetTrasher, immich.albumReader),
-      immich.markRepository,
-    )
+    photoTrasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
+    vi.spyOn(photoTrasher, 'restore').mockResolvedValue()
+    restTrasher = new RestTrasher(photoTrasher, immich.markRepository)
     vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
     vi.spyOn(restTrasher, 'trashCulled')
-    routes = new ApiRoutes({ ...immich, lookedAtRepository, restTrasher, fullSizePixelBudget: 9 })
+    routes = new ApiRoutes({
+      ...immich,
+      lookedAtRepository,
+      photoTrasher,
+      restTrasher,
+      fullSizePixelBudget: 9,
+    })
   })
 
   describe('albums', () => {
@@ -101,6 +107,13 @@ describe('ApiRoutes', () => {
     })
   })
 
+  it('restores the photos given', async () => {
+    const response = await send('POST', '/api/restore', { photoIds: [PHOTO] })
+
+    expect(photoTrasher.restore).toHaveBeenCalledWith([PHOTO])
+    expect(response?.status).toBe(204)
+  })
+
   it('returns the outcome of trashing the culled', async () => {
     const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
     vi.mocked(restTrasher.trashCulled).mockResolvedValue(outcome)
@@ -145,6 +158,7 @@ describe('ApiRoutes', () => {
       ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO], keeperIds: [7] }],
       ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO] }],
       ['POST', '/api/looked-at', undefined],
+      ['POST', '/api/restore', { photoIds: [7] }],
     ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
       const response = await send(method, path, body)
 
@@ -152,6 +166,7 @@ describe('ApiRoutes', () => {
       expect(immich.readPhotos).not.toHaveBeenCalled()
       expect(immich.setMark).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
+      expect(photoTrasher.restore).not.toHaveBeenCalled()
       expect(restTrasher.trash).not.toHaveBeenCalled()
       expect(restTrasher.trashCulled).not.toHaveBeenCalled()
     })

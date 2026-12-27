@@ -15,6 +15,10 @@ export class TrashReport {
     return `${moved} ${countPhotos(keptIds.length)} still in the album: ${names}.${cause}`
   }
 
+  static describeRestore(photoCount: number): string {
+    return `${countPhotos(photoCount)} restored from Immich's trash.`
+  }
+
   private static listNames(ids: Set<string>, photos: readonly Photo[]): string {
     const names = photos.filter(({ id }) => ids.has(id)).map(({ fileName }) => fileName)
     const unlisted = names.length - MOST_NAMES

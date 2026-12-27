@@ -1,6 +1,7 @@
 import type { CullState } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import { TrashCulledButton } from './trash-culled-button'
+import { TrashUnpickedButton } from './trash-unpicked-button'
 
 interface GridToolbarProps {
   session: CullSession
@@ -48,6 +49,7 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onReview} disabled={pickedIds.size === 0}>
         Review the unpicked (R)
       </button>
+      <TrashUnpickedButton session={props.session} />
       <TrashCulledButton session={props.session} />
       {pickedIds.size === 0 && <span className="blocker">Pick a photo to keep first</span>}
     </div>
