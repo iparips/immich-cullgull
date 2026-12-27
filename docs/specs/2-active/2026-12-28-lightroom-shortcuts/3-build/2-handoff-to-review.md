@@ -10,3 +10,5 @@ updated: 2026-12-28
 No departures. The assumption in 2-design/3-decisions.md now holds measured times, drawing included.
 
 No findings cleared.
+
+Commit c7737da is not part of this spec. It fixes a bug in the album grid's scrolling, found while timing X, in src/page/hooks/grid/drawing. The gate passed on it too.
