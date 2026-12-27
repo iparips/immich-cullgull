@@ -2,6 +2,7 @@ import type { FullSizeLoader } from '../../../compare'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { useCanvasLayers } from '../../hooks/use-canvas-layers'
+import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { MarkButtons } from '../mark-buttons'
 import { OtherAlbums } from '../other-albums'
@@ -49,6 +50,7 @@ export function PhotoTile(props: PhotoTileProps) {
         <ArchiveButton isArchived={props.isArchived} />
         <FavouriteStar photo={photo} />
         <span title={photo.fileName}>{photo.fileName}</span>
+        <CopyNameButton fileName={photo.fileName} />
         {label && (
           <span className="status" title={status === 'reduced' ? REDUCED_HINT : label}>
             {label}

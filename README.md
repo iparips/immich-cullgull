@@ -15,6 +15,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Archives a photo you want to keep, but not see in Immich's timeline.
 - Opens the photos in your timeline that are in no album, to cull them the same way.
 - Filters the list of albums by name, and sorts it by age, name or number of photos.
+- Copies a photo's file name, from the symbol beside it, to search for in Immich.
 - Shows one year of an album at a time, oldest or newest first.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album, with an undo.
 - Names the other albums each photo is in before you delete it.

@@ -2,6 +2,7 @@ import { memo } from 'react'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view'
+import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { GroupColour } from '../group-colour'
 import { MarkButtons } from '../mark-buttons'
@@ -51,7 +52,9 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         {photo.isVideo && <span>Video</span>}
         {props.isArchived && <span className="archived">Archived</span>}
       </div>
-      <p className="file-name">{photo.fileName}</p>
+      <p className="file-name">
+        {photo.fileName} <CopyNameButton fileName={photo.fileName} />
+      </p>
       <OtherAlbums names={props.otherNames} />
     </li>
   )

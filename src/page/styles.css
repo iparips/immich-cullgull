@@ -248,6 +248,10 @@ a {
   overflow-wrap: anywhere;
 }
 
+.file-name .copy-name {
+  padding: 0 5px;
+}
+
 .other-albums {
   color: var(--warning);
 }
