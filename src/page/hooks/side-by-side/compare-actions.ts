@@ -1,6 +1,7 @@
 import { GroupRest } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
-import { MoveBlocker } from '../../session/moves/move-blocker'
+import type { MoveAction } from '../move-actions/move-action'
+import { MoveActionFactory } from '../move-actions/move-action-factory'
 import type { Shortcuts } from '../use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../zoom-shortcuts'
@@ -9,6 +10,8 @@ import type { Comparison } from './comparison'
 /** What each key and button in the side-by-side view does. */
 export class CompareActions {
   readonly rest: GroupRest
+  /** The unpicked, the culled, then the marked. */
+  readonly moveActions: readonly MoveAction[]
 
   constructor(
     private readonly session: CullSession,
@@ -17,19 +20,7 @@ export class CompareActions {
     private readonly onClose: () => void,
   ) {
     this.rest = GroupRest.build(comparison.photoIds, session.state.album)
-  }
-
-  findFinishBlocker(): string | null {
-    const { trashIds, archiveIds } = this.rest.buildMarksRequest()
-    return MoveBlocker.findReason(this.session, {
-      trashCount: trashIds.length,
-      archiveCount: archiveIds.length,
-      ownReason: this.rest.hasMarks() ? null : 'Pick, cull or archive a photo first',
-    })
-  }
-
-  finish(): void {
-    if (this.findFinishBlocker() === null) this.comparison.finish()
+    this.moveActions = CompareActions.buildMoveActions(session, comparison)
   }
 
   togglePick(photoId: string): void {
@@ -69,7 +60,7 @@ export class CompareActions {
       ...ZoomShortcuts.build(this.controls),
       ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
       'Shift+X': () => this.bringBackCulled(),
-      'Shift+D': () => this.finish(),
+      'Shift+D': () => this.moveActions[0].run(),
       n: () => this.moveOn(),
       Escape: () => this.close(),
     }
@@ -82,5 +73,15 @@ export class CompareActions {
       'Shift+A': () => this.toggleArchive(photoId),
       u: () => this.takeOut(photoId),
     }
+  }
+
+  private static buildMoveActions(session: CullSession, comparison: Comparison): MoveAction[] {
+    const factory = new MoveActionFactory(session)
+    const { photoIds } = comparison
+    return [
+      factory.buildTrashUnpicked(photoIds, () => comparison.trashUnpicked(), ' (Shift+D)'),
+      factory.buildTrashCulled(photoIds),
+      factory.buildArchiveMarked(photoIds),
+    ]
   }
 }

@@ -17,7 +17,7 @@ export class GroupMover {
       await this.api.markLookedAt(group.photoIds)
     } catch (error) {
       const message = 'That group will be offered again, since it was not saved as looked at.'
-      this.sessionRepository.change({ message: `${message} ${(error as Error).message}` })
+      this.sessionRepository.addToMessage(`${message} ${(error as Error).message}`)
     }
   }
 }

@@ -16,33 +16,31 @@ export class SessionPhotoMover {
     private readonly albumReloader: AlbumReloader,
   ) {}
 
-  async finishGroup(): Promise<void> {
-    const { state } = this.sessionRepository.get()
-    const group = state.getCurrentGroup()
-    if (!group) return
-    const outcome = await this.sendMarksOf(group.photoIds)
-    if (outcome?.keptIds.length === 0) await this.groupMover.moveOn()
+  async trashGroupUnpicked(): Promise<void> {
+    const group = this.sessionRepository.get().state.getCurrentGroup()
+    const outcome = group && (await this.sendTrashOf(group.photoIds))
+    if (!outcome) return
+    // Its request is waited for last, so that the group and its deleted photos go in one render.
+    const movingOn = outcome.keptIds.length === 0 ? this.groupMover.moveOn() : null
+    await this.showOutcome(outcome)
+    await movingOn
+  }
+
+  async trashUnpicked(photoIds: readonly string[]): Promise<boolean> {
+    const outcome = await this.sendTrashOf(photoIds)
     if (outcome) await this.showOutcome(outcome)
+    return outcome?.keptIds.length === 0
   }
 
-  async finishPhotos(photoIds: readonly string[]): Promise<void> {
-    const outcome = await this.sendMarksOf(photoIds)
-    if (outcome) await this.showOutcome(outcome)
-  }
-
-  async trashUnpicked(photoIds: readonly string[]): Promise<void> {
-    const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
-    if (!rest.canBeTrashed()) return
-    await this.sendAndShow({ ...rest.buildMarksRequest(), archiveIds: [] })
-  }
-
-  async trashCulled(): Promise<void> {
-    const trashIds = [...this.sessionRepository.get().state.album.culledIds]
+  async trashCulled(photoIds: readonly string[]): Promise<void> {
+    const { culledIds } = this.sessionRepository.get().state.album
+    const trashIds = photoIds.filter((id) => culledIds.has(id))
     await this.sendAndShow({ trashIds, archiveIds: [], keeperIds: [] })
   }
 
-  async archiveMarked(): Promise<void> {
-    const archiveIds = [...this.sessionRepository.get().state.album.toArchiveIds]
+  async archiveMarked(photoIds: readonly string[]): Promise<void> {
+    const { toArchiveIds } = this.sessionRepository.get().state.album
+    const archiveIds = photoIds.filter((id) => toArchiveIds.has(id))
     await this.sendAndShow({ trashIds: [], archiveIds, keeperIds: [] })
   }
 
@@ -51,9 +49,10 @@ export class SessionPhotoMover {
     if (outcome) await this.showOutcome(outcome)
   }
 
-  private sendMarksOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
+  /** Null when nothing may be trashed, or as from MoveSender.applyMarks. */
+  private async sendTrashOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
     const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
-    return this.moveSender.applyMarks(rest.buildMarksRequest())
+    return rest.canBeTrashed() ? this.moveSender.applyMarks(rest.buildTrashRequest()) : null
   }
 
   private async sendAndShow(request: MarksRequest): Promise<void> {

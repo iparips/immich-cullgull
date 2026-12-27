@@ -15,8 +15,8 @@ export class SelectionComparison implements Comparison {
     this.onChange(this.photoIds.filter((id) => id !== photoId))
   }
 
-  finish(): void {
-    void this.session.finishPhotos(this.photoIds)
+  trashUnpicked(): void {
+    void this.session.trashUnpicked(this.photoIds)
   }
 
   moveOn(): void {}

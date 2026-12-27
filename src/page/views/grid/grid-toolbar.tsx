@@ -1,9 +1,8 @@
 import type { CullState } from '../../../culling'
-import { ArchiveMarkedButton } from './archive-marked-button'
-import { ArchiveSelectedButton } from './archive-selected-button'
+import { MoveActionFactory } from '../../hooks/move-actions/move-action-factory'
+import type { MoveAction } from '../../hooks/move-actions/move-action'
+import { ActSection } from '../sections/act-section'
 import { ListControls, type ListControlsProps } from './list-controls'
-import { TrashCulledButton } from './trash-culled-button'
-import { TrashUnpickedButton } from './trash-unpicked-button'
 
 interface GridToolbarProps extends ListControlsProps {
   canDeleteUnpicked: boolean
@@ -23,6 +22,23 @@ function describeGroups({ groups, currentIndex }: CullState): string {
   if (currentIndex === null) return groups.length === 1 ? '1 group' : `${groups.length} groups`
   const photoCount = groups[currentIndex].photoIds.length
   return `Group ${currentIndex + 1} of ${groups.length} selected, ${photoCount} photos`
+}
+
+function buildMoveActions(props: GridToolbarProps): MoveAction[] {
+  const { session, year, selectedIds, canDeleteUnpicked } = props
+  const { album } = session.state
+  const albumIds = album.photos.map(({ id }) => id)
+  const yearIds = album.getPhotosOf(year).map(({ id }) => id)
+  const factory = new MoveActionFactory(session)
+  const actions = [
+    factory.buildTrashCulled(albumIds),
+    factory.buildArchiveSelected([...selectedIds]),
+    factory.buildArchiveMarked(albumIds),
+  ]
+  if (!canDeleteUnpicked) return actions
+  const labelEnd = year === null ? '' : ` of ${year}`
+  const trashFn = () => void session.trashUnpicked(yearIds)
+  return [...actions, factory.buildTrashUnpicked(yearIds, trashFn, labelEnd)]
 }
 
 export function GridToolbar(props: GridToolbarProps) {
@@ -66,10 +82,7 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onToggleUnpicked}>
         {props.isUnpickedOnly ? 'Show all' : 'Show unpicked'} (R)
       </button>
-      {props.canDeleteUnpicked && <TrashUnpickedButton session={props.session} year={props.year} />}
-      <TrashCulledButton session={props.session} />
-      <ArchiveMarkedButton session={props.session} />
-      <ArchiveSelectedButton session={props.session} selectedIds={props.selectedIds} />
+      <ActSection actions={buildMoveActions(props)} />
     </div>
   )
 }

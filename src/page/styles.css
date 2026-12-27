@@ -286,9 +286,35 @@ a {
   min-height: 0;
 }
 
-.toolbar .delete:not(:disabled) {
+.control-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-section h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Planning comes first, so a line shows that acting is the next step. */
+.control-section[data-kind='Act'] {
+  border-left: 1px solid #454c55;
+  padding-left: 12px;
+}
+
+.control-section[data-kind='Act'] button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #16181b;
+}
+
+.control-section[data-kind='Act'] .delete {
   border-color: var(--warning);
-  color: var(--warning);
+  background: var(--warning);
 }
 
 .blocker {

@@ -1,0 +1,61 @@
+import { GroupRest } from '../../../culling'
+import type { CullSession } from '../../session/cull-session'
+import { MoveBlocker } from '../../session/moves/move-blocker'
+import { MoveAction } from './move-action'
+
+/** Leaves the count out when it is zero. */
+const describe = (verb: string, count: number, noun: string) =>
+  [verb, 'the', ...(count > 0 ? [count] : []), noun].join(' ')
+
+export class MoveActionFactory {
+  constructor(private readonly session: CullSession) {}
+
+  /** The end of the label is such as ' of 2024' or ' (Shift+D)'. */
+  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd = ''): MoveAction {
+    const rest = GroupRest.build(photoIds, this.session.state.album)
+    const count = rest.photoIds.length
+    const label = `${describe('Delete', count, 'unpicked')}${labelEnd}`
+    const ownReason = rest.keeperIds.length === 0 ? 'Pick a photo to keep first' : null
+    return this.buildTrash({ label, count }, trashFn, ownReason)
+  }
+
+  buildTrashCulled(photoIds: readonly string[]): MoveAction {
+    const { culledIds } = this.session.state.album
+    const count = photoIds.filter((id) => culledIds.has(id)).length
+    const label = describe('Delete', count, 'culled')
+    return this.buildTrash({ label, count }, () => void this.session.trashCulled(photoIds))
+  }
+
+  buildArchiveMarked(photoIds: readonly string[]): MoveAction {
+    const { toArchiveIds } = this.session.state.album
+    const count = photoIds.filter((id) => toArchiveIds.has(id)).length
+    const label = describe('Archive', count, 'marked')
+    return this.buildArchive({ label, count }, () => void this.session.archiveMarked(photoIds))
+  }
+
+  /** Whatever their marks. */
+  buildArchiveSelected(photoIds: readonly string[]): MoveAction {
+    const count = photoIds.length
+    const label = describe('Archive', count, 'selected')
+    return this.buildArchive({ label, count }, () => void this.session.archivePhotos(photoIds))
+  }
+
+  private buildTrash(
+    { label, count }: { label: string; count: number },
+    moveFn: () => void,
+    ownReason: string | null = null,
+  ): MoveAction {
+    const planned = { trashCount: count, archiveCount: 0, ownReason }
+    const blocker = MoveBlocker.findReason(this.session, planned)
+    return new MoveAction({ label, count, isDelete: true }, blocker, moveFn)
+  }
+
+  private buildArchive(
+    { label, count }: { label: string; count: number },
+    moveFn: () => void,
+  ): MoveAction {
+    const planned = { trashCount: 0, archiveCount: count, ownReason: null }
+    const blocker = MoveBlocker.findReason(this.session, planned)
+    return new MoveAction({ label, count, isDelete: false }, blocker, moveFn)
+  }
+}

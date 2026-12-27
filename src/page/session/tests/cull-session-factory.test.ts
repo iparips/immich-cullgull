@@ -50,7 +50,7 @@ describe('CullSessionFactory', () => {
     it('sends the culled photos and drops them from the album', async () => {
       await openAlbum(['a'])
 
-      await session.trashCulled()
+      await session.trashCulled(['a', 'b'])
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['a'],
@@ -64,7 +64,7 @@ describe('CullSessionFactory', () => {
     it('sends nothing when no photo is culled', async () => {
       await openAlbum([])
 
-      await session.trashCulled()
+      await session.trashCulled(['a', 'b'])
 
       expect(fake.applyMarks).not.toHaveBeenCalled()
     })
@@ -74,7 +74,7 @@ describe('CullSessionFactory', () => {
     beforeEach(async () => {
       fake.undo.mockResolvedValue()
       await openAlbum(['a'])
-      await session.trashCulled()
+      await session.trashCulled(['a', 'b'])
     })
 
     it('restores what the last delete moved, and shows it again', async () => {
@@ -91,27 +91,25 @@ describe('CullSessionFactory', () => {
       expect(session.message).toBe("1 photo restored from Immich's trash.")
     })
 
-    it('sends both lists, and says how many of each came back, after an archive and a delete', async () => {
+    it('sends a photo archived for its mark as archived and as marked, and says it came back', async () => {
       fake.applyMarks.mockResolvedValue({
-        trashedIds: ['a'],
+        trashedIds: [],
         archivedIds: ['b'],
         keptIds: [],
         failure: null,
       })
-      await openAlbum(['a'], 'album-1', ['b'])
-      await session.finishPhotos(['a', 'b'])
+      await openAlbum([], 'album-1', ['b'])
+      await session.archiveMarked(['a', 'b'])
 
       await session.undo()
 
       expect(fake.undo).toHaveBeenCalledWith({
-        trashedIds: ['a'],
+        trashedIds: [],
         archivedIds: ['b'],
         culledIds: [],
         toArchiveIds: ['b'],
       })
-      expect(session.message).toBe(
-        "1 photo restored from Immich's trash. 1 photo taken out of the archive.",
-      )
+      expect(session.message).toBe('1 photo taken out of the archive.')
     })
 
     it('sends the culled archived from the grid as archived and as culled', async () => {
@@ -165,7 +163,7 @@ describe('CullSessionFactory', () => {
 
     it('keeps the last undo when a later delete moves nothing', async () => {
       await openAlbum(['a', 'b'])
-      await session.trashCulled()
+      await session.trashCulled(['a', 'b'])
       fake.applyMarks.mockResolvedValue({
         trashedIds: [],
         archivedIds: [],
@@ -173,7 +171,7 @@ describe('CullSessionFactory', () => {
         failure: null,
       })
 
-      await session.trashCulled()
+      await session.trashCulled(['a', 'b'])
 
       expect(session.lastMove).toEqual({
         trashedIds: ['a'],

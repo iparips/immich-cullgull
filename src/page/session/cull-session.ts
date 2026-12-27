@@ -23,15 +23,17 @@ export interface CullSession extends SessionContents {
   toggleMark(photoId: string, mark: ToggledMark): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
-  /** Archives and trashes what the marks in the current group say, then moves on. */
-  finishGroup(): Promise<void>
-  /** The same for photos compared without a group. */
-  finishPhotos(photoIds: readonly string[]): Promise<void>
-  /** Trashes those of these photos neither picked nor marked to archive. */
-  trashUnpicked(photoIds: readonly string[]): Promise<void>
-  trashCulled(): Promise<void>
-  /** Archives every photo marked for it, whatever the year. */
-  archiveMarked(): Promise<void>
+  /** Trashes all of the current group but its picks and the marked, then closes it if all moved. */
+  trashGroupUnpicked(): Promise<void>
+  /**
+   * Trashes those of these photos neither picked nor marked to archive. True when every photo
+   * asked for was moved.
+   */
+  trashUnpicked(photoIds: readonly string[]): Promise<boolean>
+  /** Trashes those of these photos that are culled. */
+  trashCulled(photoIds: readonly string[]): Promise<void>
+  /** Archives those of these photos marked for it. */
+  archiveMarked(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. */
   archivePhotos(photoIds: readonly string[]): Promise<void>
   /** Takes back what the last press moved, marks included. */
