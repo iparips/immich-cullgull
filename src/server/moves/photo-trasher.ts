@@ -20,12 +20,12 @@ export class PhotoTrasher {
   }
 
   /** Throws at the first batch Immich refuses. Restoring them all again is safe. */
-  restore(photoIds: string[]): Promise<void> {
+  restore(photoIds: readonly string[]): Promise<void> {
     return BatchMover.sendAll(photoIds, (batch) => this.assetTrasher.restore(batch))
   }
 
   /** With its trash off, Immich would delete the photos for good that night. */
-  private async refuseWhenTrashIsOff(): Promise<void> {
+  async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return
     throw new MoveRefusal("Nothing was moved: Immich's trash is turned off.")
   }

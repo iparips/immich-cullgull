@@ -105,4 +105,21 @@ describe('MarkRepository', () => {
       expect(unpickedFavourites.add).not.toHaveBeenCalled()
     })
   })
+
+  it('takes the cull and the mark to archive off from removeArchivedMarks, but no pick', async () => {
+    await marks.removeArchivedMarks(['a', 'b'])
+
+    expect(changes).toEqual(['remove cull', 'remove to-archive'])
+    expect(cullTag.untag).toHaveBeenCalledWith(['a', 'b'])
+    expect(toArchiveTag.untag).toHaveBeenCalledWith(['a', 'b'])
+  })
+
+  it.each([
+    ['culled', 'add cull'],
+    ['to-archive', 'add to-archive'],
+  ] as const)('adds only the tag of the mark %s from restoreMark', async (mark, change) => {
+    await marks.restoreMark(['a', 'b'], mark)
+
+    expect(changes).toEqual([change])
+  })
 })

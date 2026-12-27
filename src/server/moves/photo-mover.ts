@@ -3,6 +3,8 @@ import type { MoveOutcome } from '../../wire/models/move-outcome'
 import type { MarksRequest } from '../../wire/models/move-requests'
 import type { MarkRepository } from '../mark-repository'
 import { MoveRefusal } from './move-refusal'
+import { MovedPhotos } from './moved-photos'
+import type { PhotoArchiver } from './photo-archiver'
 import type { PhotoTrasher } from './photo-trasher'
 
 /** Reads the marks again before moving photos, since they can change after the page loaded. */
@@ -11,38 +13,52 @@ export class PhotoMover {
     private readonly photoTrasher: PhotoTrasher,
     private readonly markRepository: MarkRepository,
     private readonly archiveRepository: ArchiveRepository,
+    private readonly photoArchiver: PhotoArchiver,
   ) {}
 
-  /** Throws MoveRefusal, having moved nothing, when moving would not be safe. */
+  /**
+   * Throws MoveRefusal, having moved nothing, when moving would not be safe. Archives first, since
+   * that needs a permission the API key may lack, and trashes nothing when it fails.
+   */
   async applyMarks(albumId: string, request: MarksRequest): Promise<MoveOutcome> {
-    const trashIds =
-      request.keeperIds.length > 0
-        ? await this.findUnpicked(albumId, request)
-        : await this.findStillCulled(albumId, request.trashIds)
-    const { movedIds, failure } = await this.photoTrasher.trash(albumId, trashIds)
-    const moved = new Set(movedIds)
-    const keptIds = request.trashIds.filter((id) => !moved.has(id))
-    return { trashedIds: movedIds, archivedIds: [], keptIds, failure }
-  }
-
-  private async findUnpicked(
-    albumId: string,
-    { trashIds, keeperIds }: MarksRequest,
-  ): Promise<string[]> {
-    const [{ pickedIds, toArchiveIds }, archivedIds] = await Promise.all([
-      this.markRepository.readMarks(albumId),
-      this.archiveRepository.readArchivedIds(albumId),
-    ])
-    if (!keeperIds.some((id) => pickedIds.includes(id))) {
-      throw new MoveRefusal('Nothing was moved: none of the picks is still picked in Immich.')
+    const { trashIds, archiveIds } = await this.findMovable(albumId, request)
+    if (trashIds.length > 0) await this.photoTrasher.refuseWhenTrashIsOff()
+    const archived = await this.photoArchiver.archive(albumId, archiveIds)
+    const trashed =
+      archived.failure === null
+        ? await this.photoTrasher.trash(albumId, trashIds)
+        : new MovedPhotos([], archived.failure)
+    const movedIds = new Set([...archived.movedIds, ...trashed.movedIds])
+    return {
+      trashedIds: trashed.movedIds,
+      archivedIds: archived.movedIds,
+      keptIds: [...request.trashIds, ...request.archiveIds].filter((id) => !movedIds.has(id)),
+      failure: trashed.failure,
     }
-    const kept = new Set([...pickedIds, ...toArchiveIds, ...archivedIds])
-    return trashIds.filter((id) => !kept.has(id))
   }
 
-  /** Needs no keeper, since each photo was culled by name. */
-  private async findStillCulled(albumId: string, trashIds: string[]): Promise<string[]> {
-    const culledIds = new Set((await this.markRepository.readMarks(albumId)).culledIds)
-    return trashIds.filter((id) => culledIds.has(id))
+  /** The photos asked for on which the page and Immich still agree. */
+  private async findMovable(
+    albumId: string,
+    { trashIds, archiveIds, keeperIds }: MarksRequest,
+  ): Promise<Pick<MarksRequest, 'trashIds' | 'archiveIds'>> {
+    const hasKeepers = keeperIds.length > 0
+    const [{ pickedIds, culledIds, toArchiveIds }, archivedIds] = await Promise.all([
+      this.markRepository.readMarks(albumId),
+      hasKeepers ? this.archiveRepository.readArchivedIds(albumId) : [],
+    ])
+    if (hasKeepers) PhotoMover.refuseWhenNoneIsPicked(keeperIds, pickedIds)
+    const culled = new Set(culledIds)
+    const toArchive = new Set(toArchiveIds)
+    const spared = new Set([...pickedIds, ...toArchiveIds, ...archivedIds])
+    return {
+      trashIds: trashIds.filter((id) => (hasKeepers ? !spared.has(id) : culled.has(id))),
+      archiveIds: archiveIds.filter((id) => toArchive.has(id)),
+    }
+  }
+
+  private static refuseWhenNoneIsPicked(keeperIds: string[], pickedIds: string[]): void {
+    if (keeperIds.some((id) => pickedIds.includes(id))) return
+    throw new MoveRefusal('Nothing was moved: none of the picks is still picked in Immich.')
   }
 }

@@ -12,9 +12,11 @@ export function TrashUnpickedButton({ session, year }: TrashUnpickedButtonProps)
   const { album } = session.state
   const photoIds = album.getPhotosOf(year).map(({ id }) => id)
   const rest = GroupRest.build(photoIds, album)
+  const ownReason = rest.keeperIds.length === 0 ? 'Pick a photo to keep first' : null
   const blocker = MoveBlocker.findReason(session, {
-    photoCount: rest.photoIds.length,
-    keeperCount: rest.keeperIds.length,
+    trashCount: rest.photoIds.length,
+    archiveCount: 0,
+    ownReason,
   })
   return (
     <>
@@ -26,7 +28,7 @@ export function TrashUnpickedButton({ session, year }: TrashUnpickedButtonProps)
       >
         Delete the {rest.photoIds.length} unpicked{year !== null && ` of ${year}`}
       </button>
-      {rest.keeperIds.length === 0 && <span className="blocker">Pick a photo to keep first</span>}
+      {ownReason && <span className="blocker">{ownReason}</span>}
     </>
   )
 }

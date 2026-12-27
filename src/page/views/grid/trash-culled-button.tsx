@@ -3,9 +3,9 @@ import { MoveBlocker } from '../../session/moves/move-blocker'
 
 /** Shown once a photo is culled. */
 export function TrashCulledButton({ session }: { session: CullSession }) {
-  const photoCount = session.state.album.culledIds.size
-  if (photoCount === 0) return null
-  const blocker = MoveBlocker.findReason(session, { photoCount, keeperCount: null })
+  const trashCount = session.state.album.culledIds.size
+  if (trashCount === 0) return null
+  const blocker = MoveBlocker.findReason(session, { trashCount, archiveCount: 0, ownReason: null })
   return (
     <>
       <button
@@ -13,7 +13,7 @@ export function TrashCulledButton({ session }: { session: CullSession }) {
         disabled={blocker !== null}
         onClick={() => void session.trashCulled()}
       >
-        Delete the {photoCount} culled
+        Delete the {trashCount} culled
       </button>
       {blocker && <span className="blocker">{blocker}</span>}
     </>

@@ -1,6 +1,7 @@
 import type { CullState } from '../../culling'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
 import type { ToggledMark } from '../../wire/models/photo-mark'
+import type { LastMove } from './moves/last-move'
 
 export interface SessionContents {
   state: CullState
@@ -8,12 +9,12 @@ export interface SessionContents {
   otherAlbumNames: OtherAlbumNames | null
   hasUnsavedMarks: boolean
   isTrashOn: boolean
-  /** True while photos move to or from the trash. Every change is ignored meanwhile. */
+  /** True while photos move, or move back. Every change is ignored meanwhile. */
   isMoving: boolean
   fullSizePixelBudget: number
   message: string | null
-  /** What the last delete moved, until it is undone. */
-  trashedIds: readonly string[]
+  /** What the last press moved, until it is undone. */
+  lastMove: LastMove | null
 }
 
 /** One open album and every change the page can make to it. */
@@ -22,11 +23,13 @@ export interface CullSession extends SessionContents {
   toggleMark(photoId: string, mark: ToggledMark): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
-  /** Trashes the unpicked photos in the current group. */
+  /** Archives and trashes what the marks in the current group say, then moves on. */
   finishGroup(): Promise<void>
-  /** Trashes the unpicked among these photos. */
+  /** The same for photos compared without a group. */
+  finishPhotos(photoIds: readonly string[]): Promise<void>
+  /** Trashes those of these photos neither picked nor marked to archive. */
   trashUnpicked(photoIds: readonly string[]): Promise<void>
   trashCulled(): Promise<void>
-  /** Restores what the last delete moved. */
+  /** Takes back what the last press moved, marks included. */
   undo(): Promise<void>
 }

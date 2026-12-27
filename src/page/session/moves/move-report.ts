@@ -1,5 +1,6 @@
 import type { Photo } from '../../../wire/models/photo'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
+import type { LastMove } from './last-move'
 
 const MOST_NAMES = 10
 
@@ -7,19 +8,30 @@ const countPhotos = (count: number) => `${count} ${count === 1 ? 'photo' : 'phot
 
 /** Says what a move did, naming the photos it left in the album. */
 export class MoveReport {
-  static describe({ trashedIds, keptIds, failure }: MoveOutcome, photos: readonly Photo[]): string {
-    const moved =
-      trashedIds.length === 0
-        ? 'Nothing was moved.'
-        : `${countPhotos(trashedIds.length)} moved to Immich's trash.`
-    if (keptIds.length === 0) return moved
+  static describe(outcome: MoveOutcome, photos: readonly Photo[]): string {
+    const { trashedIds, archivedIds, keptIds, failure } = outcome
+    const moved = MoveReport.joinCounts([
+      [archivedIds.length, 'archived.'],
+      [trashedIds.length, "moved to Immich's trash."],
+    ])
     const names = MoveReport.listNames(new Set(keptIds), photos)
-    const cause = failure === null ? '' : ` ${failure}`
-    return `${moved} ${countPhotos(keptIds.length)} still in the album: ${names}.${cause}`
+    const kept = MoveReport.joinCounts([[keptIds.length, `still in the album: ${names}.`]])
+    return [moved || 'Nothing was moved.', kept, failure].filter(Boolean).join(' ')
   }
 
-  static describeRestore(photoCount: number): string {
-    return `${countPhotos(photoCount)} restored from Immich's trash.`
+  static describeUndo({ trashedIds, archivedIds }: LastMove): string {
+    return MoveReport.joinCounts([
+      [trashedIds.length, "restored from Immich's trash."],
+      [archivedIds.length, 'taken out of the archive.'],
+    ])
+  }
+
+  /** Leaves out a count of zero. */
+  private static joinCounts(counts: [number, string][]): string {
+    return counts
+      .filter(([count]) => count > 0)
+      .map(([count, text]) => `${countPhotos(count)} ${text}`)
+      .join(' ')
   }
 
   private static listNames(ids: Set<string>, photos: readonly Photo[]): string {

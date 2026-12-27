@@ -12,15 +12,15 @@ export class SessionUndoer {
 
   /** Waits for unsaved marks, which reading the album again would lose. */
   async undo(): Promise<void> {
-    const { trashedIds, isMoving, hasUnsavedMarks } = this.sessionRepository.get()
-    if (isMoving || hasUnsavedMarks || trashedIds.length === 0) return
+    const { lastMove, isMoving, hasUnsavedMarks } = this.sessionRepository.get()
+    if (isMoving || hasUnsavedMarks || lastMove === null) return
     this.sessionRepository.change({ isMoving: true, message: null })
     try {
-      await this.api.restore(trashedIds)
-      const message = MoveReport.describeRestore(trashedIds.length)
-      this.sessionRepository.change({ trashedIds: [], message })
+      await this.api.undo(lastMove)
+      const message = MoveReport.describeUndo(lastMove)
+      this.sessionRepository.change({ lastMove: null, message })
     } catch (error) {
-      const message = `The photos could not all be restored. ${(error as Error).message}`
+      const message = `The photos could not all be put back. ${(error as Error).message}`
       this.sessionRepository.change({ message })
     }
     await this.albumReloader.reload()

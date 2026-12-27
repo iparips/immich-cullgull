@@ -26,10 +26,21 @@ function buildServices() {
       ),
       new TagRepository(sender, searcher, 'to-be-archived'),
     ),
-    archiveRepository: new ArchiveRepository(searcher),
+    archiveRepository: new ArchiveRepository(sender, searcher),
     albumReader: new AlbumReader(sender, searcher),
     assetTrasher: new AssetTrasher(sender),
     imageReader: new ImageReader(sender),
+  }
+}
+
+function mockMarks(markRepository: MarkRepository) {
+  return {
+    readMarks: vi
+      .spyOn(markRepository, 'readMarks')
+      .mockResolvedValue({ pickedIds: [], culledIds: [], toArchiveIds: [] }),
+    setMark: vi.spyOn(markRepository, 'setMark').mockResolvedValue(),
+    removeArchivedMarks: vi.spyOn(markRepository, 'removeArchivedMarks').mockResolvedValue(),
+    restoreMark: vi.spyOn(markRepository, 'restoreMark').mockResolvedValue(),
   }
 }
 
@@ -42,13 +53,13 @@ export function aFakeImmich() {
     listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
     readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
     readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
-    readMarks: vi
-      .spyOn(markRepository, 'readMarks')
-      .mockResolvedValue({ pickedIds: [], culledIds: [], toArchiveIds: [] }),
-    setMark: vi.spyOn(markRepository, 'setMark').mockResolvedValue(),
+    ...mockMarks(markRepository),
     readArchivedIds: vi.spyOn(archiveRepository, 'readArchivedIds').mockResolvedValue([]),
+    archive: vi.spyOn(archiveRepository, 'archive').mockResolvedValue(),
+    unarchive: vi.spyOn(archiveRepository, 'unarchive').mockResolvedValue(),
     isTrashOn: vi.spyOn(assetTrasher, 'isTrashOn').mockResolvedValue(true),
     trash: vi.spyOn(assetTrasher, 'trash').mockResolvedValue(),
+    restore: vi.spyOn(assetTrasher, 'restore').mockResolvedValue(),
     readImage: vi.spyOn(imageReader, 'readImage'),
   }
 }

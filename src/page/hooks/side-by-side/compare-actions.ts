@@ -20,9 +20,12 @@ export class CompareActions {
   }
 
   findFinishBlocker(): string | null {
-    const { photoIds, keeperIds } = this.rest
-    const planned = { photoCount: photoIds.length, keeperCount: keeperIds.length }
-    return MoveBlocker.findReason(this.session, planned)
+    const { trashIds, archiveIds } = this.rest.buildMarksRequest()
+    return MoveBlocker.findReason(this.session, {
+      trashCount: trashIds.length,
+      archiveCount: archiveIds.length,
+      ownReason: this.rest.hasMarks() ? null : 'Pick, cull or archive a photo first',
+    })
   }
 
   finish(): void {

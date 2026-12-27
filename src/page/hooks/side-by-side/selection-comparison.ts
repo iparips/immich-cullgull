@@ -16,7 +16,7 @@ export class SelectionComparison implements Comparison {
   }
 
   finish(): void {
-    void this.session.trashUnpicked(this.photoIds)
+    void this.session.finishPhotos(this.photoIds)
   }
 
   moveOn(): void {}

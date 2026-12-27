@@ -32,7 +32,22 @@ export function aCullState({
   return new CullState(album, groups, currentIndex)
 }
 
-/** A session ready to trash, whose changes are all mocks. */
+const aMockChange = () => vi.fn(() => Promise.resolve())
+
+function buildMockChanges() {
+  return {
+    toggleMark: aMockChange(),
+    update: vi.fn(),
+    moveOn: aMockChange(),
+    finishGroup: aMockChange(),
+    finishPhotos: aMockChange(),
+    trashUnpicked: aMockChange(),
+    trashCulled: aMockChange(),
+    undo: aMockChange(),
+  }
+}
+
+/** A session ready to move photos, whose changes are all mocks. */
 export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
   return {
     state: aCullState(),
@@ -42,14 +57,8 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     isMoving: false,
     fullSizePixelBudget: 400_000_000,
     message: null,
-    trashedIds: [],
-    toggleMark: vi.fn(() => Promise.resolve()),
-    update: vi.fn(),
-    moveOn: vi.fn(() => Promise.resolve()),
-    finishGroup: vi.fn(() => Promise.resolve()),
-    trashUnpicked: vi.fn(() => Promise.resolve()),
-    trashCulled: vi.fn(() => Promise.resolve()),
-    undo: vi.fn(() => Promise.resolve()),
+    lastMove: null,
+    ...buildMockChanges(),
     ...fields,
   }
 }

@@ -1,6 +1,8 @@
 export { ApiRoutes } from './routes/api-routes'
 export { FavouritePickRepository } from './favourite-pick-repository'
 export { MarkRepository } from './mark-repository'
+export { MoveUndoer } from './moves/move-undoer'
+export { PhotoArchiver } from './moves/photo-archiver'
 export { PhotoTrasher } from './moves/photo-trasher'
 export { PageServer } from './page-server'
 export { RequestGuard } from './request-guard'

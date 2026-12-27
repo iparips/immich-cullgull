@@ -32,7 +32,7 @@ export class BatchMover {
   }
 
   /** Throws at the first batch refused. Sends nothing for no photos. */
-  static async sendAll(photoIds: string[], sendFn: SendFn): Promise<void> {
+  static async sendAll(photoIds: readonly string[], sendFn: SendFn): Promise<void> {
     if (photoIds.length === 0) return
     await sendFn(photoIds.slice(0, BATCH_SIZE))
     return BatchMover.sendAll(photoIds.slice(BATCH_SIZE), sendFn)

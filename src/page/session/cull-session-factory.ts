@@ -9,7 +9,10 @@ import { SessionOpener } from './session-opener'
 import { SessionPhotoMover } from './moves/session-photo-mover'
 import { SessionUndoer } from './moves/session-undoer'
 
-type MoveChanges = Pick<CullSession, 'finishGroup' | 'trashUnpicked' | 'trashCulled' | 'undo'>
+type MoveChanges = Pick<
+  CullSession,
+  'finishGroup' | 'finishPhotos' | 'trashUnpicked' | 'trashCulled' | 'undo'
+>
 type SessionChanges = MoveChanges & Pick<CullSession, 'toggleMark' | 'update' | 'moveOn'>
 
 export class CullSessionFactory {
@@ -55,6 +58,7 @@ export class CullSessionFactory {
     const undoer = new SessionUndoer(api, sessionRepository, reloader)
     return {
       finishGroup: () => photoMover.finishGroup(),
+      finishPhotos: (photoIds) => photoMover.finishPhotos(photoIds),
       trashUnpicked: (photoIds) => photoMover.trashUnpicked(photoIds),
       trashCulled: () => photoMover.trashCulled(),
       undo: () => undoer.undo(),

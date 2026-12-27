@@ -13,8 +13,10 @@ import {
   ApiRoutes,
   FavouritePickRepository,
   MarkRepository,
+  MoveUndoer,
   PAGE_PORT,
   PageServer,
+  PhotoArchiver,
   PhotoTrasher,
   RequestGuard,
   PhotoMover,
@@ -47,12 +49,24 @@ function buildMarkRepository(sender: ImmichRequestSender, searcher: AssetSearche
   )
 }
 
+function buildMoveServices(
+  photoTrasher: PhotoTrasher,
+  markRepository: MarkRepository,
+  archiveRepository: ArchiveRepository,
+) {
+  const photoArchiver = new PhotoArchiver(archiveRepository, markRepository)
+  return {
+    photoMover: new PhotoMover(photoTrasher, markRepository, archiveRepository, photoArchiver),
+    moveUndoer: new MoveUndoer(photoTrasher, markRepository, photoArchiver),
+  }
+}
+
 function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
   const markRepository = buildMarkRepository(sender, searcher)
-  const archiveRepository = new ArchiveRepository(searcher)
+  const archiveRepository = new ArchiveRepository(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
   const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
   return new ApiRoutes({
@@ -61,8 +75,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     assetTrasher,
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
-    photoTrasher,
-    photoMover: new PhotoMover(photoTrasher, markRepository, archiveRepository),
+    ...buildMoveServices(photoTrasher, markRepository, archiveRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
 }

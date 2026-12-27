@@ -1,8 +1,10 @@
 import { GroupRest } from '../../../culling'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
+import type { MarksRequest } from '../../../wire/models/move-requests'
 import type { CullSessionRepository } from '../cull-session-repository'
 import type { GroupMover } from '../group-mover'
 import type { AlbumReloader } from './album-reloader'
+import { LastMove } from './last-move'
 import { MoveReport } from './move-report'
 import type { MoveSender } from './move-sender'
 
@@ -18,37 +20,45 @@ export class SessionPhotoMover {
     const { state } = this.sessionRepository.get()
     const group = state.getCurrentGroup()
     if (!group) return
-    const outcome = await this.sendRestOf(group.photoIds)
+    const outcome = await this.sendMarksOf(group.photoIds)
     if (outcome?.keptIds.length === 0) await this.groupMover.moveOn()
     if (outcome) await this.showOutcome(outcome)
   }
 
-  async trashUnpicked(photoIds: readonly string[]): Promise<void> {
-    const outcome = await this.sendRestOf(photoIds)
+  async finishPhotos(photoIds: readonly string[]): Promise<void> {
+    const outcome = await this.sendMarksOf(photoIds)
     if (outcome) await this.showOutcome(outcome)
+  }
+
+  async trashUnpicked(photoIds: readonly string[]): Promise<void> {
+    const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
+    if (!rest.canBeTrashed()) return
+    await this.sendAndShow({ ...rest.buildMarksRequest(), archiveIds: [] })
   }
 
   async trashCulled(): Promise<void> {
     const trashIds = [...this.sessionRepository.get().state.album.culledIds]
-    const outcome = await this.moveSender.applyMarks({ trashIds, keeperIds: [] })
+    await this.sendAndShow({ trashIds, archiveIds: [], keeperIds: [] })
+  }
+
+  private sendMarksOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
+    const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
+    return this.moveSender.applyMarks(rest.buildMarksRequest())
+  }
+
+  private async sendAndShow(request: MarksRequest): Promise<void> {
+    const outcome = await this.moveSender.applyMarks(request)
     if (outcome) await this.showOutcome(outcome)
   }
 
-  private async sendRestOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
-    const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
-    if (!rest.canBeTrashed()) return null
-    return this.moveSender.applyMarks({ trashIds: rest.photoIds, keeperIds: rest.keeperIds })
-  }
-
   private async showOutcome(outcome: MoveOutcome): Promise<void> {
-    const { photos } = this.sessionRepository.get().state.album
+    const { photos, marks } = this.sessionRepository.get().state.album
     const report = MoveReport.describe(outcome, photos)
+    const lastMove = LastMove.build(outcome, marks)
     this.sessionRepository.changeState((state) =>
-      state.replaceAlbum(state.album.remove(outcome.trashedIds)),
+      state.replaceAlbum(state.album.remove([...outcome.trashedIds, ...outcome.archivedIds])),
     )
-    if (outcome.trashedIds.length > 0) {
-      this.sessionRepository.change({ trashedIds: outcome.trashedIds })
-    }
+    if (lastMove) this.sessionRepository.change({ lastMove })
     if (outcome.keptIds.length > 0) await this.albumReloader.reload()
     this.sessionRepository.addToMessage(report)
   }

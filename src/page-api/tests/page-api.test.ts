@@ -57,12 +57,17 @@ describe('PageApi', () => {
       })
     })
 
-    it('sends the IDs from restore', async () => {
-      await api.restore(['a'])
+    it('sends the four lists from undo', async () => {
+      await api.undo({
+        trashedIds: ['a'],
+        archivedIds: ['b'],
+        culledIds: ['b'],
+        toArchiveIds: [],
+      })
 
-      expect(fetchFn).toHaveBeenCalledWith('/api/restore', {
+      expect(fetchFn).toHaveBeenCalledWith('/api/undo', {
         method: 'POST',
-        body: '{"photoIds":["a"]}',
+        body: '{"trashedIds":["a"],"archivedIds":["b"],"culledIds":["b"],"toArchiveIds":[]}',
       })
     })
 
@@ -75,15 +80,19 @@ describe('PageApi', () => {
       })
     })
 
-    it('sends the photos and keepers from applyMarks, and returns the outcome', async () => {
+    it('sends the three lists from applyMarks, and returns the outcome', async () => {
       const outcome = { trashedIds: ['a'], archivedIds: [], keptIds: [], failure: null }
       fetchFn.mockResolvedValue(Response.json(outcome))
 
-      const answer = await api.applyMarks('album-1', { trashIds: ['a'], keeperIds: ['k'] })
+      const answer = await api.applyMarks('album-1', {
+        trashIds: ['a'],
+        archiveIds: ['b'],
+        keeperIds: ['k'],
+      })
 
       expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/apply-marks', {
         method: 'POST',
-        body: '{"trashIds":["a"],"keeperIds":["k"]}',
+        body: '{"trashIds":["a"],"archiveIds":["b"],"keeperIds":["k"]}',
       })
       expect(answer).toEqual(outcome)
     })

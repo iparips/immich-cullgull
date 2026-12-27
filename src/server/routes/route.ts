@@ -2,7 +2,7 @@ import type { AlbumReader, AssetTrasher, ImageReader } from '../../immich'
 import type { PhotoIdRepository } from '../../photo-ids'
 import type { ImageSize } from '../../wire/models/image-size'
 import type { MarkRepository } from '../mark-repository'
-import type { PhotoTrasher } from '../moves/photo-trasher'
+import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
 
 export interface ApiServices {
@@ -11,8 +11,8 @@ export interface ApiServices {
   assetTrasher: AssetTrasher
   imageReader: ImageReader
   lookedAtRepository: PhotoIdRepository
-  photoTrasher: PhotoTrasher
   photoMover: PhotoMover
+  moveUndoer: MoveUndoer
   fullSizePixelBudget: number
 }
 

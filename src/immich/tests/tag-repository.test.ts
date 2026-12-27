@@ -5,7 +5,9 @@ import { TagRepository } from '../tag-repository'
 import { aFakeSearcher, aFakeSender } from './fakes'
 
 const pickTag = { id: 'tag-1', value: 'pick' }
-const noPermission = [{ id: 'photo-1', success: false, error: 'no_permission' }]
+const tagged = { id: 'photo-1', success: true }
+const alsoTagged = { id: 'photo-2', success: true }
+const noPermission = [tagged, { id: 'photo-2', success: false, error: 'no_permission' }]
 
 describe('TagRepository', () => {
   let sendJson: ReturnType<typeof aFakeSender>['sendJson']
@@ -54,27 +56,27 @@ describe('TagRepository', () => {
     const answerTo = (answer: object[]) =>
       sendJson.mockResolvedValueOnce([pickTag]).mockResolvedValueOnce(answer)
 
-    it('tags the photo with the ID just returned when it is not yet tagged', async () => {
-      answerTo([{ id: 'photo-1', success: true }])
+    it('tags every photo in one call, with the tag ID just returned, when none is tagged yet', async () => {
+      answerTo([tagged, alsoTagged])
 
-      await repository.tag('photo-1')
+      await repository.tag(['photo-1', 'photo-2'])
 
       expect(sendJson.mock.calls).toEqual([
         ['PUT', '/api/tags', { tags: ['pick'] }],
-        ['PUT', '/api/tags/tag-1/assets', { ids: ['photo-1'] }],
+        ['PUT', '/api/tags/tag-1/assets', { ids: ['photo-1', 'photo-2'] }],
       ])
     })
 
-    it('succeeds when the photo is already tagged', async () => {
-      answerTo([{ id: 'photo-1', success: false, error: 'duplicate' }])
+    it('succeeds when the first photo is already tagged', async () => {
+      answerTo([{ id: 'photo-1', success: false, error: 'duplicate' }, alsoTagged])
 
-      await expect(repository.tag('photo-1')).resolves.toBeUndefined()
+      await expect(repository.tag(['photo-1', 'photo-2'])).resolves.toBeUndefined()
     })
 
-    it('throws ImmichError when Immich reports no permission for the photo', async () => {
+    it('throws ImmichError when Immich reports no permission for the second photo', async () => {
       answerTo(noPermission)
 
-      await expect(repository.tag('photo-1')).rejects.toThrow(
+      await expect(repository.tag(['photo-1', 'photo-2'])).rejects.toThrow(
         'Immich could not change the tag "pick": no_permission',
       )
     })
@@ -84,34 +86,34 @@ describe('TagRepository', () => {
     const answerTo = (answer: object[]) =>
       sendJson.mockResolvedValueOnce([pickTag]).mockResolvedValueOnce(answer)
 
-    it('removes the tag when the photo is tagged', async () => {
-      answerTo([{ id: 'photo-1', success: true }])
+    it('removes the tag from every photo in one call when they are tagged', async () => {
+      answerTo([tagged, alsoTagged])
 
-      await repository.untag('photo-1')
+      await repository.untag(['photo-1', 'photo-2'])
 
       expect(sendJson).toHaveBeenLastCalledWith('DELETE', '/api/tags/tag-1/assets', {
-        ids: ['photo-1'],
+        ids: ['photo-1', 'photo-2'],
       })
     })
 
-    it('succeeds when the photo is not tagged', async () => {
-      answerTo([{ id: 'photo-1', success: false, error: 'not_found' }])
+    it('succeeds when the first photo is not tagged', async () => {
+      answerTo([{ id: 'photo-1', success: false, error: 'not_found' }, alsoTagged])
 
-      await expect(repository.untag('photo-1')).resolves.toBeUndefined()
+      await expect(repository.untag(['photo-1', 'photo-2'])).resolves.toBeUndefined()
     })
 
     it('sends no delete when the tag does not exist', async () => {
       sendJson.mockResolvedValue([])
 
-      await repository.untag('photo-1')
+      await repository.untag(['photo-1', 'photo-2'])
 
       expect(sendJson.mock.calls).toEqual([['GET', '/api/tags']])
     })
 
-    it('throws ImmichError when Immich reports no permission for the photo', async () => {
+    it('throws ImmichError when Immich reports no permission for the second photo', async () => {
       answerTo(noPermission)
 
-      await expect(repository.untag('photo-1')).rejects.toThrow(
+      await expect(repository.untag(['photo-1', 'photo-2'])).rejects.toThrow(
         'Immich could not change the tag "pick": no_permission',
       )
     })

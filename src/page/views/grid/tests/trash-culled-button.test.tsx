@@ -28,6 +28,6 @@ describe('TrashCulledButton', () => {
     render(<TrashCulledButton session={aCullSession({ state, hasUnsavedMarks: true })} />)
 
     expect(getButton()?.disabled).toBe(true)
-    expect(screen.getByText('Saving picks and culls')).toBeTruthy()
+    expect(screen.getByText('Saving marks')).toBeTruthy()
   })
 })

@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PhotoIdRepository } from '../../../photo-ids'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { ApiRoutes } from '../api-routes'
+import { MoveUndoer } from '../../moves/move-undoer'
+import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoTrasher } from '../../moves/photo-trasher'
 import { PhotoMover } from '../../moves/photo-mover'
 import { aFakeImmich } from '../../tests/fakes'
@@ -14,8 +16,8 @@ const OTHER = '33333333-3333-4333-8333-333333333333'
 describe('ApiRoutes', () => {
   let immich: ReturnType<typeof aFakeImmich>
   let lookedAtRepository: PhotoIdRepository
-  let photoTrasher: PhotoTrasher
   let photoMover: PhotoMover
+  let moveUndoer: MoveUndoer
   let routes: ApiRoutes
 
   const send = (method: string, path: string, body?: unknown) =>
@@ -28,15 +30,18 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    photoTrasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
-    vi.spyOn(photoTrasher, 'restore').mockResolvedValue()
-    photoMover = new PhotoMover(photoTrasher, immich.markRepository, immich.archiveRepository)
+    const { markRepository, archiveRepository } = immich
+    const trasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
+    const archiver = new PhotoArchiver(archiveRepository, markRepository)
+    photoMover = new PhotoMover(trasher, markRepository, archiveRepository, archiver)
+    moveUndoer = new MoveUndoer(trasher, markRepository, archiver)
     vi.spyOn(photoMover, 'applyMarks')
+    vi.spyOn(moveUndoer, 'undo').mockResolvedValue()
     routes = new ApiRoutes({
       ...immich,
       lookedAtRepository,
-      photoTrasher,
       photoMover,
+      moveUndoer,
       fullSizePixelBudget: 9,
     })
   })
@@ -107,7 +112,7 @@ describe('ApiRoutes', () => {
     it('passes on the photos from apply-marks, and returns the outcome', async () => {
       const outcome = { trashedIds: [PHOTO], archivedIds: [], keptIds: [], failure: null }
       vi.mocked(photoMover.applyMarks).mockResolvedValue(outcome)
-      const request = { trashIds: [PHOTO], keeperIds: [OTHER] }
+      const request = { trashIds: [PHOTO], archiveIds: [ALBUM], keeperIds: [OTHER] }
 
       const response = await send('POST', `/api/albums/${ALBUM}/apply-marks`, request)
 
@@ -116,10 +121,17 @@ describe('ApiRoutes', () => {
     })
   })
 
-  it('restores the photos given', async () => {
-    const response = await send('POST', '/api/restore', { photoIds: [PHOTO] })
+  it('undoes the move given', async () => {
+    const request = {
+      trashedIds: [PHOTO],
+      archivedIds: [OTHER, ALBUM],
+      culledIds: [OTHER],
+      toArchiveIds: [ALBUM],
+    }
 
-    expect(photoTrasher.restore).toHaveBeenCalledWith([PHOTO])
+    const response = await send('POST', '/api/undo', request)
+
+    expect(moveUndoer.undo).toHaveBeenCalledWith(request)
     expect(response?.status).toBe(204)
   })
 
@@ -152,12 +164,25 @@ describe('ApiRoutes', () => {
       ['GET', '/api/albums/not-a-uuid', undefined],
       ['PUT', '/api/marks/..%2F..%2Fusers', { mark: 'picked' }],
       ['PUT', `/api/marks/${PHOTO}`, { mark: 'archived' }],
-      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [7], keeperIds: [] }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
-      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO], keeperIds: [7] }],
-      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO] }],
+      [
+        'POST',
+        `/api/albums/${ALBUM}/apply-marks`,
+        { trashIds: [7], archiveIds: [], keeperIds: [] },
+      ],
+      [
+        'POST',
+        `/api/albums/${ALBUM}/apply-marks`,
+        { trashIds: [], archiveIds: [7], keeperIds: [] },
+      ],
+      [
+        'POST',
+        `/api/albums/${ALBUM}/apply-marks`,
+        { trashIds: [], archiveIds: [], keeperIds: [7] },
+      ],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO], keeperIds: [] }],
       ['POST', '/api/looked-at', undefined],
-      ['POST', '/api/restore', { photoIds: [7] }],
+      ['POST', '/api/undo', { trashedIds: [PHOTO], archivedIds: [], culledIds: [] }],
     ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
       const response = await send(method, path, body)
 
@@ -165,7 +190,7 @@ describe('ApiRoutes', () => {
       expect(immich.readPhotos).not.toHaveBeenCalled()
       expect(immich.setMark).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
-      expect(photoTrasher.restore).not.toHaveBeenCalled()
+      expect(moveUndoer.undo).not.toHaveBeenCalled()
       expect(photoMover.applyMarks).not.toHaveBeenCalled()
     })
   })

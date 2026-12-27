@@ -174,7 +174,7 @@ describe('CompareView', () => {
     })
   })
 
-  describe('deleting the rest', () => {
+  describe('finishing the group', () => {
     const nine = aGroup({ photoIds: ids })
 
     it('counts the unpicked photos and how many of them are culled', () => {
@@ -193,13 +193,36 @@ describe('CompareView', () => {
       expect(session.finishGroup).toHaveBeenCalledOnce()
     })
 
+    it.each([
+      ['the button', () => fireEvent.click(screen.getByText('Delete the 1 culled'))],
+      ['Shift+D', () => press('D', true)],
+    ])('needs no pick to delete a culled photo with %s', (_, actFn) => {
+      const state = aCullState({ photos, culledIds: ['a'], groups: [nine], currentIndex: 0 })
+      const session = renderGroup(nine, [], { state })
+
+      actFn()
+
+      expect(session.finishGroup).toHaveBeenCalledOnce()
+    })
+
+    it("archives with Immich's trash off, from a button that does not look like a delete", () => {
+      const state = aCullState({ photos, toArchiveIds: ['a'], groups: [nine], currentIndex: 0 })
+      const session = renderGroup(nine, [], { state, isTrashOn: false })
+      const button = screen.getByText('Archive the 1 marked')
+
+      fireEvent.click(button)
+
+      expect(session.finishGroup).toHaveBeenCalledOnce()
+      expect(button.className).toBe('')
+    })
+
     it.each<[string, string[], Partial<CullSession>]>([
-      ['Pick a photo to keep first', [], {}],
-      ['Nothing to delete', ids, {}],
-      ['Saving picks and culls', ['a'], { hasUnsavedMarks: true }],
+      ['Pick, cull or archive a photo first', [], {}],
+      ['Nothing to delete or archive', ids, {}],
+      ['Saving marks', ['a'], { hasUnsavedMarks: true }],
       ['Checking other albums', ['a'], { otherAlbumNames: null }],
       ["Immich's trash is off", ['a'], { isTrashOn: false }],
-      ['Moving photos to or from the trash', ['a'], { isMoving: true }],
+      ['Moving photos', ['a'], { isMoving: true }],
     ])('is disabled, even from Shift+D, saying "%s"', (reason, pickedIds, fields) => {
       const session = renderGroup(nine, pickedIds, fields)
 

@@ -12,7 +12,7 @@ export function aPageApi() {
     setMark: vi.spyOn(api, 'setMark'),
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
     applyMarks: vi.spyOn(api, 'applyMarks'),
-    restore: vi.spyOn(api, 'restore'),
+    undo: vi.spyOn(api, 'undo'),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

@@ -32,14 +32,14 @@ export class TagRepository {
     return photos.map(({ id }) => id)
   }
 
-  async tag(photoId: string): Promise<void> {
+  async tag(photoIds: string[]): Promise<void> {
     const [tag] = await this.sender.sendJson<Tag[]>('PUT', '/api/tags', { tags: [this.tagName] })
-    await this.changeTaggedPhoto('PUT', tag, photoId, 'duplicate')
+    await this.changeTaggedPhotos('PUT', tag, photoIds, 'duplicate')
   }
 
-  async untag(photoId: string): Promise<void> {
+  async untag(photoIds: string[]): Promise<void> {
     const tag = await this.findTag()
-    if (tag) await this.changeTaggedPhoto('DELETE', tag, photoId, 'not_found')
+    if (tag) await this.changeTaggedPhotos('DELETE', tag, photoIds, 'not_found')
   }
 
   private async findTag(): Promise<Tag | undefined> {
@@ -47,18 +47,19 @@ export class TagRepository {
     return tags.find(({ value }) => value === this.tagName)
   }
 
-  /** Immich answers 200 even when it refuses the photo, so the answer's body decides. */
-  private async changeTaggedPhoto(
+  /** Immich answers 200 even when it refuses a photo, so the answer's body decides. */
+  private async changeTaggedPhotos(
     method: 'PUT' | 'DELETE',
     tag: Tag,
-    photoId: string,
+    photoIds: string[],
     alreadyDone: string,
   ): Promise<void> {
     const path = `/api/tags/${tag.id}/assets`
-    const [answer] = await this.sender.sendJson<TaggedAsset[]>(method, path, { ids: [photoId] })
-    if (answer.success || answer.error === alreadyDone) return
+    const answers = await this.sender.sendJson<TaggedAsset[]>(method, path, { ids: photoIds })
+    const refused = answers.find(({ success, error }) => !success && error !== alreadyDone)
+    if (!refused) return
     throw new ImmichError(
-      `Immich could not change the tag "${this.tagName}": ${answer.error}`,
+      `Immich could not change the tag "${this.tagName}": ${refused.error}`,
       null,
     )
   }

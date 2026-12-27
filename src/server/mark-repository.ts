@@ -42,16 +42,27 @@ export class MarkRepository {
    * trashed that was not culled.
    */
   async setMark(photoId: string, mark: PhotoMark): Promise<void> {
-    if (mark === 'picked') await this.pickTag.tag(photoId)
-    if (mark === 'culled') await this.cullTag.tag(photoId)
-    if (mark === 'to-archive') await this.toArchiveTag.tag(photoId)
+    if (mark === 'picked') await this.pickTag.tag([photoId])
+    if (mark === 'culled') await this.cullTag.tag([photoId])
+    if (mark === 'to-archive') await this.toArchiveTag.tag([photoId])
     if (mark !== 'picked') await this.unpick(photoId)
-    if (mark !== 'culled') await this.cullTag.untag(photoId)
-    if (mark !== 'to-archive') await this.toArchiveTag.untag(photoId)
+    if (mark !== 'culled') await this.cullTag.untag([photoId])
+    if (mark !== 'to-archive') await this.toArchiveTag.untag([photoId])
+  }
+
+  /** Takes the cull or mark to archive off photos now in the archive. A pick stays. */
+  async removeArchivedMarks(photoIds: string[]): Promise<void> {
+    await this.cullTag.untag(photoIds)
+    await this.toArchiveTag.untag(photoIds)
+  }
+
+  /** Puts back a mark that removeArchivedMarks took off. */
+  async restoreMark(photoIds: string[], mark: 'culled' | 'to-archive'): Promise<void> {
+    await (mark === 'culled' ? this.cullTag : this.toArchiveTag).tag(photoIds)
   }
 
   private async unpick(photoId: string): Promise<void> {
-    await this.pickTag.untag(photoId)
+    await this.pickTag.untag([photoId])
     await this.favouritePicks.unpick(photoId)
   }
 }

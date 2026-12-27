@@ -14,7 +14,7 @@ export class MoveSender {
 
   /** Null when there was nothing to send, or the server refused, having said so. */
   async applyMarks(request: MarksRequest): Promise<MoveOutcome | null> {
-    if (request.trashIds.length === 0) return null
+    if (request.trashIds.length + request.archiveIds.length === 0) return null
     return this.send(() => this.api.applyMarks(this.albumId, request))
   }
 

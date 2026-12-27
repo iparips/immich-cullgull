@@ -1,4 +1,5 @@
 import type { ImageSize } from '../../wire/models/image-size'
+import type { UndoRequest } from '../../wire/models/move-requests'
 import type { PhotoMark } from '../../wire/models/photo-mark'
 import { BadRequest } from './bad-request'
 import { RequestIds } from './request-ids'
@@ -7,7 +8,7 @@ import type { ApiServices, Route } from './route'
 const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'to-archive', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
-/** Marking single photos, and reading their images. */
+/** Marking photos, undoing a move, and reading images. */
 export class PhotoRoutes {
   readonly routes: readonly Route[] = [
     {
@@ -20,7 +21,7 @@ export class PhotoRoutes {
       path: /^\/api\/looked-at$/,
       answerFn: (request) => this.markLookedAt(request),
     },
-    { method: 'POST', path: /^\/api\/restore$/, answerFn: (request) => this.restore(request) },
+    { method: 'POST', path: /^\/api\/undo$/, answerFn: (request) => this.undo(request) },
     {
       method: 'GET',
       path: /^\/api\/photos\/([^/]+)\/(thumbnail|preview|full-size)$/,
@@ -45,9 +46,14 @@ export class PhotoRoutes {
     return new Response(null, { status: 204 })
   }
 
-  private async restore(request: Request): Promise<Response> {
-    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
-    await this.services.photoTrasher.restore(RequestIds.checkAll(photoIds))
+  private async undo(request: Request): Promise<Response> {
+    const body = await RequestIds.readBody<UndoRequest>(request)
+    await this.services.moveUndoer.undo({
+      trashedIds: RequestIds.checkAll(body.trashedIds),
+      archivedIds: RequestIds.checkAll(body.archivedIds),
+      culledIds: RequestIds.checkAll(body.culledIds),
+      toArchiveIds: RequestIds.checkAll(body.toArchiveIds),
+    })
     return new Response(null, { status: 204 })
   }
 

@@ -9,12 +9,12 @@ describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
 
-  const openAlbum = (culledIds: string[], albumId = 'album-1') => {
+  const openAlbum = (culledIds: string[], albumId = 'album-1', toArchiveIds: string[] = []) => {
     fake.readAlbum.mockResolvedValue({
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
       culledIds,
-      toArchiveIds: [],
+      toArchiveIds,
       lookedAtIds: [],
       isTrashOn: true,
       fullSizePixelBudget: 9,
@@ -52,7 +52,11 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled()
 
-      expect(fake.applyMarks).toHaveBeenCalledWith('album-1', { trashIds: ['a'], keeperIds: [] })
+      expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
+        trashIds: ['a'],
+        archiveIds: [],
+        keeperIds: [],
+      })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['b'])
       expect(session.message).toBe("1 photo moved to Immich's trash.")
     })
@@ -68,20 +72,42 @@ describe('CullSessionFactory', () => {
 
   describe('undo', () => {
     beforeEach(async () => {
-      fake.restore.mockResolvedValue()
+      fake.undo.mockResolvedValue()
       await openAlbum(['a'])
       await session.trashCulled()
     })
 
     it('restores what the last delete moved, and shows it again', async () => {
-      expect(session.trashedIds).toEqual(['a'])
+      await session.undo()
+
+      expect(fake.undo).toHaveBeenCalledWith({
+        trashedIds: ['a'],
+        archivedIds: [],
+        culledIds: [],
+        toArchiveIds: [],
+      })
+      expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
+      expect(session).toMatchObject({ lastMove: null, isMoving: false })
+      expect(session.message).toBe("1 photo restored from Immich's trash.")
+    })
+
+    it('sends both lists, and says how many of each came back, after an archive and a delete', async () => {
+      const move = { ...session.lastMove, archivedIds: ['b'], toArchiveIds: ['b'] }
+      fake.applyMarks.mockResolvedValue({
+        trashedIds: ['a'],
+        archivedIds: ['b'],
+        keptIds: [],
+        failure: null,
+      })
+      await openAlbum(['a'], 'album-1', ['b'])
+      await session.finishPhotos(['a', 'b'])
 
       await session.undo()
 
-      expect(fake.restore).toHaveBeenCalledWith(['a'])
-      expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
-      expect(session).toMatchObject({ trashedIds: [], isMoving: false })
-      expect(session.message).toBe("1 photo restored from Immich's trash.")
+      expect(fake.undo).toHaveBeenCalledWith(move)
+      expect(session.message).toBe(
+        "1 photo restored from Immich's trash. 1 photo taken out of the archive.",
+      )
     })
 
     it('keeps the order chosen before it', async () => {
@@ -93,19 +119,24 @@ describe('CullSessionFactory', () => {
     })
 
     it('says so and can be tried again when restoring fails', async () => {
-      fake.restore.mockRejectedValue(new Error('Immich said no'))
+      fake.undo.mockRejectedValue(new Error('Immich said no'))
 
       await session.undo()
 
-      expect(session.trashedIds).toEqual(['a'])
-      expect(session.message).toBe('The photos could not all be restored. Immich said no')
+      expect(session.lastMove).toEqual({
+        trashedIds: ['a'],
+        archivedIds: [],
+        culledIds: [],
+        toArchiveIds: [],
+      })
+      expect(session.message).toBe('The photos could not all be put back. Immich said no')
     })
 
     it('sends nothing once it is undone', async () => {
       await session.undo()
       await session.undo()
 
-      expect(fake.restore).toHaveBeenCalledOnce()
+      expect(fake.undo).toHaveBeenCalledOnce()
     })
 
     it('keeps the last undo when a later delete moves nothing', async () => {
@@ -120,7 +151,12 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled()
 
-      expect(session.trashedIds).toEqual(['a'])
+      expect(session.lastMove).toEqual({
+        trashedIds: ['a'],
+        archivedIds: [],
+        culledIds: [],
+        toArchiveIds: [],
+      })
     })
   })
 })

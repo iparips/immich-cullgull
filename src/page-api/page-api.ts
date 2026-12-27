@@ -3,7 +3,7 @@ import type { AlbumSummary } from '../wire/models/album-summary'
 import type { FetchFn } from '../wire/models/fetch-fn'
 import type { ImageSize } from '../wire/models/image-size'
 import type { MoveOutcome } from '../wire/models/move-outcome'
-import type { MarksRequest } from '../wire/models/move-requests'
+import type { MarksRequest, UndoRequest } from '../wire/models/move-requests'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark } from '../wire/models/photo-mark'
@@ -36,8 +36,8 @@ export class PageApi {
     return this.postJson(`/api/albums/${albumId}/apply-marks`, request)
   }
 
-  async restore(photoIds: readonly string[]): Promise<void> {
-    await this.send('/api/restore', { method: 'POST', body: JSON.stringify({ photoIds }) })
+  async undo(request: UndoRequest): Promise<void> {
+    await this.send('/api/undo', { method: 'POST', body: JSON.stringify(request) })
   }
 
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {
