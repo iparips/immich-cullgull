@@ -20,7 +20,7 @@ The setup copies the user's obsidian-tyto repo, which sits beside this one, and 
 What differs from that repo:
 
 - react and react-dom 19.3, with @testing-library/react, in place of Preact. tsconfig.json sets jsx to react-jsx, with no jsxImportSource.
-- `build` is `bun build src/page/index.html --outdir dist --minify`. Bun bundles the script and styles that page links.
+- `build` is `NODE_ENV=production bun build src/page/index.html --outdir dist --minify`. Bun bundles the script and styles that page links. Without NODE_ENV it bundles React's development build, twice the size and slower.
 - `start` is `bun run build && bun src/main.ts`.
 - @types/bun 1.5, with "types": ["bun"] in tsconfig.json. TypeScript 6 cannot find Bun without that setting.
 - tsconfig.json includes vite.config.mts beside src, keeps allowJs, and sets moduleResolution to bundler. ESLint cannot read that config file otherwise.
