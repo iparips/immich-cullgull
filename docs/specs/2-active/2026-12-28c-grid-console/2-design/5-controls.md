@@ -1,0 +1,105 @@
+---
+created: 2026-12-28
+updated: 2026-12-28
+---
+
+# The Console, The Top Menu And The Keys
+
+The [wireframes](wireframes/1-index.md) show all of this.
+
+## Table of Contents
+
+1. [The Grid's Console](#the-grids-console)
+2. [Each Kind Looks Like Itself](#each-kind-looks-like-itself)
+3. [The Top Menu](#the-top-menu)
+4. [What Enter Opens In The Grid](#what-enter-opens-in-the-grid)
+5. [Enter After A Click](#enter-after-a-click)
+6. [The Shortcuts Pane](#the-shortcuts-pane)
+7. [Styles](#styles)
+
+## The Grid's Console
+
+The list and the console sit side by side in a flex row. The console is sticky at the top of the window, 250px wide, and as tall as the window at most, with its own scrollbar beyond that. The window still scrolls the photos.
+
+From the top:
+
+1. Counts of photos, picks and groups.
+2. "View", or "Compare the 3 selected", then "Compare group 2", then "Shortcuts (?)".
+3. Arrange: year, order, a row of "All", "Unpicked (R)" and "Picked", "Group by month", the auto group line, "Group the 3 selected (G)".
+4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
+5. Carry out: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
+6. Undo: "Undo delete (5)".
+7. The session's message, stuck to the foot of the console.
+
+- The message sits there because the grid can now show far down the page, where one above the photos is out of sight.
+- The filter and the month switch are buttons, not a select and a checkbox. useShortcuts ignores every key while a field has the focus, so R or Enter would do nothing after a click on one.
+- With no groups, "Compare group" is there without a number, disabled.
+- "(X)" shows only with several selected, since with one X acts on the focused photo.
+- The auto group line reads "Auto group (A) photos taken within [10] seconds of each other". Only its first words are the button.
+
+## Each Kind Looks Like Itself
+
+ControlSection (new) draws every section in every view: a heading with the kind's name, then its buttons.
+
+- Plan: outlined buttons, as all are today.
+- Carry out: filled with the accent colour, and those that delete with the warning colour.
+- A line parts Carry out from Plan, above it in the console and before it in a menu, so that it reads as the next step.
+- A disabled button keeps its place. It drops the number from its label when that is zero: "Delete the culled".
+
+Each Carry out button has the reason it is disabled as its title. One line under the section shows the first reason among the buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Today each button shows its own, which would repeat it four times.
+
+## The Top Menu
+
+Moving around comes first, then the sections, in one wrapping row.
+
+| View         | Moving around                                                | Sections              |
+|--------------|--------------------------------------------------------------|-----------------------|
+| One photo    | Back, Previous, Next, position, View group, Shortcuts        | Plan                  |
+| Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Carry out, Undo |
+
+- Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Archive (Shift+A), shown pressed when the photo has that mark.
+- Side by side it also has "Ungroup (U)" or "Take out (U)". With no photo left in view, all are disabled.
+- In the view of one photo, PhotoTile no longer shows its own three buttons.
+- Shift+D presses "Delete the 5 unpicked (Shift+D)".
+
+## What Enter Opens In The Grid
+
+GridOpener (new) holds the rule, and the console reads the label from it. In order:
+
+1. Photos are selected: those photos, one alone or several side by side.
+2. A group is selected: that group.
+3. There are groups: the group holding the focused photo, else the first group that starts after it, else the first group.
+4. Otherwise: the focused photo.
+
+CullState.findGroupToOpen covers 2 and 3. "After" goes by the album's order, so a group hidden by the year can be the one, and the button names it.
+
+## Enter After A Click
+
+useShortcuts leaves Enter and Space to a button that has the focus. That stays, for people who move by Tab.
+
+A click with the mouse is different: the button keeps the focus, and the next Enter presses it again. With F gone, "Group the 3 selected" and then Enter would no longer open anything. So a button clicked with the mouse gives up the focus.
+
+useBlurOnClick (new) listens for clicks on the window. A mouse click has a detail of 1 or more, and one made with a key has 0. happy-dom keeps that number, so it can be tested.
+
+## The Shortcuts Pane
+
+Shortcut (new) holds a label and the keys that do it, with what each key does. Views build a list of them, and useShortcuts takes that list for its keys. ShortcutsPane (new) draws the same list. A key without a line in the pane cannot be written.
+
+- useShortcuts adds ? itself, so every view has it, and holds whether the pane is open.
+- While it is open, ? and Escape close it, and the view's other keys do nothing. The page does not scroll on them either.
+- When the browser closes the dialog itself, the pane's state follows. It is not toggled twice.
+- The pane is a dialog element opened with showModal, so the buttons behind it cannot be reached. happy-dom supports it.
+- KeyNames (new) turns names into signs: "ArrowLeft" shows as ←, and " " as Space. "=" is left out, being + without Shift.
+- A key that does nothing in the view's present state, such as P in an empty grid, is in neither.
+
+The labels, in the order shown, are in [the README's table](7-readme-text.md).
+
+## Styles
+
+In src/page/styles.css:
+
+- .grid-layout (new): display flex, align-items flex-start. .grid inside it takes flex 1 and min-width 0.
+- .console (new): position sticky, top 0, width 250px, max-height 100vh, overflow-y auto. Its message is sticky at the bottom.
+- .cell takes height var(--cell-height), and .month-heading takes var(--heading-height) and grid-column 1 / -1. Both variables are set by PhotoCells, in place of gridAutoRows.
+- .control-section (new), with the colours of 5-controls.md by data-kind and .delete.
+- .toolbar stays for the other two views, and loses position sticky and its rules for the gap field.

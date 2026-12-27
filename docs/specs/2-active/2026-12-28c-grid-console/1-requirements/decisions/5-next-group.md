@@ -11,6 +11,8 @@ updated: 2026-12-28
 
 Option 1. The user: go with the recommendation.
 
+The user later settled where the grid shows after "Next group": at the group just closed, not where the first was opened. D7 in [the design's decisions](../../2-design/8-decisions.md) holds that answer.
+
 ### Problem
 
 "Next group", or N, closes the group on screen and opens the next. Other ways of closing a group will return to the album grid, where it was opened.

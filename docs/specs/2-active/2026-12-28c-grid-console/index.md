@@ -12,10 +12,10 @@ Active.
 | Stage        | Reviewed   | Findings                 |
 |--------------|------------|--------------------------|
 | Requirements | 2026-12-28 | 11: 10 fixed, 1 rejected |
-| Design       | no         |                          |
+| Design       | 2026-12-28 | 10: 10 fixed             |
 | Build        | no         |                          |
 
-The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to the same place in the grid.
+The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to that group's place in the grid.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what changes in each view
 - [4-album-grid.md](1-requirements/4-album-grid.md) - the console, the month headings and what Enter opens
@@ -23,4 +23,17 @@ The album grid gets a console on the right and can show its photos by month. The
 - [decisions](1-requirements/decisions/1-index.md) - six settled decisions, and the assumptions
 - [3-acceptance-criteria.md](1-requirements/3-acceptance-criteria.md) - the checks to run by hand once it is built
 - [6-review.md](1-requirements/6-review.md) - what the requirements review found and how each finding was settled
-- [1-prompt.md](2-design/1-prompt.md) - starts the design session
+- [1-prompt.md](2-design/1-prompt.md) - started the design session, now spent
+- [2-design.md](2-design/2-design.md) - what changes, the flow of deleting a group's unpicked photos, and the code it touches
+- [wireframes](2-design/wireframes/1-index.md) - what the three views and the shortcuts pane look like
+- [3-month-headings.md](2-design/3-month-headings.md) - where headings and rows sit in a grid that draws only some rows, and the arrow keys
+- [4-closing-a-group.md](2-design/4-closing-a-group.md) - splitting the delete, and where the grid shows afterwards
+- [5-controls.md](2-design/5-controls.md) - the console, the menus, Enter, the shortcuts pane and the styles
+- [interfaces](2-design/interfaces/1-index.md) - every new and changed type
+- [unit-tests](2-design/unit-tests/01-index.md) - the test plan
+- [6-tasks.md](2-design/6-tasks.md) - the build order, in three parts that can each ship alone
+- [7-readme-text.md](2-design/7-readme-text.md) - the README's new text
+- [8-decisions.md](2-design/8-decisions.md) - D7, settled, and the assumptions
+- [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
+- [1-prompt.md](3-build/1-prompt.md) - starts the build session
+- [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

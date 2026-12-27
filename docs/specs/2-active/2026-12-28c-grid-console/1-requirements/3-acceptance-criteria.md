@@ -35,12 +35,20 @@ When  the user culls three, picks one of the rest and presses "Delete the unpick
 Then  Immich's trash holds the other seven, and the picked photo is still in the album
 ```
 
-### Closing a group returns to the same place
+### Closing a group on screen returns to the same place
 
 ```gherkin
-Given a group opened from far down a long album
+Given a group far down a long album, opened while its photos are on screen
 When  the user presses "Delete the unpicked"
 Then  the grid shows the same part of the album as before, without a visible jump
+```
+
+### Closing a later group shows that group
+
+```gherkin
+Given a group opened from the grid, then "Next group" pressed until a group far down the album shows
+When  the user presses "Back to the grid"
+Then  the grid shows the photos of the group just closed, not the first group and not the top
 ```
 
 ### Undo brings back what was deleted

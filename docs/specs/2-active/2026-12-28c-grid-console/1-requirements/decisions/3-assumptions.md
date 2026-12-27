@@ -26,8 +26,8 @@ updated: 2026-12-28
 - "Archive the marked" leaves the group open, as "Delete the culled" does, and the group closes once no photo is left in it. If it should close the group, only that changes.
 - Shift+D presses "Delete the unpicked", and "Delete the culled" has no key. If it should have one, a free key must be chosen.
 - A group stays open when some of its photos could not be deleted, as now, so that the user sees them. If it should close, the message about them shows in the grid instead.
-- Photos compared without a group get the same buttons, and return to the same place. If only groups should change, the two kinds of comparison need separate menus.
-- The next group stays selected in the grid after one closes, but the grid does not scroll to it. If Enter should not lead to it, the grid selects nothing.
+- Photos compared without a group get the same buttons, and return to the grid by the same rule. If only groups should change, the two kinds of comparison need separate menus.
+- The next group stays selected in the grid after one closes, but the grid stays at the group just closed. If Enter should not lead to it, the grid selects nothing.
 - The view of one photo keeps the "Choose another album" link, since only the group view was named. If it should go there too, it is the same small change.
 - When both a photo and a group are selected, Enter opens the photo. "Group by time" selects the first group, so this is common. If the group should win, the photo opens only by double-clicking.
 - The next group is the first one at or after the focused photo, or the first in the grid when none follows. If it should always be the first in the grid, the focus plays no part.
