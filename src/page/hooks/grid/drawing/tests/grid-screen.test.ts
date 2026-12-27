@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { aGridListing } from '../../../../../testUtils/a-grid-listing'
 import { stubGridLayout } from '../../../../../testUtils/fake-layout'
 import { GridScreen } from '../grid-screen'
 
 const CELL_HEIGHT = 304
+
+const listing = aGridListing(Array.from({ length: 100 }, (_, index) => `${index}`))
 
 /** The grid with the window's top that far below the top of its first row. */
 function measureAt(top: number): GridScreen {
@@ -10,7 +13,7 @@ function measureAt(top: number): GridScreen {
   list.className = 'grid'
   document.body.replaceChildren(list)
   list.getBoundingClientRect = () => DOMRect.fromRect({ y: -top })
-  return GridScreen.measure(list, 100)
+  return GridScreen.measure(list, listing)
 }
 
 describe('GridScreen', () => {
@@ -67,6 +70,10 @@ describe('GridScreen', () => {
       ["scrolls down to 16px above the window's end", lowest + 30, 30],
     ])('%s', (_, offset, distance) => {
       expect(measureAt(0).getScrollTo(offset)).toBe(distance)
+    })
+
+    it('scrolls up to 8px above the heading when given its height', () => {
+      expect(measureAt(0).getScrollTo(20, 58)).toBe(20 - 58 - 8)
     })
 
     it('puts a cell taller than the window just below the top', () => {

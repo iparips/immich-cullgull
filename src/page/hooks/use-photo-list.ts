@@ -3,35 +3,45 @@ import { Shortcut } from './shortcuts/shortcut'
 
 type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
 
+type Direction = -1 | 1
+
 interface PhotoListPorts {
   /** The first photo with the focus. The first listed when null. */
   initialId: string | null
   /** Takes the focus whenever it changes, but not at the start. */
   startId: string | null
+  /** By place in the list. Counts the first row's cells when left out. */
+  findInNextRowFn?: (list: HTMLElement, index: number, direction: Direction) => number
 }
 
 /** A list of photos, one of which the keyboard acts on. Arrows and clicks move that focus. */
-export function usePhotoList(photoIds: readonly string[], { initialId, startId }: PhotoListPorts) {
+export function usePhotoList(photoIds: readonly string[], ports: PhotoListPorts) {
+  const { initialId, startId, findInNextRowFn = countToNextRow } = ports
   const listRef = useRef<HTMLUListElement>(null)
-  const lastStartId = useRef(startId)
-  const { focusedId, focus, moveBy } = useFocus(photoIds, initialId)
-
-  useEffect(() => {
-    if (startId !== null && startId !== lastStartId.current) focus(startId)
-    lastStartId.current = startId
-  }, [startId])
+  const { focusedId, focus, move } = useFocus(photoIds, initialId)
+  useFocusOnChange(startId, focus)
 
   return {
     listRef,
     focusedId,
     focus,
-    arrowShortcuts: buildArrowShortcuts(moveBy, () => countColumns(listRef.current)),
+    arrowShortcuts: buildArrowShortcuts(move, (index, direction) =>
+      listRef.current ? findInNextRowFn(listRef.current, index, direction) : index,
+    ),
     buildClickHandler: (onPhotoClick: PhotoClickHandler) => (event: MouseEvent) =>
       readClick(event, (photoId, action, isShifted) => {
         focus(photoId)
         onPhotoClick(photoId, action, isShifted)
       }),
   }
+}
+
+function useFocusOnChange(startId: string | null, focusFn: (photoId: string) => void) {
+  const lastStartId = useRef(startId)
+  useEffect(() => {
+    if (startId !== null && startId !== lastStartId.current) focusFn(startId)
+    lastStartId.current = startId
+  }, [startId])
 }
 
 function useFocus(photoIds: readonly string[], initialId: string | null) {
@@ -50,28 +60,33 @@ function useFocus(photoIds: readonly string[], initialId: string | null) {
   return {
     focusedId: photoIds[index] ?? null,
     focus: (photoId: string) => focusAt(Math.max(0, photoIds.indexOf(photoId))),
-    moveBy: (step: number) => focusAt(index + step),
+    move: (findNextFn: FindNext) => {
+      if (index >= 0) focusAt(findNextFn(index))
+    },
   }
 }
 
+type FindNext = (index: number) => number
+
 function buildArrowShortcuts(
-  moveByFn: (step: number) => void,
-  getColumnCountFn: () => number,
+  moveFn: (findNextFn: FindNext) => void,
+  findInNextRowFn: (index: number, direction: Direction) => number,
 ): readonly Shortcut[] {
   return [
     new Shortcut('Move the focus', {
-      ArrowLeft: () => moveByFn(-1),
-      ArrowRight: () => moveByFn(1),
-      ArrowUp: () => moveByFn(-getColumnCountFn()),
-      ArrowDown: () => moveByFn(getColumnCountFn()),
+      ArrowLeft: () => moveFn((index) => index - 1),
+      ArrowRight: () => moveFn((index) => index + 1),
+      ArrowUp: () => moveFn((index) => findInNextRowFn(index, -1)),
+      ArrowDown: () => moveFn((index) => findInNextRowFn(index, 1)),
     }),
   ]
 }
 
 /** The browser chooses how many cells fit in a row, so the first row is counted. */
-function countColumns(list: HTMLUListElement | null): number {
-  const cells = [...(list?.children ?? [])] as HTMLElement[]
-  return cells.filter(({ offsetTop }) => offsetTop === cells[0].offsetTop).length
+function countToNextRow(list: HTMLElement, index: number, direction: Direction): number {
+  const cells = [...list.children] as HTMLElement[]
+  const columnCount = cells.filter(({ offsetTop }) => offsetTop === cells[0].offsetTop).length
+  return index + direction * columnCount
 }
 
 /** Passes on which photo was clicked, on which of its buttons, and whether with Shift. */

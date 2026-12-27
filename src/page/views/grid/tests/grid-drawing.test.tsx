@@ -68,11 +68,13 @@ describe('AlbumGrid with more photos than fit near the screen', () => {
     expect(style.getPropertyValue('--height-below')).toBe(`${245 * 314}px`)
   })
 
-  it('gives every row the height and gap of GridRows', () => {
+  it('gives every cell, heading and gap the height of GridRows', () => {
     render(<TestGrid initial={aCullState({ photos })} />)
 
-    const { gridAutoRows, rowGap } = screen.getByRole('list').style
-    expect({ gridAutoRows, rowGap }).toEqual({ gridAutoRows: '304px', rowGap: '10px' })
+    const { style } = screen.getByRole('list')
+    expect(style.rowGap).toBe('10px')
+    expect(style.getPropertyValue('--cell-height')).toBe('304px')
+    expect(style.getPropertyValue('--heading-height')).toBe('48px')
   })
 
   it('draws the photo it starts at, far down, with the focus', () => {

@@ -1,11 +1,14 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { aGridListing } from '../../../../../testUtils/a-grid-listing'
 import { stubGridLayout } from '../../../../../testUtils/fake-layout'
 import type { DrawnPhotos } from '../drawn-photos'
+import type { GridListing } from '../grid-listing'
 import { GridPlace } from '../grid-place'
 import { useDrawnPhotos } from '../use-drawn-photos'
 
 const photoIds = Array.from({ length: 100 }, (_, index) => `${index}`)
+const listing = aGridListing(photoIds)
 const getRange = ({ start, end }: DrawnPhotos) => ({ start, end })
 
 describe('useDrawnPhotos', () => {
@@ -13,7 +16,7 @@ describe('useDrawnPhotos', () => {
   let list: HTMLUListElement
 
   const renderDrawn = (focusedId = '0') =>
-    renderHook(() => useDrawnPhotos({ current: list }, photoIds, focusedId, null))
+    renderHook(() => useDrawnPhotos({ current: list }, listing, focusedId, null))
 
   beforeEach(() => {
     removeLayout = stubGridLayout(4)
@@ -43,7 +46,7 @@ describe('useDrawnPhotos', () => {
       })
 
       renderHook(() => {
-        const drawn = useDrawnPhotos({ current: list }, photoIds, '80', null)
+        const drawn = useDrawnPhotos({ current: list }, listing, '80', null)
         results.push(drawn)
       })
 
@@ -82,12 +85,23 @@ describe('useDrawnPhotos', () => {
     expect(getRange(result.current)).toEqual({ start: 0, end: 25 })
   })
 
+  it('draws again when months are turned on', () => {
+    const { result, rerender } = renderHook(
+      (shown: GridListing) => useDrawnPhotos({ current: list }, shown, '0', null),
+      { initialProps: listing },
+    )
+
+    rerender(aGridListing(photoIds, [0, 2]))
+
+    expect(getRange(result.current)).toEqual({ start: 0, end: 14 })
+  })
+
   describe('with a place to return to', () => {
     // Photo 80 starts row 20, which was 20px down the window.
     const renderReturning = () => {
       const initialProps = new GridPlace(photoIds, '0', { index: 80, offset: 20 })
       return renderHook(
-        (place: GridPlace) => useDrawnPhotos({ current: list }, photoIds, '0', place),
+        (place: GridPlace) => useDrawnPhotos({ current: list }, listing, '0', place),
         { initialProps },
       )
     }

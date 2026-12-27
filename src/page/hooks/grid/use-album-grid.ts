@@ -3,7 +3,9 @@ import { type CullAlbum, DEFAULT_GAP_SECONDS, type PhotoOrder } from '../../../c
 import type { CullSession } from '../../session/cull-session'
 import { usePhotoList } from '../use-photo-list'
 import { useShortcuts } from '../shortcuts/use-shortcuts'
+import { GridListing } from './drawing/grid-listing'
 import { GridPlace } from './drawing/grid-place'
+import { GridScreen } from './drawing/grid-screen'
 import { GridActions } from './grid-actions'
 import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'
@@ -27,19 +29,30 @@ export type AlbumGridState = ReturnType<typeof useAlbumGrid>
 export function useAlbumGrid(ports: AlbumGridPorts) {
   const { session, arrangement } = ports
   const [gapText, setGapText] = useState(String(DEFAULT_GAP_SECONDS))
-  const { listed, photoIds } = useListedPhotos(session.state.album, arrangement)
+  const listing = useListing(session.state.album, arrangement)
+  const { photoIds } = listing
   const [initialId] = useState(() => findInitialId(ports, photoIds))
-  const list = usePhotoList(photoIds, { initialId, startId: getSelectedGroupStart(session) })
+  const list = usePhotoList(photoIds, buildListPorts(session, listing, initialId))
   const selection = usePhotoSelection(photoIds)
-  const screens = buildScreens(ports, photoIds, list)
+  const screens = buildScreens(ports, listing, list)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
   const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))
   const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   return {
-    ...{ listed, photoIds, list, gapText, setGapText, selection, opener, actions, pane },
+    ...{ listing, list, gapText, setGapText, selection, opener, actions, pane },
     returnPlace: useReturnPlace(ports.returnPlace),
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
     ...buildClickHandlers(list, actions),
+  }
+}
+
+/** The next row comes from GridRows, since it may not be drawn. */
+function buildListPorts(session: CullSession, listing: GridListing, initialId: string | null) {
+  return {
+    initialId,
+    startId: getSelectedGroupStart(session),
+    findInNextRowFn: (list: HTMLElement, index: number, direction: -1 | 1) =>
+      GridScreen.measure(list, listing).rows.findInNextRow(index, direction),
   }
 }
 
@@ -68,7 +81,7 @@ function useReturnPlace(place: GridPlace | null): GridPlace | null {
 }
 
 /** The first photo with the focus, or null for the first one listed. */
-function findInitialId(ports: AlbumGridPorts, photoIds: string[]): string | null {
+function findInitialId(ports: AlbumGridPorts, photoIds: readonly string[]): string | null {
   const { session, viewedId, returnPlace } = ports
   const viewedOrNext = viewedId && findNearestListed(session.state.album, photoIds, viewedId)
   return returnPlace?.findFocus(photoIds) ?? viewedOrNext ?? getSelectedGroupStart(session)
@@ -81,11 +94,11 @@ function getSelectedGroupStart({ state }: CullSession): string | null {
 /** Measures where the grid is before either view takes its place. */
 function buildScreens(
   { onCompare, onView, onLeave }: AlbumGridPorts,
-  photoIds: string[],
+  listing: GridListing,
   { listRef, focusedId }: Pick<ReturnType<typeof usePhotoList>, 'listRef' | 'focusedId'>,
 ): ScreenOpeners {
   const leave = () => {
-    if (listRef.current) onLeave(GridPlace.measure(listRef.current, photoIds, focusedId))
+    if (listRef.current) onLeave(GridPlace.measure(listRef.current, listing, focusedId))
   }
   const leaveThen = (openFn: (photoIds: readonly string[]) => void) => (ids: readonly string[]) => {
     leave()
@@ -97,7 +110,7 @@ function buildScreens(
 /** Starts again from the top, which is where the last photo of the old order goes. */
 function buildSortHandler(
   session: CullSession,
-  photoIds: string[],
+  photoIds: readonly string[],
   focusFn: (photoId: string) => void,
 ) {
   return (order: PhotoOrder) => {
@@ -107,15 +120,17 @@ function buildSortHandler(
   }
 }
 
-function useListedPhotos(album: CullAlbum, { filter, year }: GridArrangement) {
-  return useMemo(() => {
-    const listed = album.getListedPhotos(filter, null, year)
-    return { listed, photoIds: listed.map(({ id }) => id) }
-  }, [album, filter, year])
+function useListing(album: CullAlbum, { filter, year, isByMonth }: GridArrangement): GridListing {
+  const photos = useMemo(() => album.getListedPhotos(filter, null, year), [album, filter, year])
+  return useMemo(() => GridListing.build(photos, isByMonth), [photos, isByMonth])
 }
 
 /** The photo itself, or the next one listed when the filter now hides it. */
-function findNearestListed({ photos }: CullAlbum, listedIds: string[], photoId: string): string {
+function findNearestListed(
+  { photos }: CullAlbum,
+  listedIds: readonly string[],
+  photoId: string,
+): string {
   const listed = new Set(listedIds)
   const index = photos.findIndex(({ id }) => id === photoId)
   return photos.slice(Math.max(0, index)).find(({ id }) => listed.has(id))?.id ?? photoId

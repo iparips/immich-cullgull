@@ -31,6 +31,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Marks each photo as a keeper, to be deleted, or to be archived. Immich favourites show a star and start out as keepers.
 - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. One undo takes a delete back. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
+- Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -166,6 +167,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
 - "All", "Unpicked" and "Picked" choose which photos show.
+- "Group by month" puts a heading above each month's photos. It changes no group.
 
 ## Deleting And Restoring
 

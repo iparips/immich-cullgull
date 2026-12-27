@@ -188,6 +188,21 @@ describe('CompareView', () => {
     expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'picked']])
   })
 
+  it('moves a whole row with the up and down arrows, counting the first', () => {
+    renderGroup(aGroup({ photoIds: ['a', 'b', 'c'] }))
+    const tiles = [...document.querySelectorAll('.tile')]
+    tiles.forEach((tile, index) =>
+      Object.defineProperty(tile, 'offsetTop', { value: index < 2 ? 0 : 200 }),
+    )
+    const getFocusedIndex = () =>
+      tiles.findIndex((tile) => tile.getAttribute('aria-current') === 'true')
+
+    press('ArrowDown')
+    expect(getFocusedIndex()).toBe(2)
+    press('ArrowUp')
+    expect(getFocusedIndex()).toBe(0)
+  })
+
   it('undoes the last delete from the Undo section', () => {
     const lastMove = new LastMove(['x'], [], [], [])
     const session = renderGroup(aGroup(), [], { lastMove })

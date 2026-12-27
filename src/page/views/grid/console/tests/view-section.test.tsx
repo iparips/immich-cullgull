@@ -25,6 +25,17 @@ describe('ViewSection', () => {
     expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('picked', 2024)]])
   })
 
+  it('shows "Group by month" pressed while on, and passes on the change', () => {
+    const props = { ...albumGridProps(), arrangement: new GridArrangement('all', null, true) }
+    render(<AlbumGrid {...props} session={aCullSession()} />)
+    const button = screen.getByText('Group by month')
+
+    fireEvent.click(button)
+
+    expect(button.getAttribute('aria-pressed')).toBe('true')
+    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('all', null, false)]])
+  })
+
   it('groups by the seconds typed, from "Auto group (A)"', () => {
     const photos = ['00', '20'].map((second) =>
       aPhoto({ id: second, takenAt: `2026-05-01T10:00:${second}.000Z` }),

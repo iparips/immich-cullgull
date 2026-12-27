@@ -1,4 +1,5 @@
 import { DrawnPhotos } from './drawn-photos'
+import type { GridListing } from './grid-listing'
 import { GridRows } from './grid-rows'
 
 const SPACE_ABOVE = 8
@@ -13,11 +14,11 @@ export class GridScreen {
     readonly height: number,
   ) {}
 
-  static measure(list: HTMLElement, photoCount: number): GridScreen {
+  static measure(list: HTMLElement, listing: GridListing): GridScreen {
     // Lists the width of every column the browser fitted, filled or not.
     const columnCount = getComputedStyle(list).gridTemplateColumns.split(' ').length
     return new GridScreen(
-      new GridRows(photoCount, columnCount),
+      new GridRows(listing.photoIds.length, columnCount, listing.monthStarts),
       -list.getBoundingClientRect().top,
       window.innerHeight,
     )
@@ -48,9 +49,12 @@ export class GridScreen {
     return offset + GridRows.CELL_HEIGHT > 0 && offset < this.height
   }
 
-  /** How far to scroll to bring a cell at that offset into view, moving as little as possible. */
-  getScrollTo(offset: number): number {
-    const pastTop = offset - SPACE_ABOVE
+  /**
+   * How far to scroll to bring a cell at that offset into view, moving as little as possible.
+   * headingHeight is room to leave above the cell.
+   */
+  getScrollTo(offset: number, headingHeight = 0): number {
+    const pastTop = offset - headingHeight - SPACE_ABOVE
     const pastBottom = offset + GridRows.CELL_HEIGHT + SPACE_BELOW - this.height
     return Math.min(pastTop, Math.max(pastBottom, 0))
   }

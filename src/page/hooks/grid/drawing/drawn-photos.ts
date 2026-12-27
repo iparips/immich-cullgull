@@ -16,11 +16,11 @@ export class DrawnPhotos {
   static build(rows: GridRows, screenTop: number, screenBottom: number): DrawnPhotos {
     const start = rows.findRowStart(screenTop - PIXELS_BEYOND_SCREEN)
     const lastRowStart = rows.findRowStart(screenBottom + PIXELS_BEYOND_SCREEN)
-    return new DrawnPhotos(rows, start, Math.min(lastRowStart + rows.columnCount, rows.photoCount))
+    return new DrawnPhotos(rows, start, rows.findRowEnd(lastRowStart))
   }
 
   get heightAbove(): number {
-    return this.rows.getCellTop(this.start)
+    return this.rows.getRowTop(this.start)
   }
 
   get heightBelow(): number {
