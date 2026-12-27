@@ -9,7 +9,7 @@ updated: 2026-12-28
 
 ### Decision
 
-Option 1. The user: go with the recommendation.
+Option 1, replaced the same day by D4: the page remembers its own adds, and uses Immich's date only until the first one.
 
 ### Problem
 

@@ -25,7 +25,8 @@ The user asked for a menu on right-click, for one photo or a selection, that add
 
 ### Choosing An Album
 
-- The album most recently added to is at the top, set apart from the rest. The page goes by the date Immich last updated each album, so adds from a phone count too, per D1. D4 reopens this.
+- The album most recently added to is at the top, set apart from the rest. The page remembers the last album it added to, a new one included, even after a restart.
+- Until its first add, the page goes by the date Immich last updated each album, per D4. The same holds when the remembered album is not in the list.
 - The other albums follow in reverse alphabetical order, Z to A.
 - The album that is open is left out, since its photos are in it already. So are shared albums that the user may only view.
 - A search bar above the list narrows it to albums whose name contains the text typed, in capitals or not. The order stays the same.

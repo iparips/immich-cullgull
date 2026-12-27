@@ -7,13 +7,13 @@ updated: 2026-12-28
 
 ## Requirements Review
 
-2026-12-28. The reviewer's verdict: not ready. The stage waits for the user's answer to D4.
+2026-12-28. The reviewer's verdict: not ready. The stage is ready for design now that the findings are settled.
 
 ### Req-1: Deleting photos can also put an album at the top [parked]
 
 Listing albums makes Immich choose a new cover for any album whose cover photo is in the trash, and a database trigger then sets that album's updated date. Checked in Immich v4.0.1's source, in album.service.ts, album.repository.ts and functions.ts.
 
-Parked: D4 in the decisions.
+Parked as D4, which the user settled on 2026-12-28: the page remembers its own adds.
 
 ### Req-2: Two filters on the album list exist only as assumptions [fixed]
 

@@ -5,9 +5,11 @@ updated: 2026-12-28
 
 # The Album At The Top
 
-## D4: Deleting photos can move an album to the top. Is that acceptable? [open, blocking]
+## D4: Deleting photos can move an album to the top. Is that acceptable? [resolved 2026-12-28]
 
-Blocks the design of the album list, and whether the page stores anything.
+### Decision
+
+Option 2. The user: go with the recommendation. This replaces the answer to D1.
 
 ### Problem
 

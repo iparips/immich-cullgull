@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Decisions
 
-D4 is open and blocks the design. The other three are settled.
+All four decisions are settled. D4 replaces the answer to D1.
 
 - [2-the-menu.md](2-the-menu.md) - D1 to D3: which album comes first, where the menu opens, and what a right-click outside the selection acts on
 - [4-the-top-album.md](4-the-top-album.md) - D4: whether deleting photos may move an album to the top

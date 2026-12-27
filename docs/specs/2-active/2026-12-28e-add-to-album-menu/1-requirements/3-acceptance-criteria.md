@@ -20,12 +20,12 @@ Then  Immich shows all five in "Beach"
 And   they are still in the test album
 ```
 
-### An add from elsewhere moves an album to the top
+### Deleting a cover photo leaves the top album alone
 
 ```gherkin
-Given a photo just added to "Recipes" in Immich's own app
-When  the user right-clicks a photo in the grid
-Then  "Recipes" is at the top of the menu
+Given a photo just added to "Beach" on this page
+When  the user deletes the cover photo of "Recipes" here, then right-clicks another photo
+Then  "Beach" is still at the top of the menu
 ```
 
 ### A new album is made with the photos in it
