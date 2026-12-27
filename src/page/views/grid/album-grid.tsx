@@ -22,8 +22,7 @@ export function AlbumGrid(props: AlbumGridProps) {
         selectedIds={grid.selection.selectedIds}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
-        onCompareGroup={() => grid.actions.compareGroup()}
-        onView={() => grid.actions.view(grid.list.focusedId)}
+        opener={grid.opener}
         isUnpickedOnly={props.isUnpickedOnly}
         onToggleUnpicked={props.onToggleUnpicked}
         onGroupByTime={() => grid.actions.groupByTime()}

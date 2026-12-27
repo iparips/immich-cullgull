@@ -281,14 +281,6 @@ describe('AlbumGrid', () => {
 
       expect(onCompare).not.toHaveBeenCalled()
     })
-
-    it('does nothing with Enter when there are no groups', () => {
-      renderGrid(aCullSession())
-
-      press('Enter')
-
-      expect(onCompare).not.toHaveBeenCalled()
-    })
   })
 
   it('names the other albums under each photo, and marks a video', () => {

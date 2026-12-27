@@ -4,7 +4,8 @@ import type { CullSession } from '../../session/cull-session'
 import { usePhotoList } from '../use-photo-list'
 import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { GridPlace } from './drawing/grid-place'
-import { GridActions, type ScreenOpeners } from './grid-actions'
+import { GridActions } from './grid-actions'
+import { GridOpener, type ScreenOpeners } from './grid-opener'
 import { usePhotoSelection } from './use-photo-selection'
 
 export interface AlbumGridPorts extends ScreenOpeners {
@@ -14,6 +15,7 @@ export interface AlbumGridPorts extends ScreenOpeners {
   isUnpickedOnly: boolean
   /** The only year shown, or null for every year. */
   year: number | null
+  onToggleUnpicked: () => void
   /** Where the grid was when the user left it, or null to start afresh. */
   returnPlace: GridPlace | null
   /** Told before the grid gives way to another view. */
@@ -29,12 +31,22 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const list = usePhotoList(photoIds, { initialId, startId: getSelectedGroupStart(session) })
   const selection = usePhotoSelection(photoIds)
   const screens = buildScreens(ports, photoIds, list)
-  const actions = new GridActions(session, selection, { gapText, year }, screens)
+  const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
+  const actions = new GridActions(session, selection, opener, { ...ports, gapText })
   const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   return {
-    ...{ listed, photoIds, list, gapText, setGapText, selection, actions, pane },
+    ...{ listed, photoIds, list, gapText, setGapText, selection, opener, actions, pane },
     returnPlace: useReturnPlace(ports.returnPlace),
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
+    ...buildClickHandlers(list, actions),
+  }
+}
+
+function buildClickHandlers(
+  list: Pick<ReturnType<typeof usePhotoList>, 'buildClickHandler'>,
+  actions: GridActions,
+) {
+  return {
     handleClick: list.buildClickHandler((...click) => actions.handleClick(...click)),
     handleDoubleClick: list.buildClickHandler((id, action) =>
       actions.handleDoubleClick(id, action),
@@ -62,7 +74,7 @@ function getSelectedGroupStart({ state }: CullSession): string | null {
 
 /** Measures where the grid is before either view takes its place. */
 function buildScreens(
-  { onCompare, onView, onLeave, onToggleUnpicked }: AlbumGridPorts,
+  { onCompare, onView, onLeave }: AlbumGridPorts,
   photoIds: string[],
   { listRef, focusedId }: Pick<ReturnType<typeof usePhotoList>, 'listRef' | 'focusedId'>,
 ): ScreenOpeners {
@@ -73,7 +85,7 @@ function buildScreens(
     leave()
     openFn(ids)
   }
-  return { onCompare: leaveThen(onCompare), onView: leaveThen(onView), onToggleUnpicked }
+  return { onCompare: leaveThen(onCompare), onView: leaveThen(onView) }
 }
 
 /** Starts again from the top, which is where the last photo of the old order goes. */

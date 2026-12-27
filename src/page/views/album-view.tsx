@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../wire/models/timeline'
+import { useBlurOnClick } from '../hooks/use-blur-on-click'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
@@ -35,6 +36,7 @@ interface AlbumScreenProps {
 
 function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
   const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
+  useBlurOnClick()
   const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
   const [year, setYear] = useState<number | null>(null)
   const { album, groups } = session.state

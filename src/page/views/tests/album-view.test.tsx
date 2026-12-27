@@ -76,7 +76,7 @@ describe('AlbumView', () => {
     await screen.findByAltText('a.jpg')
 
     fireEvent.click(screen.getByText('Show unpicked (R)'))
-    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
     expect(screen.getByText('1 of 1')).toBeTruthy()
 
     fireEvent.keyDown(document.body, { key: 'Escape' })
@@ -90,7 +90,7 @@ describe('AlbumView', () => {
 
     fireEvent.click(await screen.findByAltText('a.jpg'))
     fireEvent.click(screen.getByAltText('b.jpg'))
-    fireEvent.click(screen.getByText('Compare the 2 selected (F)'))
+    fireEvent.click(screen.getByText('Compare the 2 selected (Enter)'))
     expect(document.querySelectorAll('.tile')).toHaveLength(2)
 
     fireEvent.keyDown(document.body, { key: 'u' })
@@ -105,7 +105,7 @@ describe('AlbumView', () => {
     await screen.findByAltText('a.jpg')
     fireEvent.keyDown(document.body, { key: 'a' })
 
-    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.doubleClick(screen.getByAltText('a.jpg'))
     fireEvent.keyDown(document.body, { key: 'ArrowRight' })
     expect(screen.queryByAltText('a.jpg')).toBeNull()
     expect(screen.getByAltText('b.jpg')).toBeTruthy()
@@ -118,7 +118,7 @@ describe('AlbumView', () => {
     render(<AlbumView api={fake.api} album={album} />)
     await screen.findByAltText('a.jpg')
 
-    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
     fireEvent.keyDown(document.body, { key: 'ArrowRight' })
     fireEvent.keyDown(document.body, { key: 'Escape' })
 
@@ -137,7 +137,7 @@ describe('AlbumView', () => {
     fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2021' } })
     expect(screen.queryByAltText('2019.jpg')).toBeNull()
 
-    fireEvent.keyDown(document.body, { key: 'f' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
     expect(screen.getByText('1 of 1')).toBeTruthy()
   })
 

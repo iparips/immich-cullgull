@@ -1,6 +1,7 @@
 import type { Photo } from '../../../wire/models/photo'
 import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
+import { GroupOpener } from '../group-opener'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
 import type { ViewportControls } from '../use-viewport'
@@ -49,10 +50,7 @@ export class PhotoActions {
   }
 
   viewGroup(): void {
-    const { groupIndex, session } = this
-    if (groupIndex === null || session.isMoving) return
-    session.update((state) => state.selectGroup(groupIndex))
-    this.screens.onCompare(session.state.groups[groupIndex].photoIds)
+    GroupOpener.open(this.session, this.groupIndex, this.screens.onCompare)
   }
 
   toggleMark(mark: ToggledMark): void {
