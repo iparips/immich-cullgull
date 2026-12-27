@@ -4,6 +4,7 @@ import type { Photo } from '../../../wire/models/photo'
 import { useScrollIntoView } from '../../hooks/use-scroll-into-view'
 import { FavouriteStar } from '../favourite-star'
 import { GroupColour } from '../group-colour'
+import { MarkButtons } from '../mark-buttons'
 import { OtherAlbums } from '../other-albums'
 
 export interface AlbumCellProps {
@@ -13,19 +14,21 @@ export interface AlbumCellProps {
   groupNumber: number | null
   isInCurrentGroup: boolean
   isPicked: boolean
+  isCulled: boolean
   isSelected: boolean
   isFocused: boolean
 }
 
-function getClassName({ groupNumber, isInCurrentGroup }: AlbumCellProps): string {
-  if (groupNumber === null) return 'cell'
+function getClassName({ groupNumber, isInCurrentGroup, isCulled }: AlbumCellProps): string {
+  const cell = isCulled ? 'cell culled' : 'cell'
+  if (groupNumber === null) return cell
   const colour = GroupColour.getClassName(groupNumber - 1)
-  return `cell grouped ${colour}${isInCurrentGroup ? ' in-group' : ''}`
+  return `${cell} grouped ${colour}${isInCurrentGroup ? ' in-group' : ''}`
 }
 
 /** Its clicks are handled by AlbumGrid, so that an album of thousands redraws only what changed. */
 export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
-  const { photo, groupNumber, isPicked, isSelected } = props
+  const { photo, groupNumber, isPicked, isCulled, isSelected } = props
   const ref = useScrollIntoView(props.isFocused)
   return (
     <li
@@ -37,9 +40,7 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
     >
       <img src={PageApi.getImageUrl(photo, 'thumbnail')} alt={photo.fileName} loading="lazy" />
       <div className="marks">
-        <button data-action="pick" aria-pressed={isPicked}>
-          {isPicked ? 'Picked' : 'Pick'}
-        </button>
+        <MarkButtons isPicked={isPicked} isCulled={isCulled} />
         <button data-action="view">View</button>
         {groupNumber !== null && (
           <button data-action="group" className="group-label">

@@ -10,7 +10,7 @@ const at = (id: string, seconds: number) =>
   aPhoto({ id, takenAt: new Date(START + seconds * 1000).toISOString() })
 // Two bursts, a minute apart.
 const photos = [at('a', 0), at('b', 1), at('c', 2), at('x', 60), at('y', 61)]
-const album = new CullAlbum(photos, new Set(), new Set())
+const album = new CullAlbum(photos, new Set(), new Set(), new Set())
 const aState = (groups: PhotoGroup[], currentIndex: number | null = null) =>
   new CullState(album, groups, currentIndex)
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
@@ -66,10 +66,7 @@ describe('CullState', () => {
       expect(state).toEqual(
         new CullState(
           album,
-          [
-            new PhotoGroup(['a', 'b'], new Set(), false),
-            new PhotoGroup(['c', 'x'], new Set(), true),
-          ],
+          [new PhotoGroup(['a', 'b'], false), new PhotoGroup(['c', 'x'], true)],
           null,
         ),
       )
@@ -83,7 +80,11 @@ describe('CullState', () => {
 
     it('leaves videos out, and makes no group from fewer than two photos', () => {
       const video = aPhoto({ id: 'video', isVideo: true })
-      const state = new CullState(new CullAlbum([...photos, video], new Set(), new Set()), [], null)
+      const state = new CullState(
+        new CullAlbum([...photos, video], new Set(), new Set(), new Set()),
+        [],
+        null,
+      )
 
       expect(getGroupedIds(state.groupByHand(['a', 'b', 'video']))).toEqual([['a', 'b']])
       expect(state.groupByHand(['a', 'video'])).toBe(state)
@@ -97,13 +98,17 @@ describe('CullState', () => {
   describe('moveOn', () => {
     const second = aGroup({ photoIds: ['x', 'y'] })
 
-    it('marks hidden and shown photos looked at, and selects the next when more groups follow', () => {
-      const first = aGroup({ photoIds: ['a', 'b'], hiddenIds: ['b'] })
+    it('marks its photos looked at, and selects the next when more groups follow', () => {
+      const first = aGroup({ photoIds: ['a', 'b'] })
 
       const state = aState([first, second], 0).moveOn()
 
       expect(state).toEqual(
-        new CullState(new CullAlbum(photos, new Set(), new Set(['a', 'b'])), [second], 0),
+        new CullState(
+          new CullAlbum(photos, new Set(), new Set(['a', 'b']), new Set()),
+          [second],
+          0,
+        ),
       )
     })
 
@@ -144,7 +149,7 @@ describe('CullState', () => {
       const smaller = album.remove(['b'])
 
       expect(aState([first, second]).replaceAlbum(smaller)).toEqual(
-        new CullState(smaller, [new PhotoGroup(['a'], new Set(), false), second], null),
+        new CullState(smaller, [new PhotoGroup(['a'], false), second], null),
       )
     })
 

@@ -1,21 +1,25 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPhoto } from '../../testUtils/a-photo'
+import { PhotoTrasher } from '../photo-trasher'
 import { RestTrasher } from '../rest-trasher'
 import { TrashRefusal } from '../trash-refusal'
 import { aFakeImmich } from './fakes'
 
 describe('RestTrasher', () => {
+  let immich: ReturnType<typeof aFakeImmich>
+  let trasher: RestTrasher
+
+  beforeEach(() => {
+    immich = aFakeImmich()
+    immich.readMarks.mockResolvedValue({ pickedIds: ['keeper'], culledIds: [] })
+    trasher = new RestTrasher(
+      new PhotoTrasher(immich.assetTrasher, immich.albumReader),
+      immich.markRepository,
+    )
+  })
+
   describe('trash', () => {
-    let immich: ReturnType<typeof aFakeImmich>
-    let trasher: RestTrasher
-
-    beforeEach(() => {
-      immich = aFakeImmich()
-      immich.readPickedIds.mockResolvedValue(['keeper'])
-      trasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.markRepository)
-    })
-
     describe('when trashing is refused', () => {
       it("trashes nothing when Immich's trash is off", async () => {
         immich.isTrashOn.mockResolvedValue(false)
@@ -49,7 +53,7 @@ describe('RestTrasher', () => {
       })
 
       it('leaves out a photo picked after the page loaded, and reports it kept', async () => {
-        immich.readPickedIds.mockResolvedValue(['keeper', 'b'])
+        immich.readMarks.mockResolvedValue({ pickedIds: ['keeper', 'b'], culledIds: [] })
 
         const outcome = await trasher.trash('album-1', {
           photoIds: ['a', 'b'],
@@ -99,6 +103,26 @@ describe('RestTrasher', () => {
           failure: 'Immich said no. The album could not be read again, so reload the page.',
         })
       })
+    })
+  })
+
+  describe('trashCulled', () => {
+    it('trashes what is still culled with nothing picked, and reports the rest kept', async () => {
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'] })
+
+      const outcome = await trasher.trashCulled('album-1', ['a', 'b'])
+
+      expect(immich.readMarks).toHaveBeenCalledWith('album-1')
+      expect(immich.trash.mock.calls).toEqual([[['a']]])
+      expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
+    })
+
+    it("trashes nothing when Immich's trash is off", async () => {
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'] })
+      immich.isTrashOn.mockResolvedValue(false)
+
+      await expect(trasher.trashCulled('album-1', ['a'])).rejects.toThrow(TrashRefusal)
+      expect(immich.trash).not.toHaveBeenCalled()
     })
   })
 })

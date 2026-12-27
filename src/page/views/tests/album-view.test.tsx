@@ -10,6 +10,7 @@ const album = { id: 'album-1', name: 'Beach Holiday', photoCount: 1 }
 const contents = {
   photos: ['a', 'b'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
   pickedIds: [],
+  culledIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   fullSizePixelBudget: 9,

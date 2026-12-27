@@ -5,7 +5,7 @@ import { TimeGrouper } from '../time-grouper'
 
 const at = (id: string, seconds: number) =>
   aPhoto({ id, takenAt: new Date(Date.UTC(2026, 4, 1) + seconds * 1000).toISOString() })
-const timeGroup = (...ids: string[]) => new PhotoGroup(ids, new Set(), false)
+const timeGroup = (...ids: string[]) => new PhotoGroup(ids, false)
 
 describe('TimeGrouper', () => {
   describe('group', () => {

@@ -2,7 +2,8 @@ import type { CullSession } from './cull-session'
 
 interface PlannedDelete {
   photoCount: number
-  keeperCount: number
+  /** Null when deleting needs no keeper. */
+  keeperCount: number | null
 }
 
 export class DeleteBlocker {
@@ -16,7 +17,7 @@ export class DeleteBlocker {
       [!session.isTrashOn, "Immich's trash is off"],
       [keeperCount === 0, 'Pick a photo to keep first'],
       [photoCount === 0, 'Nothing to delete'],
-      [session.hasUnsavedPicks, 'Saving picks'],
+      [session.hasUnsavedMarks, 'Saving picks and culls'],
       [session.otherAlbumNames === null, 'Checking other albums'],
     ]
     return reasons.find(([isBlocking]) => isBlocking)?.[1] ?? null

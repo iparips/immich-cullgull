@@ -15,7 +15,7 @@ export class CompareActions {
     private readonly controls: ViewportControls,
     private readonly onClose: () => void,
   ) {
-    this.rest = GroupRest.buildFromGroup(group, session.state.album.pickedIds)
+    this.rest = GroupRest.buildFromGroup(group, session.state.album)
   }
 
   findDeleteBlocker(): string | null {
@@ -29,19 +29,21 @@ export class CompareActions {
   }
 
   togglePick(photoId: string): void {
-    void this.session.setPicked(photoId, !this.session.state.album.pickedIds.has(photoId))
+    void this.session.toggleMark(photoId, 'picked')
   }
 
-  hide(photoId: string): void {
-    this.replaceGroup(this.group.hide(photoId))
+  toggleCull(photoId: string): void {
+    void this.session.toggleMark(photoId, 'culled')
   }
 
-  showAll(): void {
-    this.replaceGroup(this.group.showAll())
+  /** Takes the cull off every photo in the group, so that they show again. */
+  bringBackCulled(): void {
+    const { culledIds } = this.session.state.album
+    this.group.photoIds.filter((id) => culledIds.has(id)).forEach((id) => this.toggleCull(id))
   }
 
   ungroup(photoId: string): void {
-    this.replaceGroup(this.group.remove([photoId]))
+    this.session.update((state) => state.replaceCurrentGroup(this.group.remove([photoId])))
   }
 
   moveOn(): void {
@@ -57,7 +59,7 @@ export class CompareActions {
     return {
       ...ZoomShortcuts.build(this.controls),
       ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
-      'Shift+H': () => this.showAll(),
+      'Shift+C': () => this.bringBackCulled(),
       'Shift+D': () => this.deleteRest(),
       n: () => this.moveOn(),
       Escape: () => this.close(),
@@ -67,12 +69,8 @@ export class CompareActions {
   private buildPhotoShortcuts(photoId: string): Shortcuts {
     return {
       p: () => this.togglePick(photoId),
-      h: () => this.hide(photoId),
+      c: () => this.toggleCull(photoId),
       u: () => this.ungroup(photoId),
     }
-  }
-
-  private replaceGroup(group: PhotoGroup): void {
-    this.session.update((state) => state.replaceCurrentGroup(group))
   }
 }

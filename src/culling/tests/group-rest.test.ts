@@ -1,29 +1,22 @@
 import { describe, expect, it } from 'vitest'
+import { aCullState } from '../../testUtils/a-cull-session'
 import { aGroup } from '../../testUtils/a-group'
 import { GroupRest } from '../group-rest'
 
 describe('GroupRest', () => {
   describe('buildFromGroup', () => {
-    it('includes and counts an unpicked hidden photo', () => {
-      const group = aGroup({ photoIds: ['a', 'b', 'c'], hiddenIds: ['c'] })
+    const group = aGroup({ photoIds: ['a', 'b', 'c'] })
 
-      expect(GroupRest.buildFromGroup(group, new Set(['a']))).toEqual(
-        new GroupRest(['b', 'c'], 1, ['a']),
-      )
-    })
+    it('takes every unpicked photo, counts the culled ones and keeps the picks', () => {
+      const { album } = aCullState({ pickedIds: ['a'], culledIds: ['c'] })
 
-    it('makes a picked hidden photo a keeper and leaves it out of the count', () => {
-      const group = aGroup({ photoIds: ['a', 'b'], hiddenIds: ['a'] })
-
-      expect(GroupRest.buildFromGroup(group, new Set(['a']))).toEqual(
-        new GroupRest(['b'], 0, ['a']),
-      )
+      expect(GroupRest.buildFromGroup(group, album)).toEqual(new GroupRest(['b', 'c'], 1, ['a']))
     })
 
     it('has an ungrouped photo in none of them', () => {
-      const group = aGroup({ photoIds: ['a', 'b', 'c'], hiddenIds: ['c'] }).remove(['c'])
+      const { album } = aCullState({ pickedIds: ['a'], culledIds: ['c'] })
 
-      expect(GroupRest.buildFromGroup(group, new Set(['a', 'c']))).toEqual(
+      expect(GroupRest.buildFromGroup(group.remove(['c']), album)).toEqual(
         new GroupRest(['b'], 0, ['a']),
       )
     })

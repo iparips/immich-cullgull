@@ -30,6 +30,7 @@ export function CompareView(props: CompareViewProps) {
             loader={loader}
             otherNames={otherAlbumNames && (otherAlbumNames[photo.id] ?? NO_NAMES)}
             isPicked={state.album.pickedIds.has(photo.id)}
+            isCulled={false}
             isFocused={photo.id === list.focusedId}
           />
         ))}

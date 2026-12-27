@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PhotoIdRepository } from '../../../photo-ids'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { ApiRoutes } from '../api-routes'
+import { PhotoTrasher } from '../../photo-trasher'
 import { RestTrasher } from '../../rest-trasher'
 import { aFakeImmich } from '../../tests/fakes'
 
@@ -26,8 +27,12 @@ describe('ApiRoutes', () => {
     lookedAtRepository = new PhotoIdRepository('/nowhere')
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
-    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.markRepository)
+    restTrasher = new RestTrasher(
+      new PhotoTrasher(immich.assetTrasher, immich.albumReader),
+      immich.markRepository,
+    )
     vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
+    vi.spyOn(restTrasher, 'trashCulled')
     routes = new ApiRoutes({ ...immich, lookedAtRepository, restTrasher, fullSizePixelBudget: 9 })
   })
 
@@ -40,10 +45,10 @@ describe('ApiRoutes', () => {
       expect(await response?.json()).toEqual([{ id: ALBUM, name: 'Beach Holiday', photoCount: 3 }])
     })
 
-    it("returns an album's photos, picks, looked-at IDs, trash state and pixel budget", async () => {
+    it("returns an album's photos, marks, looked-at IDs, trash state and pixel budget", async () => {
       const photo = aPhoto({ id: PHOTO })
       immich.readPhotos.mockResolvedValue([photo])
-      immich.readPickedIds.mockResolvedValue([PHOTO])
+      immich.readMarks.mockResolvedValue({ pickedIds: [PHOTO], culledIds: [OTHER] })
       vi.mocked(lookedAtRepository.readAll).mockResolvedValue(new Set([PHOTO, OTHER]))
 
       const response = await send('GET', `/api/albums/${ALBUM}`)
@@ -52,6 +57,7 @@ describe('ApiRoutes', () => {
       expect(await response?.json()).toEqual({
         photos: [photo],
         pickedIds: [PHOTO],
+        culledIds: [OTHER],
         lookedAtIds: [PHOTO],
         isTrashOn: true,
         fullSizePixelBudget: 9,
@@ -69,13 +75,10 @@ describe('ApiRoutes', () => {
   })
 
   describe('changes', () => {
-    it.each([
-      ['PUT', 'pick'],
-      ['DELETE', 'unpick'],
-    ] as const)('sends %s of a pick to %s', async (method, change) => {
-      const response = await send(method, `/api/picks/${PHOTO}`)
+    it.each(['picked', 'culled', 'none'])('marks a photo %s', async (mark) => {
+      const response = await send('PUT', `/api/marks/${PHOTO}`, { mark })
 
-      expect(immich[change]).toHaveBeenCalledWith(PHOTO)
+      expect(immich.setMark).toHaveBeenCalledWith(PHOTO, mark)
       expect(response?.status).toBe(204)
     })
 
@@ -96,6 +99,16 @@ describe('ApiRoutes', () => {
       expect(restTrasher.trash).toHaveBeenCalledWith(ALBUM, request)
       expect(await response?.json()).toEqual(outcome)
     })
+  })
+
+  it('returns the outcome of trashing the culled', async () => {
+    const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
+    vi.mocked(restTrasher.trashCulled).mockResolvedValue(outcome)
+
+    const response = await send('POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [PHOTO] })
+
+    expect(restTrasher.trashCulled).toHaveBeenCalledWith(ALBUM, [PHOTO])
+    expect(await response?.json()).toEqual(outcome)
   })
 
   describe('images', () => {
@@ -125,7 +138,9 @@ describe('ApiRoutes', () => {
   describe('when a request is malformed', () => {
     it.each([
       ['GET', '/api/albums/not-a-uuid', undefined],
-      ['PUT', '/api/picks/..%2F..%2Fusers', undefined],
+      ['PUT', '/api/marks/..%2F..%2Fusers', { mark: 'picked' }],
+      ['PUT', `/api/marks/${PHOTO}`, { mark: 'starred' }],
+      ['POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [7] }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
       ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO], keeperIds: [7] }],
       ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO] }],
@@ -135,9 +150,10 @@ describe('ApiRoutes', () => {
 
       expect(response?.status).toBe(400)
       expect(immich.readPhotos).not.toHaveBeenCalled()
-      expect(immich.pick).not.toHaveBeenCalled()
+      expect(immich.setMark).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
       expect(restTrasher.trash).not.toHaveBeenCalled()
+      expect(restTrasher.trashCulled).not.toHaveBeenCalled()
     })
   })
 

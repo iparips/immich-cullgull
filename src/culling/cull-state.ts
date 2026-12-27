@@ -15,7 +15,7 @@ export class CullState {
   groupByTime(gapSeconds: number): CullState {
     const madeByHand = this.groups.filter(({ isMadeByHand }) => isMadeByHand)
     const takenIds = new Set(madeByHand.flatMap(({ photoIds }) => photoIds))
-    const free = this.album.getUnculledPhotos().filter(({ id }) => !takenIds.has(id))
+    const free = this.album.getPhotosToGroup().filter(({ id }) => !takenIds.has(id))
     const groups = this.sortByFirstPhoto([...madeByHand, ...TimeGrouper.group(free, gapSeconds)])
     return this.buildSelecting(groups, 0)
   }
@@ -26,7 +26,7 @@ export class CullState {
     const chosen = this.album.photos.filter(({ id, isVideo }) => chosenIds.has(id) && !isVideo)
     if (chosen.length < SMALLEST_GROUP) return this
     const ids = chosen.map(({ id }) => id)
-    const group = new PhotoGroup(ids, new Set(), true)
+    const group = new PhotoGroup(ids, true)
     const others = this.groups
       .map((other) => other.remove(ids))
       .filter((other) => other.photoIds.length >= SMALLEST_GROUP)

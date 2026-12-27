@@ -1,7 +1,9 @@
 import type { CullState } from '../../../culling'
+import type { CullSession } from '../../session/cull-session'
+import { TrashCulledButton } from './trash-culled-button'
 
 interface GridToolbarProps {
-  state: CullState
+  session: CullSession
   selectedCount: number
   gapText: string
   onGapChange: (gapText: string) => void
@@ -19,7 +21,8 @@ function describeGroups({ groups, currentIndex }: CullState): string {
 }
 
 export function GridToolbar(props: GridToolbarProps) {
-  const { photos, pickedIds } = props.state.album
+  const { state } = props.session
+  const { photos, pickedIds } = state.album
   return (
     <div className="toolbar">
       <span>
@@ -38,13 +41,14 @@ export function GridToolbar(props: GridToolbarProps) {
       <button onClick={props.onGroupSelected} disabled={props.selectedCount < 2}>
         Group the {props.selectedCount} selected (G)
       </button>
-      <span>{describeGroups(props.state)}</span>
-      <button onClick={props.onCompare} disabled={props.state.groups.length === 0}>
+      <span>{describeGroups(state)}</span>
+      <button onClick={props.onCompare} disabled={state.groups.length === 0}>
         Compare (Enter)
       </button>
       <button onClick={props.onReview} disabled={pickedIds.size === 0}>
         Review the unpicked (R)
       </button>
+      <TrashCulledButton session={props.session} />
       {pickedIds.size === 0 && <span className="blocker">Pick a photo to keep first</span>}
     </div>
   )

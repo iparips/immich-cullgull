@@ -2,13 +2,13 @@ import type { PageApi } from '../../page-api'
 import type { CullSession } from './cull-session'
 import { CullSessionRepository } from './cull-session-repository'
 import { GroupMover } from './group-mover'
-import { PickSaver } from './pick-saver'
+import { MarkSaver } from './mark-saver'
 import { SessionOpener } from './session-opener'
 import { SessionTrasher } from './session-trasher'
 
 type SessionChanges = Pick<
   CullSession,
-  'setPicked' | 'update' | 'moveOn' | 'trashRestOfGroup' | 'trashSelection'
+  'toggleMark' | 'update' | 'moveOn' | 'trashRestOfGroup' | 'trashSelection' | 'trashCulled'
 >
 
 export class CullSessionFactory {
@@ -30,14 +30,15 @@ export class CullSessionFactory {
     albumId: string,
     sessionRepository: CullSessionRepository,
   ): SessionChanges {
-    const pickSaver = new PickSaver(api, sessionRepository)
+    const markSaver = new MarkSaver(api, sessionRepository)
     const groupMover = new GroupMover(api, sessionRepository)
     const trasher = new SessionTrasher(api, albumId, sessionRepository, groupMover)
     return {
-      setPicked: (photoId, isPicked) => pickSaver.setPicked(photoId, isPicked),
+      toggleMark: (photoId, mark) => markSaver.toggle(photoId, mark),
       moveOn: () => groupMover.moveOn(),
       trashRestOfGroup: () => trasher.trashRestOfGroup(),
       trashSelection: (photoIds) => trasher.trashSelection(photoIds),
+      trashCulled: () => trasher.trashCulled(),
       update: (changeFn) => {
         if (!sessionRepository.get().isTrashing) sessionRepository.changeState(changeFn)
       },

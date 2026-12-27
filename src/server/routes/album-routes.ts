@@ -18,6 +18,11 @@ export class AlbumRoutes {
       path: /^\/api\/albums\/([^/]+)\/trash$/,
       answerFn: (request, id) => this.trash(request, id),
     },
+    {
+      method: 'POST',
+      path: /^\/api\/albums\/([^/]+)\/trash-culled$/,
+      answerFn: (request, id) => this.trashCulled(request, id),
+    },
   ]
 
   constructor(private readonly services: ApiServices) {}
@@ -28,15 +33,15 @@ export class AlbumRoutes {
 
   private async readAlbum(id: string): Promise<Response> {
     const albumId = RequestIds.check(id)
-    const [photos, pickedIds, allLookedAtIds, isTrashOn] = await Promise.all([
+    const [photos, marks, allLookedAtIds, isTrashOn] = await Promise.all([
       this.services.albumReader.readPhotos(albumId),
-      this.services.markRepository.readPickedIds(albumId),
+      this.services.markRepository.readMarks(albumId),
       this.services.lookedAtRepository.readAll(),
       this.services.assetTrasher.isTrashOn(),
     ])
     const lookedAtIds = photos.map((photo) => photo.id).filter((id) => allLookedAtIds.has(id))
     const { fullSizePixelBudget } = this.services
-    const contents = { photos, pickedIds, lookedAtIds, isTrashOn, fullSizePixelBudget }
+    const contents = { photos, ...marks, lookedAtIds, isTrashOn, fullSizePixelBudget }
     return Response.json(contents satisfies AlbumContents)
   }
 
@@ -52,5 +57,12 @@ export class AlbumRoutes {
       keeperIds: RequestIds.checkAll(body.keeperIds),
     })
     return Response.json(outcome)
+  }
+
+  private async trashCulled(request: Request, id: string): Promise<Response> {
+    const albumId = RequestIds.check(id)
+    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
+    const checkedIds = RequestIds.checkAll(photoIds)
+    return Response.json(await this.services.restTrasher.trashCulled(albumId, checkedIds))
   }
 }

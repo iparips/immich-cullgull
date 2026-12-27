@@ -11,6 +11,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Shows one photo at a time across the window, says which group it is in, and opens that group.
 - Gives each group a colour in the grid.
 - Marks a keeper with a pick. Immich favourites show a star and start out picked.
+- Marks a photo to be deleted with a cull, and trashes the culled photos in one go.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album after a review.
 - Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -44,23 +45,24 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 ## Keyboard Shortcuts
 
-| Key          | In the album grid          | One photo                      | Side by side         |
-| ------------ | -------------------------- | ------------------------------ | -------------------- |
-| Arrows       | Move focus                 | Left and right: previous, next | Move focus           |
-| P            | Pick or unpick             | Pick or unpick                 | Pick or unpick       |
-| F            | View one photo             | -                              | -                    |
-| Space        | Select for grouping        | -                              | -                    |
-| G            | Group the selected photos  | -                              | -                    |
-| A            | Group by time              | -                              | -                    |
-| Enter        | Compare a group            | View its group                 | -                    |
-| R            | Review the unpicked photos | -                              | -                    |
-| H, Shift+H   | -                          | -                              | Hide, show all       |
-| U            | -                          | -                              | Ungroup              |
-| +, -, 0      | -                          | Zoom in, out, reset            | Zoom in, out, reset  |
-| Shift+arrows | -                          | Move the zoomed area           | Move the zoomed area |
-| Shift+D      | -                          | -                              | Delete the rest      |
-| N            | -                          | -                              | Next group           |
-| Escape       | Clear the selection        | Back to the grid               | Back to the grid     |
+| Key          | In the album grid          | One photo                      | Side by side          |
+| ------------ | -------------------------- | ------------------------------ | --------------------- |
+| Arrows       | Move focus                 | Left and right: previous, next | Move focus            |
+| P            | Pick or unpick             | Pick or unpick                 | Pick or unpick        |
+| C            | Cull, or undo it           | Cull, or undo it               | Cull                  |
+| Shift+C      | -                          | -                              | Bring back the culled |
+| F            | View one photo             | -                              | -                     |
+| Space        | Select for grouping        | -                              | -                     |
+| G            | Group the selected photos  | -                              | -                     |
+| A            | Group by time              | -                              | -                     |
+| Enter        | Compare a group            | View its group                 | -                     |
+| R            | Review the unpicked photos | -                              | -                     |
+| U            | -                          | -                              | Ungroup               |
+| +, -, 0      | -                          | Zoom in, out, reset            | Zoom in, out, reset   |
+| Shift+arrows | -                          | Move the zoomed area           | Move the zoomed area  |
+| Shift+D      | -                          | -                              | Delete the rest       |
+| N            | -                          | -                              | Next group            |
+| Escape       | Clear the selection        | Back to the grid               | Back to the grid      |
 
 To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
 
@@ -78,18 +80,28 @@ Because favourites are keepers, an album holding one can be reviewed and trashed
 
 Picks stay after a cull. A photo picked in one album counts as picked in every album it is in.
 
+## Culls
+
+Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted until you press "Trash the culled" in the album grid, which needs no pick.
+
+- Culling a picked photo unpicks it, and picking a culled one takes the cull off.
+- Side by side, a culled photo leaves the view. "Bring back the culled" undoes every cull in the group.
+- Taking the cull off a favourite makes it picked again.
+- A photo culled in one album is culled in every album it is in.
+
 ## Deleting And Restoring
 
 - Deleting moves photos to Immich's trash. This page never deletes them permanently, and refuses to delete at all when Immich's trash is turned off.
 - Trashing a photo removes it from every album it is in, not only the one you are culling.
-- "Delete the rest" takes a group's hidden photos too, and the button says how many. Ungrouped photos are left alone.
+- "Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone.
+- A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Trash the culled" takes it again.
 - To get a photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 
 ## Memory
 
 Full-size photos take a lot of memory. Most groups need little, but the largest tested, about 60 photos, used about 3 GB once open and 6.5 GB when zoomed right in.
 
-If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from its default of 1.6 and start the page again. That setting covers the opened photos alone, so the tab uses more than the number you set. Photos in large groups then open less sharply, and say "Reduced detail". Hiding some of them sharpens the rest.
+If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from its default of 1.6 and start the page again. That setting covers the opened photos alone, so the tab uses more than the number you set. Photos in large groups then open less sharply, and say "Reduced detail". Culling or ungrouping some of them sharpens the rest.
 
 ## Starting Again
 

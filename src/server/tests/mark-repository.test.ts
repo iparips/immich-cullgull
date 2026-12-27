@@ -1,59 +1,80 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { AssetSearcher, FavouriteReader, ImmichRequestSender, PickRepository } from '../../immich'
+import { AssetSearcher, FavouriteReader, ImmichRequestSender, TagRepository } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
 import { MarkRepository } from '../mark-repository'
 
 describe('MarkRepository', () => {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
-  const pickRepository = new PickRepository(sender, searcher)
+  const pickTag = new TagRepository(sender, searcher, 'pick')
+  const cullTag = new TagRepository(sender, searcher, 'cull')
   const favouriteReader = new FavouriteReader(sender, searcher)
   const unpickedFavourites = new PhotoIdRepository('/nowhere')
-  const keepers = new MarkRepository(pickRepository, favouriteReader, unpickedFavourites)
+  const marks = new MarkRepository(pickTag, cullTag, favouriteReader, unpickedFavourites)
+  let changes: string[]
 
   beforeEach(() => {
     vi.restoreAllMocks()
-    vi.spyOn(pickRepository, 'readPickedIds').mockResolvedValue(['tagged', 'both'])
-    vi.spyOn(pickRepository, 'pick').mockResolvedValue()
-    vi.spyOn(pickRepository, 'unpick').mockResolvedValue()
+    changes = []
+    const record = (change: string) => () => Promise.resolve(void changes.push(change))
+    vi.spyOn(pickTag, 'readTaggedIds').mockResolvedValue(['tagged', 'both'])
+    vi.spyOn(cullTag, 'readTaggedIds').mockResolvedValue([])
+    vi.spyOn(pickTag, 'tag').mockImplementation(record('add pick'))
+    vi.spyOn(pickTag, 'untag').mockImplementation(record('remove pick'))
+    vi.spyOn(cullTag, 'tag').mockImplementation(record('add cull'))
+    vi.spyOn(cullTag, 'untag').mockImplementation(record('remove cull'))
     vi.spyOn(favouriteReader, 'readFavouriteIds').mockResolvedValue(['both', 'favourite'])
+    vi.spyOn(favouriteReader, 'isFavourite').mockResolvedValue(false)
     vi.spyOn(unpickedFavourites, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(unpickedFavourites, 'add').mockResolvedValue()
   })
 
-  describe('readPickedIds', () => {
-    it('returns tagged photos and favourites, each once', async () => {
-      expect(await keepers.readPickedIds('album-1')).toEqual(['tagged', 'both', 'favourite'])
+  describe('readMarks', () => {
+    it('returns tagged photos and favourites as picked, each once', async () => {
+      const { pickedIds } = await marks.readMarks('album-1')
+
+      expect(pickedIds).toEqual(['tagged', 'both', 'favourite'])
     })
 
     it('leaves out an unpicked favourite, unless it is tagged', async () => {
       vi.mocked(unpickedFavourites.readAll).mockResolvedValue(new Set(['both', 'favourite']))
 
-      expect(await keepers.readPickedIds('album-1')).toEqual(['tagged', 'both'])
+      const { pickedIds } = await marks.readMarks('album-1')
+
+      expect(pickedIds).toEqual(['tagged', 'both'])
+    })
+
+    it('returns culled photos, but for one that is also picked', async () => {
+      vi.mocked(cullTag.readTaggedIds).mockResolvedValue(['culled', 'tagged', 'favourite'])
+
+      const { culledIds } = await marks.readMarks('album-1')
+
+      expect(culledIds).toEqual(['culled'])
     })
   })
 
-  it('tags the photo on pick', async () => {
-    await keepers.pick('photo-1')
+  describe('setMark', () => {
+    it.each([
+      ['picked', ['add pick', 'remove cull']],
+      ['culled', ['add cull', 'remove pick']],
+      ['none', ['remove pick', 'remove cull']],
+    ] as const)('changes the tags for %s in the order %j', async (mark, expected) => {
+      await marks.setMark('photo-1', mark)
 
-    expect(pickRepository.pick).toHaveBeenCalledWith('photo-1')
-  })
+      expect(changes).toEqual(expected)
+    })
 
-  describe('unpick', () => {
-    it('removes the tag and remembers the photo when it is a favourite', async () => {
-      vi.spyOn(favouriteReader, 'isFavourite').mockResolvedValue(true)
+    it('remembers a favourite that is no longer picked', async () => {
+      vi.mocked(favouriteReader.isFavourite).mockResolvedValue(true)
 
-      await keepers.unpick('photo-1')
+      await marks.setMark('photo-1', 'culled')
 
-      expect(pickRepository.unpick).toHaveBeenCalledWith('photo-1')
       expect(unpickedFavourites.add).toHaveBeenCalledWith(['photo-1'])
     })
 
-    it('remembers nothing when the photo is not a favourite', async () => {
-      vi.spyOn(favouriteReader, 'isFavourite').mockResolvedValue(false)
-
-      await keepers.unpick('photo-1')
+    it('remembers nothing for a photo that is not a favourite', async () => {
+      await marks.setMark('photo-1', 'none')
 
       expect(unpickedFavourites.add).not.toHaveBeenCalled()
     })

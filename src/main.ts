@@ -5,7 +5,7 @@ import {
   FavouriteReader,
   ImageReader,
   ImmichRequestSender,
-  PickRepository,
+  TagRepository,
 } from './immich'
 import { PhotoIdRepository } from './photo-ids'
 import {
@@ -13,6 +13,7 @@ import {
   MarkRepository,
   PAGE_PORT,
   PageServer,
+  PhotoTrasher,
   RequestGuard,
   RestTrasher,
   ServerConfig,
@@ -32,15 +33,20 @@ function readConfig(): ServerConfig {
   }
 }
 
+function buildMarkRepository(sender: ImmichRequestSender, searcher: AssetSearcher): MarkRepository {
+  return new MarkRepository(
+    new TagRepository(sender, searcher, 'pick'),
+    new TagRepository(sender, searcher, 'cull'),
+    new FavouriteReader(sender, searcher),
+    new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
+  )
+}
+
 function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
-  const markRepository = new MarkRepository(
-    new PickRepository(sender, searcher),
-    new FavouriteReader(sender, searcher),
-    new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
-  )
+  const markRepository = buildMarkRepository(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
   return new ApiRoutes({
     albumReader,
@@ -48,7 +54,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     assetTrasher,
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
-    restTrasher: new RestTrasher(assetTrasher, albumReader, markRepository),
+    restTrasher: new RestTrasher(new PhotoTrasher(assetTrasher, albumReader), markRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
   })
 }

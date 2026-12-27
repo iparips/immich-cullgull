@@ -26,7 +26,7 @@ export function AlbumGrid({ session, viewedId, ...screens }: AlbumGridProps) {
   return (
     <>
       <GridToolbar
-        state={state}
+        session={session}
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
@@ -46,6 +46,7 @@ export function AlbumGrid({ session, viewedId, ...screens }: AlbumGridProps) {
               groupNumber={groupIndex === null ? null : groupIndex + 1}
               isInCurrentGroup={groupIndex !== null && groupIndex === state.currentIndex}
               isPicked={state.album.pickedIds.has(photo.id)}
+              isCulled={state.album.culledIds.has(photo.id)}
               isSelected={grid.selection.selectedIds.has(photo.id)}
               isFocused={photo.id === grid.list.focusedId}
             />

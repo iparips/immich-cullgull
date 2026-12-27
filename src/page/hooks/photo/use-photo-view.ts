@@ -1,5 +1,4 @@
-import { type MouseEvent, useRef, useState } from 'react'
-import { PhotoGroup } from '../../../culling'
+import { type MouseEvent, useRef } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
@@ -17,15 +16,16 @@ export interface PhotoViewPorts extends PhotoScreens {
 /** What the view of one photo shows, and does with keys and clicks. */
 export function usePhotoView({ api, session, photo, ...screens }: PhotoViewPorts) {
   const areaRef = useRef<HTMLUListElement>(null)
-  // The loader works on groups. A video has no full-size picture to load.
-  const [alone] = useState(() => new PhotoGroup([photo.id], new Set(), true))
+  // A video has no full-size picture to load.
   const loaded = photo.isVideo ? [] : [photo]
-  const loader = useFullSizePhotos(api, alone, loaded, session.fullSizePixelBudget)
+  const loader = useFullSizePhotos(api, loaded, photo.id, session.fullSizePixelBudget)
   const controls = useViewport(areaRef, [photo], loader)
   const actions = new PhotoActions(session, photo, controls, screens)
   useShortcuts(actions.buildShortcuts())
   const handleClick = (event: MouseEvent) => {
-    if ((event.target as Element).closest('[data-action="pick"]')) actions.togglePick()
+    const button = (event.target as Element).closest<HTMLElement>('[data-action]')
+    if (button?.dataset.action === 'pick') actions.togglePick()
+    if (button?.dataset.action === 'cull') actions.toggleCull()
   }
   return { areaRef, loader, actions, handleClick }
 }

@@ -21,7 +21,6 @@ export class TimeGrouper {
         (run) =>
           new PhotoGroup(
             run.map(({ id }) => id),
-            new Set(),
             false,
           ),
       )

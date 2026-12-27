@@ -2,16 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { CullSessionRepository } from '../cull-session-repository'
-import { PickSaver } from '../pick-saver'
+import { MarkSaver } from '../mark-saver'
 
-describe('PickSaver', () => {
+describe('MarkSaver', () => {
   describe('when one photo is changed again before the first change is saved', () => {
     let fake: ReturnType<typeof aPageApi>
     let sessionRepository: CullSessionRepository
 
-    const setPickedInTurn = (changes: boolean[]) => {
-      const saver = new PickSaver(fake.api, sessionRepository)
-      return Promise.all(changes.map((isPicked) => saver.setPicked('a', isPicked)))
+    const togglePick = (times: number) => {
+      const saver = new MarkSaver(fake.api, sessionRepository)
+      return Promise.all(Array.from({ length: times }, () => saver.toggle('a', 'picked')))
     }
 
     beforeEach(() => {
@@ -20,6 +20,7 @@ describe('PickSaver', () => {
       sessionRepository.replaceAlbum({
         photos: [aPhoto({ id: 'a' })],
         pickedIds: [],
+        culledIds: [],
         lookedAtIds: [],
         isTrashOn: true,
         fullSizePixelBudget: 9,
@@ -27,20 +28,20 @@ describe('PickSaver', () => {
     })
 
     it('goes back to what Immich holds when every change fails', async () => {
-      fake.setPicked.mockRejectedValue(new Error('Immich said no'))
+      fake.setMark.mockRejectedValue(new Error('Immich said no'))
 
-      await setPickedInTurn([true, false])
+      await togglePick(2)
 
-      const { state, hasUnsavedPicks, message } = sessionRepository.get()
+      const { state, hasUnsavedMarks, message } = sessionRepository.get()
       expect(state.album.pickedIds).toEqual(new Set())
-      expect(hasUnsavedPicks).toBe(false)
-      expect(message).toBe('The pick was not saved, so it is undone. Immich said no')
+      expect(hasUnsavedMarks).toBe(false)
+      expect(message).toBe('The change was not saved, so it is undone. Immich said no')
     })
 
     it('keeps the last change, and says nothing, when only an earlier one fails', async () => {
-      fake.setPicked.mockRejectedValueOnce(new Error('Immich said no')).mockResolvedValue()
+      fake.setMark.mockRejectedValueOnce(new Error('Immich said no')).mockResolvedValue()
 
-      await setPickedInTurn([true, false, true])
+      await togglePick(3)
 
       const { state, message } = sessionRepository.get()
       expect(state.album.pickedIds).toEqual(new Set(['a']))

@@ -9,9 +9,10 @@ export function aPageApi() {
     listAlbums: vi.spyOn(api, 'listAlbums'),
     readAlbum: vi.spyOn(api, 'readAlbum'),
     readOtherAlbumNames: vi.spyOn(api, 'readOtherAlbumNames'),
-    setPicked: vi.spyOn(api, 'setPicked'),
+    setMark: vi.spyOn(api, 'setMark'),
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
     trash: vi.spyOn(api, 'trash'),
+    trashCulled: vi.spyOn(api, 'trashCulled'),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

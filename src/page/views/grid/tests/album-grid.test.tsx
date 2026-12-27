@@ -27,26 +27,21 @@ describe('AlbumGrid', () => {
     vi.clearAllMocks()
   })
 
-  describe('picking', () => {
+  describe('marking', () => {
     it.each([
-      [[], true],
-      [['a'], false],
-    ])('sets the focused photo picked with P, when the picks are %j', (pickedIds, isPicked) => {
-      const session = aCullSession({ state: aCullState({ pickedIds }) })
-      renderGrid(session)
-
-      press('p')
-
-      expect(session.setPicked).toHaveBeenCalledWith('a', isPicked)
-    })
-
-    it('picks a photo from its button', () => {
+      ['p', 'Pick', 'picked'],
+      ['c', 'Cull', 'culled'],
+    ])('marks the focused photo with %s, and another from its %s button', (key, label, mark) => {
       const session = aCullSession()
       renderGrid(session)
 
-      fireEvent.click(screen.getAllByText('Pick')[1])
+      press(key)
+      fireEvent.click(screen.getAllByText(label)[1])
 
-      expect(session.setPicked).toHaveBeenCalledWith('b', true)
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+        ['a', mark],
+        ['b', mark],
+      ])
     })
 
     it('does nothing when the album is empty', () => {
@@ -56,7 +51,7 @@ describe('AlbumGrid', () => {
       press('p')
       press('ArrowDown')
 
-      expect(session.setPicked).not.toHaveBeenCalled()
+      expect(session.toggleMark).not.toHaveBeenCalled()
     })
   })
 
@@ -103,7 +98,7 @@ describe('AlbumGrid', () => {
       fireEvent.click(screen.getByText('Group the 2 selected (G)'))
 
       expect(getUpdatedState(session).groups).toEqual([
-        { photoIds: ['a', 'c'], hiddenIds: new Set(), isMadeByHand: true },
+        { photoIds: ['a', 'c'], isMadeByHand: true },
       ])
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
     })

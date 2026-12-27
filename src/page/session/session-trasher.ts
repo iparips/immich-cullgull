@@ -18,25 +18,37 @@ export class SessionTrasher {
     const { state } = this.sessionRepository.get()
     const group = state.getCurrentGroup()
     if (!group) return
-    const rest = GroupRest.buildFromGroup(group, state.album.pickedIds)
+    const rest = GroupRest.buildFromGroup(group, state.album)
     if (!rest.canBeTrashed()) return
-    const outcome = await this.trash({ photoIds: rest.photoIds, keeperIds: rest.keeperIds })
+    const outcome = await this.trashRest({ photoIds: rest.photoIds, keeperIds: rest.keeperIds })
     if (outcome?.keptIds.length === 0) await this.groupMover.moveOn()
     if (outcome) await this.showOutcome(outcome)
   }
 
   async trashSelection(photoIds: string[]): Promise<void> {
     const { pickedIds } = this.sessionRepository.get().state.album
-    const outcome = await this.trash({ photoIds, keeperIds: [...pickedIds] })
+    const outcome = await this.trashRest({ photoIds, keeperIds: [...pickedIds] })
     if (outcome) await this.showOutcome(outcome)
   }
 
+  async trashCulled(): Promise<void> {
+    const { state, isTrashing } = this.sessionRepository.get()
+    const photoIds = [...state.album.culledIds]
+    if (isTrashing || photoIds.length === 0) return
+    const outcome = await this.trash(() => this.api.trashCulled(this.albumId, photoIds))
+    if (outcome) await this.showOutcome(outcome)
+  }
+
+  private trashRest(request: TrashRequest): Promise<TrashOutcome | null> {
+    return this.trash(() => this.api.trash(this.albumId, request))
+  }
+
   /** Null when the server refused or could not be reached, having said so. */
-  private async trash(request: TrashRequest): Promise<TrashOutcome | null> {
+  private async trash(sendFn: () => Promise<TrashOutcome>): Promise<TrashOutcome | null> {
     if (this.sessionRepository.get().isTrashing) return null
     this.sessionRepository.change({ isTrashing: true, message: null })
     try {
-      return await this.api.trash(this.albumId, request)
+      return await sendFn()
     } catch (error) {
       this.sessionRepository.addToMessage((error as Error).message)
       await this.reloadAlbum()

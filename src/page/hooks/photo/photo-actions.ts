@@ -45,8 +45,11 @@ export class PhotoActions {
   }
 
   togglePick(): void {
-    const { id } = this.photo
-    void this.session.setPicked(id, !this.session.state.album.pickedIds.has(id))
+    void this.session.toggleMark(this.photo.id, 'picked')
+  }
+
+  toggleCull(): void {
+    void this.session.toggleMark(this.photo.id, 'culled')
   }
 
   buildShortcuts(): Shortcuts {
@@ -56,6 +59,7 @@ export class PhotoActions {
       ArrowRight: () => this.show(this.next),
       Enter: () => this.viewGroup(),
       p: () => this.togglePick(),
+      c: () => this.toggleCull(),
       Escape: () => this.close(),
     }
   }

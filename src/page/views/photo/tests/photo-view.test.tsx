@@ -102,10 +102,24 @@ describe('PhotoView', () => {
     fireEvent.click(screen.getByText('Pick'))
     fireEvent.click(screen.getByAltText('IMG_0001.jpg'))
 
-    expect(vi.mocked(session.setPicked).mock.calls).toEqual([
-      ['a', true],
-      ['a', true],
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+      ['a', 'picked'],
+      ['a', 'picked'],
     ])
+  })
+
+  it('culls the photo with C and from its button, and shows one that is culled', () => {
+    const state = aCullState({ photos, culledIds: ['a'] })
+    const session = renderPhoto(0, { state })
+
+    press('c')
+    fireEvent.click(screen.getByText('Culled'))
+
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+      ['a', 'culled'],
+      ['a', 'culled'],
+    ])
+    expect(document.querySelector('.tile')?.className).toBe('tile culled')
   })
 
   it('goes back to the grid with Escape and from its button', () => {

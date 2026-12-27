@@ -1,14 +1,20 @@
 import type { ImageSize } from '../../wire/models/image-size'
+import type { PhotoMark } from '../../wire/models/photo-mark'
+import { BadRequest } from './bad-request'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
+const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
 /** Marking single photos, and reading their images. */
 export class PhotoRoutes {
   readonly routes: readonly Route[] = [
-    { method: 'PUT', path: /^\/api\/picks\/([^/]+)$/, answerFn: (_, id) => this.pick(id) },
-    { method: 'DELETE', path: /^\/api\/picks\/([^/]+)$/, answerFn: (_, id) => this.unpick(id) },
+    {
+      method: 'PUT',
+      path: /^\/api\/marks\/([^/]+)$/,
+      answerFn: (request, id) => this.setMark(request, id),
+    },
     {
       method: 'POST',
       path: /^\/api\/looked-at$/,
@@ -23,13 +29,12 @@ export class PhotoRoutes {
 
   constructor(private readonly services: ApiServices) {}
 
-  private async pick(id: string): Promise<Response> {
-    await this.services.markRepository.pick(RequestIds.check(id))
-    return new Response(null, { status: 204 })
-  }
-
-  private async unpick(id: string): Promise<Response> {
-    await this.services.markRepository.unpick(RequestIds.check(id))
+  private async setMark(request: Request, id: string): Promise<Response> {
+    const photoId = RequestIds.check(id)
+    const { mark } = await RequestIds.readBody<{ mark: PhotoMark }>(request)
+    const known = MARKS.find((candidate) => candidate === mark)
+    if (!known) throw new BadRequest('The mark in the request is not valid.')
+    await this.services.markRepository.setMark(photoId, known)
     return new Response(null, { status: 204 })
   }
 

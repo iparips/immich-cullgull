@@ -49,56 +49,84 @@ describe('CompareView', () => {
     expect(getShownNames()).toEqual(['a.jpg', 'b.jpg', 'c.jpg', 'd.jpg', 'e.jpg', 'f.jpg'])
   })
 
-  describe('changing the group', () => {
-    const group = aGroup({ photoIds: ['a', 'b', 'c'], hiddenIds: ['c'] })
+  describe('ungrouping', () => {
+    const group = aGroup({ photoIds: ['a', 'b', 'c'] })
 
     it.each([
-      ['H hides', () => press('h'), group.hide('b')],
-      ['Shift+H shows', () => press('H', true), group.showAll()],
-      ['U ungroups', () => press('u'), group.remove(['b'])],
-      ['its button hides', () => fireEvent.click(screen.getByText('Hide (H)')), group.hide('b')],
-      [
-        'its button shows',
-        () => fireEvent.click(screen.getByText('Show all (Shift+H)')),
-        group.showAll(),
-      ],
-      [
-        'its button ungroups',
-        () => fireEvent.click(screen.getByText('Ungroup (U)')),
-        group.remove(['b']),
-      ],
-    ])('%s the focused photo, or every photo', (_, actFn, expected) => {
+      ['U', () => press('u')],
+      ['its button', () => fireEvent.click(screen.getByText('Ungroup (U)'))],
+    ])('takes the focused photo out of the group with %s', (_, actFn) => {
       const session = renderGroup(group)
 
       press('ArrowRight')
       actFn()
 
-      expect(getUpdatedGroup(session)).toEqual(expected)
-    })
-
-    it('leaves out the keys for one photo when every photo is hidden', () => {
-      const session = renderGroup(aGroup({ photoIds: ['a'], hiddenIds: ['a'] }))
-
-      press('h')
-      fireEvent.click(screen.getByText('Hide (H)'))
-
-      expect(getShownNames()).toEqual([])
-      expect(session.update).not.toHaveBeenCalled()
+      expect(getUpdatedGroup(session)).toEqual(group.remove(['b']))
     })
   })
 
-  it('keeps the focus on its photo when a hidden one before it is shown again', () => {
+  describe('culling', () => {
     const group = aGroup({ photoIds: ['a', 'b', 'c'] })
-    const state = aCullState({ photos, groups: [group], currentIndex: 0 })
+    const culledState = (culledIds: string[]) => ({
+      state: aCullState({ photos, culledIds, groups: [group], currentIndex: 0 }),
+    })
+
+    it.each([
+      ['C', () => press('c')],
+      ['the toolbar button', () => fireEvent.click(screen.getByText('Cull (C)'))],
+      ["the photo's button", () => fireEvent.click(screen.getAllByText('Cull')[1])],
+    ])('culls a photo with %s', (_, actFn) => {
+      const session = renderGroup(group)
+
+      press('ArrowRight')
+      actFn()
+
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['b', 'culled']])
+    })
+
+    it('leaves a culled photo out of the view', () => {
+      renderGroup(group, [], culledState(['b']))
+
+      expect(getShownNames()).toEqual(['a.jpg', 'c.jpg'])
+    })
+
+    it.each([
+      ['Shift+C', () => press('C', true)],
+      ['its button', () => fireEvent.click(screen.getByText('Bring back the culled (Shift+C)'))],
+    ])("takes the cull off the group's photos alone with %s", (_, actFn) => {
+      const session = renderGroup(group, [], culledState(['a', 'c', 'i']))
+
+      actFn()
+
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+        ['a', 'culled'],
+        ['c', 'culled'],
+      ])
+    })
+
+    it('has no photo to cull once all of them are', () => {
+      const session = renderGroup(group, [], culledState(['a', 'b', 'c']))
+
+      press('c')
+      fireEvent.click(screen.getByText('Cull (C)'))
+
+      expect(getShownNames()).toEqual([])
+      expect(session.toggleMark).not.toHaveBeenCalled()
+    })
+  })
+
+  it('keeps the focus on its photo when a culled one before it comes back', () => {
+    const group = aGroup({ photoIds: ['a', 'b', 'c'] })
     const { api, downloadFullSize } = aPageApi()
     downloadFullSize.mockReturnValue(new Promise(() => {}))
-    const view = (shown: PhotoGroup) => (
-      <CompareView api={api} session={aCullSession({ state })} group={shown} onClose={onClose} />
-    )
-    const { rerender } = render(view(group.hide('a')))
+    const view = (culledIds: string[]) => {
+      const state = aCullState({ photos, culledIds, groups: [group], currentIndex: 0 })
+      return <CompareView {...{ api, group, onClose }} session={aCullSession({ state })} />
+    }
+    const { rerender } = render(view(['a']))
     press('ArrowRight')
 
-    rerender(view(group))
+    rerender(view([]))
 
     const focused = document.querySelector<HTMLElement>('[aria-current="true"]')
     expect(focused?.dataset.photoId).toBe('c')
@@ -112,20 +140,28 @@ describe('CompareView', () => {
       fireEvent.click(screen.getByText('Picked'))
       fireEvent.click(screen.getByAltText('a.jpg'))
 
-      expect(vi.mocked(session.setPicked).mock.calls).toEqual([
-        ['a', true],
-        ['b', false],
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+        ['a', 'picked'],
+        ['b', 'picked'],
       ])
     })
   })
 
   describe('deleting the rest', () => {
-    const nine = aGroup({ photoIds: ids, hiddenIds: ['g', 'h', 'i'] })
+    const nine = aGroup({ photoIds: ids })
 
-    it('counts the unpicked photos and how many of them are hidden', () => {
-      const session = renderGroup(nine, ['a'])
+    it('counts the unpicked photos and how many of them are culled', () => {
+      const culledIds = ['g', 'h', 'i']
+      const state = aCullState({
+        photos,
+        pickedIds: ['a'],
+        culledIds,
+        groups: [nine],
+        currentIndex: 0,
+      })
+      const session = renderGroup(nine, [], { state })
 
-      expect(getDeleteButton().textContent).toBe('Delete the rest (8, 3 hidden)')
+      expect(getDeleteButton().textContent).toBe('Delete the rest (8, 3 culled)')
       fireEvent.click(getDeleteButton())
       expect(session.trashRestOfGroup).toHaveBeenCalledOnce()
     })
@@ -133,7 +169,7 @@ describe('CompareView', () => {
     it.each<[string, string[], Partial<CullSession>]>([
       ['Pick a photo to keep first', [], {}],
       ['Nothing to delete', ids, {}],
-      ['Saving picks', ['a'], { hasUnsavedPicks: true }],
+      ['Saving picks and culls', ['a'], { hasUnsavedMarks: true }],
       ['Checking other albums', ['a'], { otherAlbumNames: null }],
       ["Immich's trash is off", ['a'], { isTrashOn: false }],
       ['Moving photos to the trash', ['a'], { isTrashing: true }],

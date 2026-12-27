@@ -1,18 +1,16 @@
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { FullSizeLoader } from '../../../compare'
-import { aGroup } from '../../../testUtils/a-group'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { useFullSizePhotos } from '../use-full-size-photos'
 
 describe('useFullSizePhotos', () => {
   const photos = [aPhoto({ id: 'a' }), aPhoto({ id: 'b' })]
-  const group = aGroup({ photoIds: ['a', 'b'] })
   let fake: ReturnType<typeof aPageApi>
   const openGroup = () =>
-    renderHook((props) => useFullSizePhotos(fake.api, props.group, photos, 1_000), {
-      initialProps: { group },
+    renderHook((props) => useFullSizePhotos(fake.api, photos, props.shownIds, 1_000), {
+      initialProps: { shownIds: 'a b' },
     })
 
   beforeEach(() => {
@@ -37,7 +35,7 @@ describe('useFullSizePhotos', () => {
     fake.downloadFullSize.mockRejectedValue(new Error('broken'))
     const onRender = vi.fn()
     renderHook(() => {
-      const loader = useFullSizePhotos(fake.api, group, photos, 1_000)
+      const loader = useFullSizePhotos(fake.api, photos, 'a b', 1_000)
       onRender(loader.getStatus('a'))
     })
 
@@ -46,11 +44,11 @@ describe('useFullSizePhotos', () => {
     expect(onRender).toHaveBeenLastCalledWith('failed')
   })
 
-  it('passes the shown photos on to the same loader when a photo is hidden', () => {
+  it('passes the shown photos on to the same loader when a photo leaves the view', () => {
     const { result, rerender } = openGroup()
     const loader = result.current
 
-    rerender({ group: group.hide('b') })
+    rerender({ shownIds: 'a' })
 
     expect(FullSizeLoader.prototype.setShown).toHaveBeenLastCalledWith(['a'])
     expect(result.current).toBe(loader)

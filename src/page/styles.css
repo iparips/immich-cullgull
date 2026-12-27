@@ -49,6 +49,11 @@ button:disabled {
   opacity: 0.5;
 }
 
+button[data-action='cull'][aria-pressed='true'] {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
 button[aria-pressed='true'] {
   border-color: var(--picked);
   color: var(--picked);
@@ -345,6 +350,8 @@ a {
   padding: 2px 8px;
 }
 
+.cell.culled img,
+.tile.culled .stage,
 .cell.left-out img {
   opacity: 0.35;
 }

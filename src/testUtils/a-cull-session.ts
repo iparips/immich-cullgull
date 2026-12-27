@@ -9,6 +9,7 @@ import { aPhoto } from './a-photo'
 interface StateFields {
   photos?: Photo[]
   pickedIds?: string[]
+  culledIds?: string[]
   groups?: PhotoGroup[]
   currentIndex?: number | null
 }
@@ -16,10 +17,12 @@ interface StateFields {
 export function aCullState({
   photos = ['a', 'b', 'c'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
   pickedIds = [],
+  culledIds = [],
   groups = [],
   currentIndex = null,
 }: StateFields = {}): CullState {
-  return new CullState(new CullAlbum(photos, new Set(pickedIds), new Set()), groups, currentIndex)
+  const album = new CullAlbum(photos, new Set(pickedIds), new Set(), new Set(culledIds))
+  return new CullState(album, groups, currentIndex)
 }
 
 /** A session ready to trash, whose changes are all mocks. */
@@ -27,16 +30,17 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
   return {
     state: aCullState(),
     otherAlbumNames: {},
-    hasUnsavedPicks: false,
+    hasUnsavedMarks: false,
     isTrashOn: true,
     isTrashing: false,
     fullSizePixelBudget: 400_000_000,
     message: null,
-    setPicked: vi.fn(() => Promise.resolve()),
+    toggleMark: vi.fn(() => Promise.resolve()),
     update: vi.fn(),
     moveOn: vi.fn(() => Promise.resolve()),
     trashRestOfGroup: vi.fn(() => Promise.resolve()),
     trashSelection: vi.fn(() => Promise.resolve()),
+    trashCulled: vi.fn(() => Promise.resolve()),
     ...fields,
   }
 }

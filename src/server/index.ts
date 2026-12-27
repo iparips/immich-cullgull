@@ -1,5 +1,6 @@
 export { ApiRoutes } from './routes/api-routes'
 export { MarkRepository } from './mark-repository'
+export { PhotoTrasher } from './photo-trasher'
 export { PageServer } from './page-server'
 export { RequestGuard } from './request-guard'
 export { RestTrasher } from './rest-trasher'

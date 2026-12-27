@@ -17,6 +17,7 @@ const photos = ['a', 'b', 'c', 'x', 'y'].map((id, index) =>
 const contents: AlbumContents = {
   photos,
   pickedIds: [],
+  culledIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   fullSizePixelBudget: 9,
@@ -44,7 +45,7 @@ describe('useCullSession', () => {
   beforeEach(() => {
     fake = aPageApi()
     fake.readOtherAlbumNames.mockResolvedValue({ a: ['Photo Frame'] })
-    fake.setPicked.mockResolvedValue()
+    fake.setMark.mockResolvedValue()
     fake.markLookedAt.mockResolvedValue()
   })
 
@@ -85,47 +86,47 @@ describe('useCullSession', () => {
   })
 
   describe('picking', () => {
-    it('shows the pick at once, and has unsaved picks until it is saved', async () => {
+    it('shows the pick at once, and has unsaved marks until it is saved', async () => {
       const saving = Promise.withResolvers<void>()
-      fake.setPicked.mockReturnValue(saving.promise)
+      fake.setMark.mockReturnValue(saving.promise)
       await openAlbum()
 
-      act(() => void getSession().setPicked('a', true))
+      act(() => void getSession().toggleMark('a', 'picked'))
       expect(getSession().state.album.pickedIds).toEqual(new Set(['a']))
-      expect(getSession().hasUnsavedPicks).toBe(true)
+      expect(getSession().hasUnsavedMarks).toBe(true)
 
       await settle(() => saving.resolve())
-      expect(fake.setPicked).toHaveBeenCalledWith('a', true)
-      expect(getSession().hasUnsavedPicks).toBe(false)
+      expect(fake.setMark).toHaveBeenCalledWith('a', 'picked')
+      expect(getSession().hasUnsavedMarks).toBe(false)
     })
 
     it('sends a pick and its undoing one after the other', async () => {
       const saving = Promise.withResolvers<void>()
-      fake.setPicked.mockReturnValueOnce(saving.promise)
+      fake.setMark.mockReturnValueOnce(saving.promise)
       await openAlbum()
 
       await settle(() => {
-        void getSession().setPicked('a', true)
-        void getSession().setPicked('a', false)
+        void getSession().toggleMark('a', 'picked')
+        void getSession().toggleMark('a', 'picked')
       })
-      expect(fake.setPicked.mock.calls).toEqual([['a', true]])
+      expect(fake.setMark.mock.calls).toEqual([['a', 'picked']])
 
       await settle(() => saving.resolve())
-      expect(fake.setPicked.mock.calls).toEqual([
-        ['a', true],
-        ['a', false],
+      expect(fake.setMark.mock.calls).toEqual([
+        ['a', 'picked'],
+        ['a', 'none'],
       ])
     })
 
     it('undoes the pick and says so when saving it fails', async () => {
-      fake.setPicked.mockRejectedValue(new Error('Immich said no'))
+      fake.setMark.mockRejectedValue(new Error('Immich said no'))
       await openAlbum()
 
-      await act(() => getSession().setPicked('a', true))
+      await act(() => getSession().toggleMark('a', 'picked'))
 
       expect(getSession().state.album.pickedIds).toEqual(new Set())
-      expect(getSession().hasUnsavedPicks).toBe(false)
-      expect(getSession().message).toBe('The pick was not saved, so it is undone. Immich said no')
+      expect(getSession().hasUnsavedMarks).toBe(false)
+      expect(getSession().message).toBe('The change was not saved, so it is undone. Immich said no')
     })
   })
 
@@ -232,7 +233,7 @@ describe('useCullSession', () => {
 
       await settle(() => {
         void getSession().trashRestOfGroup()
-        void getSession().setPicked('a', true)
+        void getSession().toggleMark('a', 'picked')
         void getSession().moveOn()
         getSession().update((current) => current.groupByHand(['x', 'y']))
       })
@@ -249,8 +250,8 @@ describe('useCullSession', () => {
       fake.readAlbum.mockReturnValue(reloading.promise)
 
       await settle(() => void getSession().trashSelection(['a']))
-      await settle(() => void getSession().setPicked('c', true))
-      expect(fake.setPicked).not.toHaveBeenCalled()
+      await settle(() => void getSession().toggleMark('c', 'picked'))
+      expect(fake.setMark).not.toHaveBeenCalled()
 
       await settle(() => reloading.resolve(contents))
       expect(getSession().isTrashing).toBe(false)

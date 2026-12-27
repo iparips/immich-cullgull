@@ -4,6 +4,7 @@ import type { FetchFn } from '../wire/models/fetch-fn'
 import type { ImageSize } from '../wire/models/image-size'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
+import type { PhotoMark } from '../wire/models/photo-mark'
 import type { TrashOutcome } from '../wire/models/trash-outcome'
 import type { TrashRequest } from '../wire/models/trash-request'
 
@@ -23,18 +24,20 @@ export class PageApi {
     return this.readJson(`/api/albums/${albumId}/other-albums`)
   }
 
-  async setPicked(photoId: string, isPicked: boolean): Promise<void> {
-    await this.send(`/api/picks/${photoId}`, { method: isPicked ? 'PUT' : 'DELETE' })
+  async setMark(photoId: string, mark: PhotoMark): Promise<void> {
+    await this.send(`/api/marks/${photoId}`, { method: 'PUT', body: JSON.stringify({ mark }) })
   }
 
   async markLookedAt(photoIds: readonly string[]): Promise<void> {
     await this.send('/api/looked-at', { method: 'POST', body: JSON.stringify({ photoIds }) })
   }
 
-  async trash(albumId: string, request: TrashRequest): Promise<TrashOutcome> {
-    const init = { method: 'POST', body: JSON.stringify(request) }
-    const response = await this.send(`/api/albums/${albumId}/trash`, init)
-    return (await response.json()) as TrashOutcome
+  trash(albumId: string, request: TrashRequest): Promise<TrashOutcome> {
+    return this.postJson(`/api/albums/${albumId}/trash`, request)
+  }
+
+  trashCulled(albumId: string, photoIds: readonly string[]): Promise<TrashOutcome> {
+    return this.postJson(`/api/albums/${albumId}/trash-culled`, { photoIds })
   }
 
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {
@@ -48,6 +51,11 @@ export class PageApi {
 
   private async readJson<T>(path: string): Promise<T> {
     const response = await this.send(path, {})
+    return (await response.json()) as T
+  }
+
+  private async postJson<T>(path: string, body: object): Promise<T> {
+    const response = await this.send(path, { method: 'POST', body: JSON.stringify(body) })
     return (await response.json()) as T
   }
 

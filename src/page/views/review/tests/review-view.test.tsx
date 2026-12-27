@@ -67,7 +67,7 @@ describe('ReviewView', () => {
       'Nothing to delete',
       { state: aCullState({ photos: photos.slice(0, 1), pickedIds: ['keeper'] }) },
     ],
-    ['Saving picks', { hasUnsavedPicks: true }],
+    ['Saving picks and culls', { hasUnsavedMarks: true }],
     ['Checking other albums', { otherAlbumNames: null }],
     ["Immich's trash is off", { isTrashOn: false }],
   ])('disables confirm, saying "%s"', (reason, fields) => {

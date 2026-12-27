@@ -48,13 +48,26 @@ describe('PageApi', () => {
   })
 
   describe('changing', () => {
-    it.each([
-      [true, 'PUT'],
-      [false, 'DELETE'],
-    ])('sends setPicked %s as %s', async (isPicked, method) => {
-      await api.setPicked('photo-1', isPicked)
+    it('sends the mark from setMark', async () => {
+      await api.setMark('photo-1', 'culled')
 
-      expect(fetchFn).toHaveBeenCalledWith('/api/picks/photo-1', { method })
+      expect(fetchFn).toHaveBeenCalledWith('/api/marks/photo-1', {
+        method: 'PUT',
+        body: '{"mark":"culled"}',
+      })
+    })
+
+    it('sends the photos from trashCulled, and returns the outcome', async () => {
+      const outcome = { movedIds: ['a'], keptIds: [], failure: null }
+      fetchFn.mockResolvedValue(Response.json(outcome))
+
+      const answer = await api.trashCulled('album-1', ['a'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/trash-culled', {
+        method: 'POST',
+        body: '{"photoIds":["a"]}',
+      })
+      expect(answer).toEqual(outcome)
     })
 
     it('sends the IDs from markLookedAt', async () => {

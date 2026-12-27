@@ -43,7 +43,8 @@ export class GridActions {
   }
 
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
-    if (action === 'pick') this.togglePick(photoId)
+    if (action === 'pick') void this.session.toggleMark(photoId, 'picked')
+    else if (action === 'cull') void this.session.toggleMark(photoId, 'culled')
     else if (action === 'group') this.selectGroupOf(photoId)
     else if (action === 'view') this.screens.onView(photoId)
     else if (isShifted) this.selection.selectTo(photoId)
@@ -61,7 +62,8 @@ export class GridActions {
     if (focusedId === null) return shortcuts
     return {
       ...shortcuts,
-      p: () => this.togglePick(focusedId),
+      p: () => void this.session.toggleMark(focusedId, 'picked'),
+      c: () => void this.session.toggleMark(focusedId, 'culled'),
       ' ': () => this.selection.toggle(focusedId),
       f: () => this.screens.onView(focusedId),
     }
@@ -70,10 +72,6 @@ export class GridActions {
   /** With nothing picked, reviewing the unpicked would offer to delete the whole album. */
   private review(): void {
     if (this.session.state.album.pickedIds.size > 0) this.screens.onReview()
-  }
-
-  private togglePick(photoId: string): void {
-    void this.session.setPicked(photoId, !this.session.state.album.pickedIds.has(photoId))
   }
 
   private selectGroupOf(photoId: string): void {
