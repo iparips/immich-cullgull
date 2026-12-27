@@ -159,46 +159,46 @@
 <text x="909.0" y="103" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Compare group</text>
 <rect x="976" y="86" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
 <text x="1028.0" y="103" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
-<rect x="850" y="118" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="135" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Send 5 to Mistral for weekly picks</text>
-<text x="850" y="170" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">View</text>
-<rect x="850" y="180" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="915.5" y="197" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">All years  v</text>
-<rect x="989" y="180" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="1054.5" y="197" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Oldest first  v</text>
-<rect x="850" y="212" width="84" height="26" rx="6" fill="#22262b" stroke="#5fd08a" stroke-width="1"/>
-<text x="892.0" y="229" fill="#5fd08a" font-size="12" text-anchor="middle" font-weight="400">All</text>
-<rect x="943" y="212" width="84" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="229" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Unpicked (R)</text>
-<rect x="1036" y="212" width="84" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="1078.0" y="229" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Picked</text>
-<rect x="850" y="244" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="261" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Group by month</text>
-<rect x="850" y="276" width="111" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="905.5" y="293" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Auto group (A)</text>
-<text x="969" y="293" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">photos taken within</text>
-<rect x="850" y="308" width="44" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="872.0" y="325" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">10</text>
-<text x="902" y="325" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">seconds of each other</text>
-<rect x="850" y="340" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="357" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Group the 5 selected (G)</text>
-<text x="850" y="398" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Plan</text>
+<text x="850" y="138" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">View</text>
+<rect x="850" y="148" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="915.5" y="165" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">All years  v</text>
+<rect x="989" y="148" width="131" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="1054.5" y="165" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Oldest first  v</text>
+<rect x="850" y="180" width="84" height="26" rx="6" fill="#22262b" stroke="#5fd08a" stroke-width="1"/>
+<text x="892.0" y="197" fill="#5fd08a" font-size="12" text-anchor="middle" font-weight="400">All</text>
+<rect x="943" y="180" width="84" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="985.0" y="197" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Unpicked (R)</text>
+<rect x="1036" y="180" width="84" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="1078.0" y="197" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Picked</text>
+<rect x="850" y="212" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="985.0" y="229" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Group by month</text>
+<rect x="850" y="244" width="111" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="905.5" y="261" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Auto group (A)</text>
+<text x="969" y="261" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">photos taken within</text>
+<rect x="850" y="276" width="44" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="872.0" y="293" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<text x="902" y="293" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">seconds of each other</text>
+<rect x="850" y="308" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="985.0" y="325" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Group the 5 selected (G)</text>
+<text x="850" y="366" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Plan</text>
+<rect x="850" y="376" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="985.0" y="393" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick the 5 selected</text>
 <rect x="850" y="408" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="425" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Pick the 5 selected</text>
-<rect x="850" y="440" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="985.0" y="457" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull the 5 selected (X)</text>
-<rect x="850" y="472" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="985.0" y="489" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Unpick the 5 selected</text>
-<path d="M850 516L1120 516" stroke="#e8eaed" stroke-width="2"/>
-<text x="850" y="534" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Act</text>
-<rect x="850" y="544" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="985.0" y="561" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Delete the culled</text>
-<rect x="850" y="576" width="270" height="26" rx="6" fill="#7db4ff" stroke="#7db4ff" stroke-width="1"/>
-<text x="985.0" y="593" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Archive the 5 selected</text>
-<rect x="850" y="608" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="985.0" y="625" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Archive the marked</text>
-<rect x="850" y="640" width="270" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
-<text x="985.0" y="657" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 42 unpicked</text>
+<text x="985.0" y="425" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Cull the 5 selected (X)</text>
+<rect x="850" y="440" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="985.0" y="457" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Unpick the 5 selected</text>
+<path d="M850 484L1120 484" stroke="#e8eaed" stroke-width="2"/>
+<text x="850" y="502" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Act</text>
+<rect x="850" y="512" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="985.0" y="529" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Delete the culled</text>
+<rect x="850" y="544" width="270" height="26" rx="6" fill="#7db4ff" stroke="#7db4ff" stroke-width="1"/>
+<text x="985.0" y="561" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Archive the 5 selected</text>
+<rect x="850" y="576" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="985.0" y="593" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Archive the marked</text>
+<rect x="850" y="608" width="270" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
+<text x="985.0" y="625" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Delete the 42 unpicked</text>
+<rect x="850" y="640" width="270" height="26" rx="6" fill="#7db4ff" stroke="#7db4ff" stroke-width="1"/>
+<text x="985.0" y="657" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Summarise the 5 selected with Mistral</text>
 <text x="850" y="700" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Undo</text>
 <rect x="850" y="710" width="270" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="985.0" y="727" fill="#a3abb5" font-size="12" text-anchor="middle" font-weight="400">Undo delete or archive</text>

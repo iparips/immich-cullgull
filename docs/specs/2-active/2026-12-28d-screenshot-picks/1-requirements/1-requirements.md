@@ -16,7 +16,7 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 ### Choosing The Screenshots
 
 - The user selects one or more screenshots in the grid, in an album or the timeline, with the selection that is there now.
-- A button sends the selected screenshots to be read. It says how many will go, and that they go to Mistral.
+- A button in the console's Act section, "Summarise the 3 selected with Mistral", sends the selected screenshots to be read.
 - Nothing is sent to Mistral until that button is pressed, and then only the selected images.
 
 ### Reading Them
@@ -32,16 +32,19 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 
 - It shows the picks as a markdown list, ready to paste into the week's note in Obsidian.
 - The list is a line holding the tag #picks, then one bullet per pick. A bullet is the name, a colon, the short summary, then in brackets the publication or site where the screenshot shows one. A full web address takes that place where there is one.
-- Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to archive.
+- Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to delete.
 - The list cannot be edited on the page, per D2. The user edits it in Obsidian.
-- It shows the screenshots beside the list, so the user can check one against the other.
-- Screenshots the model could make nothing of are pointed out. They are not archived and stay in the grid, per D3 in [the decisions](decisions/1-index.md).
-- One button copies the list and archives the other screenshots in Immich. It says how many it will archive.
-- It copies first. If copying fails, nothing is archived.
-- If archiving fails, the page says so, and the list stays on screen.
-- When both work, the page goes back to the grid and says how many it archived. The undo button there takes the archive back, as it does for any other.
-- When no screenshot gives a pick, the page says so, and there is nothing to copy or archive.
-- The user can go back to the grid without copying or archiving anything, and the same screenshots are still selected.
+- It shows the screenshots in a grid on the right of the list, so the user can check one against the other.
+- A click on a screenshot makes it fill the right side, with the list still beside it and its line marked. Another click brings the grid back, where the user can choose another.
+- Screenshots the model could make nothing of are pointed out. They are not deleted and stay in the grid, per D3 in [the decisions](decisions/1-index.md).
+- One button copies the list and moves the other screenshots to Immich's trash, per D4. It says how many it will delete.
+- A screenshot that is picked, a favourite that counts as picked, or one marked to archive is not deleted. The page points it out.
+- The other albums a screenshot is in show beside it, since deleting takes it out of them all.
+- It copies first. If copying fails, nothing is deleted.
+- If deleting fails, the page says so, and the list stays on screen.
+- When both work, the page goes back to the grid and says how many it deleted. The undo button there brings them back, as it does for any other delete.
+- When no screenshot gives a pick, the page says so, and there is nothing to copy or delete.
+- The user can go back to the grid without copying or deleting anything, and the same screenshots are still selected.
 - Leaving the screen or reloading the page loses the list.
 
 ### Setup
@@ -54,15 +57,15 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 
 ### Task
 
-- src/server/moves/photo-mover.ts - open first: PhotoMover.archive (page server) already archives photos chosen by hand
-- src/page/views/grid/archive-selected-button.tsx - open when adding the button, since it also acts on the selection
+- src/server/moves/photo-mover.ts - open first: PhotoMover.applyMarks (page server) deletes only the culled, or the unpicked beside a pick, so photos chosen by hand need a way of their own
+- src/page/views/sections/act-section.tsx - open when adding the button. It comes with the grid console, which is built first
 - src/immich/image-reader.ts - open when fetching the images to send. ImageReader.readImage (Immich client) offers three sizes
 - src/server/server-config.ts - open when adding the Mistral key, since a missing key must not stop the page. FULL_SIZE_MEMORY_GB is the optional setting to follow
 - src/page/hooks/use-copy.ts - open when copying the list. Its copy function does not tell the caller whether it worked
 
 ### Project
 
-- [Grid console](../../2026-12-28c-grid-console/1-requirements/4-album-grid.md) - open when placing the button. It moves the grid's controls into a panel and sorts them by kind
+- [Grid console](../../2026-12-28c-grid-console/1-requirements/4-album-grid.md) - open when placing the button. It is built first, and moves the grid's controls into a panel and sorts them by kind
 - [View addresses](../../2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when adding the weekly picks screen, since it gives each view an address
 
 ### Architecture

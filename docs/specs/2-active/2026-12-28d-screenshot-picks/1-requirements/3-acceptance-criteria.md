@@ -31,6 +31,15 @@ Then  the list names what the article is about, with no name misspelt
 
 A failure here means that Immich's preview, or the model's own size limit, loses too much detail.
 
+### One screenshot can be checked against its line
+
+```gherkin
+Given a list on the weekly picks screen
+When  the user clicks the book screenshot
+Then  it fills the right side, its text can be read, and the book's line is marked in the list
+And   a click on it brings back all the screenshots
+```
+
 ### No address is made up
 
 ```gherkin
@@ -43,16 +52,16 @@ Then  its line in the list has no web address
 
 ```gherkin
 Given a list on the weekly picks screen
-When  the user presses the button that copies and archives, then pastes into a note in Obsidian
+When  the user presses the button that copies and deletes, then pastes into a note in Obsidian
 Then  the note shows the #picks tag and one bullet per pick, with nothing to tidy up
 ```
 
-### Read screenshots are archived, and unread ones stay
+### Read screenshots go to the trash, and unread ones stay
 
 ```gherkin
 Given the book screenshot and the blurred one, sent together
-When  the user presses the button that copies and archives
-Then  Immich's archive holds the book screenshot
+When  the user presses the button that copies and deletes
+Then  Immich's trash holds the book screenshot
 And   the blurred one is still in the grid
 ```
 

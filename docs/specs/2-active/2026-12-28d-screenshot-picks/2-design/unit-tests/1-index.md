@@ -13,6 +13,7 @@ No test calls Mistral or Immich. Screenshots in tests are made-up bytes, and the
 - [5-page.md](5-page.md) - the request, the session, the selection and the choice of view
 - [6-weekly-picks-hooks.md](6-weekly-picks-hooks.md) - copying, reading, the markdown and the report
 - [7-views.md](7-views.md) - the views
+- [8-deleting.md](8-deleting.md) - deleting photos by choice on the server
 
 ## Test Doubles
 

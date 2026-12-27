@@ -15,4 +15,5 @@ No decision is open. The number of screenshots in a request is settled in [3-rea
 - An address shown without its scheme works with https://. If a site has only http, that link fails and the user corrects it in Obsidian.
 - Four requests at once stay within the user's rate limit at Mistral, with two waits when they do not. If readings still fail with 429, the number at once goes down.
 - Immich makes previews as it does by default. If the user has made them smaller in Immich's settings, small text suffers, and the size to send becomes full-size.
-- The user checks the list before pressing the button. A merge of two different things would archive both screenshots under one line, and only the captions beside the list show it.
+- The user checks the list before pressing the button. A merge of two different things would delete both screenshots under one line, and only the captions beside the list show it. The undo button and Immich's trash are the way back.
+- The user pastes the list before copying anything else. If the clipboard is overwritten first, the list is gone, and the screenshots have to be restored and read again.

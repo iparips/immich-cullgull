@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" font-family="system-ui, sans-serif" role="img"><title>One screenshot filling the right side, beside the list</title><rect width="1140" height="800" fill="#16181b"/>
+<text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Things To Look Up</text>
+<text x="190" y="30" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Choose another album</text>
+<rect x="16" y="46" width="130" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="81.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid</text>
+<rect x="154" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="206.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
+<rect x="16" y="88" width="150" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
+<text x="91.0" y="105" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Copy and delete 4</text>
+<rect x="16" y="126" width="540" height="140" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="28" y="150" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">#picks</text>
+<text x="28" y="170" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- The Paper Lighthouse by A. Writer: A novel about a keeper who maps</text>
+<text x="28" y="190" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">the fog. (The Example Times)</text>
+<rect x="20" y="196" width="532" height="20" rx="0" fill="#2f4a6b" stroke="none" stroke-width="1"/>
+<text x="28" y="210" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Letterpress Weekend with B. Teacher: A two-day printing workshop</text>
+<rect x="20" y="216" width="532" height="20" rx="0" fill="#2f4a6b" stroke="none" stroke-width="1"/>
+<text x="28" y="230" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">for beginners. (https://example.org/workshops/letterpress)</text>
+<text x="28" y="250" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Quiet Harbour: A film about two sisters who run a ferry.</text>
+<text x="16" y="292" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Nothing found in 1 of 5 screenshots. These stay in the grid.</text>
+<rect x="580" y="46" width="163" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="661.5" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">All screenshots (Esc)</text>
+<rect x="669" y="88" width="366" height="660" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M669 88L1035 748" stroke="#454c55" stroke-width="1"/>
+<path d="M1035 88L669 748" stroke="#454c55" stroke-width="1"/>
+<text x="852" y="772" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Letterpress Weekend with B. Teacher</text>
+</svg>

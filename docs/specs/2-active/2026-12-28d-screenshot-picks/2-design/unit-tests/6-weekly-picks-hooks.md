@@ -60,6 +60,8 @@ escapes a pair of = or %, and leaves a single one
 leaves the address as it is
 ```
 
+PicksMarkdown.buildLines is covered through PicksMarkdown.build.
+
 ## PicksReport
 
 ### describe
@@ -67,17 +69,18 @@ leaves the address as it is
 Test file: src/page/hooks/weekly-picks/tests/picks-report.test.ts, new
 
 ```text
-one line for each of: no picks, some without, some unusable, not merged
+one line for each of: no picks, some without, some unusable, some kept, not merged
 ```
 
 ```text
 says nothing when every screenshot gave a pick and repeats were merged
-says that none gave a pick, and gives no count
+says that nothing was found in any, and gives no count
 counts those without a pick, out of all sent
 counts those whose answer could not be used, out of all sent
+counts those kept, out of all sent
 says that a thing may be listed twice when repeats were not merged
 ```
 
-## useCopyAndArchive
+## useCopyAndDelete
 
-Covered through CopyAndArchiveButton in [7-views.md](7-views.md), the only place that uses it.
+Covered through CopyAndDeleteButton in [7-views.md](7-views.md), the only place that uses it.

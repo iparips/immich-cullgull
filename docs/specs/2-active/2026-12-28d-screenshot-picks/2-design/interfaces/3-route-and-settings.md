@@ -44,6 +44,21 @@ export class PageServer {
 - PageServer.answerError answers a MistralError with 502 and its message, as it does an ImmichError.
 - A blank MISTRAL_API_KEY counts as missing, and a blank MISTRAL_MODEL as the default.
 
+## Deleting Photos By Choice
+
+In the third commit.
+
+```typescript
+// src/server/moves/photo-mover.ts
+export class PhotoMover {
+  /** Keeps those picked or marked to archive since the page read them. */
+  trash(albumId: string, photoIds: string[]): Promise<MoveOutcome> {} // new
+}
+```
+
+- AlbumRoutes gains POST /api/albums/:id/trash, with photoIds as its body. It checks the IDs as AlbumRoutes.archive does.
+- MOVE_PATH in page-server.ts takes trash as well, so the move is logged like the others.
+
 ## Construction Sites
 
 | Changed constructor            | Site                                          | Where the new argument comes from                         |

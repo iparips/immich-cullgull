@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to build the feature. Start it only once the grid console is merged into main, this design is brought up to date with it, and no other session is working in this checkout.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28d-screenshot-picks: selected screenshots are read by a model at Mistral, and a new screen lists what they show, to copy and archive.
+Build the spec in docs/specs/2-active/2026-12-28d-screenshot-picks: selected screenshots are read by a model at Mistral, and a new screen lists what they show, to copy before the screenshots are deleted.
 
 Read first: index.md, everything in 1-requirements, then in 2-design: 2-design.md, 6-tasks.md and 8-decisions.md. Read the rest just before the commit that needs it. For commit 1: 3-reading-screenshots.md, 4-sending-to-mistral.md, and files 2 and 3 in interfaces and 2 to 4 in unit-tests. For commits 2 and 3: 5-weekly-picks-screen.md, wireframes/1-index.md with its pictures, and the other files in both folders. 7-readme-text.md goes with every commit.
 

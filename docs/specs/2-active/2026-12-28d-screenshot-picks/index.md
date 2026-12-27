@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. The build waits for [the grid console](../2026-12-28c-grid-console/index.md) to merge.
+Active. The build waits for [the grid console](../2026-12-28c-grid-console/index.md) to merge. Deleting in place of archiving, the button in the Act section and the large screenshot were added after the design review, so no review covers them.
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|
@@ -15,17 +15,17 @@ Active. The build waits for [the grid console](../2026-12-28c-grid-console/index
 | Design       | 2026-12-28 | 9: 9 fixed |
 | Build        | no         |            |
 
-The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. One button copies the list and archives the screenshots.
+The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. One button copies the list and moves the screenshots to Immich's trash.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what the user can do once it is built
-- [decisions](1-requirements/decisions/1-index.md) - three settled decisions, and the assumptions
+- [decisions](1-requirements/decisions/1-index.md) - four settled decisions, and the assumptions
 - [3-acceptance-criteria.md](1-requirements/3-acceptance-criteria.md) - the checks to run by hand once it is built
 - [4-review.md](1-requirements/4-review.md) - what the requirements review found and how each finding was settled
 - [1-prompt.md](2-design/1-prompt.md) - started the design session, now spent
-- [2-design.md](2-design/2-design.md) - what changes, the flow of reading and archiving, and the code it touches
+- [2-design.md](2-design/2-design.md) - what changes, the flow of reading and deleting, and the code it touches
 - [3-reading-screenshots.md](2-design/3-reading-screenshots.md) - what the model is asked, and how each answer is tied to its screenshot, checked and merged
 - [4-sending-to-mistral.md](2-design/4-sending-to-mistral.md) - the image size, the request, its failures, and the log
-- [5-weekly-picks-screen.md](2-design/5-weekly-picks-screen.md) - the button, the screen, the selection, the markdown, and the two unbuilt specs it meets
+- [5-weekly-picks-screen.md](2-design/5-weekly-picks-screen.md) - the button, the screen, the selection, the markdown, one screenshot large, and the two other specs it meets
 - [wireframes](2-design/wireframes/1-index.md) - what the grid and each state of the new screen look like
 - [interfaces](2-design/interfaces/1-index.md) - every new and changed type
 - [unit-tests](2-design/unit-tests/1-index.md) - the test plan

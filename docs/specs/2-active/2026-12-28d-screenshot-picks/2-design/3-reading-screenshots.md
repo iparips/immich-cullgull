@@ -11,11 +11,11 @@ How the server turns screenshots into picks, and knows which screenshot gave whi
 
 Each request to the model holds one image. The server knows which screenshot it sent, so it ties the answer to that ID itself. The model is never shown an ID and never asked for one, so it cannot credit a pick to the wrong screenshot or name an unknown one.
 
-The other way, all the images in one request, has the model say which image each pick came from. A slip there would archive a screenshot whose content is in no pick. Mistral also publishes no limit on images in a request, and one bad answer would lose them all. The price of one each is more requests, sent four at a time.
+The other way, all the images in one request, has the model say which image each pick came from. A slip there would delete a screenshot whose content is in no pick. Mistral also publishes no limit on images in a request, and one bad answer would lose them all. The price of one each is more requests, sent four at a time.
 
 ScreenshotReader.read (new) ends in one of three ways, and WeeklyPicksReader.read (new) sorts the IDs by it:
 
-| Outcome       | When                                       | In WeeklyPicks (new) | Archived |
+| Outcome       | When                                       | In WeeklyPicks (new) | Deleted |
 |---------------|--------------------------------------------|----------------------|----------|
 | A pick        | The answer names a thing, with a summary   | picks                | Yes      |
 | nothing-found | The answer is sound, and its name is empty | nothingFoundIds      | No       |

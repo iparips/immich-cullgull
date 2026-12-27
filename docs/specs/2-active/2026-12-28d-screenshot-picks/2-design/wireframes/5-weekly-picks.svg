@@ -5,8 +5,8 @@
 <text x="100.5" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
 <rect x="193" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
 <text x="245.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
-<rect x="16" y="88" width="150" height="26" rx="6" fill="#7db4ff" stroke="#7db4ff" stroke-width="1"/>
-<text x="91.0" y="105" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Copy and archive 4</text>
+<rect x="16" y="88" width="150" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
+<text x="91.0" y="105" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Copy and delete 4</text>
 <rect x="16" y="126" width="540" height="140" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
 <text x="28" y="150" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">#picks</text>
 <text x="28" y="170" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- The Paper Lighthouse by A. Writer: A novel about a keeper who maps</text>
@@ -14,7 +14,7 @@
 <text x="28" y="210" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Letterpress Weekend with B. Teacher: A two-day printing workshop</text>
 <text x="28" y="230" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">for beginners. (https://example.org/workshops/letterpress)</text>
 <text x="28" y="250" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Quiet Harbour: A film about two sisters who run a ferry.</text>
-<text x="16" y="292" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">No pick found in 1 of 5 screenshots. They stay in the grid.</text>
+<text x="16" y="292" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Nothing found in 1 of 5 screenshots. These stay in the grid.</text>
 <rect x="580" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
 <path d="M580 88L752 388" stroke="#454c55" stroke-width="1"/>
 <path d="M752 88L580 388" stroke="#454c55" stroke-width="1"/>
@@ -33,9 +33,10 @@
 <rect x="580" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
 <path d="M580 444L752 744" stroke="#454c55" stroke-width="1"/>
 <path d="M752 444L580 744" stroke="#454c55" stroke-width="1"/>
-<text x="580" y="762" fill="#ffb74d" font-size="11" text-anchor="start" font-weight="400">No pick found</text>
+<text x="580" y="762" fill="#ffb74d" font-size="11" text-anchor="start" font-weight="400">Nothing found</text>
 <rect x="766" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
 <path d="M766 444L938 744" stroke="#454c55" stroke-width="1"/>
 <path d="M938 444L766 744" stroke="#454c55" stroke-width="1"/>
 <text x="766" y="762" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Quiet Harbour</text>
+<text x="766" y="790" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">Also in Example Album</text>
 </svg>

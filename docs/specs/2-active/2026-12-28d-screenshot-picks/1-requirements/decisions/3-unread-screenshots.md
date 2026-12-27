@@ -9,7 +9,7 @@ updated: 2026-12-28
 
 ### Decision
 
-Option 1. The user: go with option 1.
+Option 1. The user: go with option 1. D4 has since changed what happens to the rest: they are deleted, not archived.
 
 ### Problem
 

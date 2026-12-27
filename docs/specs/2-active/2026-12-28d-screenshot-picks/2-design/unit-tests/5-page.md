@@ -19,22 +19,32 @@ POST /api/weekly-picks with screenshots: id and isEdited of each
 posts only the ID and isEdited of each screenshot, with the signal, and returns the answer
 ```
 
+### trash
+
+Test file: src/page-api/tests/page-api.test.ts
+
+```text
+posts the photo IDs to the album's trash address, and returns the outcome
+```
+
 PageApi.postJson is private. The present cases on applyMarks and archive cover it without a signal.
 
 ## SessionPhotoMover
 
-### archivePhotos
+### trashPhotos
 
-Test file: src/page/session/moves/tests/archive-photos.test.ts, new. The present case on what it sends stays in session-photo-mover.test.ts.
+Test file: src/page/session/moves/tests/trash-photos.test.ts, new. It covers MoveSender.trash as well.
 
 ```text
 true only when the outcome has no failure and no photo kept
 ```
 
 ```text
-returns true when every photo was archived
+sends the photos given, drops them from the album, and returns true
+can be undone, with those photos in lastMove
+sends nothing for no photos
 returns false when a photo was kept
-returns false when all were archived but their marks could not be removed
+returns false when Immich failed part of the way
 returns false when the server refused
 ```
 
