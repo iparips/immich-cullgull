@@ -26,6 +26,7 @@ a new focus
   does not scroll when nothing has the focus
 the same focus
   leaves the page alone when nothing changed, though the user scrolled the focus away
+  leaves the page alone when nothing changed, though the focus is close to the edge
   the focused photo was on screen
     keeps it at its height when the columns change
     scrolls it into view when the window gets shorter

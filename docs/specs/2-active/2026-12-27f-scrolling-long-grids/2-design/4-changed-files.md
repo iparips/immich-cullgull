@@ -25,6 +25,7 @@ export function stubGridLayout(columnCount: number): () => void {} // new
 - AlbumGrid is the only place that renders PhotoCells. It keeps the key, whose comment becomes "Made afresh in a new order or year, so that it scrolls to the focused photo."
 - PhotoCells puts gridAutoRows, rowGap, --height-above and --height-below in the list's style. TypeScript needs `as CSSProperties` for the last two. Its comment on drawing the focused photo goes.
 - AlbumCell loses useScrollIntoView and its ref. A focused cell drawn again on scrolling back would otherwise pull the page to it.
+- AlbumCell gives its picture a ref whose cleanup removes src, so that a thumbnail scrolled past stops loading, per D2 in [the decisions](6-decisions.md).
 - AlbumCell puts the file name in a span with a title, as PhotoTile does.
 - OtherAlbums sets the names as its own title, without "Also in". PhotoTile drops the title from the div around it.
 

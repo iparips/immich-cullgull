@@ -17,7 +17,7 @@ The album grid draws only the rows near the screen, so that it stays quick with 
 - [4-changed-files.md](4-changed-files.md) - every changed type, and the CSS
 - [5-tasks.md](5-tasks.md) - the build order, and the speeds to match
 - [unit-tests](unit-tests/1-index.md) - the test plan
-- [6-decisions.md](6-decisions.md) - no open decision, and the assumptions
+- [6-decisions.md](6-decisions.md) - D2, settled, and the assumptions
 
 ## Behaviour Change
 

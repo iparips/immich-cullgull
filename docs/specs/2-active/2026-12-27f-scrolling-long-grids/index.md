@@ -27,7 +27,8 @@ The grid stays quick with tens of thousands of photos, by drawing only those nea
 - [4-changed-files.md](2-design/4-changed-files.md) - every changed type, and the CSS
 - [5-tasks.md](2-design/5-tasks.md) - the build order, and the speeds to match
 - [unit-tests](2-design/unit-tests/1-index.md) - the test plan
-- [6-decisions.md](2-design/6-decisions.md) - no open decision, and the assumptions
+- [6-decisions.md](2-design/6-decisions.md) - D2, settled during the build, and the assumptions
 - [7-review.md](2-design/7-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build changed from the design, and the findings it cleared

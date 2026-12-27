@@ -24,6 +24,8 @@ Read on 2026-12-28 from a throwaway build in headless Chrome, with 40,000 made-u
 | Photos shown after a drag, each thumbnail taking 60 ms | -                | 0.4 s           |
 | Frames with a gap, scrolling 40 to 3,000px a frame     | -                | None of 240     |
 
+The build itself matched these on the same day. A key took 24 ms at most, and going back took 17 to 35 ms. Photos showed 0.4 s after a drag through 100 screens. No frame of 240 had a gap when scrolled by script.
+
 ## Out Of Scope
 
 Where an arrow key starts from. It is still the focused photo, however far away the user has scrolled.

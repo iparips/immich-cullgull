@@ -19,6 +19,8 @@ a new order, with the grid scrolled away
   draws the new first photo, with the focus
 an arrow key, with the focused photo scrolled away
   draws the next photo, with the focus
+a photo scrolled past
+  stops loading its thumbnail
 a photo clicked, then a far one with Shift
   shows the first ones as selected on scrolling back
 ```
