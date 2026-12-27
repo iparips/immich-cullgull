@@ -36,6 +36,13 @@ export class GridActions {
     this.selection.clear()
   }
 
+  compare(focusedId: string | null): void {
+    const index = this.session.state.findGroupIndexToCompare(focusedId)
+    if (index === null || this.session.isTrashing) return
+    this.session.update((state) => state.selectGroup(index))
+    this.screens.onCompare()
+  }
+
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
     if (action === 'pick') this.togglePick(photoId)
     else if (action === 'group') this.selectGroupOf(photoId)
@@ -48,7 +55,7 @@ export class GridActions {
     const shortcuts = {
       g: () => this.groupSelected(),
       a: () => this.groupByTime(),
-      Enter: () => this.compare(),
+      Enter: () => this.compare(focusedId),
       r: () => this.review(),
       Escape: () => this.selection.clear(),
     }
@@ -59,10 +66,6 @@ export class GridActions {
       ' ': () => this.selection.toggle(focusedId),
       f: () => this.screens.onView(focusedId),
     }
-  }
-
-  private compare(): void {
-    if (this.session.state.getCurrentGroup()) this.screens.onCompare()
   }
 
   /** With nothing picked, reviewing the unpicked would offer to delete the whole album. */

@@ -20,7 +20,7 @@ export class CullState {
     return this.buildSelecting(groups, 0)
   }
 
-  /** Takes the photos out of any other group, and selects the new one. Videos are left out. */
+  /** Takes the photos out of any other group, and selects no group. Videos are left out. */
   groupByHand(photoIds: readonly string[]): CullState {
     const chosenIds = new Set(photoIds)
     const chosen = this.album.photos.filter(({ id, isVideo }) => chosenIds.has(id) && !isVideo)
@@ -30,8 +30,7 @@ export class CullState {
     const others = this.groups
       .map((other) => other.remove(ids))
       .filter((other) => other.photoIds.length >= SMALLEST_GROUP)
-    const groups = this.sortByFirstPhoto([...others, group])
-    return this.buildSelecting(groups, groups.indexOf(group))
+    return new CullState(this.album, this.sortByFirstPhoto([...others, group]), null)
   }
 
   selectGroup(index: number): CullState {
@@ -77,6 +76,12 @@ export class CullState {
   findGroupIndex(photoId: string): number | null {
     const index = this.groups.findIndex(({ photoIds }) => photoIds.includes(photoId))
     return index < 0 ? null : index
+  }
+
+  /** The current group, or else the photo's, or else the first. Null when there are no groups. */
+  findGroupIndexToCompare(photoId: string | null): number | null {
+    if (this.groups.length === 0) return null
+    return this.currentIndex ?? (photoId === null ? 0 : (this.findGroupIndex(photoId) ?? 0))
   }
 
   private buildSelecting(groups: readonly PhotoGroup[], index: number): CullState {

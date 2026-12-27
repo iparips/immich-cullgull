@@ -30,7 +30,7 @@ export function AlbumGrid({ session, viewedId, ...screens }: AlbumGridProps) {
         selectedCount={grid.selection.selectedIds.size}
         gapText={grid.gapText}
         onGapChange={grid.setGapText}
-        onCompare={screens.onCompare}
+        onCompare={() => grid.actions.compare(grid.list.focusedId)}
         onReview={screens.onReview}
         onGroupByTime={() => grid.actions.groupByTime()}
         onGroupSelected={() => grid.actions.groupSelected()}

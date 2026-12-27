@@ -167,7 +167,8 @@ describe('AlbumGrid', () => {
 
     it.each([
       [[], null, 'No groups yet'],
-      [[aGroup()], null, '1 groups, none selected'],
+      [[aGroup()], null, '1 group'],
+      [[aGroup(), aGroup()], null, '2 groups'],
       [[aGroup()], 0, 'Group 1 of 1 selected, 2 photos'],
     ])('says which of the groups %j is selected', (groups, currentIndex, text) => {
       const state = aCullState({ groups, currentIndex })
@@ -224,7 +225,28 @@ describe('AlbumGrid', () => {
       expect(onCompare).toHaveBeenCalledOnce()
     })
 
-    it('does nothing with Enter when no group is selected', () => {
+    it("opens the focused photo's group from its button when no group is selected", () => {
+      const groups = [aGroup({ photoIds: ['a'] }), aGroup({ photoIds: ['b', 'c'] })]
+      const session = aCullSession({ state: aCullState({ groups }) })
+      renderGrid(session)
+
+      press('ArrowRight')
+      fireEvent.click(screen.getByText('Compare (Enter)'))
+
+      expect(getUpdatedState(session).currentIndex).toBe(1)
+      expect(onCompare).toHaveBeenCalledOnce()
+    })
+
+    it('does nothing with Enter while photos are being trashed', () => {
+      const state = aCullState({ groups: [aGroup()], currentIndex: 0 })
+      renderGrid(aCullSession({ state, isTrashing: true }))
+
+      press('Enter')
+
+      expect(onCompare).not.toHaveBeenCalled()
+    })
+
+    it('does nothing with Enter when there are no groups', () => {
       renderGrid(aCullSession())
 
       press('Enter')

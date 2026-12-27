@@ -52,7 +52,7 @@ The page answers only on the computer it runs on. Other devices on your network 
 | Space        | Select for grouping        | -                              | -                    |
 | G            | Group the selected photos  | -                              | -                    |
 | A            | Group by time              | -                              | -                    |
-| Enter        | Compare the selected group | View its group                 | -                    |
+| Enter        | Compare a group            | View its group                 | -                    |
 | R            | Review the unpicked photos | -                              | -                    |
 | H, Shift+H   | -                          | -                              | Hide, show all       |
 | U            | -                          | -                              | Ungroup              |
@@ -62,7 +62,9 @@ The page answers only on the computer it runs on. Other devices on your network 
 | N            | -                          | -                              | Next group           |
 | Escape       | Clear the selection        | Back to the grid               | Back to the grid     |
 
-To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction.
+To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
+
+Compare opens the group marked as selected. With none selected, it opens the focused photo's group, or else the first.
 
 You can also zoom with the wheel or a pinch, and drag to move. In the review, Space leaves the focused photo out and Escape goes back to the grid.
 

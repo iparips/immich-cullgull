@@ -13,7 +13,7 @@ interface GridToolbarProps {
 
 function describeGroups({ groups, currentIndex }: CullState): string {
   if (groups.length === 0) return 'No groups yet'
-  if (currentIndex === null) return `${groups.length} groups, none selected`
+  if (currentIndex === null) return groups.length === 1 ? '1 group' : `${groups.length} groups`
   const photoCount = groups[currentIndex].photoIds.length
   return `Group ${currentIndex + 1} of ${groups.length} selected, ${photoCount} photos`
 }
@@ -39,7 +39,7 @@ export function GridToolbar(props: GridToolbarProps) {
         Group the {props.selectedCount} selected (G)
       </button>
       <span>{describeGroups(props.state)}</span>
-      <button onClick={props.onCompare} disabled={props.state.currentIndex === null}>
+      <button onClick={props.onCompare} disabled={props.state.groups.length === 0}>
         Compare (Enter)
       </button>
       <button onClick={props.onReview} disabled={pickedIds.size === 0}>

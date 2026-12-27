@@ -60,7 +60,7 @@ describe('CullState', () => {
   })
 
   describe('groupByHand', () => {
-    it('moves photos already in another group to the new one, and selects it', () => {
+    it('moves photos already in another group to the new one, and selects none', () => {
       const state = aState([aGroup({ photoIds: ['a', 'b', 'c'] })], 0).groupByHand(['x', 'c'])
 
       expect(state).toEqual(
@@ -70,7 +70,7 @@ describe('CullState', () => {
             new PhotoGroup(['a', 'b'], new Set(), false),
             new PhotoGroup(['c', 'x'], new Set(), true),
           ],
-          1,
+          null,
         ),
       )
     })
@@ -161,6 +161,21 @@ describe('CullState', () => {
     const state = aState([aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['x', 'y'] })])
 
     expect(['x', 'c'].map((id) => state.findGroupIndex(id))).toEqual([1, null])
+  })
+
+  it.each([
+    ['the current group', 1, 'a', 1],
+    ["the photo's group when none is current", null, 'x', 1],
+    ['the first when the photo is in none', null, 'c', 0],
+    ['the first when there is no photo', null, null, 0],
+  ])('returns %s from findGroupIndexToCompare', (_, currentIndex, photoId, expected) => {
+    const groups = [aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['x', 'y'] })]
+
+    expect(aState(groups, currentIndex).findGroupIndexToCompare(photoId)).toBe(expected)
+  })
+
+  it('returns null from findGroupIndexToCompare when there are no groups', () => {
+    expect(aState([]).findGroupIndexToCompare('a')).toBeNull()
   })
 
   it('returns null from getCurrentGroup when none is selected', () => {
