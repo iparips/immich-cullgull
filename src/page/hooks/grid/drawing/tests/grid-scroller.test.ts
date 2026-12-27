@@ -75,6 +75,15 @@ describe('GridScroller', () => {
       expect(window.scrollY).toBe(closeToTop)
     })
 
+    it('leaves the page alone after a scroll whose event is still to come', () => {
+      scroller.settle(list, photoIds, '0')
+      window.scrollTo(0, 3000)
+
+      scroller.settle(list, photoIds, '0')
+
+      expect(window.scrollY).toBe(3000)
+    })
+
     describe('when the focused photo was on screen', () => {
       beforeEach(() => {
         scroller.settle(list, photoIds, '40')

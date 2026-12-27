@@ -6,6 +6,7 @@ export class GridScroller {
   private focusedId: string | null = null
   private heldId: string | null = null
   private heldOffset = 0
+  private scrollY = 0
   private windowHeight = 0
 
   /** After a render or a resize: scrolls where needed, and returns what to draw there. */
@@ -28,6 +29,7 @@ export class GridScroller {
     this.focusedId = focusedId
     this.heldId = photoIds[heldIndex] ?? null
     this.heldOffset = screen.getOffset(heldIndex)
+    this.scrollY = window.scrollY
     this.windowHeight = screen.height
     return screen.findDrawn()
   }
@@ -45,7 +47,9 @@ export class GridScroller {
     const index = this.heldId === null ? -1 : photoIds.indexOf(this.heldId)
     if (index < 0) return 0
     const offset = screen.getOffset(index)
-    if (offset === this.heldOffset && screen.height === this.windowHeight) return 0
+    // A scroll whose event is still to come changes the offset, but not the place on the page.
+    const moved = offset + window.scrollY - this.heldOffset - this.scrollY
+    if (Math.abs(moved) < 1 && screen.height === this.windowHeight) return 0
     // At the very top, a toolbar that grows would otherwise scroll the header away.
     const distance = window.scrollY === 0 ? 0 : offset - this.heldOffset
     if (this.heldId !== this.focusedId) return distance
