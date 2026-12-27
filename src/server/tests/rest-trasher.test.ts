@@ -85,18 +85,6 @@ describe('RestTrasher', () => {
       expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
     })
 
-    it('leaves out a photo put in an album after the photos in no album were read', async () => {
-      immich.readPhotos.mockResolvedValue([aPhoto({ id: 'a' })])
-
-      const outcome = await trasher.trash('no-album', {
-        photoIds: ['a', 'b'],
-        keeperIds: ['keeper'],
-      })
-
-      expect(immich.trash.mock.calls).toEqual([[['a']]])
-      expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
-    })
-
     describe('when there are more than 500 photos', () => {
       const photoIds = Array.from({ length: 1200 }, (_, index) => `photo-${index}`)
       const request = { photoIds, keeperIds: ['keeper'] }

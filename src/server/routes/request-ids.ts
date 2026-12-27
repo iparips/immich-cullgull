@@ -1,4 +1,4 @@
-import { NO_ALBUM_ID } from '../../wire/models/no-album'
+import { TIMELINE_ID } from '../../wire/models/timeline'
 import { BadRequest } from './bad-request'
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -11,7 +11,7 @@ export class RequestIds {
   }
 
   static checkAlbum(id: unknown): string {
-    return id === NO_ALBUM_ID ? NO_ALBUM_ID : RequestIds.check(id)
+    return id === TIMELINE_ID ? TIMELINE_ID : RequestIds.check(id)
   }
 
   static checkAll(ids: unknown): string[] {

@@ -75,10 +75,10 @@ describe('ApiRoutes', () => {
       })
     })
 
-    it('reads the photos that are in no album', async () => {
-      await send('GET', '/api/albums/no-album')
+    it('reads the timeline', async () => {
+      await send('GET', '/api/albums/timeline')
 
-      expect(immich.readPhotos).toHaveBeenCalledWith('no-album')
+      expect(immich.readPhotos).toHaveBeenCalledWith('timeline')
     })
 
     it('returns the other album names by photo', async () => {

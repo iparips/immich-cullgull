@@ -1,9 +1,9 @@
 import { ConcurrencyLimiter } from '../concurrency'
 import type { AlbumSummary } from '../wire/models/album-summary'
-import { NO_ALBUM_ID } from '../wire/models/no-album'
+import { TIMELINE_ID } from '../wire/models/timeline'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
-import type { AssetSearcher } from './asset-searcher'
+import type { AssetFilter, AssetSearcher } from './asset-searcher'
 import type { ImmichRequestSender } from './immich-request-sender'
 import { ScopeFilter } from './scope-filter'
 
@@ -41,7 +41,6 @@ export class AlbumReader {
   }
 
   async readOtherAlbumNames(albumId: string): Promise<OtherAlbumNames> {
-    if (albumId === NO_ALBUM_ID) return {}
     const albums = await this.listAlbums()
     const others = albums.filter(({ id, photoCount }) => id !== albumId && photoCount > 0)
     const limiter = new ConcurrencyLimiter(ALBUM_SEARCHES_AT_ONCE)
@@ -52,7 +51,11 @@ export class AlbumReader {
   }
 
   private async findSharedPhotoIds(albumId: string, { id, name }: AlbumSummary) {
-    const photos = await this.searcher.findPhotos({ albumIds: { all: [albumId, id] } })
+    const filter: AssetFilter =
+      albumId === TIMELINE_ID
+        ? { ...ScopeFilter.build(albumId), albumIds: { any: [id] } }
+        : { albumIds: { all: [albumId, id] } }
+    const photos = await this.searcher.findPhotos(filter)
     return photos.map((photo) => ({ photoId: photo.id, name }))
   }
 

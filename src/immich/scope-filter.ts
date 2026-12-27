@@ -1,10 +1,10 @@
-import { NO_ALBUM_ID } from '../wire/models/no-album'
+import { TIMELINE_ID } from '../wire/models/timeline'
 import type { AssetFilter } from './asset-searcher'
 
 export class ScopeFilter {
-  /** Finds an album's photos, or for NO_ALBUM_ID the timeline's photos that are in no album. */
+  /** Finds an album's photos, or for TIMELINE_ID every photo in the timeline. */
   static build(albumId: string): AssetFilter {
-    if (albumId !== NO_ALBUM_ID) return { albumIds: { any: [albumId] } }
-    return { hasAlbums: { eq: false }, visibility: { eq: 'timeline' } }
+    if (albumId !== TIMELINE_ID) return { albumIds: { any: [albumId] } }
+    return { visibility: { eq: 'timeline' } }
   }
 }

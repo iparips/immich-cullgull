@@ -25,15 +25,15 @@ describe('App', () => {
     expect(screen.getByRole('heading').textContent).toBe('Beach Holiday')
   })
 
-  it('opens the photos that are in no album', () => {
+  it('opens the whole timeline', () => {
     const { api, listAlbums, readAlbum } = aPageApi()
     listAlbums.mockReturnValue(new Promise(() => {}))
     readAlbum.mockReturnValue(new Promise(() => {}))
     render(<App api={api} />)
 
-    fireEvent.click(screen.getByText('Photos not in an album'))
+    fireEvent.click(screen.getByText('All photos in the timeline'))
 
-    expect(readAlbum).toHaveBeenCalledWith('no-album')
-    expect(screen.getByRole('heading').textContent).toBe('Photos not in an album')
+    expect(readAlbum).toHaveBeenCalledWith('timeline')
+    expect(screen.getByRole('heading').textContent).toBe('All photos in the timeline')
   })
 })

@@ -54,11 +54,10 @@ describe('AlbumReader', () => {
       expect(photos).toEqual([earlier, later])
     })
 
-    it("asks for the timeline's photos in no album when given no album", async () => {
-      await reader.readPhotos('no-album')
+    it('asks for every photo in the timeline when given that instead of an album', async () => {
+      await reader.readPhotos('timeline')
 
       expect(findPhotos).toHaveBeenCalledWith({
-        hasAlbums: { eq: false },
         visibility: { eq: 'timeline' },
       })
     })
@@ -92,9 +91,16 @@ describe('AlbumReader', () => {
       expect(await reader.readOtherAlbumNames('open')).toEqual({})
     })
 
-    it('returns none, and asks nothing, for the photos in no album', async () => {
-      expect(await reader.readOtherAlbumNames('no-album')).toEqual({})
-      expect(sendJson).not.toHaveBeenCalled()
+    it("names every album of the timeline's photos", async () => {
+      sendJson.mockResolvedValue([anAlbum('x')])
+      findPhotos.mockResolvedValue([aPhoto({ id: 'photo-1' })])
+
+      const names = await reader.readOtherAlbumNames('timeline')
+
+      expect(findPhotos.mock.calls).toEqual([
+        [{ visibility: { eq: 'timeline' }, albumIds: { any: ['x'] } }],
+      ])
+      expect(names).toEqual({ 'photo-1': ['Name of x'] })
     })
 
     it('does not search an empty album', async () => {

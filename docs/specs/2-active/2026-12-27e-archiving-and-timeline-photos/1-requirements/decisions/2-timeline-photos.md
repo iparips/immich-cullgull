@@ -3,9 +3,13 @@ created: 2026-12-27
 updated: 2026-12-27
 ---
 
-# Decisions: Photos in no album
+# Decisions: The timeline
 
-## D1: Which photos does the new button open? [open]
+## D1: Which photos does the new button open? [resolved 2026-12-27]
+
+### Decision
+
+Option 2, the whole timeline. The user: the same photos as Immich's own page, so that any photo seen there can be culled or archived here.
 
 ### Problem
 
@@ -39,15 +43,15 @@ Cons
 
 Option 1: it matches the words "not in an album", and keeps deletes away from sorted photos.
 
-## D5: Can one press delete every unpicked photo in no album? [resolved 2026-12-27]
+## D5: Can one press delete every unpicked photo in the timeline? [resolved 2026-12-27]
 
 ### Decision
 
-Option 2, remove the button from this view. The user: a button to delete thousands of unpicked photos feels scary, even with an undo. Only the rest of a group, and photos explicitly culled, are deleted here.
+Option 2, remove the button from this view. The user: a button to delete that many unpicked photos feels scary, even with an undo. Only the rest of a group, and photos explicitly culled, are deleted here.
 
 ### Problem
 
-In an album, "Delete the unpicked" moves every photo without a pick to the trash. For the photos in no album, the same button could offer to delete thousands.
+In an album, "Delete the unpicked" moves every photo without a pick to the trash. In this view, which then held only photos in no album, the same button could offer to delete thousands.
 
 Scenario: the user picks one photo, then presses that button by mistake.
 

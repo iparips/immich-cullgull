@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { PageApi } from '../../page-api'
-import { NO_ALBUM_ID } from '../../wire/models/no-album'
+import { TIMELINE_ID } from '../../wire/models/timeline'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
@@ -71,8 +71,8 @@ function AlbumScreen({ api, session, album: { id: albumId } }: AlbumScreenProps)
       isUnpickedOnly={isUnpickedOnly}
       year={year}
       onYearChange={setYear}
-      // Photos in no album can be the bulk of a library, so only a group's rest or the culled go.
-      canDeleteUnpicked={albumId !== NO_ALBUM_ID}
+      // The timeline can be the whole library, so only a group's rest or the culled go.
+      canDeleteUnpicked={albumId !== TIMELINE_ID}
       onCompare={screens.showGroup}
       onView={screens.showPhotos}
       onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}

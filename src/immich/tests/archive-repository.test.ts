@@ -19,7 +19,7 @@ describe('ArchiveRepository', () => {
 
   it.each([
     ['album-1', { albumIds: { any: ['album-1'] }, visibility: { eq: 'archive' } }],
-    ['no-album', { hasAlbums: { eq: false }, visibility: { eq: 'archive' } }],
+    ['timeline', { visibility: { eq: 'archive' } }],
   ])('returns the archived photos of %s from readArchivedIds', async (albumId, filter) => {
     const archivedIds = await repository.readArchivedIds(albumId)
 

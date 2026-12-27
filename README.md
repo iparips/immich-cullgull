@@ -13,7 +13,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Marks a keeper with a pick. Immich favourites show a star and start out picked.
 - Marks a photo to be deleted with a cull, and deletes the culled photos in one go.
 - Archives a photo you want to keep, but not see in Immich's timeline.
-- Opens the photos in your timeline that are in no album, to cull them the same way.
+- Opens every photo in your Immich timeline, to cull them the same way.
 - Filters the list of albums by name, and sorts it by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
 - Shows one year of an album at a time, oldest or newest first.
@@ -108,11 +108,12 @@ Archive moves a photo to Immich's archive at once. The photo leaves Immich's tim
 - A photo is picked, culled or archived, never two at once. Picking or culling an archived photo takes it out of the archive.
 - A photo you had already archived in Immich shows as archived here, even if it is also a favourite or a pick.
 
-## Photos Not In An Album
+## The Timeline
 
-"Photos not in an album", above the list of albums, opens the photos in Immich's timeline that no album holds. Archived photos are left out, so one you archive here is gone the next time you open it.
+"All photos in the timeline", above the list of albums, opens the photos that Immich shows under Photos, in an album or not. Archived photos are left out, so one you archive here is gone the next time you open it.
 
-- A photo you add to an album in Immich while this is open is not deleted.
+- Each photo names the albums it is in. Deleting one removes it from them all.
+- Deleting waits until every album has been checked for those names, which takes longer here than in one album.
 - There is no "Delete the unpicked" here, since one press could take most of your library. Delete the rest of a group, or cull photos and use "Delete the culled".
 - Photos a partner shares into your timeline show too, but Immich does not let you mark or delete them. "Delete the rest" stops with an error when a group holds one.
 

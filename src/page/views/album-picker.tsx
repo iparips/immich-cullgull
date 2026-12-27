@@ -1,6 +1,6 @@
 import type { PageApi } from '../../page-api'
 import type { AlbumSummary } from '../../wire/models/album-summary'
-import { NO_ALBUM_ID } from '../../wire/models/no-album'
+import { TIMELINE_ID } from '../../wire/models/timeline'
 import { type AlbumOrder, AlbumSorter } from '../hooks/albums/album-sorter'
 import { useAlbumList } from '../hooks/albums/use-album-list'
 
@@ -11,7 +11,7 @@ interface AlbumPickerProps {
   onChoose: (album: ChosenAlbum) => void
 }
 
-const NO_ALBUM: ChosenAlbum = { id: NO_ALBUM_ID, name: 'Photos not in an album' }
+const TIMELINE: ChosenAlbum = { id: TIMELINE_ID, name: 'All photos in the timeline' }
 
 export function AlbumPicker({ api, onChoose }: AlbumPickerProps) {
   const list = useAlbumList(api)
@@ -19,7 +19,7 @@ export function AlbumPicker({ api, onChoose }: AlbumPickerProps) {
   return (
     <main className="picker">
       <h1>Immich Keepers</h1>
-      <button onClick={() => onChoose(NO_ALBUM)}>{NO_ALBUM.name}</button>
+      <button onClick={() => onChoose(TIMELINE)}>{TIMELINE.name}</button>
       <div className="picker-controls">
         <input
           type="search"

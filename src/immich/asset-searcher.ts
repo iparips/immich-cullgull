@@ -7,7 +7,6 @@ export interface AssetFilter {
   albumIds?: { any: string[] } | { all: string[] }
   tagIds?: { any: string[] }
   isFavorite?: { eq: boolean }
-  hasAlbums?: { eq: boolean }
   visibility?: { eq: 'timeline' | 'archive' }
 }
 
