@@ -4,7 +4,7 @@ import type { PhotoMarks } from './photo-marks'
 import { type PhotoOrder, PhotoSorter } from './photo-sorter'
 
 /** The unpicked leave out photos marked to archive too. */
-export type MarkFilter = 'all' | 'unpicked' | 'picked'
+export type MarkFilter = 'all' | 'unpicked' | 'picked' | 'culled'
 
 export class CullAlbum {
   constructor(
@@ -87,8 +87,12 @@ export class CullAlbum {
   ): readonly Photo[] {
     const photos = this.getPhotosOf(year)
     if (filter === 'all') return photos
-    const passes = (id: string) => (filter === 'picked' ? this.pickedIds.has(id) : !this.isKept(id))
-    return photos.filter(({ id }) => id === shownId || passes(id))
+    const passFns = {
+      unpicked: (id: string) => !this.isKept(id),
+      picked: (id: string) => this.pickedIds.has(id),
+      culled: (id: string) => this.culledIds.has(id),
+    }
+    return photos.filter(({ id }) => id === shownId || passFns[filter](id))
   }
 
   setMark(photoId: string, mark: PhotoMark): CullAlbum {

@@ -27,7 +27,7 @@ From the top:
 
 1. Counts of photos, picks and groups.
 2. "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2", then "Shortcuts (?)".
-3. View: year, order, a row of "All", "Unpicked (R)" and "Picked", "Group by month", the auto group line, "Group the 3 selected (G)".
+3. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", the auto group line, "Group the 3 selected (G)".
 4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
 5. Act: "Delete the 7 culled", "Archive the 3 selected", "Archive the 2 marked", "Delete the 280 unpicked".
 6. Undo: "Undo delete (5)".

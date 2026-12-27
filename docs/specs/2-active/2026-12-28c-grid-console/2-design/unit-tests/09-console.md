@@ -63,7 +63,7 @@ It replaces archive-buttons.test.tsx, trash-culled-button.test.tsx and trash-unp
 Test file: view-section.test.tsx (new)
 
 ```text
-All, Unpicked, Picked
+All, Unpicked, Picked, Culled
   shows the current one pressed, and passes on the one clicked
 "Group by month"
   is pressed while on, and passes on the change

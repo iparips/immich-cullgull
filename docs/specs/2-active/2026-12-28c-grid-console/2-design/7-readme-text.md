@@ -103,7 +103,7 @@ The whole section becomes:
 
 "Choose a year above the grid" becomes "Choose a year beside the grid", and ""Group by time"" becomes ""Auto group"". Add:
 
-> - "All", "Unpicked" and "Picked" choose which photos show.
+> - "All", "Unpicked", "Picked" and "Culled" choose which photos show.
 > - "Group by month" puts a heading above each month's photos. It changes no group.
 
 ## Deleting And Restoring

@@ -206,8 +206,9 @@ a {
   flex-basis: 100%;
 }
 
-.mark-filter button {
-  padding-inline: 6px;
+.mark-filter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .auto-group input {

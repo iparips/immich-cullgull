@@ -4,6 +4,7 @@ const FILTERS: readonly { filter: MarkFilter; label: string }[] = [
   { filter: 'all', label: 'All' },
   { filter: 'unpicked', label: 'Unpicked (R)' },
   { filter: 'picked', label: 'Picked' },
+  { filter: 'culled', label: 'Culled' },
 ]
 
 interface MarkFilterButtonsProps {

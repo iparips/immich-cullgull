@@ -14,15 +14,16 @@ describe('ViewSection', () => {
     const props = { ...albumGridProps(), arrangement: new GridArrangement('unpicked', 2024) }
     render(<AlbumGrid {...props} session={aCullSession()} />)
 
-    fireEvent.click(screen.getByText('Picked'))
+    fireEvent.click(screen.getByText('Culled'))
 
     const buttons = [...screen.getByLabelText('Photos to show').children]
     expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual([
       'false',
       'true',
       'false',
+      'false',
     ])
-    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('picked', 2024)]])
+    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('culled', 2024)]])
   })
 
   it('shows "Group by month" pressed while on, and passes on the change', () => {
