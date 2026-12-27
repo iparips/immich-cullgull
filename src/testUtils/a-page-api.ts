@@ -11,8 +11,7 @@ export function aPageApi() {
     readOtherAlbumNames: vi.spyOn(api, 'readOtherAlbumNames'),
     setMark: vi.spyOn(api, 'setMark'),
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
-    trash: vi.spyOn(api, 'trash'),
-    trashCulled: vi.spyOn(api, 'trashCulled'),
+    applyMarks: vi.spyOn(api, 'applyMarks'),
     restore: vi.spyOn(api, 'restore'),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }

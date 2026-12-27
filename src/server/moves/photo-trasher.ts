@@ -1,85 +1,38 @@
 import type { AlbumReader, AssetTrasher } from '../../immich'
-import type { TrashOutcome } from '../../wire/models/trash-outcome'
+import { BatchMover } from './batch-mover'
 import { MoveRefusal } from './move-refusal'
+import { MovedPhotos } from './moved-photos'
 
-const TRASH_BATCH_SIZE = 500
-
-interface SentBatches {
-  finishedCount: number
-  failure: string | null
-}
-
-/** Trashes photos in batches, and says which of them moved. */
 export class PhotoTrasher {
   constructor(
     private readonly assetTrasher: AssetTrasher,
     private readonly albumReader: AlbumReader,
   ) {}
 
-  /** Trashes those of photoIds that may be, and reports the others kept. */
-  async trash(
-    albumId: string,
-    photoIds: string[],
-    canTrashFn: (photoId: string) => boolean,
-  ): Promise<TrashOutcome> {
+  async trash(albumId: string, photoIds: string[]): Promise<MovedPhotos> {
+    if (photoIds.length === 0) return new MovedPhotos([], null)
     await this.refuseWhenTrashIsOff()
-    const allowedIds = photoIds.filter(canTrashFn)
-    const { finishedCount, failure } = await this.sendBatches(allowedIds)
-    if (failure === null) return PhotoTrasher.buildOutcome(photoIds, new Set(allowedIds), null)
-    const finishedIds = allowedIds.slice(0, finishedCount)
-    const movedIds = await this.findMovedIds(albumId, allowedIds)
-    if (movedIds) return PhotoTrasher.buildOutcome(photoIds, movedIds, failure)
-    const message = `${failure}. The album could not be read again, so reload the page.`
-    return PhotoTrasher.buildOutcome(photoIds, new Set(finishedIds), message)
+    return BatchMover.move(
+      photoIds,
+      (batch) => this.assetTrasher.trash(batch),
+      () => this.readIdsGoneFrom(albumId, photoIds),
+    )
   }
 
   /** Throws at the first batch Immich refuses. Restoring them all again is safe. */
-  async restore(photoIds: string[]): Promise<void> {
-    if (photoIds.length === 0) return
-    await this.assetTrasher.restore(photoIds.slice(0, TRASH_BATCH_SIZE))
-    return this.restore(photoIds.slice(TRASH_BATCH_SIZE))
+  restore(photoIds: string[]): Promise<void> {
+    return BatchMover.sendAll(photoIds, (batch) => this.assetTrasher.restore(batch))
   }
 
   /** With its trash off, Immich would delete the photos for good that night. */
   private async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return
-    throw new MoveRefusal("Nothing was trashed: Immich's trash is turned off.")
+    throw new MoveRefusal("Nothing was moved: Immich's trash is turned off.")
   }
 
-  private async sendBatches(photoIds: string[], finishedCount = 0): Promise<SentBatches> {
-    const batch = photoIds.slice(finishedCount, finishedCount + TRASH_BATCH_SIZE)
-    if (batch.length === 0) return { finishedCount, failure: null }
-    try {
-      await this.assetTrasher.trash(batch)
-    } catch (error) {
-      return { finishedCount, failure: (error as Error).message }
-    }
-    return this.sendBatches(photoIds, finishedCount + batch.length)
-  }
-
-  /**
-   * One bad ID fails a whole batch without being named, so the album says what moved. Null when it
-   * cannot be read.
-   */
-  private async findMovedIds(albumId: string, sentIds: string[]): Promise<Set<string> | null> {
-    try {
-      const photos = await this.albumReader.readPhotos(albumId)
-      const albumIds = new Set(photos.map(({ id }) => id))
-      return new Set(sentIds.filter((id) => !albumIds.has(id)))
-    } catch {
-      return null
-    }
-  }
-
-  private static buildOutcome(
-    photoIds: string[],
-    movedIds: Set<string>,
-    failure: string | null,
-  ): TrashOutcome {
-    return {
-      movedIds: photoIds.filter((id) => movedIds.has(id)),
-      keptIds: photoIds.filter((id) => !movedIds.has(id)),
-      failure,
-    }
+  private async readIdsGoneFrom(albumId: string, photoIds: string[]): Promise<string[]> {
+    const photos = await this.albumReader.readPhotos(albumId)
+    const albumIds = new Set(photos.map(({ id }) => id))
+    return photoIds.filter((id) => !albumIds.has(id))
   }
 }

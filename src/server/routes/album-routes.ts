@@ -1,9 +1,9 @@
 import type { AlbumContents } from '../../wire/models/album-contents'
-import type { TrashRequest } from '../../wire/models/trash-request'
+import type { MarksRequest } from '../../wire/models/move-requests'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-/** Reading an album, and trashing its photos. */
+/** Reading an album, and moving its photos. */
 export class AlbumRoutes {
   readonly routes: readonly Route[] = [
     { method: 'GET', path: /^\/api\/albums$/, answerFn: () => this.listAlbums() },
@@ -15,13 +15,8 @@ export class AlbumRoutes {
     },
     {
       method: 'POST',
-      path: /^\/api\/albums\/([^/]+)\/trash$/,
-      answerFn: (request, id) => this.trash(request, id),
-    },
-    {
-      method: 'POST',
-      path: /^\/api\/albums\/([^/]+)\/trash-culled$/,
-      answerFn: (request, id) => this.trashCulled(request, id),
+      path: /^\/api\/albums\/([^/]+)\/apply-marks$/,
+      answerFn: (request, id) => this.applyMarks(request, id),
     },
   ]
 
@@ -52,20 +47,13 @@ export class AlbumRoutes {
     )
   }
 
-  private async trash(request: Request, id: string): Promise<Response> {
+  private async applyMarks(request: Request, id: string): Promise<Response> {
     const albumId = RequestIds.checkAlbum(id)
-    const body = await RequestIds.readBody<TrashRequest>(request)
-    const outcome = await this.services.photoMover.trash(albumId, {
-      photoIds: RequestIds.checkAll(body.photoIds),
+    const body = await RequestIds.readBody<MarksRequest>(request)
+    const outcome = await this.services.photoMover.applyMarks(albumId, {
+      trashIds: RequestIds.checkAll(body.trashIds),
       keeperIds: RequestIds.checkAll(body.keeperIds),
     })
     return Response.json(outcome)
-  }
-
-  private async trashCulled(request: Request, id: string): Promise<Response> {
-    const albumId = RequestIds.checkAlbum(id)
-    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
-    const checkedIds = RequestIds.checkAll(photoIds)
-    return Response.json(await this.services.photoMover.trashCulled(albumId, checkedIds))
   }
 }

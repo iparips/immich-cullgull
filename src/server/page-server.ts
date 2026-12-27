@@ -1,11 +1,11 @@
 import { ImmichError } from '../immich'
-import type { TrashOutcome } from '../wire/models/trash-outcome'
+import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
 import { MoveRefusal } from './moves/move-refusal'
 
-const TRASH_PATH = /^\/api\/albums\/([^/]+)\/trash(?:-culled)?$/
+const MOVE_PATH = /^\/api\/albums\/([^/]+)\/apply-marks$/
 const CLIENT_CLOSED_REQUEST = 499
 
 export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
@@ -35,16 +35,18 @@ export class PageServer {
     if (!answer) {
       return (await this.files.read(pathname)) ?? PageServer.buildError(404, 'Not found.')
     }
-    const albumId = TRASH_PATH.exec(pathname)?.[1]
-    if (albumId && answer.ok) await this.logTrash(albumId, answer.clone())
+    const albumId = MOVE_PATH.exec(pathname)?.[1]
+    if (albumId && answer.ok) await this.logMove(albumId, answer.clone())
     return answer
   }
 
-  private async logTrash(albumId: string, answer: Response): Promise<void> {
-    const { movedIds, keptIds, failure } = (await answer.json()) as TrashOutcome
-    const counts = `album ${albumId}, moved ${movedIds.length}, kept ${keptIds.length}`
-    if (failure === null) this.logger.info(`Trashed: ${counts}`)
-    else this.logger.error(`Trash stopped: ${counts}, cause: ${failure}`)
+  private async logMove(albumId: string, answer: Response): Promise<void> {
+    const outcome = (await answer.json()) as MoveOutcome
+    const { trashedIds, archivedIds, keptIds, failure } = outcome
+    const moved = `trashed ${trashedIds.length}, archived ${archivedIds.length}`
+    const counts = `album ${albumId}, ${moved}, kept ${keptIds.length}`
+    if (failure === null) this.logger.info(`Moved: ${counts}`)
+    else this.logger.error(`Move stopped: ${counts}, cause: ${failure}`)
   }
 
   private answerError(request: Request, error: unknown): Response {

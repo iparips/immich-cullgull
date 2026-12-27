@@ -31,8 +31,7 @@ describe('ApiRoutes', () => {
     photoTrasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
     vi.spyOn(photoTrasher, 'restore').mockResolvedValue()
     photoMover = new PhotoMover(photoTrasher, immich.markRepository, immich.archiveRepository)
-    vi.spyOn(photoMover, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
-    vi.spyOn(photoMover, 'trashCulled')
+    vi.spyOn(photoMover, 'applyMarks')
     routes = new ApiRoutes({
       ...immich,
       lookedAtRepository,
@@ -105,14 +104,14 @@ describe('ApiRoutes', () => {
       expect(response?.status).toBe(204)
     })
 
-    it('returns the outcome of a trash', async () => {
-      const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
-      vi.mocked(photoMover.trash).mockResolvedValue(outcome)
-      const request = { photoIds: [PHOTO], keeperIds: [OTHER] }
+    it('passes on the photos from apply-marks, and returns the outcome', async () => {
+      const outcome = { trashedIds: [PHOTO], archivedIds: [], keptIds: [], failure: null }
+      vi.mocked(photoMover.applyMarks).mockResolvedValue(outcome)
+      const request = { trashIds: [PHOTO], keeperIds: [OTHER] }
 
-      const response = await send('POST', `/api/albums/${ALBUM}/trash`, request)
+      const response = await send('POST', `/api/albums/${ALBUM}/apply-marks`, request)
 
-      expect(photoMover.trash).toHaveBeenCalledWith(ALBUM, request)
+      expect(photoMover.applyMarks).toHaveBeenCalledWith(ALBUM, request)
       expect(await response?.json()).toEqual(outcome)
     })
   })
@@ -122,16 +121,6 @@ describe('ApiRoutes', () => {
 
     expect(photoTrasher.restore).toHaveBeenCalledWith([PHOTO])
     expect(response?.status).toBe(204)
-  })
-
-  it('returns the outcome of trashing the culled', async () => {
-    const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
-    vi.mocked(photoMover.trashCulled).mockResolvedValue(outcome)
-
-    const response = await send('POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [PHOTO] })
-
-    expect(photoMover.trashCulled).toHaveBeenCalledWith(ALBUM, [PHOTO])
-    expect(await response?.json()).toEqual(outcome)
   })
 
   describe('images', () => {
@@ -163,10 +152,10 @@ describe('ApiRoutes', () => {
       ['GET', '/api/albums/not-a-uuid', undefined],
       ['PUT', '/api/marks/..%2F..%2Fusers', { mark: 'picked' }],
       ['PUT', `/api/marks/${PHOTO}`, { mark: 'archived' }],
-      ['POST', `/api/albums/${ALBUM}/trash-culled`, { photoIds: [7] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [7], keeperIds: [] }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
-      ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO], keeperIds: [7] }],
-      ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO], keeperIds: [7] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO] }],
       ['POST', '/api/looked-at', undefined],
       ['POST', '/api/restore', { photoIds: [7] }],
     ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
@@ -177,8 +166,7 @@ describe('ApiRoutes', () => {
       expect(immich.setMark).not.toHaveBeenCalled()
       expect(lookedAtRepository.add).not.toHaveBeenCalled()
       expect(photoTrasher.restore).not.toHaveBeenCalled()
-      expect(photoMover.trash).not.toHaveBeenCalled()
-      expect(photoMover.trashCulled).not.toHaveBeenCalled()
+      expect(photoMover.applyMarks).not.toHaveBeenCalled()
     })
   })
 

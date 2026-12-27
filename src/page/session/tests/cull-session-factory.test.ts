@@ -27,7 +27,12 @@ describe('CullSessionFactory', () => {
   beforeEach(() => {
     fake = aPageApi()
     fake.readOtherAlbumNames.mockResolvedValue({})
-    fake.trashCulled.mockResolvedValue({ movedIds: ['a'], keptIds: [], failure: null })
+    fake.applyMarks.mockResolvedValue({
+      trashedIds: ['a'],
+      archivedIds: [],
+      keptIds: [],
+      failure: null,
+    })
   })
 
   describe('open', () => {
@@ -47,7 +52,7 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled()
 
-      expect(fake.trashCulled).toHaveBeenCalledWith('album-1', ['a'])
+      expect(fake.applyMarks).toHaveBeenCalledWith('album-1', { trashIds: ['a'], keeperIds: [] })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['b'])
       expect(session.message).toBe("1 photo moved to Immich's trash.")
     })
@@ -57,7 +62,7 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled()
 
-      expect(fake.trashCulled).not.toHaveBeenCalled()
+      expect(fake.applyMarks).not.toHaveBeenCalled()
     })
   })
 
@@ -106,7 +111,12 @@ describe('CullSessionFactory', () => {
     it('keeps the last undo when a later delete moves nothing', async () => {
       await openAlbum(['a', 'b'])
       await session.trashCulled()
-      fake.trashCulled.mockResolvedValue({ movedIds: [], keptIds: ['b'], failure: null })
+      fake.applyMarks.mockResolvedValue({
+        trashedIds: [],
+        archivedIds: [],
+        keptIds: ['b'],
+        failure: null,
+      })
 
       await session.trashCulled()
 

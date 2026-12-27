@@ -57,19 +57,6 @@ describe('PageApi', () => {
       })
     })
 
-    it('sends the photos from trashCulled, and returns the outcome', async () => {
-      const outcome = { movedIds: ['a'], keptIds: [], failure: null }
-      fetchFn.mockResolvedValue(Response.json(outcome))
-
-      const answer = await api.trashCulled('album-1', ['a'])
-
-      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/trash-culled', {
-        method: 'POST',
-        body: '{"photoIds":["a"]}',
-      })
-      expect(answer).toEqual(outcome)
-    })
-
     it('sends the IDs from restore', async () => {
       await api.restore(['a'])
 
@@ -88,15 +75,15 @@ describe('PageApi', () => {
       })
     })
 
-    it('sends photos and keepers from trash, and returns the outcome', async () => {
-      const outcome = { movedIds: ['a'], keptIds: [], failure: null }
+    it('sends the photos and keepers from applyMarks, and returns the outcome', async () => {
+      const outcome = { trashedIds: ['a'], archivedIds: [], keptIds: [], failure: null }
       fetchFn.mockResolvedValue(Response.json(outcome))
 
-      const answer = await api.trash('album-1', { photoIds: ['a'], keeperIds: ['k'] })
+      const answer = await api.applyMarks('album-1', { trashIds: ['a'], keeperIds: ['k'] })
 
-      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/trash', {
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/apply-marks', {
         method: 'POST',
-        body: '{"photoIds":["a"],"keeperIds":["k"]}',
+        body: '{"trashIds":["a"],"keeperIds":["k"]}',
       })
       expect(answer).toEqual(outcome)
     })

@@ -2,11 +2,11 @@ import type { AlbumContents } from '../wire/models/album-contents'
 import type { AlbumSummary } from '../wire/models/album-summary'
 import type { FetchFn } from '../wire/models/fetch-fn'
 import type { ImageSize } from '../wire/models/image-size'
+import type { MoveOutcome } from '../wire/models/move-outcome'
+import type { MarksRequest } from '../wire/models/move-requests'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark } from '../wire/models/photo-mark'
-import type { TrashOutcome } from '../wire/models/trash-outcome'
-import type { TrashRequest } from '../wire/models/trash-request'
 
 /** The page's own server. Every method throws with the server's message when it refuses. */
 export class PageApi {
@@ -32,12 +32,8 @@ export class PageApi {
     await this.send('/api/looked-at', { method: 'POST', body: JSON.stringify({ photoIds }) })
   }
 
-  trash(albumId: string, request: TrashRequest): Promise<TrashOutcome> {
-    return this.postJson(`/api/albums/${albumId}/trash`, request)
-  }
-
-  trashCulled(albumId: string, photoIds: readonly string[]): Promise<TrashOutcome> {
-    return this.postJson(`/api/albums/${albumId}/trash-culled`, { photoIds })
+  applyMarks(albumId: string, request: MarksRequest): Promise<MoveOutcome> {
+    return this.postJson(`/api/albums/${albumId}/apply-marks`, request)
   }
 
   async restore(photoIds: readonly string[]): Promise<void> {

@@ -63,56 +63,54 @@ describe('PageServer', () => {
       expect((await send('/missing')).status).toBe(404)
     })
 
-    describe('when trashing', () => {
-      const trash = () => send('/api/albums/album-1/trash', { method: 'POST' })
+    describe('when moving photos', () => {
+      const applyMarks = () => send('/api/albums/album-1/apply-marks', { method: 'POST' })
 
       it('answers 409 with the reason when it is refused', async () => {
         routes.handle.mockRejectedValue(new MoveRefusal('Trash is off.'))
 
-        const response = await trash()
+        const response = await applyMarks()
 
         expect(logger.warn).toHaveBeenCalledWith(
-          'Refused: POST /api/albums/album-1/trash, Trash is off.',
+          'Refused: POST /api/albums/album-1/apply-marks, Trash is off.',
         )
         expect(response.status).toBe(409)
         expect(await response.json()).toEqual({ message: 'Trash is off.' })
       })
 
       it('logs the counts when every photo moved', async () => {
-        const outcome = { movedIds: ['a', 'b'], keptIds: [], failure: null }
+        const outcome = { trashedIds: ['a', 'b'], archivedIds: ['c'], keptIds: [], failure: null }
         routes.handle.mockResolvedValue(Response.json(outcome))
 
-        const response = await trash()
+        const response = await applyMarks()
 
-        expect(logger.info).toHaveBeenCalledWith('Trashed: album album-1, moved 2, kept 0')
+        expect(logger.info).toHaveBeenCalledWith(
+          'Moved: album album-1, trashed 2, archived 1, kept 0',
+        )
         expect(await response.json()).toEqual(outcome)
       })
 
       it('answers 200 with the outcome and logs an error when it stops part-way', async () => {
-        const outcome = { movedIds: ['a'], keptIds: ['b', 'c'], failure: 'Immich said no' }
+        const outcome = {
+          trashedIds: ['a'],
+          archivedIds: [],
+          keptIds: ['b', 'c'],
+          failure: 'Immich said no',
+        }
         routes.handle.mockResolvedValue(Response.json(outcome))
 
-        const response = await trash()
+        const response = await applyMarks()
 
         expect(logger.error).toHaveBeenCalledWith(
-          'Trash stopped: album album-1, moved 1, kept 2, cause: Immich said no',
+          'Move stopped: album album-1, trashed 1, archived 0, kept 2, cause: Immich said no',
         )
         expect(response.status).toBe(200)
-      })
-
-      it('logs the counts of a delete of the culled too', async () => {
-        const outcome = { movedIds: ['a'], keptIds: [], failure: null }
-        routes.handle.mockResolvedValue(Response.json(outcome))
-
-        await send('/api/albums/album-1/trash-culled', { method: 'POST' })
-
-        expect(logger.info).toHaveBeenCalledWith('Trashed: album album-1, moved 1, kept 0')
       })
 
       it('logs no counts when the request was malformed', async () => {
         routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
 
-        expect((await trash()).status).toBe(400)
+        expect((await applyMarks()).status).toBe(400)
         expect(logger.info).not.toHaveBeenCalled()
       })
     })
