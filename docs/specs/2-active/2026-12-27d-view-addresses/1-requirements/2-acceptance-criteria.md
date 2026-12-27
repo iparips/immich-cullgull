@@ -10,12 +10,12 @@ updated: 2026-12-27
 - The page running on this Mac, in the browser the user culls with
 - A test album of about 20 spare photos, some taken seconds apart, none picked
 
-### Going back retraces the photos, then the grid, then the list of albums
+### The back button leaves the page only from the list of albums
 
 ```gherkin
-Given the user chose the test album, opened a photo and pressed the right arrow twice
-When  the user presses the browser's back button five times
-Then  it shows the second photo, the first, the grid, then the list of albums, then the page before this one
+Given the user came to the page from another website, chose the test album and opened a photo
+When  the user presses the browser's back button three times
+Then  the other website shows, and not before the third press
 ```
 
 ### Swiping back from a group loses nothing
@@ -23,7 +23,7 @@ Then  it shows the second photo, the first, the grid, then the list of albums, t
 ```gherkin
 Given the album is grouped by time and the second group is open
 When  the user swipes back on the trackpad, then swipes forward
-Then  the grid shows every group, and then the second group is open again
+Then  the second group is open again, with every other group still in the grid
 ```
 
 ### Groups survive an accidental refresh
@@ -31,15 +31,7 @@ Then  the grid shows every group, and then the second group is open again
 ```gherkin
 Given a group made by hand is open, beside groups made by time
 When  the user refreshes the page
-Then  the same group is open, and the grid still shows the others
-```
-
-### A finished group does not come back
-
-```gherkin
-Given a group was finished with "Next group"
-When  the user closes the tab and opens the album again
-Then  the grid shows the other groups, and not that one
+Then  the same group is open, with every other group still in the grid
 ```
 
 ### A bookmark opens the same photo after others are deleted

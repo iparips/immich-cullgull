@@ -17,24 +17,30 @@ The user asked for the back button to work, with an address for each view: the l
 - The browser's back and forward buttons move between the views the user opened.
 - Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md).
 - Going back from a group only leaves it: the group stays, and its photos do not count as looked at, per D1. "Next group" and the on-screen "Back to the grid" still finish a group.
-- Groups are kept in the browser, so a reload, or closing the page, loses none of them, per D2. A group goes once the user has finished it, and a photo deleted since is left out.
-- A "Delete group" button in the grid deletes the group that the selected photo belongs to, per D6. The photos stay in the album, and do not count as looked at. The button is disabled when no selected photo is in a group.
+- Groups are kept in the browser, so a reload, or closing the page, loses none of them, per D2.
+- A kept group goes once the user has finished it, or has ungrouped its last photo. A photo deleted since is left out of its group.
+- A "Delete group" button in the grid deletes the group that the selected photo belongs to, per D6. The button is disabled when no selected photo is in a group.
+- Photos in a deleted group stay in the album, and do not count as looked at.
 - A photo's address holds its Immich ID, so it opens the same photo after others are deleted, per D3.
 - "Show unpicked" is part of the address, so a reload keeps the filter, per D5. Turning it on or off adds no step for the back button.
 - A group's address opens the same group for as long as it exists, even when finishing another changes its number.
 - Moving between views of one album keeps its groups, its unsaved picks and "Undo delete". It does not read the album from Immich again.
 - Going back to the grid starts at the photo last viewed, as "Back to the grid" does.
 - Reloading an album's address, or opening it from a bookmark, opens that album. A photo's address opens that photo, and a group's opens that group.
-- An address that no longer leads anywhere, such as that of a deleted photo, opens the nearest view that exists and says why.
-- The keyboard shortcuts and the buttons on the page keep working as they do.
+- The address of a deleted photo, or of a group that is gone, opens the album's grid and says why. The address of an album that is gone opens the list of albums and says why.
+- A comparison of selected photos shows again after a reload, or on going back or forward to it. Its address opens the grid in a new tab or from a bookmark, since the address does not hold the photos.
+- The keyboard shortcuts and the buttons on the page do what they do now. What "Back to the grid" does to the browser's steps is open, as D7, and so is what "Next group" does, as D8.
 
 ## References
 
 ### Task
 
 - src/page/hooks/use-screen.ts - open first: it decides which view of an album shows, and would follow the address instead
+- src/page/views/album-view.tsx - open when moving "Show unpicked" into the address. It also tells one group from the next by how many are left, which fails once the user can leave a group unfinished
+- src/culling/cull-state.ts - open when keeping groups, since it holds them today
 - src/page/views/app.tsx - open when giving the list of albums and the album their addresses, since it holds the chosen album
 - src/server/static-files.ts - open when serving the page at the new addresses. It answers 404 for them, as it only knows files
+- src/page/index.html - open with it: the built page loads its script and styles by relative path, which breaks at an address with more than one part
 
 ### Architecture
 

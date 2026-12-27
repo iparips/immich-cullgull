@@ -40,6 +40,10 @@ Pros
 Cons
 - Unwanted groups stay from one day to the next.
 
+### Recommendation
+
+Option 1: keeping groups takes away the only quick way to clear them, so something has to replace it.
+
 ## D2: What does a group's address open after a reload? [resolved 2026-12-27]
 
 ### Decision
@@ -84,3 +88,7 @@ Pros
 
 Cons
 - The server has to store groups for each album, and drop photos deleted since. That is more work than the rest of this feature.
+
+### Recommendation
+
+Option 1: time groups take one press to make again, and saving groups can be added later without changing the addresses.

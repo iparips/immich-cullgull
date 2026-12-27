@@ -67,7 +67,7 @@ Cons
 
 ### Option 2: Go Back One Photo
 
-The user sees the 29th photo. Reaching the grid takes 30 more presses, or Escape.
+The user sees the 30th of the 31 photos. Reaching the grid takes 30 more presses, or Escape.
 
 Pros
 - It retraces exactly what was on screen.
