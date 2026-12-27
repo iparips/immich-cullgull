@@ -5,7 +5,13 @@ updated: 2026-12-27
 
 # Decisions: Keeping groups
 
-## D6: How does the user get rid of groups they do not want? [open]
+## D6: How does the user get rid of groups they do not want? [resolved 2026-12-27]
+
+### Decision
+
+A "Delete group" button in the grid. The user: when they select a photo in a group and press it, the group that photo belongs to is deleted.
+
+The photos stay in the album, and do not count as looked at. This drops one unwanted group and leaves the good ones, which neither option below does.
 
 ### Problem
 
@@ -33,10 +39,6 @@ Pros
 
 Cons
 - Unwanted groups stay from one day to the next.
-
-### Recommendation
-
-Option 1: keeping groups takes away the only quick way to clear them, so something has to replace it.
 
 ## D2: What does a group's address open after a reload? [resolved 2026-12-27]
 

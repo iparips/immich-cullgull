@@ -5,14 +5,15 @@ updated: 2026-12-27
 
 # Decisions: Give each view its own address
 
-One open decision, not blocking, and five settled ones.
+Six decisions, all settled.
 
-- [4-groups.md](4-groups.md) - D6, open: how the user gets rid of groups. D2, settled: groups are kept in the browser
-- [3-addresses.md](3-addresses.md) - settled. D3: an address names a photo by its Immich ID. D5: "Show unpicked" is part of the address
-- [2-back-button.md](2-back-button.md) - settled. D1: going back never finishes a group. D4: going back retraces every photo
+- [2-back-button.md](2-back-button.md) - D1: going back never finishes a group. D4: going back retraces every photo
+- [3-addresses.md](3-addresses.md) - D3: an address names a photo by its Immich ID. D5: "Show unpicked" is part of the address
+- [4-groups.md](4-groups.md) - D2: groups are kept in the browser. D6: a button deletes the group of the selected photo
 
 ## Assumptions
 
+- With several photos selected, "Delete group" deletes every group they belong to. If it should take one photo only, the button is disabled for more.
 - "Next group" adds no step for the back button, unlike the next photo, because the group before it is finished and gone. Going back from the new group leads to the view before the first one. If the user wants to retrace groups too, finished groups have to be kept.
 - The list of albums is outside any album, so going there drops "Undo delete", as "Choose another album" does. The groups are kept. If "Undo delete" should survive too, it has to be stored with them.
 - The page stays at http://localhost:2285, on the user's own computer. If other devices were to open these addresses, the server would need a sign-in, which it does not have.

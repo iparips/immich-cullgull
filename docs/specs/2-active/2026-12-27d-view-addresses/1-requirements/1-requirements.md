@@ -18,6 +18,7 @@ The user asked for the back button to work, with an address for each view: the l
 - Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md).
 - Going back from a group only leaves it: the group stays, and its photos do not count as looked at, per D1. "Next group" and the on-screen "Back to the grid" still finish a group.
 - Groups are kept in the browser, so a reload, or closing the page, loses none of them, per D2. A group goes once the user has finished it, and a photo deleted since is left out.
+- A "Delete group" button in the grid deletes the group that the selected photo belongs to, per D6. The photos stay in the album, and do not count as looked at. The button is disabled when no selected photo is in a group.
 - A photo's address holds its Immich ID, so it opens the same photo after others are deleted, per D3.
 - "Show unpicked" is part of the address, so a reload keeps the filter, per D5. Turning it on or off adds no step for the back button.
 - A group's address opens the same group for as long as it exists, even when finishing another changes its number.
@@ -26,8 +27,6 @@ The user asked for the back button to work, with an address for each view: the l
 - Reloading an album's address, or opening it from a bookmark, opens that album. A photo's address opens that photo, and a group's opens that group.
 - An address that no longer leads anywhere, such as that of a deleted photo, opens the nearest view that exists and says why.
 - The keyboard shortcuts and the buttons on the page keep working as they do.
-
-How the user clears groups they do not want is still open, as D6.
 
 ## References
 
