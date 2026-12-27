@@ -11,6 +11,7 @@ updated: 2026-12-28
 - A Mistral API key in .env
 - Test screenshots in Immich: a Google search for a book, a section of a Guardian article about a film, and a page about a workshop that names its facilitator
 - One blurred screenshot with no readable text
+- A screenshot of a whole computer screen, with an article in small text
 
 ### The list names what each screenshot is about
 
@@ -19,6 +20,16 @@ Given the book, film and workshop screenshots selected in the grid
 When  the user sends them to be read
 Then  the list names the book, the film, and the workshop with its facilitator, each with a short summary that matches its screenshot
 ```
+
+### Small text is read
+
+```gherkin
+Given the screenshot of a whole computer screen
+When  the user sends it to be read
+Then  the list names what the article is about, with no name misspelt
+```
+
+A failure here means that Immich's preview, or the model's own size limit, loses too much detail.
 
 ### No address is made up
 
@@ -45,11 +56,11 @@ Then  Immich's archive holds the book screenshot
 And   the blurred one is still in the grid
 ```
 
-### Undo brings the screenshots back
+### Two screenshots of one thing give one pick
 
 ```gherkin
-Given screenshots just archived from the weekly picks screen
-When  the user presses the undo button
-Then  the screenshots are back in the grid
-And   they are back in Immich's timeline
+Given two different screenshots about the same book, and one about a film of that book
+When  the user sends the three to be read
+Then  the list has one line for the book
+And   one line for the film
 ```

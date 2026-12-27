@@ -12,7 +12,7 @@ Active.
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|
 | Requirements | 2026-12-28 | 7: 7 fixed |
-| Design       | no         |            |
+| Design       | 2026-12-28 | 9: 9 fixed |
 | Build        | no         |            |
 
 The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. One button copies the list and archives the screenshots.
@@ -21,4 +21,16 @@ The user selects screenshots in the grid, a model hosted by Mistral reads them, 
 - [decisions](1-requirements/decisions/1-index.md) - three settled decisions, and the assumptions
 - [3-acceptance-criteria.md](1-requirements/3-acceptance-criteria.md) - the checks to run by hand once it is built
 - [4-review.md](1-requirements/4-review.md) - what the requirements review found and how each finding was settled
-- [1-prompt.md](2-design/1-prompt.md) - starts the design session
+- [1-prompt.md](2-design/1-prompt.md) - started the design session, now spent
+- [2-design.md](2-design/2-design.md) - what changes, the flow of reading and archiving, and the code it touches
+- [3-reading-screenshots.md](2-design/3-reading-screenshots.md) - what the model is asked, and how each answer is tied to its screenshot, checked and merged
+- [4-sending-to-mistral.md](2-design/4-sending-to-mistral.md) - the image size, the request, its failures, and the log
+- [5-weekly-picks-screen.md](2-design/5-weekly-picks-screen.md) - the button, the screen, the selection, the markdown, and the two unbuilt specs it meets
+- [interfaces](2-design/interfaces/1-index.md) - every new and changed type
+- [unit-tests](2-design/unit-tests/1-index.md) - the test plan
+- [6-tasks.md](2-design/6-tasks.md) - the build order, and what to check by hand while building
+- [7-readme-text.md](2-design/7-readme-text.md) - the new text for the README, .env.example and AGENTS.md
+- [8-decisions.md](2-design/8-decisions.md) - the assumptions. No decision is open
+- [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
+- [1-prompt.md](3-build/1-prompt.md) - starts the build session
+- [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

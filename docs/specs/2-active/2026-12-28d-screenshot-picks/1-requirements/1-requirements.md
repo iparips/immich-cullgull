@@ -24,7 +24,7 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 - A model that understands images, called through Mistral's API, reads the text in each screenshot. Many are Google searches or sections of Guardian articles.
 - It finds the most important thing the screenshot refers to, such as a book, a film, an author, or a workshop and its facilitator.
 - It returns the name of that thing and a short summary. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
-- The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1017, so the page uses it unless .env names another.
+- The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1214, so the page uses it unless .env names another.
 - The page shows that it is working, and the user can cancel.
 - When Mistral refuses or cannot be reached, the page says why. The selection stays, so the user can try again.
 
@@ -67,5 +67,5 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 
 ### Architecture
 
-- [DeepSeek V4.1 Flash 1017](https://docs.mistral.ai/models/deepseek-v4-flash-1017) - open when writing the request to the model: Mistral's page for it, with its API model ID, deepseek-v4-1-flash-1017, and its token limits
-- [Mistral's known limitations](https://docs.mistral.ai/resources/known-limitations) - open when choosing the image size and how many go in one request. It allows 20 MB an image, and gives no number of images for a request, so the design must test one
+- [DeepSeek V4.1 Flash 1214](https://docs.mistral.ai/resources/release-notes/2026-12-22-deepseek-v4-1-flash-1214-release.md) - open when writing the request to the model: Mistral's release note, with its API model ID, deepseek-v4-1-flash-1214, and its token limits. It replaces 1017, which is deprecated
+- [Mistral's known limitations](https://docs.mistral.ai/resources/known-limitations) - open when choosing the image size and how many go in one request. It allows 20 MB an image, and gives no number of images for a request
