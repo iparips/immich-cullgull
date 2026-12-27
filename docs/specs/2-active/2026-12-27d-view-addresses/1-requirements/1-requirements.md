@@ -7,7 +7,7 @@ updated: 2026-12-27
 
 ## Motivation
 
-The culling page keeps one address, http://localhost:2285, whatever it shows. Pressing the browser's back button while looking at a photo leaves the page altogether, and any groups are lost. Reloading goes back to the list of albums.
+The culling page keeps one address, http://localhost:2285, whatever it shows. Pressing the browser's back button while looking at a photo leaves the page altogether, and any groups are lost. Reloading goes back to the list of albums, and loses the groups too.
 
 The user asked for the back button to work, with an address for each view: the list of albums, an album's photos, one photo, a group, and so on.
 
@@ -17,13 +17,15 @@ The user asked for the back button to work, with an address for each view: the l
 - The browser's back and forward buttons move between the views the user opened.
 - Going back retraces every photo the user stepped through, one at a time, per D4 in [the decisions](decisions/1-index.md).
 - Going back from a group only leaves it: the group stays, and its photos do not count as looked at, per D1. "Next group" and the on-screen "Back to the grid" still finish a group.
+- Groups are kept in the browser, so a reload, or closing the page, loses none of them, per D2. A group goes once the user has finished it, and a photo deleted since is left out.
+- A group's address opens the same group for as long as it exists, even when finishing another changes its number.
 - Moving between views of one album keeps its groups, its unsaved picks and "Undo delete". It does not read the album from Immich again.
 - Going back to the grid starts at the photo last viewed, as "Back to the grid" does.
-- Reloading an album's address, or opening it from a bookmark, opens that album. A photo's address opens that photo.
+- Reloading an album's address, or opening it from a bookmark, opens that album. A photo's address opens that photo, and a group's opens that group.
 - An address that no longer leads anywhere, such as that of a deleted photo, opens the nearest view that exists and says why.
 - The keyboard shortcuts and the buttons on the page keep working as they do.
 
-What a group's address opens after a reload is still open, as D2.
+How the user clears groups they do not want is still open, as D6.
 
 ## References
 

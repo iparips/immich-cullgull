@@ -18,4 +18,4 @@ Active.
 The browser's back button works in the culling page, and each view has an address that can be reloaded or bookmarked.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what the user can do once it is built
-- [decisions](1-requirements/decisions/1-index.md) - three open decisions, one of them blocking, two settled, and the assumptions
+- [decisions](1-requirements/decisions/1-index.md) - three open decisions, none blocking, three settled, and the assumptions
