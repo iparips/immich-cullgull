@@ -88,7 +88,7 @@ describe('PhotoView', () => {
 
       const changeFn = vi.mocked(session.update).mock.lastCall?.[0]
       expect(changeFn?.(session.state).currentIndex).toBe(1)
-      expect(onCompare).toHaveBeenCalledOnce()
+      expect(onCompare.mock.calls).toEqual([[['a', 'b']]])
     })
 
     it('is said to be missing, and Enter does nothing, when the photo has none', () => {

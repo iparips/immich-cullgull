@@ -18,7 +18,7 @@ interface CompareViewPorts {
 export function useCompareView({ api, session, comparison, onClose }: CompareViewPorts) {
   const { compared, shown } = getPhotos(session, comparison)
   const shownIds = shown.map(({ id }) => id)
-  const list = usePhotoList(shownIds, null)
+  const list = usePhotoList(shownIds, { initialId: null, startId: null })
   // A video has no full-size picture to load.
   const loaded = compared.filter(({ isVideo }) => !isVideo)
   const loader = useFullSizePhotos(api, loaded, shownIds.join(' '), session.fullSizePixelBudget)

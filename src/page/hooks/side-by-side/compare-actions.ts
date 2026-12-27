@@ -46,12 +46,12 @@ export class CompareActions {
     this.comparison.takeOut(photoId)
   }
 
-  moveOn(): void {
-    this.comparison.moveOn()
+  openNext(): void {
+    this.comparison.openNext()
   }
 
   close(): void {
-    this.moveOn()
+    this.comparison.leave()
     this.onClose()
   }
 
@@ -61,7 +61,7 @@ export class CompareActions {
       ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
       'Shift+X': () => this.bringBackCulled(),
       'Shift+D': () => this.moveActions[0].run(),
-      n: () => this.moveOn(),
+      n: () => this.openNext(),
       Escape: () => this.close(),
     }
   }

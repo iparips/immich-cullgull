@@ -24,6 +24,8 @@ const renderGrid = (session: CullSession, fields: Partial<ComponentProps<typeof 
     <AlbumGrid
       {...{ session, onCompare, onView, onToggleUnpicked }}
       viewedId={null}
+      returnPlace={null}
+      onLeave={vi.fn()}
       isUnpickedOnly={false}
       year={null}
       onYearChange={vi.fn()}
@@ -268,7 +270,7 @@ describe('AlbumGrid', () => {
       fireEvent.click(screen.getByText('Compare group 1 (Enter)'))
 
       expect(getUpdatedState(session).currentIndex).toBe(0)
-      expect(onCompare).toHaveBeenCalledOnce()
+      expect(onCompare.mock.calls).toEqual([[['a']]])
     })
 
     it('does nothing with Enter while photos are being trashed', () => {

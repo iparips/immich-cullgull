@@ -9,6 +9,7 @@ export class SelectionComparison implements Comparison {
     private readonly session: CullSession,
     readonly photoIds: readonly string[],
     private readonly onChange: (photoIds: string[]) => void,
+    private readonly onClose: () => void,
   ) {}
 
   takeOut(photoId: string): void {
@@ -16,8 +17,12 @@ export class SelectionComparison implements Comparison {
   }
 
   trashUnpicked(): void {
-    void this.session.trashUnpicked(this.photoIds)
+    void this.session.trashUnpicked(this.photoIds).then((haveAllMoved) => {
+      if (haveAllMoved) this.onClose()
+    })
   }
 
-  moveOn(): void {}
+  leave(): void {}
+
+  openNext(): void {}
 }

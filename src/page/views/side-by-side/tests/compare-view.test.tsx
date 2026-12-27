@@ -29,7 +29,7 @@ describe('CompareView', () => {
     const session = aCullSession({ state, ...fields })
     const { api, downloadFullSize } = aPageApi()
     downloadFullSize.mockReturnValue(new Promise(() => {}))
-    const comparison = new GroupComparison(session, group)
+    const comparison = new GroupComparison(session, group, vi.fn())
     render(<CompareView {...{ api, session, comparison, onClose }} />)
     return session
   }
@@ -146,7 +146,7 @@ describe('CompareView', () => {
     const view = (culledIds: string[]) => {
       const state = aCullState({ photos, culledIds, groups: [group], currentIndex: 0 })
       const session = aCullSession({ state })
-      const comparison = new GroupComparison(session, group)
+      const comparison = new GroupComparison(session, group, vi.fn())
       return <CompareView {...{ api, session, comparison, onClose }} />
     }
     const { rerender } = render(view(['a']))

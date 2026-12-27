@@ -2,6 +2,7 @@ import { type ComponentProps, type CSSProperties, type RefObject, useMemo } from
 import type { CullState } from '../../../culling'
 import type { Photo } from '../../../wire/models/photo'
 import type { DrawnPhotos } from '../../hooks/grid/drawing/drawn-photos'
+import type { GridPlace } from '../../hooks/grid/drawing/grid-place'
 import { GridRows } from '../../hooks/grid/drawing/grid-rows'
 import { useDrawnPhotos } from '../../hooks/grid/drawing/use-drawn-photos'
 import type { CullSession } from '../../session/cull-session'
@@ -29,6 +30,7 @@ interface PhotoCellsProps extends Pick<ComponentProps<'ul'>, 'onClick' | 'onDoub
   photoIds: readonly string[]
   selectedIds: ReadonlySet<string>
   focusedId: string | null
+  returnPlace: GridPlace | null
 }
 
 export function PhotoCells({
@@ -38,11 +40,12 @@ export function PhotoCells({
   photoIds,
   selectedIds,
   focusedId,
+  returnPlace,
   ...listProps
 }: PhotoCellsProps) {
   const { state, otherAlbumNames } = session
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
-  const drawn = useDrawnPhotos(listRef, photoIds, focusedId)
+  const drawn = useDrawnPhotos(listRef, photoIds, focusedId, returnPlace)
   return (
     <ul className="grid" ref={listRef} style={getListStyle(drawn)} {...listProps}>
       {listed.slice(drawn.start, drawn.end).map((photo) => {

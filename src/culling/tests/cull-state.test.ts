@@ -138,6 +138,20 @@ describe('CullState', () => {
     )
   })
 
+  describe('replaceCurrentGroup with an empty group', () => {
+    const [first, second] = [['a'], ['b']].map((photoIds) => aGroup({ photoIds }))
+    const empty = aGroup({ photoIds: [] })
+
+    it.each([
+      ['selects the next', 0, [second], 0],
+      ['selects none after the last', 1, [first], null],
+    ])('drops it and %s', (_, currentIndex, groups, expectedIndex) => {
+      expect(aState([first, second], currentIndex).replaceCurrentGroup(empty)).toEqual(
+        new CullState(album, groups, expectedIndex),
+      )
+    })
+  })
+
   describe('replaceAlbum', () => {
     const first = aGroup({ photoIds: ['a', 'b'] })
     const second = aGroup({ photoIds: ['x', 'y'] })

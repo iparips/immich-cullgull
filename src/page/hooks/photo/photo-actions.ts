@@ -7,7 +7,7 @@ import { ZoomShortcuts } from '../zoom-shortcuts'
 
 export interface PhotoScreens {
   onShow: (photoId: string) => void
-  onCompare: () => void
+  onCompare: (groupIds: readonly string[]) => void
   onClose: () => void
 }
 
@@ -51,7 +51,7 @@ export class PhotoActions {
     const { groupIndex, session } = this
     if (groupIndex === null || session.isMoving) return
     session.update((state) => state.selectGroup(groupIndex))
-    this.screens.onCompare()
+    this.screens.onCompare(session.state.groups[groupIndex].photoIds)
   }
 
   togglePick(): void {

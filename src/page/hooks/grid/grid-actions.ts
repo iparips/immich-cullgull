@@ -17,7 +17,7 @@ interface Grouping {
 }
 
 export interface ScreenOpeners {
-  onCompare: () => void
+  onCompare: (groupIds: readonly string[]) => void
   onView: (photoIds: readonly string[]) => void
   onToggleUnpicked: () => void
 }
@@ -52,9 +52,10 @@ export class GridActions {
 
   /** Opens the current group, or else the first. */
   compareGroup(): void {
-    if (this.session.state.groups.length === 0 || this.session.isMoving) return
+    const group = this.session.state.selectAnyGroup().getCurrentGroup()
+    if (group === null || this.session.isMoving) return
     this.session.update((state) => state.selectAnyGroup())
-    this.screens.onCompare()
+    this.screens.onCompare(group.photoIds)
   }
 
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {

@@ -9,6 +9,7 @@ export class GroupComparison implements Comparison {
   constructor(
     private readonly session: CullSession,
     private readonly group: PhotoGroup,
+    private readonly onOpenNext: (groupIds: readonly string[]) => void,
   ) {
     this.photoIds = group.photoIds
   }
@@ -21,7 +22,15 @@ export class GroupComparison implements Comparison {
     void this.session.trashGroupUnpicked()
   }
 
-  moveOn(): void {
+  leave(): void {
+    void this.session.moveOn()
+  }
+
+  openNext(): void {
+    const { state, isMoving } = this.session
+    if (isMoving) return
+    const next = state.moveOn().getCurrentGroup()
+    if (next) this.onOpenNext(next.photoIds)
     void this.session.moveOn()
   }
 }

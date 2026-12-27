@@ -16,6 +16,8 @@ describe('AlbumGrid', () => {
     <AlbumGrid
       {...{ session, onCompare, onView, onToggleUnpicked }}
       viewedId={null}
+      returnPlace={null}
+      onLeave={vi.fn()}
       isUnpickedOnly={false}
       year={null}
       onYearChange={vi.fn()}

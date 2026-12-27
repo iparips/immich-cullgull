@@ -25,7 +25,7 @@ export function CompareToolbar({ comparison, focusedId, actions }: CompareToolba
       <button onClick={onFocused((id) => actions.takeOut(id))}>
         {comparison.isGroup ? 'Ungroup' : 'Take out'} (U)
       </button>
-      {comparison.isGroup && <button onClick={() => actions.moveOn()}>Next group (N)</button>}
+      {comparison.isGroup && <button onClick={() => actions.openNext()}>Next group (N)</button>}
       <ActSection actions={actions.moveActions} />
     </div>
   )
