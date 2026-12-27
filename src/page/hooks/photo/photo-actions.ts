@@ -1,9 +1,9 @@
 import type { Photo } from '../../../wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
-import { CullShortcuts } from '../cull-shortcuts'
-import type { Shortcuts } from '../use-shortcuts'
+import { CullShortcuts } from '../shortcuts/cull-shortcuts'
+import type { Shortcuts } from '../shortcuts/use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
-import { ZoomShortcuts } from '../zoom-shortcuts'
+import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 
 export interface PhotoScreens {
   onShow: (photoId: string) => void

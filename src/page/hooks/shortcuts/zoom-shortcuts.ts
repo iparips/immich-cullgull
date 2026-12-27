@@ -1,5 +1,5 @@
 import type { Shortcuts } from './use-shortcuts'
-import type { ViewportControls } from './use-viewport'
+import type { ViewportControls } from '../use-viewport'
 
 const ZOOM_STEP = 1.5
 const MOVE_STEP_PIXELS = 120

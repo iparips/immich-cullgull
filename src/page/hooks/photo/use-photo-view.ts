@@ -2,7 +2,7 @@ import { type MouseEvent, useRef } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { CullSession } from '../../session/cull-session'
 import { useFullSizePhotos } from '../use-full-size-photos'
-import { useShortcuts } from '../use-shortcuts'
+import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { useViewport } from '../use-viewport'
 import { type ListedPhoto, PhotoActions, type PhotoScreens } from './photo-actions'
 
