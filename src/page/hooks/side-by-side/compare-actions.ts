@@ -68,7 +68,7 @@ export class CompareActions {
     return {
       ...ZoomShortcuts.build(this.controls),
       ...(focusedId === null ? {} : this.buildPhotoShortcuts(focusedId)),
-      'Shift+C': () => this.bringBackCulled(),
+      'Shift+X': () => this.bringBackCulled(),
       'Shift+D': () => this.finish(),
       n: () => this.moveOn(),
       Escape: () => this.close(),
@@ -78,7 +78,7 @@ export class CompareActions {
   private buildPhotoShortcuts(photoId: string): Shortcuts {
     return {
       p: () => this.togglePick(photoId),
-      c: () => this.toggleCull(photoId),
+      x: () => this.toggleCull(photoId),
       'Shift+A': () => this.toggleArchive(photoId),
       u: () => this.takeOut(photoId),
     }

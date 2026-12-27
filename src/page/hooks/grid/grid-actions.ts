@@ -1,5 +1,6 @@
 import { DEFAULT_GAP_SECONDS } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
+import { CullShortcuts } from '../cull-shortcuts'
 import type { Shortcuts } from '../use-shortcuts'
 
 interface PhotoSelection {
@@ -81,10 +82,16 @@ export class GridActions {
     return {
       ...shortcuts,
       p: () => void this.session.toggleMark(focusedId, 'picked'),
-      c: () => void this.session.toggleMark(focusedId, 'culled'),
+      ...CullShortcuts.build(this.session, this.getSelectedOrFocused(focusedId)),
       ' ': () => this.selection.toggle(focusedId),
       f: () => this.view(focusedId),
     }
+  }
+
+  /** One selected photo does not count, so that X acts on the focused photo, as P does. */
+  private getSelectedOrFocused(focusedId: string): string[] {
+    const { selectedIds } = this.selection
+    return selectedIds.size > 1 ? [...selectedIds] : [focusedId]
   }
 
   private openSelectionOrGroup(): void {

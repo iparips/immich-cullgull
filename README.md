@@ -70,16 +70,16 @@ The page answers only on the computer it runs on. Other devices on your network 
 | ------------ | -------------------------------------------------- | ------------------------------ | ----------------------------- |
 | Arrows       | Move focus                                         | Left and right: previous, next | Move focus                    |
 | P            | Pick or unpick                                     | Pick or unpick                 | Pick or unpick                |
-| C            | Cull, or undo it                                   | Cull, or undo it               | Cull                          |
+| X            | Cull the photo, or all when several are selected   | Cull                           | Cull                          |
 | Shift+A      | -                                                  | Mark to archive, or undo it    | Mark to archive, or undo it   |
-| Shift+C      | -                                                  | -                              | Bring back the culled         |
+| Shift+X      | -                                                  | -                              | Bring back the culled         |
 | F            | View the selected photo, or compare several        | -                              | -                             |
 | Space        | Select, to view or group                           | -                              | -                             |
 | G            | Group the selected photos                          | -                              | -                             |
 | A            | Group by time                                      | -                              | -                             |
 | Enter        | The same, or compare a group when none is selected | View its group                 | -                             |
 | R            | Show only the unpicked, or all                     | -                              | -                             |
-| U            | -                                                  | -                              | Take out of the group or view |
+| U            | Take the cull off, from one or all selected        | Take the cull off              | Take out of the group or view |
 | +, -, 0      | -                                                  | Zoom in, out, reset            | Zoom in, out, reset           |
 | Shift+arrows | -                                                  | Move the zoomed area           | Move the zoomed area          |
 | Shift+D      | -                                                  | -                              | Finish the group              |
@@ -111,6 +111,7 @@ Cull marks a photo for deletion, as the tag "to-be-deleted" in Immich. Nothing i
 Earlier versions named this tag "cull". If you used one, rename the tag before you cull anything here: in Immich, open Tags, choose "cull", press "Edit tag" and name it "to-be-deleted". If the sidebar has no Tags, switch on Tags and its Sidebar option under Account Settings, Features. Until then, photos you culled earlier show no mark, and "Delete the culled" leaves them alone.
 
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
+- In the grid, select several photos and press X to cull them all, or U to take their culls off. X never takes a cull off.
 - Side by side, a culled photo leaves the view. "Bring back the culled" undoes every cull among the photos you are comparing.
 - Taking the cull off a favourite makes it picked again.
 - A photo culled in one album is culled in every album it is in.

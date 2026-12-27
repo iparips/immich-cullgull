@@ -122,11 +122,19 @@ describe('PhotoView', () => {
     ])
   })
 
-  it('culls the photo with C and from its button, and shows one that is culled', () => {
+  it('culls the photo with X', () => {
+    const session = renderPhoto(0)
+
+    press('x')
+
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'culled']])
+  })
+
+  it('takes the cull off with U and from its button, and shows one that is culled', () => {
     const state = aCullState({ photos, culledIds: ['a'] })
     const session = renderPhoto(0, { state })
 
-    press('c')
+    press('u')
     fireEvent.click(screen.getByText('Culled'))
 
     expect(vi.mocked(session.toggleMark).mock.calls).toEqual([

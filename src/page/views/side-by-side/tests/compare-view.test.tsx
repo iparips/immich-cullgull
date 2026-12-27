@@ -74,8 +74,8 @@ describe('CompareView', () => {
     })
 
     it.each([
-      ['C', () => press('c')],
-      ['the toolbar button', () => fireEvent.click(screen.getByText('Cull (C)'))],
+      ['X', () => press('x')],
+      ['the toolbar button', () => fireEvent.click(screen.getByText('Cull (X)'))],
       ["the photo's button", () => fireEvent.click(screen.getAllByText('Cull')[1])],
     ])('culls a photo with %s', (_, actFn) => {
       const session = renderGroup(group)
@@ -93,8 +93,8 @@ describe('CompareView', () => {
     })
 
     it.each([
-      ['Shift+C', () => press('C', true)],
-      ['its button', () => fireEvent.click(screen.getByText('Bring back the culled (Shift+C)'))],
+      ['Shift+X', () => press('X', true)],
+      ['its button', () => fireEvent.click(screen.getByText('Bring back the culled (Shift+X)'))],
     ])("takes the cull off the group's photos alone with %s", (_, actFn) => {
       const session = renderGroup(group, [], culledState(['a', 'c', 'i']))
 
@@ -109,8 +109,8 @@ describe('CompareView', () => {
     it('has no photo to cull once all of them are', () => {
       const session = renderGroup(group, [], culledState(['a', 'b', 'c']))
 
-      press('c')
-      fireEvent.click(screen.getByText('Cull (C)'))
+      press('x')
+      fireEvent.click(screen.getByText('Cull (X)'))
 
       expect(getShownNames()).toEqual([])
       expect(session.toggleMark).not.toHaveBeenCalled()

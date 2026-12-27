@@ -1,5 +1,6 @@
 import type { Photo } from '../../../wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
+import { CullShortcuts } from '../cull-shortcuts'
 import type { Shortcuts } from '../use-shortcuts'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../zoom-shortcuts'
@@ -72,7 +73,7 @@ export class PhotoActions {
       ArrowRight: () => this.show(this.next),
       Enter: () => this.viewGroup(),
       p: () => this.togglePick(),
-      c: () => this.toggleCull(),
+      ...CullShortcuts.build(this.session, [this.photoId]),
       'Shift+A': () => this.toggleArchive(),
       Escape: () => this.close(),
     }

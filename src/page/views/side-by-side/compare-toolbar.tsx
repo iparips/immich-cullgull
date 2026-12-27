@@ -20,10 +20,10 @@ export function CompareToolbar({ comparison, focusedId, actions }: CompareToolba
       <span>
         {comparison.photoIds.length} photos, {culledCount} culled
       </span>
-      <button onClick={onFocused((id) => actions.toggleCull(id))}>Cull (C)</button>
+      <button onClick={onFocused((id) => actions.toggleCull(id))}>Cull (X)</button>
       <button onClick={onFocused((id) => actions.toggleArchive(id))}>Archive (Shift+A)</button>
       <button onClick={() => actions.bringBackCulled()} disabled={culledCount === 0}>
-        Bring back the culled (Shift+C)
+        Bring back the culled (Shift+X)
       </button>
       <button onClick={onFocused((id) => actions.takeOut(id))}>
         {comparison.isGroup ? 'Ungroup' : 'Take out'} (U)

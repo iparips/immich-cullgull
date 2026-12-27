@@ -41,7 +41,7 @@ describe('AlbumGrid', () => {
   describe('marking', () => {
     it.each([
       ['p', 'Pick', 'picked'],
-      ['c', 'Cull', 'culled'],
+      ['x', 'Cull', 'culled'],
     ])('marks the focused photo with %s, and another from its %s button', (key, label, mark) => {
       const session = aCullSession()
       renderGrid(session)
@@ -53,6 +53,26 @@ describe('AlbumGrid', () => {
         ['a', mark],
         ['b', mark],
       ])
+    })
+
+    it.each([
+      ['the focused photo when only another is selected', ['c'], ['a']],
+      [
+        'every selected photo when there are several, though another has the focus',
+        ['b', 'c'],
+        ['b', 'c'],
+      ],
+    ])('culls with X %s', (_, selected, culled) => {
+      const session = aCullSession()
+      renderGrid(session)
+      selected.forEach((id) => fireEvent.click(screen.getByAltText(`${id}.jpg`)))
+      press('ArrowLeft')
+      press('ArrowLeft')
+
+      press('x')
+
+      expect(vi.mocked(session.toggleMark).mock.calls).toEqual(culled.map((id) => [id, 'culled']))
+      expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(selected.length)
     })
 
     it('says which photos are marked to archive', () => {
