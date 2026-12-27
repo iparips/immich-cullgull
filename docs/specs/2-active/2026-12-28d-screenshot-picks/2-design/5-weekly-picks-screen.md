@@ -85,13 +85,15 @@ PicksMarkdown.build (new) returns the tag line, then one bullet per pick, with n
 
 ## Meeting The Two Unbuilt Specs
 
-Whichever is built second is brought up to date first.
+The grid console is built first, and this design is brought up to date with its code once it is merged. Of this spec and view addresses, whichever is built second is brought up to date first.
 
-[Grid console](../../2026-12-28c-grid-console/index.md), if built first:
+[Grid console](../../2026-12-28c-grid-console/index.md), what it changes here:
 
 - The button goes above the four sections, beside "Open" and "Compare", since it opens a view. It is always there, and disabled with nothing selected.
 - The undo button is in the grid's Undo section, so this screen has none. After a partial failure, the user goes back to the grid to undo.
 - Its useScreen gains screenshots, showWeeklyPicks and closeWeeklyPicks in the same way. returnPlace is null after this screen, so viewedId decides where the grid opens.
+- It deletes MoveButton, so CopyAndArchiveButton needs another way to show its button and blocker. ActSection and MoveAction do that there.
+- It removes GridToolbar, and moves useShortcuts to src/page/hooks/shortcuts.
 - Shortcuts are a list of Shortcut there, so Escape is declared as one, and the screen gets the pane that ? opens.
 
 [View addresses](../../2026-12-27d-view-addresses/index.md), if built first:

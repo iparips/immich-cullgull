@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Build Prompt
 
-Paste the block into a fresh session at the repo root to build the feature. Start it only once no other session is working in this checkout.
+Paste the block into a fresh session at the repo root to build the feature. Start it only once the grid console is merged into main, this design is brought up to date with it, and no other session is working in this checkout.
 
 ```text
 Build the spec in docs/specs/2-active/2026-12-28d-screenshot-picks: selected screenshots are read by a model at Mistral, and a new screen lists what they show, to copy and archive.
@@ -16,7 +16,8 @@ Work on a new branch, screenshot-picks, made from main. Repo conventions are in 
 
 Verify before trusting:
 - The working tree is clean, and the line numbers, those of 17ab6f2, still point at the code named.
-- The grid console and view addresses specs in 2-active are still not built. If one is, bring this design up to date before starting, as the end of 5-weekly-picks-screen.md says.
+- The grid console is merged into main, and this design matches its code. If either is not so, stop and say so.
+- The view addresses spec in 2-active is still not built. If it is, bring this design up to date before starting, as the end of 5-weekly-picks-screen.md says.
 - Mistral still offers deepseek-v4-1-flash-1214. Its release notes list what replaced it, if not.
 - Every place that builds an AlbumContents or renders AlbumGrid is listed. Specs built since may have added one.
 
