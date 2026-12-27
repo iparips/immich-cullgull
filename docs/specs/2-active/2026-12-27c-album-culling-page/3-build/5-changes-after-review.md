@@ -19,7 +19,7 @@ The user asked for these changes once the build was reviewed. Where this note an
 | Grouping by hand selects the new group                  | It selects no group                                                      |
 | Compare needs a selected group                          | With none selected, it opens the first                                   |
 | Every delete across the album goes through the review   | The grid can also delete the unpicked, or the culled, without one        |
-| Every delete needs a keeper                             | Trashing the culled does not                                             |
+| Every delete needs a keeper                             | Deleting the culled does not                                             |
 
 Picking still never changes a photo's favourite mark.
 
@@ -37,7 +37,7 @@ Picking still never changes a photo's favourite mark.
 
 - An album holding one favourite can be deleted down to it with nothing else picked.
 - "Delete the unpicked" asks for no confirmation, and takes photos not yet looked at.
-- A culled photo restored from the trash keeps its cull, so trashing the culled takes it again.
+- A culled photo restored from the trash keeps its cull, so deleting the culled takes it again.
 
 ## Checks
 

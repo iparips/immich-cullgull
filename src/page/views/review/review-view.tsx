@@ -23,7 +23,7 @@ export function ReviewView({ session, onClose }: ReviewViewProps) {
           disabled={review.blocker !== null}
           onClick={() => void session.trashSelection(review.selectedIds)}
         >
-          Move {review.selectedIds.length} photos to the trash
+          Delete {review.selectedIds.length} photos
         </button>
         {review.blocker && <span className="blocker">{review.blocker}</span>}
         <button aria-pressed={review.filter.isOnlyInOthers} onClick={review.filter.toggle}>
@@ -31,7 +31,7 @@ export function ReviewView({ session, onClose }: ReviewViewProps) {
         </button>
       </div>
       <p className="advice">
-        Trashing a photo removes it from every album. Click a photo, or press Space, to leave it
+        Deleting a photo removes it from every album. Click a photo, or press Space, to leave it
         out.
       </p>
       <ul className="grid" ref={review.list.listRef} onClick={review.handleClick}>

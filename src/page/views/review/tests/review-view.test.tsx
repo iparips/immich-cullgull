@@ -10,7 +10,7 @@ const photos = ['keeper', 'b', 'c', 'd'].map((id) =>
 )
 const otherAlbumNames = { b: ['Photo Frame'], c: ['Best', 'All Photos'], keeper: ['Best'] }
 const getShownNames = () => screen.queryAllByRole('img').map((image) => image.getAttribute('alt'))
-const getConfirm = () => screen.getByText<HTMLButtonElement>(/^Move \d+ photos to the trash$/)
+const getConfirm = () => screen.getByText<HTMLButtonElement>(/^Delete \d+ photos$/)
 const getOthersCount = () => screen.getByText(/of them in other albums/)
 
 describe('ReviewView', () => {
@@ -28,7 +28,7 @@ describe('ReviewView', () => {
 
     expect(getShownNames()).toEqual(['b.jpg', 'c.jpg', 'd.jpg'])
     expect(screen.getByText('Also in Photo Frame')).toBeTruthy()
-    expect(getConfirm().textContent).toBe('Move 3 photos to the trash')
+    expect(getConfirm().textContent).toBe('Delete 3 photos')
     expect(getOthersCount().textContent).toBe('2 of them in other albums')
   })
 
@@ -55,7 +55,7 @@ describe('ReviewView', () => {
 
     fireEvent.keyDown(document.body, { key: ' ' })
 
-    expect(getConfirm().textContent).toBe('Move 2 photos to the trash')
+    expect(getConfirm().textContent).toBe('Delete 2 photos')
   })
 
   it.each<[string, Partial<CullSession>]>([

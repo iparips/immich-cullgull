@@ -13,7 +13,7 @@ describe('TrashCulledButton', () => {
     const session = aCullSession({ state })
     render(<TrashCulledButton session={session} />)
 
-    fireEvent.click(screen.getByText('Trash the 2 culled'))
+    fireEvent.click(screen.getByText('Delete the 2 culled'))
 
     expect(session.trashCulled).toHaveBeenCalledOnce()
   })

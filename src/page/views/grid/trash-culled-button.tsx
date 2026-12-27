@@ -13,7 +13,7 @@ export function TrashCulledButton({ session }: { session: CullSession }) {
         disabled={blocker !== null}
         onClick={() => void session.trashCulled()}
       >
-        Trash the {photoCount} culled
+        Delete the {photoCount} culled
       </button>
       {blocker && <span className="blocker">{blocker}</span>}
     </>

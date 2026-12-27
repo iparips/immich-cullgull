@@ -11,7 +11,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Shows one photo at a time across the window, says which group it is in, and opens that group.
 - Gives each group a colour in the grid.
 - Marks a keeper with a pick. Immich favourites show a star and start out picked.
-- Marks a photo to be deleted with a cull, and trashes the culled photos in one go.
+- Marks a photo to be deleted with a cull, and deletes the culled photos in one go.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album, with an undo.
 - Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -82,7 +82,7 @@ Picks stay after a cull. A photo picked in one album counts as picked in every a
 
 ## Culls
 
-Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted until you press "Trash the culled" in the album grid, which needs no pick.
+Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted until you press "Delete the culled" in the album grid, which needs no pick.
 
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
 - Side by side, a culled photo leaves the view. "Bring back the culled" undoes every cull in the group.
@@ -92,9 +92,9 @@ Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted
 ## Deleting And Restoring
 
 - Deleting moves photos to Immich's trash. This page never deletes them permanently, and refuses to delete at all when Immich's trash is turned off.
-- Trashing a photo removes it from every album it is in, not only the one you are culling.
+- Deleting a photo removes it from every album it is in, not only the one you are culling.
 - "Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone.
-- A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Trash the culled" takes it again.
+- A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
 - "Delete the unpicked" in the album grid takes every photo without a pick, those you have not looked at included. To check them first, use "Review the unpicked".
 - "Undo delete" restores the last delete, whichever button made it. It goes when you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
