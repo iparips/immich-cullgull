@@ -27,7 +27,7 @@ export function useAlbumGrid({ session, viewedId, ...ports }: AlbumGridPorts) {
   const actions = new GridActions(session, selection, { gapText, year }, screens)
   useShortcuts({ ...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId) })
   return {
-    ...{ listed, list, gapText, setGapText, selection, actions },
+    ...{ listed, photoIds, list, gapText, setGapText, selection, actions },
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
     handleClick: list.buildClickHandler((...click) => actions.handleClick(...click)),
     handleDoubleClick: list.buildClickHandler((id, action) =>

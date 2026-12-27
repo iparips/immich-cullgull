@@ -29,11 +29,12 @@ export function AlbumGrid(props: AlbumGridProps) {
         onGroupSelected={() => grid.actions.groupSelected()}
       />
       <PhotoCells
-        // Drawn afresh in a new order: moving thousands of cells one by one freezes the browser.
+        // Made afresh in a new order or year, so that it scrolls to the focused photo.
         key={`${props.session.state.album.order} ${props.year}`}
-        ref={grid.list.listRef}
+        listRef={grid.list.listRef}
         session={props.session}
         listed={grid.listed}
+        photoIds={grid.photoIds}
         selectedIds={grid.selection.selectedIds}
         focusedId={grid.list.focusedId}
         onClick={grid.handleClick}

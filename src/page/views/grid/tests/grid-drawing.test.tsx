@@ -4,18 +4,31 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CullState } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../testUtils/a-photo'
-import { PHOTOS_PER_STEP } from '../../../hooks/grid/use-growing-count'
+import { stubGridLayout } from '../../../../testUtils/fake-layout'
 import { AlbumGrid } from '../album-grid'
 
-const countCells = () => screen.getAllByRole('listitem').length
+const getDrawnIds = () => screen.getAllByRole('listitem').map((cell) => cell.dataset.photoId)
+const getSelectedIds = () =>
+  [...document.querySelectorAll<HTMLElement>('[aria-selected="true"]')].map(
+    (cell) => cell.dataset.photoId,
+  )
+const scrollTo = (top: number) =>
+  act(() => {
+    window.scrollTo(0, top)
+    window.dispatchEvent(new Event('scroll'))
+  })
 const getFocusedId = () =>
   document.querySelector<HTMLElement>('[aria-current="true"]')?.dataset.photoId
 const chooseNewestFirst = () =>
   fireEvent.change(screen.getByLabelText('Sort photos'), { target: { value: 'newest' } })
 
-const lastId = String(PHOTOS_PER_STEP)
-const photos = Array.from({ length: PHOTOS_PER_STEP + 1 }, (_, index) =>
-  aPhoto({ id: `${index}`, takenAt: new Date(Date.UTC(2026, 4, 1) + index).toISOString() }),
+const lastId = '999'
+const photos = Array.from({ length: 1000 }, (_, index) =>
+  aPhoto({
+    id: `${index}`,
+    fileName: `${index}.jpg`,
+    takenAt: new Date(Date.UTC(2026, 4, 1) + index).toISOString(),
+  }),
 )
 
 /** Keeps the changed state, as the session does. */
@@ -38,23 +51,25 @@ function TestGrid({ initial, ...fields }: { initial: CullState; viewedId?: strin
   )
 }
 
-describe('AlbumGrid with more photos than it draws at once', () => {
+describe('AlbumGrid with more photos than fit near the screen', () => {
+  let removeLayout: () => void
+
   beforeEach(() => {
-    vi.useFakeTimers()
+    removeLayout = stubGridLayout(4)
   })
 
   afterEach(() => {
     cleanup()
-    vi.useRealTimers()
+    removeLayout()
   })
 
-  it('draws the first photos, then the rest', () => {
+  it('draws the first photos only, and gives the list the height of the rest', () => {
     render(<TestGrid initial={aCullState({ photos })} />)
-    expect(countCells()).toBe(PHOTOS_PER_STEP)
 
-    act(() => vi.runAllTimers())
-
-    expect(countCells()).toBe(photos.length)
+    const { style } = screen.getByRole('list')
+    expect(getDrawnIds()).toEqual(photos.slice(0, 20).map(({ id }) => id))
+    expect(style.getPropertyValue('--height-above')).toBe('0px')
+    expect(style.getPropertyValue('--height-below')).toBe(`${245 * 314}px`)
   })
 
   it('gives every row the height and gap of GridRows', () => {
@@ -64,20 +79,50 @@ describe('AlbumGrid with more photos than it draws at once', () => {
     expect({ gridAutoRows, rowGap }).toEqual({ gridAutoRows: '304px', rowGap: '10px' })
   })
 
-  it('draws as far as the photo it starts at', () => {
+  it('draws the photo it starts at, far down, with the focus', () => {
     render(<TestGrid initial={aCullState({ photos })} viewedId={lastId} />)
 
     expect(getFocusedId()).toBe(lastId)
   })
 
-  it('starts again from the first photo in a new order', () => {
+  it('draws the new first photo with the focus in a new order, though scrolled away', () => {
     render(<TestGrid initial={aCullState({ photos })} />)
-    act(() => vi.runAllTimers())
+    scrollTo(30_000)
 
     chooseNewestFirst()
 
     expect(getFocusedId()).toBe(lastId)
-    expect(countCells()).toBe(PHOTOS_PER_STEP)
+    expect(getDrawnIds()[0]).toBe(lastId)
+  })
+
+  it('draws the next photo with the focus on an arrow key, though scrolled away', () => {
+    render(<TestGrid initial={aCullState({ photos })} />)
+    scrollTo(30_000)
+    expect(getFocusedId()).toBeUndefined()
+
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' })
+
+    expect(getFocusedId()).toBe('1')
+  })
+
+  it('stops loading the thumbnails scrolled past', () => {
+    render(<TestGrid initial={aCullState({ photos })} />)
+    const image = screen.getByAltText('0.jpg')
+
+    scrollTo(30_000)
+
+    expect(image.hasAttribute('src')).toBe(false)
+  })
+
+  it('selects the photos not drawn between a click and a far one with Shift', () => {
+    render(<TestGrid initial={aCullState({ photos })} />)
+    fireEvent.click(screen.getByAltText('0.jpg'))
+    scrollTo(30_000)
+    fireEvent.click(screen.getAllByRole('img')[0], { shiftKey: true })
+
+    scrollTo(0)
+
+    expect(getSelectedIds()).toEqual(getDrawnIds())
   })
 })
 

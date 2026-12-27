@@ -1,0 +1,94 @@
+import { act, cleanup, renderHook } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { stubGridLayout } from '../../../../../testUtils/fake-layout'
+import type { DrawnPhotos } from '../drawn-photos'
+import { useDrawnPhotos } from '../use-drawn-photos'
+
+const photoIds = Array.from({ length: 100 }, (_, index) => `${index}`)
+const getRange = ({ start, end }: DrawnPhotos) => ({ start, end })
+
+describe('useDrawnPhotos', () => {
+  let removeLayout: () => void
+  let list: HTMLUListElement
+
+  const renderDrawn = (focusedId = '0') =>
+    renderHook(() => useDrawnPhotos({ current: list }, photoIds, focusedId))
+
+  beforeEach(() => {
+    removeLayout = stubGridLayout(4)
+    list = document.createElement('ul')
+    list.className = 'grid'
+    document.body.append(list)
+  })
+
+  afterEach(() => {
+    cleanup()
+    removeLayout()
+    vi.restoreAllMocks()
+    list.remove()
+  })
+
+  describe('on the first render', () => {
+    it('draws the rows near the top', () => {
+      expect(getRange(renderDrawn().result.current)).toEqual({ start: 0, end: 20 })
+    })
+
+    it('draws the whole height before it scrolls to a focus far down', () => {
+      const results: DrawnPhotos[] = []
+      const heights: number[] = []
+      vi.spyOn(window, 'scrollBy').mockImplementation(() => {
+        const { heightAbove, start, end, heightBelow } = results[results.length - 1]
+        heights.push(heightAbove + ((end - start) / 4) * 314 + heightBelow)
+      })
+
+      renderHook(() => {
+        const drawn = useDrawnPhotos({ current: list }, photoIds, '80')
+        results.push(drawn)
+      })
+
+      expect(heights[0]).toBe(25 * 314)
+    })
+  })
+
+  describe('on a scroll', () => {
+    it('draws the rows now near the screen, before the event returns', () => {
+      const { result } = renderDrawn()
+
+      window.scrollTo(0, 3240)
+      window.dispatchEvent(new Event('scroll'))
+
+      expect(getRange(result.current)).toEqual({ start: 28, end: 60 })
+    })
+
+    it('returns the same object while the rows are the same', () => {
+      const { result } = renderDrawn()
+      const before = result.current
+
+      window.scrollTo(0, 1)
+      act(() => window.dispatchEvent(new Event('scroll')))
+
+      expect(result.current).toBe(before)
+    })
+  })
+
+  it('draws for the new number of columns on a resize', () => {
+    const { result } = renderDrawn()
+    removeLayout()
+    removeLayout = stubGridLayout(5)
+
+    act(() => window.dispatchEvent(new Event('resize')))
+
+    expect(getRange(result.current)).toEqual({ start: 0, end: 25 })
+  })
+
+  it('no longer listens to the window once unmounted', () => {
+    const { unmount } = renderDrawn()
+    unmount()
+    const measureSpy = vi.mocked(list.getBoundingClientRect).mockClear()
+
+    window.dispatchEvent(new Event('scroll'))
+    window.dispatchEvent(new Event('resize'))
+
+    expect(measureSpy).not.toHaveBeenCalled()
+  })
+})

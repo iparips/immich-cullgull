@@ -1,0 +1,160 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { stubGridLayout } from '../../../../../testUtils/fake-layout'
+import { GridScroller } from '../grid-scroller'
+
+const GRID_TOP = 100
+const ROW_HEIGHT = 314
+const photoIds = Array.from({ length: 100 }, (_, index) => `${index}`)
+
+describe('GridScroller', () => {
+  let removeLayout: () => void
+  let list: HTMLElement
+  let scroller: GridScroller
+
+  const changeColumns = (columnCount: number) => {
+    const { scrollY } = window
+    removeLayout()
+    removeLayout = stubGridLayout(columnCount)
+    window.scrollTo(0, scrollY)
+  }
+  const userScrollsTo = (top: number, focusedId: string) => {
+    window.scrollTo(0, top)
+    return scroller.follow(list, photoIds, focusedId)
+  }
+
+  beforeEach(() => {
+    removeLayout = stubGridLayout(4)
+    list = document.createElement('ul')
+    list.className = 'grid'
+    document.body.append(list)
+    scroller = new GridScroller()
+  })
+
+  afterEach(() => {
+    removeLayout()
+    vi.unstubAllGlobals()
+    document.body.replaceChildren()
+  })
+
+  describe('settle, with a new focus', () => {
+    it('scrolls to a photo far down, and returns rows that hold it', () => {
+      const { start, end } = scroller.settle(list, photoIds, '80')
+
+      // Photo 80 is in row 20. Its cell ends 16px above the end of the window.
+      expect(window.scrollY).toBe(GRID_TOP + 20 * ROW_HEIGHT + 304 + 16 - 768)
+      expect({ start, end }).toEqual({ start: 64, end: 96 })
+    })
+
+    it('does not scroll when nothing has the focus', () => {
+      scroller.settle(list, photoIds, '0')
+      window.scrollTo(0, 3000)
+
+      scroller.settle(list, photoIds, null)
+
+      expect(window.scrollY).toBe(3000)
+    })
+  })
+
+  describe('settle, with the same focus', () => {
+    it('leaves the page alone when nothing changed, though the user scrolled the focus away', () => {
+      scroller.settle(list, photoIds, '0')
+      userScrollsTo(3000, '0')
+
+      scroller.settle(list, photoIds, '0')
+
+      expect(window.scrollY).toBe(3000)
+    })
+
+    it('leaves the page alone when nothing changed, though the focus is close to the edge', () => {
+      const closeToTop = GRID_TOP + 10 * ROW_HEIGHT - 2
+      scroller.settle(list, photoIds, '40')
+      userScrollsTo(closeToTop, '40')
+
+      scroller.settle(list, photoIds, '40')
+
+      expect(window.scrollY).toBe(closeToTop)
+    })
+
+    describe('when the focused photo was on screen', () => {
+      beforeEach(() => {
+        scroller.settle(list, photoIds, '40')
+        userScrollsTo(GRID_TOP + 10 * ROW_HEIGHT - 200, '40')
+      })
+
+      it('keeps it at its height when the columns change', () => {
+        changeColumns(5)
+
+        scroller.settle(list, photoIds, '40')
+
+        expect(window.scrollY).toBe(GRID_TOP + 8 * ROW_HEIGHT - 200)
+      })
+
+      it('scrolls it into view when the window gets shorter', () => {
+        vi.stubGlobal('innerHeight', 400)
+
+        scroller.settle(list, photoIds, '40')
+
+        expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT + 304 + 16 - 400)
+      })
+    })
+
+    describe('when the focused photo was off screen', () => {
+      beforeEach(() => {
+        scroller.settle(list, photoIds, '0')
+        userScrollsTo(GRID_TOP + 10 * ROW_HEIGHT - 20, '0')
+      })
+
+      it('keeps the top row at its height when photos above it go', () => {
+        scroller.settle(list, [photoIds[0], ...photoIds.slice(9)], '0')
+
+        expect(window.scrollY).toBe(GRID_TOP + 8 * ROW_HEIGHT - 20)
+      })
+
+      it('stays put when the photo it held has gone', () => {
+        const withoutHeld = photoIds.filter((id) => id !== '40')
+
+        scroller.settle(list, withoutHeld, '0')
+
+        expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT - 20)
+      })
+    })
+
+    describe('when the page is at the very top', () => {
+      it('does not scroll when the toolbar grows', () => {
+        scroller.settle(list, photoIds, '0')
+        list.getBoundingClientRect = () => DOMRect.fromRect({ y: GRID_TOP + 41 })
+
+        scroller.settle(list, photoIds, '0')
+
+        expect(window.scrollY).toBe(0)
+      })
+
+      it('scrolls to a focused photo that fewer columns push off screen', () => {
+        scroller.settle(list, photoIds, '7')
+        expect(window.scrollY).toBe(0)
+        changeColumns(2)
+
+        scroller.settle(list, photoIds, '7')
+
+        expect(window.scrollY).toBe(GRID_TOP + 3 * ROW_HEIGHT + 304 + 16 - 768)
+      })
+    })
+  })
+
+  describe('follow', () => {
+    it('returns the rows now near the screen, without scrolling', () => {
+      scroller.settle(list, photoIds, '0')
+
+      const { start, end } = userScrollsTo(GRID_TOP + 10 * ROW_HEIGHT, '0')
+
+      expect({ start, end }).toEqual({ start: 28, end: 60 })
+      expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT)
+    })
+
+    it('returns none when there are no photos', () => {
+      const { start, end } = scroller.follow(list, [], null)
+
+      expect({ start, end }).toEqual({ start: 0, end: 0 })
+    })
+  })
+})
