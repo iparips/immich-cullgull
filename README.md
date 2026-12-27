@@ -4,28 +4,38 @@ A local web page for culling an [Immich](https://immich.app) album. You compare 
 
 This is an unofficial project. It is not affiliated with Immich. It was written against Immich v4.0.1, and other versions are untested.
 
+## Table of Contents
+
+1. [What It Does](#what-it-does)
+2. [Setup](#setup)
+3. [Starting And Stopping](#starting-and-stopping)
+4. [Keyboard Shortcuts](#keyboard-shortcuts)
+5. [Picks](#picks)
+6. [Culls](#culls)
+7. [Archiving](#archiving)
+8. [The Timeline](#the-timeline)
+9. [Years And Order](#years-and-order)
+10. [Deleting And Restoring](#deleting-and-restoring)
+11. [Memory](#memory)
+12. [Starting Again](#starting-again)
+13. [Licence](#licence)
+
 ## What It Does
 
-- Groups photos taken within seconds of each other, or photos you select by hand.
+- Groups photos taken within seconds of each other, or photos you select by hand, and gives each group a colour.
 - Shows a whole group, or any photos you select, side by side at full size. Zooming or moving one photo does the same to all of them.
-- Shows one photo at a time across the window, says which group it is in, and opens that group.
-- Gives each group a colour in the grid.
-- Marks a keeper with a pick. Immich favourites show a star and start out picked.
-- Marks a photo to be deleted with a cull, and deletes the culled photos in one go.
-- Archives a photo you want to keep, but not see in Immich's timeline.
-- Opens every photo in your Immich timeline, to cull them the same way.
-- Filters the list of albums by name, and sorts it by age, name or number of photos.
+- Marks each photo as a keeper, to be deleted, or archived. Immich favourites show a star and start out as keepers.
+- Moves the photos you did not keep to Immich's trash, with an undo. It names the other albums a photo is in first.
+- Opens one album, or every photo in your Immich timeline, a year at a time if you like.
+- Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
-- Shows one year of an album at a time, oldest or newest first.
-- Moves a group's unpicked photos to the trash, or every unpicked photo in the album, with an undo.
-- Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
 
 ## Setup
 
 You need [Bun](https://bun.sh) and a running Immich server.
 
-1. Run `bun install` in this folder.
+1. Clone this repo, then run `bun install` in its folder.
 2. In Immich, create an API key under Account Settings, API Keys, with the permissions below.
 3. Copy .env.example to .env, then fill in your Immich address and the key.
 
@@ -41,7 +51,7 @@ The key needs these nine permissions:
 - tag.create
 - tag.asset
 
-Only archiving uses asset.update. A key made before archiving was added works for everything else, until you add it.
+Only archiving uses asset.update. Without it, everything else still works.
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
