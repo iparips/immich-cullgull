@@ -22,12 +22,7 @@ export function CompareView(props: CompareViewProps) {
   const { otherAlbumNames, state } = session
   return (
     <section className="compare">
-      <CompareToolbar
-        comparison={comparison}
-        focusedId={list.focusedId}
-        actions={actions}
-        pane={pane}
-      />
+      <CompareToolbar {...{ session, comparison, actions, pane }} focusedId={list.focusedId} />
       <ShortcutsPane {...pane} />
       <ul className="tiles" ref={list.listRef} onClick={handleClick}>
         {shown.map((photo) => (
@@ -40,6 +35,7 @@ export function CompareView(props: CompareViewProps) {
             isCulled={false}
             isToArchive={state.album.toArchiveIds.has(photo.id)}
             isFocused={photo.id === list.focusedId}
+            hasMarkButtons
           />
         ))}
       </ul>

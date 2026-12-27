@@ -26,9 +26,9 @@ export function useCompareView({ api, session, comparison, onClose }: CompareVie
   const actions = new CompareActions(session, comparison, controls, onClose)
   const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   const handleClick = list.buildClickHandler((photoId, action) => {
-    if (action === 'pick') actions.togglePick(photoId)
-    if (action === 'cull') actions.toggleCull(photoId)
-    if (action === 'archive') actions.toggleArchive(photoId)
+    if (action === 'pick') actions.toggleMark(photoId, 'picked')
+    if (action === 'cull') actions.toggleMark(photoId, 'culled')
+    if (action === 'archive') actions.toggleMark(photoId, 'to-archive')
   })
   return { list, shown, loader, actions, pane, handleClick }
 }

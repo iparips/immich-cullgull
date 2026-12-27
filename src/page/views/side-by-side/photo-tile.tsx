@@ -27,6 +27,8 @@ interface PhotoTileProps {
   isCulled: boolean
   isToArchive: boolean
   isFocused: boolean
+  /** False where the menu above holds them. */
+  hasMarkButtons: boolean
 }
 
 /** One photo, alone or beside others. useViewport places its layers. */
@@ -46,8 +48,12 @@ export function PhotoTile(props: PhotoTileProps) {
         <div ref={canvasesRef} />
       </div>
       <div className="caption">
-        <MarkButtons isPicked={isPicked} isCulled={isCulled} />
-        <ArchiveButton isToArchive={props.isToArchive} />
+        {props.hasMarkButtons && (
+          <>
+            <MarkButtons isPicked={isPicked} isCulled={isCulled} />
+            <ArchiveButton isToArchive={props.isToArchive} />
+          </>
+        )}
         <FavouriteStar photo={photo} />
         <span title={photo.fileName}>{photo.fileName}</span>
         <CopyNameButton fileName={photo.fileName} />

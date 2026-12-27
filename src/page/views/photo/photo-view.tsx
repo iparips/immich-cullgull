@@ -6,13 +6,18 @@ import { PhotoToolbar } from './photo-toolbar'
 /** One photo filling the window. Needs a key per photo, so that each has its own download and zoom. */
 export function PhotoView(props: PhotoViewPorts) {
   const { photo, session } = props
-  const { areaRef, loader, actions, pane, handleClick } = usePhotoView(props)
+  const { areaRef, loader, actions, pane } = usePhotoView(props)
   const { state, otherAlbumNames } = session
   return (
     <section className="compare alone">
-      <PhotoToolbar state={state} actions={actions} pane={pane} />
+      <PhotoToolbar
+        state={state}
+        mark={state.album.getMark(photo.id)}
+        actions={actions}
+        pane={pane}
+      />
       <ShortcutsPane {...pane} />
-      <ul className="tiles" ref={areaRef} onClick={handleClick}>
+      <ul className="tiles" ref={areaRef}>
         <PhotoTile
           photo={photo}
           loader={loader}
@@ -21,6 +26,7 @@ export function PhotoView(props: PhotoViewPorts) {
           isCulled={state.album.culledIds.has(photo.id)}
           isToArchive={state.album.toArchiveIds.has(photo.id)}
           isFocused={false}
+          hasMarkButtons={false}
         />
       </ul>
     </section>

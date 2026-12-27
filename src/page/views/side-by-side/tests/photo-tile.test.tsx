@@ -7,23 +7,18 @@ import { PhotoTile } from '../photo-tile'
 type Status = ReturnType<FullSizeLoader['getStatus']>
 
 describe('PhotoTile', () => {
-  const renderTile = (status: Status, decoded: DecodedPhoto | null = null) => {
+  const renderTile = (
+    status: Status,
+    decoded: DecodedPhoto | null = null,
+    hasMarkButtons = true,
+  ) => {
     const ports = { downloadFn: vi.fn(), decodeFn: vi.fn(), onChange: vi.fn() }
     const loader = new FullSizeLoader(ports, 1_000)
     vi.spyOn(loader, 'getStatus').mockReturnValue(status)
     vi.spyOn(loader, 'getDecoded').mockReturnValue(decoded)
-    const photo = aPhoto({ id: 'a' })
-    return render(
-      <PhotoTile
-        photo={photo}
-        loader={loader}
-        otherNames={[]}
-        isPicked={false}
-        isCulled={false}
-        isToArchive={false}
-        isFocused={false}
-      />,
-    ).container
+    const marks = { isPicked: false, isCulled: false, isToArchive: false, isFocused: false }
+    const props = { ...marks, photo: aPhoto({ id: 'a' }), loader, otherNames: [], hasMarkButtons }
+    return render(<PhotoTile {...props} />).container
   }
 
   afterEach(cleanup)
@@ -34,6 +29,15 @@ describe('PhotoTile', () => {
     expect(tile.querySelector('img')?.getAttribute('src')).toBe('/api/photos/a/preview')
     expect(tile.querySelectorAll('canvas')).toHaveLength(0)
     expect(tile.querySelector('.status')).toBeNull()
+  })
+
+  it.each([
+    ['has', true, ['Pick', 'Cull', 'Archive']],
+    ['leaves out', false, []],
+  ])('%s the buttons that mark it when hasMarkButtons is %s', (_, hasMarkButtons, expected) => {
+    const buttons = renderTile('ready', null, hasMarkButtons).querySelectorAll('[data-action]')
+
+    expect([...buttons].map(({ textContent }) => textContent)).toEqual(expected)
   })
 
   it('adds the canvases once the photo is opened', () => {

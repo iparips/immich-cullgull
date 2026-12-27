@@ -2,6 +2,7 @@ import type { CullState } from '../../../culling'
 import { MoveActionFactory } from '../../hooks/move-actions/move-action-factory'
 import type { MoveAction } from '../../hooks/move-actions/move-action'
 import { ActSection } from '../sections/act-section'
+import { UndoSection } from '../sections/undo-section'
 import { ListControls, type ListControlsProps } from './list-controls'
 
 interface GridToolbarProps extends ListControlsProps {
@@ -85,6 +86,7 @@ export function GridToolbar(props: GridToolbarProps) {
       </button>
       <button onClick={props.onToggleShortcuts}>Shortcuts (?)</button>
       <ActSection actions={buildMoveActions(props)} />
+      <UndoSection session={props.session} />
     </div>
   )
 }

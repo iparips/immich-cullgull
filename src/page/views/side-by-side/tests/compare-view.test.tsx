@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { PhotoGroup } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
@@ -7,6 +7,7 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
+import { LastMove } from '../../../session/moves/last-move'
 import { GroupComparison } from '../../../hooks/side-by-side/group-comparison'
 import { CompareView } from '../compare-view'
 
@@ -113,6 +114,10 @@ describe('CompareView', () => {
 
       expect(getShownNames()).toEqual([])
       expect(session.toggleMark).not.toHaveBeenCalled()
+      const buttons = within(screen.getByLabelText('Plan')).getAllByRole<HTMLButtonElement>(
+        'button',
+      )
+      expect(buttons.map(({ disabled }) => disabled)).toEqual([true, true, true, true])
     })
   })
 
@@ -171,6 +176,25 @@ describe('CompareView', () => {
         ['b', 'picked'],
       ])
     })
+  })
+
+  it("toggles the focused photo's mark from the menu, and shows it pressed", () => {
+    const session = renderGroup(aGroup({ photoIds: ['a', 'b'] }), ['a'])
+    const button = screen.getByText('Pick (P)')
+
+    fireEvent.click(button)
+
+    expect(button.getAttribute('aria-pressed')).toBe('true')
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([['a', 'picked']])
+  })
+
+  it('undoes the last delete from the Undo section', () => {
+    const lastMove = new LastMove(['x'], [], [], [])
+    const session = renderGroup(aGroup(), [], { lastMove })
+
+    fireEvent.click(screen.getByText('Undo delete (1)'))
+
+    expect(session.undo).toHaveBeenCalledOnce()
   })
 
   describe('deleting and archiving', () => {

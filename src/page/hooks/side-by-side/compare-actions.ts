@@ -1,4 +1,5 @@
 import { GroupRest } from '../../../culling'
+import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
 import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
@@ -23,23 +24,15 @@ export class CompareActions {
     this.moveActions = CompareActions.buildMoveActions(session, comparison)
   }
 
-  togglePick(photoId: string): void {
-    void this.session.toggleMark(photoId, 'picked')
-  }
-
-  toggleCull(photoId: string): void {
-    void this.session.toggleMark(photoId, 'culled')
-  }
-
-  toggleArchive(photoId: string): void {
-    void this.session.toggleMark(photoId, 'to-archive')
+  toggleMark(photoId: string, mark: ToggledMark): void {
+    void this.session.toggleMark(photoId, mark)
   }
 
   /** Takes the cull off every photo here, so that they show again. */
   bringBackCulled(): void {
     const { culledIds } = this.session.state.album
     const culledHere = this.comparison.photoIds.filter((id) => culledIds.has(id))
-    culledHere.forEach((id) => this.toggleCull(id))
+    culledHere.forEach((id) => this.toggleMark(id, 'culled'))
   }
 
   takeOut(photoId: string): void {
@@ -69,11 +62,11 @@ export class CompareActions {
 
   private buildPhotoShortcuts(photoId: string): readonly Shortcut[] {
     return [
-      new Shortcut('Pick or unpick', { p: () => this.togglePick(photoId) }),
-      new Shortcut('Cull', { x: () => this.toggleCull(photoId) }),
+      new Shortcut('Pick or unpick', { p: () => this.toggleMark(photoId, 'picked') }),
+      new Shortcut('Cull', { x: () => this.toggleMark(photoId, 'culled') }),
       new Shortcut('Take out of the group or view', { u: () => this.takeOut(photoId) }),
       new Shortcut('Mark to archive, or undo it', {
-        'Shift+A': () => this.toggleArchive(photoId),
+        'Shift+A': () => this.toggleMark(photoId, 'to-archive'),
       }),
     ]
   }

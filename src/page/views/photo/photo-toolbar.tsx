@@ -1,15 +1,19 @@
 import type { PhotoActions } from '../../hooks/photo/photo-actions'
 import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
 import type { CullState } from '../../../culling'
+import type { PhotoMark } from '../../../wire/models/photo-mark'
 import { GroupColour } from '../group-colour'
+import { PhotoPlanSection } from '../sections/photo-plan-section'
 
 interface PhotoToolbarProps {
   state: CullState
+  /** Of the photo shown. */
+  mark: PhotoMark
   actions: PhotoActions
   pane: ShortcutsPaneState
 }
 
-export function PhotoToolbar({ state, actions, pane }: PhotoToolbarProps) {
+export function PhotoToolbar({ state, mark, actions, pane }: PhotoToolbarProps) {
   const { previous, next, groupIndex, position } = actions
   return (
     <div className="toolbar">
@@ -28,10 +32,11 @@ export function PhotoToolbar({ state, actions, pane }: PhotoToolbarProps) {
           className={`group-label ${GroupColour.getClassName(groupIndex)}`}
           onClick={() => actions.viewGroup()}
         >
-          View group {groupIndex + 1}, {state.groups[groupIndex].photoIds.length} photos (Enter)
+          Open group {groupIndex + 1}, {state.groups[groupIndex].photoIds.length} photos (Enter)
         </button>
       )}
       <button onClick={pane.toggle}>Shortcuts (?)</button>
+      <PhotoPlanSection mark={mark} onToggle={(toggled) => actions.toggleMark(toggled)} />
     </div>
   )
 }
