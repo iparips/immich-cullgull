@@ -26,3 +26,4 @@ A first version was built before this spec, on the branch album-culling-page. Th
 - [decisions](1-requirements/decisions/1-index.md) - six settled decisions, and the assumptions
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand once it is built
 - [3-review.md](1-requirements/3-review.md) - what the requirements review found and how each finding was settled
+- [1-prompt.md](2-design/1-prompt.md) - starts the design session
