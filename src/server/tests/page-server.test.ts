@@ -100,6 +100,15 @@ describe('PageServer', () => {
         expect(response.status).toBe(200)
       })
 
+      it('logs the counts of a delete of the culled too', async () => {
+        const outcome = { movedIds: ['a'], keptIds: [], failure: null }
+        routes.handle.mockResolvedValue(Response.json(outcome))
+
+        await send('/api/albums/album-1/trash-culled', { method: 'POST' })
+
+        expect(logger.info).toHaveBeenCalledWith('Trashed: album album-1, moved 1, kept 0')
+      })
+
       it('logs no counts when the request was malformed', async () => {
         routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
 

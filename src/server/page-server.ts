@@ -5,7 +5,7 @@ import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
 import { TrashRefusal } from './trash-refusal'
 
-const TRASH_PATH = /^\/api\/albums\/([^/]+)\/trash$/
+const TRASH_PATH = /^\/api\/albums\/([^/]+)\/trash(?:-culled)?$/
 const CLIENT_CLOSED_REQUEST = 499
 
 export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
