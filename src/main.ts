@@ -3,7 +3,7 @@ import {
   ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
-  FavouriteReader,
+  FavouriteRepository,
   ImageReader,
   ImmichRequestSender,
   TagRepository,
@@ -42,7 +42,7 @@ function buildMarkRepository(sender: ImmichRequestSender, searcher: AssetSearche
     new TagRepository(sender, searcher, 'pick'),
     new TagRepository(sender, searcher, 'to-be-deleted'),
     new FavouritePickRepository(
-      new FavouriteReader(sender, searcher),
+      new FavouriteRepository(sender, searcher),
       new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
     ),
     new TagRepository(sender, searcher, 'to-be-archived'),

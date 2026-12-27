@@ -2,7 +2,7 @@ import type { AssetSearcher } from './asset-searcher'
 import type { ImmichRequestSender } from './immich-request-sender'
 import { ScopeFilter } from './scope-filter'
 
-export class FavouriteReader {
+export class FavouriteRepository {
   constructor(
     private readonly sender: ImmichRequestSender,
     private readonly searcher: AssetSearcher,

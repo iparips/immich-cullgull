@@ -4,7 +4,7 @@ import {
   ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
-  FavouriteReader,
+  FavouriteRepository,
   ImageReader,
   ImmichRequestSender,
   TagRepository,
@@ -21,7 +21,7 @@ function buildServices() {
       new TagRepository(sender, searcher, 'pick'),
       new TagRepository(sender, searcher, 'to-be-deleted'),
       new FavouritePickRepository(
-        new FavouriteReader(sender, searcher),
+        new FavouriteRepository(sender, searcher),
         new PhotoIdRepository('/nowhere'),
       ),
       new TagRepository(sender, searcher, 'to-be-archived'),
