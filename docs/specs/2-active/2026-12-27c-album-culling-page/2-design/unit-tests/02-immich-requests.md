@@ -67,6 +67,8 @@ several pages
   sends each cursor on and returns every page's photos in order
 a video and an edited photo
   sets isVideo and isEdited
+a photo whose size Immich does not know
+  gives it a square shape
 ```
 
 ## AssetTrasher

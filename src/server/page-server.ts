@@ -1,0 +1,74 @@
+import { ImmichError } from '../immich'
+import type { TrashOutcome } from '../wire/models/trash-outcome'
+import type { ApiRoutes } from './api-routes'
+import type { RequestGuard } from './request-guard'
+import type { StaticFiles } from './static-files'
+import { TrashRefusal } from './trash-refusal'
+
+const TRASH_PATH = /^\/api\/albums\/([^/]+)\/trash$/
+const CLIENT_CLOSED_REQUEST = 499
+
+export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
+
+/** Everything the server logs, bar its start, is logged here. */
+export class PageServer {
+  constructor(
+    private readonly guard: RequestGuard,
+    private readonly routes: ApiRoutes,
+    private readonly files: StaticFiles,
+    private readonly logger: Logger,
+  ) {}
+
+  async handle(request: Request): Promise<Response> {
+    const refusal = this.guard.findRefusalReason(request)
+    if (refusal !== null) return this.refuse(request, 403, refusal)
+    try {
+      return await this.answer(request)
+    } catch (error) {
+      return this.answerError(request, error)
+    }
+  }
+
+  private async answer(request: Request): Promise<Response> {
+    const { pathname } = new URL(request.url)
+    const answer = await this.routes.handle(request)
+    if (!answer) {
+      return (await this.files.read(pathname)) ?? PageServer.buildError(404, 'Not found.')
+    }
+    const albumId = TRASH_PATH.exec(pathname)?.[1]
+    if (albumId && answer.ok) await this.logTrash(albumId, answer.clone())
+    return answer
+  }
+
+  private async logTrash(albumId: string, answer: Response): Promise<void> {
+    const { movedIds, keptIds, failure } = (await answer.json()) as TrashOutcome
+    const counts = `album ${albumId}, moved ${movedIds.length}, kept ${keptIds.length}`
+    if (failure === null) this.logger.info(`Trashed: ${counts}`)
+    else this.logger.error(`Trash stopped: ${counts}, cause: ${failure}`)
+  }
+
+  private answerError(request: Request, error: unknown): Response {
+    if (request.signal.aborted) return new Response(null, { status: CLIENT_CLOSED_REQUEST })
+    if (error instanceof TrashRefusal) return this.refuse(request, 409, error.message)
+    if (error instanceof ImmichError) {
+      const call = PageServer.describeCall(request)
+      this.logger.error(`Immich call failed: ${call}, status ${error.status}: ${error.message}`)
+      return PageServer.buildError(502, error.message)
+    }
+    this.logger.error(`Unexpected error: ${PageServer.describeCall(request)}`, error)
+    return PageServer.buildError(500, 'Something went wrong. The server log has the details.')
+  }
+
+  private refuse(request: Request, status: number, reason: string): Response {
+    this.logger.warn(`Refused: ${PageServer.describeCall(request)}, ${reason}`)
+    return PageServer.buildError(status, reason)
+  }
+
+  private static describeCall(request: Request): string {
+    return `${request.method} ${new URL(request.url).pathname}`
+  }
+
+  private static buildError(status: number, message: string): Response {
+    return Response.json({ message }, { status })
+  }
+}

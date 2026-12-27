@@ -33,7 +33,6 @@ class TileGrid {
 }
 
 // pixel-budget.ts
-const FULL_SIZE_PIXEL_BUDGET = 400_000_000
 class PixelBudget {
   static allocate(photos: readonly Size[], budget: number): Size[] {} // the size to open each photo at
 }
@@ -58,7 +57,7 @@ class PhotoDecoder {
 // full-size-loader.ts: one per open group
 const DOWNLOADS_AT_ONCE = 4
 const DECODES_AT_ONCE = 2
-type FullSizeStatus = 'loading' | 'ready' | 'preview-only' | 'failed'
+type FullSizeStatus = 'loading' | 'ready' | 'reduced' | 'preview-only' | 'failed' // reduced: opened below true size to fit the budget
 interface FullSizePorts {
   downloadFn: (photo: Photo, signal: AbortSignal) => Promise<Blob>
   decodeFn: (file: Blob, size: Size) => Promise<DecodedPhoto>

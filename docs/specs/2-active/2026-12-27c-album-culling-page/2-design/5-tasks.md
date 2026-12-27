@@ -53,6 +53,7 @@ It says what the page does, and that it is an unofficial project, not affiliated
 - Starting and stopping it, its address, and that it answers only on the same computer.
 - The keyboard shortcuts, from [interfaces/6-page.md](interfaces/6-page.md).
 - What a pick is: the tag "pick", which Immich also writes to the photo's .xmp file. Picks stay after a cull.
+- Memory: roughly how much the default can use, and to lower FULL_SIZE_MEMORY_GB if the page is slow or the tab crashes.
 - Trashing: it removes a photo from every album, and how to restore from Immich's trash within its set number of days.
 - Starting again: deleting state/looked-at.txt offers every unpicked photo again.
 - That it was written against Immich v4.0.1.

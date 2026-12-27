@@ -26,10 +26,13 @@ Groups at the default gap of 10 seconds vary widely in size:
 
 ### How Much Stays In Memory
 
-- FULL_SIZE_PIXEL_BUDGET is 400 megapixels, 1.6 GB, shared by the photos in view.
+- The full-size pixel budget is 400 megapixels, 1.6 GB, shared by the photos in view.
+- FULL_SIZE_MEMORY_GB in .env changes it, at 4 bytes a pixel, so the default of 1.6 is the 400 megapixels. It covers full-size pixels only, not the half-size copies or the kept files. The server refuses to start when the value is not a positive number.
+- The budget reaches the page in AlbumContents, which the page always has before a group opens.
 - A group within the budget keeps every photo at its true size. That is all but a handful of groups.
 - Above it, PixelBudget.allocate shares the budget evenly. A photo smaller than its share keeps its true size, and passes what is left to the others.
 - In a group of 60, each photo averages 6.7 megapixels, several times a preview's detail.
+- A photo opened below its true size is labelled "Reduced detail", with the hint "Hide some photos to see the rest sharper". Without it, the user could reject a photo as soft when the page shrank it.
 - Hiding a photo releases its pixels. The remaining photos are opened again from their kept files when their share grows by a quarter or more, up to true size.
 - Showing a photo again shrinks the shares. Photos over their new share are released before any other is opened, so the budget holds throughout.
 - Leaving the group stops its downloads and releases every file and pixel. No past group stays in memory.
@@ -72,4 +75,4 @@ Tested on an Apple silicon Mac on 2026-12-27, in headless Chromium at twice pixe
 
 PhotoDecoder.decode calls createImageBitmap, which applies the photo's rotation flag. It shrinks the photo when its share is below true size, never enlarges it, and makes the half-size copy. Then it hands each to its own canvas through a bitmaprenderer context. That moves the pixels rather than copying them. DecodedPhoto.release sets both canvases to zero size, which frees the memory without waiting for the browser.
 
-A photo that opens narrower than the size asked for came back as a preview, as DNG files do. It is labelled "Preview size only".
+A photo that opens narrower than the size asked for came back as a preview, as DNG files do. It is labelled "Preview size only", never "Reduced detail", since hiding other photos cannot sharpen it.

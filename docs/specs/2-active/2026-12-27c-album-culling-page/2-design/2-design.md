@@ -28,7 +28,7 @@ The user compares similar photos from an Immich album side by side, picks the ke
 
 ### The API Key
 
-- It sits in .env at the root of the new repo, beside the Immich address. Git ignores that file, and Bun loads it at start.
+- It sits in .env at the root of the new repo, beside the Immich address and the optional FULL_SIZE_MEMORY_GB. Git ignores that file, and Bun loads it at start.
 - A .env.example is committed with placeholders.
 - Only the server reads it, and adds it to calls to Immich. No response, page file or log line carries it.
 - The page can ask only for the routes in [3-server-and-immich.md](3-server-and-immich.md). There is no general pass-through to Immich.

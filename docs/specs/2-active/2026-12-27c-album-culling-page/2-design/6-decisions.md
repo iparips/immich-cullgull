@@ -35,11 +35,22 @@ The user: in the immich-keepers repo, where it moved on 2026-12-27 once the desi
 
 Yes. The user: take them out, then create the local repo and move the spec there. Album names here are made up and library sizes are rough, so the first commit is safe to publish.
 
+## D9: Does the user see and control what the memory limit does? [resolved 2026-12-27]
+
+### Decision
+
+Yes, in two ways. The user approved both during the build, as passed on by another Claude session:
+
+- A photo the page opened below its true size says "Reduced detail".
+- An optional FULL_SIZE_MEMORY_GB in .env sets the limit, 1.6 by default.
+
+There is no memory gauge. The user asked about one and agreed to these instead, since browsers give no reliable figure for image memory.
+
 ## Assumptions
 
 - Nothing is pushed to GitHub until the user says so. If the repo has no remote when the build is reviewed, the review ends without a pull request.
-- A page holding about 4 GB for the largest groups is acceptable on the user's computer, which has plenty. On a smaller one, FULL_SIZE_PIXEL_BUDGET comes down and large groups open less sharply.
+- A page holding about 4 GB for the largest groups is acceptable on the user's computer, which has plenty. On a smaller one, FULL_SIZE_MEMORY_GB comes down and large groups open less sharply.
 - The page is used in Chrome, where drawing was tested. If Safari or Firefox moves photos less smoothly, the budget is the first thing to lower.
-- Looking up other albums takes a few seconds: one small search per album, 8 at a time, never timed against the live server. If they are slow, the delete buttons stay disabled for longer.
+- Looking up other albums takes about 2 seconds: one small search per album, 8 at a time, timed against the live server on 2026-12-27. A much larger library keeps the delete buttons disabled for longer.
 - Nobody else removes photos from an album while it is being culled. A photo taken out of the album in Immich after the page loaded is still trashed with the rest.
 - Copies of one scene have the same framing. If cropped copies are often compared, each photo needs an offset of its own.

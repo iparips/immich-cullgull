@@ -10,9 +10,10 @@ The server, in src/server/:
 ```typescript
 // server-config.ts
 const PAGE_PORT = 2285
+const DEFAULT_FULL_SIZE_MEMORY_GB = 1.6
 class ServerConfig {
-  constructor(readonly immichUrl: string, readonly apiKey: string) {}
-  static buildFromEnv(env: Record<string, string | undefined>): ServerConfig {} // throws naming a missing setting
+  constructor(readonly immichUrl: string, readonly apiKey: string, readonly fullSizePixelBudget: number) {}
+  static buildFromEnv(env: Record<string, string | undefined>): ServerConfig {} // throws naming a missing setting, or a memory limit that is not a positive number
 }
 
 // request-guard.ts
@@ -52,6 +53,7 @@ interface ApiServices {
   imageReader: ImageReader
   lookedAtRepository: LookedAtRepository
   restTrasher: RestTrasher
+  fullSizePixelBudget: number
 }
 class ApiRoutes {
   constructor(services: ApiServices) {}

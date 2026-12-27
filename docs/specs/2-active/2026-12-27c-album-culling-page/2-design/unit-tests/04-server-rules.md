@@ -12,7 +12,8 @@ updated: 2026-12-27
 Test file: src/server/tests/server-config.test.ts
 
 ```text
-both settings present -> ServerConfig, else throw
+address and key present -> ServerConfig, else throw
+FULL_SIZE_MEMORY_GB -> pixel budget at 4 bytes a pixel; unset or blank -> 1.6; not a positive number -> throw
 ```
 
 ```text
@@ -20,6 +21,12 @@ both settings present
   returns them
 either setting missing or blank
   throws, naming it and pointing at .env.example
+no memory limit set, or left blank
+  gives a budget of 400 megapixels
+a memory limit in gigabytes
+  gives the pixels it holds
+a memory limit that is zero, negative or not a number
+  throws, naming it and what it takes
 ```
 
 ## RequestGuard

@@ -9,16 +9,16 @@ What the page's server offers, what it asks of Immich, and how it trashes photos
 
 ## Routes The Page Calls
 
-| Route                              | Does                                                             |
-|------------------------------------|------------------------------------------------------------------|
-| GET /api/albums                    | Lists albums with photo counts                                   |
-| GET /api/albums/:id                | AlbumContents: photos, picks, looked-at photos, trash on or off  |
-| GET /api/albums/:id/other-albums   | OtherAlbumNames: the other albums of each photo that has any     |
-| POST /api/albums/:id/trash         | Takes a TrashRequest, returns a TrashOutcome                     |
-| PUT /api/picks/:photoId            | Picks a photo                                                    |
-| DELETE /api/picks/:photoId         | Unpicks a photo                                                  |
-| POST /api/looked-at                | Takes photo IDs, adds them to the file                           |
-| GET /api/photos/:id/:size          | thumbnail, preview or full-size, with ?edited=1 for edited ones  |
+| Route                            | Does                                                                          |
+|----------------------------------|-------------------------------------------------------------------------------|
+| GET /api/albums                  | Lists albums with photo counts                                                |
+| GET /api/albums/:id              | AlbumContents: photos, picks, looked-at photos, trash on or off, pixel budget |
+| GET /api/albums/:id/other-albums | OtherAlbumNames: the other albums of each photo that has any                  |
+| POST /api/albums/:id/trash       | Takes a TrashRequest, returns a TrashOutcome                                  |
+| PUT /api/picks/:photoId          | Picks a photo                                                                 |
+| DELETE /api/picks/:photoId       | Unpicks a photo                                                               |
+| POST /api/looked-at              | Takes photo IDs, adds them to the file                                        |
+| GET /api/photos/:id/:size        | thumbnail, preview or full-size, with ?edited=1 for edited ones               |
 
 - Any other path serves the built page's files, or 404.
 - Every ID must be a UUID, or the answer is 400. This stops a crafted ID reaching another Immich path.

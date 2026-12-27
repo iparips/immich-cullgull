@@ -57,14 +57,16 @@ shares shrink
 Test file: src/compare/tests/full-size-loader.test.ts
 
 ```text
-loading | ready | preview-only | failed
+loading | ready | reduced | preview-only | failed
 ```
 
 ```text
 not yet opened
   returns loading
-opened as wide as asked
+opened at its true size
   returns ready
+opened as wide as asked, below its true size
+  returns reduced, then ready once reopened at true size
 opened narrower than asked
   returns preview-only
 download or opening failed

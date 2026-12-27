@@ -55,7 +55,7 @@ no match -> null
 GET albums
   returns the list
 GET an album
-  returns its photos, picks, the looked-at IDs in it and whether trash is on
+  returns its photos, picks, the looked-at IDs in it, whether trash is on and the pixel budget
 GET other albums
   returns the names by photo
 PUT and DELETE a pick

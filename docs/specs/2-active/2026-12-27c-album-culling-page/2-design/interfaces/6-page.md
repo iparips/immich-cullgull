@@ -18,6 +18,7 @@ interface CullSession {
   otherAlbumNames: OtherAlbumNames | null // null while still being read
   hasUnsavedPicks: boolean
   isTrashOn: boolean
+  fullSizePixelBudget: number
   message: string | null
   setPicked(photoId: string, isPicked: boolean): Promise<void>
   update(changeFn: (state: CullState) => CullState): void // grouping, hiding, ungrouping, selecting
@@ -28,7 +29,7 @@ interface CullSession {
 function useCullSession(api: PageApi, albumId: string): CullSession | null {} // null while loading
 
 // use-full-size-photos.ts: a FullSizeLoader for as long as the group is open
-function useFullSizePhotos(api: PageApi, group: PhotoGroup, photos: readonly Photo[]): FullSizeLoader {}
+function useFullSizePhotos(api: PageApi, group: PhotoGroup, photos: readonly Photo[], budget: number): FullSizeLoader {}
 
 // use-viewport.ts: wheel, drag and keys, written to the photos once per frame
 interface ViewportControls {

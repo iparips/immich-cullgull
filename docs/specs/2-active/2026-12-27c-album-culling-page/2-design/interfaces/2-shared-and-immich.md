@@ -13,12 +13,12 @@ interface Photo { // photo.ts
   id: string
   fileName: string
   takenAt: string // Immich's fileCreatedAt, an exact moment
-  width: number // as displayed, after rotation and edits
+  width: number // as displayed, after rotation and edits; 1 by 1 when Immich does not know the size
   height: number
   isVideo: boolean
   isEdited: boolean
 }
-interface AlbumContents { photos: Photo[]; pickedIds: string[]; lookedAtIds: string[]; isTrashOn: boolean } // album-contents.ts
+interface AlbumContents { photos: Photo[]; pickedIds: string[]; lookedAtIds: string[]; isTrashOn: boolean; fullSizePixelBudget: number } // album-contents.ts
 type OtherAlbumNames = Record<string, string[]> // other-album-names.ts, keyed by photo ID
 interface TrashRequest { photoIds: string[]; keeperIds: string[] } // trash-request.ts
 interface TrashOutcome { movedIds: string[]; keptIds: string[]; failure: string | null } // trash-outcome.ts

@@ -26,6 +26,8 @@ They later asked to trash the unpicked photos while looking at a group, to load 
 - The user can zoom in and move the zoomed area. Every photo in the view follows, showing the same area at the same zoom.
 - Opening a group loads the full-size versions of its photos at the same time. In a large group they load a few at a time.
 - Each photo shows Immich's smaller preview until its full-size version is ready. It stays on the preview while drawn too small for full size to add detail.
+- A photo opened below its true size to save memory says "Reduced detail", with the hint "Hide some photos to see the rest sharper". The label goes once the photo is open at true size.
+- An optional setting in .env limits the memory used for full-size photos, in gigabytes.
 - While looking at a group, "delete the rest" moves its unpicked photos to the trash, hidden ones included. The button states how many, and how many of those are hidden. It never touches ungrouped photos, per D4, and refuses when the group has no picks.
 - Under each photo, the page names every other album it is in. This holds in the grid, the side-by-side view and the review before deleting.
 - The user picks and unpicks photos from the keyboard, both in the side-by-side view and in the album grid. A pick is a flag, stored as a tag named "pick" per D3.

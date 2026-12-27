@@ -1,0 +1,156 @@
+// @vitest-environment node
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { aPhoto } from '../../testUtils/a-photo'
+import { ApiRoutes } from '../api-routes'
+import { LookedAtRepository } from '../looked-at-repository'
+import { RestTrasher } from '../rest-trasher'
+import { aFakeImmich } from './fakes'
+
+const ALBUM = '11111111-1111-4111-8111-111111111111'
+const PHOTO = '22222222-2222-4222-8222-222222222222'
+const OTHER = '33333333-3333-4333-8333-333333333333'
+
+describe('ApiRoutes', () => {
+  let immich: ReturnType<typeof aFakeImmich>
+  let lookedAtRepository: LookedAtRepository
+  let restTrasher: RestTrasher
+  let routes: ApiRoutes
+
+  const send = (method: string, path: string, body?: unknown) =>
+    routes.handle(
+      new Request(`http://localhost:2285${path}`, { method, body: JSON.stringify(body) }),
+    )
+
+  beforeEach(() => {
+    immich = aFakeImmich()
+    lookedAtRepository = new LookedAtRepository('/nowhere')
+    vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
+    vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
+    restTrasher = new RestTrasher(immich.assetTrasher, immich.albumReader, immich.pickRepository)
+    vi.spyOn(restTrasher, 'trash').mockResolvedValue({ movedIds: [], keptIds: [], failure: null })
+    routes = new ApiRoutes({ ...immich, lookedAtRepository, restTrasher, fullSizePixelBudget: 9 })
+  })
+
+  describe('albums', () => {
+    it('returns the list', async () => {
+      immich.listAlbums.mockResolvedValue([{ id: ALBUM, name: 'Beach Holiday', photoCount: 3 }])
+
+      const response = await send('GET', '/api/albums')
+
+      expect(await response?.json()).toEqual([{ id: ALBUM, name: 'Beach Holiday', photoCount: 3 }])
+    })
+
+    it("returns an album's photos, picks, looked-at IDs, trash state and pixel budget", async () => {
+      const photo = aPhoto({ id: PHOTO })
+      immich.readPhotos.mockResolvedValue([photo])
+      immich.readPickedIds.mockResolvedValue([PHOTO])
+      vi.mocked(lookedAtRepository.readAll).mockResolvedValue(new Set([PHOTO, OTHER]))
+
+      const response = await send('GET', `/api/albums/${ALBUM}`)
+
+      expect(immich.readPhotos).toHaveBeenCalledWith(ALBUM)
+      expect(await response?.json()).toEqual({
+        photos: [photo],
+        pickedIds: [PHOTO],
+        lookedAtIds: [PHOTO],
+        isTrashOn: true,
+        fullSizePixelBudget: 9,
+      })
+    })
+
+    it('returns the other album names by photo', async () => {
+      immich.readOtherAlbumNames.mockResolvedValue({ [PHOTO]: ['Photo Frame'] })
+
+      const response = await send('GET', `/api/albums/${ALBUM}/other-albums`)
+
+      expect(immich.readOtherAlbumNames).toHaveBeenCalledWith(ALBUM)
+      expect(await response?.json()).toEqual({ [PHOTO]: ['Photo Frame'] })
+    })
+  })
+
+  describe('changes', () => {
+    it.each([
+      ['PUT', 'pick'],
+      ['DELETE', 'unpick'],
+    ] as const)('sends %s of a pick to %s', async (method, change) => {
+      const response = await send(method, `/api/picks/${PHOTO}`)
+
+      expect(immich[change]).toHaveBeenCalledWith(PHOTO)
+      expect(response?.status).toBe(204)
+    })
+
+    it('adds the looked-at IDs', async () => {
+      const response = await send('POST', '/api/looked-at', { photoIds: [PHOTO] })
+
+      expect(lookedAtRepository.add).toHaveBeenCalledWith([PHOTO])
+      expect(response?.status).toBe(204)
+    })
+
+    it('returns the outcome of a trash', async () => {
+      const outcome = { movedIds: [PHOTO], keptIds: [], failure: null }
+      vi.mocked(restTrasher.trash).mockResolvedValue(outcome)
+      const request = { photoIds: [PHOTO], keeperIds: [OTHER] }
+
+      const response = await send('POST', `/api/albums/${ALBUM}/trash`, request)
+
+      expect(restTrasher.trash).toHaveBeenCalledWith(ALBUM, request)
+      expect(await response?.json()).toEqual(outcome)
+    })
+  })
+
+  describe('images', () => {
+    it('streams the body with its type and cache headers, and drops every other header', async () => {
+      const headers = { 'content-type': 'image/jpeg', 'cache-control': 'private', 'x-other': 'no' }
+      immich.readImage.mockResolvedValue(new Response('pixels', { headers }))
+
+      const response = await send('GET', `/api/photos/${PHOTO}/preview`)
+
+      expect(await response?.text()).toBe('pixels')
+      expect(Object.fromEntries(response?.headers ?? [])).toEqual({
+        'content-type': 'image/jpeg',
+        'cache-control': 'private',
+      })
+    })
+
+    it("passes on edited and the request's abort signal", async () => {
+      immich.readImage.mockResolvedValue(new Response(''))
+      const request = new Request(`http://localhost:2285/api/photos/${PHOTO}/full-size?edited=1`)
+
+      await routes.handle(request)
+
+      expect(immich.readImage).toHaveBeenCalledWith(PHOTO, 'full-size', true, request.signal)
+    })
+  })
+
+  describe('when a request is malformed', () => {
+    it.each([
+      ['GET', '/api/albums/not-a-uuid', undefined],
+      ['PUT', '/api/picks/..%2F..%2Fusers', undefined],
+      ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
+      ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO], keeperIds: [7] }],
+      ['POST', `/api/albums/${ALBUM}/trash`, { photoIds: [PHOTO] }],
+      ['POST', '/api/looked-at', undefined],
+    ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
+      const response = await send(method, path, body)
+
+      expect(response?.status).toBe(400)
+      expect(immich.readPhotos).not.toHaveBeenCalled()
+      expect(immich.pick).not.toHaveBeenCalled()
+      expect(lookedAtRepository.add).not.toHaveBeenCalled()
+      expect(restTrasher.trash).not.toHaveBeenCalled()
+    })
+  })
+
+  it('passes on an error that is not the request being malformed', async () => {
+    immich.listAlbums.mockRejectedValue(new Error('broken'))
+
+    await expect(send('GET', '/api/albums')).rejects.toThrow('broken')
+  })
+
+  it.each([
+    ['GET', '/api/users'],
+    ['DELETE', '/api/albums'],
+  ])('returns null when no route matches %s %s', async (method, path) => {
+    expect(await send(method, path)).toBeNull()
+  })
+})
