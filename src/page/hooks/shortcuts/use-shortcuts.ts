@@ -1,22 +1,40 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { Shortcut } from './shortcut'
 
-/** Keyed by the key's name, such as 'p' or 'Shift+D'. */
-export type Shortcuts = Record<string, () => void>
+export interface ShortcutsPaneState {
+  /** Every shortcut of the view, ? included. */
+  shortcuts: readonly Shortcut[]
+  isOpen: boolean
+  toggle: () => void
+}
 
 const REPEATING_KEY = /^(Shift\+)?Arrow|^[+=-]$/
 
-/** Ignores keys typed into a field, and keys held with Cmd, Ctrl or Alt. */
-export function useShortcuts(shortcuts: Shortcuts): void {
+/**
+ * Ignores keys typed into a field, and keys held with Cmd, Ctrl or Alt. Adds ?, which opens the
+ * pane that lists them all.
+ */
+export function useShortcuts(viewShortcuts: readonly Shortcut[]): ShortcutsPaneState {
+  const [isOpen, setIsOpen] = useState(false)
+  const toggle = () => setIsOpen((wasOpen) => !wasOpen)
+  const shortcuts = [...viewShortcuts, new Shortcut('Show or hide the shortcuts', { '?': toggle })]
+
+  useKeyDown((event) => {
+    const name = getKeyName(event)
+    const action = Shortcut.findAction(shortcuts, name)
+    if (action === null || isMeantForAnother(event, name)) return
+    event.preventDefault()
+    if (!isOpen) action()
+    else if (name === '?' || name === 'Escape') toggle()
+  })
+  return { shortcuts, isOpen, toggle }
+}
+
+function useKeyDown(onKeyDown: (event: KeyboardEvent) => void): void {
   // In the same commit as the render, so that no key falls between a photo showing and its listener.
   useLayoutEffect(() => {
-    const runShortcut = (event: KeyboardEvent) => {
-      const name = getKeyName(event)
-      if (!Object.hasOwn(shortcuts, name) || isMeantForAnother(event, name)) return
-      event.preventDefault()
-      shortcuts[name]()
-    }
-    window.addEventListener('keydown', runShortcut)
-    return () => window.removeEventListener('keydown', runShortcut)
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   })
 }
 

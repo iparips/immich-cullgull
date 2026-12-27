@@ -1,5 +1,5 @@
 import { type MouseEvent, useEffect, useRef, useState } from 'react'
-import type { Shortcuts } from './shortcuts/use-shortcuts'
+import { Shortcut } from './shortcuts/shortcut'
 
 type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
 
@@ -57,13 +57,15 @@ function useFocus(photoIds: readonly string[], initialId: string | null) {
 function buildArrowShortcuts(
   moveByFn: (step: number) => void,
   getColumnCountFn: () => number,
-): Shortcuts {
-  return {
-    ArrowLeft: () => moveByFn(-1),
-    ArrowRight: () => moveByFn(1),
-    ArrowUp: () => moveByFn(-getColumnCountFn()),
-    ArrowDown: () => moveByFn(getColumnCountFn()),
-  }
+): readonly Shortcut[] {
+  return [
+    new Shortcut('Move the focus', {
+      ArrowLeft: () => moveByFn(-1),
+      ArrowRight: () => moveByFn(1),
+      ArrowUp: () => moveByFn(-getColumnCountFn()),
+      ArrowDown: () => moveByFn(getColumnCountFn()),
+    }),
+  ]
 }
 
 /** The browser chooses how many cells fit in a row, so the first row is counted. */

@@ -1,7 +1,7 @@
 import { DEFAULT_GAP_SECONDS } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
-import type { Shortcuts } from '../shortcuts/use-shortcuts'
+import { Shortcut } from '../shortcuts/shortcut'
 
 interface PhotoSelection {
   selectedIds: ReadonlySet<string>
@@ -71,22 +71,33 @@ export class GridActions {
     if (action === undefined) this.screens.onView([photoId])
   }
 
-  buildShortcuts(focusedId: string | null): Shortcuts {
-    const shortcuts = {
-      g: () => this.groupSelected(),
-      a: () => this.groupByTime(),
-      Enter: () => this.openSelectionOrGroup(),
-      r: () => this.screens.onToggleUnpicked(),
-      Escape: () => this.selection.clear(),
-    }
-    if (focusedId === null) return shortcuts
-    return {
-      ...shortcuts,
-      p: () => void this.session.toggleMark(focusedId, 'picked'),
-      ...CullShortcuts.build(this.session, this.getSelectedOrFocused(focusedId)),
-      ' ': () => this.selection.toggle(focusedId),
-      f: () => this.view(focusedId),
-    }
+  buildShortcuts(focusedId: string | null): readonly Shortcut[] {
+    return [
+      ...(focusedId === null ? [] : this.buildPhotoShortcuts(focusedId)),
+      new Shortcut('Compare the selected, or else a group', {
+        Enter: () => this.openSelectionOrGroup(),
+      }),
+      new Shortcut('Group the selected', { g: () => this.groupSelected() }),
+      new Shortcut('Group by time', { a: () => this.groupByTime() }),
+      new Shortcut('Show only the unpicked, or all', { r: () => this.screens.onToggleUnpicked() }),
+      new Shortcut('Clear the selection', { Escape: () => this.selection.clear() }),
+    ]
+  }
+
+  private buildPhotoShortcuts(focusedId: string): readonly Shortcut[] {
+    return [
+      new Shortcut('Pick or unpick', {
+        p: () => void this.session.toggleMark(focusedId, 'picked'),
+      }),
+      ...CullShortcuts.build(this.session, this.getSelectedOrFocused(focusedId), {
+        cull: 'Cull the photo, or all when several are selected',
+        takeOff: 'Take the cull off, from one or all selected',
+      }),
+      new Shortcut('Select', { ' ': () => this.selection.toggle(focusedId) }),
+      new Shortcut('View the selected photo, or compare several', {
+        f: () => this.view(focusedId),
+      }),
+    ]
   }
 
   /** One selected photo does not count, so that X acts on the focused photo, as P does. */

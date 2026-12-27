@@ -65,8 +65,8 @@ describe('CompareView of photos in no group', () => {
     expect(screen.queryByText('Next group (N)')).toBeNull()
   })
 
-  it('does nothing with N', () => {
-    fireEvent.keyDown(document.body, { key: 'n' })
+  it('marks no group looked at when told to open the next', () => {
+    new SelectionComparison(session, ['a', 'b'], onChange, onAllMoved).openNext()
 
     expect(session.moveOn).not.toHaveBeenCalled()
   })

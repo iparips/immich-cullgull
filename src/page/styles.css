@@ -317,6 +317,49 @@ a {
   background: var(--warning);
 }
 
+dialog {
+  border: 1px solid #454c55;
+  border-radius: 10px;
+  padding: 16px 20px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pane-title h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 340px);
+  align-items: center;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+}
+
+.shortcuts dt {
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 4px 12px;
+  background: var(--background);
+  text-align: center;
+}
+
+.shortcuts dd {
+  margin: 0;
+}
+
 .blocker {
   color: var(--muted);
 }

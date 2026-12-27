@@ -24,13 +24,13 @@ export function useCompareView({ api, session, comparison, onClose }: CompareVie
   const loader = useFullSizePhotos(api, loaded, shownIds.join(' '), session.fullSizePixelBudget)
   const controls = useViewport(list.listRef, shown, loader)
   const actions = new CompareActions(session, comparison, controls, onClose)
-  useShortcuts({ ...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId) })
+  const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   const handleClick = list.buildClickHandler((photoId, action) => {
     if (action === 'pick') actions.togglePick(photoId)
     if (action === 'cull') actions.toggleCull(photoId)
     if (action === 'archive') actions.toggleArchive(photoId)
   })
-  return { list, shown, loader, actions, handleClick }
+  return { list, shown, loader, actions, pane, handleClick }
 }
 
 function getPhotos({ state }: CullSession, { photoIds }: Comparison) {

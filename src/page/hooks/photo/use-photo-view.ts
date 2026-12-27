@@ -19,12 +19,12 @@ export function usePhotoView({ api, session, photo, listed, ...screens }: PhotoV
   const loader = useFullSizePhotos(api, loaded, photo.id, session.fullSizePixelBudget)
   const controls = useViewport(areaRef, [photo], loader)
   const actions = new PhotoActions(session, { photo, listed }, controls, screens)
-  useShortcuts(actions.buildShortcuts())
+  const pane = useShortcuts(actions.buildShortcuts())
   const handleClick = (event: MouseEvent) => {
     const button = (event.target as Element).closest<HTMLElement>('[data-action]')
     if (button?.dataset.action === 'pick') actions.togglePick()
     if (button?.dataset.action === 'cull') actions.toggleCull()
     if (button?.dataset.action === 'archive') actions.toggleArchive()
   }
-  return { areaRef, loader, actions, handleClick }
+  return { areaRef, loader, actions, pane, handleClick }
 }

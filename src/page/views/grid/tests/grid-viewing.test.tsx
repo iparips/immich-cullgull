@@ -37,6 +37,14 @@ describe('AlbumGrid', () => {
     expect(screen.getByText('a.jpg').title).toBe('a.jpg')
   })
 
+  it('lists its shortcuts with ?', () => {
+    render(buildGrid())
+
+    press('?')
+
+    expect(screen.getByRole('dialog').textContent).toContain('Clear the selection')
+  })
+
   describe('viewing', () => {
     it.each([
       ['F', () => press('f')],
