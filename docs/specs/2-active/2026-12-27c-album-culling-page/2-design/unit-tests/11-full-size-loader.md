@@ -34,7 +34,7 @@ Test file: src/compare/tests/full-size-loader.test.ts
 ```text
 release photos no longer shown
 allocate again: release those over their share, then reopen
-reopen those whose share grew by a quarter or more
+reopen those whose share grew by a quarter or more, or reached true size
 ```
 
 ```text
@@ -48,6 +48,10 @@ shares grow by a quarter
   opens the remaining photos again, larger
 shares grow by less
   leaves them as they are
+a share reaches true size, having grown by less
+  opens that photo again
+a photo is hidden while it is opening
+  releases it at once
 shares shrink
   releases photos over their share before opening any
 ```

@@ -54,6 +54,20 @@ class PhotoDecoder {
   static decode(file: Blob, size: Size): Promise<DecodedPhoto> {}
 }
 
+// full-size-photo.ts: one photo's file and opened pixels, held by FullSizeLoader
+class FullSizePhoto {
+  constructor(readonly photo: Photo) {}
+  keepFile(file: Blob): void {}
+  getFile(): Blob | null {}
+  getDecoded(): DecodedPhoto | null {}
+  getStatus(): FullSizeStatus {}
+  needsOpening(share: Size): boolean {} // unopened, or its share grew by a quarter or reached true size
+  isOver(share: Size): boolean {}
+  replaceDecoded(decoded: DecodedPhoto, openedSize: Size): void {}
+  markFailed(): void {}
+  release(): void {}
+}
+
 // full-size-loader.ts: one per open group
 const DOWNLOADS_AT_ONCE = 4
 const DECODES_AT_ONCE = 2
