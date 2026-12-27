@@ -1,4 +1,5 @@
 export { ApiRoutes } from './routes/api-routes'
+export { FavouritePickRepository } from './favourite-pick-repository'
 export { MarkRepository } from './mark-repository'
 export { PhotoTrasher } from './photo-trasher'
 export { PageServer } from './page-server'

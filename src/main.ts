@@ -1,5 +1,6 @@
 import {
   AlbumReader,
+  ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
   FavouriteReader,
@@ -10,6 +11,7 @@ import {
 import { PhotoIdRepository } from './photo-ids'
 import {
   ApiRoutes,
+  FavouritePickRepository,
   MarkRepository,
   PAGE_PORT,
   PageServer,
@@ -37,8 +39,11 @@ function buildMarkRepository(sender: ImmichRequestSender, searcher: AssetSearche
   return new MarkRepository(
     new TagRepository(sender, searcher, 'pick'),
     new TagRepository(sender, searcher, 'cull'),
-    new FavouriteReader(sender, searcher),
-    new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
+    new FavouritePickRepository(
+      new FavouriteReader(sender, searcher),
+      new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
+    ),
+    new ArchiveRepository(sender, searcher),
   )
 }
 

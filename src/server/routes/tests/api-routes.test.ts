@@ -44,17 +44,22 @@ describe('ApiRoutes', () => {
 
   describe('albums', () => {
     it('returns the list', async () => {
-      immich.listAlbums.mockResolvedValue([{ id: ALBUM, name: 'Beach Holiday', photoCount: 3 }])
+      immich.listAlbums.mockResolvedValue([
+        { id: ALBUM, name: 'Beach Holiday', photoCount: 3, createdAt: '2026-05-01T10:00:00.000Z' },
+      ])
 
       const response = await send('GET', '/api/albums')
 
-      expect(await response?.json()).toEqual([{ id: ALBUM, name: 'Beach Holiday', photoCount: 3 }])
+      expect(await response?.json()).toEqual([
+        { id: ALBUM, name: 'Beach Holiday', photoCount: 3, createdAt: '2026-05-01T10:00:00.000Z' },
+      ])
     })
 
     it("returns an album's photos, marks, looked-at IDs, trash state and pixel budget", async () => {
       const photo = aPhoto({ id: PHOTO })
       immich.readPhotos.mockResolvedValue([photo])
-      immich.readMarks.mockResolvedValue({ pickedIds: [PHOTO], culledIds: [OTHER] })
+      const marks = { pickedIds: ['p'], culledIds: ['c'] }
+      immich.readMarks.mockResolvedValue({ ...marks, archivedIds: [PHOTO, OTHER] })
       vi.mocked(lookedAtRepository.readAll).mockResolvedValue(new Set([PHOTO, OTHER]))
 
       const response = await send('GET', `/api/albums/${ALBUM}`)
@@ -62,12 +67,18 @@ describe('ApiRoutes', () => {
       expect(immich.readPhotos).toHaveBeenCalledWith(ALBUM)
       expect(await response?.json()).toEqual({
         photos: [photo],
-        pickedIds: [PHOTO],
-        culledIds: [OTHER],
+        ...marks,
+        archivedIds: [PHOTO],
         lookedAtIds: [PHOTO],
         isTrashOn: true,
         fullSizePixelBudget: 9,
       })
+    })
+
+    it('reads the photos that are in no album', async () => {
+      await send('GET', '/api/albums/no-album')
+
+      expect(immich.readPhotos).toHaveBeenCalledWith('no-album')
     })
 
     it('returns the other album names by photo', async () => {
@@ -81,7 +92,7 @@ describe('ApiRoutes', () => {
   })
 
   describe('changes', () => {
-    it.each(['picked', 'culled', 'none'])('marks a photo %s', async (mark) => {
+    it.each(['picked', 'culled', 'archived', 'none'])('marks a photo %s', async (mark) => {
       const response = await send('PUT', `/api/marks/${PHOTO}`, { mark })
 
       expect(immich.setMark).toHaveBeenCalledWith(PHOTO, mark)

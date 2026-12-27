@@ -1,6 +1,7 @@
 import type { AssetSearcher } from './asset-searcher'
 import { ImmichError } from './immich-error'
 import type { ImmichRequestSender } from './immich-request-sender'
+import { ScopeFilter } from './scope-filter'
 
 interface Tag {
   id: string
@@ -25,7 +26,7 @@ export class TagRepository {
     const tag = await this.findTag()
     if (!tag) return []
     const photos = await this.searcher.findPhotos({
-      albumIds: { any: [albumId] },
+      ...ScopeFilter.build(albumId),
       tagIds: { any: [tag.id] },
     })
     return photos.map(({ id }) => id)

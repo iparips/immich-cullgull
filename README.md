@@ -12,6 +12,9 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Gives each group a colour in the grid.
 - Marks a keeper with a pick. Immich favourites show a star and start out picked.
 - Marks a photo to be deleted with a cull, and deletes the culled photos in one go.
+- Archives a photo you want to keep, but not see in Immich's timeline.
+- Opens the photos in your timeline that are in no album, to cull them the same way.
+- Filters the list of albums by name, and sorts it by age, name or number of photos.
 - Moves a group's unpicked photos to the trash, or every unpicked photo in the album, with an undo.
 - Names the other albums each photo is in before you delete it.
 - Remembers which groups you have looked at, so you can stop and carry on later.
@@ -24,16 +27,19 @@ You need [Bun](https://bun.sh) and a running Immich server.
 2. In Immich, create an API key under Account Settings, API Keys, with the permissions below.
 3. Copy .env.example to .env, then fill in your Immich address and the key.
 
-The key needs these eight permissions:
+The key needs these nine permissions:
 
 - album.read
 - asset.read
 - asset.view
 - asset.download
 - asset.delete
+- asset.update
 - tag.read
 - tag.create
 - tag.asset
+
+Only archiving uses asset.update. A key made before archiving was added works for everything else, until you add it.
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
@@ -50,6 +56,7 @@ The page answers only on the computer it runs on. Other devices on your network 
 | Arrows       | Move focus                                         | Left and right: previous, next | Move focus                    |
 | P            | Pick or unpick                                     | Pick or unpick                 | Pick or unpick                |
 | C            | Cull, or undo it                                   | Cull, or undo it               | Cull                          |
+| Shift+A      | -                                                  | Archive, or undo it            | Archive, or undo it           |
 | Shift+C      | -                                                  | -                              | Bring back the culled         |
 | F            | View the selected photo, or compare several        | -                              | -                             |
 | Space        | Select, to view or group                           | -                              | -                             |
@@ -91,13 +98,28 @@ Cull marks a photo for deletion, as the tag "cull" in Immich. Nothing is deleted
 - Taking the cull off a favourite makes it picked again.
 - A photo culled in one album is culled in every album it is in.
 
+## Archiving
+
+Archive moves a photo to Immich's archive at once. The photo leaves Immich's timeline, but stays in its albums. The button is on each photo when you view or compare it, and the grid says which photos are archived.
+
+- An archived photo is kept: "Delete the rest" and "Delete the unpicked" leave it alone. It does not count as a pick, so you still need one before deleting.
+- A photo is picked, culled or archived, never two at once. Picking or culling an archived photo takes it out of the archive.
+- A photo you had already archived in Immich shows as archived here, even if it is also a favourite or a pick.
+
+## Photos Not In An Album
+
+"Photos not in an album", above the list of albums, opens the photos in Immich's timeline that no album holds. Archived photos are left out, so one you archive here is gone the next time you open it.
+
+- A photo you add to an album in Immich while this is open is not deleted.
+- Photos a partner shares into your timeline show too, but Immich does not let you mark or delete them. "Delete the unpicked" stops with an error when it reaches one.
+
 ## Deleting And Restoring
 
 - Deleting moves photos to Immich's trash. This page never deletes them permanently, and refuses to delete at all when Immich's trash is turned off.
 - Deleting a photo removes it from every album it is in, not only the one you are culling.
 - "Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
-- "Delete the unpicked" in the album grid takes every photo without a pick, those you have not looked at included. To check them first, use "Show unpicked".
+- "Delete the unpicked" in the album grid takes every photo that is not picked or archived, those you have not looked at included. To check them first, use "Show unpicked".
 - "Undo delete" restores the last delete, whichever button made it. It goes when you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 

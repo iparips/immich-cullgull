@@ -1,5 +1,6 @@
 import type { AssetSearcher } from './asset-searcher'
 import type { ImmichRequestSender } from './immich-request-sender'
+import { ScopeFilter } from './scope-filter'
 
 export class FavouriteReader {
   constructor(
@@ -9,7 +10,7 @@ export class FavouriteReader {
 
   async readFavouriteIds(albumId: string): Promise<string[]> {
     const photos = await this.searcher.findPhotos({
-      albumIds: { any: [albumId] },
+      ...ScopeFilter.build(albumId),
       isFavorite: { eq: true },
     })
     return photos.map(({ id }) => id)

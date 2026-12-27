@@ -12,7 +12,7 @@ describe('RestTrasher', () => {
 
   beforeEach(() => {
     immich = aFakeImmich()
-    immich.readMarks.mockResolvedValue({ pickedIds: ['keeper'], culledIds: [] })
+    immich.readMarks.mockResolvedValue({ pickedIds: ['keeper'], culledIds: [], archivedIds: [] })
     trasher = new RestTrasher(
       new PhotoTrasher(immich.assetTrasher, immich.albumReader),
       immich.markRepository,
@@ -53,7 +53,11 @@ describe('RestTrasher', () => {
       })
 
       it('leaves out a photo picked after the page loaded, and reports it kept', async () => {
-        immich.readMarks.mockResolvedValue({ pickedIds: ['keeper', 'b'], culledIds: [] })
+        immich.readMarks.mockResolvedValue({
+          pickedIds: ['keeper', 'b'],
+          culledIds: [],
+          archivedIds: [],
+        })
 
         const outcome = await trasher.trash('album-1', {
           photoIds: ['a', 'b'],
@@ -63,6 +67,34 @@ describe('RestTrasher', () => {
         expect(immich.trash.mock.calls).toEqual([[['a']]])
         expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
       })
+    })
+
+    it('leaves out an archived photo, and reports it kept', async () => {
+      immich.readMarks.mockResolvedValue({
+        pickedIds: ['keeper'],
+        culledIds: [],
+        archivedIds: ['b'],
+      })
+
+      const outcome = await trasher.trash('album-1', {
+        photoIds: ['a', 'b'],
+        keeperIds: ['keeper'],
+      })
+
+      expect(immich.trash.mock.calls).toEqual([[['a']]])
+      expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
+    })
+
+    it('leaves out a photo put in an album after the photos in no album were read', async () => {
+      immich.readPhotos.mockResolvedValue([aPhoto({ id: 'a' })])
+
+      const outcome = await trasher.trash('no-album', {
+        photoIds: ['a', 'b'],
+        keeperIds: ['keeper'],
+      })
+
+      expect(immich.trash.mock.calls).toEqual([[['a']]])
+      expect(outcome).toEqual({ movedIds: ['a'], keptIds: ['b'], failure: null })
     })
 
     describe('when there are more than 500 photos', () => {
@@ -108,7 +140,7 @@ describe('RestTrasher', () => {
 
   describe('trashCulled', () => {
     it('trashes what is still culled with nothing picked, and reports the rest kept', async () => {
-      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'] })
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], archivedIds: [] })
 
       const outcome = await trasher.trashCulled('album-1', ['a', 'b'])
 
@@ -118,7 +150,7 @@ describe('RestTrasher', () => {
     })
 
     it("trashes nothing when Immich's trash is off", async () => {
-      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'] })
+      immich.readMarks.mockResolvedValue({ pickedIds: [], culledIds: ['a'], archivedIds: [] })
       immich.isTrashOn.mockResolvedValue(false)
 
       await expect(trasher.trashCulled('album-1', ['a'])).rejects.toThrow(TrashRefusal)

@@ -24,6 +24,7 @@ export function usePhotoView({ api, session, photo, listed, ...screens }: PhotoV
     const button = (event.target as Element).closest<HTMLElement>('[data-action]')
     if (button?.dataset.action === 'pick') actions.togglePick()
     if (button?.dataset.action === 'cull') actions.toggleCull()
+    if (button?.dataset.action === 'archive') actions.toggleArchive()
   }
   return { areaRef, loader, actions, handleClick }
 }

@@ -29,7 +29,8 @@ ul {
 }
 
 button,
-input {
+input,
+select {
   border: 1px solid #454c55;
   border-radius: 6px;
   padding: 5px 10px;
@@ -53,6 +54,11 @@ button:disabled {
 button[data-action='cull'][aria-pressed='true'] {
   border-color: var(--warning);
   color: var(--warning);
+}
+
+button[data-action='archive'][aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 button[aria-pressed='true'] {
@@ -83,6 +89,21 @@ a {
   width: 100%;
   margin-bottom: 6px;
   padding: 10px 14px;
+}
+
+.picker-controls {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.picker-controls input {
+  flex: 1;
+  min-width: 0;
+}
+
+.archived {
+  color: var(--accent);
 }
 
 .count {
@@ -289,6 +310,7 @@ a {
   --text: #16181b;
   --picked: #12703a;
   --warning: #8a4b00;
+  --accent: #1f5fb8;
   --star: #7a5c00;
   border-color: #d5f5df;
   background: #d5f5df;

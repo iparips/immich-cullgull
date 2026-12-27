@@ -136,6 +136,19 @@ describe('PhotoView', () => {
     expect(document.querySelector('.tile')?.className).toBe('tile culled')
   })
 
+  it('archives the photo with Shift+A and from its button, and shows one that is archived', () => {
+    const state = aCullState({ photos, archivedIds: ['a'] })
+    const session = renderPhoto(0, { state })
+
+    fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })
+    fireEvent.click(screen.getByText('Archived'))
+
+    expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
+      ['a', 'archived'],
+      ['a', 'archived'],
+    ])
+  })
+
   it('goes back to the grid with Escape and from its button', () => {
     renderPhoto(0)
 

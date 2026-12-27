@@ -28,6 +28,7 @@ export function useCompareView({ api, session, comparison, onClose }: CompareVie
   const handleClick = list.buildClickHandler((photoId, action) => {
     if (action === 'pick') actions.togglePick(photoId)
     if (action === 'cull') actions.toggleCull(photoId)
+    if (action === 'archive') actions.toggleArchive(photoId)
   })
   return { list, shown, loader, actions, handleClick }
 }

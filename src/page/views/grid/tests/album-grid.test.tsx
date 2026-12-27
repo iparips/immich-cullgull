@@ -52,6 +52,13 @@ describe('AlbumGrid', () => {
       ])
     })
 
+    it('says which photos are archived', () => {
+      renderGrid(aCullSession({ state: aCullState({ archivedIds: ['b'] }) }))
+
+      const cell = screen.getByText('Archived').closest<HTMLElement>('li')
+      expect(cell?.dataset.photoId).toBe('b')
+    })
+
     it('does nothing when the album is empty', () => {
       const session = aCullSession({ state: aCullState({ photos: [] }) })
       renderGrid(session)

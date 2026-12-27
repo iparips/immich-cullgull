@@ -45,6 +45,7 @@ export function AlbumGrid(props: AlbumGridPorts) {
               isInCurrentGroup={groupIndex !== null && groupIndex === state.currentIndex}
               isPicked={state.album.pickedIds.has(photo.id)}
               isCulled={state.album.culledIds.has(photo.id)}
+              isArchived={state.album.archivedIds.has(photo.id)}
               isSelected={grid.selection.selectedIds.has(photo.id)}
               isFocused={photo.id === grid.list.focusedId}
             />

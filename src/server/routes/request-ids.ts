@@ -1,3 +1,4 @@
+import { NO_ALBUM_ID } from '../../wire/models/no-album'
 import { BadRequest } from './bad-request'
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -7,6 +8,10 @@ export class RequestIds {
   static check(id: unknown): string {
     if (typeof id === 'string' && UUID.test(id)) return id
     throw new BadRequest('An ID in the request is not valid.')
+  }
+
+  static checkAlbum(id: unknown): string {
+    return id === NO_ALBUM_ID ? NO_ALBUM_ID : RequestIds.check(id)
   }
 
   static checkAll(ids: unknown): string[] {

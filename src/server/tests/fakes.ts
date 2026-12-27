@@ -1,6 +1,7 @@
 import { vi } from 'vitest'
 import {
   AlbumReader,
+  ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
   FavouriteReader,
@@ -9,6 +10,7 @@ import {
   TagRepository,
 } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
+import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
 
 function buildServices() {
@@ -18,8 +20,11 @@ function buildServices() {
     markRepository: new MarkRepository(
       new TagRepository(sender, searcher, 'pick'),
       new TagRepository(sender, searcher, 'cull'),
-      new FavouriteReader(sender, searcher),
-      new PhotoIdRepository('/nowhere'),
+      new FavouritePickRepository(
+        new FavouriteReader(sender, searcher),
+        new PhotoIdRepository('/nowhere'),
+      ),
+      new ArchiveRepository(sender, searcher),
     ),
     albumReader: new AlbumReader(sender, searcher),
     assetTrasher: new AssetTrasher(sender),
@@ -38,7 +43,7 @@ export function aFakeImmich() {
     readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
     readMarks: vi
       .spyOn(markRepository, 'readMarks')
-      .mockResolvedValue({ pickedIds: [], culledIds: [] }),
+      .mockResolvedValue({ pickedIds: [], culledIds: [], archivedIds: [] }),
     setMark: vi.spyOn(markRepository, 'setMark').mockResolvedValue(),
     isTrashOn: vi.spyOn(assetTrasher, 'isTrashOn').mockResolvedValue(true),
     trash: vi.spyOn(assetTrasher, 'trash').mockResolvedValue(),

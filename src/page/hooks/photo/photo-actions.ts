@@ -61,6 +61,10 @@ export class PhotoActions {
     void this.session.toggleMark(this.photoId, 'culled')
   }
 
+  toggleArchive(): void {
+    void this.session.toggleMark(this.photoId, 'archived')
+  }
+
   buildShortcuts(): Shortcuts {
     return {
       ...ZoomShortcuts.build(this.controls),
@@ -69,6 +73,7 @@ export class PhotoActions {
       Enter: () => this.viewGroup(),
       p: () => this.togglePick(),
       c: () => this.toggleCull(),
+      'Shift+A': () => this.toggleArchive(),
       Escape: () => this.close(),
     }
   }

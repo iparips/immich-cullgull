@@ -1,6 +1,6 @@
 import { ConcurrencyLimiter } from '../../concurrency'
 import type { PageApi } from '../../page-api'
-import type { PhotoMark } from '../../wire/models/photo-mark'
+import type { PhotoMark, ToggledMark } from '../../wire/models/photo-mark'
 import type { CullSessionRepository } from './cull-session-repository'
 
 /** Saves marks one at a time, so picking then culling a photo reaches Immich in that order. */
@@ -17,7 +17,7 @@ export class MarkSaver {
   ) {}
 
   /** Shows the mark at once, and goes back to what Immich holds when the last change fails. */
-  async toggle(photoId: string, toggled: 'picked' | 'culled'): Promise<void> {
+  async toggle(photoId: string, toggled: ToggledMark): Promise<void> {
     const { isTrashing, state } = this.sessionRepository.get()
     if (isTrashing) return
     if (!this.savedMarks.has(photoId)) {

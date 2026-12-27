@@ -32,25 +32,30 @@ export class AlbumRoutes {
   }
 
   private async readAlbum(id: string): Promise<Response> {
-    const albumId = RequestIds.check(id)
+    const albumId = RequestIds.checkAlbum(id)
     const [photos, marks, allLookedAtIds, isTrashOn] = await Promise.all([
       this.services.albumReader.readPhotos(albumId),
       this.services.markRepository.readMarks(albumId),
       this.services.lookedAtRepository.readAll(),
       this.services.assetTrasher.isTrashOn(),
     ])
-    const lookedAtIds = photos.map((photo) => photo.id).filter((id) => allLookedAtIds.has(id))
+    const photoIds = photos.map((photo) => photo.id)
+    const lookedAtIds = photoIds.filter((id) => allLookedAtIds.has(id))
+    const allArchivedIds = new Set(marks.archivedIds)
+    const archivedIds = photoIds.filter((id) => allArchivedIds.has(id))
     const { fullSizePixelBudget } = this.services
-    const contents = { photos, ...marks, lookedAtIds, isTrashOn, fullSizePixelBudget }
+    const contents = { photos, ...marks, archivedIds, lookedAtIds, isTrashOn, fullSizePixelBudget }
     return Response.json(contents satisfies AlbumContents)
   }
 
   private async readOtherAlbumNames(id: string): Promise<Response> {
-    return Response.json(await this.services.albumReader.readOtherAlbumNames(RequestIds.check(id)))
+    return Response.json(
+      await this.services.albumReader.readOtherAlbumNames(RequestIds.checkAlbum(id)),
+    )
   }
 
   private async trash(request: Request, id: string): Promise<Response> {
-    const albumId = RequestIds.check(id)
+    const albumId = RequestIds.checkAlbum(id)
     const body = await RequestIds.readBody<TrashRequest>(request)
     const outcome = await this.services.restTrasher.trash(albumId, {
       photoIds: RequestIds.checkAll(body.photoIds),
@@ -60,7 +65,7 @@ export class AlbumRoutes {
   }
 
   private async trashCulled(request: Request, id: string): Promise<Response> {
-    const albumId = RequestIds.check(id)
+    const albumId = RequestIds.checkAlbum(id)
     const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
     const checkedIds = RequestIds.checkAll(photoIds)
     return Response.json(await this.services.restTrasher.trashCulled(albumId, checkedIds))

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { aGroup } from '../../testUtils/a-group'
 import { aPhoto } from '../../testUtils/a-photo'
 import { CullAlbum } from '../cull-album'
+import { PhotoMarks } from '../photo-marks'
 import { CullState } from '../cull-state'
 import { PhotoGroup } from '../photo-group'
 
@@ -10,7 +11,7 @@ const at = (id: string, seconds: number) =>
   aPhoto({ id, takenAt: new Date(START + seconds * 1000).toISOString() })
 // Two bursts, a minute apart.
 const photos = [at('a', 0), at('b', 1), at('c', 2), at('x', 60), at('y', 61)]
-const album = new CullAlbum(photos, new Set(), new Set(), new Set())
+const album = new CullAlbum(photos, PhotoMarks.build(), new Set())
 const aState = (groups: PhotoGroup[], currentIndex: number | null = null) =>
   new CullState(album, groups, currentIndex)
 const getGroupedIds = ({ groups }: CullState) => groups.map(({ photoIds }) => photoIds)
@@ -81,7 +82,7 @@ describe('CullState', () => {
     it('leaves videos out, and makes no group from fewer than two photos', () => {
       const video = aPhoto({ id: 'video', isVideo: true })
       const state = new CullState(
-        new CullAlbum([...photos, video], new Set(), new Set(), new Set()),
+        new CullAlbum([...photos, video], PhotoMarks.build(), new Set()),
         [],
         null,
       )
@@ -104,11 +105,7 @@ describe('CullState', () => {
       const state = aState([first, second], 0).moveOn()
 
       expect(state).toEqual(
-        new CullState(
-          new CullAlbum(photos, new Set(), new Set(['a', 'b']), new Set()),
-          [second],
-          0,
-        ),
+        new CullState(new CullAlbum(photos, PhotoMarks.build(), new Set(['a', 'b'])), [second], 0),
       )
     })
 

@@ -8,8 +8,9 @@ export class GroupRest {
     readonly keeperIds: string[],
   ) {}
 
-  static build(photoIds: readonly string[], { pickedIds, culledIds }: CullAlbum): GroupRest {
-    const unpickedIds = photoIds.filter((id) => !pickedIds.has(id))
+  static build(photoIds: readonly string[], album: CullAlbum): GroupRest {
+    const { pickedIds, culledIds } = album
+    const unpickedIds = photoIds.filter((id) => !album.isKept(id))
     return new GroupRest(
       unpickedIds,
       unpickedIds.filter((id) => culledIds.has(id)).length,

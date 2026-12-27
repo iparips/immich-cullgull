@@ -20,12 +20,26 @@ describe('AlbumReader', () => {
   })
 
   it('returns each album with its photo count from listAlbums', async () => {
-    sendJson.mockResolvedValue([{ id: 'album-1', albumName: 'Beach Holiday', assetCount: 12 }])
+    sendJson.mockResolvedValue([
+      {
+        id: 'album-1',
+        albumName: 'Beach Holiday',
+        assetCount: 12,
+        createdAt: '2026-05-01T10:00:00.000Z',
+      },
+    ])
 
     const albums = await reader.listAlbums()
 
     expect(sendJson).toHaveBeenCalledWith('GET', '/api/albums')
-    expect(albums).toEqual([{ id: 'album-1', name: 'Beach Holiday', photoCount: 12 }])
+    expect(albums).toEqual([
+      {
+        id: 'album-1',
+        name: 'Beach Holiday',
+        photoCount: 12,
+        createdAt: '2026-05-01T10:00:00.000Z',
+      },
+    ])
   })
 
   describe('readPhotos', () => {
@@ -38,6 +52,15 @@ describe('AlbumReader', () => {
 
       expect(findPhotos).toHaveBeenCalledWith({ albumIds: { any: ['album-1'] } })
       expect(photos).toEqual([earlier, later])
+    })
+
+    it("asks for the timeline's photos in no album when given no album", async () => {
+      await reader.readPhotos('no-album')
+
+      expect(findPhotos).toHaveBeenCalledWith({
+        hasAlbums: { eq: false },
+        visibility: { eq: 'timeline' },
+      })
     })
 
     it('orders photos by ID when they were taken at the same moment', async () => {
@@ -67,6 +90,11 @@ describe('AlbumReader', () => {
       sendJson.mockResolvedValue([anAlbum('open'), anAlbum('x')])
 
       expect(await reader.readOtherAlbumNames('open')).toEqual({})
+    })
+
+    it('returns none, and asks nothing, for the photos in no album', async () => {
+      expect(await reader.readOtherAlbumNames('no-album')).toEqual({})
+      expect(sendJson).not.toHaveBeenCalled()
     })
 
     it('does not search an empty album', async () => {

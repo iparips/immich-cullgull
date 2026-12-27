@@ -1,9 +1,9 @@
-import { CullAlbum, CullState } from '../../culling'
+import { CullAlbum, CullState, PhotoMarks } from '../../culling'
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { SessionContents } from './cull-session'
 
 const NOTHING_READ_YET: SessionContents = {
-  state: new CullState(new CullAlbum([], new Set(), new Set(), new Set()), [], null),
+  state: new CullState(new CullAlbum([], PhotoMarks.build(), new Set()), [], null),
   otherAlbumNames: null,
   hasUnsavedMarks: false,
   isTrashOn: false,
@@ -32,13 +32,10 @@ export class CullSessionRepository {
     this.change({ state: changeFn(this.contents.state) })
   }
 
-  replaceAlbum({ photos, pickedIds, culledIds, lookedAtIds, ...settings }: AlbumContents): void {
-    const album = new CullAlbum(
-      photos,
-      new Set(pickedIds),
-      new Set(lookedAtIds),
-      new Set(culledIds),
-    )
+  replaceAlbum({ photos, lookedAtIds, ...contents }: AlbumContents): void {
+    const { pickedIds, culledIds, archivedIds, ...settings } = contents
+    const marks = PhotoMarks.build({ pickedIds, culledIds, archivedIds })
+    const album = new CullAlbum(photos, marks, new Set(lookedAtIds))
     this.change({ ...settings, state: this.contents.state.replaceAlbum(album) })
   }
 

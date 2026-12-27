@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import type { PageApi } from '../../page-api'
-import type { AlbumSummary } from '../../wire/models/album-summary'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
+import type { ChosenAlbum } from './album-picker'
 import { AlbumGrid } from './grid/album-grid'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
 import { UndoTrashButton } from './undo-trash-button'
 
 /** Holds the open album's session, and shows one view of it. */
-export function AlbumView({ api, album }: { api: PageApi; album: AlbumSummary }) {
+export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) {
   const session = useCullSession(api, album.id)
   return (
     <main className="album">

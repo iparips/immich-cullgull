@@ -4,9 +4,11 @@ import type { ImmichRequestSender } from './immich-request-sender'
 const SEARCH_PAGE_SIZE = 1000
 
 export interface AssetFilter {
-  albumIds: { any: string[] } | { all: string[] }
+  albumIds?: { any: string[] } | { all: string[] }
   tagIds?: { any: string[] }
   isFavorite?: { eq: boolean }
+  hasAlbums?: { eq: boolean }
+  visibility?: { eq: 'timeline' | 'archive' }
 }
 
 interface FoundAsset {

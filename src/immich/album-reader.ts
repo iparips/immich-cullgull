@@ -1,9 +1,11 @@
 import { ConcurrencyLimiter } from '../concurrency'
 import type { AlbumSummary } from '../wire/models/album-summary'
+import { NO_ALBUM_ID } from '../wire/models/no-album'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
 import type { AssetSearcher } from './asset-searcher'
 import type { ImmichRequestSender } from './immich-request-sender'
+import { ScopeFilter } from './scope-filter'
 
 const ALBUM_SEARCHES_AT_ONCE = 8
 
@@ -11,6 +13,7 @@ interface FoundAlbum {
   id: string
   albumName: string
   assetCount: number
+  createdAt: string
 }
 
 export class AlbumReader {
@@ -21,22 +24,24 @@ export class AlbumReader {
 
   async listAlbums(): Promise<AlbumSummary[]> {
     const albums = await this.sender.sendJson<FoundAlbum[]>('GET', '/api/albums')
-    return albums.map(({ id, albumName, assetCount }) => ({
+    return albums.map(({ id, albumName, assetCount, createdAt }) => ({
       id,
       name: albumName,
       photoCount: assetCount,
+      createdAt,
     }))
   }
 
   /** Oldest first. */
   async readPhotos(albumId: string): Promise<Photo[]> {
-    const photos = await this.searcher.findPhotos({ albumIds: { any: [albumId] } })
+    const photos = await this.searcher.findPhotos(ScopeFilter.build(albumId))
     return photos.sort(
       (a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt) || a.id.localeCompare(b.id),
     )
   }
 
   async readOtherAlbumNames(albumId: string): Promise<OtherAlbumNames> {
+    if (albumId === NO_ALBUM_ID) return {}
     const albums = await this.listAlbums()
     const others = albums.filter(({ id, photoCount }) => id !== albumId && photoCount > 0)
     const limiter = new ConcurrencyLimiter(ALBUM_SEARCHES_AT_ONCE)

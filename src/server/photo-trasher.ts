@@ -1,4 +1,5 @@
 import type { AlbumReader, AssetTrasher } from '../immich'
+import { NO_ALBUM_ID } from '../wire/models/no-album'
 import type { TrashOutcome } from '../wire/models/trash-outcome'
 import { TrashRefusal } from './trash-refusal'
 
@@ -23,7 +24,7 @@ export class PhotoTrasher {
     canTrashFn: (photoId: string) => boolean,
   ): Promise<TrashOutcome> {
     await this.refuseWhenTrashIsOff()
-    const allowedIds = photoIds.filter(canTrashFn)
+    const allowedIds = await this.keepPhotosInNoAlbum(albumId, photoIds.filter(canTrashFn))
     const { finishedCount, failure } = await this.sendBatches(allowedIds)
     if (failure === null) return PhotoTrasher.buildOutcome(photoIds, new Set(allowedIds), null)
     const finishedIds = new Set(allowedIds.slice(0, finishedCount))
@@ -41,6 +42,14 @@ export class PhotoTrasher {
   private async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return
     throw new TrashRefusal("Nothing was trashed: Immich's trash is turned off.")
+  }
+
+  /** Leaves out a photo put in an album since the page loaded, which the page never warned of. */
+  private async keepPhotosInNoAlbum(albumId: string, photoIds: string[]): Promise<string[]> {
+    if (albumId !== NO_ALBUM_ID) return photoIds
+    const photos = await this.albumReader.readPhotos(albumId)
+    const noAlbumIds = new Set(photos.map(({ id }) => id))
+    return photoIds.filter((id) => noAlbumIds.has(id))
   }
 
   private async sendBatches(photoIds: string[], finishedCount = 0): Promise<SentBatches> {

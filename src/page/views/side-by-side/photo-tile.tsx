@@ -5,6 +5,7 @@ import { useCanvasLayers } from '../../hooks/use-canvas-layers'
 import { FavouriteStar } from '../favourite-star'
 import { MarkButtons } from '../mark-buttons'
 import { OtherAlbums } from '../other-albums'
+import { ArchiveButton } from './archive-button'
 
 type FullSizeStatus = ReturnType<FullSizeLoader['getStatus']>
 
@@ -23,6 +24,7 @@ interface PhotoTileProps {
   otherNames: string[] | null
   isPicked: boolean
   isCulled: boolean
+  isArchived: boolean
   isFocused: boolean
 }
 
@@ -44,6 +46,7 @@ export function PhotoTile(props: PhotoTileProps) {
       </div>
       <div className="caption">
         <MarkButtons isPicked={isPicked} isCulled={isCulled} />
+        <ArchiveButton isArchived={props.isArchived} />
         <FavouriteStar photo={photo} />
         <span title={photo.fileName}>{photo.fileName}</span>
         {label && (

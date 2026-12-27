@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { PageApi } from '../../page-api'
-import type { AlbumSummary } from '../../wire/models/album-summary'
+import type { PageApi } from '../../../page-api'
+import type { AlbumSummary } from '../../../wire/models/album-summary'
 
 /** Albums are null while being read, or when they cannot be. */
 export function useAlbums(api: PageApi) {

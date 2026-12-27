@@ -13,12 +13,12 @@ export class RestTrasher {
 
   /** Throws TrashRefusal, having trashed nothing, when trashing would not be safe. */
   async trash(albumId: string, { photoIds, keeperIds }: TrashRequest): Promise<TrashOutcome> {
-    const { pickedIds } = await this.markRepository.readMarks(albumId)
+    const { pickedIds, archivedIds } = await this.markRepository.readMarks(albumId)
     if (!keeperIds.some((id) => pickedIds.includes(id))) {
       throw new TrashRefusal('Nothing was trashed: none of the picks is still picked in Immich.')
     }
-    const picked = new Set(pickedIds)
-    return this.photoTrasher.trash(albumId, photoIds, (id) => !picked.has(id))
+    const kept = new Set([...pickedIds, ...archivedIds])
+    return this.photoTrasher.trash(albumId, photoIds, (id) => !kept.has(id))
   }
 
   /** Needs no keeper, since each photo was culled by name. */

@@ -1,0 +1,28 @@
+import type { FavouriteReader } from '../immich'
+import type { PhotoIdRepository } from '../photo-ids'
+
+/**
+ * Immich's favourites, which count as picked but for those the user unpicked. These are remembered
+ * on this computer, since the favourite itself never changes.
+ */
+export class FavouritePickRepository {
+  constructor(
+    private readonly favouriteReader: FavouriteReader,
+    private readonly unpickedFavourites: PhotoIdRepository,
+  ) {}
+
+  async readPickedIds(albumId: string): Promise<string[]> {
+    const [favouriteIds, unpickedIds] = await Promise.all([
+      this.favouriteReader.readFavouriteIds(albumId),
+      this.unpickedFavourites.readAll(),
+    ])
+    return favouriteIds.filter((id) => !unpickedIds.has(id))
+  }
+
+  /** Does nothing to a photo that is not a favourite. */
+  async unpick(photoId: string): Promise<void> {
+    if (await this.favouriteReader.isFavourite(photoId)) {
+      await this.unpickedFavourites.add([photoId])
+    }
+  }
+}

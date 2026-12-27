@@ -1,6 +1,7 @@
 import { vi } from 'vitest'
 import { CullAlbum } from '../culling/cull-album'
 import { CullState } from '../culling/cull-state'
+import { PhotoMarks } from '../culling/photo-marks'
 import type { PhotoGroup } from '../culling/photo-group'
 import type { CullSession } from '../page/session/cull-session'
 import type { Photo } from '../wire/models/photo'
@@ -10,6 +11,7 @@ interface StateFields {
   photos?: Photo[]
   pickedIds?: string[]
   culledIds?: string[]
+  archivedIds?: string[]
   groups?: PhotoGroup[]
   currentIndex?: number | null
 }
@@ -18,10 +20,15 @@ export function aCullState({
   photos = ['a', 'b', 'c'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
   pickedIds = [],
   culledIds = [],
+  archivedIds = [],
   groups = [],
   currentIndex = null,
 }: StateFields = {}): CullState {
-  const album = new CullAlbum(photos, new Set(pickedIds), new Set(), new Set(culledIds))
+  const album = new CullAlbum(
+    photos,
+    PhotoMarks.build({ pickedIds, culledIds, archivedIds }),
+    new Set(),
+  )
   return new CullState(album, groups, currentIndex)
 }
 

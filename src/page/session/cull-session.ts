@@ -1,5 +1,6 @@
 import type { CullState } from '../../culling'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
+import type { ToggledMark } from '../../wire/models/photo-mark'
 
 export interface SessionContents {
   state: CullState
@@ -18,7 +19,7 @@ export interface SessionContents {
 /** One open album and every change the page can make to it. */
 export interface CullSession extends SessionContents {
   /** Adds the mark, or takes it off a photo that has it. */
-  toggleMark(photoId: string, mark: 'picked' | 'culled'): Promise<void>
+  toggleMark(photoId: string, mark: ToggledMark): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
   moveOn(): Promise<void>
   /** Trashes the unpicked photos in the current group. */

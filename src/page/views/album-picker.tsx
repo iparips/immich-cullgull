@@ -1,21 +1,50 @@
 import type { PageApi } from '../../page-api'
 import type { AlbumSummary } from '../../wire/models/album-summary'
-import { useAlbums } from '../hooks/use-albums'
+import { NO_ALBUM_ID } from '../../wire/models/no-album'
+import { type AlbumOrder, AlbumSorter } from '../hooks/albums/album-sorter'
+import { useAlbumList } from '../hooks/albums/use-album-list'
+
+export type ChosenAlbum = Pick<AlbumSummary, 'id' | 'name'>
 
 interface AlbumPickerProps {
   api: PageApi
-  onChoose: (album: AlbumSummary) => void
+  onChoose: (album: ChosenAlbum) => void
 }
 
+const NO_ALBUM: ChosenAlbum = { id: NO_ALBUM_ID, name: 'Photos not in an album' }
+
 export function AlbumPicker({ api, onChoose }: AlbumPickerProps) {
-  const { albums, failure } = useAlbums(api)
+  const list = useAlbumList(api)
+  const { listed, failure } = list
   return (
     <main className="picker">
       <h1>Immich Keepers</h1>
+      <button onClick={() => onChoose(NO_ALBUM)}>{NO_ALBUM.name}</button>
+      <div className="picker-controls">
+        <input
+          type="search"
+          aria-label="Filter albums by name"
+          placeholder="Filter by name"
+          value={list.nameText}
+          onChange={(event) => list.setNameText(event.target.value)}
+        />
+        <select
+          aria-label="Sort albums"
+          value={list.order}
+          onChange={(event) => list.setOrder(event.target.value as AlbumOrder)}
+        >
+          {AlbumSorter.choices.map(({ order, label }) => (
+            <option key={order} value={order}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
       {failure && <p role="alert">The albums could not be read. {failure}</p>}
-      {!albums && !failure && <p>Reading albums</p>}
+      {!listed && !failure && <p>Reading albums</p>}
+      {listed?.length === 0 && <p>No albums to show</p>}
       <ul>
-        {albums?.map((album) => (
+        {listed?.map((album) => (
           <li key={album.id}>
             <button onClick={() => onChoose(album)}>
               <span>{album.name}</span>

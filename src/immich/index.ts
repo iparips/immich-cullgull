@@ -1,4 +1,5 @@
 export { AlbumReader } from './album-reader'
+export { ArchiveRepository } from './archive-repository'
 export { AssetSearcher } from './asset-searcher'
 export { AssetTrasher } from './asset-trasher'
 export { FavouriteReader } from './favourite-reader'

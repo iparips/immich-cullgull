@@ -37,6 +37,10 @@ export class CompareActions {
     void this.session.toggleMark(photoId, 'culled')
   }
 
+  toggleArchive(photoId: string): void {
+    void this.session.toggleMark(photoId, 'archived')
+  }
+
   /** Takes the cull off every photo here, so that they show again. */
   bringBackCulled(): void {
     const { culledIds } = this.session.state.album
@@ -72,6 +76,7 @@ export class CompareActions {
     return {
       p: () => this.togglePick(photoId),
       c: () => this.toggleCull(photoId),
+      'Shift+A': () => this.toggleArchive(photoId),
       u: () => this.takeOut(photoId),
     }
   }
