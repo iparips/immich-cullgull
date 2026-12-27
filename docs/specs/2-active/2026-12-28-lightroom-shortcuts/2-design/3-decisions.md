@@ -9,4 +9,4 @@ No decision is open.
 
 ## Assumptions
 
-- The browser draws hundreds of newly culled photos without a noticeable wait. Changing the marks is quick: 500 of 2,000 photos took about 35 ms in a test without drawing. If the manual check lags, CullSession needs a call that marks many in one change.
+- About 0.1 s for 50 photos, and 0.8 s for 500, is quick enough. Both were measured in headless Chrome with 40,000 made-up photos, from pressing X to seeing the culls. If 500 feels slow, CullSession needs a call that marks many in one change.

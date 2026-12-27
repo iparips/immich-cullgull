@@ -26,3 +26,5 @@ X culls, U takes the cull off and P picks, as in Lightroom. In the album grid, X
 - [3-decisions.md](2-design/3-decisions.md) - no open decision, and one assumption
 - [4-changed-files.md](2-design/4-changed-files.md) - the edits to existing code, and the README text
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
+- [1-review-prompt.md](3-build/1-review-prompt.md) - starts the build's review session
+- [2-handoff-to-review.md](3-build/2-handoff-to-review.md) - what the review needs to know about the build
