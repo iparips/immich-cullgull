@@ -1,15 +1,15 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Build Review Notes
 
 ## Build Review
 
-2026-12-27. The verdict was not ready, with four findings. Three are fixed and one is parked as D7, so the build is not ready until the user settles it.
+2026-12-27. The verdict was not ready, with four findings. Three were fixed and one was parked as D7. The user settled it on 2026-12-28, so all four are fixed and the build is ready.
 
-Test coverage is in [5-review-test-coverage.md](5-review-test-coverage.md). Line numbers are those of commit 2ccc840, before the fixes.
+Test coverage is in [5-review-test-coverage.md](5-review-test-coverage.md). Line numbers are those of commit 9b9eb6e, before the fixes.
 
 ### Build-1: A failed trash check after archiving lost the undo [fixed]
 
@@ -17,11 +17,11 @@ src/server/moves/photo-mover.ts:29 archives, then calls PhotoTrasher.trash, whic
 
 Fixed: PhotoMover.trashAfterArchiving reports the failure in the outcome, so the undo is offered. The refusal now reads "Immich's trash is turned off, so nothing was deleted.", since "Nothing was moved" would be untrue after archiving. A new case in photo-mover.test.ts covers it.
 
-### Build-2: An unpushed commit may give the user's library size [parked]
+### Build-2: An unpushed commit may give the user's library size [fixed]
 
-Commit 4395482 added the spec 2026-12-27f-scrolling-long-grids. Two of its files, 1-requirements.md line 12 and 2-decisions.md line 14, give an exact photo count. Line 21 of the first says Immich returned a timeline of that size, so it looks like the user's own. The build prompt forbids a library size, and the repo is public.
+Commit 255ed89 added the spec 2026-12-27f-scrolling-long-grids. Two of its files, 1-requirements.md line 12 and 2-decisions.md line 14, gave an exact photo count. Line 21 of the first says Immich returned a timeline of that size, so it looked like the user's own. The build prompt forbids a library size, and the repo is public.
 
-Parked: D7 in [7-decisions.md](../2-design/7-decisions.md). Nothing was pushed.
+Fixed: the user chose to blur the count and rewrite the unpushed commits before the push, as D7 in [7-decisions.md](../2-design/7-decisions.md) records.
 
 ### Build-3: Two session tests hid what they check [fixed]
 
@@ -41,7 +41,7 @@ Fixed: it is getFinishButton.
 | Check             | Result                                                                                                            |
 |-------------------|-------------------------------------------------------------------------------------------------------------------|
 | Spec delta        | Build-1. The rest follows the design, and the handoff's departures hold                                           |
-| Unrequested edits | Build-2. Commits 7542b49 and 4395482 also carry documents of two other specs, view addresses and long grids       |
+| Unrequested edits | Build-2. Commits 7542b49 and 255ed89 also carry documents of two other specs, view addresses and long grids       |
 | New branch tests  | Build-1 and Build-3, and small gaps listed in the coverage file                                                   |
 | Leftovers         | Pass: no TODOs, debug logging, local paths or old names                                                           |
 | Rules             | Build-3 and Build-4                                                                                               |

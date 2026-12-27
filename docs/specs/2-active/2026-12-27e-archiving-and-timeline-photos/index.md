@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Archive photos, and cull the whole timeline
@@ -13,7 +13,7 @@ Active.
 |--------------|------------|---------------------------|
 | Requirements | 2026-12-27 | 10: 9 fixed, 1 rejected   |
 | Design       | 2026-12-27 | 9: 9 fixed                |
-| Build        | 2026-12-27 | 4: 3 fixed, 1 parked (D7) |
+| Build        | 2026-12-27 | 4: 4 fixed                |
 
 A first version was built before this spec, on the branch album-culling-page. The build changed these parts of it:
 
@@ -34,7 +34,7 @@ A first version was built before this spec, on the branch album-culling-page. Th
 - [4-tasks.md](2-design/4-tasks.md) - the build order and the log lines
 - [5-readme.md](2-design/5-readme.md) - the README text
 - [6-view-addresses.md](2-design/6-view-addresses.md) - what the builder of the view addresses spec will find changed
-- [7-decisions.md](2-design/7-decisions.md) - one open decision, D7, and the assumptions
+- [7-decisions.md](2-design/7-decisions.md) - one settled decision, D7, and the assumptions
 - [8-review.md](2-design/8-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - started the build session, now spent
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

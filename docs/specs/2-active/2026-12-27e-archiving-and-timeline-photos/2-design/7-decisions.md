@@ -1,19 +1,21 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Design Decisions
 
-One decision is open, D7. D1 to D6 are in [the requirements decisions](../1-requirements/decisions/1-index.md).
+D7 is settled. D1 to D6 are in [the requirements decisions](../1-requirements/decisions/1-index.md).
 
-## D7: Should the exact photo count leave the unpushed commits before they go public? [open, blocking]
+## D7: Should the exact photo count leave the unpushed commits before they go public? [resolved 2026-12-28]
 
-Blocks pushing the branch album-culling-page and opening its pull request.
+### Decision
+
+Option 1. The user: rewrite the commits, then push. The five unpushed commits were rewritten, and the number of requests came out with the photo count, since it hinted at the same size. The commit named below is the rewritten one, which no longer holds the number.
 
 ### Problem
 
-Commit 4395482 added the spec 2026-12-27f-scrolling-long-grids. Its 1-requirements.md, line 12, and 2-decisions.md, line 14, give an exact number of photos. Line 21 of the first says Immich returned a timeline of that size, so it looks like the size of the user's own library. The commit is on this Mac alone, and the GitHub repo is public.
+Commit 255ed89 added the spec 2026-12-27f-scrolling-long-grids. Its 1-requirements.md, line 12, and 2-decisions.md, line 14, gave an exact number of photos. Line 21 of the first says Immich returned a timeline of that size, so it looked like the size of the user's own library. The commit was on this Mac alone, and the GitHub repo is public.
 
 Scenario: a stranger opens the repo on GitHub after the branch is pushed.
 
@@ -25,7 +27,7 @@ Pros
 - The exact number is never published.
 
 Cons
-- Commit 4395482 and those after it get new IDs, so review notes that name them need updating.
+- Commit 255ed89 and those after it get new IDs, so review notes that name them need updating.
 
 ### Option 2: Push As It Is
 
