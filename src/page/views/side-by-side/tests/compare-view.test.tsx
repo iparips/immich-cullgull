@@ -87,6 +87,23 @@ describe('CompareView', () => {
     })
   })
 
+  it('keeps the focus on its photo when a hidden one before it is shown again', () => {
+    const group = aGroup({ photoIds: ['a', 'b', 'c'] })
+    const state = aCullState({ photos, groups: [group], currentIndex: 0 })
+    const { api, downloadFullSize } = aPageApi()
+    downloadFullSize.mockReturnValue(new Promise(() => {}))
+    const view = (shown: PhotoGroup) => (
+      <CompareView api={api} session={aCullSession({ state })} group={shown} onClose={onClose} />
+    )
+    const { rerender } = render(view(group.hide('a')))
+    press('ArrowRight')
+
+    rerender(view(group))
+
+    const focused = document.querySelector<HTMLElement>('[aria-current="true"]')
+    expect(focused?.dataset.photoId).toBe('c')
+  })
+
   describe('picking', () => {
     it('picks the focused photo with P, and unpicks a photo from its button', () => {
       const session = renderGroup(aGroup({ photoIds: ['a', 'b'] }), ['b'])

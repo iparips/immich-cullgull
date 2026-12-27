@@ -54,7 +54,9 @@ export class ViewportGestures {
     this.lastPoint = { x: event.clientX, y: event.clientY }
   }
 
-  private drag({ clientX, clientY, pointerId }: PointerEvent): void {
+  private drag({ clientX, clientY, pointerId, buttons }: PointerEvent): void {
+    // A button let go outside the area sends no pointerup here.
+    if (buttons === 0) this.endDrag()
     if (!this.lastPoint) return
     const [x, y] = [clientX - this.lastPoint.x, clientY - this.lastPoint.y]
     const isDragging = this.area.hasPointerCapture(pointerId)

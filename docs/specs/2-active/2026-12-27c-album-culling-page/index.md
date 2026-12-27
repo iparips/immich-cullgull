@@ -13,7 +13,7 @@ Active.
 |--------------|------------|---------------------------------------|
 | Requirements | 2026-12-27 | 8: 7 fixed, 1 rejected                |
 | Design       | 2026-12-27 | 11: 11 fixed                          |
-| Build        | no         |                                       |
+| Build        | 2026-12-27 | 8: 8 fixed                            |
 
 A local web page for comparing similar photos in an Immich album, picking the keepers and trashing the rest.
 
@@ -33,3 +33,5 @@ A local web page for comparing similar photos in an Immich album, picking the ke
 - [build prompt](3-build/1-prompt.md) - starts the build session
 - [build review prompt](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, and the gate findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - which branches the tests reach, and the gaps

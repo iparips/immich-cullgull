@@ -28,15 +28,19 @@ export function usePhotoList(photoIds: readonly string[], startId: string | null
 }
 
 function useFocus(photoIds: readonly string[]) {
-  const [index, setIndex] = useState(0)
+  const [last, setLast] = useState({ id: photoIds[0], index: 0 })
+  const foundIndex = photoIds.indexOf(last.id)
   // The focused photo can be hidden or trashed, and the one that takes its place gets the focus.
-  const focusedIndex = Math.min(index, photoIds.length - 1)
+  const index = foundIndex >= 0 ? foundIndex : Math.min(last.index, photoIds.length - 1)
+  const focusAt = (newIndex: number) => {
+    if (photoIds[newIndex] !== undefined) setLast({ id: photoIds[newIndex], index: newIndex })
+  }
+  // Kept by ID, so that photos coming back into the list do not move the focus to another.
+  if (index >= 0 && (index !== last.index || foundIndex < 0)) focusAt(index)
   return {
-    focusedId: photoIds[focusedIndex] ?? null,
-    focus: (photoId: string) => setIndex(Math.max(0, photoIds.indexOf(photoId))),
-    moveBy: (step: number) => {
-      if (photoIds[focusedIndex + step] !== undefined) setIndex(focusedIndex + step)
-    },
+    focusedId: photoIds[index] ?? null,
+    focus: (photoId: string) => focusAt(Math.max(0, photoIds.indexOf(photoId))),
+    moveBy: (step: number) => focusAt(index + step),
   }
 }
 

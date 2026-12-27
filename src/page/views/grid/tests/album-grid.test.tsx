@@ -102,7 +102,7 @@ describe('AlbumGrid', () => {
       fireEvent.click(screen.getByText('Group the 2 selected (G)'))
 
       expect(getUpdatedState(session).groups).toEqual([
-        aGroup({ photoIds: ['a', 'c'], isMadeByHand: true }),
+        { photoIds: ['a', 'c'], hiddenIds: new Set(), isMadeByHand: true },
       ])
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
     })

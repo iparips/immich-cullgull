@@ -3,7 +3,7 @@ import { aGroup } from '../../testUtils/a-group'
 import { aPhoto } from '../../testUtils/a-photo'
 import { CullAlbum } from '../cull-album'
 import { CullState } from '../cull-state'
-import type { PhotoGroup } from '../photo-group'
+import { PhotoGroup } from '../photo-group'
 
 const START = Date.UTC(2026, 4, 1)
 const at = (id: string, seconds: number) =>
@@ -55,7 +55,7 @@ describe('CullState', () => {
     })
 
     it('has no groups and selects none when no photos are close together', () => {
-      expect(aState([aGroup()], 0).groupByTime(0.5)).toEqual(aState([]))
+      expect(aState([aGroup()], 0).groupByTime(0.5)).toEqual(new CullState(album, [], null))
     })
   })
 
@@ -64,8 +64,12 @@ describe('CullState', () => {
       const state = aState([aGroup({ photoIds: ['a', 'b', 'c'] })], 0).groupByHand(['x', 'c'])
 
       expect(state).toEqual(
-        aState(
-          [aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['c', 'x'], isMadeByHand: true })],
+        new CullState(
+          album,
+          [
+            new PhotoGroup(['a', 'b'], new Set(), false),
+            new PhotoGroup(['c', 'x'], new Set(), true),
+          ],
           1,
         ),
       )
@@ -128,7 +132,7 @@ describe('CullState', () => {
     const [first, second, changed] = [['a'], ['b'], ['c']].map((photoIds) => aGroup({ photoIds }))
 
     expect(aState([first, second], 1).replaceCurrentGroup(changed)).toEqual(
-      aState([first, changed], 1),
+      new CullState(album, [first, changed], 1),
     )
   })
 
@@ -140,7 +144,7 @@ describe('CullState', () => {
       const smaller = album.remove(['b'])
 
       expect(aState([first, second]).replaceAlbum(smaller)).toEqual(
-        new CullState(smaller, [aGroup({ photoIds: ['a'] }), second], null),
+        new CullState(smaller, [new PhotoGroup(['a'], new Set(), false), second], null),
       )
     })
 

@@ -77,9 +77,9 @@ export class CullState {
     return new CullState(this.album, groups, index < groups.length ? index : null)
   }
 
-  private sortByFirstPhoto(groups: PhotoGroup[]): PhotoGroup[] {
+  private sortByFirstPhoto(groups: readonly PhotoGroup[]): PhotoGroup[] {
     const positions = new Map(this.album.photos.map(({ id }, index) => [id, index]))
     const getPosition = ({ photoIds }: PhotoGroup) => positions.get(photoIds[0]) ?? 0
-    return groups.sort((a, b) => getPosition(a) - getPosition(b))
+    return groups.toSorted((a, b) => getPosition(a) - getPosition(b))
   }
 }

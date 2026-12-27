@@ -18,8 +18,9 @@ export class SessionTrasher {
     const { state } = this.sessionRepository.get()
     const group = state.getCurrentGroup()
     if (!group) return
-    const { photoIds, keeperIds } = GroupRest.buildFromGroup(group, state.album.pickedIds)
-    const outcome = await this.trash({ photoIds, keeperIds })
+    const rest = GroupRest.buildFromGroup(group, state.album.pickedIds)
+    if (!rest.canBeTrashed()) return
+    const outcome = await this.trash({ photoIds: rest.photoIds, keeperIds: rest.keeperIds })
     if (outcome?.keptIds.length === 0) await this.groupMover.moveOn()
     if (outcome) await this.showOutcome(outcome)
   }
@@ -57,10 +58,14 @@ export class SessionTrasher {
 
   /** Drops an ID that no longer exists in Immich, so that deleting again can work. */
   private async reloadAlbum(): Promise<void> {
+    // Holds off other changes, since a pick made meanwhile would be lost to the older answer.
+    this.sessionRepository.change({ isTrashing: true })
     try {
       this.sessionRepository.replaceAlbum(await this.api.readAlbum(this.albumId))
     } catch {
       this.sessionRepository.addToMessage('The album could not be read again. Reload the page.')
+    } finally {
+      this.sessionRepository.change({ isTrashing: false })
     }
   }
 }

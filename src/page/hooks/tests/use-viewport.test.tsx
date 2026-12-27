@@ -119,7 +119,7 @@ describe('useViewport', () => {
     const drag = async (from: Element, moves: [number, number][], button = 0) => {
       fireEvent.pointerDown(from, { button, clientX: 100, clientY: 100, pointerId: 1 })
       moves.forEach(([clientX, clientY]) =>
-        fireEvent.pointerMove(from, { clientX, clientY, pointerId: 1 }),
+        fireEvent.pointerMove(from, { clientX, clientY, pointerId: 1, buttons: 1 }),
       )
       await nextFrame()
     }
@@ -137,7 +137,15 @@ describe('useViewport', () => {
     it.each(['pointerUp', 'pointerCancel'] as const)('stops at %s', async (end) => {
       fireEvent.pointerDown(getImages()[0], { button: 0, clientX: 100, clientY: 100 })
       fireEvent[end](getImages()[0])
-      fireEvent.pointerMove(getImages()[0], { clientX: 200, clientY: 200 })
+      fireEvent.pointerMove(getImages()[0], { clientX: 200, clientY: 200, buttons: 1 })
+      await nextFrame()
+
+      expect(getTransforms()).toEqual([WHOLE, WHOLE])
+    })
+
+    it('stops when the button was let go outside the area', async () => {
+      fireEvent.pointerDown(getImages()[0], { button: 0, clientX: 100, clientY: 100 })
+      fireEvent.pointerMove(getImages()[0], { clientX: 200, clientY: 200, buttons: 0 })
       await nextFrame()
 
       expect(getTransforms()).toEqual([WHOLE, WHOLE])

@@ -242,6 +242,29 @@ describe('useCullSession', () => {
       expect(fake.trash).toHaveBeenCalledOnce()
     })
 
+    it('ignores a pick while the album is read again, since the answer would undo it', async () => {
+      const reloading = Promise.withResolvers<AlbumContents>()
+      fake.trash.mockResolvedValue({ movedIds: [], keptIds: ['a'], failure: 'Immich said no' })
+      await openWithPick()
+      fake.readAlbum.mockReturnValue(reloading.promise)
+
+      await settle(() => void getSession().trashSelection(['a']))
+      await settle(() => void getSession().setPicked('c', true))
+      expect(fake.setPicked).not.toHaveBeenCalled()
+
+      await settle(() => reloading.resolve(contents))
+      expect(getSession().isTrashing).toBe(false)
+    })
+
+    it('sends nothing for a group with no pick', async () => {
+      await openAlbum()
+      act(() => getSession().update((state) => state.groupByTime(10)))
+
+      await act(() => getSession().trashRestOfGroup())
+
+      expect(fake.trash).not.toHaveBeenCalled()
+    })
+
     it('sends nothing for a group when none is selected', async () => {
       await openAlbum({ pickedIds: ['b'] })
 

@@ -18,6 +18,10 @@ describe('LayerChooser', () => {
       expect(LayerChooser.choose(2001, 1440, decoded)).toBe('full')
     })
 
+    it('returns preview when the opened photo is no wider than it', () => {
+      expect(LayerChooser.choose(2000, 1440, aDecodedPhoto(770))).toBe('preview')
+    })
+
     it('returns preview when more is needed and nothing is opened yet', () => {
       expect(LayerChooser.choose(5000, 1440, null)).toBe('preview')
     })
