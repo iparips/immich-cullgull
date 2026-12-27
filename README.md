@@ -12,7 +12,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 2. [Setup](#setup)
 3. [Starting And Stopping](#starting-and-stopping)
 4. [Keyboard Shortcuts](#keyboard-shortcuts)
-5. [The Three Kinds Of Button](#the-three-kinds-of-button)
+5. [The Four Kinds Of Button](#the-four-kinds-of-button)
 6. [Picks](#picks)
 7. [Culls](#culls)
 8. [Archiving](#archiving)
@@ -81,7 +81,7 @@ Press ? in any view of an album to list its shortcuts.
 | Enter        | Open the selected photos, or else the selected group or the next one | Open its group              | -                             |
 | Space        | Select                                                               | -                           | -                             |
 | G            | Group the selected                                                   | -                           | -                             |
-| A            | Group by time                                                        | -                           | -                             |
+| A            | Auto group by time                                                   | -                           | -                             |
 | R            | Show only the unpicked, or all                                       | -                           | -                             |
 | N            | -                                                                    | -                           | Next group                    |
 | +, -, 0      | -                                                                    | Zoom in, out, reset         | Zoom in, out, reset           |
@@ -97,8 +97,9 @@ A group is a shorthand for photos to compare. With no photo selected, Enter open
 
 You can also zoom with the wheel or a pinch, and drag to move.
 
-## The Three Kinds Of Button
+## The Four Kinds Of Button
 
+- View filters, sorts and groups the photos in the grid. It changes no photo.
 - Plan marks photos as picked, culled or to be archived. Nothing leaves the album.
 - Act deletes or archives the photos you marked, and says how many.
 - Undo takes back the last delete or archive.
@@ -159,11 +160,12 @@ A message naming 403 means the API key lacks asset.update.
 
 ## Years And Order
 
-Choose a year above the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album. The timeline opens newest first, and an album oldest first.
+Choose a year beside the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album. The timeline opens newest first, and an album oldest first.
 
-- "Group by time" and "Delete the unpicked" keep to the year chosen. The second then needs a pick from that year.
+- "Auto group" and "Delete the unpicked" keep to the year chosen. The second then needs a pick from that year.
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
+- "All", "Unpicked" and "Picked" choose which photos show.
 
 ## Deleting And Restoring
 
@@ -171,7 +173,7 @@ Choose a year above the grid to see only its photos, and "Oldest first" or "Newe
 - Deleting a photo removes it from every album it is in, not only the one you are culling.
 - "Delete the unpicked" side by side takes only the photos you are comparing.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
-- "Delete the unpicked" in the album grid takes every photo that is not picked or marked to archive, those you have not looked at included. To check them first, use "Show unpicked".
+- "Delete the unpicked" in the album grid takes every photo that is not picked or marked to archive, those you have not looked at included. To check them first, choose "Unpicked".
 - The undo button, in the grid and side by side, takes back the last delete or archive. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 
@@ -183,7 +185,7 @@ If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from i
 
 ## Starting Again
 
-The page skips photos you have already looked at when it groups by time. Delete state/looked-at.txt to have every unpicked photo, and every favourite, offered again.
+The page skips photos you have already looked at when it auto groups. Delete state/looked-at.txt to have every unpicked photo, and every favourite, offered again.
 
 ## Licence
 

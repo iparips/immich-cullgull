@@ -5,6 +5,7 @@ import { usePhotoList } from '../use-photo-list'
 import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { GridPlace } from './drawing/grid-place'
 import { GridActions } from './grid-actions'
+import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'
 import { usePhotoSelection } from './use-photo-selection'
 
@@ -12,27 +13,27 @@ export interface AlbumGridPorts extends ScreenOpeners {
   session: CullSession
   /** The photo last seen outside the grid, where it starts. */
   viewedId: string | null
-  isUnpickedOnly: boolean
-  /** The only year shown, or null for every year. */
-  year: number | null
-  onToggleUnpicked: () => void
+  arrangement: GridArrangement
+  onArrange: (arrangement: GridArrangement) => void
   /** Where the grid was when the user left it, or null to start afresh. */
   returnPlace: GridPlace | null
   /** Told before the grid gives way to another view. */
   onLeave: (place: GridPlace) => void
 }
 
+export type AlbumGridState = ReturnType<typeof useAlbumGrid>
+
 /** What the album grid shows, and does with keys and clicks. */
 export function useAlbumGrid(ports: AlbumGridPorts) {
-  const { session, isUnpickedOnly, year } = ports
+  const { session, arrangement } = ports
   const [gapText, setGapText] = useState(String(DEFAULT_GAP_SECONDS))
-  const { listed, photoIds } = useListedPhotos(session.state.album, isUnpickedOnly, year)
+  const { listed, photoIds } = useListedPhotos(session.state.album, arrangement)
   const [initialId] = useState(() => findInitialId(ports, photoIds))
   const list = usePhotoList(photoIds, { initialId, startId: getSelectedGroupStart(session) })
   const selection = usePhotoSelection(photoIds)
   const screens = buildScreens(ports, photoIds, list)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
-  const actions = new GridActions(session, selection, opener, { ...ports, gapText })
+  const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))
   const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   return {
     ...{ listed, photoIds, list, gapText, setGapText, selection, opener, actions, pane },
@@ -40,6 +41,11 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
     ...buildClickHandlers(list, actions),
   }
+}
+
+function buildArranging({ arrangement, onArrange }: AlbumGridPorts, gapText: string) {
+  const onToggleUnpicked = () => onArrange(arrangement.toggleUnpicked())
+  return { gapText, year: arrangement.year, onToggleUnpicked }
 }
 
 function buildClickHandlers(
@@ -101,14 +107,14 @@ function buildSortHandler(
   }
 }
 
-function useListedPhotos(album: CullAlbum, isUnpickedOnly: boolean, year: number | null) {
+function useListedPhotos(album: CullAlbum, { filter, year }: GridArrangement) {
   return useMemo(() => {
-    const listed = album.getListedPhotos(isUnpickedOnly, null, year)
+    const listed = album.getListedPhotos(filter, null, year)
     return { listed, photoIds: listed.map(({ id }) => id) }
-  }, [album, isUnpickedOnly, year])
+  }, [album, filter, year])
 }
 
-/** The photo itself, or the next one listed when it was picked and only the unpicked show. */
+/** The photo itself, or the next one listed when the filter now hides it. */
 function findNearestListed({ photos }: CullAlbum, listedIds: string[], photoId: string): string {
   const listed = new Set(listedIds)
   const index = photos.findIndex(({ id }) => id === photoId)

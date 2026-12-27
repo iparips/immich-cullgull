@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
-import type { PhotoOrder } from '../../../culling'
-import type { CullSession } from '../../session/cull-session'
+import type { PhotoOrder } from '../../../../culling'
+import type { CullSession } from '../../../session/cull-session'
 
-export interface ListControlsProps {
+interface ListControlsProps {
   session: CullSession
   /** Null when every year shows. */
   year: number | null

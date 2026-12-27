@@ -3,6 +3,9 @@ import type { PhotoMark, ToggledMark } from '../wire/models/photo-mark'
 import type { PhotoMarks } from './photo-marks'
 import { type PhotoOrder, PhotoSorter } from './photo-sorter'
 
+/** The unpicked leave out photos marked to archive too. */
+export type MarkFilter = 'all' | 'unpicked' | 'picked'
+
 export class CullAlbum {
   constructor(
     readonly photos: readonly Photo[],
@@ -73,15 +76,16 @@ export class CullAlbum {
     return mark !== 'picked' && isFavourite ? 'picked' : 'none'
   }
 
-  /** The year's unpicked photos or all of them, with shownId among them whatever its mark. */
+  /** The year's photos that pass the filter, with shownId among them whatever its mark. */
   getListedPhotos(
-    isUnpickedOnly: boolean,
+    filter: MarkFilter,
     shownId: string | null,
     year: number | null = null,
   ): readonly Photo[] {
     const photos = this.getPhotosOf(year)
-    if (!isUnpickedOnly) return photos
-    return photos.filter(({ id }) => id === shownId || !this.isKept(id))
+    if (filter === 'all') return photos
+    const passes = (id: string) => (filter === 'picked' ? this.pickedIds.has(id) : !this.isKept(id))
+    return photos.filter(({ id }) => id === shownId || passes(id))
   }
 
   setMark(photoId: string, mark: PhotoMark): CullAlbum {

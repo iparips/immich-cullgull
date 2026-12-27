@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { albumGridProps } from '../../../../testUtils/album-grid-props'
+import { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
 import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
@@ -13,20 +15,10 @@ const select = (id: string) => fireEvent.click(screen.getByAltText(`${id}.jpg`))
 const getShownNames = () => screen.queryAllByRole('img').map((image) => image.getAttribute('alt'))
 
 describe('AlbumGrid', () => {
-  const [onCompare, onView, onToggleUnpicked] = [vi.fn(), vi.fn(), vi.fn()]
+  const [onCompare, onView, onArrange] = [vi.fn(), vi.fn(), vi.fn()]
   const session = aCullSession({ state: aCullState({ pickedIds: ['b'] }) })
   const buildGrid = (fields: Partial<ComponentProps<typeof AlbumGrid>> = {}) => (
-    <AlbumGrid
-      {...{ session, onCompare, onView, onToggleUnpicked }}
-      viewedId={null}
-      returnPlace={null}
-      onLeave={vi.fn()}
-      isUnpickedOnly={false}
-      year={null}
-      onYearChange={vi.fn()}
-      canDeleteUnpicked
-      {...fields}
-    />
+    <AlbumGrid {...albumGridProps()} {...{ session, onCompare, onView, onArrange }} {...fields} />
   )
 
   afterEach(() => {
@@ -190,16 +182,13 @@ describe('AlbumGrid', () => {
   })
 
   describe('showing the unpicked', () => {
-    it.each([
-      [false, 'Show unpicked (R)', ['a.jpg', 'b.jpg', 'c.jpg']],
-      [true, 'Show all (R)', ['a.jpg', 'c.jpg']],
-    ])('when it is %s, offers "%s" and lists %j', (isUnpickedOnly, label, names) => {
-      render(buildGrid({ isUnpickedOnly }))
+    it('lists the unpicked alone, and goes back to all with R', () => {
+      render(buildGrid({ arrangement: new GridArrangement('unpicked') }))
 
-      expect(getShownNames()).toEqual(names)
       press('r')
-      fireEvent.click(screen.getByText(label))
-      expect(onToggleUnpicked).toHaveBeenCalledTimes(2)
+
+      expect(getShownNames()).toEqual(['a.jpg', 'c.jpg'])
+      expect(onArrange.mock.calls).toEqual([[new GridArrangement('all')]])
     })
 
     it('no longer has a photo selected once it is not listed', () => {
@@ -207,14 +196,14 @@ describe('AlbumGrid', () => {
       select('a')
       select('b')
 
-      rerender(buildGrid({ isUnpickedOnly: true }))
+      rerender(buildGrid({ arrangement: new GridArrangement('unpicked') }))
       press('Enter')
 
       expect(onView.mock.calls).toEqual([[['a']]])
     })
 
     it('starts at the next unpicked photo when the one last viewed was picked', () => {
-      render(buildGrid({ isUnpickedOnly: true, viewedId: 'b' }))
+      render(buildGrid({ arrangement: new GridArrangement('unpicked'), viewedId: 'b' }))
 
       const focused = document.querySelector<HTMLElement>('[aria-current="true"]')
       expect(focused?.dataset.photoId).toBe('c')

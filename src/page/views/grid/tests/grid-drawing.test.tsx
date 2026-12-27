@@ -1,10 +1,11 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { CullState } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { albumGridProps } from '../../../../testUtils/album-grid-props'
 import { stubGridLayout } from '../../../../testUtils/fake-layout'
 import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
 import { AlbumGrid } from '../album-grid'
@@ -43,22 +44,7 @@ interface TestGridProps {
 function TestGrid({ initial, ...fields }: TestGridProps) {
   const [state, setState] = useState(initial)
   const session = aCullSession({ state, update: (changeFn) => setState(changeFn) })
-  return (
-    <AlbumGrid
-      session={session}
-      viewedId={null}
-      returnPlace={null}
-      onLeave={vi.fn()}
-      isUnpickedOnly={false}
-      year={null}
-      onYearChange={vi.fn()}
-      canDeleteUnpicked
-      onCompare={vi.fn()}
-      onView={vi.fn()}
-      onToggleUnpicked={vi.fn()}
-      {...fields}
-    />
-  )
+  return <AlbumGrid {...albumGridProps()} session={session} {...fields} />
 }
 
 describe('AlbumGrid with more photos than fit near the screen', () => {
@@ -186,13 +172,7 @@ describe('AlbumGrid while photos are being trashed', () => {
 
   it('leaves the order and the focus alone', () => {
     const session = aCullSession({ isMoving: true })
-    render(
-      <AlbumGrid
-        {...{ session, viewedId: null, isUnpickedOnly: false, year: null, canDeleteUnpicked: true }}
-        {...{ onYearChange: vi.fn(), onCompare: vi.fn(), onView: vi.fn() }}
-        {...{ onToggleUnpicked: vi.fn(), onLeave: vi.fn(), returnPlace: null }}
-      />,
-    )
+    render(<AlbumGrid {...albumGridProps()} session={session} />)
 
     chooseNewestFirst()
 

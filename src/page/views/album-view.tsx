@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../wire/models/timeline'
+import { GridArrangement } from '../hooks/grid/grid-arrangement'
 import { useBlurOnClick } from '../hooks/use-blur-on-click'
 import { useCullSession } from '../hooks/use-cull-session'
 import { useScreen } from '../hooks/use-screen'
@@ -37,8 +38,7 @@ interface AlbumScreenProps {
 function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
   const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
   useBlurOnClick()
-  const [isUnpickedOnly, setIsUnpickedOnly] = useState(false)
-  const [year, setYear] = useState<number | null>(null)
+  const [arrangement, setArrangement] = useState(new GridArrangement())
   const { album, groups } = session.state
   const viewed = album.photos.find(({ id }) => id === viewedId)
   const message = session.message && <p role="alert">{session.message}</p>
@@ -65,7 +65,7 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
           key={viewed.id}
           {...{ api, session }}
           photo={viewed}
-          listed={album.getListedPhotos(isUnpickedOnly, viewed.id, year)}
+          listed={album.getListedPhotos(arrangement.filter, viewed.id, arrangement.year)}
           onShow={(photoId) => screens.showPhotos([photoId])}
           onCompare={screens.showGroup}
           onClose={screens.showGrid}
@@ -76,16 +76,14 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
   return (
     <>
       <AlbumHeader name={name} hasAlbumsLink />
-      {message}
       <AlbumGrid
-        {...{ session, viewedId, isUnpickedOnly, year, returnPlace }}
-        onYearChange={setYear}
+        {...{ session, viewedId, arrangement, returnPlace }}
+        onArrange={setArrangement}
         // The timeline can be the whole library, so only a group's rest or the culled go.
         canDeleteUnpicked={albumId !== TIMELINE_ID}
         onLeave={screens.keepGridPlace}
         onCompare={screens.showGroup}
         onView={screens.showPhotos}
-        onToggleUnpicked={() => setIsUnpickedOnly(!isUnpickedOnly)}
       />
     </>
   )

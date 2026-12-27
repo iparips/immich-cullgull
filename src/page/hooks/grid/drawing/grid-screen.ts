@@ -11,10 +11,8 @@ export class GridScreen {
     /** Of the window, from the top of the first row. */
     readonly top: number,
     readonly height: number,
-    private readonly toolbarHeight: number,
   ) {}
 
-  /** The toolbar is the element before the list, and stays over the photos. */
   static measure(list: HTMLElement, photoCount: number): GridScreen {
     // Lists the width of every column the browser fitted, filled or not.
     const columnCount = getComputedStyle(list).gridTemplateColumns.split(' ').length
@@ -22,7 +20,6 @@ export class GridScreen {
       new GridRows(photoCount, columnCount),
       -list.getBoundingClientRect().top,
       window.innerHeight,
-      list.previousElementSibling?.getBoundingClientRect().height ?? 0,
     )
   }
 
@@ -30,9 +27,9 @@ export class GridScreen {
     return DrawnPhotos.build(this.rows, this.top, this.top + this.height)
   }
 
-  /** The first photo of the top row in sight below the toolbar. */
+  /** The first photo of the top row in sight. */
   findFirstShown(): number {
-    return this.rows.findRowStart(this.top + this.toolbarHeight + GridRows.GAP)
+    return this.rows.findRowStart(this.top + GridRows.GAP)
   }
 
   /** From the top of the window to the photo's cell. */
@@ -42,18 +39,18 @@ export class GridScreen {
 
   isWhollyShown(index: number): boolean {
     const offset = this.getOffset(index)
-    return offset >= this.toolbarHeight && offset + GridRows.CELL_HEIGHT <= this.height
+    return offset >= 0 && offset + GridRows.CELL_HEIGHT <= this.height
   }
 
   /** Whether any of the photo's cell would be in the window once scrolled that far. */
   isPartlyShownAfter(distance: number, index: number): boolean {
     const offset = this.getOffset(index) - distance
-    return offset + GridRows.CELL_HEIGHT > this.toolbarHeight && offset < this.height
+    return offset + GridRows.CELL_HEIGHT > 0 && offset < this.height
   }
 
   /** How far to scroll to bring a cell at that offset into view, moving as little as possible. */
   getScrollTo(offset: number): number {
-    const pastTop = offset - this.toolbarHeight - SPACE_ABOVE
+    const pastTop = offset - SPACE_ABOVE
     const pastBottom = offset + GridRows.CELL_HEIGHT + SPACE_BELOW - this.height
     return Math.min(pastTop, Math.max(pastBottom, 0))
   }

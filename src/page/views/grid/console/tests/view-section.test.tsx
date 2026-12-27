@@ -1,0 +1,42 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import type { CullState } from '../../../../../culling'
+import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
+import { aPhoto } from '../../../../../testUtils/a-photo'
+import { albumGridProps } from '../../../../../testUtils/album-grid-props'
+import { GridArrangement } from '../../../../hooks/grid/grid-arrangement'
+import { AlbumGrid } from '../../album-grid'
+
+describe('ViewSection', () => {
+  afterEach(cleanup)
+
+  it('shows the current filter pressed, and passes on the one clicked', () => {
+    const props = { ...albumGridProps(), arrangement: new GridArrangement('unpicked', 2024) }
+    render(<AlbumGrid {...props} session={aCullSession()} />)
+
+    fireEvent.click(screen.getByText('Picked'))
+
+    const buttons = [...screen.getByLabelText('Photos to show').children]
+    expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual([
+      'false',
+      'true',
+      'false',
+    ])
+    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('picked', 2024)]])
+  })
+
+  it('groups by the seconds typed, from "Auto group (A)"', () => {
+    const photos = ['00', '20'].map((second) =>
+      aPhoto({ id: second, takenAt: `2026-05-01T10:00:${second}.000Z` }),
+    )
+    const session = aCullSession({ state: aCullState({ photos }) })
+    render(<AlbumGrid {...albumGridProps()} session={session} />)
+
+    const field = screen.getByLabelText('Most seconds between photos of a group')
+    fireEvent.change(field, { target: { value: '30' } })
+    fireEvent.click(screen.getByText('Auto group (A)'))
+
+    const { groups } = vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
+    expect(groups.map(({ photoIds }) => photoIds)).toEqual([['00', '20']])
+  })
+})

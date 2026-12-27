@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
-import { aPhoto } from '../../../../testUtils/a-photo'
+import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
+import { aPhoto } from '../../../../../testUtils/a-photo'
 import { ListControls } from '../list-controls'
 
 describe('ListControls', () => {

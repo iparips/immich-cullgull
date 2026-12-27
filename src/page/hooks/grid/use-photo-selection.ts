@@ -1,7 +1,15 @@
 import { useMemo, useState } from 'react'
 
+export interface PhotoSelection {
+  selectedIds: ReadonlySet<string>
+  toggle(photoId: string): void
+  /** Adds every photo from the last one toggled to this one, whichever comes first. */
+  selectTo(photoId: string): void
+  clear(): void
+}
+
 /** The photos selected in the grid. One that leaves the grid is no longer selected. */
-export function usePhotoSelection(photoIds: readonly string[]) {
+export function usePhotoSelection(photoIds: readonly string[]): PhotoSelection {
   const [chosenIds, setChosenIds] = useState<ReadonlySet<string>>(new Set())
   const [lastId, setLastId] = useState<string | null>(null)
   const selectedIds = useMemo(() => keepListed(chosenIds, photoIds), [chosenIds, photoIds])
@@ -10,7 +18,6 @@ export function usePhotoSelection(photoIds: readonly string[]) {
     setChosenIds(new Set(selectedIds.has(photoId) ? others : [...others, photoId]))
     setLastId(photoId)
   }
-  /** Adds every photo from the last one toggled to this one, whichever comes first. */
   const selectTo = (photoId: string) => {
     const range = getRange(photoIds, lastId ?? photoId, photoId)
     setChosenIds(new Set([...selectedIds, ...range]))

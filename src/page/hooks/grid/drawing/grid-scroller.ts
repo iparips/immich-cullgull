@@ -79,7 +79,7 @@ export class GridScroller {
     // A scroll whose event is still to come changes the offset, but not the place on the page.
     const moved = offset + window.scrollY - this.heldOffset - this.scrollY
     if (Math.abs(moved) < 1 && screen.height === this.windowHeight) return 0
-    // At the very top, a toolbar that grows would otherwise scroll the header away.
+    // At the very top, a header that grows would otherwise be scrolled away.
     const distance = window.scrollY === 0 ? 0 : offset - this.heldOffset
     if (this.heldId !== this.focusedId) return distance
     return distance + screen.getScrollTo(offset - distance)
