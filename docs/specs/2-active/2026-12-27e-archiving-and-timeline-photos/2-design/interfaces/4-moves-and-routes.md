@@ -22,13 +22,13 @@ class BatchMover {
     readMovedIdsFn: () => Promise<string[]>,
   ): Promise<MovedPhotos> {}
   /** Throws at the first batch refused. Sends nothing for no photos. */
-  static sendAll(photoIds: string[], sendFn: (batch: string[]) => Promise<void>): Promise<void> {}
+  static sendAll(photoIds: readonly string[], sendFn: (batch: string[]) => Promise<void>): Promise<void> {}
 }
 
 // src/server/moves/photo-trasher.ts. Its constructor is unchanged
 class PhotoTrasher {
   trash(albumId: string, photoIds: string[]): Promise<MovedPhotos> {} // loses canTrashFn. Does nothing for no photos
-  restore(photoIds: string[]): Promise<void> {} // same signature
+  restore(photoIds: readonly string[]): Promise<void> {} // took string[], but UndoRequest's lists are readonly
   refuseWhenTrashIsOff(): Promise<void> {} // was private. trash still calls it too
 }
 
@@ -39,7 +39,7 @@ class PhotoArchiver {
     private readonly markRepository: MarkRepository,
   ) {}
   archive(albumId: string, photoIds: string[]): Promise<MovedPhotos> {}
-  unarchive(photoIds: string[]): Promise<void> {}
+  unarchive(photoIds: readonly string[]): Promise<void> {}
 }
 
 // src/server/moves/photo-mover.ts

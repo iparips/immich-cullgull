@@ -15,12 +15,12 @@ Active.
 | Design       | 2026-12-27 | 9: 9 fixed              |
 | Build        | no         |                         |
 
-A first version was built before this spec, on the branch album-culling-page. These parts of it are to change:
+A first version was built before this spec, on the branch album-culling-page. The build changed these parts of it:
 
-- It archives a photo as soon as Archive is pressed, which D2 replaces.
-- It shows an album's archived photos, which D3 hides.
-- It needs a pick to finish a group, which D4 changes.
-- It tags a cull "cull", which D6 renames.
+- It archived a photo as soon as Archive was pressed, which D2 replaced.
+- It showed an album's archived photos, which D3 hides.
+- It needed a pick to finish a group, which D4 changed.
+- It tagged a cull "cull", which D6 renamed.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what the user can do
 - [decisions](1-requirements/decisions/1-index.md) - six settled decisions, and the assumptions
@@ -36,5 +36,6 @@ A first version was built before this spec, on the branch album-culling-page. Th
 - [6-view-addresses.md](2-design/6-view-addresses.md) - what the builder of the view addresses spec will find changed
 - [7-decisions.md](2-design/7-decisions.md) - no open decision, and the assumptions
 - [8-review.md](2-design/8-review.md) - what the design review found and how each finding was settled
-- [1-prompt.md](3-build/1-prompt.md) - starts the build session
+- [1-prompt.md](3-build/1-prompt.md) - started the build session, now spent
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently from the design, and the gate findings it fixed

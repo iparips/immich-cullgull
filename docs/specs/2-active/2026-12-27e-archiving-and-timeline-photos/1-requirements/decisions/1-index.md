@@ -5,7 +5,7 @@ updated: 2026-12-27
 
 # Decisions: Archive photos, and cull the whole timeline
 
-Six decisions, all settled. The code does not yet follow D2, D3, D4 or D6.
+Six decisions, all settled.
 
 - [2-timeline-photos.md](2-timeline-photos.md) - D1: which photos the new button opens. D5: how photos are deleted there
 - [3-archiving.md](3-archiving.md) - D6: marks are saved as tags, and what they are called. D2: how archiving works when comparing, and in the grid
