@@ -15,7 +15,7 @@ Some controls are also hard to understand or find. The user could not tell what 
 
 The user asked for:
 
-- A console at the top right to filter by year and by picked, unpicked or all, to sort, and to group by month under year and month headings.
+- A console at the top right to filter by year and by picked, unpicked, culled or all, to sort, and to group by month under year and month headings.
 - Actions there to auto group by time, group the selected, delete the culled, unpick the selected and archive the selected.
 - Top menus when viewing photos that keep planning, carrying out and undoing apart, with only planning for a single photo.
 - A way to make a photo a favourite, or no longer one, when viewing one photo or comparing several. While comparing, the user sometimes likes a photo better than the present favourite.

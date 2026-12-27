@@ -41,6 +41,7 @@ describe('CullAlbum', () => {
       ['all', photos.map(({ id }) => id)],
       ['unpicked', ['plain', 'looked-at', 'video', 'culled']],
       ['picked', ['picked']],
+      ['culled', ['culled']],
     ] as const)('lists the photos of the filter %s', (filter, expected) => {
       expect(getIds(filter, null)).toEqual(expected)
     })

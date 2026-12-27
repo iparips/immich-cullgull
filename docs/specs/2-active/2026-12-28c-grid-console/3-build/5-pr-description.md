@@ -14,13 +14,13 @@ It was hard to tell which buttons only mark photos and which delete them. One bu
 - Controls sit in sections named View, Plan, Act and Undo: in a console beside the grid, and in a top menu over open photos.
 - "Delete the unpicked", "Delete the culled" and "Archive the marked" are separate buttons. Each does only what it says.
 - Closing a group returns to its place in the grid. "Next group" still opens the next one.
-- The grid can show a heading for each month, and can list only the picked photos.
+- The grid can show a heading for each month, and can list only the picked or only the culled photos.
 - Enter opens the selected photos, or else a group. F now makes an open photo a favourite in Immich, and picks it.
 - ? lists the shortcuts of each view.
 - The branch also carries spec documents that main does not have yet, those for weekly picks from screenshots among them.
 
 ## Test plan
 
-- `bun run verify` passes, with 769 tests.
+- `bun run verify` passes, with 770 tests.
 - Headless Chrome, with made-up photos and a stand-in server: returning to the grid, month headings in 40,000 photos, Enter after a click, and a refused favourite.
 - Still to do by hand against a real Immich: the checks in the spec's 3-acceptance-criteria.md.
