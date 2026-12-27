@@ -1,0 +1,52 @@
+---
+created: 2026-12-28
+updated: 2026-12-28
+---
+
+# Acceptance Criteria
+
+## Setup
+
+- The page running against a real Immich, with its trash turned on
+- A test album of spare photos, taken over several months, with runs taken seconds apart
+- An API key with every permission the README lists
+
+### The kinds of action are clear at a glance
+
+```gherkin
+Given someone who has not used the page, looking at the album grid
+When  they are asked which buttons only mark photos and which delete or archive them
+Then  they sort every button correctly without pressing one
+```
+
+### Month headings stay quick in a long album
+
+```gherkin
+Given the timeline of a large library, grouped by month
+When  the user drags the scrollbar far down, then moves between photos with the arrow keys
+Then  the photos and headings there show without a noticeable wait
+```
+
+### Narrowing down to the best photo
+
+```gherkin
+Given a group of eight photos side by side, with none marked
+When  the user culls three, picks one of the rest and presses "Delete the unpicked"
+Then  Immich's trash holds the other seven, and the picked photo is still in the album
+```
+
+### Closing a group returns to the same place
+
+```gherkin
+Given a group opened from far down a long album
+When  the user presses "Delete the unpicked"
+Then  the grid shows the same part of the album as before, without a visible jump
+```
+
+### Undo brings back what was deleted
+
+```gherkin
+Given a group whose unpicked photos were just deleted
+When  the user presses the undo button in the console
+Then  the photos are back in the album in Immich, with their marks
+```
