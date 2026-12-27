@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to build the feature. Start it only once no other session is working in this checkout.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-27f-scrolling-long-grids: the album grid draws only the rows near the screen, so that it stays quick with tens of thousands of photos.
+Build the spec in docs/specs/3-archive/2026-12-27f-scrolling-long-grids: the album grid draws only the rows near the screen, so that it stays quick with tens of thousands of photos.
 
 Read first: index.md, 1-requirements/1-requirements.md and 2-decisions.md, then in 2-design: 2-design.md, 5-tasks.md and 6-decisions.md. Read 3-interfaces.md, 4-changed-files.md and the unit-tests folder just before the commit that needs them.
 

@@ -75,4 +75,4 @@ In both:
 
 ### Project
 
-- [View addresses](../../2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when giving the timeline an address. That design still describes this view as "Photos not in an album"
+- [View addresses](../../../2-active/2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when giving the timeline an address. That design still describes this view as "Photos not in an album"

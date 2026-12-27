@@ -8,7 +8,7 @@ updated: 2026-12-27
 Spent: it started the session that wrote this design.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-27e-archiving-and-timeline-photos. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-27e-archiving-and-timeline-photos. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, 1-requirements/1-requirements.md, every file in 1-requirements/decisions starting with 1-index.md, 1-requirements/2-acceptance-criteria.md, then 1-requirements/3-review.md. All six decisions are settled: implement them, do not reopen them.
 
