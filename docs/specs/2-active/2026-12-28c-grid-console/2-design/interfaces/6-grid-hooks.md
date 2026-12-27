@@ -62,6 +62,16 @@ interface Arranging { // replaces Grouping
 GridActions.view, GridActions.compareGroup and GridActions.groupSelected go to the two new classes. It builds its SelectionActions and exposes it as selected. useAlbumGrid is the only place that constructs GridActions and GridOpener.
 
 ```typescript
+// src/page/hooks/group-opener.ts
+export class GroupOpener { // new
+  /** Selects the group and passes its photos on. Does nothing with no group, or while photos move. */
+  static open(session: CullSession, groupIndex: number | null, onCompare: (groupIds: readonly string[]) => void): void {}
+}
+```
+
+GridOpener.compareGroup and PhotoActions.viewGroup both call GroupOpener.open.
+
+```typescript
 // use-album-grid.ts
 export interface AlbumGridPorts extends ScreenOpeners {
   session: CullSession

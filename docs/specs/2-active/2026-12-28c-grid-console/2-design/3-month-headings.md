@@ -29,7 +29,7 @@ Heights in pixels, each followed by the 10px row gap:
 - A section is one month: a heading, then as many rows as its photos need. Its last row may be short.
 - A section's top is the sum of the sections above: 58, plus 314 for each row.
 - Without months there is one section, starting at photo 0, with no heading. Every number is then the same as today.
-- A photo's place is found in two steps: its section, by binary search, then its row within that section.
+- A photo's place is found in two steps: its section, the last one that starts at or before it, then its row within that section.
 - A heading belongs to the first row of its month. A height that falls on a heading therefore finds that row, and drawing that row draws the heading.
 
 The rows' heights now come from the cells and headings, not from grid-auto-rows, which can hold only one height. PhotoCells sets --cell-height and --heading-height from GridRows.
