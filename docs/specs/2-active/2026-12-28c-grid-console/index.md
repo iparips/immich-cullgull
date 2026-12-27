@@ -13,7 +13,7 @@ Active.
 |--------------|------------|--------------------------|
 | Requirements | 2026-12-28 | 11: 10 fixed, 1 rejected |
 | Design       | 2026-12-28 | 19: 19 fixed             |
-| Build        | no         |                          |
+| Build        | 2026-12-28 | 4: 4 fixed               |
 
 The album grid gets a console on the right and can show its photos by month. The other two views get a top menu in clear sections, and ? lists the shortcuts. A group can be cleared of its culled or its unpicked photos, and closing it returns to that group's place in the grid. With photos open, the user can also change favourites.
 
@@ -40,3 +40,6 @@ Favourites were added after the requirements review, which does not cover them. 
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, what was checked in Chrome, and the gate findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - which branches of the changed code the tests cover, and the gaps
+- [5-pr-description.md](3-build/5-pr-description.md) - the pull request's text

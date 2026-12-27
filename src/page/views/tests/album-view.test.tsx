@@ -170,6 +170,39 @@ describe('AlbumView', () => {
     expect(screen.queryByText(link)).toBeNull()
   })
 
+  it('has an undo button in the grid and side by side, but never in the header', async () => {
+    const getUndoCounts = () =>
+      ['main', 'header'].map(
+        (selector) =>
+          [...document.querySelectorAll(`${selector} button`)].filter(({ textContent }) =>
+            textContent.startsWith('Undo'),
+          ).length,
+      )
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    expect(getUndoCounts()).toEqual([1, 0])
+
+    fireEvent.doubleClick(screen.getByAltText('a.jpg'))
+    expect(getUndoCounts()).toEqual([0, 0])
+
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    fireEvent.keyDown(document.body, { key: 'a' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+    expect(getUndoCounts()).toEqual([1, 0])
+  })
+
+  it('shows the message above the photos side by side', async () => {
+    fake.setMark.mockRejectedValue(new Error('Immich said no'))
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    fireEvent.keyDown(document.body, { key: 'a' })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+
+    fireEvent.keyDown(document.body, { key: 'p' })
+
+    expect((await screen.findByRole('alert')).nextElementSibling?.className).toBe('compare')
+  })
+
   it('shows the message in the console in the grid, and above an open photo', async () => {
     fake.setMark.mockRejectedValue(new Error('Immich said no'))
     render(<AlbumView api={fake.api} album={album} />)

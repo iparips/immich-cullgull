@@ -10,6 +10,7 @@ import { GridActions } from './grid-actions'
 import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'
 import { usePhotoSelection } from './use-photo-selection'
+import { useSelectedGroupStart } from './use-selected-group-start'
 
 export interface AlbumGridPorts extends ScreenOpeners {
   session: CullSession
@@ -32,7 +33,8 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const listing = useListing(session.state.album, arrangement)
   const { photoIds } = listing
   const [initialId] = useState(() => findInitialId(ports, photoIds))
-  const list = usePhotoList(photoIds, buildListPorts(session, listing, initialId))
+  const startId = useSelectedGroupStart(session)
+  const list = usePhotoList(photoIds, { initialId, startId, ...buildRowPorts(listing) })
   const selection = usePhotoSelection(photoIds)
   const screens = buildScreens(ports, listing, list)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
@@ -47,10 +49,8 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
 }
 
 /** The next row comes from GridRows, since it may not be drawn. */
-function buildListPorts(session: CullSession, listing: GridListing, initialId: string | null) {
+function buildRowPorts(listing: GridListing) {
   return {
-    initialId,
-    startId: getSelectedGroupStart(session),
     findInNextRowFn: (list: HTMLElement, index: number, direction: -1 | 1) =>
       GridScreen.measure(list, listing).rows.findInNextRow(index, direction),
   }

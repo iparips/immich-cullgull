@@ -15,6 +15,8 @@ export class MarkSaver {
   private readonly unsavedIds: string[] = []
   /** What Immich holds for each photo in unsavedIds. */
   private readonly savedPhotos = new Map<string, SavedPhoto>()
+  /** The last failure of each photo in unsavedIds, kept while later changes to it are saved. */
+  private readonly failures = new Map<string, string>()
 
   constructor(
     private readonly api: PageApi,
@@ -41,26 +43,30 @@ export class MarkSaver {
     })
   }
 
-  /** Shows the change at once, and goes back to what Immich holds when the last one fails. */
+  /** Shows the change at once, and goes back to what Immich holds when it is not all saved. */
   private async change(
     photoId: string,
     changed: SavedPhoto,
     saveFn: () => Promise<void>,
   ): Promise<void> {
-    const { isMoving, state } = this.sessionRepository.get()
-    if (isMoving) return
-    if (!this.savedPhotos.has(photoId)) {
-      const { album } = state
-      const saved = { mark: album.getMark(photoId), isFavourite: album.isFavourite(photoId) }
-      this.savedPhotos.set(photoId, saved)
-    }
+    if (this.sessionRepository.get().isMoving) return
+    this.rememberSaved(photoId)
     this.unsavedIds.push(photoId)
     this.show(photoId, changed)
     this.reportUnsaved()
     const failure = await this.save(saveFn)
     this.unsavedIds.splice(this.unsavedIds.indexOf(photoId), 1)
-    if (!this.unsavedIds.includes(photoId)) this.finishPhoto(photoId, failure)
+    if (failure !== null) this.failures.set(photoId, failure)
+    if (!this.unsavedIds.includes(photoId)) this.finishPhoto(photoId, failure !== null)
     this.reportUnsaved()
+  }
+
+  /** Before its first change alone, since the page shows more than Immich holds after that. */
+  private rememberSaved(photoId: string): void {
+    if (this.savedPhotos.has(photoId)) return
+    const { album } = this.sessionRepository.get().state
+    const saved = { mark: album.getMark(photoId), isFavourite: album.isFavourite(photoId) }
+    this.savedPhotos.set(photoId, saved)
   }
 
   /** Null when saved, or else why not. */
@@ -83,13 +89,22 @@ export class MarkSaver {
     if (before) this.savedPhotos.set(photoId, { ...before, ...saved })
   }
 
-  private finishPhoto(photoId: string, failure: string | null): void {
+  /** An earlier failure is passed over when a later change has made up for it. */
+  private finishPhoto(photoId: string, hasLastFailed: boolean): void {
     const saved = this.savedPhotos.get(photoId)
+    const failure = this.failures.get(photoId)
     this.savedPhotos.delete(photoId)
-    if (failure === null || !saved) return
+    this.failures.delete(photoId)
+    if (!saved || failure === undefined) return
+    if (!hasLastFailed && this.isShown(photoId, saved)) return
     this.show(photoId, saved)
     const message = `The change was not saved, so it is undone. ${failure}`
     this.sessionRepository.change({ message })
+  }
+
+  private isShown(photoId: string, { mark, isFavourite }: SavedPhoto): boolean {
+    const { album } = this.sessionRepository.get().state
+    return album.getMark(photoId) === mark && album.isFavourite(photoId) === isFavourite
   }
 
   private show(photoId: string, { mark, isFavourite }: SavedPhoto): void {

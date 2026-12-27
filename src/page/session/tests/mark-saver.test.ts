@@ -119,6 +119,19 @@ describe('MarkSaver', () => {
       )
     })
 
+    it('goes back to the old favourite, and says why, though a later change to the mark is saved', async () => {
+      open({}, false)
+      fake.setFavourite.mockRejectedValue(new Error('Immich said no'))
+      const saver = new MarkSaver(fake.api, sessionRepository)
+
+      await Promise.all([saver.toggleFavourite('a'), saver.toggle('a', 'to-archive')])
+
+      expect(getShown()).toEqual({ mark: 'to-archive', isFavourite: false })
+      expect(sessionRepository.get().message).toBe(
+        'The change was not saved, so it is undone. Immich said no',
+      )
+    })
+
     it('sends changes in the order made when the pick is taken off before it is saved', async () => {
       open({}, false)
       const saver = new MarkSaver(fake.api, sessionRepository)
