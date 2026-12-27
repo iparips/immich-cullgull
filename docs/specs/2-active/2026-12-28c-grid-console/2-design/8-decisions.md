@@ -5,9 +5,13 @@ updated: 2026-12-28
 
 # Design Decisions
 
-D8 is open. The build goes by its recommendation unless the user says otherwise.
+No decision is open.
 
-## D8: Is a photo still picked once it is no longer a favourite? [open]
+## D8: Is a photo still picked once it is no longer a favourite? [resolved 2026-12-28]
+
+### Decision
+
+Option 1. The user: it stays picked, since favourites and picks are different.
 
 ### Problem
 

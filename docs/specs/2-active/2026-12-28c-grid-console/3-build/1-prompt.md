@@ -14,8 +14,6 @@ Read first: index.md, everything in 1-requirements, then in 2-design: 2-design.m
 
 Work on a new branch, grid-console, made from main. Repo conventions are in AGENTS.md.
 
-D8 in 8-decisions.md may still be open: build its recommendation, and say so in the report.
-
 Verify before trusting:
 - The working tree is clean, and the line numbers, those of 2d04855, still point at the code named.
 - The view addresses spec in 2-active is still not built. If it is, bring this design up to date before starting, as 6-tasks.md says.

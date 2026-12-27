@@ -35,7 +35,7 @@ Favourites were added after both reviews, so neither covers them.
 - [unit-tests](2-design/unit-tests/01-index.md) - the test plan
 - [6-tasks.md](2-design/6-tasks.md) - the build order, in four parts that can each ship alone
 - [7-readme-text.md](2-design/7-readme-text.md) - the README's new text
-- [8-decisions.md](2-design/8-decisions.md) - D8, open, D7, settled, and the assumptions
+- [8-decisions.md](2-design/8-decisions.md) - D7 and D8, settled, and the assumptions
 - [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

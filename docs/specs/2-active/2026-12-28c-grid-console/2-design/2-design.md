@@ -21,7 +21,7 @@ The page's controls are sorted into View, Plan, Act and Undo, and deleting is sp
 - [unit-tests](unit-tests/01-index.md) - the test plan
 - [6-tasks.md](6-tasks.md) - the build order, in four parts that can each ship alone
 - [7-readme-text.md](7-readme-text.md) - the README's new text
-- [8-decisions.md](8-decisions.md) - D8, open, D7, settled, and the assumptions
+- [8-decisions.md](8-decisions.md) - D7 and D8, settled, and the assumptions
 
 ## Behaviour Change
 
