@@ -12,6 +12,8 @@ updated: 2026-12-28
 export class CardLines { // new
   /** In pixels. The view sets it as the line height, so that both agree. */
   static readonly LINE_HEIGHT = 17
+  /** "Also in: - " and the name. */
+  static buildFirstLine(name: string): string {}
   /** The lines for two or more names, already in order. */
   static build(names: readonly string[], lineCount: number, isShortFn: (name: string) => boolean): string[] {}
 }

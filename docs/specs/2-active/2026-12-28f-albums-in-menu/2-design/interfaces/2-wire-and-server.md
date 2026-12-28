@@ -106,6 +106,15 @@ export interface ApiServices {
 }
 ```
 
-ApiServices is built in one place, buildRoutes (src/main.ts). There, buildAlbumAddServices adds the AlbumRemover, from the AlbumWriter it already makes, which it now holds in a local. The route tests get theirs from aFakeAlbumAdder (src/server/tests/fakes.ts), which gains it too. The index of src/server exports AlbumRemover, since main.ts may import it only from there.
+ApiServices is built in one place, buildRoutes (src/main.ts). It passes one AlbumWriter to buildAlbumAddServices, which adds the AlbumRemover made from it. main.ts has no line to spare for a local there. The route tests get theirs from aFakeAlbumAdder (src/server/tests/fakes.ts), which gains it too. The index of src/server exports AlbumRemover, since main.ts may import it only from there.
 
-ApiRoutes adds the routes of AlbumRemovalRoutes (new) to its list. PageServer gains CHANGE_PATH, which matches both new paths, and logs their outcomes.
+ApiRoutes adds the routes of AlbumRemovalRoutes (new) to its list.
+
+```typescript
+// src/server/answer-logger.ts
+export class AnswerLogger { // new, takes the logging of answers from PageServer
+  log(request: Request, answer: Response): Promise<void> {}
+}
+```
+
+PageServer has no room for more, so the logging of answers moves out first. AnswerLogger's CHANGE_PATH matches both new paths.

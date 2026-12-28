@@ -24,6 +24,7 @@ export type TakenOut = ReadonlyMap<string, { album: NamedAlbum; photoIds: readon
 
 export class AlbumTicks { // new
   static build(session: CullSession, openAlbum: NamedAlbum, photoIds: readonly string[], takenOut: TakenOut): AlbumTicks {}
+  private constructor(session: CullSession, openAlbum: NamedAlbum, photoIds: readonly string[], takenOut: TakenOut) {}
   readonly rows: readonly AlbumTick[]
   /** The open album, and those holding all the photos, counting the ones taken out here. */
   readonly fullIds: ReadonlySet<string>
@@ -56,10 +57,10 @@ export function useAlbumMenuList(api: PageApi, fullIds: ReadonlySet<string>) {} 
 interface TickedAlbumsProps {
   session: CullSession
   ticks: AlbumTicks
-  getAccess: (albumId: string) => AlbumAccess
+  getAccessFn: (albumId: string) => AlbumAccess
   onToggle: (row: AlbumTick) => void
 }
-/** The albums the photos are in. Unticking one takes them out. */
+/** The albums the photos are in. Unticking one takes them out, and ticking it again puts them back. */
 export function TickedAlbums(props: TickedAlbumsProps) {} // new
 ```
 
