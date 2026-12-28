@@ -5,9 +5,11 @@ updated: 2026-12-28
 
 # Taking Photos Out Of An Album
 
-## D4: Should the page's undo button put back photos taken out of an album? [open, blocking]
+## D4: Should the page's undo button put back photos taken out of an album? [resolved 2026-12-28]
 
-Blocks the design of the removal. The card's list does not depend on it.
+### Decision
+
+Option 1. The user: yes, undo puts them back.
 
 ### Problem
 
@@ -40,9 +42,11 @@ Cons
 
 Option 1: a removal from the open album hides the very photos needed to reverse it.
 
-## D5: Does unticking an album act at once, or only when confirmed? [open, blocking]
+## D5: Does unticking an album act at once, or only when confirmed? [resolved 2026-12-28]
 
-Blocks the design of the menu.
+### Decision
+
+Option 1. The user: unticking acts at once.
 
 ### Problem
 
