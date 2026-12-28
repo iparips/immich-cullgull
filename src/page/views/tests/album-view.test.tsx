@@ -255,24 +255,6 @@ describe('AlbumView', () => {
     expect(screen.queryByRole('button', { name: 'Beach Holiday' })).toBeNull()
   })
 
-  it.each([
-    ['alone', () => fireEvent.doubleClick(screen.getByAltText('a.jpg'))],
-    [
-      'side by side',
-      () => ['a', 'Enter'].forEach((key) => fireEvent.keyDown(document.body, { key })),
-    ],
-  ])("leaves the browser's menu alone when a photo is opened %s", async (_, openFn) => {
-    renderAlbum(fake, album)
-    await screen.findByAltText('a.jpg')
-    openFn()
-
-    const isLeftToBrowser = fireEvent.contextMenu(screen.getByAltText('a.jpg'))
-
-    expect(document.querySelector('.grid')).toBeNull()
-    expect(isLeftToBrowser).toBe(true)
-    expect(screen.queryByRole('dialog')).toBeNull()
-  })
-
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 

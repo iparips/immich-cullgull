@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type { Comparison } from '../../hooks/side-by-side/comparison'
@@ -14,6 +15,7 @@ interface CompareViewProps {
   session: CullSession
   comparison: Comparison
   onClose: () => void
+  onPhotoMenu?: MouseEventHandler
 }
 
 /** Needs a key per comparison, so that each opens with its own downloads, zoom and focus. */
@@ -25,7 +27,12 @@ export function CompareView(props: CompareViewProps) {
     <section className="compare">
       <CompareToolbar {...{ session, comparison, actions, pane }} focusedId={list.focusedId} />
       <ShortcutsPane {...pane} />
-      <ul className="tiles" ref={list.listRef} onClick={handleClick}>
+      <ul
+        className="tiles"
+        ref={list.listRef}
+        onClick={handleClick}
+        onContextMenu={props.onPhotoMenu}
+      >
         {shown.map((photo) => (
           <PhotoTile
             key={photo.id}

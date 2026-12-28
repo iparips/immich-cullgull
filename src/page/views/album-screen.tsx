@@ -1,15 +1,19 @@
-import type { ReactNode } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../wire/models/timeline'
 import type { AlbumNavigation } from '../hooks/address/use-page-address'
+import { useAlbumMenu } from '../hooks/grid/album-menu/use-album-menu'
 import { useBlurOnClick } from '../hooks/use-blur-on-click'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
 import { AlbumHeader } from './album-header'
 import { AlbumGrid } from './grid/album-grid'
+import { AlbumMenu } from './grid/album-menu/album-menu'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
 import { WeeklyPicksView } from './weekly-picks/weekly-picks-view'
+
+const NONE_SELECTED: ReadonlySet<string> = new Set()
 
 interface AlbumScreenProps {
   api: PageApi
@@ -19,8 +23,28 @@ interface AlbumScreenProps {
   name: string
 }
 
-/** The view of the album that its address names. */
-export function AlbumScreen({ api, session, navigation, name }: AlbumScreenProps) {
+/**
+ * The view of the album that its address names. The menu of an opened photo is held here, since
+ * taking the photo out of the album opens another view, and the menu stays to add it elsewhere.
+ */
+export function AlbumScreen(props: AlbumScreenProps) {
+  const { api, session, navigation, name } = props
+  const { target, handleContextMenu, close } = useAlbumMenu(NONE_SELECTED)
+  const openAlbum = { id: navigation.address.albumId, name }
+  return (
+    <>
+      <ShownView {...props} onPhotoMenu={handleContextMenu} />
+      {target && <AlbumMenu {...{ api, session, openAlbum, target }} onClose={close} />}
+    </>
+  )
+}
+
+interface ShownViewProps extends AlbumScreenProps {
+  /** For the photos of every view but the grid, which has a menu for those selected. */
+  onPhotoMenu: MouseEventHandler
+}
+
+function ShownView({ api, session, navigation, name, onPhotoMenu }: ShownViewProps) {
   const { view, comparison, navigator, ...screen } = useScreen(session, navigation)
   useBlurOnClick()
   const { address, notice } = navigation
@@ -33,7 +57,7 @@ export function AlbumScreen({ api, session, navigation, name }: AlbumScreenProps
       <FramedView {...framed} hasAlbumsLink={false}>
         <CompareView
           key={screen.comparisonKey}
-          {...{ api, session, comparison }}
+          {...{ api, session, comparison, onPhotoMenu }}
           onClose={() => navigator.showGrid()}
         />
       </FramedView>
@@ -45,7 +69,7 @@ export function AlbumScreen({ api, session, navigation, name }: AlbumScreenProps
       <FramedView {...framed} hasAlbumsLink>
         <PhotoView
           key={photo.id}
-          {...{ api, session, photo }}
+          {...{ api, session, photo, onPhotoMenu }}
           listed={session.state.album.getListedPhotos(arrangement.filter, photo.id)}
           onShow={(photoId) => navigator.showPhotos([photoId])}
           onCompare={(groupId) => navigator.showGroup(groupId)}
