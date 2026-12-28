@@ -28,6 +28,17 @@ describe('StaticFiles', () => {
       expect(await response?.text()).toBe('<h1>Page</h1>')
     })
 
+    it('returns index.html as a page for the address of a photo in an album', async () => {
+      const response = await files.read('/album/album-1/photo/photo-1')
+
+      expect(await response?.text()).toBe('<h1>Page</h1>')
+      expect(response?.headers.get('content-type')).toBe('text/html; charset=utf-8')
+    })
+
+    it('returns null for a path that only starts with the word', async () => {
+      expect(await files.read('/albums')).toBeNull()
+    })
+
     it('returns a built script with a JavaScript content type', async () => {
       const response = await files.read('/main.js')
 

@@ -14,13 +14,17 @@ export class StaticFiles {
     this.folder = resolve(folder)
   }
 
-  /** Null when there is no such file in the folder. */
+  /** The page for / and the address of any view, or null when there is no such file. */
   async read(path: string): Promise<Response | null> {
-    const filePath = resolve(this.folder, `.${path === '/' ? '/index.html' : path}`)
+    const filePath = resolve(this.folder, `.${StaticFiles.isPage(path) ? '/index.html' : path}`)
     if (!filePath.startsWith(this.folder + sep)) return null
     const contents = await readFile(filePath).catch(() => null)
     if (contents === null) return null
     const contentType = CONTENT_TYPES[extname(filePath)] ?? 'application/octet-stream'
     return new Response(new Uint8Array(contents), { headers: { 'content-type': contentType } })
+  }
+
+  private static isPage(path: string): boolean {
+    return path === '/' || path.startsWith('/album/')
   }
 }
