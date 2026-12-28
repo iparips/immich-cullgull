@@ -1,28 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" font-family="system-ui, sans-serif" role="img"><title>The weekly picks screen when the reading failed</title><rect width="1140" height="800" fill="#16181b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 840" width="1140" height="840" font-family="system-ui, sans-serif" role="img"><title>The weekly picks screen when the reading failed</title><rect width="1140" height="840" fill="#16181b"/>
 <text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Things To Look Up</text>
 <text x="190" y="30" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Choose another album</text>
-<rect x="16" y="46" width="169" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="100.5" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
-<rect x="193" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="245.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
-<rect x="16" y="88" width="540" height="40" rx="0" fill="#22262b" stroke="none" stroke-width="1"/>
-<rect x="16" y="88" width="3" height="40" rx="0" fill="#ffb74d" stroke="none" stroke-width="1"/>
-<text x="30" y="112" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Mistral answered 402: API budget exhausted.</text>
-<rect x="16" y="140" width="83" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="57.5" y="157" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Try again</text>
-<rect x="580" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M580 88L752 388" stroke="#454c55" stroke-width="1"/>
-<path d="M752 88L580 388" stroke="#454c55" stroke-width="1"/>
-<rect x="766" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M766 88L938 388" stroke="#454c55" stroke-width="1"/>
-<path d="M938 88L766 388" stroke="#454c55" stroke-width="1"/>
-<rect x="952" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M952 88L1124 388" stroke="#454c55" stroke-width="1"/>
-<path d="M1124 88L952 388" stroke="#454c55" stroke-width="1"/>
-<rect x="580" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M580 444L752 744" stroke="#454c55" stroke-width="1"/>
-<path d="M752 444L580 744" stroke="#454c55" stroke-width="1"/>
-<rect x="766" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M766 444L938 744" stroke="#454c55" stroke-width="1"/>
-<path d="M938 444L766 744" stroke="#454c55" stroke-width="1"/>
+<rect x="16" y="66" width="169" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="100.5" y="83" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
+<text x="197" y="83" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Shortcuts (?)</text>
+<path d="M197 86L277.6 86" stroke="#7db4ff" stroke-width="1"/>
+<path d="M293 46L293 92" stroke="#454c55" stroke-width="1"/>
+<text x="305" y="58" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Undo</text>
+<rect x="305" y="66" width="136" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="373.0" y="83" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Undo cull of 2 (Z)</text>
+<rect x="16" y="112" width="540" height="40" rx="0" fill="#22262b" stroke="none" stroke-width="1"/>
+<rect x="16" y="112" width="3" height="40" rx="0" fill="#ffb74d" stroke="none" stroke-width="1"/>
+<text x="30" y="136" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Mistral answered 402: API budget exhausted.</text>
+<rect x="16" y="164" width="83" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="57.5" y="181" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Try again</text>
+<rect x="580" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 112L752 412" stroke="#454c55" stroke-width="1"/>
+<path d="M752 112L580 412" stroke="#454c55" stroke-width="1"/>
+<rect x="766" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 112L938 412" stroke="#454c55" stroke-width="1"/>
+<path d="M938 112L766 412" stroke="#454c55" stroke-width="1"/>
+<rect x="952" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M952 112L1124 412" stroke="#454c55" stroke-width="1"/>
+<path d="M1124 112L952 412" stroke="#454c55" stroke-width="1"/>
+<rect x="580" y="468" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 468L752 768" stroke="#454c55" stroke-width="1"/>
+<path d="M752 468L580 768" stroke="#454c55" stroke-width="1"/>
+<rect x="766" y="554" width="172" height="128" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 554L938 682" stroke="#454c55" stroke-width="1"/>
+<path d="M938 554L766 682" stroke="#454c55" stroke-width="1"/>
+<rect x="952" y="468" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M952 468L1124 768" stroke="#454c55" stroke-width="1"/>
+<path d="M1124 468L952 768" stroke="#454c55" stroke-width="1"/>
 </svg>

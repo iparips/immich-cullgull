@@ -17,7 +17,6 @@ export interface AlbumContents {
 
 // src/page-api/page-api.ts
 export class PageApi {
-  trash(albumId: string, photoIds: readonly string[]): Promise<MoveOutcome> {} // new, third commit
   readWeeklyPicks(screenshots: readonly Photo[], signal: AbortSignal): Promise<WeeklyPicks> {} // new
   private postJson<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {} // gains signal
 }
@@ -26,28 +25,17 @@ export class PageApi {
 export interface SessionContents {
   hasMistralKey: boolean // new, false in NOTHING_READ_YET
 }
-export interface CullSession extends SessionContents {
-  /** Trashes these photos, but for the picked and those marked to archive. True when every one went. */
-  trashPhotos(photoIds: readonly string[]): Promise<boolean> // new, third commit
-}
-
-// src/page/session/moves/move-sender.ts
-export class MoveSender {
-  /** Null as from MoveSender.applyMarks. */
-  trash(photoIds: readonly string[]): Promise<MoveOutcome | null> {} // new, third commit
-}
-
-// src/page/session/moves/session-photo-mover.ts
-export class SessionPhotoMover {
-  trashPhotos(photoIds: readonly string[]): Promise<boolean> {} // new, third commit
-}
 ```
 
 - PageApi.readWeeklyPicks sends only the id and isEdited of each photo.
 - CullSessionRepository.replaceAlbum already passes hasMistralKey on with the other settings.
-- These build an AlbumContents or a SessionContents and gain hasMistralKey: src/testUtils/a-cull-session.ts:58, src/page/hooks/tests/use-cull-session.test.ts:23, src/page/views/tests/album-view.test.tsx:16, src/page/session/tests/mark-saver.test.ts:26, src/page/session/tests/cull-session-factory.test.ts:19 and src/page/session/moves/tests/session-photo-mover.test.ts:19.
-- src/testUtils/a-page-api.ts gains readWeeklyPicks. In the third commit it gains trash, and buildMockChanges in a-cull-session.ts gains trashPhotos, which resolves to true.
-- CullSessionFactory.buildMoveChanges passes trashPhotos on, and its MoveChanges type names it.
+- These build an AlbumContents or a SessionContents, and gain hasMistralKey beside isTrashOn:
+  - src/testUtils/a-cull-session.ts:59
+  - src/page/hooks/tests/use-cull-session.test.ts:23
+  - src/page/session/tests: cull-session-factory.test.ts:21, mark-saver.test.ts:21, and session-culler.test.ts:26 and 62
+  - src/page/session/moves/tests/session-photo-mover.test.ts:18
+  - src/page/views/tests: album-view.test.tsx:16, archiving-a-photo.test.tsx:21 and closing-a-group.test.tsx:49
+- src/testUtils/a-page-api.ts gains readWeeklyPicks.
 
 ## The Hooks
 
@@ -68,6 +56,12 @@ export function useScreen(session: CullSession): {
 // src/page/hooks/grid/use-photo-selection.ts
 export function usePhotoSelection(photoIds: readonly string[], startSelectedIds: readonly string[]): PhotoSelection {} // gains startSelectedIds
 
+// src/page/hooks/grid/grid-opener.ts
+export interface ScreenOpeners {
+  onSummarise: (photoIds: readonly string[]) => void // new, wrapped in buildScreens of use-album-grid.ts as the others are
+}
+export class GridOpener { summarise(): void {} } // new, passes on the selected IDs
+
 // src/page/hooks/grid/use-album-grid.ts
 export interface AlbumGridPorts extends ScreenOpeners {
   /** Selected when the grid opens. */
@@ -86,20 +80,25 @@ export function useWeeklyPicks(api: PageApi, screenshots: readonly Photo[]): { /
 } {}
 
 // src/page/hooks/weekly-picks/picks-markdown.ts
+export interface MarkdownLine { text: string; photoIds: readonly string[] } // new, no photos for a tag or a blank line
 export class PicksMarkdown { // new
-  static build(picks: readonly WeeklyPick[]): string {}
-  /** The tag line, then one line per pick. build joins them. */
-  static buildLines(picks: readonly WeeklyPick[]): string[] {}
+  static build(lines: readonly MarkdownLine[]): string {}
+  /** Empty with no picks and no quotes. */
+  static buildLines(weeklyPicks: WeeklyPicks): MarkdownLine[] {}
 }
 
 // src/page/hooks/weekly-picks/picks-report.ts
 export class PicksReport { static describe(weeklyPicks: WeeklyPicks, keptCount: number): string[] {} } // new
 
+// src/page/hooks/move-actions/move-action-factory.ts, third commit
+export class MoveActionFactory {
+  buildCopyAndDelete(photoIds: readonly string[], moveFn: () => void): MoveAction {} // new, "Copy and delete 9", no number at zero
+}
+
 // src/page/hooks/weekly-picks/use-copy-and-delete.ts, third commit
-export function useCopyAndDelete(session: CullSession, picks: readonly WeeklyPick[], onDeleted: () => void): { // new
-  photoIds: readonly string[] // those of the picks still in the album and not kept
+export function useCopyAndDelete(session: CullSession, lines: readonly MarkdownLine[], onDeleted: () => void): { // new
+  action: MoveAction // of the lines' screenshots still in the album and not kept
   hasCopyFailed: boolean
-  copyAndDelete: () => Promise<void>
 } {}
 ```
 

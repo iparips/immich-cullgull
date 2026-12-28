@@ -11,19 +11,23 @@ When someone mentions something interesting, the user often searches for it and 
 
 A weekly pick here is a line of text about a thing worth remembering, such as a book, a film or a product. It is not the "pick" mark this page puts on photos to keep.
 
+Some screenshots hold a quote instead: words worth keeping as they stand, which a summary would lose. Others are photos of a product, often with little text.
+
 ## In Scope
 
 ### Choosing The Screenshots
 
 - The user selects one or more screenshots in the grid, in an album or the timeline, with the selection that is there now.
-- A button in the console's Act section, "Summarise the 3 selected with Mistral", sends the selected screenshots to be read.
+- A button in the console's Commit section, "Summarise the 3 selected with Mistral", sends the selected screenshots to be read.
 - Nothing is sent to Mistral until that button is pressed, and then only the selected images.
 
 ### Reading Them
 
 - A model that understands images, called through Mistral's API, reads the text in each screenshot. Many are Google searches or sections of Guardian articles.
-- It finds the most important thing the screenshot refers to, such as a book, a film, an author, or a workshop and its facilitator.
-- It returns the name of that thing and a short summary. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
+- It finds the most important thing the screenshot refers to, such as a book, a film, an author, a product, or a workshop and its facilitator.
+- A photo of a product gives a pick. Its name is the brand and model where they can be read, or else a plain description. The model does not guess a brand from the look of the thing.
+- When the point of the screenshot is the words themselves, it is a quote. The model copies them word for word, with who said them and where when the screenshot shows it.
+- For anything else, it returns the name of that thing and a short summary. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
 - The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1214, so the page uses it unless .env names another.
 - The page shows that it is working, and the user can cancel.
 - When Mistral refuses or cannot be reached, the page says why. The selection stays, so the user can try again.
@@ -32,6 +36,7 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 
 - It shows the picks as a markdown list, ready to paste into the week's note in Obsidian.
 - The list is a line holding the tag #picks, then one bullet per pick. A bullet is the name, a colon, the short summary, then in brackets the publication or site where the screenshot shows one. A full web address takes that place where there is one.
+- Quotes come after the picks, under a line holding the tag #quotes. A bullet is the words in quotation marks, then a dash and who said them, then the source in brackets.
 - Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to delete.
 - The list cannot be edited on the page, per D2. The user edits it in Obsidian.
 - It shows the screenshots in a grid on the right of the list, so the user can check one against the other.
@@ -43,7 +48,7 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 - It copies first. If copying fails, nothing is deleted.
 - If deleting fails, the page says so, and the list stays on screen.
 - When both work, the page goes back to the grid and says how many it deleted. The undo button there brings them back, as it does for any other delete.
-- When no screenshot gives a pick, the page says so, and there is nothing to copy or delete.
+- When no screenshot gives a pick or a quote, the page says so, and there is nothing to copy or delete.
 - The user can go back to the grid without copying or deleting anything, and the same screenshots are still selected.
 - Leaving the screen or reloading the page loses the list.
 
@@ -57,15 +62,15 @@ A weekly pick here is a line of text about a thing worth remembering, such as a 
 
 ### Task
 
-- src/server/moves/photo-mover.ts - open first: PhotoMover.applyMarks (page server) deletes only the culled, or the unpicked beside a pick, so photos chosen by hand need a way of their own
-- src/page/views/sections/act-section.tsx - open when adding the button. It comes with the grid console, which is built first
+- src/server/moves/photo-mover.ts - open first: PhotoMover.applyMarks (page server) deletes any photos given but the picked and those marked to archive, when trashesUnpicked is true
+- src/page/views/sections/commit-section.tsx - open when adding the button
 - src/immich/image-reader.ts - open when fetching the images to send. ImageReader.readImage (Immich client) offers three sizes
 - src/server/server-config.ts - open when adding the Mistral key, since a missing key must not stop the page. FULL_SIZE_MEMORY_GB is the optional setting to follow
 - src/page/hooks/use-copy.ts - open when copying the list. Its copy function does not tell the caller whether it worked
 
 ### Project
 
-- [Grid console](../../2026-12-28c-grid-console/1-requirements/4-album-grid.md) - open when placing the button. It is built first, and moves the grid's controls into a panel and sorts them by kind
+- [Grid console](../../../3-archive/2026-12-28c-grid-console/1-requirements/4-album-grid.md) - open when placing the button. It moved the grid's controls into a panel and sorted them by kind
 - [View addresses](../../2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when adding the weekly picks screen, since it gives each view an address
 
 ### Architecture

@@ -23,13 +23,13 @@ photos are moving
   is disabled, and says so
 ```
 
-## AlbumGrid, GridConsole And ActSection
+## AlbumGrid, GridConsole And CommitSection
 
-Test file: grid/tests/grid-weekly-picks.test.tsx, new. It covers useAlbumGrid passing startSelectedIds on as well.
+Test file: grid/tests/grid-weekly-picks.test.tsx, new. It covers GridOpener.summarise, and useAlbumGrid passing startSelectedIds on, as well.
 
 ```text
 starts with the photos given selected
-sends the selected photos from the button in the Act section
+sends the selected photos from the button in the Commit section, and keeps the grid's place
 ```
 
 ## WeeklyPicksView
@@ -41,42 +41,43 @@ while reading
   says how many screenshots are being read, and shows them without captions
   closes from Cancel
   closes on Escape
+  undoes on z
 the reading failed
   shows why
   reads again from Try again
   closes from Back to the grid
 the reading is done
   shows the same markdown that would be copied
-  captions each screenshot with its pick, nothing found, or an unusable answer
+  captions each screenshot with its pick, its quote and who said it, nothing found, or an unusable answer
   says which are kept, and why
   names the other albums of each
   shows what PicksReport says
-no screenshot gave a pick
-  shows no list and no button to copy
+no screenshot gave a pick or a quote
+  shows no list and no Commit section
 a screenshot is pressed
-  shows it alone, and marks its pick's line
-  marks no line when it gave no pick
+  shows it alone, and marks its line
+  marks no line when it gave none
   leaves the text of the list as it was
   brings the others back from All screenshots, and focuses the one that was large
   brings them back when it is pressed again
   brings them back on Escape, and closes on the next
 ```
 
-PicksList and SentScreenshots are covered here, since only this view renders them.
+WeeklyPicksToolbar, PicksList and SentScreenshots are covered here, since only this view renders them.
 
-## CopyAndDeleteButton
+## CopyAndDeleteSection
 
-Test file: weekly-picks/tests/copy-and-delete-button.test.tsx, new
+Test file: weekly-picks/tests/copy-and-delete-section.test.tsx, new
 
 ```text
-photoIds = the picks' screenshots still in the album, without the kept
-copy fails      -> say so, delete nothing
-trash is false  -> stay
-else onDeleted
+photoIds = the lines' screenshots still in the album, without the kept
+copy fails             -> say so, delete nothing
+trashUnpicked is false -> stay
+else                   -> onDeleted
 ```
 
 ```text
-counts the screenshots of the picks, not the picks
+counts the screenshots of the list, quotes included, not its lines
 leaves out one that is picked, and one marked to archive
 copies the markdown, deletes those screenshots, then closes
 the copy fails
@@ -96,8 +97,8 @@ Test file: tests/album-view.test.tsx
 
 ```text
 goes from the grid to the weekly picks, and back with the same photos selected
-returns to the grid after copying and deleting, with the count and the undo button
-keeps the screenshots without a pick selected after the others are deleted
+returns to the grid after copying and deleting, with the count and the undo button, at the place it was left
+keeps the screenshots with nothing found selected after the others are deleted
 stays on the list, with the message, when deleting fails
 starts with nothing selected after viewing one photo, though weekly picks were open before
 ```

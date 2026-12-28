@@ -43,12 +43,12 @@ Bun closes a request that has had no answer for 255 s, and a long selection can 
 
 ## Logging
 
-All in PageServer, as today. No line holds a name, a summary or an answer.
+All in PageServer, as today. No line holds a name, a summary, a quote or an answer.
 
-| Priority | Point                     | Level | Message shape                                                                               |
-|----------|---------------------------|-------|---------------------------------------------------------------------------------------------|
-| 1        | PageServer.answerError    | ERROR | Mistral call failed: METHOD PATH, status STATUS: MESSAGE                                    |
-| 2        | PageServer.logPicks (new) | WARN  | Weekly picks read: N screenshots, N picks, N without a pick, N unusable, repeats not merged |
-| 3        | PageServer.logPicks (new) | INFO  | The same, when no answer was unusable and the repeats were merged                           |
+| Priority | Point                     | Level | Message shape                                                                                             |
+|----------|---------------------------|-------|-----------------------------------------------------------------------------------------------------------|
+| 1        | PageServer.answerError    | ERROR | Mistral call failed: METHOD PATH, status STATUS: MESSAGE                                                  |
+| 2        | PageServer.logPicks (new) | WARN  | Weekly picks read: N screenshots, N picks, N quotes, N with nothing found, N unusable, repeats not merged |
+| 3        | PageServer.logPicks (new) | INFO  | The same, when no answer was unusable and the repeats were merged                                         |
 
 "repeats not merged" is left out when they were.

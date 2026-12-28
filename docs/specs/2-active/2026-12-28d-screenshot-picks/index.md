@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. The build waits for [the grid console](../2026-12-28c-grid-console/index.md) to merge. Deleting in place of archiving, the button in the Act section and the large screenshot were added after the design review, so no review covers them.
+Active. The design matches main at 5b4e47b, with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md) merged. No review covers what came after the design review: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with the console.
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|
@@ -15,7 +15,7 @@ Active. The build waits for [the grid console](../2026-12-28c-grid-console/index
 | Design       | 2026-12-28 | 9: 9 fixed |
 | Build        | no         |            |
 
-The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. One button copies the list and moves the screenshots to Immich's trash.
+The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. A quote is copied word for word. One button copies the list and moves the screenshots to Immich's trash.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what the user can do once it is built
 - [decisions](1-requirements/decisions/1-index.md) - four settled decisions, and the assumptions

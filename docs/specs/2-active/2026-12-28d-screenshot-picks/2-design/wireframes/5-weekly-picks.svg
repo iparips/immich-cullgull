@@ -1,42 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 800" width="1140" height="800" font-family="system-ui, sans-serif" role="img"><title>The weekly picks list beside its screenshots</title><rect width="1140" height="800" fill="#16181b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 840" width="1140" height="840" font-family="system-ui, sans-serif" role="img"><title>The weekly picks list beside its screenshots</title><rect width="1140" height="840" fill="#16181b"/>
 <text x="16" y="30" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="600">Things To Look Up</text>
 <text x="190" y="30" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Choose another album</text>
-<rect x="16" y="46" width="169" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="100.5" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
-<rect x="193" y="46" width="104" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="245.0" y="63" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Shortcuts (?)</text>
-<rect x="16" y="88" width="150" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
-<text x="91.0" y="105" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Copy and delete 4</text>
-<rect x="16" y="126" width="540" height="140" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
-<text x="28" y="150" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">#picks</text>
-<text x="28" y="170" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- The Paper Lighthouse by A. Writer: A novel about a keeper who maps</text>
-<text x="28" y="190" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">the fog. (The Example Times)</text>
-<text x="28" y="210" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Letterpress Weekend with B. Teacher: A two-day printing workshop</text>
-<text x="28" y="230" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">for beginners. (https://example.org/workshops/letterpress)</text>
-<text x="28" y="250" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Quiet Harbour: A film about two sisters who run a ferry.</text>
-<text x="16" y="292" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Nothing found in 1 of 5 screenshots. These stay in the grid.</text>
-<rect x="580" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M580 88L752 388" stroke="#454c55" stroke-width="1"/>
-<path d="M752 88L580 388" stroke="#454c55" stroke-width="1"/>
-<text x="580" y="406" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">The Paper Lighthouse by A.</text>
-<text x="580" y="421" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Writer</text>
-<rect x="766" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M766 88L938 388" stroke="#454c55" stroke-width="1"/>
-<path d="M938 88L766 388" stroke="#454c55" stroke-width="1"/>
-<text x="766" y="406" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Letterpress Weekend with B.</text>
-<text x="766" y="421" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Teacher</text>
-<rect x="952" y="88" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M952 88L1124 388" stroke="#454c55" stroke-width="1"/>
-<path d="M1124 88L952 388" stroke="#454c55" stroke-width="1"/>
-<text x="952" y="406" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">The Paper Lighthouse by A.</text>
-<text x="952" y="421" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Writer</text>
-<rect x="580" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M580 444L752 744" stroke="#454c55" stroke-width="1"/>
-<path d="M752 444L580 744" stroke="#454c55" stroke-width="1"/>
-<text x="580" y="762" fill="#ffb74d" font-size="11" text-anchor="start" font-weight="400">Nothing found</text>
-<rect x="766" y="444" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
-<path d="M766 444L938 744" stroke="#454c55" stroke-width="1"/>
-<path d="M938 444L766 744" stroke="#454c55" stroke-width="1"/>
-<text x="766" y="762" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Quiet Harbour</text>
-<text x="766" y="790" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">Also in Example Album</text>
+<rect x="16" y="66" width="169" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="100.5" y="83" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Back to the grid (Esc)</text>
+<text x="197" y="83" fill="#7db4ff" font-size="12" text-anchor="start" font-weight="400">Shortcuts (?)</text>
+<path d="M197 86L277.6 86" stroke="#7db4ff" stroke-width="1"/>
+<path d="M293 46L293 92" stroke="#454c55" stroke-width="1"/>
+<text x="305" y="58" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Commit</text>
+<rect x="305" y="66" width="136" height="26" rx="6" fill="#ffb74d" stroke="#ffb74d" stroke-width="1"/>
+<text x="373.0" y="83" fill="#16181b" font-size="12" text-anchor="middle" font-weight="400">Copy and delete 5</text>
+<path d="M455 46L455 92" stroke="#454c55" stroke-width="1"/>
+<text x="467" y="58" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Undo</text>
+<rect x="467" y="66" width="136" height="26" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="535.0" y="83" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Undo cull of 2 (Z)</text>
+<rect x="16" y="112" width="540" height="220" rx="6" fill="#22262b" stroke="#454c55" stroke-width="1"/>
+<text x="28" y="136" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">#picks</text>
+<text x="28" y="156" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- The Paper Lighthouse by A. Writer: A novel about a keeper who maps</text>
+<text x="28" y="176" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">the fog. (The Example Times)</text>
+<text x="28" y="196" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Letterpress Weekend with B. Teacher: A two-day printing workshop</text>
+<text x="28" y="216" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">for beginners. (https://example.org/workshops/letterpress)</text>
+<text x="28" y="236" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- Green enamel teapot: A small teapot with a wooden handle.</text>
+<text x="28" y="256" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve"></text>
+<text x="28" y="276" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">#quotes</text>
+<text x="28" y="296" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">- &quot;Leave the lamp lit for whoever comes after you.&quot; - C. Speaker</text>
+<text x="28" y="316" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400" font-family="ui-monospace, Menlo, monospace" xml:space="preserve">(The Example Times)</text>
+<text x="16" y="358" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Nothing found in 1 of 6 screenshots. These stay in the grid.</text>
+<rect x="580" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 112L752 412" stroke="#454c55" stroke-width="1"/>
+<path d="M752 112L580 412" stroke="#454c55" stroke-width="1"/>
+<text x="580" y="430" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">The Paper Lighthouse by A.</text>
+<text x="580" y="445" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Writer</text>
+<rect x="766" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 112L938 412" stroke="#454c55" stroke-width="1"/>
+<path d="M938 112L766 412" stroke="#454c55" stroke-width="1"/>
+<text x="766" y="430" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Letterpress Weekend with B.</text>
+<text x="766" y="445" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Teacher</text>
+<rect x="952" y="112" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M952 112L1124 412" stroke="#454c55" stroke-width="1"/>
+<path d="M1124 112L952 412" stroke="#454c55" stroke-width="1"/>
+<text x="952" y="430" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">The Paper Lighthouse by A.</text>
+<text x="952" y="445" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Writer</text>
+<rect x="580" y="468" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M580 468L752 768" stroke="#454c55" stroke-width="1"/>
+<path d="M752 468L580 768" stroke="#454c55" stroke-width="1"/>
+<text x="580" y="786" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Quote by C. Speaker</text>
+<rect x="766" y="554" width="172" height="128" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M766 554L938 682" stroke="#454c55" stroke-width="1"/>
+<path d="M938 554L766 682" stroke="#454c55" stroke-width="1"/>
+<text x="766" y="786" fill="#e8eaed" font-size="11" text-anchor="start" font-weight="400">Green enamel teapot</text>
+<rect x="952" y="468" width="172" height="300" rx="4" fill="#2d3239" stroke="none" stroke-width="1"/>
+<path d="M952 468L1124 768" stroke="#454c55" stroke-width="1"/>
+<path d="M1124 468L952 768" stroke="#454c55" stroke-width="1"/>
+<text x="952" y="786" fill="#ffb74d" font-size="11" text-anchor="start" font-weight="400">Nothing found</text>
+<text x="766" y="801" fill="#a3abb5" font-size="11" text-anchor="start" font-weight="400">Also in Example Album</text>
 </svg>

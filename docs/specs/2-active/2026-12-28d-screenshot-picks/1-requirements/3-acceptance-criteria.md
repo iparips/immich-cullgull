@@ -10,6 +10,8 @@ updated: 2026-12-28
 - The page running against a real Immich, with an API key that has every permission the README lists
 - A Mistral API key in .env
 - Test screenshots in Immich: a Google search for a book, a section of a Guardian article about a film, and a page about a workshop that names its facilitator
+- A screenshot of a quote that names who said it
+- A photo of a product with its name on it, and one of a product with no name in sight
 - One blurred screenshot with no readable text
 - A screenshot of a whole computer screen, with an article in small text
 
@@ -19,6 +21,23 @@ updated: 2026-12-28
 Given the book, film and workshop screenshots selected in the grid
 When  the user sends them to be read
 Then  the list names the book, the film, and the workshop with its facilitator, each with a short summary that matches its screenshot
+```
+
+### A quote is copied word for word
+
+```gherkin
+Given the screenshot of a quote
+When  the user sends it to be read
+Then  the list has it under #quotes, with the same words as the screenshot and who said them
+```
+
+### A product is named only from what shows
+
+```gherkin
+Given the two photos of products
+When  the user sends them to be read
+Then  the first is listed by the name on it
+And   the second by a plain description, with no brand
 ```
 
 ### Small text is read

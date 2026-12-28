@@ -44,29 +44,16 @@ export class PageServer {
 - PageServer.answerError answers a MistralError with 502 and its message, as it does an ImmichError.
 - A blank MISTRAL_API_KEY counts as missing, and a blank MISTRAL_MODEL as the default.
 
-## Deleting Photos By Choice
-
-In the third commit.
-
-```typescript
-// src/server/moves/photo-mover.ts
-export class PhotoMover {
-  /** Keeps those picked or marked to archive since the page read them. */
-  trash(albumId: string, photoIds: string[]): Promise<MoveOutcome> {} // new
-}
-```
-
-- AlbumRoutes gains POST /api/albums/:id/trash, with photoIds as its body. It checks the IDs as AlbumRoutes.archive does.
-- MOVE_PATH in page-server.ts takes trash as well, so the move is logged like the others.
-
 ## Construction Sites
 
-| Changed constructor            | Site                                          | Where the new argument comes from                         |
-|--------------------------------|-----------------------------------------------|-----------------------------------------------------------|
-| ServerConfig                   | src/server/server-config.ts:17                | The two settings in the env                               |
-| ApiRoutes, through ApiServices | src/main.ts:72                                | buildWeeklyPicksReader(config.mistral, imageReader) (new) |
-| ApiRoutes, through ApiServices | src/server/routes/tests/api-routes.test.ts:47 | A WeeklyPicksReader whose read method is a mock           |
+| Changed constructor            | Site                                          | Where the new argument comes from                |
+|--------------------------------|-----------------------------------------------|--------------------------------------------------|
+| ServerConfig                   | src/server/server-config.ts:17                | The two settings in the env                      |
+| ApiRoutes, through ApiServices | src/main.ts:77                                | buildImageServices(sender, config.mistral) (new) |
+| ApiRoutes, through ApiServices | src/server/routes/tests/api-routes.test.ts:47 | A WeeklyPicksReader whose read method is a mock  |
+
+buildImageServices in main.ts returns the ImageReader and the weeklyPicksReader, and is spread into ApiServices in place of imageReader, as buildMoveServices is. It gets the reader from buildWeeklyPicksReader(settings, imageReader) (new).
 
 buildWeeklyPicksReader in main.ts returns null for null settings. Otherwise it builds one MistralRequestSender with the global fetch, and gives it to ScreenshotReader and PickMerger. src/server/index.ts exports those two, WeeklyPicksReader and WEEKLY_PICKS_PATH.
 
-main.ts builds the ImageReader once, for this and for ApiServices. Its Bun.serve handler takes Bun's server as a second argument, and calls timeout(request, 0) on it when the path is WEEKLY_PICKS_PATH.
+The Bun.serve handler in main.ts takes Bun's server as a second argument, and calls timeout(request, 0) on it when the path is WEEKLY_PICKS_PATH.

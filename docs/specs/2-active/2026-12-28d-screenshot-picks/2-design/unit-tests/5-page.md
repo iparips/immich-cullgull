@@ -5,6 +5,15 @@ updated: 2026-12-28
 
 # Tests For The Page's Request, Session And Grid
 
+## Table of Contents
+
+1. [PageApi](#pageapi)
+2. [CullSessionRepository](#cullsessionrepository)
+3. [usePhotoSelection](#usephotoselection)
+4. [AlbumGrid](#albumgrid)
+5. [useScreen](#usescreen)
+6. [MoveActionFactory](#moveactionfactory)
+
 ## PageApi
 
 ### readWeeklyPicks
@@ -19,34 +28,7 @@ POST /api/weekly-picks with screenshots: id and isEdited of each
 posts only the ID and isEdited of each screenshot, with the signal, and returns the answer
 ```
 
-### trash
-
-Test file: src/page-api/tests/page-api.test.ts
-
-```text
-posts the photo IDs to the album's trash address, and returns the outcome
-```
-
 PageApi.postJson is private. The present cases on applyMarks and archive cover it without a signal.
-
-## SessionPhotoMover
-
-### trashPhotos
-
-Test file: src/page/session/moves/tests/trash-photos.test.ts, new. It covers MoveSender.trash as well.
-
-```text
-true only when the outcome has no failure and no photo kept
-```
-
-```text
-sends the photos given, drops them from the album, and returns true
-can be undone, with those photos in lastMove
-sends nothing for no photos
-returns false when a photo was kept
-returns false when Immich failed part of the way
-returns false when the server refused
-```
 
 ## CullSessionRepository
 
@@ -76,12 +58,16 @@ starts with the photos given, without those no longer listed
 
 The present helper passes an empty list.
 
+## AlbumGrid
+
+Test file: src/page/views/grid/tests/grid-weekly-picks.test.tsx, new. It covers GridOpener.summarise and useAlbumGrid passing startSelectedIds on. The cases are in [7-views.md](7-views.md).
+
 ## useScreen
 
 Test file: src/page/hooks/tests/use-screen.test.ts, new
 
 ```text
-showWeeklyPicks  -> the album's photos with those IDs, viewedId the first
+showWeeklyPicks  -> the album's photos with those IDs, comparedIds the same
 closeWeeklyPicks -> the grid, only from the weekly picks
 any other view   -> no screenshots
 ```
@@ -91,8 +77,23 @@ showWeeklyPicks
   shows the screen with those photos, in the album's order
   keeps a photo that has left the album since
 closeWeeklyPicks
-  shows the grid, and still holds the photos
+  shows the grid at its last place, and still holds the photos
   changes nothing when another view shows
 showPhotos and showGroup
   drop the photos held
+```
+
+## MoveActionFactory
+
+### buildCopyAndDelete
+
+Test file: src/page/hooks/move-actions/tests/move-action-factory.test.ts
+
+```text
+as the other deletes, labelled "Copy and delete" and the count
+```
+
+```text
+counts and labels it as a delete, joining the present table
+leaves the number out at zero
 ```

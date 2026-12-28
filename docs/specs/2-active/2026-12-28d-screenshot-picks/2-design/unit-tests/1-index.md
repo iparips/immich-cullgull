@@ -8,12 +8,12 @@ updated: 2026-12-28
 No test calls Mistral or Immich. Screenshots in tests are made-up bytes, and the names and addresses are invented.
 
 - [2-mistral.md](2-mistral.md) - the Mistral client
-- [3-reading.md](3-reading.md) - checking an answer, reading one screenshot, and merging
+- [3-reading.md](3-reading.md) - checking an answer, and reading one screenshot
 - [4-server.md](4-server.md) - reading them all, the settings, the route and the log
 - [5-page.md](5-page.md) - the request, the session, the selection and the choice of view
 - [6-weekly-picks-hooks.md](6-weekly-picks-hooks.md) - copying, reading, the markdown and the report
 - [7-views.md](7-views.md) - the views
-- [8-deleting.md](8-deleting.md) - deleting photos by choice on the server
+- [8-merging.md](8-merging.md) - merging repeats
 
 ## Test Doubles
 

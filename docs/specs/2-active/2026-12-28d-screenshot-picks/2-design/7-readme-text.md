@@ -7,11 +7,20 @@ updated: 2026-12-28
 
 The sections not named here stay as they are.
 
+## Table of Contents
+
+1. [README: What It Does](#readme-what-it-does)
+2. [README: Setup](#readme-setup)
+3. [README: Summarising Screenshots](#readme-summarising-screenshots)
+4. [README: The Four Kinds Of Button](#readme-the-four-kinds-of-button)
+5. [.env.example](#envexample)
+6. [AGENTS.md](#agentsmd)
+
 ## README: What It Does
 
 After the bullet on copying a file name, add:
 
-> - Summarises screenshots into a markdown list for your notes, read by a model at Mistral, and deletes them. This is optional and needs a Mistral API key.
+> - Summarises screenshots into a markdown list of picks and quotes for your notes, read by a model at Mistral, and deletes them. This is optional and needs a Mistral API key.
 
 ## README: Setup
 
@@ -25,7 +34,7 @@ A new section after "Archiving", with its line in the table of contents:
 
 > ## Summarising Screenshots
 >
-> A model lists what your screenshots are about, such as a book, a film or a workshop, as weekly picks for your notes. This has nothing to do with picking photos to keep.
+> A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead, under a tag of its own. This has nothing to do with picking photos to keep.
 >
 > 1. Select the screenshots in the grid.
 > 2. Press "Summarise the 3 selected with Mistral".
@@ -34,13 +43,19 @@ A new section after "Archiving", with its line in the table of contents:
 >
 > - Only the selected images go to Mistral, and only when you press that button. Everything visible in them goes too. A photo you cropped in Immich goes cropped.
 > - Several screenshots of one thing give one line.
-> - A web address is listed only when the screenshot shows all of it. The model can still misread a name or an address, so check them.
-> - Deleting moves the screenshots in the list to Immich's trash, out of every album they are in. The undo button brings them back.
+> - A web address is listed only when the screenshot shows all of it. The model can still misread a name, a quote or an address, so check them.
+> - Deleting moves the screenshots in the list to Immich's trash, out of every album they are in. The undo button brings them back, one step at a time as for any delete.
 > - Screenshots in which nothing was found stay in the grid, still selected. So do any you picked or marked to archive.
 > - If copying fails, nothing is deleted.
 > - The list is not kept. Leaving the screen or reloading the page loses it.
 >
 > The model is DeepSeek V4.1 Flash 1214, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and start the page again.
+
+## README: The Four Kinds Of Button
+
+The line on Commit gains a sentence at its end:
+
+> - Commit deletes the photos you marked, or archives those open or selected, at once. In the grid it also sends selected screenshots to be summarised.
 
 ## .env.example
 

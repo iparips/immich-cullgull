@@ -18,7 +18,7 @@ sort the IDs by outcome, then merge the picks
 ```
 
 ```text
-puts each screenshot in one of the three lists, in the order sent
+puts each screenshot in one of the four lists, in the order sent
 returns what the merger made of the picks
 has four screenshots read at once, and starts the fifth when one is done
 a screenshot fails
@@ -97,7 +97,7 @@ screenshots were read
   logs the counts at info when all were usable and merged
   logs them as a warning when an answer was unusable
   logs a warning that repeats were not merged
-  logs no name, summary, source or address
+  logs no name, summary, quote, source or address
   logs no counts when the answer is an error
 Mistral fails
   answers 502 with the message, and logs it with the status

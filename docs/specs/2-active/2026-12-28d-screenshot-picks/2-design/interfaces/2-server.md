@@ -18,9 +18,11 @@ export interface WeeklyPick {
   address: string | null // a full web address
   photoIds: string[] // every screenshot of this thing
 }
-/** Every screenshot sent is in exactly one of the three lists. */
+export interface Quote { text: string; author: string | null; source: string | null; address: string | null; photoIds: string[] }
+/** Every screenshot sent is in exactly one of the four lists. */
 export interface WeeklyPicks {
   picks: WeeklyPick[]
+  quotes: Quote[]
   nothingFoundIds: string[]
   unusableIds: string[]
   /** False when repeats could not be checked. */
@@ -75,7 +77,7 @@ export class WebAddress {
 }
 
 // screenshot-answer.ts
-export type ScreenshotOutcome = WeeklyPick | 'nothing-found' | 'unusable'
+export type ScreenshotOutcome = { pick: WeeklyPick } | { quote: Quote } | 'nothing-found' | 'unusable'
 export class ScreenshotAnswer {
   static readonly INSTRUCTIONS: string // in 3-reading-screenshots.md
   static readonly SCHEMA: object
