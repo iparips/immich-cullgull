@@ -147,7 +147,7 @@ describe('useCullSession', () => {
       await openAlbum()
       group()
 
-      await act(() => getSession().moveOn())
+      await act(() => getSession().moveOn(getSession().state.groups[0].id))
 
       expect(fake.markLookedAt).toHaveBeenCalledWith(['a', 'b', 'c'])
       expect(getSession().state.getCurrentGroup()?.photoIds).toEqual(['x', 'y'])
@@ -158,7 +158,7 @@ describe('useCullSession', () => {
       await openAlbum()
       group()
 
-      await act(() => getSession().moveOn())
+      await act(() => getSession().moveOn(getSession().state.groups[0].id))
 
       expect(getSession().state.getCurrentGroup()?.photoIds).toEqual(['x', 'y'])
       expect(getSession().message).toBe(
@@ -166,10 +166,10 @@ describe('useCullSession', () => {
       )
     })
 
-    it('sends nothing when no group is selected', async () => {
+    it('sends nothing when the group has gone', async () => {
       await openAlbum()
 
-      await act(() => getSession().moveOn())
+      await act(() => getSession().moveOn('gone'))
 
       expect(fake.markLookedAt).not.toHaveBeenCalled()
     })

@@ -2,7 +2,7 @@ import type { CullSession } from '../../session/cull-session'
 import { GroupOpener } from '../group-opener'
 
 export interface ScreenOpeners {
-  onCompare: (groupIds: readonly string[]) => void
+  onCompare: (groupId: string) => void
   onView: (photoIds: readonly string[]) => void
   onSummarise: (photoIds: readonly string[]) => void
 }

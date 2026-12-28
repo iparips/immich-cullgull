@@ -9,28 +9,28 @@ export class GroupComparison implements Comparison {
   constructor(
     private readonly session: CullSession,
     private readonly group: PhotoGroup,
-    private readonly onOpenNext: (groupIds: readonly string[]) => void,
+    private readonly onOpenNext: (groupId: string) => void,
   ) {
     this.photoIds = group.photoIds
   }
 
   takeOut(photoId: string): void {
-    this.session.update((state) => state.replaceCurrentGroup(this.group.remove([photoId])))
+    this.session.update((state) => state.replaceGroup(this.group.remove([photoId])))
   }
 
   trashUnpicked(): void {
-    void this.session.trashGroupUnpicked()
+    void this.session.trashGroupUnpicked(this.group.id)
   }
 
   leave(): void {
-    void this.session.moveOn()
+    void this.session.moveOn(this.group.id)
   }
 
   openNext(): void {
     const { state, isMoving } = this.session
     if (isMoving) return
-    const next = state.moveOn().getCurrentGroup()
-    if (next) this.onOpenNext(next.photoIds)
-    void this.session.moveOn()
+    const next = state.moveOn(this.group.id).getCurrentGroup()
+    if (next) this.onOpenNext(next.id)
+    void this.session.moveOn(this.group.id)
   }
 }

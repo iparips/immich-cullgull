@@ -66,7 +66,7 @@ describe('AlbumGrid', () => {
       press('ArrowRight')
       press('Enter')
 
-      expect(onCompare.mock.calls).toEqual([[['a', 'b']]])
+      expect(onCompare.mock.calls).toEqual([['a-b']])
     })
 
     it('opens the group after the focused photo when no group is selected', () => {
@@ -76,7 +76,7 @@ describe('AlbumGrid', () => {
       press('ArrowRight')
       press('Enter')
 
-      expect(onCompare.mock.calls).toEqual([[['c', 'd']]])
+      expect(onCompare.mock.calls).toEqual([['c-d']])
     })
 
     it('opens the focused photo when there are no groups', () => {

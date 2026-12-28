@@ -218,7 +218,7 @@ describe('CompareView', () => {
 
       actFn()
 
-      expect(session.trashGroupUnpicked).toHaveBeenCalledOnce()
+      expect(session.trashGroupUnpicked).toHaveBeenCalledExactlyOnceWith('a-b-c-d')
     })
 
     it.each([
@@ -237,7 +237,7 @@ describe('CompareView', () => {
 
       press('D', true)
 
-      expect(session.trashGroupUnpicked).toHaveBeenCalledOnce()
+      expect(session.trashGroupUnpicked).toHaveBeenCalledExactlyOnceWith('a-b-c-d')
     })
   })
 
@@ -260,7 +260,7 @@ describe('CompareView', () => {
 
       actFn()
 
-      expect(session.moveOn).toHaveBeenCalledOnce()
+      expect(session.moveOn).toHaveBeenCalledExactlyOnceWith('a-b')
       expect(onClose).toHaveBeenCalledTimes(closeCount)
     })
   })

@@ -12,7 +12,7 @@ import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 
 export interface PhotoScreens {
   onShow: (photoId: string) => void
-  onCompare: (groupIds: readonly string[]) => void
+  onCompare: (groupId: string) => void
   onClose: () => void
   /** Given the photo to show instead, or null when none is left. */
   onArchived: (nextId: string | null) => void

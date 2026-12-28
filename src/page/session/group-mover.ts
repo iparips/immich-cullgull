@@ -7,12 +7,12 @@ export class GroupMover {
     private readonly sessionRepository: CullSessionRepository,
   ) {}
 
-  /** Marks the current group looked at and selects the next, saved or not. Shows the message given. */
-  async moveOn(message: string | null = null): Promise<void> {
+  /** Marks the group looked at and drops it, saved or not. Shows the message given. */
+  async moveOn(groupId: string, message: string | null = null): Promise<void> {
     const { state, isMoving } = this.sessionRepository.get()
-    const group = state.getCurrentGroup()
+    const group = state.findGroup(groupId)
     if (isMoving || !group) return
-    this.sessionRepository.change({ state: state.moveOn(), message })
+    this.sessionRepository.change({ state: state.moveOn(groupId), message })
     try {
       await this.api.markLookedAt(group.photoIds)
     } catch (error) {

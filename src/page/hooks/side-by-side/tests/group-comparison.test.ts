@@ -19,7 +19,7 @@ describe('GroupComparison', () => {
 
   describe('openNext', () => {
     it.each([
-      ["passes on the next group's photos, then moves on", 0, [[['c', 'd']]]],
+      ["passes on the next group's ID, then moves on", 0, [['c-d']]],
       ['passes nothing on after the last group, and moves on', 1, []],
     ])('%s', (_, currentIndex, calls) => {
       const { session, comparison } = compare(currentIndex)
@@ -27,7 +27,7 @@ describe('GroupComparison', () => {
       comparison.openNext()
 
       expect(onOpenNext.mock.calls).toEqual(calls)
-      expect(session.moveOn).toHaveBeenCalledOnce()
+      expect(session.moveOn).toHaveBeenCalledExactlyOnceWith(groups[currentIndex].id)
     })
 
     it('does nothing while photos move', () => {
@@ -45,7 +45,7 @@ describe('GroupComparison', () => {
 
     comparison.leave()
 
-    expect(session.moveOn).toHaveBeenCalledOnce()
+    expect(session.moveOn).toHaveBeenCalledExactlyOnceWith('a-b')
     expect(onOpenNext).not.toHaveBeenCalled()
   })
 })

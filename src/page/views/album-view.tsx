@@ -37,10 +37,11 @@ interface AlbumScreenProps {
 }
 
 function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
-  const { screen, viewedId, comparison, returnPlace, screenshots, ...screens } = useScreen(session)
+  const { screen, viewedId, groupId, comparison, returnPlace, screenshots, ...screens } =
+    useScreen(session)
   useBlurOnClick()
   const [arrangement, setArrangement] = useState(() => GridArrangement.start(albumId))
-  const { album, groups } = session.state
+  const { album } = session.state
   const viewed = album.photos.find(({ id }) => id === viewedId)
   const message = session.message && <p role="alert">{session.message}</p>
   if (screen === 'compare' && comparison) {
@@ -49,8 +50,7 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
         <AlbumHeader name={name} hasAlbumsLink={false} />
         {message}
         <CompareView
-          // Leaving a group always drops it, so the number left tells one group from the next.
-          key={comparison.isGroup ? groups.length : 'selection'}
+          key={groupId ?? 'selection'}
           {...{ api, session, comparison }}
           onClose={screens.showGrid}
         />

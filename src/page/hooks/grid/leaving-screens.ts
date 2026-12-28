@@ -18,13 +18,16 @@ export function buildScreens(
     if (!listRef.current) return
     onLeave(GridPlace.measure(listRef.current, listing, focusedId), [...selectedIds])
   }
-  const leaveThen = (openFn: (photoIds: readonly string[]) => void) => (ids: readonly string[]) => {
-    leave()
-    openFn(ids)
-  }
   return {
-    onCompare: leaveThen(onCompare),
-    onView: leaveThen(onView),
-    onSummarise: leaveThen(onSummarise),
+    onCompare: buildLeaving(leave, onCompare),
+    onView: buildLeaving(leave, onView),
+    onSummarise: buildLeaving(leave, onSummarise),
+  }
+}
+
+function buildLeaving<Opened>(leaveFn: () => void, openFn: (opened: Opened) => void) {
+  return (opened: Opened) => {
+    leaveFn()
+    openFn(opened)
   }
 }

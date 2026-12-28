@@ -58,10 +58,13 @@ describe('useScreen', () => {
     })
   })
 
-  it.each(['showPhotos', 'showGroup'] as const)('drops the photos held on %s', (show) => {
+  it.each([
+    ['showPhotos', (screen: ReturnType<typeof useScreen>) => screen.showPhotos(['a'])],
+    ['showGroup', (screen: ReturnType<typeof useScreen>) => screen.showGroup('group-1')],
+  ])('drops the photos held on %s', (_, showFn) => {
     const { result } = openWeeklyPicks(['b'])
 
-    act(() => result.current[show](['a']))
+    act(() => showFn(result.current))
 
     expect(result.current.screenshots).toEqual([])
   })

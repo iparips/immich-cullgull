@@ -107,8 +107,7 @@ export class GridActions {
   }
 
   private selectGroupOf(photoId: string): void {
-    this.session.update((state) =>
-      state.selectGroup(state.groups.findIndex(({ photoIds }) => photoIds.includes(photoId))),
-    )
+    const group = this.session.state.groups.find(({ photoIds }) => photoIds.includes(photoId))
+    if (group) this.session.update((state) => state.selectGroup(group.id))
   }
 }

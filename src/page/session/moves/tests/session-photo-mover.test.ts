@@ -36,8 +36,10 @@ describe('SessionPhotoMover', () => {
   const openGroups = async (fields: Partial<AlbumContents> = {}) => {
     await openAlbum(fields)
     session.update((state) => state.groupByHand(['a', 'b', 'c']).groupByHand(['x', 'y']))
-    session.update((state) => state.selectGroup(0))
+    session.update((state) => state.selectGroup(state.groups[0].id))
   }
+
+  const trashFirstGroup = () => session.trashGroupUnpicked(session.state.groups[0].id)
 
   beforeEach(() => {
     fake = aPageApi()
@@ -54,7 +56,7 @@ describe('SessionPhotoMover', () => {
       it("sends the group's unpicked photos and its keepers, then moves on, when all moved", async () => {
         fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a', 'c'] })
 
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
           trashIds: ['a', 'c'],
@@ -76,7 +78,7 @@ describe('SessionPhotoMover', () => {
         })
         fake.readAlbum.mockResolvedValue({ ...contents, photos: photos.slice(1), pickedIds: ['b'] })
 
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(fake.markLookedAt).not.toHaveBeenCalled()
         expect(session.state.getCurrentGroup()?.photoIds).toEqual(['b', 'c'])
@@ -90,7 +92,7 @@ describe('SessionPhotoMover', () => {
         fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a'], keptIds: ['c'] })
         fake.readAlbum.mockRejectedValue(new Error('gone'))
 
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])
         expect(session.message).toBe(
@@ -101,7 +103,7 @@ describe('SessionPhotoMover', () => {
       it('says why, and reloads the album, when the server refuses', async () => {
         fake.applyMarks.mockRejectedValue(new Error('Trash is off.'))
 
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(fake.readAlbum).toHaveBeenCalledTimes(2)
         expect(session.message).toBe('Trash is off.')
@@ -110,12 +112,12 @@ describe('SessionPhotoMover', () => {
 
       it('ignores every other change until the photos have moved', () => {
         fake.applyMarks.mockReturnValue(new Promise(() => {}))
-        void session.trashGroupUnpicked()
+        void trashFirstGroup()
         const { state } = session
 
-        void session.trashGroupUnpicked()
+        void trashFirstGroup()
         void session.toggleMark('a', 'picked')
-        void session.moveOn()
+        void session.moveOn(state.groups[0].id)
         session.update((current) => current.groupByHand(['b', 'x']))
 
         expect(session.isMoving).toBe(true)
@@ -136,7 +138,7 @@ describe('SessionPhotoMover', () => {
       })
 
       it('sends the cull and the unmarked, with the picks as keepers', async () => {
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
           trashIds: ['a', 'x'],
@@ -146,7 +148,7 @@ describe('SessionPhotoMover', () => {
       })
 
       it('selects the next group, and marks the whole group looked at', async () => {
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(session.state.getCurrentGroup()?.photoIds).toEqual(['y'])
         expect(fake.markLookedAt).toHaveBeenCalledWith(grouped)
@@ -155,7 +157,7 @@ describe('SessionPhotoMover', () => {
       it('has dropped the photos before the looked-at request is answered', async () => {
         fake.markLookedAt.mockReturnValue(new Promise(() => {}))
 
-        void session.trashGroupUnpicked()
+        void trashFirstGroup()
         await expect.poll(() => fake.markLookedAt.mock.calls.length).toBe(1)
 
         expect(getAlbumIds()).toEqual(['b', 'c', 'y'])
@@ -165,7 +167,7 @@ describe('SessionPhotoMover', () => {
       it('keeps the report, and adds that the group will be offered again, when that fails', async () => {
         fake.markLookedAt.mockRejectedValue(new Error('gone'))
 
-        await session.trashGroupUnpicked()
+        await trashFirstGroup()
 
         expect(session.message).toBe(
           "2 photos moved to Immich's trash. That group will be offered again, since it was not saved as looked at. gone",
@@ -177,7 +179,7 @@ describe('SessionPhotoMover', () => {
       await openGroups({ culledIds: ['a'] })
       fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a', 'b', 'c'] })
 
-      await session.trashGroupUnpicked()
+      await trashFirstGroup()
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['a', 'b', 'c'],
@@ -188,10 +190,10 @@ describe('SessionPhotoMover', () => {
       expect(session.state.getCurrentGroup()?.photoIds).toEqual(['x', 'y'])
     })
 
-    it('sends nothing when no group is selected', async () => {
+    it('sends nothing when the group has gone', async () => {
       await openAlbum({ pickedIds: ['b'] })
 
-      await session.trashGroupUnpicked()
+      await session.trashGroupUnpicked('gone')
 
       expect(fake.applyMarks).not.toHaveBeenCalled()
     })

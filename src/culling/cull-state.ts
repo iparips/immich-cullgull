@@ -27,7 +27,7 @@ export class CullState {
     const chosen = this.album.photos.filter(({ id, isVideo }) => chosenIds.has(id) && !isVideo)
     if (chosen.length < SMALLEST_GROUP) return this
     const ids = chosen.map(({ id }) => id)
-    const group = new PhotoGroup(ids, true)
+    const group = PhotoGroup.build(ids, true)
     const others = this.groups
       .map((other) => other.remove(ids))
       .filter((other) => other.photoIds.length >= SMALLEST_GROUP)
@@ -42,28 +42,26 @@ export class CullState {
     return new CullState(sorted.album, groups, current && groups.indexOf(current))
   }
 
-  selectGroup(index: number): CullState {
-    return new CullState(this.album, this.groups, index)
+  /** Changes nothing when there is no such group. */
+  selectGroup(groupId: string): CullState {
+    const index = this.groups.findIndex(({ id }) => id === groupId)
+    return index < 0 ? this : new CullState(this.album, this.groups, index)
   }
 
-  /** Marks the current group looked at, drops it and selects the next. */
-  moveOn(): CullState {
-    const group = this.getCurrentGroup()
+  /** Marks the group looked at and drops it. Changes nothing when there is no such group. */
+  moveOn(groupId: string): CullState {
+    const group = this.findGroup(groupId)
     if (!group) return this
-    const next = new CullState(this.album.markLookedAt(group.photoIds), this.groups, null)
-    return next.buildSelecting(
-      this.groups.filter((other) => other !== group),
-      this.groups.indexOf(group),
-    )
+    const album = this.album.markLookedAt(group.photoIds)
+    return new CullState(album, this.groups, this.currentIndex).dropGroup(group)
   }
 
-  /** Drops the group instead when it is empty, and selects the next. */
-  replaceCurrentGroup(group: PhotoGroup): CullState {
-    if (group.photoIds.length === 0 && this.currentIndex !== null) {
-      const others = this.groups.filter((_, index) => index !== this.currentIndex)
-      return this.buildSelecting(others, this.currentIndex)
-    }
-    const groups = this.groups.map((other, index) => (index === this.currentIndex ? group : other))
+  /** Replaces the group with the same ID, or drops that one when this is empty. */
+  replaceGroup(group: PhotoGroup): CullState {
+    const replaced = this.findGroup(group.id)
+    if (!replaced) return this
+    if (group.photoIds.length === 0) return this.dropGroup(replaced)
+    const groups = this.groups.map((other) => (other === replaced ? group : other))
     return new CullState(this.album, groups, this.currentIndex)
   }
 
@@ -86,6 +84,10 @@ export class CullState {
     return this.currentIndex === null ? null : this.groups[this.currentIndex]
   }
 
+  findGroup(groupId: string): PhotoGroup | null {
+    return this.groups.find(({ id }) => id === groupId) ?? null
+  }
+
   /** Null when the photo is in no group. */
   findGroupIndex(photoId: string): number | null {
     const index = this.groups.findIndex(({ photoIds }) => photoIds.includes(photoId))
@@ -97,6 +99,17 @@ export class CullState {
     if (this.currentIndex !== null || this.groups.length === 0) return this.currentIndex
     if (photoId === null) return 0
     return this.findGroupIndex(photoId) ?? this.findGroupStartingAfter(photoId) ?? 0
+  }
+
+  /** Selects the group after it, or none after the last, unless another one is selected. */
+  private dropGroup(group: PhotoGroup): CullState {
+    const others = this.groups.filter((other) => other !== group)
+    const current = this.getCurrentGroup()
+    const isOtherSelected = current !== null && current !== group
+    return this.buildSelecting(
+      others,
+      isOtherSelected ? others.indexOf(current) : this.groups.indexOf(group),
+    )
   }
 
   private findGroupStartingAfter(photoId: string): number | null {

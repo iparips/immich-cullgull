@@ -202,13 +202,13 @@ describe('SessionAlbumAdder', () => {
 
     it('keeps the report of the add when deleting the rest of a group closes the group', async () => {
       await openAlbum()
-      session.update((state) => state.groupByHand(['a', 'b']).selectGroup(0))
+      session.update((state) => state.groupByHand(['a', 'b']))
       fake.markLookedAt.mockResolvedValue()
       const trashing = Promise.withResolvers<MoveOutcome>()
       fake.applyMarks.mockReturnValue(trashing.promise)
 
       await addDuring(
-        () => session.trashGroupUnpicked(),
+        () => session.trashGroupUnpicked(session.state.groups[0].id),
         () => trashing.resolve(TRASHED_B),
       )
 

@@ -17,12 +17,11 @@ export class TimeGrouper {
     return startIndexes
       .map((start, index) => sorted.slice(start, startIndexes[index + 1]))
       .filter((run) => run.length > 1)
-      .map(
-        (run) =>
-          new PhotoGroup(
-            run.map(({ id }) => id),
-            false,
-          ),
+      .map((run) =>
+        PhotoGroup.build(
+          run.map(({ id }) => id),
+          false,
+        ),
       )
   }
 

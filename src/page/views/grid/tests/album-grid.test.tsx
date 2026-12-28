@@ -138,7 +138,7 @@ describe('AlbumGrid', () => {
       press('g')
 
       expect(getUpdatedState(session).groups).toEqual([
-        { photoIds: ['a', 'c'], isMadeByHand: true },
+        { photoIds: ['a', 'c'], isMadeByHand: true, id: expect.any(String) },
       ])
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
     })
@@ -273,7 +273,7 @@ describe('AlbumGrid', () => {
       fireEvent.click(screen.getByText('Compare group 1 (Enter)'))
 
       expect(getUpdatedState(session).currentIndex).toBe(0)
-      expect(onCompare.mock.calls).toEqual([[['a']]])
+      expect(onCompare.mock.calls).toEqual([['a']])
     })
 
     it('does nothing with Enter while photos are being trashed', () => {

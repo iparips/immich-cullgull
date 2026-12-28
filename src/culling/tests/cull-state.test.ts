@@ -50,7 +50,7 @@ describe('CullState', () => {
 
     it('can group an ungrouped photo again', () => {
       const grouped = aState([]).groupByTime(10)
-      const ungrouped = grouped.replaceCurrentGroup(grouped.groups[0].remove(['a']))
+      const ungrouped = grouped.replaceGroup(grouped.groups[0].remove(['a']))
 
       expect(getGroupedIds(ungrouped.groupByTime(10))[0]).toEqual(['a', 'b', 'c'])
     })
@@ -64,13 +64,12 @@ describe('CullState', () => {
     it('moves photos already in another group to the new one, and selects none', () => {
       const state = aState([aGroup({ photoIds: ['a', 'b', 'c'] })], 0).groupByHand(['x', 'c'])
 
-      expect(state).toEqual(
-        new CullState(
-          album,
-          [new PhotoGroup(['a', 'b'], false), new PhotoGroup(['c', 'x'], true)],
-          null,
-        ),
-      )
+      expect(getGroupedIds(state)).toEqual([
+        ['a', 'b'],
+        ['c', 'x'],
+      ])
+      expect(state.groups.map(({ isMadeByHand }) => isMadeByHand)).toEqual([false, true])
+      expect(state.currentIndex).toBeNull()
     })
 
     it('drops the other group when it is left with one photo', () => {
@@ -92,63 +91,63 @@ describe('CullState', () => {
     })
   })
 
-  it('selects the group given to selectGroup', () => {
-    expect(aState([aGroup(), aGroup()], 0).selectGroup(1).currentIndex).toBe(1)
+  describe('selectGroup', () => {
+    const groups = [aGroup(), aGroup({ photoIds: ['x', 'y'] })]
+
+    it('selects the group with that id', () => {
+      expect(aState(groups, 0).selectGroup('x-y').currentIndex).toBe(1)
+    })
+
+    it('changes nothing when it has gone', () => {
+      const state = aState(groups, 0)
+
+      expect(state.selectGroup('gone')).toBe(state)
+    })
   })
 
   describe('moveOn', () => {
+    const first = aGroup({ photoIds: ['a', 'b'] })
     const second = aGroup({ photoIds: ['x', 'y'] })
 
     it('marks its photos looked at, and selects the next when more groups follow', () => {
-      const first = aGroup({ photoIds: ['a', 'b'] })
-
-      const state = aState([first, second], 0).moveOn()
+      const state = aState([first, second], 0).moveOn(first.id)
 
       expect(state).toEqual(
         new CullState(new CullAlbum(photos, PhotoMarks.build(), new Set(['a', 'b'])), [second], 0),
       )
     })
 
-    it('selects none after the last group', () => {
-      expect(aState([aGroup(), second], 1).moveOn().currentIndex).toBeNull()
+    it('selects none after the last group, though an earlier one is left', () => {
+      const state = aState([first, second], 1).moveOn(second.id)
+
+      expect(state.groups).toEqual([first])
+      expect(state.currentIndex).toBeNull()
+    })
+
+    it('keeps another group selected', () => {
+      const state = aState([first, second], 1).moveOn(first.id)
+
+      expect(state.getCurrentGroup()).toBe(second)
+    })
+
+    it('selects the one after it when none is selected', () => {
+      expect(aState([first, second]).moveOn(first.id).getCurrentGroup()).toBe(second)
     })
 
     it('leaves a photo that was ungrouped not looked at', () => {
       const group = aGroup({ photoIds: ['a', 'b', 'c'] })
 
       const state = aState([group], 0)
-        .replaceCurrentGroup(group.remove(['c']))
-        .moveOn()
+        .replaceGroup(group.remove(['c']))
+        .moveOn(group.id)
 
       expect(state.album.lookedAtIds).toEqual(new Set(['a', 'b']))
     })
 
-    it('changes nothing when no group is selected', () => {
-      const state = aState([second])
+    it('changes nothing when the group has gone', () => {
+      const state = aState([second], 0)
 
-      expect(state.moveOn()).toBe(state)
-    })
-  })
-
-  it('changes only the current group on replaceCurrentGroup', () => {
-    const [first, second, changed] = [['a'], ['b'], ['c']].map((photoIds) => aGroup({ photoIds }))
-
-    expect(aState([first, second], 1).replaceCurrentGroup(changed)).toEqual(
-      new CullState(album, [first, changed], 1),
-    )
-  })
-
-  describe('replaceCurrentGroup with an empty group', () => {
-    const [first, second] = [['a'], ['b']].map((photoIds) => aGroup({ photoIds }))
-    const empty = aGroup({ photoIds: [] })
-
-    it.each([
-      ['selects the next', 0, [second], 0],
-      ['selects none after the last', 1, [first], null],
-    ])('drops it and %s', (_, currentIndex, groups, expectedIndex) => {
-      expect(aState([first, second], currentIndex).replaceCurrentGroup(empty)).toEqual(
-        new CullState(album, groups, expectedIndex),
-      )
+      expect(state.moveOn('gone')).toBe(state)
     })
   })
 
@@ -160,7 +159,7 @@ describe('CullState', () => {
       const smaller = album.remove(['b'])
 
       expect(aState([first, second]).replaceAlbum(smaller)).toEqual(
-        new CullState(smaller, [new PhotoGroup(['a'], false), second], null),
+        new CullState(smaller, [new PhotoGroup(['a'], false, first.id), second], null),
       )
     })
 
@@ -220,7 +219,7 @@ describe('CullState', () => {
     const dated = ['a', 'b', 'c', 'd'].map((id, day) =>
       aPhoto({ id, takenAt: `2026-05-0${day + 1}T10:00:00.000Z` }),
     )
-    const groups = [new PhotoGroup(['a', 'b'], true), new PhotoGroup(['c', 'd'], true)]
+    const groups = [aGroup({ photoIds: ['a', 'b'] }), aGroup({ photoIds: ['c', 'd'] })]
     const datedAlbum = new CullAlbum(dated, PhotoMarks.build(), new Set())
 
     it('puts the groups in the new order, with the same one selected', () => {

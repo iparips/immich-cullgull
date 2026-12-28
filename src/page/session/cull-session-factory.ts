@@ -52,7 +52,7 @@ export class CullSessionFactory {
     const albumRemover = new SessionAlbumRemover(api, albumId, sessionRepository, reloader)
     return {
       ...CullSessionFactory.buildMarkChanges(api, albumId, sessionRepository, albumRemover),
-      moveOn: () => groupMover.moveOn(),
+      moveOn: (groupId) => groupMover.moveOn(groupId),
       ...CullSessionFactory.buildMoveChanges(api, albumId, sessionRepository, groupMover),
       update: (changeFn) => {
         if (!sessionRepository.get().isMoving) sessionRepository.changeState(changeFn)
@@ -104,7 +104,7 @@ export class CullSessionFactory {
     const sender = new MoveSender(api, albumId, sessionRepository, reloader)
     const photoMover = new SessionPhotoMover(sender, sessionRepository, groupMover, reloader)
     return {
-      trashGroupUnpicked: () => photoMover.trashGroupUnpicked(),
+      trashGroupUnpicked: (groupId) => photoMover.trashGroupUnpicked(groupId),
       trashUnpicked: (photoIds) => photoMover.trashUnpicked(photoIds),
       trashCulled: (photoIds) => photoMover.trashCulled(photoIds),
       archivePhotos: (photoIds) => photoMover.archivePhotos(photoIds),
