@@ -10,25 +10,37 @@ import { AlbumGrid } from '../../album-grid'
 describe('ViewSection', () => {
   afterEach(cleanup)
 
-  it('shows the current filter pressed, and passes on the one clicked', () => {
-    const props = {
-      ...albumGridProps(),
-      arrangement: new GridArrangement(new PhotoFilter('unpicked', 2024)),
-    }
+  it('parts the filters, the order and the grouping, in that order', () => {
+    render(<AlbumGrid {...albumGridProps()} session={aCullSession()} />)
+
+    const blocks = [...document.querySelectorAll('.view-block')]
+    expect(blocks.map((block) => block.getAttribute('aria-label'))).toEqual([
+      'Filter',
+      'Sort',
+      'Group',
+    ])
+  })
+
+  it('passes on the filter chosen, with the grouping as it was', () => {
+    const arrangement = new GridArrangement(new PhotoFilter('unpicked', 2024), true)
+    const props = { ...albumGridProps(), arrangement }
     render(<AlbumGrid {...props} session={aCullSession()} />)
 
-    fireEvent.click(screen.getByText('Culled'))
+    fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'culled' } })
 
-    const buttons = [...screen.getByLabelText('Photos to show').children]
-    expect(buttons.map((button) => button.getAttribute('aria-pressed'))).toEqual([
-      'false',
-      'true',
-      'false',
-      'false',
-    ])
     expect(props.onArrange.mock.calls).toEqual([
-      [new GridArrangement(new PhotoFilter('culled', 2024))],
+      [new GridArrangement(new PhotoFilter('culled', 2024), true)],
     ])
+  })
+
+  it('sorts the photos in the order chosen', () => {
+    const session = aCullSession()
+    render(<AlbumGrid {...albumGridProps()} session={session} />)
+
+    fireEvent.change(screen.getByLabelText('Sort photos'), { target: { value: 'newest' } })
+
+    const { album } = vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
+    expect(album.order).toBe('newest')
   })
 
   it('shows "Group by month" pressed while on, and passes on the change', () => {

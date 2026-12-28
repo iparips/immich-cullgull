@@ -13,7 +13,6 @@ interface Arranging {
   gapText: string
   /** Null to group the photos of every year. */
   year: number | null
-  onToggleUnpicked: () => void
 }
 
 /** What each key, button and click in the album grid does. */
@@ -66,9 +65,6 @@ export class GridActions {
       ...(focusedId === null ? [] : [select(focusedId)]),
       ...this.buildSelectedShortcuts(),
       new Shortcut('Auto group by time', { a: () => this.groupByTime() }),
-      new Shortcut('Show only the unpicked, or all', {
-        r: () => this.arranging.onToggleUnpicked(),
-      }),
       new Shortcut('Delete the culled', { 'Shift+X': () => this.buildTrashCulled().run() }),
       UndoShortcut.build(this.session),
       new Shortcut('Clear the selection', { Escape: () => this.selection.clear() }),

@@ -76,13 +76,13 @@ describe('AlbumView', () => {
     render(<AlbumView api={fake.api} album={album} />)
     await screen.findByAltText('a.jpg')
 
-    fireEvent.click(screen.getByText('Unpicked (R)'))
+    fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'unpicked' } })
     fireEvent.keyDown(document.body, { key: 'Enter' })
     expect(screen.getByText('1 of 1')).toBeTruthy()
 
     fireEvent.keyDown(document.body, { key: 'Escape' })
     expect(screen.queryByAltText('a.jpg')).toBeNull()
-    fireEvent.click(screen.getByText('All'))
+    fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'all' } })
     expect(screen.getByAltText('a.jpg')).toBeTruthy()
   })
 

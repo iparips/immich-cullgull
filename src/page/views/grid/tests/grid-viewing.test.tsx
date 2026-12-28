@@ -178,13 +178,10 @@ describe('AlbumGrid', () => {
   })
 
   describe('showing the unpicked', () => {
-    it('lists the unpicked alone, and goes back to all with R', () => {
+    it('lists the unpicked alone', () => {
       render(buildGrid({ arrangement: new GridArrangement(new PhotoFilter('unpicked')) }))
 
-      press('r')
-
       expect(getShownNames()).toEqual(['a.jpg', 'c.jpg'])
-      expect(onArrange.mock.calls).toEqual([[new GridArrangement(new PhotoFilter())]])
     })
 
     it('no longer has a photo selected once it is not listed', () => {

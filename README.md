@@ -95,7 +95,6 @@ Press ? in any view of an album to list its shortcuts.
 | Space        | Select                                                               | -                                              | -                                              |
 | G            | Group the selected                                                   | -                                              | -                                              |
 | A            | Auto group by time                                                   | -                                              | -                                              |
-| R            | Show only the unpicked, or all                                       | -                                              | -                                              |
 | N            | -                                                                    | -                                              | Next group                                     |
 | +, -, 0      | -                                                                    | Zoom in, out, reset                            | Zoom in, out, reset                            |
 | Shift+arrows | -                                                                    | Move the zoomed area                           | Move the zoomed area                           |

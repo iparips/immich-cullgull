@@ -210,7 +210,7 @@ button.link:not(:disabled):hover {
 }
 
 .open-buttons,
-.mark-filter,
+.view-block,
 .tolerance {
   display: flex;
   flex-wrap: wrap;
@@ -218,18 +218,15 @@ button.link:not(:disabled):hover {
   gap: 8px;
 }
 
-.mark-filter,
+.view-block,
+.view-block select,
 .tolerance {
   flex-basis: 100%;
 }
 
-.mark-filter {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.mark-filter button {
-  padding-inline: 6px;
+/* With the section's own gap, 24px from the block before. */
+.view-block + .view-block {
+  margin-top: 16px;
 }
 
 .tolerance {

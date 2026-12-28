@@ -1,6 +1,7 @@
 import type { PageApi } from '../../../page-api'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import { useAlbumMenu } from '../../hooks/grid/album-menu/use-album-menu'
+import type { GridArrangement } from '../../hooks/grid/grid-arrangement'
 import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
 import { ShortcutsPane } from '../shortcuts-pane'
 import { AlbumMenu } from './album-menu/album-menu'
@@ -8,6 +9,7 @@ import { GridConsole } from './console/grid-console'
 import { PhotoCells } from './photo-cells'
 
 interface AlbumGridProps extends AlbumGridPorts {
+  onArrange: (arrangement: GridArrangement) => void
   /** Whether one press may delete every unpicked photo listed, looked at or not. */
   canDeleteUnpicked: boolean
   api: PageApi

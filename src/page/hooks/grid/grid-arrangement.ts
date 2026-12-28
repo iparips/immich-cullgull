@@ -20,9 +20,4 @@ export class GridArrangement {
   toggleByMonth(): GridArrangement {
     return new GridArrangement(this.filter, !this.isByMonth)
   }
-
-  /** Back to all when only the unpicked show, and otherwise to the unpicked. */
-  toggleUnpicked(): GridArrangement {
-    return this.setFilter(this.filter.setMark(this.filter.mark === 'unpicked' ? 'all' : 'unpicked'))
-  }
 }

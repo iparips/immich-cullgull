@@ -1,9 +1,16 @@
+import type { ReactNode } from 'react'
+import type { PhotoOrder } from '../../../../culling'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import type { CullSession } from '../../../session/cull-session'
 import { ControlSection } from '../../sections/control-section'
-import { ListControls } from './list-controls'
-import { MarkFilterButtons } from './mark-filter-buttons'
+import { ChoiceSelect } from './choice-select'
+import { FilterControls } from './filter-controls'
+
+const ORDERS: readonly { value: PhotoOrder; label: string }[] = [
+  { value: 'oldest', label: 'Oldest first' },
+  { value: 'newest', label: 'Newest first' },
+]
 
 interface ViewSectionProps {
   session: CullSession
@@ -14,18 +21,42 @@ interface ViewSectionProps {
 
 /** Filters, sorts and groups the photos. It marks and moves none. */
 export function ViewSection({ session, arrangement, onArrange, grid }: ViewSectionProps) {
+  const { album } = session.state
   return (
     <ControlSection kind="View">
-      <ListControls
-        session={session}
-        year={arrangement.filter.year}
-        onYearChange={(year) => onArrange(arrangement.setFilter(arrangement.filter.setYear(year)))}
-        onSort={grid.sortPhotos}
-      />
-      <MarkFilterButtons
-        current={arrangement.filter.mark}
-        onChoose={(mark) => onArrange(arrangement.setFilter(arrangement.filter.setMark(mark)))}
-      />
+      <ViewBlock label="Filter">
+        <FilterControls
+          album={album}
+          filter={arrangement.filter}
+          onFilter={(filter) => onArrange(arrangement.setFilter(filter))}
+        />
+      </ViewBlock>
+      <ViewBlock label="Sort">
+        <ChoiceSelect
+          label="Sort photos"
+          value={album.order}
+          choices={ORDERS}
+          onChoose={grid.sortPhotos}
+        />
+      </ViewBlock>
+      <ViewBlock label="Group">
+        <GroupControls {...{ arrangement, onArrange, grid }} />
+      </ViewBlock>
+    </ControlSection>
+  )
+}
+
+function ViewBlock({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="view-block" role="group" aria-label={label}>
+      {children}
+    </div>
+  )
+}
+
+function GroupControls({ arrangement, onArrange, grid }: Omit<ViewSectionProps, 'session'>) {
+  return (
+    <>
       <button
         aria-pressed={arrangement.isByMonth}
         onClick={() => onArrange(arrangement.toggleByMonth())}
@@ -42,6 +73,6 @@ export function ViewSection({ session, arrangement, onArrange, grid }: ViewSecti
           onChange={({ target }) => grid.setGapText(target.value)}
         />
       </label>
-    </ControlSection>
+    </>
   )
 }

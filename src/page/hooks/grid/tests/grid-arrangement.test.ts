@@ -23,14 +23,4 @@ describe('GridArrangement', () => {
   it('changes the grouping alone with toggleByMonth', () => {
     expect(arrangement.toggleByMonth()).toEqual({ filter: picked, isByMonth: false })
   })
-
-  it.each([
-    ['all', 'unpicked'],
-    ['picked', 'unpicked'],
-    ['unpicked', 'all'],
-  ] as const)('goes from %s to %s with toggleUnpicked', (mark, expected) => {
-    const start = new GridArrangement(new PhotoFilter(mark))
-
-    expect(start.toggleUnpicked().filter.mark).toBe(expected)
-  })
 })

@@ -18,7 +18,6 @@ export interface AlbumGridPorts extends ScreenOpeners {
   /** The photo last seen outside the grid, where it starts. */
   viewedId: string | null
   arrangement: GridArrangement
-  onArrange: (arrangement: GridArrangement) => void
   /** Where the grid was when the user left it, or null to start afresh. */
   returnPlace: GridPlace | null
   /** Selected when the grid opens. */
@@ -59,9 +58,8 @@ function buildRowPorts(listing: GridListing) {
   }
 }
 
-function buildArranging({ arrangement, onArrange }: AlbumGridPorts, gapText: string) {
-  const onToggleUnpicked = () => onArrange(arrangement.toggleUnpicked())
-  return { gapText, year: arrangement.filter.year, onToggleUnpicked }
+function buildArranging({ arrangement }: AlbumGridPorts, gapText: string) {
+  return { gapText, year: arrangement.filter.year }
 }
 
 function buildClickHandlers(
