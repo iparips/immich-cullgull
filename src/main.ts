@@ -8,6 +8,7 @@ import {
   ImmichRequestSender,
   TagRepository,
 } from './immich'
+import { MistralRequestSender, type MistralSettings } from './mistral'
 import { PhotoIdRepository } from './photo-ids'
 import {
   ApiRoutes,
@@ -22,6 +23,10 @@ import {
   PhotoMover,
   ServerConfig,
   StaticFiles,
+  WEEKLY_PICKS_PATH,
+  PickMerger,
+  ScreenshotReader,
+  WeeklyPicksReader,
 } from './server'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
@@ -65,6 +70,20 @@ function buildMoveServices(
   }
 }
 
+function buildWeeklyPicksReader(
+  settings: MistralSettings | null,
+  imageReader: ImageReader,
+): WeeklyPicksReader | null {
+  if (!settings) return null
+  const sender = new MistralRequestSender(settings, fetch)
+  return new WeeklyPicksReader(new ScreenshotReader(imageReader, sender), new PickMerger(sender))
+}
+
+function buildImageServices(sender: ImmichRequestSender, mistral: MistralSettings | null) {
+  const imageReader = new ImageReader(sender)
+  return { imageReader, weeklyPicksReader: buildWeeklyPicksReader(mistral, imageReader) }
+}
+
 function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
@@ -78,7 +97,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     albumReader,
     markRepository,
     assetTrasher,
-    imageReader: new ImageReader(sender),
+    ...buildImageServices(sender, config.mistral),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     ...buildMoveServices(photoTrasher, markRepository, archiveRepository),
     fullSizePixelBudget: config.fullSizePixelBudget,
@@ -97,6 +116,10 @@ Bun.serve({
   hostname: '127.0.0.1',
   port: PAGE_PORT,
   idleTimeout: IDLE_TIMEOUT_SECONDS,
-  fetch: (request) => server.handle(request),
+  fetch: (request, bunServer) => {
+    // Reading many screenshots can outlast even the longest limit.
+    if (new URL(request.url).pathname === WEEKLY_PICKS_PATH) bunServer.timeout(request, 0)
+    return server.handle(request)
+  },
 })
 console.info(`Culling page at http://localhost:${PAGE_PORT}, Immich at ${config.immichUrl}`)

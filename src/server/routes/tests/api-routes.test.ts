@@ -50,6 +50,7 @@ describe('ApiRoutes', () => {
       photoMover,
       moveUndoer,
       fullSizePixelBudget: 9,
+      weeklyPicksReader: null,
     })
   })
 

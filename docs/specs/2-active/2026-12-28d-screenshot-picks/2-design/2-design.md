@@ -66,7 +66,7 @@ sequenceDiagram
                 Note over Reader: stops the requests not yet answered
                 Note over Screen: says why, and offers to try again
             else "every screenshot is answered"
-                Reader->>Merger: merge
+                Reader->>Merger: mergeRepeats
                 Merger->>Mistral: the numbered picks, no image
                 Mistral-->>Merger: which numbers are one thing
                 Note over Merger: an answer that breaks a rule merges nothing

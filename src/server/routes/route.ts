@@ -4,6 +4,7 @@ import type { ImageSize } from '../../wire/models/image-size'
 import type { MarkRepository } from '../mark-repository'
 import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
+import type { WeeklyPicksReader } from '../weekly-picks/weekly-picks-reader'
 
 export interface ApiServices {
   albumReader: AlbumReader
@@ -15,6 +16,8 @@ export interface ApiServices {
   moveUndoer: MoveUndoer
   fullSizePixelBudget: number
   favouriteRepository: FavouriteRepository
+  /** Null without a Mistral API key. */
+  weeklyPicksReader: WeeklyPicksReader | null
 }
 
 export interface Route {
