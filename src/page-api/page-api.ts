@@ -84,7 +84,11 @@ export class PageApi {
   }
 
   static getImageUrl(photo: Photo, size: ImageSize): string {
-    return `/api/photos/${photo.id}/${size}${photo.isEdited ? '?edited=1' : ''}`
+    const { id, pictureVersion } = photo
+    const path = `/api/photos/${id}/${size}`
+    if (pictureVersion === null) return path
+    // The browser keeps a picture for a day, so each edit has an address of its own.
+    return `${path}?${new URLSearchParams({ edited: '1', v: pictureVersion })}`
   }
 
   private async readJson<T>(path: string): Promise<T> {

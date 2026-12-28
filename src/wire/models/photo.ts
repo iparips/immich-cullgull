@@ -15,4 +15,6 @@ export interface Photo {
   isVideo: boolean
   isEdited: boolean
   isFavourite: boolean
+  /** Changes whenever Immich redraws an edited photo. Null for an unedited one. */
+  pictureVersion: string | null
 }

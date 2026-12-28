@@ -13,6 +13,7 @@ export function aPhoto(fields: Partial<Photo> = {}): Photo {
     isVideo: false,
     isEdited: false,
     isFavourite: false,
+    pictureVersion: null,
     ...fields,
   }
 }
