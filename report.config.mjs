@@ -5,4 +5,8 @@ export default {
   testFiles: TEST_FILES,
   // A rename or a one-statement rewrite, so lighter than a shape finding at 10.
   eslintRuleWeights: { '@typescript-eslint/naming-convention': 3, 'no-restricted-syntax': 3 },
+  gates: {
+    'scripts/verify-runs-build': 'build runs verify, then bundle and the report',
+    'ci/build-step': 'CI runs bundle, since build would run every check again',
+  },
 }

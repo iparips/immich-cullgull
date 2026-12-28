@@ -112,7 +112,7 @@ The [user guide](docs/user/1-index.md) covers every feature, with the full list 
 
 ## Contributing
 
-Run `bun run verify` before raising a change: it runs the type check, tests, lint, formatting and build. Why each feature behaves as it does is in [docs/specs](docs/specs).
+Run `bun run build` before raising a change: it runs the type check, tests, lint and formatting, bundles the page, then writes the code health page to `reports/index.html`. Why each feature behaves as it does is in [docs/specs](docs/specs).
 
 ## Licence
 

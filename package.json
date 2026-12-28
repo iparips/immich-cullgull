@@ -8,9 +8,10 @@
   "type": "module",
   "packageManager": "bun@1.3.13",
   "scripts": {
-    "start": "bun run build && bun src/main.ts",
-    "build": "NODE_ENV=production bun build src/page/index.html --outdir dist --minify --public-path=/",
-    "verify": "bun run typecheck && bun run test:coverage && bun run lint && bun run lint:fallow && bun run format && bun run build",
+    "start": "bun run bundle && bun src/main.ts",
+    "build": "bun run verify && bun run bundle && bun run report",
+    "bundle": "NODE_ENV=production bun build src/page/index.html --outdir dist --minify --public-path=/",
+    "verify": "bun run typecheck && bun run test:coverage && bun run lint && bun run lint:fallow && bun run format",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",

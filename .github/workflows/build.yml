@@ -48,8 +48,9 @@ jobs:
       - name: Unused code, complexity, duplication and security
         run: bun run lint:fallow
 
-      - name: Build
-        run: bun run build
+      # `bundle`, not `build`: `build` runs every check above again.
+      - name: Bundle
+        run: bun run bundle
 
   # Findings do not fail this job: the report exits 0 whenever its steps ran.
   # A tool that fails turns it red, but the rest of the report is still written.

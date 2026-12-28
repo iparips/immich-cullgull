@@ -10,7 +10,7 @@ A local web page for culling an Immich album. Read the [README.md](README.md) fi
 
 ## Review Tooling
 
-- Gate: `bun run verify`
+- Gate: `bun run build`
 
 ## Skill Inputs
 
