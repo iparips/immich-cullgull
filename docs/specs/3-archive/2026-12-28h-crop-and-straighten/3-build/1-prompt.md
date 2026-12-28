@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the root of a worktree on the branch crop-and-straighten to build the feature.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28h-crop-and-straighten: cropping and levelling one open photo.
+Build the spec in docs/specs/3-archive/2026-12-28h-crop-and-straighten: cropping and levelling one open photo.
 
 Read first, in order: index.md, 1-requirements/1-requirements.md, every file in 1-requirements/decisions, then in 2-design: 2-design.md, 3-saving.md, 4-in-the-album.md, 5-the-tool.md, 6-tasks.md, 7-decisions.md, interfaces/01-index.md and unit-tests/01-index.md.
 

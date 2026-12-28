@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active.
+Shipped 2026-12-28.
 
 | Stage        | Reviewed   | Findings                  |
 |--------------|------------|---------------------------|
@@ -30,6 +30,7 @@ With one photo open, the user can crop it to a landscape or portrait shape and l
 - [7-decisions.md](2-design/7-decisions.md) - the design's assumptions
 - [8-references.md](2-design/8-references.md) - every file the change touches, with its lines
 - [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
+- [10-added-after-the-review.md](2-design/10-added-after-the-review.md) - dragging corners, tilting from outside the frame, black out, and changing an earlier crop
 - [interfaces](2-design/interfaces/01-index.md) - every new and changed type
 - [unit-tests](2-design/unit-tests/01-index.md) - the test plan
 - [wireframes](2-design/wireframes/1-index.md) - the view of one photo, and the crop tool

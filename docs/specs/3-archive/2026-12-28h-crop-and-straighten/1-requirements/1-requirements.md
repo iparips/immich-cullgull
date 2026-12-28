@@ -15,18 +15,19 @@ The user asked for "a crop feature that shows a grid, allows me to crop to an or
 
 Opening the tool:
 
-- With one photo open, a "Crop" button and the C key open the crop tool on that photo.
+- With one photo open, a "Crop" button and the R key open the crop tool on that photo.
 - The tool is not offered for a video.
 
 Framing:
 
 - A frame lies over the photo, with a grid of thirds inside it.
 - The user chooses landscape or portrait, and the shape of the frame. The shapes are the photo's own, 1:1, 5:4, 4:3, 3:2 and 16:9, per D3 in [the decisions](decisions/1-index.md).
-- The user moves and zooms the photo within the frame.
+- The user resizes the frame by its corners, which keeps its shape, and moves and zooms the photo within it.
+- "Black out" and the L key make what the crop cuts off black, to judge the crop by.
 
 Levelling the horizon:
 
-- A slider tilts the photo up to 45 degrees either way, in steps of 0.1. Keys do the same.
+- A slider tilts the photo up to 45 degrees either way, in steps of 0.1. Keys do the same, and so does dragging anywhere outside the frame.
 - While the photo is being tilted, the grid gets finer, to line the horizon up against.
 - The photo zooms in as it tilts, so the frame never holds a blank corner.
 
@@ -47,6 +48,7 @@ Saving without a tilt, per D1, unless it is a live photo:
 Saving with a tilt, or any crop of a live photo, per D1, D2 and D4:
 
 - The page makes a new photo and uploads it to Immich. The tool says so before the user saves.
+- Opening the tool on the new photo shows the original with the frame that was saved, in the browser it was cropped in. Saving again replaces the new photo.
 - Immich refuses to edit a live photo, so its new photo is a still. The tool says that too.
 - When Immich has no full-size picture of the photo, as for HEIC and raw photos with its full-size image setting off, the page refuses to make the new photo, per D5. Only then does it name the setting: it says nothing up front, nor for a photo that has a full-size picture. The user guide names the setting too.
 - The new photo is named after the original with a suffix, as in IMG_0001-cropped.jpg.

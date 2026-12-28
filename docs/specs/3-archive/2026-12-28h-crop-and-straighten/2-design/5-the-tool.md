@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # The Crop Tool
 
-The labels and texts here are exact. [The wireframes](wireframes/1-index.md) show where they go.
+The labels and texts here are exact. [The wireframes](wireframes/1-index.md) show where they go. [10-added-after-the-review.md](10-added-after-the-review.md) holds what changed since.
 
 ## Table of Contents
 
