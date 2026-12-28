@@ -6,7 +6,7 @@ import { CropToolbar } from './crop-toolbar'
 /** The crop tool on one photo, filling the window. */
 export function CropView(props: CropToolPorts) {
   const tool = useCropTool(props)
-  const { start, draft, failure, actions, pictureId, isSaving, isLightsOut } = tool
+  const { start, draft, failure, actions, pictureId, isSaving, lights } = tool
   return (
     <section className="compare crop">
       <CropToolbar tool={tool} isLivePhoto={start?.isLivePhoto ?? false} />
@@ -14,7 +14,8 @@ export function CropView(props: CropToolPorts) {
       {start && draft ? (
         <CropStage
           photo={props.photo}
-          {...{ pictureId, start, draft, isSaving, isLightsOut }}
+          {...{ pictureId, start, draft, isSaving }}
+          isLightsOut={lights.isLightsOut}
           onChange={(changeDraftFn) => actions.change(changeDraftFn)}
         />
       ) : (

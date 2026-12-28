@@ -9,7 +9,7 @@ interface CropToolbarProps {
 }
 
 export function CropToolbar({ tool, isLivePhoto }: CropToolbarProps) {
-  const { draft, actions, pane, blocker, isSaving } = tool
+  const { draft, actions, pane, blocker, isSaving, lights } = tool
   return (
     <div className="toolbar">
       <button onClick={() => actions.close()} disabled={isSaving}>
@@ -17,6 +17,14 @@ export function CropToolbar({ tool, isLivePhoto }: CropToolbarProps) {
       </button>
       <button onClick={() => actions.reset()} disabled={isSaving || !draft?.isChanged}>
         Reset (R)
+      </button>
+      <button
+        title="Black out what the crop cuts off"
+        aria-pressed={lights.isLightsOut}
+        onClick={lights.toggle}
+        disabled={isSaving || !draft}
+      >
+        Black out (L)
       </button>
       <button className="link" onClick={pane.toggle} disabled={isSaving}>
         Shortcuts (?)
