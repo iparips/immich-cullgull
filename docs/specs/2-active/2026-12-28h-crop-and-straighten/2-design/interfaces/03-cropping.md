@@ -63,7 +63,7 @@ export class CropShape {
 
 ## Culling
 
-Step 3, with PhotoGroup's method in step 4. src/culling/index.ts exports PhotoReplacement. It is a class of its own since CullState has 116 lines of code.
+Step 3, with PhotoGroup's method in step 4. src/culling/index.ts exports PhotoReplacement. It is a class of its own since CullState has 120 lines of code, the limit.
 
 ```typescript
 // src/culling/photo-replacement.ts

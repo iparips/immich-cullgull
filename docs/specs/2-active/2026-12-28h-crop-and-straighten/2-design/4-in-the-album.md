@@ -29,7 +29,7 @@ SessionCropper shows the outcome in one change to the session, so the view is dr
 | Other albums        | Unchanged                                | The albums the new photo joined, but for the open one, as AlbumChange does |
 | Undo history        | A CropStep is added                      | The same                                                                   |
 
-PhotoReplacement (new) does the first four, in src/culling, and passes the photos through CullState.sortPhotos so that groups keep their order. It drops a photo that already has the new ID, so that repeating an undo never lists one twice.
+PhotoReplacement (new) does the first four, in src/culling, and passes the photos through CullState.sortPhotos so that groups keep their order. It swaps the photo and the groups' IDs in one step, not through CullState.replaceAlbum, which ends a group left with one photo. It drops a photo that already has the new ID, so that repeating an undo never lists one twice.
 
 The new photo is in the open album when that is the timeline, or one of the albums it joined. Otherwise the user may only view the open album. The photo then leaves the view as an archived one does, the next one shows, and the message says why.
 
@@ -73,4 +73,4 @@ A changed size settles it alone, even in the baseline, since only the job writes
 
 Immich lets the browser keep a picture for a day, under an address that an edit does not change. Photo gains pictureVersion: updatedAt for an edited photo, and null for any other. PageApi.getImageUrl adds it as v, so each edit has an address of its own. An unedited photo's address stays as it is, and so does what the browser holds for it.
 
-AlbumScreen's key for the view of one photo gains the version. After a save the view is thus built again: the tool closes, and the full size is downloaded afresh.
+The key that ShownView, in album-screen.tsx, gives the view of one photo gains the version. After a save the view is thus built again: the tool closes, and the full size is downloaded afresh.

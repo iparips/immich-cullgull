@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # References
 
-Line numbers are those of commit aa0fde5. Test files are named in [the test plan](unit-tests/01-index.md).
+Line numbers are those of commit dd7a95b. Test files are named in [the test plan](unit-tests/01-index.md).
 
 - [Requirements](../1-requirements/1-requirements.md) and [their decisions](../1-requirements/decisions/1-index.md) - D1 to D5
 - [Immich's thumbnail service](https://github.com/immich-app/immich/blob/v4.0.1/server/src/services/asset-media.service.ts) - how a full-size request is redirected
@@ -14,7 +14,7 @@ Line numbers are those of commit aa0fde5. Test files are named in [the test plan
 
 ## The View Of One Photo
 
-- src/page/views/album-screen.tsx:47 - the key of the view of one photo, and what it is given
+- src/page/views/album-screen.tsx:66-80 - ShownView, with the key of the view of one photo, and what it is given
 - src/page/hooks/use-screen.ts:28-54 - finds the view of the address, and what the grid starts from
 - src/page/hooks/use-grid-place.ts:14-27 - the selection the grid starts with
 - src/page/address/album-address.ts:50-61 - gains AlbumAddress.replacePhotos
@@ -26,7 +26,7 @@ Line numbers are those of commit aa0fde5. Test files are named in [the test plan
 - src/page/hooks/shortcuts/use-shortcuts.ts:55 - what counts as typing
 - src/page/hooks/shortcuts/undo-shortcut.ts:6 - the label of Undo
 - src/page/main.tsx - imports the styles
-- src/page/styles.css:457-461 - the colours of the Commit section
+- src/page/styles.css:451-455 - the colours of the Commit section
 
 ## The Session
 
@@ -37,7 +37,7 @@ Line numbers are those of commit aa0fde5. Test files are named in [the test plan
 - src/page/session/undo/undo-blocker.ts:9-15 - when Undo waits
 - src/page/session/undo/session-undoer.ts:10-26 - takes back the last step
 - src/page/session/albums/album-change.ts - shows an album a photo has joined
-- src/culling/cull-state.ts:38-43 - sorts the photos and groups
+- src/culling/cull-state.ts:39-44 - sorts the photos and groups
 - src/culling/photo-group.ts:14-21 - PhotoGroup.remove, beside which PhotoGroup.replacePhoto goes
 
 ## The Server
@@ -45,7 +45,7 @@ Line numbers are those of commit aa0fde5. Test files are named in [the test plan
 - src/immich/immich-request-sender.ts:19-50 - sends JSON only, and drops Immich's reason
 - src/immich/immich-error.ts:3-9 - gains the reason
 - src/immich/image-reader.ts:14-23 - reads a picture
-- src/immich/asset-searcher.ts:13-24 and 49-63 - builds a Photo from Immich's answer
+- src/immich/asset-searcher.ts:13-25 and 50-65 - builds a Photo from Immich's answer
 - src/immich/archive-repository.ts:24-31 - archives and unarchives
 - src/immich/albums/album-reader.ts:89-92 - who may add to an album
 - src/server/mark-repository.ts - MarkRepository.setMark, used as it is

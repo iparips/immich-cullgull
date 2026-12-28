@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Crop And Straighten Design
 
-Every class in these design files belongs to this repo, immich-keepers, unless Immich or react-easy-crop is named beside it. Marked (new) means this change adds it. Line numbers are those of commit aa0fde5.
+Every class in these design files belongs to this repo, immich-keepers, unless Immich or react-easy-crop is named beside it. Marked (new) means this change adds it. Line numbers are those of commit dd7a95b.
 
 ## Goal
 

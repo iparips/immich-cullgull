@@ -19,7 +19,7 @@ Fixed: 3-saving.md says which two errors carry a reason, and the interfaces name
 
 The review of the view addresses build made it drop a last photo that has gone, and brought it to the limit of 20 lines. Undo in the grid would then have lost the focus.
 
-Fixed: AlbumScreen calls useReplacedAddress, and useScreen leads the last photo to its successor before dropping it. Line numbers are those of commit aa0fde5.
+Fixed: AlbumScreen calls useReplacedAddress, and useScreen leads the last photo to its successor before dropping it.
 
 ### Des-3: Docs would have gone stale without new text [fixed]
 

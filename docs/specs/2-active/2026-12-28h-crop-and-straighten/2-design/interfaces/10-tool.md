@@ -100,7 +100,7 @@ PhotoActions is built in usePhotoView, which passes the screens on. isTyping in 
 
 ```typescript
 // src/page/views/photo/photo-screen.tsx, given what AlbumScreen gives PhotoView now
-export function PhotoScreen(props: Omit<PhotoViewPorts, 'onCrop'>) {}
+export function PhotoScreen(props: Omit<PhotoViewPorts, 'onCrop'> & { onPhotoMenu?: MouseEventHandler }) {}
 // src/page/views/crop/crop-view.tsx
 export function CropView(props: CropToolPorts) {}
 // src/page/views/crop/crop-stage.tsx, the only file that imports react-easy-crop
@@ -113,7 +113,8 @@ export function ShapeButtons(props: { draft: CropDraft; isDisabled: boolean; onC
 export function TiltSlider(props: { tilt: number; isDisabled: boolean; onTilt: (tilt: number) => void }) {}
 ```
 
-- AlbumScreen renders PhotoScreen in place of PhotoView, with the key `${photo.id} ${photo.pictureVersion}`.
+- PhotoScreen passes onPhotoMenu to PhotoView alone, so the crop tool has no album menu.
+- ShownView, in album-screen.tsx, renders PhotoScreen in place of PhotoView, with the key `${photo.id} ${photo.pictureVersion}`.
 - PhotoToolbar passes the button "Crop (C)" to CommitSection as its children, when PhotoActions.canCrop is true.
 - ControlSection's kind gains "Frame" and "Tilt". TiltSlider's input is labelled "Tilt", and shows the value beside it, as in "2.3°".
 - styles.css gains the classes crop, crop-stage and tilting. The crop view fills the window as compare does.

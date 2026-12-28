@@ -114,6 +114,6 @@ class AlbumAddress {
 export function useReplacedAddress(navigation: AlbumNavigation, replacedPhotos: ReplacedPhotos): AlbumNavigation {}
 ```
 
-AlbumScreen passes what it returns to useScreen in place of navigation, since useScreen is at the limit of 20 lines. The hook replaces the address in a layout effect, and passes on the notice that shows.
+ShownView, in album-screen.tsx, passes what it returns to useScreen in place of navigation, since useScreen is at the limit of 20 lines. The hook replaces the address in a layout effect, and passes on the notice that shows.
 
 useGridPlace(lastView, replacedPhotos: ReplacedPhotos) gains the second parameter, and leads startSelectedIds through it. useScreen is its one caller. dropGoneViewed in use-screen.ts takes the session in place of its album. It leads viewedId through ReplacedPhotos.find first, then drops it when that photo has gone.
