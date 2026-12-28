@@ -91,8 +91,8 @@ None. The page logs nothing, and the one failure, a refused save, costs only the
 Each commit passes `bun run verify`.
 
 1. ThumbnailSize (new), with SMALLEST and cellHeight alone. GridRows and GridScreen take the cell height from the list, GridScroller keeps a shrinking photo in sight, and PhotoCells writes it from ThumbnailSize.SMALLEST. Nothing looks different.
-2. The rest of ThumbnailSize but getImageSize, then ThumbnailSizeRepository, useThumbnailSize and SizeSlider (all new), and the styles, with both user guide passages.
-3. ThumbnailSize.getImageSize and CellImage (both new).
+2. The rest of ThumbnailSize but getImageSize, then ThumbnailSizeRepository, useThumbnailSize and SizeSlider (all new), and the styles but .cell-image, with both user guide passages.
+3. ThumbnailSize.getImageSize and CellImage (both new), with the styles of .cell-image.
 
 ## References
 
