@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DecodedPhoto, FullSizeLoader } from '../../../../compare'
@@ -68,6 +68,34 @@ describe('PhotoTile', () => {
     const tile = renderTile('ready', new DecodedPhoto(full, half))
 
     expect([...tile.querySelectorAll('canvas')]).toEqual([half, full])
+  })
+
+  it('reads the preview once more when it fails, and no more than that', () => {
+    const preview = renderTile('loading').querySelector('img') as HTMLImageElement
+    const setAttribute = vi.spyOn(preview, 'setAttribute')
+
+    fireEvent.error(preview)
+    fireEvent.error(preview)
+
+    expect(setAttribute.mock.calls).toEqual([['src', '/api/photos/a/preview']])
+  })
+
+  it('reads the preview and the full size again with "Try again"', () => {
+    const retry = vi.spyOn(FullSizeLoader.prototype, 'retry')
+    const preview = renderTile('failed').querySelector('img') as HTMLImageElement
+    const setAttribute = vi.spyOn(preview, 'setAttribute')
+
+    fireEvent.click(screen.getByText('Try again'))
+
+    expect(setAttribute.mock.calls).toEqual([['src', '/api/photos/a/preview']])
+    expect(retry.mock.calls).toEqual([['a']])
+    retry.mockRestore()
+  })
+
+  it('has no "Try again" unless the full size failed', () => {
+    renderTile('reduced')
+
+    expect(screen.queryByText('Try again')).toBeNull()
   })
 
   it.each([

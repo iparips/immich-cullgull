@@ -33,7 +33,15 @@ export class FullSizeLoader {
   open(photos: readonly Photo[]): void {
     photos.forEach((photo) => this.photos.set(photo.id, new FullSizePhoto(photo)))
     this.setShown(photos.map(({ id }) => id))
-    this.photos.forEach((photo) => void this.downloads.run(() => this.download(photo)))
+    this.photos.forEach((photo) => this.load(photo))
+  }
+
+  /** For a photo that failed. */
+  retry(photoId: string): void {
+    const photo = this.photos.get(photoId)
+    if (photo?.getStatus() !== 'failed') return
+    this.load(photo)
+    this.ports.onChange()
   }
 
   setShown(photoIds: readonly string[]): void {
@@ -67,13 +75,18 @@ export class FullSizeLoader {
     if (wasOpen) this.ports.onChange()
   }
 
+  private load(photo: FullSizePhoto): void {
+    photo.startAttempt()
+    void this.downloads.run(() => this.download(photo))
+  }
+
   private async download(photo: FullSizePhoto): Promise<void> {
     if (this.closing.signal.aborted) return
     try {
       photo.keepFile(await this.ports.downloadFn(photo.photo, this.closing.signal))
       this.queueOpening(photo)
     } catch {
-      this.markFailed(photo)
+      this.retryOrMarkFailed(photo)
     }
   }
 
@@ -100,7 +113,7 @@ export class FullSizeLoader {
       const decoded = await this.ports.decodeFn(file, size)
       this.placeOrRelease(photo, decoded, size)
     } catch {
-      this.markFailed(photo)
+      this.retryOrMarkFailed(photo)
     }
   }
 
@@ -115,8 +128,9 @@ export class FullSizeLoader {
     return !this.closing.signal.aborted && share !== undefined && size.width <= share.width
   }
 
-  private markFailed(photo: FullSizePhoto): void {
+  private retryOrMarkFailed(photo: FullSizePhoto): void {
     if (this.closing.signal.aborted) return
+    if (photo.canRetryUnasked()) return this.load(photo)
     photo.markFailed()
     this.ports.onChange()
   }

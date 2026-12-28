@@ -2,6 +2,7 @@ import type { Photo } from '../wire/models/photo'
 import type { DecodedPhoto } from './decoded-photo'
 import type { Size } from './size'
 
+const MOST_AUTOMATIC_ATTEMPTS = 2
 const GROWTH_WORTH_REOPENING = 1.25
 
 export type FullSizeStatus = 'loading' | 'ready' | 'reduced' | 'preview-only' | 'failed'
@@ -14,8 +15,20 @@ export class FullSizePhoto {
   private decoded: DecodedPhoto | null = null
   private openedSize: Size | null = null
   private hasFailed = false
+  private attemptCount = 0
 
   constructor(readonly photo: Photo) {}
+
+  /** Drops the file too, since a broken one would fail to open again. */
+  startAttempt(): void {
+    this.attemptCount += 1
+    this.file = null
+    this.hasFailed = false
+  }
+
+  canRetryUnasked(): boolean {
+    return this.attemptCount < MOST_AUTOMATIC_ATTEMPTS
+  }
 
   keepFile(file: Blob): void {
     this.file = file

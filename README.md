@@ -244,6 +244,8 @@ Full-size photos take a lot of memory. Most groups need little, but the largest 
 
 If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from its default of 1.6 and start the page again. That setting covers the opened photos alone, so the tab uses more than the number you set. Photos in large groups then open less sharply, and say "Reduced detail". Culling or taking out some of them sharpens the rest.
 
+A photo that fails to load is tried once more. If that fails too, press "Try again" under it, or reload the page.
+
 ## Starting Again
 
 The page skips photos you have already looked at when it auto groups. Delete state/looked-at.txt to have every unpicked photo, and every favourite, offered again.

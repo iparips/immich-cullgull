@@ -64,13 +64,52 @@ describe('FullSizeLoader', () => {
       expect(loader.getDecoded('a')?.full.width).toBe(50)
     })
 
-    it('marks a photo whose download fails as failed, and loads the rest', async () => {
-      downloadFn.mockRejectedValueOnce(new Error('broken'))
+    it.each([
+      ['download', () => downloadFn.mockRejectedValueOnce(new Error('broken'))],
+      ['opening', () => decodeFn.mockRejectedValueOnce(new Error('broken'))],
+    ])('downloads a photo again when its first %s fails', async (_, failOnceFn) => {
+      failOnceFn()
+
+      const loader = await openLoader(photosNamed('a'))
+
+      expect(downloadFn).toHaveBeenCalledTimes(2)
+      expect(loader.getStatus('a')).toBe('ready')
+    })
+
+    it('marks a photo that fails twice as failed, and loads the rest', async () => {
+      downloadFn.mockImplementation(({ id }) =>
+        id === 'a' ? Promise.reject(new Error('broken')) : Promise.resolve(new Blob()),
+      )
 
       const loader = await openLoader(photosNamed('a', 'b'))
 
       expect(['a', 'b'].map((id) => loader.getStatus(id))).toEqual(['failed', 'ready'])
+      expect(downloadFn).toHaveBeenCalledTimes(3)
       expect(onChange).toHaveBeenCalledTimes(2)
+    })
+  })
+
+  describe('retry', () => {
+    it('loads a failed photo, and shows it as loading at once', async () => {
+      downloadFn.mockRejectedValue(new Error('broken'))
+      const loader = await openLoader(photosNamed('a'))
+      downloadFn.mockResolvedValue(new Blob())
+      onChange.mockClear()
+
+      loader.retry('a')
+      expect(loader.getStatus('a')).toBe('loading')
+      expect(onChange).toHaveBeenCalledOnce()
+
+      await settle()
+      expect(loader.getStatus('a')).toBe('ready')
+    })
+
+    it('leaves alone a photo that has not failed', async () => {
+      const loader = await openLoader(photosNamed('a'))
+
+      loader.retry('a')
+
+      expect(downloadFn).toHaveBeenCalledOnce()
     })
   })
 

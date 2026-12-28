@@ -3,6 +3,7 @@ import { PageApi } from '../../../page-api'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type { Photo } from '../../../wire/models/photo'
 import { useCanvasLayers } from '../../hooks/use-canvas-layers'
+import { usePreviewReload } from '../../hooks/use-preview-reload'
 import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { MarkButtons } from '../mark-buttons'
@@ -40,12 +41,23 @@ function getClassName({ photo, isPicked, isCulled }: PhotoTileProps): string {
 export function PhotoTile(props: PhotoTileProps) {
   const { photo, loader, otherAlbums, isPicked, isCulled } = props
   const canvasesRef = useCanvasLayers(loader.getDecoded(photo.id))
+  const { previewRef, reload, handleError } = usePreviewReload()
   const status = loader.getStatus(photo.id)
   const label = STATUS_LABELS[status]
+  const retry = () => {
+    reload()
+    loader.retry(photo.id)
+  }
   return (
     <li className={getClassName(props)} data-photo-id={photo.id} aria-current={props.isFocused}>
       <div className="stage">
-        <img src={PageApi.getImageUrl(photo, 'preview')} alt={photo.fileName} draggable={false} />
+        <img
+          ref={previewRef}
+          src={PageApi.getImageUrl(photo, 'preview')}
+          alt={photo.fileName}
+          draggable={false}
+          onError={handleError}
+        />
         <div ref={canvasesRef} />
       </div>
       <div className="caption">
@@ -67,6 +79,7 @@ export function PhotoTile(props: PhotoTileProps) {
             {label}
           </span>
         )}
+        {status === 'failed' && <button onClick={retry}>Try again</button>}
       </div>
       <div className="albums">
         <OtherAlbums albums={otherAlbums} />
