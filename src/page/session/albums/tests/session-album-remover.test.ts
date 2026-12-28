@@ -4,6 +4,8 @@ import { aPhoto } from '../../../../testUtils/a-photo'
 import type { AlbumChangeOutcome } from '../../../../wire/models/album-adds/album-change-outcome'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
+import { UndoHistory } from '../../undo/undo-history'
+import { AlbumRemoval } from '../album-removal'
 
 const HOLIDAY = { id: 'album-1', name: 'Holiday' }
 const BEACH = { id: 'album-2', name: 'Beach' }
@@ -56,10 +58,11 @@ describe('SessionAlbumRemover', () => {
         }
       })
 
-      it('holds the album as removing, and leaves the cards as they were', () => {
+      it('holds the album as removing, and leaves the cards and the history as they were', () => {
         expect(session.changingAlbums).toEqual(new Map([[BEACH.id, 'removing']]))
         expect(session.otherAlbums).toEqual({ a: [BEACH, PRINTS], b: [BEACH] })
         expect(session.isMoving).toBe(false)
+        expect(session.history).toEqual(new UndoHistory())
       })
 
       it('ignores another change to that album', async () => {
@@ -84,7 +87,7 @@ describe('SessionAlbumRemover', () => {
       })
     })
 
-    it('drops the album for those out of it, and returns those that came out', async () => {
+    it('drops the album for those out of it, and returns and remembers those that came out', async () => {
       const { state } = session
       fake.removeFromAlbum.mockResolvedValue(anOutcome({ changedIds: ['a'], unchangedIds: ['b'] }))
 
@@ -94,6 +97,7 @@ describe('SessionAlbumRemover', () => {
       expect(removedIds).toEqual(['a'])
       expect(session.otherAlbums).toEqual({ a: [PRINTS], b: [] })
       expect(session.state).toBe(state)
+      expect(session.history).toEqual(new UndoHistory([new AlbumRemoval(BEACH, ['a'], false)]))
       expect(session.changingAlbums).toEqual(new Map())
     })
 
@@ -118,7 +122,7 @@ describe('SessionAlbumRemover', () => {
         'The photos could not be taken out of "Beach". Could not reach Immich',
       ],
     ])(
-      'says why, changes no card and frees the album when Immich %s',
+      'says why, changes nothing and frees the album when Immich %s',
       async (_, answerFn, text) => {
         fake.removeFromAlbum.mockImplementation(answerFn)
 
@@ -127,9 +131,19 @@ describe('SessionAlbumRemover', () => {
         expect(removedIds).toEqual([])
         expect(session.otherAlbums).toEqual({ a: [BEACH, PRINTS], b: [BEACH] })
         expect(session.changingAlbums).toEqual(new Map())
+        expect(session.history).toEqual(new UndoHistory())
         expect(session.message).toBe(text)
       },
     )
+
+    it('drops the album, and has nothing to undo, when every photo had left already', async () => {
+      fake.removeFromAlbum.mockResolvedValue(anOutcome({ unchangedIds: ['a', 'b'] }))
+
+      await session.removeFromAlbum(['a', 'b'], BEACH)
+
+      expect(session.otherAlbums).toEqual({ a: [PRINTS], b: [] })
+      expect(session.history).toEqual(new UndoHistory())
+    })
 
     it('sends nothing when there is no photo', async () => {
       await session.removeFromAlbum([], BEACH)

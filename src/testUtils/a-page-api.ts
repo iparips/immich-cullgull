@@ -7,6 +7,7 @@ function spyOnAlbumChanges(api: PageApi) {
     addToAlbum: vi.spyOn(api, 'addToAlbum'),
     addToNewAlbum: vi.spyOn(api, 'addToNewAlbum'),
     removeFromAlbum: vi.spyOn(api, 'removeFromAlbum'),
+    putBackInAlbum: vi.spyOn(api, 'putBackInAlbum'),
   }
 }
 

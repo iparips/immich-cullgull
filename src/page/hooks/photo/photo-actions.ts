@@ -6,6 +6,7 @@ import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
+import { UndoShortcut } from '../shortcuts/undo-shortcut'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 
@@ -78,7 +79,7 @@ export class PhotoActions {
         ArrowRight: () => this.show(this.next),
       }),
       ...this.buildMarkShortcuts(),
-      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
+      UndoShortcut.build(this.session),
       ...(this.groupIndex === null ? [] : [openGroup]),
       ...ZoomShortcuts.build(this.controls),
       new Shortcut('Back to the grid', { Escape: () => this.close() }),

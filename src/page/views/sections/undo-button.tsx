@@ -2,7 +2,7 @@ import type { CullSession } from '../../session/cull-session'
 import { UndoBlocker } from '../../session/undo/undo-blocker'
 import { UndoHistory } from '../../session/undo/undo-history'
 
-/** Takes back the culls, deletes and archives one press at a time, the latest first. */
+/** Takes back the culls, deletes, archives and removals one press at a time, the latest first. */
 export function UndoButton({ session }: { session: CullSession }) {
   const step = session.history.findLast(session.state.album)
   if (!step) return <button disabled>Undo (Z)</button>

@@ -1,3 +1,5 @@
+import { AlbumRemoval } from '../albums/album-removal'
+import type { SessionAlbumRemover } from '../albums/session-album-remover'
 import type { CullSessionRepository } from '../cull-session-repository'
 import { CullStep } from '../moves/cull-step'
 import type { SessionCuller } from '../session-culler'
@@ -9,6 +11,7 @@ export class SessionUndoer {
     private readonly sessionRepository: CullSessionRepository,
     private readonly culler: SessionCuller,
     private readonly moveUndoer: PhotoMoveUndoer,
+    private readonly albumRemover: SessionAlbumRemover,
   ) {}
 
   async undo(): Promise<void> {
@@ -16,6 +19,8 @@ export class SessionUndoer {
     const step = contents.history.findLast(contents.state.album)
     if (!step || UndoBlocker.isBlocked(contents, step)) return
     if (step instanceof CullStep) await this.culler.takeBack(step)
-    else await this.moveUndoer.undo(step)
+    else if (step instanceof AlbumRemoval) {
+      await this.albumRemover.putBack(step.photoIds, step.album)
+    } else await this.moveUndoer.undo(step)
   }
 }

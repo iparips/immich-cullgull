@@ -19,7 +19,10 @@ type MoveChanges = Pick<
 >
 /** Undo is among them, since it can take back a cull. */
 type MarkChanges = Pick<CullSession, 'toggleMark' | 'cull' | 'toggleFavourite' | 'undo'>
-type AlbumChanges = Pick<CullSession, 'addToAlbum' | 'addToNewAlbum' | 'removeFromAlbum'>
+type AlbumChanges = Pick<
+  CullSession,
+  'addToAlbum' | 'addToNewAlbum' | 'removeFromAlbum' | 'putBackInAlbum'
+>
 type SessionChanges = MoveChanges &
   MarkChanges &
   AlbumChanges &
@@ -45,9 +48,10 @@ export class CullSessionFactory {
     sessionRepository: CullSessionRepository,
   ): SessionChanges {
     const groupMover = new GroupMover(api, sessionRepository)
-    const albumRemover = new SessionAlbumRemover(api, albumId, sessionRepository)
+    const reloader = new AlbumReloader(api, albumId, sessionRepository)
+    const albumRemover = new SessionAlbumRemover(api, albumId, sessionRepository, reloader)
     return {
-      ...CullSessionFactory.buildMarkChanges(api, albumId, sessionRepository),
+      ...CullSessionFactory.buildMarkChanges(api, albumId, sessionRepository, albumRemover),
       moveOn: () => groupMover.moveOn(),
       ...CullSessionFactory.buildMoveChanges(api, albumId, sessionRepository, groupMover),
       update: (changeFn) => {
@@ -67,6 +71,7 @@ export class CullSessionFactory {
       addToAlbum: (photoIds, album) => albumAdder.addToAlbum(photoIds, album),
       addToNewAlbum: (photoIds, name) => albumAdder.addToNewAlbum(photoIds, name),
       removeFromAlbum: (photoIds, album) => albumRemover.remove(photoIds, album),
+      putBackInAlbum: (photoIds, album) => albumRemover.putBack(photoIds, album),
     }
   }
 
@@ -74,12 +79,13 @@ export class CullSessionFactory {
     api: PageApi,
     albumId: string,
     sessionRepository: CullSessionRepository,
+    albumRemover: SessionAlbumRemover,
   ): MarkChanges {
     const markSaver = new MarkSaver(api, sessionRepository)
     const culler = new SessionCuller(markSaver, sessionRepository)
     const reloader = new AlbumReloader(api, albumId, sessionRepository)
     const moveUndoer = new PhotoMoveUndoer(api, sessionRepository, reloader)
-    const undoer = new SessionUndoer(sessionRepository, culler, moveUndoer)
+    const undoer = new SessionUndoer(sessionRepository, culler, moveUndoer, albumRemover)
     return {
       toggleMark: (photoId, mark) => culler.toggle(photoId, mark),
       cull: (photoIds) => culler.cull(photoIds),

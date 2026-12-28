@@ -74,6 +74,10 @@ export class PageApi {
     return this.postJson(`/api/albums/${albumId}/remove-photos`, { photoIds })
   }
 
+  putBackInAlbum(albumId: string, photoIds: readonly string[]): Promise<AlbumChangeOutcome> {
+    return this.postJson(`/api/albums/${albumId}/put-back-photos`, { photoIds })
+  }
+
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {
     const response = await this.send(PageApi.getImageUrl(photo, 'full-size'), { signal })
     return response.blob()

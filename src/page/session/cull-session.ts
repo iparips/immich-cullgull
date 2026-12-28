@@ -45,11 +45,13 @@ export interface CullSession extends SessionContents {
   trashCulled(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. True when all of them were. */
   archivePhotos(photoIds: readonly string[]): Promise<boolean>
-  /** Takes back the latest cull, delete or archive. Photos return with their marks. */
+  /** Takes back the latest cull, delete, archive or removal. Photos return with their marks. */
   undo(): Promise<void>
   addToAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<void>
   /** Returns the photos that came out, which are those to put back. */
   removeFromAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<readonly string[]>
+  /** Puts back photos taken out before, and takes them off the undo button. */
+  putBackInAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<void>
   /** Makes the album with the photos in it. */
   addToNewAlbum(photoIds: readonly string[], name: string): Promise<void>
 }

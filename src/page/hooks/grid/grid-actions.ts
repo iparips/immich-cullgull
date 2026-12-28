@@ -4,6 +4,7 @@ import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
+import { UndoShortcut } from '../shortcuts/undo-shortcut'
 import type { GridOpener } from './grid-opener'
 import { SelectionActions } from './selection-actions'
 import type { PhotoSelection } from './use-photo-selection'
@@ -69,7 +70,7 @@ export class GridActions {
         r: () => this.arranging.onToggleUnpicked(),
       }),
       new Shortcut('Delete the culled', { 'Shift+X': () => this.buildTrashCulled().run() }),
-      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
+      UndoShortcut.build(this.session),
       new Shortcut('Clear the selection', { Escape: () => this.selection.clear() }),
     ]
   }

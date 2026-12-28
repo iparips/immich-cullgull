@@ -4,6 +4,7 @@ import type { CullSession } from '../../session/cull-session'
 import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
 import { Shortcut } from '../shortcuts/shortcut'
+import { UndoShortcut } from '../shortcuts/undo-shortcut'
 import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 import type { Comparison } from './comparison'
@@ -58,7 +59,7 @@ export class CompareActions {
       ...(focusedId === null ? [] : this.buildPhotoShortcuts(focusedId)),
       new Shortcut('Delete the unpicked', { 'Shift+D': () => this.moveActions[0].run() }),
       new Shortcut('Delete the culled', { 'Shift+X': () => this.moveActions[1].run() }),
-      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
+      UndoShortcut.build(this.session),
       ...(this.comparison.isGroup ? [nextGroup] : []),
       ...ZoomShortcuts.build(this.controls),
       new Shortcut('Back to the grid', { Escape: () => this.close() }),

@@ -1,6 +1,7 @@
 import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { Shortcut } from '../../hooks/shortcuts/shortcut'
+import { UndoShortcut } from '../../hooks/shortcuts/undo-shortcut'
 import { useShortcuts } from '../../hooks/shortcuts/use-shortcuts'
 import { useLargeScreenshot } from '../../hooks/weekly-picks/use-large-screenshot'
 import { usePicksDraft } from '../../hooks/weekly-picks/use-picks-draft'
@@ -30,7 +31,7 @@ export function WeeklyPicksView({ api, session, onClose, ...props }: WeeklyPicks
     new Shortcut('Back to all the screenshots, or else to the grid', {
       Escape: () => (largeId === null ? onClose() : setLargeId(null)),
     }),
-    new Shortcut('Undo the last cull, delete or archive', { z: () => void session.undo() }),
+    UndoShortcut.build(session),
   ])
   return (
     <section className="weekly-picks">
