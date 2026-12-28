@@ -6,13 +6,15 @@ import { FrameCorners } from './frame-corners'
 
 interface CropStageProps extends CropStagePorts {
   photo: Photo
+  /** The photo's own ID, or that of the original an earlier crop was made from. */
+  pictureId: string
   isSaving: boolean
   /** Whether what the crop cuts off is black, not dimmed. */
   isLightsOut: boolean
 }
 
 /** The photo behind the frame. */
-export function CropStage({ photo, isSaving, isLightsOut, ...ports }: CropStageProps) {
+export function CropStage({ photo, pictureId, isSaving, isLightsOut, ...ports }: CropStageProps) {
   const { areaRef, frameSize, isLoaded, setMedia, placed, gestures, isTilting } =
     useCropStage(ports)
   const { width, height } = frameSize
@@ -22,7 +24,7 @@ export function CropStage({ photo, isSaving, isLightsOut, ...ports }: CropStageP
         <Cropper
           // The library misses a new size that comes with a new zoom.
           key={`${width} ${height}`}
-          image={PageApi.getWholePreviewUrl(photo.id)}
+          image={PageApi.getWholePreviewUrl(pictureId)}
           mediaProps={{ alt: photo.fileName, decoding: 'sync' }}
           style={{ mediaStyle: isLoaded ? {} : { visibility: 'hidden' } }}
           cropSize={frameSize}

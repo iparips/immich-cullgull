@@ -1,14 +1,18 @@
 import type { PageApi } from '../../../page-api'
+import type { CropRequest } from '../../../wire/models/crops/crop-requests'
 import type { CropFrameValues } from '../../../wire/models/crops/crop-start'
 import type { CullSessionRepository } from '../cull-session-repository'
 import type { AlbumReloader } from '../moves/album-reloader'
 import { CropBlocker } from './crop-blocker'
 import type { CropStep } from './crop-step'
 import { CropSwapper } from './crop-swapper'
+import { EarlierCrop } from './earlier-crop'
+import { SessionRecropper } from './session-recropper'
 
 /** Saves crops and takes them back, and shows the photo as Immich then has it. */
 export class SessionCropper {
   private readonly swapper: CropSwapper
+  private readonly recropper: SessionRecropper
 
   constructor(
     private readonly api: PageApi,
@@ -17,16 +21,22 @@ export class SessionCropper {
     private readonly albumReloader: AlbumReloader,
   ) {
     this.swapper = new CropSwapper(openAlbumId, sessionRepository)
+    this.recropper = new SessionRecropper(api, openAlbumId, sessionRepository, this.swapper)
   }
 
   /** Does nothing while CropBlocker has a reason. A refusal goes into the session's message. */
   async save(photoId: string, frame: CropFrameValues): Promise<void> {
     const contents = this.sessionRepository.get()
     if (CropBlocker.findReason(contents) !== null) return
-    const mark = contents.state.album.getMark(photoId)
+    const earlier = EarlierCrop.find(contents, photoId)
+    if (earlier) return this.finish(await this.recropper.save(earlier, frame))
+    await this.saveFirst(photoId, { frame, mark: contents.state.album.getMark(photoId) })
+  }
+
+  private async saveFirst(photoId: string, request: CropRequest): Promise<void> {
     this.sessionRepository.change({ isMoving: true, message: null })
     try {
-      this.swapper.swapIn(photoId, await this.api.saveCrop(photoId, { frame, mark }), mark)
+      this.swapper.swapIn(photoId, await this.api.saveCrop(photoId, request), request)
     } catch (error) {
       this.sessionRepository.addToMessage((error as Error).message)
     }
@@ -36,7 +46,10 @@ export class SessionCropper {
   /** Only for a step that UndoBlocker lets through. */
   async undo(step: CropStep): Promise<void> {
     this.sessionRepository.change({ isMoving: true, message: null })
-    const isShown = await this.takeBack(step)
+    await this.finish(await this.takeBack(step))
+  }
+
+  private async finish(isShown: boolean): Promise<void> {
     if (isShown) this.sessionRepository.change({ isMoving: false })
     else await this.albumReloader.reload()
   }

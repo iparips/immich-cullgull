@@ -40,6 +40,21 @@ export class UndoHistory {
     return new UndoHistory([...this.steps.slice(0, index), ...removalsSince])
   }
 
+  /** The step whose crop made the photo, if one did. */
+  findReplacement(photoId: string): CropStep | null {
+    const isMaker = (step: UndoStep): step is CropStep =>
+      step instanceof CropStep && step.request.kind === 'replacement' && step.photoId === photoId
+    return this.steps.find(isMaker) ?? null
+  }
+
+  /** Puts the crop last, as if just made. A removal made since leaves out its photo, which goes. */
+  renew(crop: CropStep, renewed: CropStep): UndoHistory {
+    const left = this.steps
+      .filter((step) => step !== crop)
+      .map((step) => (step instanceof AlbumRemoval ? step.without([crop.photoId]) : step))
+    return new UndoHistory([...left.filter((step) => step !== null), renewed])
+  }
+
   /** Takes these photos out of every removal from the album. */
   dropRemoved(albumId: string, photoIds: readonly string[]): UndoHistory {
     const left = this.steps.map((step) =>

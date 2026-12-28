@@ -2,10 +2,10 @@ import { PhotoReplacement } from '../../../culling'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type {
   CropOutcome,
+  CropRequest,
   CropUndoRequest,
   UndoneCrop,
 } from '../../../wire/models/crops/crop-requests'
-import type { PhotoMark } from '../../../wire/models/photo-mark'
 import { TIMELINE_ID } from '../../../wire/models/timeline'
 import { AlbumChange } from '../albums/album-change'
 import type { CullSessionRepository } from '../cull-session-repository'
@@ -20,8 +20,8 @@ export class CropSwapper {
     private readonly sessionRepository: CullSessionRepository,
   ) {}
 
-  /** The mark is the original's. A new photo does not take a cull. */
-  swapIn(photoId: string, outcome: CropOutcome, mark: PhotoMark): void {
+  /** The request's mark is the original's. A new photo does not take a cull. */
+  swapIn(photoId: string, outcome: CropOutcome, { frame, mark }: CropRequest): void {
     const { photo, undo } = outcome
     const isShown = undo.kind === 'edit' || this.isInOpenAlbum(undo.original.albums)
     this.nameOnCards(photo.id, undo)
@@ -31,7 +31,7 @@ export class CropSwapper {
       state: isShown
         ? new PhotoReplacement(photoId, photo, newMark).applyTo(state)
         : state.replaceAlbum(state.album.remove([photoId])),
-      history: history.add(new CropStep(photo.id, undo)),
+      history: history.add(new CropStep(photo.id, undo, frame)),
       replacedPhotos: isShown ? replacedPhotos.replace(photoId, photo.id) : replacedPhotos,
       message: CropSwapper.describe(outcome, isShown),
     })

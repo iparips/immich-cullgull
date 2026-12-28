@@ -1,4 +1,4 @@
-import { act, cleanup, renderHook } from '@testing-library/react'
+import { act, cleanup, fireEvent, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useTilting } from '../use-tilting'
 
@@ -29,6 +29,32 @@ describe('useTilting', () => {
     expect(result.current).toBe(true)
 
     wait(100)
+    expect(result.current).toBe(false)
+  })
+
+  it.each([
+    ['let go', fireEvent.pointerUp],
+    ['taken away', fireEvent.pointerCancel],
+  ])('stays true while the pointer is held, until a second after it is %s', (_, releaseFn) => {
+    const { result, rerender } = renderTilt()
+
+    fireEvent.pointerDown(document.body)
+    rerender({ tilt: 2 })
+    wait(5000)
+    expect(result.current).toBe(true)
+
+    releaseFn(document.body)
+    wait(900)
+    expect(result.current).toBe(true)
+    wait(100)
+    expect(result.current).toBe(false)
+  })
+
+  it('stays false when the pointer is held without tilting', () => {
+    const { result } = renderTilt()
+
+    fireEvent.pointerDown(document.body)
+
     expect(result.current).toBe(false)
   })
 })

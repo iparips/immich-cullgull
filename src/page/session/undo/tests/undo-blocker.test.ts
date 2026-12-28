@@ -6,6 +6,8 @@ import { CullStep } from '../../moves/cull-step'
 import { PhotoMove } from '../../moves/photo-move'
 import { UndoBlocker } from '../undo-blocker'
 
+const FRAME = { centreX: 5, centreY: 5, width: 3, height: 2, tilt: 0 }
+
 describe('UndoBlocker', () => {
   describe('isBlocked', () => {
     const cull = new CullStep([{ photoId: 'a', markBefore: 'none' }])
@@ -36,7 +38,7 @@ describe('UndoBlocker', () => {
       { hasUnsavedMarks: true },
       { changingAlbums: new Map([[beach.id, 'adding' as const]]) },
     ])('blocks a crop for %j', (fields) => {
-      const crop = new CropStep('a', { kind: 'edit', edits: [] })
+      const crop = new CropStep('a', { kind: 'edit', edits: [] }, FRAME)
 
       expect(UndoBlocker.isBlocked(aCullSession(fields), crop)).toBe(true)
     })
