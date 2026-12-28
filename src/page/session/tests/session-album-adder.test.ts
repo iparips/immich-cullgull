@@ -48,6 +48,7 @@ describe('SessionAlbumAdder', () => {
       toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
+      hasMistralKey: true,
       fullSizePixelBudget: 9,
     })
     fake.readOtherAlbumNames.mockResolvedValue({ a: ['Prints'] })

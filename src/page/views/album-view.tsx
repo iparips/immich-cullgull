@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../wire/models/timeline'
 import { GridArrangement } from '../hooks/grid/grid-arrangement'
@@ -11,6 +11,7 @@ import type { ChosenAlbum } from './album-picker'
 import { AlbumGrid } from './grid/album-grid'
 import { PhotoView } from './photo/photo-view'
 import { CompareView } from './side-by-side/compare-view'
+import { WeeklyPicksView } from './weekly-picks/weekly-picks-view'
 
 /** Holds the open album's session, and shows one view of it. */
 export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) {
@@ -36,7 +37,7 @@ interface AlbumScreenProps {
 }
 
 function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
-  const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
+  const { screen, viewedId, comparison, returnPlace, screenshots, ...screens } = useScreen(session)
   useBlurOnClick()
   const [arrangement, setArrangement] = useState(() => GridArrangement.start(albumId))
   const { album, groups } = session.state
@@ -74,6 +75,10 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
       </>
     )
   }
+  if (screen === 'weekly-picks') {
+    const view = { api, session, screenshots, onClose: screens.closeWeeklyPicks }
+    return <WeeklyPicksScreen {...{ name, message, view }} />
+  }
   return (
     <>
       <AlbumHeader name={name} hasAlbumsLink />
@@ -86,7 +91,25 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
         onLeave={screens.keepGridPlace}
         onCompare={screens.showGroup}
         onView={screens.showPhotos}
+        startSelectedIds={screenshots.map(({ id }) => id)}
+        onSummarise={screens.showWeeklyPicks}
       />
+    </>
+  )
+}
+
+interface WeeklyPicksScreenProps {
+  name: string
+  message: ReactNode
+  view: ComponentProps<typeof WeeklyPicksView>
+}
+
+function WeeklyPicksScreen({ name, message, view }: WeeklyPicksScreenProps) {
+  return (
+    <>
+      <AlbumHeader name={name} hasAlbumsLink />
+      {message}
+      <WeeklyPicksView {...view} />
     </>
   )
 }

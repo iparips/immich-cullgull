@@ -10,6 +10,7 @@ export interface SessionContents {
   otherAlbumNames: OtherAlbumNames | null
   hasUnsavedMarks: boolean
   isTrashOn: boolean
+  hasMistralKey: boolean
   /** True while photos move, or move back. Every change but adding to an album is ignored meanwhile. */
   isMoving: boolean
   fullSizePixelBudget: number

@@ -159,6 +159,21 @@ describe('PageApi', () => {
     })
   })
 
+  it('posts only the ID and isEdited of each screenshot, with the signal, and returns the answer', async () => {
+    const weeklyPicks = { picks: [], quotes: [], nothingFoundIds: ['a'], unusableIds: [] }
+    fetchFn.mockResolvedValue(Response.json(weeklyPicks))
+    const { signal } = new AbortController()
+
+    const answer = await api.readWeeklyPicks([aPhoto({ id: 'a', isEdited: true })], signal)
+
+    expect(fetchFn).toHaveBeenCalledWith('/api/weekly-picks', {
+      method: 'POST',
+      body: '{"screenshots":[{"id":"a","isEdited":true}]}',
+      signal,
+    })
+    expect(answer).toEqual(weeklyPicks)
+  })
+
   describe('images', () => {
     const { signal } = new AbortController()
 

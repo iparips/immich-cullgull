@@ -14,6 +14,7 @@ export function aPageApi() {
     markLookedAt: vi.spyOn(api, 'markLookedAt'),
     applyMarks: vi.spyOn(api, 'applyMarks'),
     archive: vi.spyOn(api, 'archive'),
+    readWeeklyPicks: vi.spyOn(api, 'readWeeklyPicks'),
     undo: vi.spyOn(api, 'undo'),
     listAddableAlbums: vi.spyOn(api, 'listAddableAlbums'),
     addToAlbum: vi.spyOn(api, 'addToAlbum'),

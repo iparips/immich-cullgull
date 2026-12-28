@@ -18,7 +18,13 @@ describe('AlbumView, archiving the open photo', () => {
   const openFirst = async (ids: string[]) => {
     const photos = ids.map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
     const marks = { pickedIds: [], culledIds: [], toArchiveIds: [], lookedAtIds: [] }
-    fake.readAlbum.mockResolvedValue({ photos, ...marks, isTrashOn: true, fullSizePixelBudget: 9 })
+    fake.readAlbum.mockResolvedValue({
+      photos,
+      ...marks,
+      isTrashOn: true,
+      hasMistralKey: true,
+      fullSizePixelBudget: 9,
+    })
     render(<AlbumView api={fake.api} album={album} />)
     fireEvent.doubleClick(await screen.findByAltText('a.jpg'))
   }

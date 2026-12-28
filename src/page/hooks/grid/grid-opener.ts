@@ -4,6 +4,7 @@ import { GroupOpener } from '../group-opener'
 export interface ScreenOpeners {
   onCompare: (groupIds: readonly string[]) => void
   onView: (photoIds: readonly string[]) => void
+  onSummarise: (photoIds: readonly string[]) => void
 }
 
 /** What Open, Compare and Enter open from the grid. */
@@ -34,6 +35,11 @@ export class GridOpener {
 
   compareGroup(): void {
     GroupOpener.open(this.session, this.groupIndex, this.screens.onCompare)
+  }
+
+  /** Sends the selected photos to be read. */
+  summarise(): void {
+    this.screens.onSummarise([...this.selectedIds])
   }
 
   openWithEnter(): void {

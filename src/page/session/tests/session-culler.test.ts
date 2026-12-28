@@ -23,7 +23,7 @@ describe('Undoing culls', () => {
     fake.readAlbum.mockResolvedValue({
       photos: ['a', 'b', 'c'].map((id) => aPhoto({ id })),
       ...{ pickedIds: ['a'], culledIds: ['c'], toArchiveIds: [], lookedAtIds: [] },
-      ...{ isTrashOn: true, fullSizePixelBudget: 9 },
+      ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
     })
     await CullSessionFactory.open(fake.api, 'album-1', (changed) => {
       session = changed
@@ -59,7 +59,7 @@ describe('Undoing culls', () => {
     fake.readAlbum.mockResolvedValue({
       photos: [...photos, aPhoto({ id: 'c' })],
       ...{ pickedIds: ['a'], culledIds: ['b', 'c'], toArchiveIds: [], lookedAtIds: [] },
-      ...{ isTrashOn: true, fullSizePixelBudget: 9 },
+      ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
     })
 
     expect(getUndoLabel()).toBe('archive of 1')

@@ -7,7 +7,8 @@ import { MoveUndoer } from '../../moves/move-undoer'
 import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoTrasher } from '../../moves/photo-trasher'
 import { PhotoMover } from '../../moves/photo-mover'
-import { aFakeAlbumAdder, aFakeImmich } from '../../tests/fakes'
+import { aFakeAlbumAdder, aFakeImmich, aFakeWeeklyPicksReader } from '../../tests/fakes'
+import type { WeeklyPicksReader } from '../../weekly-picks/weekly-picks-reader'
 
 const ALBUM = '11111111-1111-4111-8111-111111111111'
 const PHOTO = '22222222-2222-4222-8222-222222222222'
@@ -28,8 +29,15 @@ describe('ApiRoutes', () => {
   let lookedAtRepository: PhotoIdRepository
   let photoMover: PhotoMover
   let moveUndoer: MoveUndoer
+  let weeklyPicksReader: WeeklyPicksReader | null
   let routes: ApiRoutes
 
+  const buildRoutes = () =>
+    new ApiRoutes({
+      ...{ ...immich, lookedAtRepository, photoMover, moveUndoer, weeklyPicksReader },
+      ...aFakeAlbumAdder(),
+      fullSizePixelBudget: 9,
+    })
   const send = (method: string, path: string, body?: unknown) =>
     routes.handle(
       new Request(`http://localhost:2285${path}`, { method, body: JSON.stringify(body) }),
@@ -41,18 +49,11 @@ describe('ApiRoutes', () => {
     vi.spyOn(lookedAtRepository, 'readAll').mockResolvedValue(new Set())
     vi.spyOn(lookedAtRepository, 'add').mockResolvedValue()
     ;({ photoMover, moveUndoer } = buildMoveServices(immich))
+    weeklyPicksReader = aFakeWeeklyPicksReader(immich.imageReader)
     vi.spyOn(photoMover, 'applyMarks')
     vi.spyOn(photoMover, 'archive')
     vi.spyOn(moveUndoer, 'undo').mockResolvedValue()
-    routes = new ApiRoutes({
-      ...immich,
-      lookedAtRepository,
-      photoMover,
-      moveUndoer,
-      fullSizePixelBudget: 9,
-      ...aFakeAlbumAdder(),
-      weeklyPicksReader: null,
-    })
+    routes = buildRoutes()
   })
 
   describe('albums', () => {
@@ -68,7 +69,7 @@ describe('ApiRoutes', () => {
       ])
     })
 
-    it("returns an album's photos, marks, looked-at IDs, trash state and pixel budget", async () => {
+    it("returns an album's photos, marks, looked-at IDs, trash state, pixel budget and that there is a Mistral key", async () => {
       const photo = aPhoto({ id: PHOTO })
       immich.readPhotos.mockResolvedValue([photo])
       const marks = { pickedIds: ['p'], culledIds: ['c'], toArchiveIds: ['t'] }
@@ -83,8 +84,18 @@ describe('ApiRoutes', () => {
         ...marks,
         lookedAtIds: [PHOTO],
         isTrashOn: true,
+        hasMistralKey: true,
         fullSizePixelBudget: 9,
       })
+    })
+
+    it('says there is no Mistral key when nothing can read screenshots', async () => {
+      weeklyPicksReader = null
+      routes = buildRoutes()
+
+      const response = await send('GET', `/api/albums/${ALBUM}`)
+
+      expect(await response?.json()).toMatchObject({ hasMistralKey: false })
     })
 
     it('reads the timeline', async () => {

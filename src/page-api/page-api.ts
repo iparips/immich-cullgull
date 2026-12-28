@@ -9,6 +9,7 @@ import type { MarksRequest, UndoRequest } from '../wire/models/move-requests'
 import type { OtherAlbumNames } from '../wire/models/other-album-names'
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark } from '../wire/models/photo-mark'
+import type { WeeklyPicks } from '../wire/models/weekly-picks'
 
 /** The page's own server. Every method throws with the server's message when it refuses. */
 export class PageApi {
@@ -47,6 +48,11 @@ export class PageApi {
     return this.postJson(`/api/albums/${albumId}/archive`, { photoIds })
   }
 
+  readWeeklyPicks(photos: readonly Photo[], signal: AbortSignal): Promise<WeeklyPicks> {
+    const screenshots = photos.map(({ id, isEdited }) => ({ id, isEdited }))
+    return this.postJson('/api/weekly-picks', { screenshots }, signal)
+  }
+
   async undo(request: UndoRequest): Promise<void> {
     await this.send('/api/undo', { method: 'POST', body: JSON.stringify(request) })
   }
@@ -77,8 +83,8 @@ export class PageApi {
     return (await response.json()) as T
   }
 
-  private async postJson<T>(path: string, body: object): Promise<T> {
-    const response = await this.send(path, { method: 'POST', body: JSON.stringify(body) })
+  private async postJson<T>(path: string, body: object, signal?: AbortSignal): Promise<T> {
+    const response = await this.send(path, { method: 'POST', body: JSON.stringify(body), signal })
     return (await response.json()) as T
   }
 

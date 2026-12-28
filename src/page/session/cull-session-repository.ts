@@ -10,6 +10,7 @@ const NOTHING_READ_YET: SessionContents = {
   otherAlbumNames: null,
   hasUnsavedMarks: false,
   isTrashOn: false,
+  hasMistralKey: false,
   isMoving: false,
   fullSizePixelBudget: 0,
   message: null,

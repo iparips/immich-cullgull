@@ -16,6 +16,9 @@ import { AlbumAdder } from '../album-adds/album-adder'
 import { LastAlbumRepository } from '../album-adds/last-album-repository'
 import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
+import { PickMerger } from '../weekly-picks/pick-merger'
+import { ScreenshotReader } from '../weekly-picks/screenshot-reader'
+import { WeeklyPicksReader } from '../weekly-picks/weekly-picks-reader'
 
 function buildServices() {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
@@ -95,4 +98,13 @@ export function aFakeImmich() {
 export function aFakeMistral() {
   const sender = new MistralRequestSender(new MistralSettings('key', 'model'), vi.fn())
   return { sender, askForJson: vi.spyOn(sender, 'askForJson') }
+}
+
+/** A reader of screenshots whose read method is replaced by a mock. */
+export function aFakeWeeklyPicksReader(imageReader: ImageReader): WeeklyPicksReader {
+  const { sender } = aFakeMistral()
+  const screenshotReader = new ScreenshotReader(imageReader, sender)
+  const reader = new WeeklyPicksReader(screenshotReader, new PickMerger(sender))
+  vi.spyOn(reader, 'read')
+  return reader
 }

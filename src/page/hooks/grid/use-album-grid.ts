@@ -20,6 +20,8 @@ export interface AlbumGridPorts extends ScreenOpeners {
   onArrange: (arrangement: GridArrangement) => void
   /** Where the grid was when the user left it, or null to start afresh. */
   returnPlace: GridPlace | null
+  /** Selected when the grid opens. */
+  startSelectedIds: readonly string[]
   /** Told before the grid gives way to another view. */
   onLeave: (place: GridPlace) => void
 }
@@ -35,7 +37,7 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const [initialId] = useState(() => findInitialId(ports, photoIds))
   const startId = useSelectedGroupStart(session)
   const list = usePhotoList(photoIds, { initialId, startId, ...buildRowPorts(listing) })
-  const selection = usePhotoSelection(photoIds)
+  const selection = usePhotoSelection(photoIds, ports.startSelectedIds)
   const screens = buildScreens(ports, listing, list)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
   const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))
@@ -91,9 +93,9 @@ function getSelectedGroupStart({ state }: CullSession): string | null {
   return state.getCurrentGroup()?.photoIds[0] ?? null
 }
 
-/** Measures where the grid is before either view takes its place. */
+/** Measures where the grid is before another view takes its place. */
 function buildScreens(
-  { onCompare, onView, onLeave }: AlbumGridPorts,
+  { onCompare, onView, onSummarise, onLeave }: AlbumGridPorts,
   listing: GridListing,
   { listRef, focusedId }: Pick<ReturnType<typeof usePhotoList>, 'listRef' | 'focusedId'>,
 ): ScreenOpeners {
@@ -104,7 +106,11 @@ function buildScreens(
     leave()
     openFn(ids)
   }
-  return { onCompare: leaveThen(onCompare), onView: leaveThen(onView) }
+  return {
+    onCompare: leaveThen(onCompare),
+    onView: leaveThen(onView),
+    onSummarise: leaveThen(onSummarise),
+  }
 }
 
 /** Starts again from the top, which is where the last photo of the old order goes. */

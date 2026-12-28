@@ -40,6 +40,7 @@ describe('GridConsole', () => {
       ['Delete the culled (Shift+X)', true],
       ['Archive the selected (Shift+A)', true],
       ['Delete the 3 unpicked', true],
+      ['Summarise with Mistral', true],
     ])
     expect(getButtons('Undo')).toEqual([['Undo (Z)', true]])
   })

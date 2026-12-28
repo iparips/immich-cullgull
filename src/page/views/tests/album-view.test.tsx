@@ -15,6 +15,7 @@ const contents = {
   toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
+  hasMistralKey: true,
   fullSizePixelBudget: 9,
 }
 
