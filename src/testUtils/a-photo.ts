@@ -8,6 +8,8 @@ export function aPhoto(fields: Partial<Photo> = {}): Photo {
     width: 4000,
     height: 3000,
     fileSizeBytes: null,
+    hasCameraDetails: true,
+    thumbhash: null,
     isVideo: false,
     isEdited: false,
     isFavourite: false,

@@ -10,6 +10,7 @@ const anAsset = (fields: object = {}) => ({
   width: 4000,
   height: 3000,
   type: 'IMAGE',
+  thumbhash: 'AAAAAAA=',
   isEdited: false,
   isFavorite: true,
   ...fields,
@@ -21,6 +22,8 @@ const expectedPhoto = {
   width: 4000,
   height: 3000,
   fileSizeBytes: null,
+  hasCameraDetails: false,
+  thumbhash: 'AAAAAAA=',
   isVideo: false,
   isEdited: false,
   isFavourite: true,
@@ -55,6 +58,19 @@ describe('AssetSearcher', () => {
 
       expect(sendJson.mock.calls[0][2]).toMatchObject({ withExif: true })
       expect(photos).toEqual([{ ...expectedPhoto, fileSizeBytes: 4_213_554 }])
+    })
+
+    it.each([
+      ['a make', { make: 'Any', model: null }, true],
+      ['a model', { make: null, model: 'Any' }, true],
+      ['neither', { make: null, model: null }, false],
+    ])('sets hasCameraDetails from a file with %s', async (_, exifInfo, expected) => {
+      const { sender, sendJson } = aFakeSender()
+      sendJson.mockResolvedValue(aPage([anAsset({ exifInfo })]))
+
+      const [photo] = await new AssetSearcher(sender).findPhotos(filter, true)
+
+      expect(photo.hasCameraDetails).toBe(expected)
     })
 
     it("sends each cursor on and returns every page's photos in order when there are several", async () => {

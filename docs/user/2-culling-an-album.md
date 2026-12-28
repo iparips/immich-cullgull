@@ -12,6 +12,7 @@ Use whichever leaves you fewer photos to mark. Nothing is deleted until you pres
 A group is a set of photos to compare. Each has its own colour in the grid.
 
 - "Auto group" groups photos taken close together. A photo joins the group when it was taken within 10 seconds of the one before it. Change "Auto group tolerance (sec)" to widen or narrow that.
+- Some photos have no camera details, such as those saved from WhatsApp. Their time is often when the file was saved, so "Auto group" also needs them to look much alike. It misses some repeats this way, and can still join photos that only look alike. Group those it misses by hand.
 - To group photos by hand, select them and press G. "Auto group" keeps the groups you made by hand.
 - "Auto group" skips photos you have already looked at. To have them offered again, see [Starting Again](9-troubleshooting.md#starting-again).
 - Videos cannot be grouped.

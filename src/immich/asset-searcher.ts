@@ -17,10 +17,11 @@ interface FoundAsset {
   width: number | null
   height: number | null
   type: string
+  thumbhash: string | null
   isEdited: boolean
   isFavorite: boolean
   /** Left out unless withExif asks for it. */
-  exifInfo?: { fileSizeInByte: number | null }
+  exifInfo?: { fileSizeInByte: number | null; make: string | null; model: string | null }
 }
 
 interface SearchPage {
@@ -30,9 +31,9 @@ interface SearchPage {
 export class AssetSearcher {
   constructor(private readonly sender: ImmichRequestSender) {}
 
-  /** Never returns trashed photos. File sizes make a longer answer, so they come only when asked for. */
-  async findPhotos(filter: AssetFilter, withFileSizes = false): Promise<Photo[]> {
-    const query = { filter: { ...filter, trashedAt: { eq: null } }, withExif: withFileSizes }
+  /** Never returns trashed photos. File sizes and cameras make a longer answer, so they come only when asked for. */
+  async findPhotos(filter: AssetFilter, withExif = false): Promise<Photo[]> {
+    const query = { filter: { ...filter, trashedAt: { eq: null } }, withExif }
     return (await this.readPagesFrom(query)).map((asset) => AssetSearcher.buildPhoto(asset))
   }
 
@@ -55,6 +56,8 @@ export class AssetSearcher {
       width: asset.width ?? 1,
       height: asset.height ?? 1,
       fileSizeBytes: asset.exifInfo?.fileSizeInByte ?? null,
+      hasCameraDetails: Boolean(asset.exifInfo?.make || asset.exifInfo?.model),
+      thumbhash: asset.thumbhash,
       isVideo: asset.type === 'VIDEO',
       isEdited: asset.isEdited,
       isFavourite: asset.isFavorite,

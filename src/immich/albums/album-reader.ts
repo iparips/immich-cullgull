@@ -58,7 +58,7 @@ export class AlbumReader {
     }))
   }
 
-  /** Oldest first, with their file sizes. */
+  /** Oldest first, with their file sizes and whether a camera is named. */
   async readPhotos(albumId: string): Promise<Photo[]> {
     const photos = await this.searcher.findPhotos(ScopeFilter.build(albumId), true)
     return photos.sort(

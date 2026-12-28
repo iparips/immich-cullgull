@@ -5,6 +5,9 @@ import { TimeGrouper } from '../time-grouper'
 
 const at = (id: string, seconds: number) =>
   aPhoto({ id, takenAt: new Date(Date.UTC(2026, 4, 1) + seconds * 1000).toISOString() })
+/** Plain grey, in base64: only the lightness in the first byte differs. */
+const DARK = btoa('\x10\x08\x02\x07\x00')
+const LIGHT = btoa('\x30\x08\x02\x07\x00')
 const timeGroup = (...photoIds: string[]) => ({ photoIds, isMadeByHand: false })
 /** Leaves out the IDs, which are random. */
 const group = (photos: Photo[], gapSeconds: number) =>
@@ -41,6 +44,33 @@ describe('TimeGrouper', () => {
       const photos = [at('c', 61), at('a', 0), at('b', 60), at('z', 1)]
 
       expect(group(photos, 10)).toEqual([timeGroup('a', 'z'), timeGroup('b', 'c')])
+    })
+
+    describe('without camera details', () => {
+      const unknown = (id: string, seconds: number, thumbhash: string | null) => ({
+        ...at(id, seconds),
+        ...{ hasCameraDetails: false, thumbhash },
+      })
+
+      it('groups only the photos that look alike, though others come between', () => {
+        const photos = [unknown('a', 0, DARK), unknown('b', 0, LIGHT), unknown('c', 1, DARK)]
+
+        expect(group(photos, 10)).toEqual([timeGroup('a', 'c')])
+      })
+
+      it('separates photos that look alike but are over the gap apart', () => {
+        expect(group([unknown('a', 0, DARK), unknown('b', 11, DARK)], 10)).toEqual([])
+      })
+
+      it('leaves out photos whose look Immich does not know', () => {
+        expect(group([unknown('a', 0, null), unknown('b', 0, null)], 10)).toEqual([])
+      })
+
+      it('keeps them apart from photos with camera details', () => {
+        const photos = [{ ...at('a', 0), thumbhash: DARK }, unknown('b', 0, DARK), at('c', 1)]
+
+        expect(group(photos, 10)).toEqual([timeGroup('a', 'c')])
+      })
     })
   })
 })
