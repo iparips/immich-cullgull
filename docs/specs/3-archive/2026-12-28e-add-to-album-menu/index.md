@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. Built on the branch add-to-album-menu, in a worktree beside the build of [weekly picks](../2026-12-28d-screenshot-picks/index.md).
+Shipped 2026-12-28 in 53d8d08.
 
 | Stage        | Reviewed   | Findings                           |
 |--------------|------------|------------------------------------|

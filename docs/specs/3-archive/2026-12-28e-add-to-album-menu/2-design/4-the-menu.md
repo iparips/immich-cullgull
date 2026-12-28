@@ -94,4 +94,4 @@ It has merged, month headings and favourites included. Its [interfaces](../../..
 
 ### Weekly Picks
 
-[Weekly picks](../../2026-12-28d-screenshot-picks/2-design/2-design.md) also adds services, routes and a log line, and is being built at the same time, on a branch of its own. Either can merge first. The second one has to make room for a line more in buildRoutes in src/main.ts, which has a limit of 20.
+[Weekly picks](../../../3-archive/2026-12-28d-screenshot-picks/2-design/2-design.md) also adds services, routes and a log line, and is being built at the same time, on a branch of its own. Either can merge first. The second one has to make room for a line more in buildRoutes in src/main.ts, which has a limit of 20.

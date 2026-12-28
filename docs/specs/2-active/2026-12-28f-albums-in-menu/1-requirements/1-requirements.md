@@ -72,8 +72,8 @@ Also in: - Camera
 
 ### Project
 
-- [Album menu](../../2026-12-28e-add-to-album-menu/2-design/2-design.md) - open when changing the menu. It built the menu and the adding that this extends
-- [Weekly picks](../../2026-12-28d-screenshot-picks/2-design/2-design.md) - open before building. It is built on the branch screenshot-picks, not merged, and changes some of the same files
+- [Album menu](../../../3-archive/2026-12-28e-add-to-album-menu/2-design/2-design.md) - open when changing the menu. It built the menu and the adding that this extends
+- [Weekly picks](../../../3-archive/2026-12-28d-screenshot-picks/2-design/2-design.md) - open before building. It is built on the branch screenshot-picks, not merged, and changes some of the same files
 
 ### Architecture
 

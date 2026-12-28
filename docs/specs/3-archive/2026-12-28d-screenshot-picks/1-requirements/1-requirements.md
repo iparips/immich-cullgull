@@ -73,7 +73,7 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 ### Project
 
 - [Grid console](../../../3-archive/2026-12-28c-grid-console/1-requirements/4-album-grid.md) - open when placing the button. It moved the grid's controls into a panel and sorted them by kind
-- [View addresses](../../2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when adding the weekly picks screen, since it gives each view an address
+- [View addresses](../../../2-active/2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when adding the weekly picks screen, since it gives each view an address
 
 ### Architecture
 

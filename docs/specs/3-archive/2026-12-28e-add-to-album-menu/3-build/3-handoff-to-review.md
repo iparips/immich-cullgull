@@ -22,7 +22,7 @@ Checked in headless Chrome on the last commit, with made-up photos and a stand-i
 
 Left for later:
 
-- [Weekly picks](../../2026-12-28d-screenshot-picks/index.md) had not merged into main when this build ended. Whichever branch merges second merges main into itself, resolves the conflicts, then runs the gate and the Chrome checks again.
+- [Weekly picks](../../../3-archive/2026-12-28d-screenshot-picks/index.md) had not merged into main when this build ended. Whichever branch merges second merges main into itself, resolves the conflicts, then runs the gate and the Chrome checks again.
 - The [acceptance criteria](../1-requirements/3-acceptance-criteria.md) need a real Immich and the user's key.
 
 Findings cleared:

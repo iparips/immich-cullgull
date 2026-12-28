@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to build the feature. It runs in a git worktree of its own, beside the checkout where weekly picks is being built.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28e-add-to-album-menu: a right-click menu in the album grid that adds photos to an album, or to a new one.
+Build the spec in docs/specs/3-archive/2026-12-28e-add-to-album-menu: a right-click menu in the album grid that adds photos to an album, or to a new one.
 
 Read first: index.md, everything in 1-requirements, then in 2-design: 2-design.md, 3-adding-photos.md, 5-tasks.md and 7-decisions.md. Read the rest just before the commit that needs it: 4-the-menu.md and the wireframes for the menu, 6-readme-text.md for the last two commits, and with each commit its files in interfaces and unit-tests.
 

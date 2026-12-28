@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. Built on the branch screenshot-picks, with its review owed. No design review covers what came after the first: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md).
+Shipped 2026-12-28 in 30c13e8.
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|

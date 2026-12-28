@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to write the design.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-28d-screenshot-picks. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-28d-screenshot-picks. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, then in 1-requirements: 1-requirements.md, the decisions folder, 3-acceptance-criteria.md and 4-review.md. D1 to D3 are settled: implement them, do not reopen them.
 

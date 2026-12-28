@@ -8,7 +8,7 @@ updated: 2026-12-28
 Spent: it started the design session on 2026-12-28.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-28e-add-to-album-menu. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-28e-add-to-album-menu. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, then in 1-requirements: 1-requirements.md, the decisions folder, 3-acceptance-criteria.md and 4-review.md. D1 to D4 are settled, and D4 replaces the answer to D1: implement them, do not reopen them.
 
