@@ -60,7 +60,15 @@ A cull marks a photo for deletion.
 
 ## Cropping and Straightening
 
-With one photo open, press "Crop" or C. Choose landscape or portrait and a shape, then drag and zoom the photo behind the frame. The slider, or the left and right arrow keys, tilts the photo by 0.1 degrees, and by 1 degree with Shift. Enter saves, R resets and Escape cancels.
+With one photo open, press "Crop" or C. Enter saves, R resets and Escape cancels.
+
+- Drag a corner of the frame to make the crop smaller or larger. It keeps its shape, and the frame fills the view again once you let go.
+- Choose landscape or portrait and a shape, or keep the photo's own with "Original".
+- Drag the photo to move it behind the frame. Scrolling, + and - zoom it.
+- To tilt the photo, hold the mouse button just outside a corner, where the pointer turns into a curved arrow, and drag. The slider tilts it too, and so do the left and right arrow keys: by 0.1 degrees, or by 1 degree with Shift.
+- Press L to black out what the crop cuts off, and L again to bring it back.
+
+What saving does depends on the tilt:
 
 - Without a tilt, the crop is an edit in Immich. The original file is unchanged, and you can change or remove the crop here or in Immich.
 - With a tilt, the page uploads a new photo named after the original, such as IMG_0001-cropped.jpg. It has the original's date, place, camera, description, rating, tags, pick, favourite and albums.

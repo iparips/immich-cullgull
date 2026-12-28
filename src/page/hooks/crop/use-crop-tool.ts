@@ -6,6 +6,7 @@ import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { CropActions } from './crop-actions'
 import { CropDraft } from './crop-draft'
 import { useCropStart } from './use-crop-start'
+import { useLightsOut } from './use-lights-out'
 
 export interface CropToolPorts {
   api: PageApi
@@ -28,7 +29,9 @@ export function useCropTool({ api, session, photo, onClose }: CropToolPorts) {
     (changeDraftFn) => setChanged((last) => opened && changeDraftFn(last ?? opened)),
     onClose,
   )
-  const pane = useShortcuts(actions.buildShortcuts(draft))
+  const { isLightsOut, shortcut } = useLightsOut()
+  const pane = useShortcuts([...actions.buildShortcuts(draft), shortcut])
   const blocker = actions.findBlocker(draft)
-  return { start, draft, failure, actions, pane, blocker, isSaving: session.isMoving }
+  const isSaving = session.isMoving
+  return { start, draft, failure, actions, pane, blocker, isSaving, isLightsOut }
 }

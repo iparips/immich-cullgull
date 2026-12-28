@@ -2,18 +2,22 @@ import Cropper from 'react-easy-crop'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { type CropStagePorts, useCropStage } from '../../hooks/crop/use-crop-stage'
+import { FrameCorners } from './frame-corners'
 
 interface CropStageProps extends CropStagePorts {
   photo: Photo
+  isSaving: boolean
+  /** Whether what the crop cuts off is black, not dimmed. */
+  isLightsOut: boolean
 }
 
 /** The photo behind the frame. */
-export function CropStage({ photo, ...ports }: CropStageProps) {
+export function CropStage({ photo, isSaving, isLightsOut, ...ports }: CropStageProps) {
   const { areaRef, frameSize, isLoaded, setMedia, placed, gestures, isTilting } =
     useCropStage(ports)
   const { width, height } = frameSize
   return (
-    <div className="crop-stage" ref={areaRef}>
+    <div className={isLightsOut ? 'crop-stage lights-out' : 'crop-stage'} ref={areaRef}>
       {width > 0 && (
         <Cropper
           // The library misses a new size that comes with a new zoom.
@@ -32,6 +36,7 @@ export function CropStage({ photo, ...ports }: CropStageProps) {
           {...gestures}
         />
       )}
+      {isLoaded && !isSaving && <FrameCorners {...ports} {...{ areaRef, frameSize }} />}
     </div>
   )
 }
