@@ -23,6 +23,8 @@ Git ignores .env. Only the page's own server reads the keys, and they never reac
 
 Groups are kept for each album, in the browser you made them in. Clearing the browser's data for localhost also clears the groups. With one album open in two tabs, the last change to the groups wins.
 
+The size chosen with "Thumbnail size" is kept too, once for all albums. Clearing the same data sets it back to the smallest.
+
 ## Kept on Disk
 
 | File                          | Remembers                        | If you delete it                                       |

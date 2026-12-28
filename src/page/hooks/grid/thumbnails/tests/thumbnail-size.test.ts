@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest'
+import { ThumbnailSize } from '../thumbnail-size'
+
+describe('ThumbnailSize', () => {
+  describe('parse', () => {
+    it('gives the height stored', () => {
+      expect(ThumbnailSize.parse('320').imageHeight).toBe(320)
+    })
+
+    it.each([
+      ['nothing stored', null],
+      ['text that is no number', 'large'],
+      ['a height below the smallest', '144'],
+      ['a height above the largest', '496'],
+      ['a height between two steps', '170'],
+    ])('is the smallest for %s', (_, text) => {
+      expect(ThumbnailSize.parse(text)).toBe(ThumbnailSize.SMALLEST)
+    })
+  })
+
+  describe('cellHeight and columnWidth', () => {
+    it.each([
+      ['304 high and 190 wide at the smallest', ThumbnailSize.SMALLEST, 304, 190],
+      ['624 high and 570 wide at the largest', ThumbnailSize.LARGEST, 624, 570],
+    ])('is %s', (_, size, cellHeight, columnWidth) => {
+      expect([size.cellHeight, size.columnWidth]).toEqual([cellHeight, columnWidth])
+    })
+  })
+})

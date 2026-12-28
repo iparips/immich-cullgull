@@ -2,11 +2,13 @@ import type { ReactNode } from 'react'
 import type { PhotoOrder } from '../../../../culling'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
+import type { ThumbnailSizeState } from '../../../hooks/grid/thumbnails/use-thumbnail-size'
 import type { CullSession } from '../../../session/cull-session'
 import { ControlSection } from '../../sections/control-section'
 import { ChoiceSelect } from './choice-select'
 import { DeleteGroupButton } from './delete-group-button'
 import { FilterControls } from './filter-controls'
+import { SizeSlider } from './size-slider'
 
 const ORDERS: readonly { value: PhotoOrder; label: string }[] = [
   { value: 'oldest', label: 'Oldest first' },
@@ -18,10 +20,12 @@ interface ViewSectionProps {
   arrangement: GridArrangement
   onArrange: (arrangement: GridArrangement) => void
   grid: AlbumGridState
+  thumbnails: ThumbnailSizeState
 }
 
-/** Filters, sorts and groups the photos. It marks and moves none. */
-export function ViewSection({ session, arrangement, onArrange, grid }: ViewSectionProps) {
+/** Filters, sorts, groups and enlarges the photos. It marks and moves none. */
+export function ViewSection(props: ViewSectionProps) {
+  const { session, arrangement, onArrange, grid, thumbnails } = props
   const { album } = session.state
   return (
     <ControlSection kind="View">
@@ -43,6 +47,9 @@ export function ViewSection({ session, arrangement, onArrange, grid }: ViewSecti
       <ViewBlock label="Group">
         <GroupControls {...{ arrangement, onArrange, grid }} />
       </ViewBlock>
+      <ViewBlock label="Size">
+        <SizeSlider {...thumbnails} />
+      </ViewBlock>
     </ControlSection>
   )
 }
@@ -55,7 +62,9 @@ function ViewBlock({ label, children }: { label: string; children: ReactNode }) 
   )
 }
 
-function GroupControls({ arrangement, onArrange, grid }: Omit<ViewSectionProps, 'session'>) {
+type GroupControlsProps = Pick<ViewSectionProps, 'arrangement' | 'onArrange' | 'grid'>
+
+function GroupControls({ arrangement, onArrange, grid }: GroupControlsProps) {
   return (
     <>
       <button

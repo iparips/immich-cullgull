@@ -15,6 +15,7 @@ The controls beside the grid work in every album.
 - "Landscape" and "Portrait" show only photos of that shape. A square photo shows only under "All orientations".
 - "Oldest first" and "Newest first" order the photos. The timeline opens newest first, and an album oldest first. Groups are numbered in the order the photos show.
 - "Group by month" puts a heading above each month's photos. It starts on in the timeline and off in an album, and changes no group.
+- "Thumbnail size" enlarges the photos. The size stays the same in every album, and after a reload.
 
 "Auto group" keeps to the year chosen, but not to the other filters. How deletes treat them is in [Deleting and Restoring](5-deleting-and-restoring.md#what-each-delete-takes).
 
