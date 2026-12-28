@@ -50,7 +50,25 @@ describe('FilterControls', () => {
 
     choose('Photos to show', 'culled')
 
-    expect(getOptions('Photos to show')).toEqual(['All', 'Unpicked', 'Culled', 'Picked'])
+    expect(getOptions('Photos to show')).toEqual([
+      'All',
+      'Unpicked',
+      'Culled',
+      'Picked',
+      'Starred',
+      'Starred or Picked',
+    ])
     expect(onFilter.mock.calls).toEqual([[new PhotoFilter('culled', 2019)]])
+  })
+
+  it.each([
+    ['portrait', 'portrait'],
+    ['', null],
+  ] as const)('passes on the orientation chosen with "%s" as %s', (value, expected) => {
+    renderControls(new PhotoFilter('picked', 2019, 'landscape'))
+
+    choose('Orientation', value)
+
+    expect(onFilter.mock.calls).toEqual([[new PhotoFilter('picked', 2019, expected)]])
   })
 })

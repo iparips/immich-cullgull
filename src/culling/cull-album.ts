@@ -72,6 +72,14 @@ export class CullAlbum {
     return this.photos.filter((photo) => photo.id === shownId || filter.passes(photo, this.marks))
   }
 
+  /** Those not picked of the filter's year that its other parts hide. */
+  countHiddenUnpicked(filter: PhotoFilter): number {
+    const hidden = this.getPhotosOf(filter.year).filter(
+      (photo) => !this.pickedIds.has(photo.id) && !filter.passes(photo, this.marks),
+    )
+    return hidden.length
+  }
+
   setMark(photoId: string, mark: PhotoMark): CullAlbum {
     return new CullAlbum(
       this.photos,

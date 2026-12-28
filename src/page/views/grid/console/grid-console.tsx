@@ -1,4 +1,4 @@
-import type { CullState } from '../../../../culling'
+import type { CullState, PhotoFilter } from '../../../../culling'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { MoveAction } from '../../../hooks/move-actions/move-action'
@@ -58,13 +58,19 @@ function describeGroups({ groups, currentIndex }: CullState): string {
 /** The culled go whatever the year, and the unpicked only from the year chosen. */
 function buildMoveActions(props: GridConsoleProps): MoveAction[] {
   const { session, canDeleteUnpicked, grid } = props
-  const { year } = props.arrangement.filter
+  const { filter } = props.arrangement
   const { album } = session.state
-  const yearIds = album.getPhotosOf(year).map(({ id }) => id)
+  const yearIds = album.getPhotosOf(filter.year).map(({ id }) => id)
   const factory = new MoveActionFactory(session)
   const actions = [grid.actions.buildTrashCulled(), grid.actions.selected.buildArchive()]
   if (!canDeleteUnpicked) return actions
-  const labelEnd = year === null ? '' : ` of ${year}`
+  const labelEnd = describeUnpicked(filter, album.countHiddenUnpicked(filter))
   const trashFn = () => void session.trashUnpicked(yearIds)
   return [...actions, factory.buildTrashUnpicked(yearIds, trashFn, { labelEnd, needsPick: true })]
+}
+
+/** Says when the delete takes photos that the grid does not show. */
+function describeUnpicked({ year }: PhotoFilter, hiddenCount: number): string {
+  const ofYear = year === null ? '' : ` of ${year}`
+  return hiddenCount === 0 ? ofYear : `${ofYear} (${hiddenCount} hidden)`
 }

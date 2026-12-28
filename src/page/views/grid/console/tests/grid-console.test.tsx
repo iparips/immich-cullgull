@@ -67,6 +67,18 @@ describe('GridConsole', () => {
     expect(session.trashUnpicked).toHaveBeenCalledWith(['2020', '2020b'])
   })
 
+  it('says how many of the unpicked the filters hide, and still deletes them', () => {
+    const portrait = aPhoto({ ...photos[2], width: 3000, height: 4000 })
+    const state = aCullState({ photos: [photos[0], photos[1], portrait], pickedIds: ['2020'] })
+    const session = aCullSession({ state })
+    const arrangement = new GridArrangement(new PhotoFilter('all', 2020, 'landscape'))
+    renderGrid(session, 2020, { arrangement })
+
+    fireEvent.click(screen.getByText('Delete the 1 unpicked of 2020 (1 hidden)'))
+
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['2020', '2020b'])
+  })
+
   it('has no button to delete the unpicked when canDeleteUnpicked is false', () => {
     renderGrid(aCullSession(), null, { canDeleteUnpicked: false })
 

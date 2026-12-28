@@ -221,9 +221,11 @@ A message naming 403 means the API key lacks asset.update.
 Choose a year beside the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album. The timeline opens newest first, and an album oldest first.
 
 - "Auto group" and "Delete the unpicked" keep to the year chosen. In the grid, the second always needs a pick, and then one from that year.
+- Neither keeps to the other filters. When they hide some of the unpicked, "Delete the unpicked" says how many.
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
-- "All", "Unpicked", "Picked" and "Culled" choose which photos show.
+- "All", "Unpicked", "Culled", "Picked", "Starred" and "Starred or Picked" choose which photos show. Starred photos are your favourites in Immich. Unpicked includes the culled.
+- "Landscape" and "Portrait" show only photos of that shape. A square photo shows only under "All orientations".
 - "Group by month" puts a heading above each month's photos, and is on to begin with in the timeline, but off in an album. It changes no group.
 
 ## Deleting And Restoring
@@ -232,7 +234,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - Deleting a photo removes it from every album it is in, not only the one you are culling.
 - "Delete the unpicked" side by side takes only the photos you are comparing.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
-- "Delete the unpicked" in the album grid takes every photo that is not picked, those you have not looked at included. To check them first, choose "Unpicked".
+- "Delete the unpicked" in the album grid takes every photo that is not picked, those you have not looked at included. To check them first, choose "Unpicked" and "All orientations".
 - The undo button, in every view, takes back the latest cull, delete, archive or removal from an album, then the one before it. Photos culled together come back together. It names what comes next. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 

@@ -52,6 +52,20 @@ describe('CullAlbum', () => {
     })
   })
 
+  it('counts in countHiddenUnpicked the unpicked of the year that the filter hides', () => {
+    const portrait = { width: 3000, height: 4000 }
+    const lastYear = '2025-05-01T10:00:00.000Z'
+    const mixed = [
+      plain,
+      aPhoto({ id: 'hidden', ...portrait }),
+      aPhoto({ id: 'picked', ...portrait }),
+      aPhoto({ id: 'old', takenAt: lastYear, ...portrait }),
+    ]
+    const album = new CullAlbum(mixed, PhotoMarks.build({ pickedIds: ['picked'] }), new Set())
+
+    expect(album.countHiddenUnpicked(new PhotoFilter('all', 2026, 'landscape'))).toBe(1)
+  })
+
   describe('when the photos are of two years', () => {
     const early = aPhoto({ id: 'early', takenAt: '2019-06-01T10:00:00.000Z' })
     const late = aPhoto({ id: 'late', takenAt: '2021-06-01T10:00:00.000Z' })

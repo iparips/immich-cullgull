@@ -1,7 +1,7 @@
 export { CullAlbum } from './cull-album'
 export { CullState } from './cull-state'
 export { GroupRest } from './group-rest'
-export { type MarkFilter, PhotoFilter } from './photo-filter'
+export { type MarkFilter, type Orientation, PhotoFilter } from './photo-filter'
 export { PhotoGroup } from './photo-group'
 export { PhotoMarks } from './photo-marks'
 export type { PhotoOrder } from './photo-sorter'
