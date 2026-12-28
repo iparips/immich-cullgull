@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ImmichError } from '../../immich'
+import { MistralError } from '../../mistral'
 import type { ApiRoutes } from '../routes/api-routes'
 import { PageServer } from '../page-server'
 import { RequestGuard } from '../request-guard'
@@ -178,6 +179,78 @@ describe('PageServer', () => {
 
         expect(logger.info).not.toHaveBeenCalled()
       })
+    })
+
+    describe('when screenshots were read', () => {
+      const pick = {
+        name: 'Example Book',
+        summary: 'A made-up novel.',
+        source: 'The Example Times',
+        address: 'https://example.org/book',
+        photoIds: ['a', 'b'],
+      }
+      const quote = {
+        text: 'A made-up sentence.',
+        author: 'A. Speaker',
+        source: null,
+        address: null,
+        photoIds: ['c'],
+      }
+      const sound = {
+        picks: [pick],
+        quotes: [quote],
+        nothingFoundIds: ['d'],
+        unusableIds: [],
+        isMerged: true,
+      }
+      const readWeeklyPicks = (body: object, status = 200) => {
+        routes.handle.mockResolvedValue(Response.json(body, { status }))
+        return send('/api/weekly-picks', { method: 'POST' })
+      }
+
+      it('logs only the counts, at info, when all were usable and merged', async () => {
+        const response = await readWeeklyPicks(sound)
+
+        expect(logger.info.mock.calls).toEqual([
+          ['Weekly picks read: 4 screenshots, 1 picks, 1 quotes, 1 with nothing found, 0 unusable'],
+        ])
+        expect(await response.json()).toEqual(sound)
+      })
+
+      it('logs a warning when an answer was unusable', async () => {
+        await readWeeklyPicks({ ...sound, unusableIds: ['e'] })
+
+        expect(logger.warn).toHaveBeenCalledWith(
+          'Weekly picks read: 5 screenshots, 1 picks, 1 quotes, 1 with nothing found, 1 unusable',
+        )
+      })
+
+      it('logs a warning that repeats were not merged', async () => {
+        await readWeeklyPicks({ ...sound, isMerged: false })
+
+        expect(logger.warn).toHaveBeenCalledWith(
+          'Weekly picks read: 4 screenshots, 1 picks, 1 quotes, 1 with nothing found, 0 unusable, repeats not merged',
+        )
+      })
+
+      it('logs no counts when the answer is an error', async () => {
+        await readWeeklyPicks({ message: 'Bad ID' }, 400)
+
+        expect(logger.info).not.toHaveBeenCalled()
+        expect(logger.warn).not.toHaveBeenCalled()
+      })
+    })
+
+    it('answers 502 with the message, and logs it, when Mistral fails', async () => {
+      routes.handle.mockRejectedValue(new MistralError('Mistral rejected the API key', 401))
+
+      const response = await send('/api/weekly-picks', { method: 'POST' })
+
+      expect(logger.error).toHaveBeenCalledWith(
+        'Mistral call failed: POST /api/weekly-picks, status 401: Mistral rejected the API key',
+      )
+      expect(response.status).toBe(502)
+      expect(await response.json()).toEqual({ message: 'Mistral rejected the API key' })
     })
 
     it('answers 502 with the message, and logs it, when Immich fails', async () => {

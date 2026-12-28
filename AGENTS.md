@@ -2,10 +2,10 @@
 
 A local web page for culling an Immich album. Read the [README.md](README.md) first.
 
-- src/immich and src/server run in Bun. Everything the page imports must stay free of them.
+- src/immich, src/mistral and src/server run in Bun. Everything the page imports must stay free of them.
 - This repo is public, so commit nothing private: no API key, real photo, or address, path, album name, photo name or library size from a real setup. This covers specs, tests, measurements and commit messages too.
 - Before each commit, read the staged diff for anything private. Before each push, read every unpushed commit, since a later fix leaves the detail in the history. If one holds something private, stop and ask.
-- Tests never call a real Immich.
+- Tests never call a real Immich or Mistral.
 
 ## Review Tooling
 

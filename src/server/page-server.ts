@@ -1,10 +1,13 @@
 import { ImmichError } from '../immich'
+import { MistralError } from '../mistral'
 import type { AlbumAddOutcome } from '../wire/models/album-adds/album-add-outcome'
 import type { MoveOutcome } from '../wire/models/move-outcome'
+import type { WeeklyPicks } from '../wire/models/weekly-picks'
 import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
 import type { StaticFiles } from './static-files'
 import { MoveRefusal } from './moves/move-refusal'
+import { WEEKLY_PICKS_PATH } from './routes/weekly-picks-routes'
 
 const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
 const ADD_PATH = /^\/api\/albums(?:\/[^/]+\/photos)?$/
@@ -42,6 +45,7 @@ export class PageServer {
     if (PageServer.isAdd(request) && answer.ok) {
       this.logAdd((await answer.clone().json()) as AlbumAddOutcome)
     }
+    if (pathname === WEEKLY_PICKS_PATH && answer.ok) await this.logPicks(answer.clone())
     return answer
   }
 
@@ -62,12 +66,29 @@ export class PageServer {
     if (rememberFailure !== null) this.logger.warn(`Last album not saved: ${rememberFailure}`)
   }
 
+  private async logPicks(answer: Response): Promise<void> {
+    const weeklyPicks = (await answer.json()) as WeeklyPicks
+    const { picks, quotes, nothingFoundIds, unusableIds, isMerged } = weeklyPicks
+    const readIds = [...picks, ...quotes].flatMap(({ photoIds }) => photoIds)
+    const sentCount = readIds.length + nothingFoundIds.length + unusableIds.length
+    const found = `${sentCount} screenshots, ${picks.length} picks, ${quotes.length} quotes`
+    const rest = `${nothingFoundIds.length} with nothing found, ${unusableIds.length} unusable`
+    const line = `Weekly picks read: ${found}, ${rest}${isMerged ? '' : ', repeats not merged'}`
+    if (unusableIds.length === 0 && isMerged) this.logger.info(line)
+    else this.logger.warn(line)
+  }
+
   private answerError(request: Request, error: unknown): Response {
     if (request.signal.aborted) return new Response(null, { status: CLIENT_CLOSED_REQUEST })
     if (error instanceof MoveRefusal) return this.refuse(request, 409, error.message)
     if (error instanceof ImmichError) {
       const call = PageServer.describeCall(request)
       this.logger.error(`Immich call failed: ${call}, status ${error.status}: ${error.message}`)
+      return PageServer.buildError(502, error.message)
+    }
+    if (error instanceof MistralError) {
+      const call = PageServer.describeCall(request)
+      this.logger.error(`Mistral call failed: ${call}, status ${error.status}: ${error.message}`)
       return PageServer.buildError(502, error.message)
     }
     this.logger.error(`Unexpected error: ${PageServer.describeCall(request)}`, error)

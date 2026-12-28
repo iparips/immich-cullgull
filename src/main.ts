@@ -9,6 +9,7 @@ import {
   ImmichRequestSender,
   TagRepository,
 } from './immich'
+import type { MistralSettings } from './mistral'
 import { PhotoIdRepository } from './photo-ids'
 import {
   AlbumAdder,
@@ -25,7 +26,9 @@ import {
   PhotoMover,
   ServerConfig,
   StaticFiles,
+  WEEKLY_PICKS_PATH,
 } from './server'
+import { WeeklyPicksReaderFactory } from './wiring'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
 // Bun's longest. Trashing a large album can outlast its default of 10 seconds.
@@ -78,6 +81,12 @@ function buildAlbumAddServices(sender: ImmichRequestSender) {
   }
 }
 
+function buildImageServices(sender: ImmichRequestSender, mistral: MistralSettings | null) {
+  const imageReader = new ImageReader(sender)
+  const weeklyPicksReader = WeeklyPicksReaderFactory.build(mistral, imageReader, fetch)
+  return { imageReader, weeklyPicksReader }
+}
+
 function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
@@ -90,7 +99,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     albumReader,
     markRepository,
     assetTrasher,
-    imageReader: new ImageReader(sender),
+    ...buildImageServices(sender, config.mistral),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
@@ -110,6 +119,10 @@ Bun.serve({
   hostname: '127.0.0.1',
   port: PAGE_PORT,
   idleTimeout: IDLE_TIMEOUT_SECONDS,
-  fetch: (request) => server.handle(request),
+  fetch: (request, bunServer) => {
+    // Reading many screenshots can outlast even the longest limit.
+    if (new URL(request.url).pathname === WEEKLY_PICKS_PATH) bunServer.timeout(request, 0)
+    return server.handle(request)
+  },
 })
 console.info(`Culling page at http://localhost:${PAGE_PORT}, Immich at ${config.immichUrl}`)

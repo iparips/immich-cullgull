@@ -103,7 +103,7 @@ export class MergeAnswer {
 export class PickMerger {
   constructor(sender: MistralRequestSender) {}
   /** Asks nothing for fewer than two picks. */
-  merge(picks: WeeklyPick[], signal: AbortSignal): Promise<Pick<WeeklyPicks, 'picks' | 'isMerged'>> {}
+  mergeRepeats(picks: WeeklyPick[], signal: AbortSignal): Promise<Pick<WeeklyPicks, 'picks' | 'isMerged'>> {}
 }
 
 // weekly-picks-reader.ts
@@ -115,4 +115,4 @@ export class WeeklyPicksReader {
 }
 ```
 
-WeeklyPicksReader.read joins the caller's signal with one of its own through AbortSignal.any, and aborts its own at the first failure. It checks the signal before each screenshot starts.
+WeeklyPicksReader.read joins the caller's signal with one of its own through AbortSignal.any. It aborts its own inside the task that failed, since the limiter starts the next screenshot as soon as that task ends. It checks the signal before each screenshot starts.

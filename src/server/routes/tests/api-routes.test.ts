@@ -51,6 +51,7 @@ describe('ApiRoutes', () => {
       moveUndoer,
       fullSizePixelBudget: 9,
       ...aFakeAlbumAdder(),
+      weeklyPicksReader: null,
     })
   })
 

@@ -10,6 +10,7 @@ import {
   ImmichRequestSender,
   TagRepository,
 } from '../../immich'
+import { MistralRequestSender, MistralSettings } from '../../mistral'
 import { PhotoIdRepository } from '../../photo-ids'
 import { AlbumAdder } from '../album-adds/album-adder'
 import { LastAlbumRepository } from '../album-adds/last-album-repository'
@@ -88,4 +89,10 @@ export function aFakeImmich() {
     setFavourite: vi.spyOn(favouriteRepository, 'setFavourite').mockResolvedValue(),
     readImage: vi.spyOn(imageReader, 'readImage'),
   }
+}
+
+/** A Mistral client whose one method is replaced by a mock. */
+export function aFakeMistral() {
+  const sender = new MistralRequestSender(new MistralSettings('key', 'model'), vi.fn())
+  return { sender, askForJson: vi.spyOn(sender, 'askForJson') }
 }

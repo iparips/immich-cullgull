@@ -4,6 +4,7 @@ import { AlbumRoutes } from './album-routes'
 import { BadRequest } from './bad-request'
 import { PhotoRoutes } from './photo-routes'
 import type { ApiServices, Route } from './route'
+import { WeeklyPicksRoutes } from './weekly-picks-routes'
 
 export class ApiRoutes {
   private readonly routes: readonly Route[]
@@ -13,6 +14,7 @@ export class ApiRoutes {
       ...new AlbumRoutes(services).routes,
       ...new PhotoRoutes(services).routes,
       ...new AlbumAddRoutes(services).routes,
+      ...new WeeklyPicksRoutes(services).routes,
     ]
   }
 

@@ -34,7 +34,7 @@ returns null
 
 ## PickMerger
 
-### merge
+### mergeRepeats
 
 Test file: pick-merger.test.ts
 

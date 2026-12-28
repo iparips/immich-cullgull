@@ -6,6 +6,7 @@ import type { LastAlbumRepository } from '../album-adds/last-album-repository'
 import type { MarkRepository } from '../mark-repository'
 import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
+import type { WeeklyPicksReader } from '../weekly-picks/weekly-picks-reader'
 
 export interface ApiServices {
   albumReader: AlbumReader
@@ -19,6 +20,8 @@ export interface ApiServices {
   favouriteRepository: FavouriteRepository
   albumAdder: AlbumAdder
   lastAlbumRepository: LastAlbumRepository
+  /** Null without a Mistral API key. */
+  weeklyPicksReader: WeeklyPicksReader | null
 }
 
 export interface Route {

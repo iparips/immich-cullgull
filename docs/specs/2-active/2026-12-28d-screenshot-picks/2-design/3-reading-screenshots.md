@@ -67,7 +67,7 @@ None of this can prove that an address was on screen, or that a quote is word fo
 
 Only picks are merged. A quote is kept word for word, so two of them are never joined.
 
-With two or more picks, PickMerger.merge (new) asks the model once more, with no image. The user message is a JSON list of number, name and summary, numbered from 1 in the grid's order. The system message:
+With two or more picks, PickMerger.mergeRepeats (new) asks the model once more, with no image. The user message is a JSON list of number, name and summary, numbered from 1 in the grid's order. The system message:
 
 ```text
 You get a numbered JSON list of things someone wants to remember. Some entries may be about the same thing. Answer in JSON with repeats: one item for each thing that has two or more entries.
