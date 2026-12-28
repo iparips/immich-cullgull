@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active.
+Shipped 2026-12-28 in b75c69a.
 
 | Stage        | Reviewed   | Findings               |
 |--------------|------------|------------------------|

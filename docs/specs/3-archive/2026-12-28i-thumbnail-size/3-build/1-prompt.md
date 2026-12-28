@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the root of a worktree on the branch thumbnail-size to build the feature.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28i-thumbnail-size: a slider that enlarges the album grid's thumbnails.
+Build the spec in docs/specs/3-archive/2026-12-28i-thumbnail-size: a slider that enlarges the album grid's thumbnails.
 
 Read first, in order: index.md, 1-requirements/1-requirements.md, 1-requirements/2-decisions.md, then in 2-design: 1-design.md, 5-how-it-works.md, 2-interfaces.md, 4-decisions.md and unit-tests/1-index.md.
 
