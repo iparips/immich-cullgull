@@ -2,6 +2,7 @@ import { ImmichError } from '../immich-error'
 import type { ImmichRequestSender } from '../immich-request-sender'
 
 const ALBUM_IS_CLOSED = 'The album is gone from Immich, or you may no longer add to it.'
+const ALBUM_IS_LOCKED = 'The album is gone from Immich, or you may no longer take photos out of it.'
 
 /** Immich's answer for one photo. */
 export interface PhotoAnswer {
@@ -26,6 +27,18 @@ export class AlbumWriter {
           400: ALBUM_IS_CLOSED,
           403: 'The API key lacks albumAsset.create.',
           404: ALBUM_IS_CLOSED,
+        }),
+      )
+  }
+
+  async removePhotos(albumId: string, photoIds: string[]): Promise<PhotoAnswer[]> {
+    return this.sender
+      .sendJson<PhotoAnswer[]>('DELETE', `/api/albums/${albumId}/assets`, { ids: photoIds })
+      .catch((error: unknown) =>
+        AlbumWriter.throwExplained(error, {
+          400: ALBUM_IS_LOCKED,
+          403: 'The API key lacks albumAsset.delete.',
+          404: ALBUM_IS_LOCKED,
         }),
       )
   }

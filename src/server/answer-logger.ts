@@ -1,10 +1,12 @@
-import type { AlbumAddOutcome } from '../wire/models/album-adds/album-add-outcome'
+import type { AlbumAddOutcome, PhotoRefusal } from '../wire/models/album-adds/album-add-outcome'
+import type { AlbumChangeOutcome } from '../wire/models/album-adds/album-change-outcome'
 import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { WeeklyPicks } from '../wire/models/weekly-picks'
 import { WEEKLY_PICKS_PATH } from './routes/weekly-picks-routes'
 
 const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
 const ADD_PATH = /^\/api\/albums(?:\/[^/]+\/photos)?$/
+const CHANGE_PATH = /^\/api\/albums\/[^/]+\/(remove|put-back)-photos$/
 
 export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
 
@@ -20,6 +22,9 @@ export class AnswerLogger {
     if (AnswerLogger.isAdd(request)) {
       this.logAdd((await answer.clone().json()) as AlbumAddOutcome)
     }
+    const change = CHANGE_PATH.exec(pathname)?.[1]
+    if (change)
+      this.logChange(change === 'remove', (await answer.clone().json()) as AlbumChangeOutcome)
     if (pathname === WEEKLY_PICKS_PATH) await this.logPicks(answer.clone())
   }
 
@@ -34,10 +39,26 @@ export class AnswerLogger {
 
   private logAdd(outcome: AlbumAddOutcome): void {
     const { albumId, addedCount, alreadyInCount, refusals, rememberFailure } = outcome
-    const refusedCount = refusals.reduce((sum, { count }) => sum + count, 0)
+    const refusedCount = AnswerLogger.sumCounts(refusals)
     const counts = `added ${addedCount}, already in ${alreadyInCount}, refused ${refusedCount}`
     this.logger.info(`Added: album ${albumId}, ${counts}`)
     if (rememberFailure !== null) this.logger.warn(`Last album not saved: ${rememberFailure}`)
+  }
+
+  private logChange(isRemoval: boolean, outcome: AlbumChangeOutcome): void {
+    const { albumId, changedIds, unchangedIds, refusals, failure } = outcome
+    if (failure !== null) {
+      const refused = isRemoval ? 'Removal refused' : 'Put-back refused'
+      return this.logger.error(`${refused}: album ${albumId}, cause: ${failure}`)
+    }
+    const changed = changedIds.length
+    const unchanged = unchangedIds.length
+    const refused = AnswerLogger.sumCounts(refusals)
+    this.logger.info(
+      isRemoval
+        ? `Taken out: album ${albumId}, removed ${changed}, already out ${unchanged}, refused ${refused}`
+        : `Put back: album ${albumId}, added ${changed}, already in ${unchanged}, refused ${refused}`,
+    )
   }
 
   private async logPicks(answer: Response): Promise<void> {
@@ -50,6 +71,10 @@ export class AnswerLogger {
     const line = `Weekly picks read: ${found}, ${rest}${isMerged ? '' : ', repeats not merged'}`
     if (unusableIds.length === 0 && isMerged) this.logger.info(line)
     else this.logger.warn(line)
+  }
+
+  private static sumCounts(refusals: readonly PhotoRefusal[]): number {
+    return refusals.reduce((sum, { count }) => sum + count, 0)
   }
 
   /** GET /api/albums shares its path with making an album. */

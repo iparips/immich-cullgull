@@ -1,5 +1,6 @@
 import type { ImageSize } from '../../wire/models/image-size'
 import { AlbumAddRoutes } from './album-add-routes'
+import { AlbumRemovalRoutes } from './album-removal-routes'
 import { AlbumRoutes } from './album-routes'
 import { BadRequest } from './bad-request'
 import { PhotoRoutes } from './photo-routes'
@@ -14,6 +15,7 @@ export class ApiRoutes {
       ...new AlbumRoutes(services).routes,
       ...new PhotoRoutes(services).routes,
       ...new AlbumAddRoutes(services).routes,
+      ...new AlbumRemovalRoutes(services).routes,
       ...new WeeklyPicksRoutes(services).routes,
     ]
   }

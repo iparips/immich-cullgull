@@ -13,6 +13,7 @@ import type { MistralSettings } from './mistral'
 import { PhotoIdRepository } from './photo-ids'
 import {
   AlbumAdder,
+  AlbumRemover,
   ApiRoutes,
   FavouritePickRepository,
   LastAlbumRepository,
@@ -73,11 +74,12 @@ function buildMoveServices(
   }
 }
 
-function buildAlbumAddServices(sender: ImmichRequestSender) {
+function buildAlbumAddServices(albumWriter: AlbumWriter) {
   const lastAlbumRepository = new LastAlbumRepository(`${REPO_ROOT}/state/last-album.txt`)
   return {
     lastAlbumRepository,
-    albumAdder: new AlbumAdder(new AlbumWriter(sender), lastAlbumRepository),
+    albumAdder: new AlbumAdder(albumWriter, lastAlbumRepository),
+    albumRemover: new AlbumRemover(albumWriter),
   }
 }
 
@@ -104,7 +106,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
     favouriteRepository,
-    ...buildAlbumAddServices(sender),
+    ...buildAlbumAddServices(new AlbumWriter(sender)),
   })
 }
 
