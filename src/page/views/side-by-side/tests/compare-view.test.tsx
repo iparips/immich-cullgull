@@ -242,13 +242,12 @@ describe('CompareView', () => {
       expect(session.trashCulled).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
     })
 
-    it('does nothing on Shift+D with no pick, and says why', () => {
+    it('deletes the whole group with Shift+D when none is picked', () => {
       const session = renderGroup(group)
 
       press('D', true)
 
-      expect(session.trashGroupUnpicked).not.toHaveBeenCalled()
-      expect(screen.getByText('Pick a photo to keep first')).toBeTruthy()
+      expect(session.trashGroupUnpicked).toHaveBeenCalledOnce()
     })
   })
 

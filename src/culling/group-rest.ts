@@ -22,13 +22,9 @@ export class GroupRest {
     )
   }
 
-  /** True when all but the picks and the photos marked to archive may be trashed. */
-  canBeTrashed(): boolean {
-    return this.keeperIds.length > 0 && this.photoIds.length > 0
-  }
-
   /** Trashes all but the picks and the photos marked to archive, and archives nothing. */
   buildTrashRequest(): MarksRequest {
-    return { trashIds: this.photoIds, archiveIds: [], keeperIds: this.keeperIds }
+    const { photoIds, keeperIds } = this
+    return { trashIds: photoIds, archiveIds: [], keeperIds, trashesUnpicked: true }
   }
 }

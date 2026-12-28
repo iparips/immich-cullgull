@@ -12,7 +12,7 @@ Test file: src/page/session/moves/tests/session-photo-mover.test.ts
 ### trashGroupUnpicked
 
 ```text
-no group, or GroupRest.canBeTrashed is false: send nothing
+no group, or no unpicked photo: send nothing
 send the request
 all moved: GroupMover.moveOn, not waited for, then show the outcome, then wait
 some kept: show the outcome alone
@@ -28,7 +28,7 @@ the looked-at request fails
 some photos are kept
   stays on the group, reloads the album and names them
 the group has no pick
-  sends nothing
+  sends every photo, then selects the next group
 no group is selected
   sends nothing
 ```
@@ -36,7 +36,7 @@ no group is selected
 Of the present cases on finishGroup:
 
 - Those on refusal, on reloading and on other changes meanwhile stay, under the new name.
-- Those on the three lists, on a cull with no pick, on trashing that failed after archiving, and on no marks go. One request no longer does both, and nothing is sent without a pick.
+- Those on the three lists, on a cull with no pick, on trashing that failed after archiving, and on no marks go. One request no longer does both.
 - The one where every photo leaves the album becomes the case on trashCulled below.
 
 ### trashUnpicked

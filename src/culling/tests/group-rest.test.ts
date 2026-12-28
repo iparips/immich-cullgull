@@ -26,20 +26,6 @@ describe('GroupRest', () => {
     })
   })
 
-  describe('canBeTrashed', () => {
-    it('returns false when there is no keeper', () => {
-      expect(new GroupRest(['a'], [], [], []).canBeTrashed()).toBe(false)
-    })
-
-    it('returns false when every photo is picked', () => {
-      expect(new GroupRest([], [], ['a'], []).canBeTrashed()).toBe(false)
-    })
-
-    it('returns true when there is a keeper and an unpicked photo', () => {
-      expect(new GroupRest(['b'], [], ['a'], []).canBeTrashed()).toBe(true)
-    })
-  })
-
   describe('buildTrashRequest', () => {
     it('trashes the unmarked and the culled, names the pick, and archives nothing', () => {
       const rest = new GroupRest(['culled', 'plain'], ['culled'], ['picked'], ['marked'])
@@ -48,6 +34,7 @@ describe('GroupRest', () => {
         trashIds: ['culled', 'plain'],
         archiveIds: [],
         keeperIds: ['picked'],
+        trashesUnpicked: true,
       })
     })
   })

@@ -11,7 +11,7 @@ Test file: src/page/hooks/move-actions/tests/move-action-factory.test.ts (new)
 
 ```text
 label: verb, the count when above 0, noun, then labelEnd
-blocker: MoveBlocker.findReason, with "Pick a photo to keep first" for the unpicked without a pick
+blocker: MoveBlocker.findReason, with "Pick a photo to keep first" for the unpicked without a pick when needsPick is given
 run: nothing while blocked
 findBlockerToShow: the first blocker with a count above 0
 ```
@@ -22,7 +22,7 @@ one builder at a time
   leaves the number out at 0
 buildTrashUnpicked
   counts the culled too
-  is blocked with no pick, saying so
+  is blocked with no pick when needsPick is given, saying so
 run
   acts once when nothing blocks it
   does nothing while blocked
@@ -50,7 +50,7 @@ a group with one pick, two culled and one unmarked
 a photo with the focus
   is archived with Shift+A, the menu's button and its own
 no pick
-  does nothing on Shift+D, and shows why
+  deletes the whole group on Shift+D
 a pick in the menu
   toggles the focused photo's mark, and shows it pressed
 no photo left in view

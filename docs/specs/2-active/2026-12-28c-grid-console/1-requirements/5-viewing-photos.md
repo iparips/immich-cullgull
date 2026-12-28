@@ -33,7 +33,7 @@ The view of one photo and the side-by-side view share one pattern. The menu keep
 - Culling side by side narrows the choice: when the best photo is hard to see, the user rejects a few duds first, then picks from those left. A culled photo leaves the view at once, as now, and the rest get more room.
 - Narrowing down needs no delete along the way. Once the best is picked, "Delete the unpicked" clears the duds and the rest together.
 - Side by side, "Delete the rest" becomes "Delete the unpicked" and "Delete the culled". Each says how many photos it takes.
-- "Delete the unpicked" takes the culled too, per D4, and closes the group.
+- "Delete the unpicked" takes the culled too, per D4, and closes the group. It needs no pick, since some groups have no keeper.
 - "Delete the culled" leaves the group open for the photos left, per D5. The group closes once none is left.
 - Closing a group returns to the album grid at that group, never at the top. So does "Back to the grid".
 - Where the group's place in the album was on screen when the grid was left, the grid is scrolled exactly as it was. Otherwise it scrolls to the group's place, as after "Next group", per D7 in [the design's decisions](../2-design/8-decisions.md).

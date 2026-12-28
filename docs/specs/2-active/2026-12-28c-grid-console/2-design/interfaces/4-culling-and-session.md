@@ -40,7 +40,9 @@ export class GroupRest {
 }
 ```
 
-GroupRest.hasMarks goes. GroupRest.canBeTrashed, and the four lists, stay.
+GroupRest.hasMarks and GroupRest.canBeTrashed go. The four lists stay.
+
+MarksRequest gains trashesUnpicked. Without it, PhotoMover.applyMarks trashes only photos still culled in Immich.
 
 ## Session
 

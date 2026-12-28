@@ -149,7 +149,7 @@ Archiving happens at once, and the undo button takes it back. It needs no mark, 
 
 Side by side, each button does one thing and says how many photos it takes.
 
-- "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. It needs a pick, and closes the group.
+- "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. With no pick, it deletes the whole group. Either way it closes the group.
 - "Delete the culled" deletes only those. The group stays open while photos are left in it.
 
 Closing a group takes you back to its place in the album grid. "Next group" opens the next one instead.
@@ -169,7 +169,7 @@ A message naming 403 means the API key lacks asset.update.
 
 Choose a year beside the grid to see only its photos, and "Oldest first" or "Newest first" to order them. This works in every album. The timeline opens newest first, and an album oldest first.
 
-- "Auto group" and "Delete the unpicked" keep to the year chosen. The second then needs a pick from that year.
+- "Auto group" and "Delete the unpicked" keep to the year chosen. In the grid, the second always needs a pick, and then one from that year.
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
 - "All", "Unpicked", "Picked" and "Culled" choose which photos show.

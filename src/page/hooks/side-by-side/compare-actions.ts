@@ -79,7 +79,9 @@ export class CompareActions {
     const factory = new MoveActionFactory(session)
     const { photoIds } = comparison
     return [
-      factory.buildTrashUnpicked(photoIds, () => comparison.trashUnpicked(), ' (Shift+D)'),
+      factory.buildTrashUnpicked(photoIds, () => comparison.trashUnpicked(), {
+        labelEnd: ' (Shift+D)',
+      }),
       factory.buildTrashCulled(photoIds),
     ]
   }
