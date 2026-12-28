@@ -113,4 +113,4 @@ Example Workshop - B. Teacher
 Neither is built. Whichever is built second is brought up to date first.
 
 - [Album menu](../../2026-12-28e-add-to-album-menu/index.md): it adds services to buildRoutes in main.ts and props to AlbumGrid, as this does.
-- [View addresses](../../../2-active/2026-12-27d-view-addresses/index.md): this screen takes no address of its own, since a reload loses the list. Any change of address closes it. Going forward never opens it again, since that would send images with no press of the button.
+- [View addresses](../../../3-archive/2026-12-27d-view-addresses/index.md): this screen takes no address of its own, since a reload loses the list. Any change of address closes it. Going forward never opens it again, since that would send images with no press of the button.

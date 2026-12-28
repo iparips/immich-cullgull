@@ -97,7 +97,7 @@ Green: calls the change adds.
 - Putting restored photos back into the group they were deleted from. Undo returns them to the album, as now.
 - Keys while the year, the order or the gap field has the focus. They still go to that field.
 - The server's request that can archive and trash at once. Only favourites change the server, and the page now always sends it with nothing to archive.
-- [View addresses](../../../2-active/2026-12-27d-view-addresses/2-design/2-design.md). Whichever spec is built second must be brought up to date first, as 6-tasks.md says.
+- [View addresses](../../../3-archive/2026-12-27d-view-addresses/2-design/2-design.md). Whichever spec is built second must be brought up to date first, as 6-tasks.md says.
 
 ## References
 

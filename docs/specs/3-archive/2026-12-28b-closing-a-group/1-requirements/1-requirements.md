@@ -34,5 +34,5 @@ Three details are open in [2-decisions.md](2-decisions.md): whether "Delete the 
 
 ### Project
 
-- [View addresses](../../../2-active/2026-12-27d-view-addresses/2-design/2-design.md) - open when either spec is built second: that design opens the next group after "Delete the rest", which this spec changes
+- [View addresses](../../../3-archive/2026-12-27d-view-addresses/2-design/2-design.md) - open when either spec is built second: that design opens the next group after "Delete the rest", which this spec changes
 - [Lightroom shortcuts](../../2026-12-28-lightroom-shortcuts/2-design/4-changed-files.md) - open with it: that spec edits the same toolbar and actions

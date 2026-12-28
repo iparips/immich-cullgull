@@ -16,7 +16,7 @@ The change: with one photo open, the user can crop it to a landscape or portrait
 
 Load the sdd skill and run its Write Design workflow, which ends with the design review and the build handover. Repo conventions are in AGENTS.md. Drop any design-format.md section with no content here, rather than inventing some.
 
-Stay on main, as the user asked: make no branch. Another session is building docs/specs/2-active/2026-12-27d-view-addresses in this same checkout. Never stash, switch branch or touch its files, and commit only this spec's folder, by path. Do not start the build's session while that build is unfinished: write the build prompt, commit it, and tell the user it is waiting.
+Stay on main, as the user asked: make no branch. Another session is building docs/specs/3-archive/2026-12-27d-view-addresses in this same checkout. Never stash, switch branch or touch its files, and commit only this spec's folder, by path. Do not start the build's session while that build is unfinished: write the build prompt, commit it, and tell the user it is waiting.
 
 Verify before trusting, all read on 2026-12-28:
 - PhotoActions, PhotoToolbar and useScreen, since the view addresses build is changing how views open and close. Design against its spec as well as the code.

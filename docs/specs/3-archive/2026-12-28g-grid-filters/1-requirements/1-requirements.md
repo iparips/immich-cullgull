@@ -66,4 +66,4 @@ Open decisions and assumptions are in [decisions](decisions/1-index.md).
 
 ### Project
 
-- [2026-12-27d-view-addresses](../../../2-active/2026-12-27d-view-addresses/2-design/interfaces/4-addresses.md) - open when either spec is built second, since its GridFilter holds the same choices
+- [2026-12-27d-view-addresses](../../../3-archive/2026-12-27d-view-addresses/2-design/interfaces/4-addresses.md) - open when either spec is built second, since its GridFilter holds the same choices

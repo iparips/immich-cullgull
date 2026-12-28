@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to build the feature.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-27d-view-addresses: an address for each view of the culling page, and groups kept in the browser.
+Build the spec in docs/specs/3-archive/2026-12-27d-view-addresses: an address for each view of the culling page, and groups kept in the browser.
 
 Read first, in order: index.md, 1-requirements/1-requirements.md, 1-requirements/decisions/1-index.md, 2-design/2-design.md, 2-design/4-groups.md, 2-design/6-decisions.md, 2-design/5-tasks.md, 2-design/interfaces/1-index.md and 2-design/unit-tests/1-index.md.
 
