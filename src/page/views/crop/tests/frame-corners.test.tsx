@@ -137,6 +137,12 @@ describe('dragging in the crop tool', () => {
       expect(shown.frame.tilt).toBe(0)
     })
 
+    it('keeps the browser from dragging the image itself', () => {
+      // Each returns false once prevented.
+      expect(fireEvent.mouseDown(getLibrary(), at(950, 500))).toBe(false)
+      expect(fireEvent.dragStart(getLibrary())).toBe(false)
+    })
+
     it('keeps the press from the library, which would move the photo', () => {
       fireEvent.mouseDown(getLibrary(), at(950, 500))
       fireEvent.touchStart(getLibrary(), { touches: [at(500, 150)] })

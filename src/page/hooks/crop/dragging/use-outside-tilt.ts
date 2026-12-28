@@ -1,4 +1,4 @@
-import type { MouseEvent, PointerEvent, RefObject, TouchEvent } from 'react'
+import type { DragEvent, MouseEvent, PointerEvent, RefObject, TouchEvent } from 'react'
 import type { PictureSize } from '../../../../wire/models/crops/crop-start'
 import type { CropStagePorts } from '../use-crop-stage'
 import type { PointerPlace } from './drag-tracker'
@@ -19,18 +19,27 @@ export function useOutsideTilt({ draft, onChange, areaRef, frameSize }: OutsideT
   const startTilting = buildPressHandler(
     (from) => new TiltDrag(findCentre(areaRef.current), from, draft.frame.tilt, onChange),
   )
-  const isOutside = (press: Press) => isBeyond(press, findCentre(areaRef.current), frameSize)
+  const isOutsideFn = (press: Press) => isBeyond(press, findCentre(areaRef.current), frameSize)
   return {
     onPointerDown: (event: PointerEvent) => {
-      if (isOutside(event)) startTilting(event)
+      if (isOutsideFn(event)) startTilting(event)
     },
-    // react-easy-crop would move the photo with the same drag.
+    ...buildGuards(isOutsideFn),
+  }
+}
+
+/** Else the same drag would also move the photo, or have the browser drag a copy of the image. */
+function buildGuards(isOutsideFn: (press: Press) => boolean) {
+  return {
     onMouseDownCapture: (event: MouseEvent) => {
-      if (isOutside(event)) event.stopPropagation()
+      if (!isOutsideFn(event)) return
+      event.preventDefault()
+      event.stopPropagation()
     },
     onTouchStartCapture: (event: TouchEvent) => {
-      if (isOutside(event.touches[0])) event.stopPropagation()
+      if (isOutsideFn(event.touches[0])) event.stopPropagation()
     },
+    onDragStart: (event: DragEvent) => event.preventDefault(),
   }
 }
 
