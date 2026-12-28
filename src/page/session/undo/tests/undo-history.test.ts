@@ -11,6 +11,8 @@ const PRINTS = { id: 'album-3', name: 'Prints' }
 const aCull = (photoId: string) => new CullStep([{ photoId, markBefore: 'none' }])
 const aDelete = (photoId: string) => new PhotoMove([photoId], [], [])
 
+const FRAME = { centreX: 5, centreY: 5, width: 3, height: 2, tilt: 0 }
+
 describe('UndoHistory', () => {
   describe('dropFrom', () => {
     it('leaves out the move and the cull after it, and keeps a removal made since', () => {
@@ -26,12 +28,30 @@ describe('UndoHistory', () => {
 
   describe('dropFrom, for a crop', () => {
     it('leaves out the crop, and keeps a removal made since', () => {
-      const crop = new CropStep('a', { kind: 'edit', edits: [] })
+      const crop = new CropStep('a', { kind: 'edit', edits: [] }, FRAME)
       const removal = new AlbumRemoval(BEACH, ['c'], false)
 
       const history = new UndoHistory([aDelete('b'), crop, removal]).dropFrom(crop)
 
       expect(history).toEqual(new UndoHistory([aDelete('b'), removal]))
+    })
+  })
+
+  describe('renew', () => {
+    it('puts the crop last, and takes its photo out of the removals since', () => {
+      const crop = new CropStep('z', { kind: 'edit', edits: [] }, FRAME)
+      const renewed = new CropStep('z', { kind: 'edit', edits: [] }, { ...FRAME, tilt: 1 })
+      const removals = [['z'], ['c', 'z']].map((ids) => new AlbumRemoval(BEACH, ids, false))
+      const history = new UndoHistory([aDelete('a'), crop, aDelete('b'), ...removals])
+
+      expect(history.renew(crop, renewed)).toEqual(
+        new UndoHistory([
+          aDelete('a'),
+          aDelete('b'),
+          new AlbumRemoval(BEACH, ['c'], false),
+          renewed,
+        ]),
+      )
     })
   })
 

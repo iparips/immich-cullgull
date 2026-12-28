@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCropStart } from '../../../testUtils/a-crop-start'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
-import { stubResizeObserver } from '../../../testUtils/fake-layout'
+import { stubElementSize, stubResizeObserver } from '../../../testUtils/fake-layout'
 import { moveInHistory } from '../../../testUtils/move-in-history'
 import { renderAlbum } from '../../../testUtils/render-album'
 
@@ -33,6 +33,7 @@ describe('AlbumView, cropping the open photo', () => {
 
   afterEach(() => {
     cleanup()
+    vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
 
@@ -125,6 +126,23 @@ describe('AlbumView, cropping the open photo', () => {
       press('z')
 
       await waitFor(() => expect(getSelected()).toBe('a.jpg'))
+    })
+
+    it('opens the tool on the original, with the frame of the crop, to change it', async () => {
+      await saveTilted()
+      stubElementSize(1000, 1000)
+      press('c')
+
+      await screen.findByText('0.1°')
+      const cropped = await screen.findByAltText('a-cropped.jpg')
+      expect(cropped.getAttribute('src')).toBe('/api/photos/a/preview')
+      press('ArrowRight')
+      press('Enter')
+
+      await waitFor(() => expect(fake.saveCrop).toHaveBeenCalledTimes(2))
+      const [photoId, { frame }] = fake.saveCrop.mock.calls[1]
+      expect(photoId).toBe('a')
+      expect(frame.tilt).toBe(0.2)
     })
 
     it('shows the next photo in an album one may only view', async () => {

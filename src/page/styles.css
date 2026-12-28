@@ -542,8 +542,8 @@ button.link:not(:disabled):hover {
 .resize-handle {
   left: -10px;
   top: -10px;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   cursor: nwse-resize;
 }
 
@@ -555,12 +555,14 @@ button.link:not(:disabled):hover {
 .resize-handle::before {
   content: '';
   position: absolute;
-  left: 7px;
-  top: 7px;
-  width: 20px;
-  height: 20px;
+  left: 4px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
   border: solid white;
-  border-width: 3px 0 0 3px;
+  border-width: 6px 0 0 6px;
+  /* Keeps them clear of a white sky. */
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 80%));
 }
 
 .tilt-handle {

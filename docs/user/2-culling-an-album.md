@@ -65,7 +65,7 @@ With one photo open, press "Crop" or C. Enter saves, R resets and Escape cancels
 - Drag a corner of the frame to make the crop smaller or larger. It keeps its shape, and the frame fills the view again once you let go.
 - Choose landscape or portrait and a shape, or keep the photo's own with "Original".
 - Drag the photo to move it behind the frame. Scrolling, + and - zoom it.
-- To tilt the photo, hold the mouse button just outside a corner, where the pointer turns into a curved arrow, and drag. The slider tilts it too, and so do the left and right arrow keys: by 0.1 degrees, or by 1 degree with Shift.
+- To tilt the photo, hold the mouse button just outside a corner, where the pointer turns into a curved arrow, and drag. The slider tilts it too, and so do the left and right arrow keys: by 0.1 degrees, or by 1 degree with Shift. A finer grid shows while you hold the button, to line the horizon up against.
 - Press L to black out what the crop cuts off, and L again to bring it back.
 
 What saving does depends on the tilt:
@@ -75,7 +75,8 @@ What saving does depends on the tilt:
 - The original then goes to Immich's archive, out of its albums and without its favourite, pick or cull.
 - A live photo always becomes a new photo, without its motion.
 - A shared album you may only view keeps the original, and the new photo does not join it.
-- Undo takes a crop back. A new photo goes to Immich's trash, and the original returns to where it was.
+- Until you reload the page, opening the crop tool on such a new photo shows the original with your frame on it, so that you can change it. Saving replaces the new photo, which goes to Immich's trash. This needs Immich's trash switched on.
+- Undo takes a crop back. A new photo goes to Immich's trash, and the original returns to where it was, even after you changed the crop.
 - Faces you tagged by hand have to be tagged again on a new photo.
 
 ## The Sections of Buttons
