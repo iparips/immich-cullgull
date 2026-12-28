@@ -44,16 +44,14 @@ function readConfig(): ServerConfig {
 
 function buildMarkServices(sender: ImmichRequestSender, searcher: AssetSearcher) {
   const favouriteRepository = new FavouriteRepository(sender, searcher)
-  const unpickedFavourites = new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`)
-  return {
+  const unpicked = new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`)
+  const markRepository = MarkRepositoryFactory.build(
+    sender,
+    searcher,
     favouriteRepository,
-    markRepository: MarkRepositoryFactory.build(
-      sender,
-      searcher,
-      favouriteRepository,
-      unpickedFavourites,
-    ),
-  }
+    unpicked,
+  )
+  return { favouriteRepository, markRepository }
 }
 
 function buildMoveServices(
@@ -89,20 +87,20 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
-  const markServices = buildMarkServices(sender, searcher)
-  const { markRepository } = markServices
+  const { favouriteRepository, markRepository } = buildMarkServices(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
   const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
+  const lookedAtRepository = new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`)
+  const shared = { albumReader, markRepository, lookedAtRepository }
   return new ApiRoutes({
-    albumReader,
-    ...markServices,
+    ...shared,
+    favouriteRepository,
     assetTrasher,
     ...buildImageServices(sender, config.mistral),
-    lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
+    cropService: CropServiceFactory.build(sender, shared),
     ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
     ...buildAlbumAddServices(new AlbumWriter(sender)),
-    cropService: CropServiceFactory.build(sender),
   })
 }
 

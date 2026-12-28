@@ -1,4 +1,5 @@
 import type { AssetSearcher } from './asset-searcher'
+import { ImmichError } from './immich-error'
 import type { ImmichRequestSender } from './immich-request-sender'
 import { ScopeFilter } from './scope-filter'
 
@@ -23,6 +24,24 @@ export class ArchiveRepository {
 
   async unarchive(photoIds: string[]): Promise<void> {
     await this.setVisibility(photoIds, 'timeline')
+  }
+
+  /** Archives it and takes its favourite off, both or neither. */
+  async retire(photoId: string): Promise<void> {
+    await this.change({ ids: [photoId], visibility: 'archive', isFavorite: false })
+  }
+
+  /** Undoes retire. */
+  async reinstate(photoId: string, isFavourite: boolean): Promise<void> {
+    await this.change({ ids: [photoId], visibility: 'timeline', isFavorite: isFavourite })
+  }
+
+  private async change(changes: object): Promise<void> {
+    await this.sender
+      .sendJson('PATCH', '/api/assets', changes)
+      .catch((error: unknown) =>
+        ImmichError.throwExplained(error, { 403: 'The API key lacks asset.update.' }),
+      )
   }
 
   /** Immich changes every photo or none. */

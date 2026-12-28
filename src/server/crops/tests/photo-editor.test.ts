@@ -7,7 +7,7 @@ import type { PhotoEdit } from '../../../wire/models/crops/photo-edit'
 import type { CropSource } from '../crop-source-reader'
 import { PhotoEditor } from '../photo-editor'
 import { RedrawWaiter } from '../redraw-waiter'
-import { aCropDetails } from './crop-details'
+import { aCropDetails } from '../../../testUtils/a-crop-details'
 
 const TURN: PhotoEdit = { action: 'rotate', parameters: { angle: 90 } }
 const OLD_CROP: PhotoEdit = { action: 'crop', parameters: { x: 0, y: 0, width: 9, height: 9 } }

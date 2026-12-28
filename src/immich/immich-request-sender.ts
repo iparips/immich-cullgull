@@ -25,6 +25,13 @@ export class ImmichRequestSender {
     return (response.status === NO_CONTENT ? undefined : await response.json()) as T
   }
 
+  /** fetch adds the content type, which names the form's boundary. */
+  async sendForm<T>(path: string, form: FormData): Promise<T> {
+    const headers = { 'x-api-key': this.apiKey }
+    const response = await this.send(path, { method: 'POST', headers, body: form })
+    return (await response.json()) as T
+  }
+
   fetchImage(path: string, signal: AbortSignal): Promise<Response> {
     return this.send(path, { method: 'GET', headers: { 'x-api-key': this.apiKey }, signal })
   }

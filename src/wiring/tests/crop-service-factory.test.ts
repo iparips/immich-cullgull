@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
-import { ImmichRequestSender } from '../../immich'
+import { AlbumReader, AssetSearcher, FavouriteRepository, ImmichRequestSender } from '../../immich'
+import { PhotoIdRepository } from '../../photo-ids'
 import { CropServiceFactory } from '../crop-service-factory'
+import { MarkRepositoryFactory } from '../mark-repository-factory'
 
 describe('CropServiceFactory', () => {
   describe('build', () => {
@@ -9,7 +11,15 @@ describe('CropServiceFactory', () => {
       const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
       const sendJson = vi.spyOn(sender, 'sendJson').mockRejectedValue(new Error('Immich said no'))
 
-      const reading = CropServiceFactory.build(sender).readStart('photo-1')
+      const searcher = new AssetSearcher(sender)
+      const albumReader = new AlbumReader(sender, searcher)
+      const favourites = new FavouriteRepository(sender, searcher)
+      const unpicked = new PhotoIdRepository('/nowhere')
+      const markRepository = MarkRepositoryFactory.build(sender, searcher, favourites, unpicked)
+      const lookedAtRepository = new PhotoIdRepository('/nowhere')
+      const services = { albumReader, markRepository, lookedAtRepository }
+
+      const reading = CropServiceFactory.build(sender, services).readStart('photo-1')
 
       await expect(reading).rejects.toThrow('Immich said no')
       expect(sendJson.mock.calls).toEqual([['GET', '/api/assets/photo-1']])

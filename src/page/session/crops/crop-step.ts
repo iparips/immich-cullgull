@@ -10,7 +10,10 @@ export class CropStep {
     readonly request: CropUndoRequest,
   ) {}
 
+  /** The original's mark, or the photo's own after an edit. */
   getMarkAfterUndo(album: CullAlbum): PhotoMark {
-    return album.getMark(this.photoId)
+    return this.request.kind === 'replacement'
+      ? this.request.original.mark
+      : album.getMark(this.photoId)
   }
 }

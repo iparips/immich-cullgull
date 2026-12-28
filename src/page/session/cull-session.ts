@@ -3,6 +3,7 @@ import type { CropFrameValues } from '../../wire/models/crops/crop-start'
 import type { NamedAlbum } from '../../wire/models/album-summary'
 import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { ToggledMark } from '../../wire/models/photo-mark'
+import type { ReplacedPhotos } from './crops/replaced-photos'
 import type { UndoHistory } from './undo/undo-history'
 
 export interface SessionContents {
@@ -25,6 +26,8 @@ export interface SessionContents {
   fullSizePixelBudget: number
   message: string | null
   history: UndoHistory
+  /** Leads from the photos that crops replaced to those shown for them. */
+  replacedPhotos: ReplacedPhotos
 }
 
 /** One open album and every change the page can make to it. */
@@ -49,7 +52,7 @@ export interface CullSession extends SessionContents {
   trashCulled(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. True when all of them were. */
   archivePhotos(photoIds: readonly string[]): Promise<boolean>
-  /** Crops the photo. Does nothing while the session is busy. */
+  /** Crops the photo, which another one may replace. Does nothing while the session is busy. */
   saveCrop(photoId: string, frame: CropFrameValues): Promise<void>
   /** Takes back the latest cull, delete, archive, removal or crop. Photos return with their marks. */
   undo(): Promise<void>

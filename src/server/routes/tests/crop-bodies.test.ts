@@ -3,6 +3,12 @@ import { describe, expect, it } from 'vitest'
 import { BadRequest } from '../bad-request'
 import { CropBodies } from '../crop-bodies'
 
+const ORIGINAL = {
+  photoId: '22222222-2222-4222-8222-222222222222',
+  albums: [{ id: '11111111-1111-4111-8111-111111111111', name: 'Coast' }],
+  isFavourite: true,
+  mark: 'culled',
+}
 const FRAME = { centreX: 5, centreY: 6, width: 3, height: 2, tilt: -45 }
 
 describe('CropBodies', () => {
@@ -41,6 +47,24 @@ describe('CropBodies', () => {
           { action: 'mirror', parameters: { axis: 'vertical' } },
         ],
       })
+    })
+
+    it('returns the original that a new photo replaced', () => {
+      const undo = { kind: 'replacement', original: ORIGINAL }
+
+      expect(CropBodies.checkUndo(undo)).toEqual(undo)
+    })
+
+    it.each([
+      [{ photoId: 'x' }],
+      [{ albums: [{ id: 'x', name: 'Coast' }] }],
+      [{ albums: null }],
+      [{ isFavourite: 'yes' }],
+      [{ mark: 'favourite' }],
+    ])('refuses an original with %j', (fields) => {
+      const original = { ...ORIGINAL, ...fields }
+
+      expect(() => CropBodies.checkUndo({ kind: 'replacement', original })).toThrow(BadRequest)
     })
 
     it.each([

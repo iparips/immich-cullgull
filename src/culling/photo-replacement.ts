@@ -14,16 +14,19 @@ export class PhotoReplacement {
   /** Changes nothing when the album does not hold photoId. */
   applyTo(state: CullState): CullState {
     if (!state.album.photos.some(({ id }) => id === this.photoId)) return state
-    const replaced = new CullState(this.replaceIn(state.album), state.groups, state.currentIndex)
+    const groups = state.groups.map((group) => group.replacePhoto(this.photoId, this.photo.id))
+    const replaced = new CullState(this.replaceIn(state.album), groups, state.currentIndex)
     return replaced.sortPhotos(state.album.order)
   }
 
   private replaceIn({ photos, marks, lookedAtIds, order }: CullAlbum): CullAlbum {
-    const others = photos.filter(({ id }) => id !== this.photoId)
+    // An undo done twice finds both in the album.
+    const goneIds = [this.photoId, this.photo.id]
+    const lookedAt = [...lookedAtIds].map((id) => (id === this.photoId ? this.photo.id : id))
     return new CullAlbum(
-      [...others, this.photo],
-      marks.setMark(this.photo.id, this.mark),
-      lookedAtIds,
+      [...photos.filter(({ id }) => !goneIds.includes(id)), this.photo],
+      marks.remove(goneIds).setMark(this.photo.id, this.mark),
+      new Set(lookedAt),
       order,
     )
   }

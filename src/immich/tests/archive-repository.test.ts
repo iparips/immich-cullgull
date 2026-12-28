@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPhoto } from '../../testUtils/a-photo'
 import { ArchiveRepository } from '../archive-repository'
+import { ImmichError } from '../immich-error'
 import { aFakeSearcher, aFakeSender } from './fakes'
 
 describe('ArchiveRepository', () => {
@@ -25,6 +26,26 @@ describe('ArchiveRepository', () => {
 
     expect(findPhotos).toHaveBeenCalledWith(filter)
     expect(archivedIds).toEqual(['photo-1'])
+  })
+
+  it('archives a photo and takes its favourite off in one request from retire', async () => {
+    await repository.retire('photo-1')
+
+    const changes = { ids: ['photo-1'], visibility: 'archive', isFavorite: false }
+    expect(sendJson.mock.calls).toEqual([['PATCH', '/api/assets', changes]])
+  })
+
+  it('puts a photo back in the timeline with its favourite from reinstate', async () => {
+    await repository.reinstate('photo-1', true)
+
+    const changes = { ids: ['photo-1'], visibility: 'timeline', isFavorite: true }
+    expect(sendJson.mock.calls).toEqual([['PATCH', '/api/assets', changes]])
+  })
+
+  it('names the permission that retire lacks', async () => {
+    sendJson.mockRejectedValue(new ImmichError('Immich answered 403', 403))
+
+    await expect(repository.retire('photo-1')).rejects.toThrow('The API key lacks asset.update.')
   })
 
   it.each([

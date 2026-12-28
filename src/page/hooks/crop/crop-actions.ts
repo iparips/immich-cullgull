@@ -6,6 +6,8 @@ import type { CropDraft } from './crop-draft'
 export type ChangeDraftFn = (draft: CropDraft) => CropDraft
 
 const ZOOM_STEP = 1.2
+const TILT_STEP = 0.1
+const LARGE_TILT_STEP = 1
 
 /** What each key and button does in the crop tool. None of them acts while a crop is saved. */
 export class CropActions {
@@ -45,14 +47,29 @@ export class CropActions {
   buildShortcuts(draft: CropDraft | null): readonly Shortcut[] {
     const zoomBy = (factor: number) => this.change((shown) => shown.zoomBy(factor))
     return [
+      ...this.buildTiltShortcuts(),
       new Shortcut('Zoom in or out', {
         '+': () => zoomBy(ZOOM_STEP),
         '=': () => zoomBy(ZOOM_STEP),
         '-': () => zoomBy(1 / ZOOM_STEP),
       }),
-      new Shortcut('Reset the frame', { r: () => this.reset() }),
+      new Shortcut('Reset the frame and the tilt', { r: () => this.reset() }),
       new Shortcut('Save', { Enter: () => this.save(draft) }),
       new Shortcut('Cancel', { Escape: () => this.close() }),
+    ]
+  }
+
+  private buildTiltShortcuts(): readonly Shortcut[] {
+    const tiltBy = (degrees: number) => this.change((shown) => shown.tiltBy(degrees))
+    return [
+      new Shortcut('Tilt a little', {
+        ArrowLeft: () => tiltBy(-TILT_STEP),
+        ArrowRight: () => tiltBy(TILT_STEP),
+      }),
+      new Shortcut('Tilt more', {
+        'Shift+ArrowLeft': () => tiltBy(-LARGE_TILT_STEP),
+        'Shift+ArrowRight': () => tiltBy(LARGE_TILT_STEP),
+      }),
     ]
   }
 }

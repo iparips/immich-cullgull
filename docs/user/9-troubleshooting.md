@@ -10,6 +10,10 @@ If the page is slow or its tab crashes, lower FULL_SIZE_MEMORY_GB in .env from i
 
 A photo that fails to load is tried once more. If that fails too, press "Try again" under it, or reload the page.
 
+## A Photo That Cannot Be Levelled
+
+Levelling a HEIC or raw photo needs Immich's own full-size picture of it. If the page says there is none, switch on "Enable full-size image generation" in Immich, under Administration, Settings, Image Settings. Then open the photo there and choose "Refresh thumbnails".
+
 ## A Missing Permission
 
 A message naming 403, or saying the API key lacks something, means the key is missing a permission. For archiving and favourites, that is asset.update. The full list is in the [README](../../README.md#api-key-permissions).

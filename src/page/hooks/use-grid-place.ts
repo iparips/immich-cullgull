@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { ReplacedPhotos } from '../session/crops/replaced-photos'
 import type { GridPlace } from './grid/drawing/grid-place'
 
 type PhotoIds = readonly string[]
@@ -11,14 +12,17 @@ export interface LastView {
 }
 
 /** Where the grid was when last left, and what was selected in it. */
-export function useGridPlace({ viewedId, comparedIds, keepsSelection }: LastView) {
+export function useGridPlace(
+  { viewedId, comparedIds, keepsSelection }: LastView,
+  replacedPhotos: ReplacedPhotos,
+) {
   const [gridPlace, setGridPlace] = useState<GridPlace | null>(null)
   const [selectedIds, setSelectedIds] = useState<PhotoIds>([])
   const returnPlace = gridPlace?.setCompared(comparedIds) ?? null
   return {
     /** Null after viewing one photo, which the grid scrolls to instead. */
     returnPlace: viewedId === null ? returnPlace : null,
-    startSelectedIds: keepsSelection ? selectedIds : [],
+    startSelectedIds: keepsSelection ? selectedIds.map((id) => replacedPhotos.find(id)) : [],
     keepGridPlace: (kept: GridPlace, keptSelectedIds: PhotoIds) => {
       setGridPlace(kept)
       setSelectedIds(keptSelectedIds)

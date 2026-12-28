@@ -34,6 +34,36 @@ describe('CropDraft', () => {
     })
   })
 
+  describe('setTilt', () => {
+    it.each([
+      [2.34, 2.3],
+      [60, 45],
+      [-60, -45],
+    ])('takes %d as %d', (given, tilt) => {
+      expect(draft.setTilt(given).frame.tilt).toBe(tilt)
+    })
+
+    it('zooms in as it tilts, and back out as it is tilted back', () => {
+      const tilted = draft.setTilt(10)
+
+      expect(tilted.frame.width).toBeLessThan(4000)
+      expect(tilted.setTilt(0).frame).toEqual(whole)
+    })
+
+    it('is a change, which makes a new photo', () => {
+      const tilted = draft.tiltBy(0.1)
+
+      expect(tilted.isChanged).toBe(true)
+      expect(tilted.makesNewPhoto).toBe(true)
+    })
+  })
+
+  describe('makesNewPhoto', () => {
+    it.each([true, false])('is %s without a tilt, as for a live photo', (isLivePhoto) => {
+      expect(CropDraft.open(aCropStart({ isLivePhoto })).makesNewPhoto).toBe(isLivePhoto)
+    })
+  })
+
   describe('setFrame', () => {
     it('keeps the frame inside the photo', () => {
       const outside = new CropFrame(0, 0, { width: 400, height: 300 }, 0)

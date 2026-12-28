@@ -11,6 +11,11 @@ export class PhotoGroup {
     return new PhotoGroup(photoIds, isMadeByHand, crypto.randomUUID())
   }
 
+  replacePhoto(fromId: string, toId: string): PhotoGroup {
+    const photoIds = this.photoIds.map((id) => (id === fromId ? toId : id))
+    return new PhotoGroup(photoIds, this.isMadeByHand, this.id)
+  }
+
   remove(photoIds: readonly string[]): PhotoGroup {
     const removedIds = new Set(photoIds)
     return new PhotoGroup(

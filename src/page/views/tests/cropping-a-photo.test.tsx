@@ -4,6 +4,7 @@ import { aCropStart } from '../../../testUtils/a-crop-start'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../testUtils/fake-layout'
+import { moveInHistory } from '../../../testUtils/move-in-history'
 import { renderAlbum } from '../../../testUtils/render-album'
 
 const album = { id: 'album-1', name: 'Beach Holiday' }
@@ -12,6 +13,7 @@ describe('AlbumView, cropping the open photo', () => {
   let fake: ReturnType<typeof aPageApi>
   const photo = aPhoto({ id: 'a', fileName: 'a.jpg' })
   const cropped = { ...photo, height: 2000, isEdited: true, pictureVersion: 'v2' }
+  const newPhoto = { ...photo, id: 'z', fileName: 'a-cropped.jpg' }
   const press = (key: string) => fireEvent.keyDown(document.body, { key })
 
   beforeEach(() => {
@@ -45,5 +47,83 @@ describe('AlbumView, cropping the open photo', () => {
     const image = await screen.findByAltText<HTMLImageElement>('a.jpg')
     expect(image.getAttribute('src')).toBe('/api/photos/a/preview?edited=1&v=v2')
     await waitFor(() => expect(screen.getByText('Undo crop (Z)')).toBeTruthy())
+  })
+
+  describe('with a tilt, which makes a new photo', () => {
+    const getPath = () => window.location.pathname
+    const getFocused = () =>
+      document.querySelector('[aria-current="true"] img')?.getAttribute('alt')
+    const saveTilted = async (albums = [album]) => {
+      const original = { photoId: 'a', albums, isFavourite: false, mark: 'none' as const }
+      const undo = { kind: 'replacement' as const, original }
+      fake.saveCrop.mockResolvedValue({ photo: newPhoto, undo, failure: null })
+      fake.undoCrop.mockResolvedValue({ photo, failure: null })
+      renderAlbum(fake, album, '/photo/a')
+      await screen.findByText('Crop (C)')
+      press('c')
+      await screen.findByRole('slider')
+      press('ArrowRight')
+      press('Enter')
+      await screen.findByText(/^Saved as a-cropped.jpg/)
+    }
+
+    it('shows the new photo at its own address, with no step added', async () => {
+      const stepCount = window.history.length
+
+      await saveTilted()
+
+      expect(screen.getByAltText('a-cropped.jpg')).toBeTruthy()
+      expect(getPath()).toBe('/album/album-1/photo/z')
+      // Opening the album itself adds one.
+      expect(window.history.length).toBe(stepCount + 1)
+    })
+
+    it('goes back to the grid with the focus on the new photo', async () => {
+      await saveTilted()
+
+      press('Escape')
+
+      expect(getPath()).toBe('/album/album-1')
+      expect(getFocused()).toBe('a-cropped.jpg')
+    })
+
+    it('shows the new photo at an earlier step that names the original', async () => {
+      window.history.pushState(null, '', '/album/album-1/photo/a')
+      await saveTilted()
+
+      await moveInHistory(-1)
+
+      await waitFor(() => expect(getPath()).toBe('/album/album-1/photo/z'))
+      expect(screen.getByAltText('a-cropped.jpg')).toBeTruthy()
+    })
+
+    it('shows the original at its address once undone', async () => {
+      await saveTilted()
+
+      press('z')
+
+      expect(await screen.findByAltText('a.jpg')).toBeTruthy()
+      expect(getPath()).toBe('/album/album-1/photo/a')
+    })
+
+    it('puts the focus on the original once undone in the grid', async () => {
+      await saveTilted()
+      press('Escape')
+
+      press('z')
+
+      await waitFor(() => expect(getFocused()).toBe('a.jpg'))
+    })
+
+    it('shows the next photo in an album one may only view', async () => {
+      const next = aPhoto({ id: 'b', fileName: 'b.jpg', takenAt: '2026-06-01T10:00:00.000Z' })
+      const contents = await fake.api.readAlbum('album-1')
+      fake.readAlbum.mockResolvedValue({ ...contents, photos: [photo, next] })
+
+      await saveTilted([])
+
+      expect(await screen.findByAltText('b.jpg')).toBeTruthy()
+      expect(getPath()).toBe('/album/album-1/photo/b')
+    })
   })
 })

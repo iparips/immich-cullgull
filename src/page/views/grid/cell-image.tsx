@@ -25,7 +25,10 @@ export function CellImage({ photo, imageSize }: CellImageProps) {
         // A press that moves slightly would start a drag, and the click would be lost.
         draggable={false}
       />
-      {imageSize === 'preview' && <PreviewImage photo={photo} />}
+      {imageSize === 'preview' && (
+        // An edited photo starts again, so that its thumbnail shows until the new preview loads.
+        <PreviewImage key={photo.pictureVersion} photo={photo} />
+      )}
     </div>
   )
 }

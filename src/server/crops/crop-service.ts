@@ -8,11 +8,13 @@ import type {
 import type { CropStart } from '../../wire/models/crops/crop-start'
 import type { CropSource, CropSourceReader } from './crop-source-reader'
 import type { PhotoEditor } from './photo-editor'
+import type { PhotoReplacer } from './replacing/photo-replacer'
 
 export class CropService {
   constructor(
     private readonly sourceReader: CropSourceReader,
     private readonly editor: PhotoEditor,
+    private readonly replacer: PhotoReplacer,
   ) {}
 
   async readStart(photoId: string): Promise<CropStart> {
@@ -29,12 +31,17 @@ export class CropService {
   async save(photoId: string, request: CropRequest): Promise<CropOutcome> {
     const source = await this.sourceReader.read(photoId)
     const frame = CropFrame.from(request.frame).fitInside(source.turn.turnSize(source.wholeSize))
-    return this.editor.save(source, frame)
+    // Immich turns by quarters alone, and refuses to edit a live photo.
+    const isEdit = frame.tilt === 0 && !source.details.isLivePhoto
+    return isEdit
+      ? this.editor.save(source, frame)
+      : this.replacer.save(source, frame, request.mark)
   }
 
-  async undo(photoId: string, { edits }: CropUndoRequest): Promise<UndoneCrop> {
+  async undo(photoId: string, request: CropUndoRequest): Promise<UndoneCrop> {
+    if (request.kind === 'replacement') return this.replacer.undo(photoId, request.original)
     const { details } = await this.sourceReader.read(photoId)
-    return this.editor.undo(details, edits)
+    return this.editor.undo(details, request.edits)
   }
 
   private static findSavedFrame({ edits, turn, wholeSize }: CropSource): CropFrame | null {

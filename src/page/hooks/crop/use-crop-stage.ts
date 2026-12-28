@@ -5,6 +5,7 @@ import type { ChangeDraftFn } from './crop-actions'
 import type { CropDraft } from './crop-draft'
 import { CropPlacement, type Point } from './crop-placement'
 import { useFrameSize } from './use-frame-size'
+import { useTilting } from './use-tilting'
 
 export interface CropStagePorts {
   start: CropStart
@@ -21,7 +22,9 @@ export function useCropStage({ start, draft, onChange }: CropStagePorts) {
   const isLoaded = media.width > 0
   const placement = new CropPlacement(start, isLoaded ? media : start.size, frameSize)
   const gestures = useCropGestures(placement, draft.frame, onChange)
-  return { areaRef, frameSize, isLoaded, setMedia, placed: placement.place(draft), gestures }
+  const isTilting = useTilting(draft.frame.tilt)
+  const placed = placement.place(draft)
+  return { areaRef, frameSize, isLoaded, setMedia, placed, gestures, isTilting }
 }
 
 function useCropGestures(

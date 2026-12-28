@@ -1,7 +1,13 @@
-import type { CropRequest, CropUndoRequest } from '../../wire/models/crops/crop-requests'
+import type { NamedAlbum } from '../../wire/models/album-summary'
+import type {
+  CropRequest,
+  CropUndoRequest,
+  ReplacedOriginal,
+} from '../../wire/models/crops/crop-requests'
 import type { CropFrameValues, PixelArea } from '../../wire/models/crops/crop-start'
 import type { PhotoEdit } from '../../wire/models/crops/photo-edit'
 import { BadRequest } from './bad-request'
+import { RequestIds } from './request-ids'
 import { RequestMarks } from './request-marks'
 
 const MOST_TILT = 45
@@ -14,11 +20,34 @@ export class CropBodies {
     return { frame: CropBodies.checkFrame(frame), mark: RequestMarks.check(mark) }
   }
 
-  static checkUndo({ kind, edits }: Body<'kind' | 'edits'>): CropUndoRequest {
+  static checkUndo({
+    kind,
+    edits,
+    original,
+  }: Body<'kind' | 'edits' | 'original'>): CropUndoRequest {
+    if (kind === 'replacement') return { kind, original: CropBodies.checkOriginal(original) }
     if (kind === 'edit' && Array.isArray(edits)) {
       return { kind, edits: edits.map((edit) => CropBodies.checkEdit(edit)) }
     }
     throw new BadRequest('The crop to undo in the request is not valid.')
+  }
+
+  private static checkOriginal(given: unknown): ReplacedOriginal {
+    const { photoId, albums, isFavourite, mark } = CropBodies.readFields(given)
+    if (!Array.isArray(albums) || typeof isFavourite !== 'boolean') {
+      throw new BadRequest('The original in the request is not valid.')
+    }
+    return {
+      photoId: RequestIds.check(photoId),
+      albums: albums.map((album) => CropBodies.checkAlbum(album)),
+      isFavourite,
+      mark: RequestMarks.check(mark),
+    }
+  }
+
+  private static checkAlbum(given: unknown): NamedAlbum {
+    const { id, name } = CropBodies.readFields(given)
+    return { id: RequestIds.check(id), name: String(name) }
   }
 
   private static checkFrame(given: unknown): CropFrameValues {

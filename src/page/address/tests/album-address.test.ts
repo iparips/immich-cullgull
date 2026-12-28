@@ -69,6 +69,28 @@ describe('AlbumAddress', () => {
     expect(parse(path)).toBeNull()
   })
 
+  describe('replacePhotos', () => {
+    const findId = (id: string) => (id === 'photo-1' ? 'photo-9' : id)
+
+    it.each([
+      ['an open photo', filtered.moveToPhoto('photo-1'), filtered.moveToPhoto('photo-9')],
+      [
+        'one of those compared',
+        filtered.moveToComparison(['photo-1', 'photo-2']),
+        filtered.moveToComparison(['photo-9', 'photo-2']),
+      ],
+    ])('changes the ID of %s, and keeps the filters', (_, address, expected) => {
+      expect(address.replacePhotos(findId)).toEqual(expected)
+    })
+
+    it.each([
+      ['no ID changes', grid.moveToPhoto('photo-2')],
+      ['it is of a group', grid.moveToGroup('photo-1')],
+    ])('returns the same address when %s', (_, address) => {
+      expect(address.replacePhotos(findId)).toBe(address)
+    })
+  })
+
   it('leaves out a parameter it does not know', () => {
     expect(parse('/album/album-1?zoom=2&year=2021')?.getPath()).toBe('/album/album-1?year=2021')
   })

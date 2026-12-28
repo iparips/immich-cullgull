@@ -6,7 +6,7 @@ import { aPhoto } from '../../../testUtils/a-photo'
 import type { PhotoEdit } from '../../../wire/models/crops/photo-edit'
 import { CropRefusal } from '../crop-refusal'
 import { CropSourceReader } from '../crop-source-reader'
-import { aCropDetails } from './crop-details'
+import { aCropDetails } from '../../../testUtils/a-crop-details'
 
 describe('CropSourceReader', () => {
   describe('read', () => {

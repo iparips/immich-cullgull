@@ -2,6 +2,7 @@ import type { MouseEventHandler, ReactNode } from 'react'
 import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../wire/models/timeline'
 import type { AlbumNavigation } from '../hooks/address/use-page-address'
+import { useReplacedAddress } from '../hooks/address/use-replaced-address'
 import { useAlbumMenu } from '../hooks/grid/album-menu/use-album-menu'
 import { useBlurOnClick } from '../hooks/use-blur-on-click'
 import { useScreen } from '../hooks/use-screen'
@@ -45,10 +46,10 @@ interface ShownViewProps extends AlbumScreenProps {
 }
 
 function ShownView({ api, session, navigation, name, onPhotoMenu }: ShownViewProps) {
-  const { view, comparison, navigator, ...screen } = useScreen(session, navigation)
+  const shown = useReplacedAddress(navigation, session.replacedPhotos)
+  const { view, comparison, navigator, ...screen } = useScreen(session, shown)
   useBlurOnClick()
-  const { address, notice } = navigation
-  const { arrangement, albumId } = address
+  const { arrangement, albumId } = shown.address
   const framed = { name, message: session.message }
   // Another view shows before the browser paints.
   if (view.kind === 'missing') return null
@@ -91,7 +92,7 @@ function ShownView({ api, session, navigation, name, onPhotoMenu }: ShownViewPro
     <>
       <AlbumHeader name={name} hasAlbumsLink />
       <AlbumGrid
-        {...{ api, session, arrangement, notice }}
+        {...{ api, session, arrangement, notice: shown.notice }}
         openAlbum={{ id: albumId, name }}
         viewedId={screen.viewedId}
         returnPlace={screen.returnPlace}

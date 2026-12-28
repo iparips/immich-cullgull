@@ -465,6 +465,38 @@ button.link:not(:disabled):hover {
   overflow: hidden;
 }
 
+/* A line at every twelfth of the frame, in place of the thirds, to level a horizon against. */
+.crop-stage .tilting::before,
+.crop-stage .tilting::after {
+  display: none;
+}
+
+.crop-stage .tilting {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 45%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 45%) 1px, transparent 1px);
+  background-size: calc(100% / 12) calc(100% / 12);
+}
+
+.control-section[data-kind='Tilt'] input {
+  width: 260px;
+}
+
+/* As wide for every tilt, so that the buttons after it stay in place. */
+.control-section[data-kind='Tilt'] output {
+  width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keeps its line when empty, so that the first tilt does not move the photo. */
+.crop .toolbar > .blocker {
+  min-height: 1lh;
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--warning);
+}
+
 .control-section {
   display: flex;
   flex-wrap: wrap;

@@ -25,7 +25,7 @@ export class MarkChangesFactory {
     const markSaver = new MarkSaver(api, sessionRepository)
     const culler = new SessionCuller(markSaver, sessionRepository)
     const reloader = new AlbumReloader(api, albumId, sessionRepository)
-    const cropper = new SessionCropper(api, sessionRepository, reloader)
+    const cropper = new SessionCropper(api, albumId, sessionRepository, reloader)
     const undoers = { culler, albumRemover, cropper }
     const undoer = MarkChangesFactory.buildUndoer(api, sessionRepository, reloader, undoers)
     return {

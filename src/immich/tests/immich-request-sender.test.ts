@@ -88,6 +88,23 @@ describe('ImmichRequestSender', () => {
     })
   })
 
+  describe('sendForm', () => {
+    it('sends the form with the key alone in the headers, and returns the JSON', async () => {
+      const form = new FormData()
+      fetchFn.mockResolvedValue(Response.json({ id: 'photo-1' }))
+
+      const answer = await sender.sendForm('/api/assets', form)
+
+      expect(fetchFn.mock.calls).toEqual([
+        [
+          'http://immich.test/api/assets',
+          { method: 'POST', headers: { 'x-api-key': 'secret-key' }, body: form },
+        ],
+      ])
+      expect(answer).toEqual({ id: 'photo-1' })
+    })
+  })
+
   describe('fetchImage', () => {
     it('returns the response with its body unread when Immich answers 200', async () => {
       const image = new Response('pixels')
