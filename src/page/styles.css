@@ -682,8 +682,9 @@ dialog::backdrop {
   border-color: var(--picked);
 }
 
-/* A picked photo shown alone. The other colours are darkened to be read on the pale green. */
-.alone .tile.picked {
+/* A picked or starred photo shown alone. The other colours are darkened to be read on the pale one. */
+.alone .tile.picked,
+.alone .tile.starred {
   --surface: #ffffff;
   --text: #16181b;
   --picked: #12703a;
@@ -693,6 +694,12 @@ dialog::backdrop {
   border-color: #d5f5df;
   background: #d5f5df;
   color: var(--text);
+}
+
+/* Whether picked or not. */
+.alone .tile.starred {
+  border-color: #f8efc4;
+  background: #f8efc4;
 }
 
 .tile[aria-current='true'] {

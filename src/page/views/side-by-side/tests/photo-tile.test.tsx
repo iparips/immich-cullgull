@@ -51,6 +51,17 @@ describe('PhotoTile', () => {
     expect({ tagName: star.tagName, text: star.textContent }).toEqual({ tagName, text: '★' })
   })
 
+  it.each([
+    ['nothing', {}, 'tile'],
+    ['picked', { isPicked: true }, 'tile picked'],
+    ['culled', { isCulled: true }, 'tile culled'],
+    ['starred', { photo: aPhoto({ id: 'a', isFavourite: true }) }, 'tile starred'],
+  ])('has the class for its colour when %s', (_, fields, expected) => {
+    const tile = renderTile('ready', null, fields).querySelector('li')
+
+    expect(tile?.className).toBe(expected)
+  })
+
   it('adds the canvases once the photo is opened', () => {
     const [full, half] = [document.createElement('canvas'), document.createElement('canvas')]
 

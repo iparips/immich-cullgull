@@ -31,6 +31,11 @@ interface PhotoTileProps {
   hasMarkButtons: boolean
 }
 
+function getClassName({ photo, isPicked, isCulled }: PhotoTileProps): string {
+  const marks = [isPicked && 'picked', isCulled && 'culled', photo.isFavourite && 'starred']
+  return ['tile', ...marks.filter(Boolean)].join(' ')
+}
+
 /** One photo, alone or beside others. useViewport places its layers. */
 export function PhotoTile(props: PhotoTileProps) {
   const { photo, loader, otherAlbums, isPicked, isCulled } = props
@@ -38,11 +43,7 @@ export function PhotoTile(props: PhotoTileProps) {
   const status = loader.getStatus(photo.id)
   const label = STATUS_LABELS[status]
   return (
-    <li
-      className={`tile${isPicked ? ' picked' : ''}${isCulled ? ' culled' : ''}`}
-      data-photo-id={photo.id}
-      aria-current={props.isFocused}
-    >
+    <li className={getClassName(props)} data-photo-id={photo.id} aria-current={props.isFocused}>
       <div className="stage">
         <img src={PageApi.getImageUrl(photo, 'preview')} alt={photo.fileName} draggable={false} />
         <div ref={canvasesRef} />
