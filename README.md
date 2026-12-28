@@ -1,8 +1,5 @@
 # Immich Keepers
 
-> [!WARNING]
-> This is an early alpha that deletes photos. They go to Immich's trash, never straight to permanent deletion. See [Before You Delete](#before-you-delete).
-
 You took twelve shots of the same sunset, and you want one. Immich Keepers puts all twelve side by side, zooms into them together so you can see which is sharp, and clears out the rest with one button.
 
 It is a local web page for culling the photos in your own [Immich](https://immich.app) library, an album at a time or the whole timeline. It is unofficial, and not affiliated with Immich.
