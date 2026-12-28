@@ -77,7 +77,7 @@ Without an optional permission, everything else still works.
 ## Before You Delete
 
 - Deleting a photo removes it from every album it is in, not only the one you are culling.
-- In the album grid, "Delete the unpicked" takes every photo without a pick, those you have not looked at included. Side by side, it takes only the photos you are comparing.
+- In the album grid, "Delete the unpicked" takes every photo without a pick, those you have not looked at included. The whole timeline never offers that button. Side by side, it takes only the photos you are comparing.
 - Undo lasts until you reload the page or open another album. After that, restore photos from Trash in Immich, which empties after 30 days unless you changed it.
 - With Immich's trash turned off, this page refuses to delete.
 
