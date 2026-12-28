@@ -16,13 +16,14 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 6. [Picks](#picks)
 7. [Culls](#culls)
 8. [Archiving](#archiving)
-9. [Finishing A Group](#finishing-a-group)
-10. [The Timeline](#the-timeline)
-11. [Years And Order](#years-and-order)
-12. [Deleting And Restoring](#deleting-and-restoring)
-13. [Memory](#memory)
-14. [Starting Again](#starting-again)
-15. [Licence](#licence)
+9. [Summarising Screenshots](#summarising-screenshots)
+10. [Finishing A Group](#finishing-a-group)
+11. [The Timeline](#the-timeline)
+12. [Years And Order](#years-and-order)
+13. [Deleting And Restoring](#deleting-and-restoring)
+14. [Memory](#memory)
+15. [Starting Again](#starting-again)
+16. [Licence](#licence)
 
 ## What It Does
 
@@ -34,6 +35,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
+- Summarises screenshots into a markdown list of picks and quotes for your notes, read by a model at Mistral, and deletes them. This is optional and needs a Mistral API key.
 - Remembers which groups you have looked at, so you can stop and carry on later.
 
 ## Setup
@@ -106,7 +108,7 @@ You can also zoom with the wheel or a pinch, and drag to move.
 
 - View filters, sorts and groups the photos in the grid. It changes no photo.
 - Plan marks photos as picked or culled, and changes favourites. Nothing leaves the album.
-- Commit deletes the photos you marked, or archives those open or selected, at once.
+- Commit deletes the photos you marked, or archives those open or selected, at once. In the grid it also sends selected screenshots to be summarised.
 - Undo takes back the culls, deletes and archives one at a time, the latest first.
 
 In the album grid, one more section comes first: Metadata counts the photos and groups, and lists the shortcuts. Plan there also opens photos, or compares them.
@@ -146,6 +148,25 @@ Archiving happens at once, and the undo button takes it back. It needs no mark, 
 - Earlier versions marked photos to archive later, as the tag "to-be-archived" in Immich. Such a photo reads "To archive", and "Delete the unpicked" leaves it alone. Archive it, or press P twice to take the mark off.
 - Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
+
+## Summarising Screenshots
+
+A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead, under a tag of its own. This has nothing to do with picking photos to keep.
+
+1. Select the screenshots in the grid.
+2. Press "Summarise the 3 selected with Mistral".
+3. Check the list against the screenshots beside it. Click one to see it large, with its line marked, and click it again to go back.
+4. Press "Copy and delete", then paste the list into your notes.
+
+- Only the selected images go to Mistral, and only when you press that button. Everything visible in them goes too. A photo you cropped in Immich goes cropped.
+- Several screenshots of one thing give one line.
+- A web address is listed only when the screenshot shows all of it. The model can still misread a name, a quote or an address, so check them.
+- Deleting moves the screenshots in the list to Immich's trash, out of every album they are in. The undo button brings them back, one step at a time as for any delete.
+- Screenshots in which nothing was found stay in the grid, still selected. So do any you picked or marked to archive.
+- If copying fails, nothing is deleted.
+- The list is not kept. Leaving the screen or reloading the page loses it.
+
+The model is DeepSeek V4.1 Flash 1214, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and start the page again.
 
 ## Finishing A Group
 

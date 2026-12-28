@@ -3,9 +3,11 @@ import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { Shortcut } from '../../hooks/shortcuts/shortcut'
 import { useShortcuts } from '../../hooks/shortcuts/use-shortcuts'
+import { PicksMarkdown } from '../../hooks/weekly-picks/picks-markdown'
 import { useWeeklyPicks } from '../../hooks/weekly-picks/use-weekly-picks'
 import type { CullSession } from '../../session/cull-session'
 import { ShortcutsPane } from '../shortcuts-pane'
+import { CopyAndDeleteSection } from './copy-and-delete-section'
 import { PicksList } from './picks-list'
 import { SentScreenshots } from './sent-screenshots'
 import { WeeklyPicksToolbar } from './weekly-picks-toolbar'
@@ -21,6 +23,7 @@ interface WeeklyPicksViewProps {
 export function WeeklyPicksView({ api, session, screenshots, onClose }: WeeklyPicksViewProps) {
   const { weeklyPicks, failure, tryAgain } = useWeeklyPicks(api, screenshots)
   const [largeId, setLargeId] = useState<string | null>(null)
+  const lines = weeklyPicks ? PicksMarkdown.buildLines(weeklyPicks) : []
   const isReading = weeklyPicks === null && failure === null
   const backLabel = largeId === null ? 'Back to the grid (Esc)' : 'Back to the grid'
   const pane = useShortcuts([
@@ -34,7 +37,9 @@ export function WeeklyPicksView({ api, session, screenshots, onClose }: WeeklyPi
       <WeeklyPicksToolbar
         {...{ session, onClose, pane }}
         closeLabel={isReading ? 'Cancel' : backLabel}
-      />
+      >
+        {lines.length > 0 && <CopyAndDeleteSection {...{ session, lines }} onDeleted={onClose} />}
+      </WeeklyPicksToolbar>
       <ShortcutsPane {...pane} />
       <div className="weekly-picks-columns">
         <div>

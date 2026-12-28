@@ -69,4 +69,37 @@ describe('AlbumView, with the weekly picks', () => {
     expect(document.querySelectorAll('.cell')).toHaveLength(4)
     expect(getSelectedIds()).toEqual([])
   })
+
+  describe('when the list is copied and its screenshots deleted', () => {
+    const outcome = { trashedIds: ['b'], archivedIds: [], keptIds: [], failure: null }
+    const copyAndDelete = () => fireEvent.click(screen.getByText('Copy and delete 1'))
+
+    beforeEach(() => {
+      vi.stubGlobal('navigator', { clipboard: { writeText: () => Promise.resolve() } })
+    })
+
+    it('returns to the grid at its last place, with the count, the undo button, and the photo with nothing found still selected', async () => {
+      fake.applyMarks.mockResolvedValue(outcome)
+      await openWeeklyPicks()
+
+      copyAndDelete()
+
+      expect((await screen.findByText("1 photo moved to Immich's trash.")).role).toBe('alert')
+      expect(screen.getByText('Undo delete of 1 (Z)')).toBeTruthy()
+      expect(getSelectedIds()).toEqual(['c'])
+      const focused = document.querySelector<HTMLElement>('.cell[aria-current="true"]')
+      expect(focused?.dataset.photoId).toBe('c')
+    })
+
+    it('stays on the list, with the message, when deleting fails', async () => {
+      const failure = 'Immich said no'
+      fake.applyMarks.mockResolvedValue({ ...outcome, trashedIds: [], keptIds: ['b'], failure })
+      await openWeeklyPicks()
+
+      copyAndDelete()
+
+      expect((await screen.findByRole('alert')).textContent).toContain(failure)
+      expect(document.querySelector('pre')).toBeTruthy()
+    })
+  })
 })
