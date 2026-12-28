@@ -13,7 +13,7 @@ const CORNERS: readonly (FrameCorner & { name: string })[] = [
 
 /** For the pointer alone. The keyboard zooms and tilts with keys. */
 export function FrameCorners(ports: FrameCornersPorts) {
-  const { box, isResizing, buildResizeHandlers, tiltHandlers } = useFrameCorners(ports)
+  const { box, isResizing, buildResizeHandler } = useFrameCorners(ports)
   const { width, height, x, y } = box
   const transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
   return (
@@ -24,8 +24,7 @@ export function FrameCorners(ports: FrameCornersPorts) {
     >
       {CORNERS.map(({ name, ...corner }) => (
         <div key={name} className={`frame-corner ${name}`}>
-          <div className="tilt-handle" {...tiltHandlers} />
-          <div className="resize-handle" {...buildResizeHandlers(corner)} />
+          <div className="resize-handle" onPointerDown={buildResizeHandler(corner)} />
         </div>
       ))}
     </div>

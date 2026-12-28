@@ -12,6 +12,11 @@ export function usePointerHeld(): boolean {
     const options = { capture: true, signal: closing.signal }
     window.addEventListener('pointerdown', () => setIsHeld(true), options)
     RELEASES.forEach((type) => window.addEventListener(type, () => setIsHeld(false), options))
+    // The browser may never tell of a release.
+    const checkMove = ({ buttons }: PointerEvent) => {
+      if (buttons === 0) setIsHeld(false)
+    }
+    window.addEventListener('pointermove', checkMove, options)
     return () => closing.abort()
   }, [])
 

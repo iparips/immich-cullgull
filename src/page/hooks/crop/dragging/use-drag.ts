@@ -1,38 +1,23 @@
-import { type PointerEvent, useRef } from 'react'
-
-/** In pixels of the window. */
-export interface PointerPlace {
-  x: number
-  y: number
-}
-
-/** What one drag does. It ends or is cancelled once. */
-export interface Drag {
-  move(to: PointerPlace): void
-  end(): void
-  cancel(): void
-}
+import { type PointerEvent, useEffect, useRef } from 'react'
+import { type Drag, DragTracker, type PointerPlace } from './drag-tracker'
 
 const MAIN_BUTTON = 0
 
-const readPlace = ({ clientX, clientY }: PointerEvent): PointerPlace => ({ x: clientX, y: clientY })
+/** Ctrl with a click opens the menu on a Mac, and a second finger drags nothing. */
+const canStart = ({ button, ctrlKey, isPrimary }: PointerEvent) =>
+  button === MAIN_BUTTON && !ctrlKey && isPrimary
 
-/** Builds the handlers of an element to drag, which keeps the pointer once pressed. */
+/** Builds what to do when an element to drag is pressed. It keeps the pointer from then on. */
 export function useDrag() {
-  const dragRef = useRef<Drag | null>(null)
-  const finish = (finishFn: (drag: Drag) => void) => {
-    const drag = dragRef.current
-    dragRef.current = null
-    if (drag) finishFn(drag)
+  const trackerRef = useRef<DragTracker | null>(null)
+  useEffect(() => () => trackerRef.current?.stop(), [])
+
+  return (startFn: (from: PointerPlace) => Drag) => (event: PointerEvent) => {
+    if (!canStart(event)) return
+    // Not also a drag of what lies behind.
+    event.stopPropagation()
+    if (trackerRef.current?.isActive) return trackerRef.current.end()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    trackerRef.current = new DragTracker(startFn({ x: event.clientX, y: event.clientY }))
   }
-  return (startFn: (from: PointerPlace) => Drag) => ({
-    onPointerDown: (event: PointerEvent) => {
-      if (event.button !== MAIN_BUTTON || dragRef.current) return
-      event.currentTarget.setPointerCapture(event.pointerId)
-      dragRef.current = startFn(readPlace(event))
-    },
-    onPointerMove: (event: PointerEvent) => dragRef.current?.move(readPlace(event)),
-    onPointerUp: () => finish((drag) => drag.end()),
-    onPointerCancel: () => finish((drag) => drag.cancel()),
-  })
 }

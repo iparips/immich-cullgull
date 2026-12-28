@@ -64,8 +64,8 @@ With one photo open, press "Crop" or R. Enter saves, R resets and Escape cancels
 
 - Drag a corner of the frame to make the crop smaller or larger. It keeps its shape, and the frame fills the view again once you let go.
 - Choose landscape or portrait and a shape, or keep the photo's own with "Original".
-- Drag the photo to move it behind the frame. Scrolling, + and - zoom it.
-- To tilt the photo, hold the mouse button just outside a corner, where the pointer turns into a curved arrow, and drag. The slider tilts it too, and so do the left and right arrow keys: by 0.1 degrees, or by 1 degree with Shift. A finer grid shows while you hold the button, to line the horizon up against.
+- Drag inside the frame to move the photo behind it. Scrolling, + and - zoom it.
+- Drag anywhere outside the frame, where the pointer turns into a curved arrow, to tilt the photo. The slider tilts it too, and so do the left and right arrow keys: by 0.1 degrees, or by 1 degree with Shift. A finer grid shows while you hold the button, to line the horizon up against.
 - Press "Black out" or L to black out what the crop cuts off, and again to bring it back.
 
 What saving does depends on the tilt:
