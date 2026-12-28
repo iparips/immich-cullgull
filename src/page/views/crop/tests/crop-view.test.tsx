@@ -162,8 +162,19 @@ describe('CropView', () => {
     expect(getCropper().zoom).toBe(zoom)
   })
 
+  it('blacks out what the crop cuts off with L, until L is pressed again', async () => {
+    await openTool()
+
+    fireEvent.keyDown(document.body, { key: 'l' })
+    expect(document.querySelector('.lights-out')).toBeTruthy()
+
+    fireEvent.keyDown(document.body, { key: 'l' })
+    expect(document.querySelector('.lights-out')).toBeNull()
+  })
+
   it('disables every control, and says so, while a crop is saved', async () => {
     await openTool(aCropStart(), { isMoving: true })
+    expect(document.querySelector('.frame-corners')).toBeNull()
 
     const enabled = screen.getAllByRole<HTMLButtonElement>('button').filter((b) => !b.disabled)
     expect(enabled).toEqual([])

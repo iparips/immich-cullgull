@@ -7,7 +7,8 @@ export interface Point {
   y: number
 }
 
-const rotate = ({ x, y }: Point, degrees: number): Point => {
+/** Clockwise on the screen. */
+export const rotate = ({ x, y }: Point, degrees: number): Point => {
   const radians = (degrees * Math.PI) / 180
   const [cos, sin] = [Math.cos(radians), Math.sin(radians)]
   return { x: x * cos - y * sin, y: x * sin + y * cos }
