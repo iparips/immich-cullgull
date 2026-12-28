@@ -23,13 +23,13 @@ describe('PhotoReplacement', () => {
     })
 
     it('puts another photo in its place, looked at as it was, with the mark given', () => {
-      const looked = new CullState(state.album.markLookedAt(['b']), state.groups, 0)
+      const looked = new CullState(state.album.markLookedAt(['a', 'b']), state.groups, 0)
 
       const replaced = new PhotoReplacement('b', aPhoto({ id: 'z' }), 'none').applyTo(looked)
 
       expect(replaced.album.photos).toEqual([photos[0], photos[2], aPhoto({ id: 'z' })])
       expect(replaced.album.pickedIds).toEqual(new Set())
-      expect(replaced.album.lookedAtIds).toEqual(new Set(['z']))
+      expect(replaced.album.lookedAtIds).toEqual(new Set(['a', 'z']))
       expect(replaced.groups).toEqual([{ ...groups[0], photoIds: ['a', 'z'] }])
       expect(replaced.currentIndex).toBe(0)
     })

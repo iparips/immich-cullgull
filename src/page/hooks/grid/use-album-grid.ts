@@ -37,7 +37,7 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const [initialId] = useState(() => findInitialId(ports, photoIds))
   const startId = useSelectedGroupStart(session)
   const list = usePhotoList(photoIds, { initialId, startId, ...buildRowPorts(listing) })
-  const selection = usePhotoSelection(photoIds, ports.startSelectedIds)
+  const selection = usePhotoSelection(photoIds, ports)
   const screens = buildScreens(ports, listing, list, selection.selectedIds)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
   const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))

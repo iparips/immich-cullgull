@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AssetReader, ImmichRequestSender } from '../../../immich'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { CropRefusal } from '../crop-refusal'
 import { RedrawWaiter } from '../redraw-waiter'
 import { aCropDetails } from '../../../testUtils/a-crop-details'
 
@@ -55,6 +56,33 @@ describe('RedrawWaiter', () => {
       await vi.runAllTimersAsync()
 
       expect(await running).toEqual({ photo: stored.photo, isRedrawn: false })
+    })
+
+    it('reads on when a read fails, since the change is stored by then', async () => {
+      const photo = aPhoto({ pictureVersion: REDRAWN })
+      const failure = new Error('No answer')
+      read.mockResolvedValue(aCropDetails({ photo, updatedAt: REDRAWN }))
+      read.mockRejectedValueOnce(failure).mockResolvedValueOnce(stored)
+      read.mockRejectedValueOnce(failure)
+
+      const running = waiter.run(before, send)
+      await vi.runAllTimersAsync()
+
+      expect(await running).toEqual({ photo, isRedrawn: true })
+      expect(send).toHaveBeenCalledOnce()
+    })
+
+    it('says that the change is stored when no read succeeds in time', async () => {
+      read.mockRejectedValue(new Error('No answer'))
+
+      const running = expect(waiter.run(before, send)).rejects.toEqual(
+        new CropRefusal(
+          'Immich took the change, but then stopped answering. Reload the page in a moment.',
+        ),
+      )
+      await vi.runAllTimersAsync()
+
+      await running
     })
 
     it('throws and reads nothing when the change is refused', async () => {
