@@ -6,7 +6,7 @@ import type { FetchFn } from '../wire/models/fetch-fn'
 import type { ImageSize } from '../wire/models/image-size'
 import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { MarksRequest, UndoRequest } from '../wire/models/move-requests'
-import type { OtherAlbumNames } from '../wire/models/other-album-names'
+import type { OtherAlbumsByPhoto } from '../wire/models/other-albums'
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark } from '../wire/models/photo-mark'
 import type { WeeklyPicks } from '../wire/models/weekly-picks'
@@ -23,7 +23,7 @@ export class PageApi {
     return this.readJson(`/api/albums/${albumId}`)
   }
 
-  readOtherAlbumNames(albumId: string): Promise<OtherAlbumNames> {
+  readOtherAlbums(albumId: string): Promise<OtherAlbumsByPhoto> {
     return this.readJson(`/api/albums/${albumId}/other-albums`)
   }
 

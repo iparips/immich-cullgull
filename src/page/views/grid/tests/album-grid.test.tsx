@@ -285,9 +285,9 @@ describe('AlbumGrid', () => {
 
   it('names the other albums under each photo, and marks a video', () => {
     const photos = [aPhoto({ id: 'a', isVideo: true })]
-    const otherAlbumNames = { a: ['Photo Frame'] }
+    const otherAlbums = { a: [{ id: 'album-2', name: 'Photo Frame' }] }
 
-    renderGrid(aCullSession({ state: aCullState({ photos }), otherAlbumNames }))
+    renderGrid(aCullSession({ state: aCullState({ photos }), otherAlbums }))
 
     expect(screen.getByText('Also in Photo Frame')).toBeTruthy()
     expect(screen.getByText('Video')).toBeTruthy()

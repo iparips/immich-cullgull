@@ -25,7 +25,7 @@ describe('AlbumView', () => {
   beforeEach(() => {
     fake = aPageApi()
     fake.readAlbum.mockResolvedValue(contents)
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.markLookedAt.mockResolvedValue()
     fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
     stubResizeObserver()

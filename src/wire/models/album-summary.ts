@@ -4,3 +4,5 @@ export interface AlbumSummary {
   photoCount: number
   createdAt: string
 }
+
+export type NamedAlbum = Pick<AlbumSummary, 'id' | 'name'>

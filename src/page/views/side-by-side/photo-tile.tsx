@@ -1,5 +1,6 @@
 import type { FullSizeLoader } from '../../../compare'
 import { PageApi } from '../../../page-api'
+import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type { Photo } from '../../../wire/models/photo'
 import { useCanvasLayers } from '../../hooks/use-canvas-layers'
 import { CopyNameButton } from '../copy-name-button'
@@ -22,7 +23,7 @@ const REDUCED_HINT = 'Cull or take out some photos to see the rest sharper'
 interface PhotoTileProps {
   photo: Photo
   loader: FullSizeLoader
-  otherNames: string[] | null
+  otherAlbums: readonly NamedAlbum[] | null
   isPicked: boolean
   isCulled: boolean
   isToArchive: boolean
@@ -33,7 +34,7 @@ interface PhotoTileProps {
 
 /** One photo, alone or beside others. useViewport places its layers. */
 export function PhotoTile(props: PhotoTileProps) {
-  const { photo, loader, otherNames, isPicked, isCulled } = props
+  const { photo, loader, otherAlbums, isPicked, isCulled } = props
   const canvasesRef = useCanvasLayers(loader.getDecoded(photo.id))
   const status = loader.getStatus(photo.id)
   const label = STATUS_LABELS[status]
@@ -69,7 +70,7 @@ export function PhotoTile(props: PhotoTileProps) {
         )}
       </div>
       <div className="albums">
-        <OtherAlbums names={otherNames} />
+        <OtherAlbums albums={otherAlbums} />
       </div>
     </li>
   )

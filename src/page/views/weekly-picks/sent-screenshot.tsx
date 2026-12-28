@@ -49,7 +49,7 @@ interface CaptionProps extends DraftProps {
 }
 
 function Caption({ session, draft, onChange, caption, photoId }: CaptionProps) {
-  const { otherAlbumNames, state } = session
+  const { otherAlbums, state } = session
   const { text, isFound } = caption
   const stayReason = findStayReason(state.album.getMark(photoId))
   return (
@@ -65,7 +65,7 @@ function Caption({ session, draft, onChange, caption, photoId }: CaptionProps) {
       </div>
       <p className={isFound ? undefined : 'missing'}>{text}</p>
       {stayReason && <p className="stays">{stayReason}</p>}
-      <OtherAlbums names={otherAlbumNames && (otherAlbumNames[photoId] ?? [])} />
+      <OtherAlbums albums={otherAlbums && (otherAlbums[photoId] ?? [])} />
     </div>
   )
 }

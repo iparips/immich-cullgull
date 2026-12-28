@@ -17,7 +17,7 @@ describe('Undoing culls', () => {
 
   beforeEach(async () => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.setMark.mockResolvedValue()
     fake.undo.mockResolvedValue()
     fake.readAlbum.mockResolvedValue({

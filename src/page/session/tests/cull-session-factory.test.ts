@@ -31,7 +31,7 @@ describe('CullSessionFactory', () => {
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.applyMarks.mockResolvedValue({
       trashedIds: ['a'],
       archivedIds: [],

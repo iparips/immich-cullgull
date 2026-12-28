@@ -8,7 +8,7 @@ export class SessionOpener {
     private readonly sessionRepository: CullSessionRepository,
   ) {}
 
-  /** The names of other albums take longer, so the photos show first. */
+  /** The other albums take longer, so the photos show first. */
   async open(albumId: string): Promise<void> {
     try {
       const order = albumId === TIMELINE_ID ? 'newest' : 'oldest'
@@ -17,12 +17,12 @@ export class SessionOpener {
       const message = `The album could not be opened. ${(error as Error).message}`
       return this.sessionRepository.change({ message })
     }
-    await this.readOtherAlbumNames(albumId)
+    await this.readOtherAlbums(albumId)
   }
 
-  private async readOtherAlbumNames(albumId: string): Promise<void> {
+  private async readOtherAlbums(albumId: string): Promise<void> {
     try {
-      this.sessionRepository.setOtherAlbumNames(await this.api.readOtherAlbumNames(albumId))
+      this.sessionRepository.setOtherAlbums(await this.api.readOtherAlbums(albumId))
     } catch (error) {
       const message = 'Other albums could not be read, so nothing can be deleted. Reload the page.'
       this.sessionRepository.addToMessage(`${message} ${(error as Error).message}`)

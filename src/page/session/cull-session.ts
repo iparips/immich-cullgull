@@ -1,13 +1,13 @@
 import type { CullState } from '../../culling'
-import type { AlbumSummary } from '../../wire/models/album-summary'
-import type { OtherAlbumNames } from '../../wire/models/other-album-names'
+import type { NamedAlbum } from '../../wire/models/album-summary'
+import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { ToggledMark } from '../../wire/models/photo-mark'
 import type { UndoHistory } from './undo/undo-history'
 
 export interface SessionContents {
   state: CullState
   /** Null while still being read. */
-  otherAlbumNames: OtherAlbumNames | null
+  otherAlbums: OtherAlbumsByPhoto | null
   hasUnsavedMarks: boolean
   isTrashOn: boolean
   hasMistralKey: boolean
@@ -41,7 +41,7 @@ export interface CullSession extends SessionContents {
   archivePhotos(photoIds: readonly string[]): Promise<boolean>
   /** Takes back the latest cull, delete or archive. Photos return with their marks. */
   undo(): Promise<void>
-  addToAlbum(photoIds: readonly string[], album: Pick<AlbumSummary, 'id' | 'name'>): Promise<void>
+  addToAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<void>
   /** Makes the album with the photos in it. */
   addToNewAlbum(photoIds: readonly string[], name: string): Promise<void>
 }
