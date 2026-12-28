@@ -47,6 +47,8 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         src={PageApi.getImageUrl(photo, 'thumbnail')}
         alt={photo.fileName}
         loading="lazy"
+        // A press that moves slightly would start a drag, and the click would be lost.
+        draggable={false}
       />
       <div className="marks">
         <MarkButtons isPicked={isPicked} isCulled={isCulled} />

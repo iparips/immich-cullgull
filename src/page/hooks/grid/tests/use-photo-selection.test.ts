@@ -43,4 +43,36 @@ describe('usePhotoSelection', () => {
 
     expect(selection.current.selectedIds).toEqual(new Set(['d']))
   })
+
+  it.each([
+    ['forwards', 'b', 'd'],
+    ['backwards', 'd', 'b'],
+  ])('selects the range %s when Shift was held for its first photo too', (_, from, to) => {
+    const selection = renderSelection()
+
+    act(() => selection.current.selectTo(from))
+    act(() => selection.current.selectTo(to))
+
+    expect(selection.current.selectedIds).toEqual(new Set(['b', 'c', 'd']))
+  })
+
+  it('selects from the nearest selected photo when the grid opens with some selected', () => {
+    const selection = renderSelection(['a', 'e'])
+
+    act(() => selection.current.selectTo('d'))
+
+    expect(selection.current.selectedIds).toEqual(new Set(['a', 'd', 'e']))
+  })
+
+  it('selects from the nearest selected photo when the last one clicked is no longer listed', () => {
+    const { result, rerender } = renderHook(({ ids }) => usePhotoSelection(ids, ['a']), {
+      initialProps: { ids: ['a', 'b', 'c', 'd'] },
+    })
+
+    act(() => result.current.toggle('d'))
+    rerender({ ids: ['a', 'b', 'c'] })
+    act(() => result.current.selectTo('c'))
+
+    expect(result.current.selectedIds).toEqual(new Set(['a', 'b', 'c']))
+  })
 })
