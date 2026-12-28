@@ -57,12 +57,6 @@ button[data-action='cull'][aria-pressed='true'] {
   color: var(--warning);
 }
 
-button[data-action='archive'] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #16181b;
-}
-
 button[data-action='favourite'][aria-pressed='true'] {
   border-color: var(--star);
   color: var(--star);
