@@ -18,7 +18,7 @@ Read before the step that needs it:
 - Step 4: unit-tests/8-server.md.
 - Step 5: 3-addresses.md, 8-leaving-a-view.md, interfaces/4-addresses.md, 5-views-and-server.md and 6-hooks.md, and unit-tests/5-addresses.md, 6-moving-between-views.md, 7-moving-between-groups.md and 9-filters.md.
 
-Repo conventions are in AGENTS.md.
+Repo conventions are in AGENTS.md. Work on main, as the user asked: make no branch. Leave docs/specs/2-active/2026-12-28h-crop-and-straighten alone, since it is other work, and stage only your own files.
 
 Verify before trusting, all read at commit 432f307:
 - The line numbers in 2-design/9-references.md, since other work goes on in this repo.
