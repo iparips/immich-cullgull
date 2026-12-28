@@ -55,7 +55,9 @@ Option 1: it is never wrong, and it keeps the list short.
 
 ### Decision
 
-Option 2. The user: not to start with, since the list gets pasted into Obsidian and can be edited there.
+Option 1, since 2026-12-28 after the build: the user asked to edit the text before copying it. The page does not ask before losing edits, as leaving already loses the whole list.
+
+At first it was option 2. The user: not to start with, since the list gets pasted into Obsidian and can be edited there.
 
 ### Problem
 

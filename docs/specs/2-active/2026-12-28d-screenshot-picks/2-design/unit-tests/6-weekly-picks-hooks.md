@@ -66,7 +66,22 @@ escapes a pair of = or %, and leaves a single one
 leaves the address as it is
 ```
 
-PicksMarkdown.buildLines is covered through PicksMarkdown.build, but for one case: each line holds the IDs of its own screenshots.
+PicksMarkdown.buildEntries is covered through PicksMarkdown.build, but for one case: each pick and quote holds the IDs of its own screenshots.
+
+## PicksDraft
+
+Test file: src/page/hooks/weekly-picks/tests/picks-draft.test.ts, new
+
+```text
+starts with every pick and quote, and excludes no screenshot
+write
+  changes that text alone, and keeps the same screenshots
+  copies no text left blank, but keeps it and its screenshots
+exclude
+  keeps a text, as the user changed it, while another of its screenshots is left
+  takes a text out with the last of its screenshots
+  takes the screenshot out of each part of the weekly picks
+```
 
 ## PicksReport
 

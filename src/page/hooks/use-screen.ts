@@ -1,10 +1,10 @@
 import { type Dispatch, type SetStateAction, useEffect, useState } from 'react'
 import type { Photo } from '../../wire/models/photo'
 import type { CullSession } from '../session/cull-session'
-import type { GridPlace } from './grid/drawing/grid-place'
 import type { Comparison } from './side-by-side/comparison'
 import { GroupComparison } from './side-by-side/group-comparison'
 import { SelectionComparison } from './side-by-side/selection-comparison'
+import { useGridPlace } from './use-grid-place'
 
 type PhotoIds = readonly string[]
 
@@ -15,8 +15,10 @@ interface Place {
   /** Of a group, those it had when opened. */
   comparedIds: PhotoIds
   isGroup: boolean
-  /** Sent to be read, and selected again on going back. Empty after any other view. */
+  /** Sent to be read. Empty after any other view. */
   screenshots: readonly Photo[]
+  /** Whether going back selects what was selected in the grid. Not after comparing. */
+  keepsSelection: boolean
 }
 
 interface ComparisonPorts {
@@ -31,6 +33,7 @@ const START: Place = {
   comparedIds: [],
   isGroup: false,
   screenshots: [],
+  keepsSelection: false,
 }
 
 const leaveCompare = (place: Place): Place =>
@@ -84,21 +87,10 @@ function buildPlaceChanges(
   }
 }
 
-/** Where the grid was when last left. */
-function useGridPlace({ viewedId, comparedIds }: Place) {
-  const [gridPlace, setGridPlace] = useState<GridPlace | null>(null)
-  const returnPlace = gridPlace?.setCompared(comparedIds) ?? null
-  return {
-    /** Null after viewing one photo, which the grid scrolls to instead. */
-    returnPlace: viewedId === null ? returnPlace : null,
-    keepGridPlace: (kept: GridPlace) => setGridPlace(kept),
-  }
-}
-
 /** One photo fills the window, and more show side by side. */
 function buildPlace(photoIds: PhotoIds): Place {
   if (photoIds.length > 1) return buildComparePlace(photoIds, false)
-  return { ...START, screen: 'photo', viewedId: photoIds[0] }
+  return { ...START, screen: 'photo', viewedId: photoIds[0], keepsSelection: true }
 }
 
 const replaceViewed =
@@ -116,7 +108,8 @@ function buildComparePlace(comparedIds: PhotoIds, isGroup: boolean): Place {
 function buildWeeklyPicksPlace({ state }: CullSession, photoIds: PhotoIds): Place {
   const sentIds = new Set(photoIds)
   const screenshots = state.album.photos.filter(({ id }) => sentIds.has(id))
-  return { ...START, screen: 'weekly-picks', comparedIds: photoIds, screenshots }
+  const sent = { comparedIds: photoIds, screenshots }
+  return { ...START, screen: 'weekly-picks', ...sent, keepsSelection: true }
 }
 
 function buildComparison(

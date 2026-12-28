@@ -9,7 +9,9 @@ updated: 2026-12-28
 
 ### Decision
 
-Option 1. The user: go with option 1. D4 has since changed what happens to the rest: they are deleted, not archived.
+Option 2, since 2026-12-28 after the build. The user: everything left on the screen is deleted, but for the picked. The Exclude button saves the rest.
+
+At first it was option 1. The user: go with option 1. D4 has since changed what happens to the rest: they are deleted, not archived.
 
 ### Problem
 

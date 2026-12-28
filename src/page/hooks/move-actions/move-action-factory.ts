@@ -37,11 +37,15 @@ export class MoveActionFactory {
     return this.buildTrash({ label, count }, () => void this.session.trashCulled(photoIds))
   }
 
-  /** Of a list of weekly picks, which moveFn copies before it deletes. */
-  buildCopyAndDelete(photoIds: readonly string[], moveFn: () => void): MoveAction {
+  /** Of the weekly picks, which moveFn copies before it deletes. With no text, it only deletes. */
+  buildCopyAndDelete(
+    photoIds: readonly string[],
+    hasText: boolean,
+    moveFn: () => void,
+  ): MoveAction {
     const count = photoIds.length
-    const label = count > 0 ? `Copy and delete ${count}` : 'Copy and delete'
-    return this.buildTrash({ label, count }, moveFn)
+    const verb = hasText ? 'Copy and delete' : 'Delete'
+    return this.buildTrash({ label: count > 0 ? `${verb} ${count}` : verb, count }, moveFn)
   }
 
   /** One open photo, or null when none is left. */

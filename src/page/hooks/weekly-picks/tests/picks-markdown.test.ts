@@ -3,7 +3,7 @@ import { aPick, aQuote, someWeeklyPicks } from '../../../../testUtils/weekly-pic
 import { PicksMarkdown } from '../picks-markdown'
 
 const build = (fields: Parameters<typeof someWeeklyPicks>[0]) =>
-  PicksMarkdown.build(PicksMarkdown.buildLines(someWeeklyPicks(fields)))
+  PicksMarkdown.build(PicksMarkdown.buildEntries(someWeeklyPicks(fields)))
 
 describe('PicksMarkdown', () => {
   describe('build', () => {
@@ -79,18 +79,18 @@ describe('PicksMarkdown', () => {
     })
   })
 
-  describe('buildLines', () => {
+  describe('buildEntries', () => {
     it('gives none when there are no picks and no quotes', () => {
-      expect(PicksMarkdown.buildLines(someWeeklyPicks())).toEqual([])
+      expect(PicksMarkdown.buildEntries(someWeeklyPicks())).toEqual([])
     })
 
-    it('gives each line the IDs of its own screenshots', () => {
+    it('gives each pick and quote the IDs of its own screenshots', () => {
       const picks = [aPick({ photoIds: ['a', 'b'] })]
       const quotes = [aQuote({ photoIds: ['c'] })]
 
-      const lines = PicksMarkdown.buildLines(someWeeklyPicks({ picks, quotes }))
+      const entries = PicksMarkdown.buildEntries(someWeeklyPicks({ picks, quotes }))
 
-      expect(lines.map(({ photoIds }) => photoIds)).toEqual([['a', 'b'], ['a', 'b'], [], ['c']])
+      expect(entries.map(({ photoIds }) => photoIds)).toEqual([['a', 'b'], ['c']])
     })
   })
 })

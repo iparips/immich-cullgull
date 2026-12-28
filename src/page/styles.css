@@ -710,24 +710,77 @@ dialog::backdrop {
   margin: 0 0 8px;
 }
 
-/* What shows is what is copied, so a long line wraps without a break of its own. */
-.weekly-picks pre {
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* A ring that turns until the answer arrives. */
+.waiting::before {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #454c55;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: turn 0.9s linear infinite;
+  content: '';
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Fades in place of turning. */
+@media (prefers-reduced-motion: reduce) {
+  .waiting::before {
+    animation: fade 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fade {
+  to {
+    opacity: 0.3;
+  }
+}
+
+/* One box, holding a text for each pick and quote. */
+.picks-text {
+  display: grid;
+  gap: 10px;
   margin: 0 0 16px;
   border: 1px solid #454c55;
   border-radius: 6px;
-  padding: 12px;
+  padding: 8px;
   background: var(--surface);
+}
+
+/* As high as its text. Where field-sizing is not supported, its rows attribute comes close. */
+.picks-text textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: none;
+  color: inherit;
   font:
     13px / 1.6 ui-monospace,
     Menlo,
     monospace;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  field-sizing: content;
+  resize: none;
 }
 
-.weekly-picks mark {
+.picks-text textarea:hover {
+  border-color: #454c55;
+}
+
+.picks-text textarea.marked {
   background: #2f4a6b;
-  color: inherit;
 }
 
 .sent-screenshots {
@@ -738,6 +791,7 @@ dialog::backdrop {
 }
 
 .screenshot {
+  position: relative;
   display: block;
   width: 100%;
   padding: 2px;
@@ -750,6 +804,28 @@ dialog::backdrop {
   object-fit: contain;
 }
 
+/* In the corner of a screenshot, saying whether it gave a pick or a quote. */
+.found-sign {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  border-radius: 50%;
+  background: var(--picked);
+  color: #16181b;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.found-sign.missing {
+  background: var(--star);
+}
+
+.screenshot-caption .marks {
+  margin-bottom: 4px;
+}
+
 .screenshot-caption {
   margin-top: 6px;
   font-size: 12px;
@@ -760,6 +836,7 @@ dialog::backdrop {
   margin: 0;
 }
 
+.screenshot-caption .missing,
 .stays {
   color: var(--warning);
 }

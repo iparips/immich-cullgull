@@ -1,35 +1,40 @@
-import { Fragment } from 'react'
-import type { WeeklyPicks } from '../../../wire/models/weekly-picks'
-import { PicksMarkdown } from '../../hooks/weekly-picks/picks-markdown'
+import type { PicksDraft } from '../../hooks/weekly-picks/picks-draft'
 import { PicksReport } from '../../hooks/weekly-picks/picks-report'
 import type { CullSession } from '../../session/cull-session'
 
 interface PicksListProps {
   session: CullSession
-  weeklyPicks: WeeklyPicks
-  /** Its lines are marked. Null when none is large. */
+  draft: PicksDraft
+  onChange: (draft: PicksDraft) => void
+  /** Its text is marked. Null when none is large. */
   largeId: string | null
 }
 
-/** The list, and what was left out of it. */
-export function PicksList({ session, weeklyPicks, largeId }: PicksListProps) {
+/** The list, which the user can edit, and what was left out of it. */
+export function PicksList({ session, draft, onChange, largeId }: PicksListProps) {
   const { album } = session.state
-  const lines = PicksMarkdown.buildLines(weeklyPicks)
-  const listedIds = [...new Set(lines.flatMap(({ photoIds }) => photoIds))]
-  const keptCount = listedIds.filter((id) => album.isKept(id)).length
+  const keptCount = draft.photoIds.filter((id) => album.isKept(id)).length
+  const counts = {
+    keptCount,
+    excludedCount: draft.excludedIds.length,
+  }
   return (
     <>
-      {lines.length > 0 && (
-        <pre>
-          {lines.map(({ text, photoIds }, index) => (
-            <Fragment key={index}>
-              {index > 0 && '\n'}
-              {largeId !== null && photoIds.includes(largeId) ? <mark>{text}</mark> : text}
-            </Fragment>
+      {draft.entries.length > 0 && (
+        <div className="picks-text">
+          {draft.entries.map((entry, index) => (
+            <textarea
+              key={entry.photoIds[0]}
+              aria-label={`Text ${index + 1} of ${draft.entries.length}`}
+              className={largeId && entry.photoIds.includes(largeId) ? 'marked' : undefined}
+              rows={entry.text.split('\n').length}
+              value={entry.text}
+              onChange={({ target }) => onChange(draft.write(index, target.value))}
+            />
           ))}
-        </pre>
+        </div>
       )}
-      {PicksReport.describe(weeklyPicks, keptCount).map((line) => (
+      {PicksReport.describe(draft.weeklyPicks, counts).map((line) => (
         <p key={line}>{line}</p>
       ))}
     </>

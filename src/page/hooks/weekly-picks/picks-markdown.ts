@@ -1,39 +1,39 @@
 import type { Quote, WeeklyPick, WeeklyPicks } from '../../../wire/models/weekly-picks'
 
-export interface MarkdownLine {
+/** A pick or a quote. */
+export interface MarkdownEntry {
+  /** Several lines for a pick. */
   text: string
-  /** None for a blank line. */
+  /** Every screenshot of it. */
   photoIds: readonly string[]
 }
 
 // Obsidian reads two of = or % as a mark, and one as text.
 const MARKDOWN_CHARACTER = /[\\`*_[\]<#$~]|=(?==)|%(?=%)/g
 
-const BLANK_LINE: MarkdownLine = { text: '', photoIds: [] }
-
 /** The list as it is pasted into Obsidian. */
 export class PicksMarkdown {
-  static build(lines: readonly MarkdownLine[]): string {
-    return lines.map(({ text }) => text).join('\n')
+  /** With a blank line between any two. */
+  static build(entries: readonly MarkdownEntry[]): string {
+    return entries.map(({ text }) => text).join('\n\n')
   }
 
   /** Empty with no picks and no quotes. */
-  static buildLines({ picks, quotes }: WeeklyPicks): MarkdownLine[] {
-    const blocks = [
-      ...picks.map((pick) => PicksMarkdown.buildPickLines(pick)),
-      ...quotes.map((quote) => [PicksMarkdown.buildQuoteLine(quote)]),
+  static buildEntries({ picks, quotes }: WeeklyPicks): MarkdownEntry[] {
+    return [
+      ...picks.map((pick) => PicksMarkdown.buildPick(pick)),
+      ...quotes.map((quote) => PicksMarkdown.buildQuote(quote)),
     ]
-    return blocks.flatMap((block, index) => (index > 0 ? [BLANK_LINE, ...block] : block))
   }
 
   /** The name, then its address when there is one, then its points. */
-  private static buildPickLines({ name, points, address, photoIds }: WeeklyPick) {
+  private static buildPick({ name, points, address, photoIds }: WeeklyPick): MarkdownEntry {
     const bullets = [...(address === null ? [] : [address]), ...points.map(PicksMarkdown.escape)]
-    const texts = [PicksMarkdown.escape(name), ...bullets.map((bullet) => `- ${bullet}`)]
-    return texts.map((text) => ({ text, photoIds }))
+    const lines = [PicksMarkdown.escape(name), ...bullets.map((bullet) => `- ${bullet}`)]
+    return { text: lines.join('\n'), photoIds }
   }
 
-  private static buildQuoteLine(quote: Quote): MarkdownLine {
+  private static buildQuote(quote: Quote): MarkdownEntry {
     const author = quote.author === null ? '' : ` - ${PicksMarkdown.escape(quote.author)}`
     const words = `"${PicksMarkdown.escape(quote.text)}"`
     const text = `${words}${author}${PicksMarkdown.describeOrigin(quote)}`

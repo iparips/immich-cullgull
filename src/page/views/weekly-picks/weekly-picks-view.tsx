@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { Shortcut } from '../../hooks/shortcuts/shortcut'
 import { useShortcuts } from '../../hooks/shortcuts/use-shortcuts'
-import { PicksMarkdown } from '../../hooks/weekly-picks/picks-markdown'
+import { useLargeScreenshot } from '../../hooks/weekly-picks/use-large-screenshot'
+import { usePicksDraft } from '../../hooks/weekly-picks/use-picks-draft'
 import { useWeeklyPicks } from '../../hooks/weekly-picks/use-weekly-picks'
 import type { CullSession } from '../../session/cull-session'
 import { ShortcutsPane } from '../shortcuts-pane'
@@ -20,10 +20,10 @@ interface WeeklyPicksViewProps {
 }
 
 /** Has the screenshots read as it opens, then lists what they show beside them. */
-export function WeeklyPicksView({ api, session, screenshots, onClose }: WeeklyPicksViewProps) {
-  const { weeklyPicks, failure, tryAgain } = useWeeklyPicks(api, screenshots)
-  const [largeId, setLargeId] = useState<string | null>(null)
-  const lines = weeklyPicks ? PicksMarkdown.buildLines(weeklyPicks) : []
+export function WeeklyPicksView({ api, session, onClose, ...props }: WeeklyPicksViewProps) {
+  const { weeklyPicks, failure, tryAgain } = useWeeklyPicks(api, props.screenshots)
+  const { draft, changeDraft, screenshots } = usePicksDraft(props.screenshots, weeklyPicks)
+  const { largeId, setLargeId } = useLargeScreenshot(screenshots)
   const isReading = weeklyPicks === null && failure === null
   const backLabel = largeId === null ? 'Back to the grid (Esc)' : 'Back to the grid'
   const pane = useShortcuts([
@@ -38,22 +38,29 @@ export function WeeklyPicksView({ api, session, screenshots, onClose }: WeeklyPi
         {...{ session, onClose, pane }}
         closeLabel={isReading ? 'Cancel' : backLabel}
       >
-        {lines.length > 0 && <CopyAndDeleteSection {...{ session, lines }} onDeleted={onClose} />}
+        {draft && draft.photoIds.length > 0 && (
+          <CopyAndDeleteSection {...{ session, draft }} onDeleted={onClose} />
+        )}
       </WeeklyPicksToolbar>
       <ShortcutsPane {...pane} />
       <div className="weekly-picks-columns">
         <div>
-          {isReading && <p>Mistral is reading {describeCount(screenshots.length)}</p>}
+          {isReading && (
+            <p className="waiting" role="status">
+              Mistral is reading {describeCount(screenshots.length)}
+            </p>
+          )}
           {failure !== null && (
             <>
               <p role="alert">{failure}</p>
               <button onClick={tryAgain}>Try again</button>
             </>
           )}
-          {weeklyPicks && <PicksList {...{ session, weeklyPicks, largeId }} />}
+          {draft && <PicksList {...{ session, draft, largeId }} onChange={changeDraft} />}
         </div>
         <SentScreenshots
-          {...{ session, screenshots, weeklyPicks, largeId }}
+          {...{ session, screenshots, draft, largeId }}
+          onChange={changeDraft}
           onEnlarge={setLargeId}
         />
       </div>

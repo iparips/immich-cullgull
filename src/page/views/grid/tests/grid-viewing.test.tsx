@@ -109,7 +109,10 @@ describe('AlbumGrid', () => {
       press('Enter')
 
       const place = new GridPlace(['a', 'b', 'c'], 'a', { index: 0, offset: 0 })
-      expect(onLeave.mock.calls).toEqual([[place], [place]])
+      expect(onLeave.mock.calls).toEqual([
+        [place, []],
+        [place, []],
+      ])
       const [firstLeave, secondLeave] = onLeave.mock.invocationCallOrder
       expect(firstLeave).toBeLessThan(onView.mock.invocationCallOrder[0])
       expect(secondLeave).toBeLessThan(onCompare.mock.invocationCallOrder[0])

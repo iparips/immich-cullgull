@@ -1,17 +1,17 @@
-import type { MarkdownLine } from '../../hooks/weekly-picks/picks-markdown'
+import type { PicksDraft } from '../../hooks/weekly-picks/picks-draft'
 import { useCopyAndDelete } from '../../hooks/weekly-picks/use-copy-and-delete'
 import type { CullSession } from '../../session/cull-session'
 import { CommitSection } from '../sections/commit-section'
 
 interface CopyAndDeleteSectionProps {
   session: CullSession
-  lines: readonly MarkdownLine[]
+  draft: PicksDraft
   onDeleted: () => void
 }
 
 /** The Commit section, and that the copy failed. */
-export function CopyAndDeleteSection({ session, lines, onDeleted }: CopyAndDeleteSectionProps) {
-  const { action, hasCopyFailed } = useCopyAndDelete(session, lines, onDeleted)
+export function CopyAndDeleteSection({ session, draft, onDeleted }: CopyAndDeleteSectionProps) {
+  const { action, hasCopyFailed } = useCopyAndDelete(session, draft, onDeleted)
   return (
     <CommitSection actions={[action]}>
       {hasCopyFailed && (

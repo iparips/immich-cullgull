@@ -16,8 +16,9 @@ describe('MoveActionFactory', () => {
     [factory.buildArchivePhoto('a', vi.fn()), 'Archive (Shift+A)', 1, false],
     [factory.buildArchivePhoto(null, vi.fn()), 'Archive (Shift+A)', 0, false],
     [factory.buildArchiveSelected(['a', 'b']), 'Archive the 2 selected (Shift+A)', 2, false],
-    [factory.buildCopyAndDelete(['a', 'b'], vi.fn()), 'Copy and delete 2', 2, true],
-    [factory.buildCopyAndDelete([], vi.fn()), 'Copy and delete', 0, true],
+    [factory.buildCopyAndDelete(['a', 'b'], true, vi.fn()), 'Copy and delete 2', 2, true],
+    [factory.buildCopyAndDelete(['a', 'b'], false, vi.fn()), 'Delete 2', 2, true],
+    [factory.buildCopyAndDelete([], true, vi.fn()), 'Copy and delete', 0, true],
     [unmarked.buildTrashCulled(ids), 'Delete the culled (Shift+X)', 0, true],
   ])('counts and labels %j as "%s"', ({ button }, label, count, isDelete) => {
     expect(button).toEqual({ label, count, isDelete })

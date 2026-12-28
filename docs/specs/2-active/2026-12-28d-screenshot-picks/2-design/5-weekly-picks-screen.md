@@ -37,16 +37,22 @@ WeeklyPicksView (new) fills the window, as the views of one photo and side by si
 
 - Commit holds "Copy and delete 9". Undo is UndoSection, as in every other view, and Z presses it. The [wireframes](wireframes/1-index.md) show each state.
 - Escape does what "Cancel" or "Back to the grid" does, unless a screenshot is large. Leaving aborts a reading under way.
-- The list is the markdown itself in a pre element, so what shows is what is copied. With no picks and no quotes, there is no list and no Commit section.
+- While reading, a ring turns beside the text in the left column. It fades instead where the system asks for less motion.
+- The list is one box with a textarea for each pick and quote, holding its markdown. PicksDraft (new) holds the texts as the user changed them, without the screenshots they excluded. With no picks and no quotes, there is no list, and Commit holds "Delete 9".
 - The right column holds the screenshots in the grid's order, at preview size. Each has a caption: the name of its pick, "Quote by A. Speaker" or "Quote", "Nothing found", or "Answer could not be used". Under it, OtherAlbums names the other albums it is in.
-- A screenshot in the list that is kept has a second line: "Picked, so it stays" or "Marked to archive, so it stays".
+- A screenshot that is kept has a second line: "Picked, so it stays" or "Marked to archive, so it stays".
+
+- FoundSign (new) puts a tick in the top right corner of each that gave a pick or a quote, and a yellow cross on the others.
+- An Exclude button under each calls PicksDraft.exclude (new). It takes the screenshot off the screen, and its text too unless another screenshot shows the same thing. There is no way to bring it back but to send it again.
+- A text left blank is not copied. Its screenshot is still deleted, unless excluded.
 
 PicksReport.describe (new) says what was left out, one line for each that applies:
 
 - Neither a pick nor a quote: "Nothing found in any of the screenshots."
-- Otherwise, some with nothing: "Nothing found in 2 of 10 screenshots. These stay in the grid."
-- Some unusable: "The answer for 1 of 10 screenshots could not be used. These stay in the grid, to send again."
-- Some in the list are kept: "Picked or marked to archive: 1 of 10 screenshots. These stay in the grid."
+- Otherwise, some with nothing: "Nothing found in 2 of 10 screenshots."
+- Some unusable: "The answer for 1 of 10 screenshots could not be used. Exclude any you want to send again."
+- Some are excluded: "Excluded: 1. These stay in the grid." The other lines no longer count them.
+- Some are kept: "Picked or marked to archive: 1 of 10 screenshots. These stay in the grid."
 - isMerged is false: "Repeats could not be checked, so one thing may be listed twice."
 
 ## One Screenshot Large
@@ -54,7 +60,7 @@ PicksReport.describe (new) says what was left out, one line for each that applie
 Each screenshot is a button. Pressing it makes that screenshot fill the right column in place of the others, in every state of the screen. The left column does not change.
 
 - The preview is as large as fits the column, with its caption under it.
-- Once the list shows, the line of that screenshot is marked in it. Nothing is marked when it gave none.
+- Once the list shows, the text of that screenshot is marked in it. Nothing is marked when it gave none.
 - "All screenshots (Esc)" above it, or a click on the screenshot itself, brings the others back. The one that was large is scrolled into view and has the focus.
 - While it is large, Escape does that alone, so the button in the toolbar reads "Back to the grid" without its key.
 
@@ -65,26 +71,26 @@ WeeklyPicksView holds which one is large, since both columns and Escape depend o
 useScreen holds the photos sent, in Place.screenshots (new). The screen shows and reads these, since a deleted photo leaves the album while its picture must stay beside the list.
 
 - GridOpener.summarise (new) goes through the same wrapper as the other two ways out of the grid, so the grid's place is kept. Place.comparedIds holds the IDs sent, so GridPlace.findFocus gives the focus to the first of them, or to its neighbour once it is deleted.
-- AlbumGrid gets their IDs as startSelectedIds (new), and usePhotoSelection starts with them. It already drops an ID the grid no longer lists, so deleted ones go and the rest stay selected.
-- Every other view sets Place.screenshots to an empty list, so the selection is lost after those as it is today.
+- AlbumGrid gets the selected IDs as startSelectedIds (new), and usePhotoSelection starts with them. It already drops an ID the grid no longer lists, so deleted ones go and the rest stay selected.
+- The grid passes what was selected to onLeave, and Place.keepsSelection (new) says whether going back selects it again: after this screen and after viewing one photo, but not after comparing.
 
 ## Copying And Deleting
 
 useCopyAndDelete (new) runs these in order:
 
-1. Copy the list. If that fails, "Could not copy the list, so nothing was deleted." shows until a copy works.
-2. Call CullSession.trashUnpicked with the list's screenshots that are still in the album, without those CullAlbum.isKept is true for.
+1. Copy the list, unless it has no text. If that fails, "Could not copy the list, so nothing was deleted." shows until a copy works.
+2. Call CullSession.trashUnpicked with every screenshot not excluded that is still in the album, without those CullAlbum.isKept is true for.
 3. When it returns true, return to the grid. The console's foot there reads "9 photos moved to Immich's trash.", under "Undo delete of 9 (Z)".
 
 CullSession.trashUnpicked needs no change. It needs no pick, and the server reads the marks again and leaves out a photo picked, marked or archived since. When it returns false, the session's message says why and the list stays. The button then counts only the photos left to delete.
 
-The button is a MoveAction from MoveActionFactory.buildCopyAndDelete (new), drawn by CommitSection. So it waits as every delete does, such as for "Checking other albums", and says why. While it is disabled, or when every screenshot in the list is kept, the list can still be selected and copied by hand.
+The button is a MoveAction from MoveActionFactory.buildCopyAndDelete (new), drawn by CommitSection. So it waits as every delete does, such as for "Checking other albums", and says why. While it is disabled, or when every screenshot is kept, each text can still be selected and copied by hand.
 
 useScreen.closeWeeklyPicks (new) returns to the grid only while this screen still shows. A delete that ends after the user has left cannot close another view.
 
 ## The Markdown
 
-PicksMarkdown.build (new) returns the picks, then the quotes, with a blank line between any two of them. There is no line break at the end.
+PicksMarkdown.buildEntries (new) gives a text for each pick and quote, and PicksMarkdown.build (new) joins them: the picks, then the quotes, with a blank line between any two of them. There is no line break at the end.
 
 ```markdown
 Example Book - A. Writer

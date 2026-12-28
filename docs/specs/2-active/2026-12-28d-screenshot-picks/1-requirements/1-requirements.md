@@ -38,11 +38,13 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 - A pick is a line with the name, and its author, maker or host after a hyphen. Under it come bullets: the full web address where there is one, then the points. A blank line parts one pick from the next. Nothing is tagged, since the user adds tags in Obsidian.
 - Quotes come after the picks, each on a line of its own. The line is the words in quotation marks, then a dash and who said them, then the source in brackets.
 - Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to delete.
-- The list cannot be edited on the page, per D2. The user edits it in Obsidian.
+- The user can edit the text of each pick and quote before copying it, per D2.
 - It shows the screenshots in a grid on the right of the list, so the user can check one against the other.
 - A click on a screenshot makes it fill the right side, with the list still beside it and its lines marked. Another click brings the grid back, where the user can choose another.
-- Screenshots the model could make nothing of are pointed out. They are not deleted and stay in the grid, per D3 in [the decisions](decisions/1-index.md).
-- One button copies the list and moves the other screenshots to Immich's trash, per D4. It says how many it will delete.
+- A tick in the corner of a screenshot says that it gave a pick or a quote, and a yellow cross that it did not.
+- An Exclude button under each screenshot takes it and its text off the screen. It is not deleted, and stays in the album. A thing with several screenshots stays in the list until all of them are excluded.
+- Screenshots the model could make nothing of are pointed out. They are deleted with the rest unless excluded, per D3 in [the decisions](decisions/1-index.md).
+- One button copies the list and moves every screenshot left on the screen to Immich's trash, per D4. It says how many it will delete.
 - A screenshot that is picked, a favourite that counts as picked, or one marked to archive is not deleted. The page points it out.
 - The other albums a screenshot is in show beside it, since deleting takes it out of them all.
 - It copies first. If copying fails, nothing is deleted.

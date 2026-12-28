@@ -38,13 +38,14 @@ describe('useScreen', () => {
     it('shows the grid at its last place, and still holds the photos', () => {
       const { result } = openWeeklyPicks(['b'])
       const place = new GridPlace(['a', 'b', 'c'], 'a', { index: 0, offset: 0 })
-      act(() => result.current.keepGridPlace(place))
+      act(() => result.current.keepGridPlace(place, ['b']))
 
       act(() => result.current.closeWeeklyPicks())
 
       expect(result.current.screen).toBe('grid')
       expect(result.current.returnPlace).toEqual(place.setCompared(['b']))
       expect(result.current.screenshots).toEqual([b])
+      expect(result.current.startSelectedIds).toEqual(['b'])
     })
 
     it('changes nothing when another view shows', () => {
@@ -63,5 +64,43 @@ describe('useScreen', () => {
     act(() => result.current[show](['a']))
 
     expect(result.current.screenshots).toEqual([])
+  })
+
+  describe('startSelectedIds', () => {
+    const place = new GridPlace(['a', 'b', 'c'], 'a', { index: 0, offset: 0 })
+
+    const leaveGrid = () => {
+      const { result } = renderHook(() => useScreen(aSessionOf(a, b, c)))
+      act(() => result.current.keepGridPlace(place, ['a', 'c']))
+      return result
+    }
+
+    it('is what was selected after viewing one photo, and another in its place', () => {
+      const result = leaveGrid()
+
+      act(() => result.current.showPhotos(['b']))
+      act(() => result.current.showPhotos(['c']))
+      act(() => result.current.showGrid())
+
+      expect(result.current.startSelectedIds).toEqual(['a', 'c'])
+    })
+
+    it('is still that when the last photo viewed was archived', () => {
+      const result = leaveGrid()
+      act(() => result.current.showPhotos(['b']))
+
+      act(() => result.current.replaceViewed('b', null))
+
+      expect(result.current.startSelectedIds).toEqual(['a', 'c'])
+    })
+
+    it('is empty after comparing', () => {
+      const result = leaveGrid()
+
+      act(() => result.current.showPhotos(['a', 'c']))
+      act(() => result.current.showGrid())
+
+      expect(result.current.startSelectedIds).toEqual([])
+    })
   })
 })

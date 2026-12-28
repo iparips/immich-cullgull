@@ -22,7 +22,7 @@ ScreenshotReader.read (new) ends in one of four ways, and WeeklyPicksReader.read
 | nothing-found | The answer is sound, and says there is none | nothingFoundIds      | No      |
 | unusable      | The answer breaks a rule below              | unusableIds          | No      |
 
-Every ID sent lands in exactly one of the four lists.
+The user can exclude any of them, and then it is not deleted. Every ID sent lands in exactly one of the four lists.
 
 ## What Each Screenshot Is Asked
 

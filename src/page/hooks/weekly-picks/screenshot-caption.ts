@@ -1,10 +1,10 @@
 import type { WeeklyPicks } from '../../../wire/models/weekly-picks'
 
-/** What a screenshot gave, and whether that is in the list. */
+/** What a screenshot gave, and whether that is a pick or a quote. */
 export class ScreenshotCaption {
   constructor(
     readonly text: string,
-    readonly isListed: boolean,
+    readonly isFound: boolean,
   ) {}
 
   static build({ picks, quotes, nothingFoundIds }: WeeklyPicks, photoId: string) {

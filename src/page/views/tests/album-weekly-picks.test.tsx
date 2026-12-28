@@ -59,47 +59,53 @@ describe('AlbumView, with the weekly picks', () => {
     expect(getSelectedIds()).toEqual(['b', 'c'])
   })
 
-  it('starts with nothing selected after viewing one photo, though weekly picks were open before', async () => {
+  it('keeps the selection after viewing one photo, and another from there', async () => {
     await openWeeklyPicks()
     fireEvent.keyDown(document.body, { key: 'Escape' })
 
     fireEvent.doubleClick(screen.getByAltText('a.jpg'))
+    fireEvent.keyDown(document.body, { key: 'ArrowRight' })
     fireEvent.keyDown(document.body, { key: 'Escape' })
 
     expect(document.querySelectorAll('.cell')).toHaveLength(4)
-    expect(getSelectedIds()).toEqual([])
+    expect(getSelectedIds()).toEqual(['b', 'c'])
   })
 
   describe('when the list is copied and its screenshots deleted', () => {
-    const outcome = { trashedIds: ['b'], archivedIds: [], keptIds: [], failure: null }
-    const copyAndDelete = () => fireEvent.click(screen.getByText('Copy and delete 1'))
+    const outcome = { trashedIds: ['b', 'c'], archivedIds: [], keptIds: [], failure: null }
+    const copyAndDelete = () => fireEvent.click(screen.getByText('Copy and delete 2'))
 
     beforeEach(() => {
       vi.stubGlobal('navigator', { clipboard: { writeText: () => Promise.resolve() } })
     })
 
-    it('returns to the grid at its last place, with the count, the undo button, and the photo with nothing found still selected', async () => {
+    it('returns to the grid at its last place, with the count, the undo button, and nothing left selected', async () => {
       fake.applyMarks.mockResolvedValue(outcome)
       await openWeeklyPicks()
 
       copyAndDelete()
 
-      expect((await screen.findByText("1 photo moved to Immich's trash.")).role).toBe('alert')
-      expect(screen.getByText('Undo delete of 1 (Z)')).toBeTruthy()
-      expect(getSelectedIds()).toEqual(['c'])
+      expect((await screen.findByText("2 photos moved to Immich's trash.")).role).toBe('alert')
+      expect(screen.getByText('Undo delete of 2 (Z)')).toBeTruthy()
+      expect(getSelectedIds()).toEqual([])
       const focused = document.querySelector<HTMLElement>('.cell[aria-current="true"]')
-      expect(focused?.dataset.photoId).toBe('c')
+      expect(focused?.dataset.photoId).toBe('d')
     })
 
     it('stays on the list, with the message, when deleting fails', async () => {
       const failure = 'Immich said no'
-      fake.applyMarks.mockResolvedValue({ ...outcome, trashedIds: [], keptIds: ['b'], failure })
+      fake.applyMarks.mockResolvedValue({
+        ...outcome,
+        trashedIds: [],
+        keptIds: ['b', 'c'],
+        failure,
+      })
       await openWeeklyPicks()
 
       copyAndDelete()
 
       expect((await screen.findByRole('alert')).textContent).toContain(failure)
-      expect(document.querySelector('pre')).toBeTruthy()
+      expect(document.querySelector('.picks-text')).toBeTruthy()
     })
   })
 })

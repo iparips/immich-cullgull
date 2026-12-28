@@ -27,7 +27,7 @@ describe('AlbumGrid', () => {
     fireEvent.click(buttons[buttons.length - 1])
 
     const place = new GridPlace(['a', 'b', 'c'], 'a', { index: 0, offset: 0 })
-    expect(ports.onLeave.mock.calls).toEqual([[place]])
+    expect(ports.onLeave.mock.calls).toEqual([[place, ['a', 'c']]])
     expect(ports.onSummarise.mock.calls).toEqual([[['a', 'c']]])
     expect(ports.onLeave.mock.invocationCallOrder[0]).toBeLessThan(
       ports.onSummarise.mock.invocationCallOrder[0],

@@ -75,13 +75,14 @@ When  the user presses the button that copies and deletes, then pastes into a no
 Then  the note shows each pick as a name over its bullets, and each quote on one line, with nothing to tidy up
 ```
 
-### Read screenshots go to the trash, and unread ones stay
+### Everything left on the screen goes to the trash, but for the picked
 
 ```gherkin
-Given the book screenshot and the blurred one, sent together
+Given the book screenshot, the blurred one, a picked one and the film one, sent together
+And   the film one excluded
 When  the user presses the button that copies and deletes
-Then  Immich's trash holds the book screenshot
-And   the blurred one is still in the grid
+Then  Immich's trash holds the book screenshot and the blurred one
+And   the picked one and the film one are still in the grid
 ```
 
 ### Two screenshots of one thing give one pick

@@ -38,7 +38,7 @@ export function WeeklyPicksToolbar(props: { // new
 /** The Commit section, and that the copy failed. */
 export function CopyAndDeleteSection(props: { // new
   session: CullSession
-  lines: readonly MarkdownLine[]
+  draft: PicksDraft
   onDeleted: () => void
 }): JSX.Element {}
 

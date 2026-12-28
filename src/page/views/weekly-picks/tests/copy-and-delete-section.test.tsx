@@ -2,24 +2,26 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { aPick, aQuote, someWeeklyPicks } from '../../../../testUtils/weekly-picks'
+import { PicksDraft } from '../../../hooks/weekly-picks/picks-draft'
 import type { CullSession } from '../../../session/cull-session'
 import { CopyAndDeleteSection } from '../copy-and-delete-section'
 
 const COPY_FAILED = 'Could not copy the list, so nothing was deleted.'
-const lines = [
-  { text: 'Book', photoIds: ['a', 'b'] },
-  { text: '- a novel', photoIds: ['a', 'b'] },
-  { text: '', photoIds: [] },
-  { text: '"Words."', photoIds: ['c'] },
-]
+const draft = PicksDraft.start(
+  someWeeklyPicks({
+    picks: [aPick({ name: 'Book', points: ['a novel'], photoIds: ['a', 'b'] })],
+    quotes: [aQuote({ text: 'Words.', photoIds: ['c'] })],
+  }),
+)
 
 describe('CopyAndDeleteSection', () => {
   const writeText = vi.fn<(text: string) => Promise<void>>()
   const onDeleted = vi.fn()
 
-  const renderSection = (fields: Partial<CullSession> = {}) => {
+  const renderSection = (fields: Partial<CullSession> = {}, shownDraft = draft) => {
     const session = aCullSession(fields)
-    render(<CopyAndDeleteSection {...{ session, lines, onDeleted }} />)
+    render(<CopyAndDeleteSection draft={shownDraft} {...{ session, onDeleted }} />)
     return session
   }
   const getButton = () => screen.getByRole<HTMLButtonElement>('button')
@@ -51,6 +53,39 @@ describe('CopyAndDeleteSection', () => {
     expect(writeText.mock.invocationCallOrder[0]).toBeLessThan(
       vi.mocked(session.trashUnpicked).mock.invocationCallOrder[0],
     )
+    expect(onDeleted).toHaveBeenCalledTimes(1)
+  })
+
+  it('copies the text as the user changed it, and spares a screenshot they excluded', async () => {
+    const session = renderSection({}, draft.write(0, 'My book').exclude('c'))
+
+    await pressButton()
+
+    expect(writeText).toHaveBeenCalledWith('My book')
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b'])
+  })
+
+  it('deletes those that gave nothing too', async () => {
+    const weeklyPicks = someWeeklyPicks({
+      quotes: [aQuote({ photoIds: ['a'] })],
+      nothingFoundIds: ['b'],
+      unusableIds: ['c'],
+    })
+    const session = renderSection({}, PicksDraft.start(weeklyPicks))
+
+    await pressButton()
+
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b', 'c'])
+  })
+
+  it('deletes without touching the clipboard when there is no text', async () => {
+    const session = renderSection({}, draft.write(0, '').write(1, ''))
+    expect(getButton().textContent).toBe('Delete 3')
+
+    await pressButton()
+
+    expect(writeText).not.toHaveBeenCalled()
+    expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b', 'c'])
     expect(onDeleted).toHaveBeenCalledTimes(1)
   })
 

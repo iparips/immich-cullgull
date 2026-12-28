@@ -91,7 +91,7 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
         onLeave={screens.keepGridPlace}
         onCompare={screens.showGroup}
         onView={screens.showPhotos}
-        startSelectedIds={screenshots.map(({ id }) => id)}
+        startSelectedIds={screens.startSelectedIds}
         onSummarise={screens.showWeeklyPicks}
       />
     </>

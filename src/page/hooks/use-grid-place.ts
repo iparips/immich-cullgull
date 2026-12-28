@@ -1,0 +1,27 @@
+import { useState } from 'react'
+import type { GridPlace } from './grid/drawing/grid-place'
+
+type PhotoIds = readonly string[]
+
+/** What showed after the grid. */
+interface LastView {
+  viewedId: string | null
+  comparedIds: PhotoIds
+  keepsSelection: boolean
+}
+
+/** Where the grid was when last left, and what was selected in it. */
+export function useGridPlace({ viewedId, comparedIds, keepsSelection }: LastView) {
+  const [gridPlace, setGridPlace] = useState<GridPlace | null>(null)
+  const [selectedIds, setSelectedIds] = useState<PhotoIds>([])
+  const returnPlace = gridPlace?.setCompared(comparedIds) ?? null
+  return {
+    /** Null after viewing one photo, which the grid scrolls to instead. */
+    returnPlace: viewedId === null ? returnPlace : null,
+    startSelectedIds: keepsSelection ? selectedIds : [],
+    keepGridPlace: (kept: GridPlace, keptSelectedIds: PhotoIds) => {
+      setGridPlace(kept)
+      setSelectedIds(keptSelectedIds)
+    },
+  }
+}

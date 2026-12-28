@@ -80,15 +80,28 @@ export function useWeeklyPicks(api: PageApi, screenshots: readonly Photo[]): { /
 } {}
 
 // src/page/hooks/weekly-picks/picks-markdown.ts
-export interface MarkdownLine { text: string; photoIds: readonly string[] } // new, no photos for a tag or a blank line
+export interface MarkdownEntry { text: string; photoIds: readonly string[] } // new, a pick or a quote
 export class PicksMarkdown { // new
-  static build(lines: readonly MarkdownLine[]): string {}
+  static build(entries: readonly MarkdownEntry[]): string {}
   /** Empty with no picks and no quotes. */
-  static buildLines(weeklyPicks: WeeklyPicks): MarkdownLine[] {}
+  static buildEntries(weeklyPicks: WeeklyPicks): MarkdownEntry[] {}
 }
 
 // src/page/hooks/weekly-picks/picks-report.ts
-export class PicksReport { static describe(weeklyPicks: WeeklyPicks, keptCount: number): string[] {} } // new
+interface ListCounts { keptCount: number; excludedCount: number }
+export class PicksReport { static describe(weeklyPicks: WeeklyPicks, counts: ListCounts): string[] {} } // new
+
+// src/page/hooks/weekly-picks/picks-draft.ts
+export class PicksDraft { // new, never changed in place
+  readonly weeklyPicks: WeeklyPicks // without the excluded screenshots
+  readonly entries: readonly MarkdownEntry[]
+  readonly excludedIds: readonly string[]
+  static start(weeklyPicks: WeeklyPicks): PicksDraft {}
+  get text(): string {}
+  get photoIds(): string[] {} // every screenshot not excluded
+  write(index: number, text: string): PicksDraft {}
+  exclude(photoId: string): PicksDraft {}
+}
 
 // src/page/hooks/weekly-picks/screenshot-caption.ts
 export class ScreenshotCaption { // new
@@ -102,11 +115,11 @@ export function useFocusAfterLarge(largeId: string | null): RefObject<HTMLUListE
 
 // src/page/hooks/move-actions/move-action-factory.ts, third commit
 export class MoveActionFactory {
-  buildCopyAndDelete(photoIds: readonly string[], moveFn: () => void): MoveAction {} // new, "Copy and delete 9", no number at zero
+  buildCopyAndDelete(photoIds: readonly string[], hasText: boolean, moveFn: () => void): MoveAction {} // new, "Copy and delete 9", or "Delete 9" with no text, and no number at zero
 }
 
 // src/page/hooks/weekly-picks/use-copy-and-delete.ts, third commit
-export function useCopyAndDelete(session: CullSession, lines: readonly MarkdownLine[], onDeleted: () => void): { // new
+export function useCopyAndDelete(session: CullSession, draft: PicksDraft, onDeleted: () => void): { // new
   action: MoveAction // of the lines' screenshots still in the album and not kept
   hasCopyFailed: boolean
 } {}
