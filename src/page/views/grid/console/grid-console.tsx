@@ -7,7 +7,6 @@ import type { CullSession } from '../../../session/cull-session'
 import { CommitSection } from '../../sections/commit-section'
 import { ControlSection } from '../../sections/control-section'
 import { UndoSection } from '../../sections/undo-section'
-import { OpenButtons } from './open-buttons'
 import { PlanSelectedSection } from './plan-selected-section'
 import { ViewSection } from './view-section'
 
@@ -35,14 +34,8 @@ export function GridConsole(props: GridConsoleProps) {
           Shortcuts (?)
         </button>
       </ControlSection>
-      <ControlSection kind="Actions">
-        <OpenButtons grid={grid} />
-      </ControlSection>
       <ViewSection {...{ session, arrangement, onArrange, grid }} />
-      <PlanSelectedSection
-        selected={grid.actions.selected}
-        selectedCount={grid.selection.selectedIds.size}
-      />
+      <PlanSelectedSection grid={grid} selected={grid.actions.selected} />
       <CommitSection actions={buildMoveActions(props)} />
       <div className="console-foot">
         <UndoSection session={session} />

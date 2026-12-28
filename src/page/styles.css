@@ -208,6 +208,10 @@ button.link:not(:disabled):hover {
   flex-basis: 100%;
 }
 
+.open-buttons {
+  margin-bottom: 12px;
+}
+
 .open-buttons,
 .mark-filter,
 .tolerance {

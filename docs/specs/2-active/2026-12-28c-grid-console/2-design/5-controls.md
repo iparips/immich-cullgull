@@ -26,11 +26,10 @@ The console starts beside the album's header, not below it. Below it, the consol
 From the top:
 
 1. Metadata: counts of photos, picks and groups, then "Shortcuts (?)". In every view it looks like a link, so that it draws less attention than the other controls.
-2. Actions: "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2".
-3. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", "Auto group (A)" with its tolerance.
-4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
-5. Commit: "Delete the 7 culled (Shift+X)", "Archive the 3 selected (Shift+A)", "Delete the 280 unpicked".
-6. Undo: "Undo delete of 5 (Z)", then the session's message. Both stick to the foot of the console, which scrolls behind them.
+2. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", "Auto group (A)" with its tolerance.
+3. Plan: "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2". Below a small gap, "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
+4. Commit: "Delete the 7 culled (Shift+X)", "Archive the 3 selected (Shift+A)", "Delete the 280 unpicked".
+5. Undo: "Undo delete of 5 (Z)", then the session's message. Both stick to the foot of the console, which scrolls behind them.
 
 - The message sits there because the grid can now show far down the page, where one above the photos is out of sight.
 - The filter and the month switch are buttons, not a select and a checkbox. useShortcuts ignores every key while a field has the focus, so R or Enter would do nothing after a click on one.

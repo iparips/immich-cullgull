@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 interface ControlSectionProps {
-  kind: 'Metadata' | 'Actions' | 'View' | 'Plan' | 'Commit' | 'Undo'
+  kind: 'Metadata' | 'View' | 'Plan' | 'Commit' | 'Undo'
   children: ReactNode
 }
 

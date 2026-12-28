@@ -30,7 +30,7 @@ describe('GridConsole', () => {
 
     const sections = [...document.querySelectorAll<HTMLElement>('.console [data-kind]')]
     const kinds = sections.map(({ dataset }) => dataset.kind)
-    expect(kinds).toEqual(['Metadata', 'Actions', 'View', 'Plan', 'Commit', 'Undo'])
+    expect(kinds).toEqual(['Metadata', 'View', 'Plan', 'Commit', 'Undo'])
   })
 
   it('has every Commit and Undo button, disabled, when nothing is marked, selected or moved', () => {

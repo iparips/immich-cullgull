@@ -52,19 +52,21 @@ describe('PlanSelectedSection', () => {
   it('disables the pick button when every selected photo is picked', () => {
     renderWithSelected(['b'])
 
-    expect(getButtons().map(({ disabled }) => disabled)).toEqual([true, false, false])
+    expect(getButtons().map(({ disabled }) => disabled)).toEqual([false, true, true, false, false])
   })
 
   it('leaves "(X)" out of the cull button with one photo selected', () => {
     renderWithSelected(['a'])
 
-    expect(getButtons()[1].textContent).toBe('Cull the 1 selected')
+    expect(getButtons()[3].textContent).toBe('Cull the 1 selected')
   })
 
-  it('has every button disabled, with no number, when none is selected', () => {
+  it('opens the focused photo alone, with every other button disabled, when none is selected', () => {
     renderWithSelected([])
 
     expect(getButtons().map(({ textContent, disabled }) => [textContent, disabled])).toEqual([
+      ['Open (Enter)', false],
+      ['Compare group', true],
       ['Pick the selected', true],
       ['Cull the selected', true],
       ['Unpick the selected', true],

@@ -40,7 +40,7 @@ sections in order, each always there
 
 ```text
 nothing marked, selected or moved
-  has Metadata, Actions, View, Plan, Commit and Undo, in that order
+  has Metadata, View, Plan, Commit and Undo, in that order
   has every Commit and Undo button, disabled
 photos culled
   "Delete the 2 culled" passes every photo in the album, though a year is chosen
