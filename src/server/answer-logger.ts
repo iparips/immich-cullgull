@@ -2,17 +2,21 @@ import type { AlbumAddOutcome, PhotoRefusal } from '../wire/models/album-adds/al
 import type { AlbumChangeOutcome } from '../wire/models/album-adds/album-change-outcome'
 import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { WeeklyPicks } from '../wire/models/weekly-picks'
+import type { Logger } from './logger'
+import { CropLogger } from './crops/crop-logger'
 import { WEEKLY_PICKS_PATH } from './routes/weekly-picks-routes'
 
 const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
 const ADD_PATH = /^\/api\/albums(?:\/[^/]+\/photos)?$/
 const CHANGE_PATH = /^\/api\/albums\/[^/]+\/(remove|put-back)-photos$/
 
-export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
-
 /** Logs what the routes did for the page, as counts. */
 export class AnswerLogger {
-  constructor(private readonly logger: Logger) {}
+  private readonly cropLogger: CropLogger
+
+  constructor(private readonly logger: Logger) {
+    this.cropLogger = new CropLogger(logger)
+  }
 
   async log(request: Request, answer: Response): Promise<void> {
     if (!answer.ok) return
@@ -26,6 +30,7 @@ export class AnswerLogger {
     if (change)
       this.logChange(change === 'remove', (await answer.clone().json()) as AlbumChangeOutcome)
     if (pathname === WEEKLY_PICKS_PATH) await this.logPicks(answer.clone())
+    await this.cropLogger.log(request, answer)
   }
 
   private async logMove(albumId: string, answer: Response): Promise<void> {

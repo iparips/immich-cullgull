@@ -1,4 +1,5 @@
 import type { CullState } from '../../culling'
+import type { CropFrameValues } from '../../wire/models/crops/crop-start'
 import type { NamedAlbum } from '../../wire/models/album-summary'
 import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { ToggledMark } from '../../wire/models/photo-mark'
@@ -48,7 +49,9 @@ export interface CullSession extends SessionContents {
   trashCulled(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. True when all of them were. */
   archivePhotos(photoIds: readonly string[]): Promise<boolean>
-  /** Takes back the latest cull, delete, archive or removal. Photos return with their marks. */
+  /** Crops the photo. Does nothing while the session is busy. */
+  saveCrop(photoId: string, frame: CropFrameValues): Promise<void>
+  /** Takes back the latest cull, delete, archive, removal or crop. Photos return with their marks. */
   undo(): Promise<void>
   addToAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<void>
   /** Returns the photos that came out, which are those to put back. */

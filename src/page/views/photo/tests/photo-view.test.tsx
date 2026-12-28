@@ -18,8 +18,8 @@ const groups = [aGroup({ photoIds: ['x', 'y'] }), aGroup({ photoIds: ['a', 'b'] 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
 
 describe('PhotoView', () => {
-  const [onShow, onCompare, onClose] = [vi.fn(), vi.fn(), vi.fn()]
-  const screens = { onShow, onCompare, onClose }
+  const [onShow, onCompare, onClose, onCrop] = [vi.fn(), vi.fn(), vi.fn(), vi.fn()]
+  const screens = { onShow, onCompare, onClose, onCrop }
   let downloadFullSize: ReturnType<typeof aPageApi>['downloadFullSize']
 
   const renderPhoto = (
@@ -75,6 +75,28 @@ describe('PhotoView', () => {
 
       expect(onShow).not.toHaveBeenCalled()
       expect(screen.getByText<HTMLButtonElement>('Previous (←)').disabled).toBe(true)
+    })
+  })
+
+  describe('cropping', () => {
+    it.each([
+      ['C', () => press('c')],
+      ['its button', () => fireEvent.click(screen.getByText('Crop (C)'))],
+    ])('opens the crop tool with %s', (_, actFn) => {
+      renderPhoto(0)
+
+      actFn()
+
+      expect(onCrop).toHaveBeenCalledOnce()
+    })
+
+    it('has no button for a video, and C does nothing', () => {
+      renderPhoto(2)
+
+      press('c')
+
+      expect(screen.queryByText('Crop (C)')).toBeNull()
+      expect(onCrop).not.toHaveBeenCalled()
     })
   })
 

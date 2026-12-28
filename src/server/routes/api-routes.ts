@@ -3,6 +3,7 @@ import { AlbumAddRoutes } from './album-add-routes'
 import { AlbumRemovalRoutes } from './album-removal-routes'
 import { AlbumRoutes } from './album-routes'
 import { BadRequest } from './bad-request'
+import { CropRoutes } from './crop-routes'
 import { PhotoRoutes } from './photo-routes'
 import type { ApiServices, Route } from './route'
 import { WeeklyPicksRoutes } from './weekly-picks-routes'
@@ -17,6 +18,7 @@ export class ApiRoutes {
       ...new AlbumAddRoutes(services).routes,
       ...new AlbumRemovalRoutes(services).routes,
       ...new WeeklyPicksRoutes(services).routes,
+      ...new CropRoutes(services).routes,
     ]
   }
 

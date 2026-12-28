@@ -1,5 +1,7 @@
 import { AlbumRemoval } from '../albums/album-removal'
 import type { SessionAlbumRemover } from '../albums/session-album-remover'
+import { CropStep } from '../crops/crop-step'
+import type { SessionCropper } from '../crops/session-cropper'
 import type { CullSessionRepository } from '../cull-session-repository'
 import { CullStep } from '../moves/cull-step'
 import type { SessionCuller } from '../session-culler'
@@ -11,6 +13,7 @@ export interface StepUndoers {
   culler: SessionCuller
   moveUndoer: PhotoMoveUndoer
   albumRemover: SessionAlbumRemover
+  cropper: SessionCropper
 }
 
 export class SessionUndoer {
@@ -26,6 +29,7 @@ export class SessionUndoer {
     if (step instanceof CullStep) await this.undoers.culler.takeBack(step)
     else if (step instanceof AlbumRemoval) {
       await this.undoers.albumRemover.putBack(step.photoIds, step.album)
-    } else await this.undoers.moveUndoer.undo(step)
+    } else if (step instanceof CropStep) await this.undoers.cropper.undo(step)
+    else await this.undoers.moveUndoer.undo(step)
   }
 }

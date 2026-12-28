@@ -4,6 +4,7 @@ import type { ImageSize } from '../../wire/models/image-size'
 import type { AlbumAdder } from '../album-adds/album-adder'
 import type { AlbumRemover } from '../album-adds/album-remover'
 import type { RecentAlbumRepository } from '../album-adds/recent-album-repository'
+import type { CropService } from '../crops/crop-service'
 import type { MarkRepository } from '../mark-repository'
 import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
@@ -24,6 +25,7 @@ export interface ApiServices {
   albumRemover: AlbumRemover
   /** Null without a Mistral API key. */
   weeklyPicksReader: WeeklyPicksReader | null
+  cropService: CropService
 }
 
 export interface Route {

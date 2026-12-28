@@ -27,7 +27,7 @@ import {
   StaticFiles,
   WEEKLY_PICKS_PATH,
 } from './server'
-import { MarkRepositoryFactory, WeeklyPicksReaderFactory } from './wiring'
+import { CropServiceFactory, MarkRepositoryFactory, WeeklyPicksReaderFactory } from './wiring'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
 // Bun's longest. Trashing a large album can outlast its default of 10 seconds.
@@ -102,6 +102,7 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
     ...buildAlbumAddServices(new AlbumWriter(sender)),
+    cropService: CropServiceFactory.build(sender),
   })
 }
 

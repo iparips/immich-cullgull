@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AlbumRemoval } from '../../albums/album-removal'
+import { CropStep } from '../../crops/crop-step'
 import { CullStep } from '../../moves/cull-step'
 import { PhotoMove } from '../../moves/photo-move'
 import { UndoHistory } from '../undo-history'
@@ -20,6 +21,17 @@ describe('UndoHistory', () => {
       const history = new UndoHistory([...before, move, aCull('c'), removal]).dropFrom(move)
 
       expect(history).toEqual(new UndoHistory([...before, removal]))
+    })
+  })
+
+  describe('dropFrom, for a crop', () => {
+    it('leaves out the crop, and keeps a removal made since', () => {
+      const crop = new CropStep('a', { kind: 'edit', edits: [] })
+      const removal = new AlbumRemoval(BEACH, ['c'], false)
+
+      const history = new UndoHistory([aDelete('b'), crop, removal]).dropFrom(crop)
+
+      expect(history).toEqual(new UndoHistory([aDelete('b'), removal]))
     })
   })
 

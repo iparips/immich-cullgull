@@ -56,6 +56,29 @@ describe('ImmichRequestSender', () => {
       )
     })
 
+    it.each([
+      ['its message', { message: 'Asset not found' }, 'Asset not found'],
+      ['its messages, joined', { message: ['No width', 'No height'] }, 'No width, No height'],
+      ['none when it has no message', {}, null],
+    ])('gives the reason in the answer: %s', async (_, body, reason) => {
+      fetchFn.mockResolvedValue(Response.json(body, { status: 400 }))
+
+      const refusal = sender.sendJson('GET', '/api/albums').catch((error: unknown) => error)
+
+      expect(await refusal).toMatchObject({
+        message: 'Immich answered 400 to GET /api/albums',
+        reason,
+      })
+    })
+
+    it('gives no reason when the answer is no JSON', async () => {
+      fetchFn.mockResolvedValue(new Response('<html>', { status: 500 }))
+
+      const refusal = sender.sendJson('GET', '/api/albums').catch((error: unknown) => error)
+
+      expect(await refusal).toMatchObject({ reason: null })
+    })
+
     it('throws ImmichError naming the address and not the key when Immich cannot be reached', async () => {
       fetchFn.mockRejectedValue(new TypeError('fetch failed'))
 

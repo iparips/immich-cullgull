@@ -112,6 +112,7 @@ The page shows them in its usual place above the view.
 - Half saved: "The original is archived, but not all of it was tidied up. REASON"
 - A new photo left over: "NAME was uploaded and is still in Immich."
 - Undone: "Crop undone."
+- Undone, but not redrawn in time: "Crop undone, but Immich has not redrawn the photo yet. Reload the page in a moment."
 - Undone, but for some albums: "Crop undone, but these albums did not take the original back: ALBUMS."
 - Undone, but for the new photo: "Crop undone, but the new photo could not be moved to Immich's trash. REASON"
 - Undo refused: "The crop could not be undone. REASON"

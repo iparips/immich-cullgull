@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import type { AlbumChangeOutcome } from '../../../../wire/models/album-adds/album-change-outcome'
+import type { UndoneCrop } from '../../../../wire/models/crops/crop-requests'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
 import { UndoHistory } from '../undo-history'
@@ -91,6 +92,22 @@ describe('SessionUndoer', () => {
     await undone
 
     expect(fake.undo).toHaveBeenCalledOnce()
+  })
+
+  it('undoes a crop once, however often it is pressed', async () => {
+    const photo = aPhoto({ id: 'b' })
+    const undoing = Promise.withResolvers<UndoneCrop>()
+    fake.saveCrop.mockResolvedValue({ photo, undo: { kind: 'edit', edits: [] }, failure: null })
+    fake.undoCrop.mockReturnValue(undoing.promise)
+    await session.saveCrop('b', { centreX: 5, centreY: 5, width: 3, height: 2, tilt: 0 })
+
+    const undone = session.undo()
+    await session.undo()
+    undoing.resolve({ photo, failure: null })
+    await undone
+
+    expect(fake.undoCrop).toHaveBeenCalledOnce()
+    expect(fake.undo).not.toHaveBeenCalled()
   })
 
   it('still has a removal to undo that was answered while a delete was being undone', async () => {

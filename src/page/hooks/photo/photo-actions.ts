@@ -14,6 +14,7 @@ export interface PhotoScreens {
   onShow: (photoId: string) => void
   onCompare: (groupId: string) => void
   onClose: () => void
+  onCrop: () => void
 }
 
 export interface ListedPhoto {
@@ -29,6 +30,8 @@ export class PhotoActions {
   readonly next: Photo | undefined
   readonly position: string
   readonly archive: MoveAction
+  /** False for a video. */
+  readonly canCrop: boolean
   private readonly photoId: string
 
   constructor(
@@ -42,11 +45,16 @@ export class PhotoActions {
     this.previous = listed[index - 1]
     this.next = listed[index + 1]
     this.position = `${index + 1} of ${listed.length}`
+    this.canCrop = !photo.isVideo
     this.groupIndex = session.state.findGroupIndex(photo.id)
     this.archive = new MoveActionFactory(session).buildArchivePhoto(
       photo.id,
       () => void session.archivePhotos([photo.id]),
     )
+  }
+
+  crop(): void {
+    this.screens.onCrop()
   }
 
   show(photo: Photo | undefined): void {
@@ -93,6 +101,7 @@ export class PhotoActions {
       }),
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
       new Shortcut('Archive', { 'Shift+A': () => this.archive.run() }),
+      ...(this.canCrop ? [new Shortcut('Crop', { c: () => this.crop() })] : []),
     ]
   }
 }

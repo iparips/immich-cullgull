@@ -11,6 +11,14 @@ function spyOnAlbumChanges(api: PageApi) {
   }
 }
 
+function spyOnCrops(api: PageApi) {
+  return {
+    readCropStart: vi.spyOn(api, 'readCropStart'),
+    saveCrop: vi.spyOn(api, 'saveCrop'),
+    undoCrop: vi.spyOn(api, 'undoCrop'),
+  }
+}
+
 /** A PageApi whose every request a test has to answer. */
 export function aPageApi() {
   const api = new PageApi(() => Promise.reject(new Error('No request may leave a test')))
@@ -27,6 +35,7 @@ export function aPageApi() {
     readWeeklyPicks: vi.spyOn(api, 'readWeeklyPicks'),
     undo: vi.spyOn(api, 'undo'),
     ...spyOnAlbumChanges(api),
+    ...spyOnCrops(api),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

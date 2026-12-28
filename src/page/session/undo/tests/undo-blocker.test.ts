@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import { AlbumRemoval } from '../../albums/album-removal'
+import { CropStep } from '../../crops/crop-step'
 import { CullStep } from '../../moves/cull-step'
 import { PhotoMove } from '../../moves/photo-move'
 import { UndoBlocker } from '../undo-blocker'
@@ -28,6 +29,16 @@ describe('UndoBlocker', () => {
       ['does not block a removal from another album', removal, false],
     ])('%s while marks are being saved', (_, step, expected) => {
       expect(UndoBlocker.isBlocked(aCullSession({ hasUnsavedMarks: true }), step)).toBe(expected)
+    })
+
+    it.each([
+      { isMoving: true },
+      { hasUnsavedMarks: true },
+      { changingAlbums: new Map([[beach.id, 'adding' as const]]) },
+    ])('blocks a crop for %j', (fields) => {
+      const crop = new CropStep('a', { kind: 'edit', edits: [] })
+
+      expect(UndoBlocker.isBlocked(aCullSession(fields), crop)).toBe(true)
     })
 
     it('blocks a removal while its album has a change under way', () => {

@@ -20,7 +20,7 @@ In the grid, "Delete the unpicked" is the one to be careful with:
 
 ## Undo
 
-The undo button, in every view, takes back the latest cull, delete, archive or removal from an album, then the one before it. It names what comes next.
+The undo button, in every view, takes back the latest cull, delete, archive, crop or removal from an album, then the one before it. It names what comes next.
 
 - Photos culled together come back together, and photos return with their marks.
 - It has nothing to undo once you reload the page or open another album.

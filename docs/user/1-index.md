@@ -2,7 +2,7 @@
 
 [Installing](../../README.md#getting-started) and the [main ways to use it](../../README.md#ways-to-use-it) are in the README.
 
-- [2-culling-an-album.md](2-culling-an-album.md) - grouping similar photos, comparing them, marking keepers and rejects, and finishing a group
+- [2-culling-an-album.md](2-culling-an-album.md) - grouping similar photos, comparing them, marking keepers and rejects, finishing a group, and cropping a photo
 - [3-finding-photos.md](3-finding-photos.md) - the list of albums, filters and order, the whole timeline, and bookmarking a view
 - [4-keyboard-shortcuts.md](4-keyboard-shortcuts.md) - every key in each view, and what Enter opens
 - [5-deleting-and-restoring.md](5-deleting-and-restoring.md) - what each delete takes, archiving, undo, and getting a photo back

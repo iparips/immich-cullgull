@@ -9,7 +9,7 @@ import type { CullSession } from '../session/cull-session'
 import { AlbumHeader } from './album-header'
 import { AlbumGrid } from './grid/album-grid'
 import { AlbumMenu } from './grid/album-menu/album-menu'
-import { PhotoView } from './photo/photo-view'
+import { PhotoScreen } from './photo/photo-screen'
 import { CompareView } from './side-by-side/compare-view'
 import { WeeklyPicksView } from './weekly-picks/weekly-picks-view'
 
@@ -67,7 +67,7 @@ function ShownView({ api, session, navigation, name, onPhotoMenu }: ShownViewPro
     const { photo } = view
     return (
       <FramedView {...framed} hasAlbumsLink>
-        <PhotoView
+        <PhotoScreen
           // An edit draws the photo anew, so the view starts again with its new picture.
           key={`${photo.id} ${photo.pictureVersion}`}
           {...{ api, session, photo, onPhotoMenu }}
