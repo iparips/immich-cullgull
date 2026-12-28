@@ -90,6 +90,16 @@ export class PicksMarkdown { // new
 // src/page/hooks/weekly-picks/picks-report.ts
 export class PicksReport { static describe(weeklyPicks: WeeklyPicks, keptCount: number): string[] {} } // new
 
+// src/page/hooks/weekly-picks/screenshot-caption.ts
+export class ScreenshotCaption { // new
+  constructor(readonly text: string, readonly isListed: boolean) {}
+  static build(weeklyPicks: WeeklyPicks, photoId: string): ScreenshotCaption {}
+}
+
+// src/page/hooks/weekly-picks/use-focus-after-large.ts
+/** Scrolls to the screenshot that was large, and focuses it. Returns the ref for the list. */
+export function useFocusAfterLarge(largeId: string | null): RefObject<HTMLUListElement | null> {} // new
+
 // src/page/hooks/move-actions/move-action-factory.ts, third commit
 export class MoveActionFactory {
   buildCopyAndDelete(photoIds: readonly string[], moveFn: () => void): MoveAction {} // new, "Copy and delete 9", no number at zero

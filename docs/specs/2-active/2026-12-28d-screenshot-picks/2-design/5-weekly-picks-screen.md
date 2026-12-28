@@ -31,7 +31,7 @@ WeeklyPicksView (new) fills the window, as the views of one photo and side by si
 
 | State   | Toolbar                                                            | Left column                                                  |
 |---------|--------------------------------------------------------------------|--------------------------------------------------------------|
-| Reading | "Cancel", "Shortcuts (?)", Undo                                    | "Mistral is reading 3 screenshots"                           |
+| Reading | "Cancel", "Shortcuts (?)", Undo                                    | "Mistral is reading 3 screenshots", or "1 screenshot"         |
 | Failed  | "Back to the grid (Esc)", "Shortcuts (?)", Undo                    | The reason as an alert, and "Try again"                      |
 | Read    | "Back to the grid (Esc)", "Shortcuts (?)", Commit, Undo            | The list, then what was left out                             |
 
@@ -72,7 +72,7 @@ useScreen holds the photos sent, in Place.screenshots (new). The screen shows an
 
 useCopyAndDelete (new) runs these in order:
 
-1. Copy the list. If that fails, "Could not copy the list, so nothing was deleted." shows until the next press.
+1. Copy the list. If that fails, "Could not copy the list, so nothing was deleted." shows until a copy works.
 2. Call CullSession.trashUnpicked with the list's screenshots that are still in the album, without those CullAlbum.isKept is true for.
 3. When it returns true, return to the grid. The console's foot there reads "9 photos moved to Immich's trash.", under "Undo delete of 9 (Z)".
 
@@ -96,7 +96,7 @@ PicksMarkdown.build (new) returns the picks, a blank line, then the quotes, each
 ```
 
 - The brackets hold the address, or else the source, or are left out. So is the dash after a quote when the screenshot names no speaker.
-- A backslash goes before each of these in every text but the address: \ ` * _ [ ] < # $ ~ and before a pair of = or %. Without it, a # in a title would become a tag in Obsidian.
+- A backslash goes before each of these in every text but the address: \ ` * _ [ ] < # $ ~ and before a = or % that another one follows. Without it, a # in a title would become a tag in Obsidian.
 - The server has already made each text a single line.
 
 ## Meeting The Other Specs

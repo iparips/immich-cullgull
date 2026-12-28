@@ -36,7 +36,8 @@ The page sends isEdited with each ID, as it does when it shows a photo. Without 
 - An ImmichError from fetching an image ends it in the same way.
 - The first failure aborts the requests under way and those still waiting, so no more images are sent.
 - The merge request failing also ends the reading. Trying again sends the screenshots again.
-- Cancelling aborts the page's request. The server sees that through request.signal and aborts its own.
+- No answer at all is a MistralError reading "Could not reach Mistral".
+- Cancelling ends a wait between tries as well. It aborts the page's request. The server sees that through request.signal and aborts its own.
 - The message for 401 is "Mistral rejected the API key". Others read "Mistral answered 402: API budget exhausted.", with the message field of Mistral's error cut to 200 characters. With no message field, it reads "Mistral answered 422." alone. Its detail field is never shown or logged, since it can repeat what was sent.
 
 Bun closes a request that has had no answer for 255 s, and a long selection can take more. main.ts calls Bun's server.timeout with 0 for this one path. Tested with Bun 1.3.13: a 14 s answer survived a 1 s limit with it, and failed without.
