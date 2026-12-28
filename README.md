@@ -72,6 +72,18 @@ For a quick tidy of the latest photos, with no groups to set up.
 3. Press Enter to compare them side by side.
 4. Press P on each one to keep, then press "Delete the unpicked". You return to the grid, ready for the next set.
 
+### Crop and Straighten a Photo
+
+For a keeper with a crooked horizon or too much around the edges. Immich's own editor turns a photo only by quarter turns. Here you can rotate it by any angle up to 45 degrees, in steps of a tenth.
+
+1. Open a photo and press R.
+2. Drag outside the frame to rotate the photo. A fine grid shows meanwhile, to line the horizon up against.
+3. Drag a corner to crop, or choose a shape such as 3:2 or 16:9. Drag inside the frame to move the photo.
+4. Press L to black out what the crop cuts off, and see how the photo will look.
+5. Press Enter to save. Z takes it back.
+
+A rotated photo is saved as a new one with the same date, place and albums, and the original goes to Immich's archive. Press R on the new photo to change the crop, starting from the original. See [Cropping and Straightening](docs/user/2-culling-an-album.md#cropping-and-straightening).
+
 ### Turn Screenshots Into Notes
 
 For a pile of old screenshots of books, films, products and quotes. This is optional, and needs [a Mistral API key](docs/user/7-summarising-screenshots.md).
@@ -86,7 +98,6 @@ For a pile of old screenshots of books, films, products and quotes. This is opti
 - Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
-- Crop a photo to a set shape, and level its horizon. See [Cropping and Straightening](docs/user/2-culling-an-album.md#cropping-and-straightening).
 
 ## Before You Delete
 
