@@ -37,6 +37,13 @@ export class MoveActionFactory {
     return this.buildTrash({ label, count }, () => void this.session.trashCulled(photoIds))
   }
 
+  /** Of a list of weekly picks, which moveFn copies before it deletes. */
+  buildCopyAndDelete(photoIds: readonly string[], moveFn: () => void): MoveAction {
+    const count = photoIds.length
+    const label = count > 0 ? `Copy and delete ${count}` : 'Copy and delete'
+    return this.buildTrash({ label, count }, moveFn)
+  }
+
   /** One open photo, or null when none is left. */
   buildArchivePhoto(photoId: string | null, archiveFn: (photoId: string) => void): MoveAction {
     const button = { label: 'Archive (Shift+A)', count: photoId === null ? 0 : 1 }

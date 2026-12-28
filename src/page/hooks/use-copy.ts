@@ -14,10 +14,17 @@ export function useCopy(text: string) {
     return () => clearTimeout(timer)
   }, [state])
 
-  const copy = () =>
+  /** Whether it worked. */
+  const copy = (): Promise<boolean> =>
     navigator.clipboard.writeText(text).then(
-      () => setState('copied'),
-      () => setState('failed'),
+      () => {
+        setState('copied')
+        return true
+      },
+      () => {
+        setState('failed')
+        return false
+      },
     )
   return { state, copy }
 }
