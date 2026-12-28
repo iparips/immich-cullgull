@@ -10,6 +10,7 @@ export function albumGridProps() {
     returnPlace: null,
     arrangement: new GridArrangement(new PhotoFilter(), false),
     canDeleteUnpicked: true,
+    notice: null,
     onArrange: vi.fn(),
     onLeave: vi.fn(),
     onCompare: vi.fn(),

@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { renderAlbum } from '../../../testUtils/render-album'
 import { anAddableAlbum } from '../../../testUtils/an-addable-album'
 import { stubResizeObserver } from '../../../testUtils/fake-layout'
-import { AlbumView } from '../album-view'
 
 const album = { id: 'album-1', name: 'Beach Holiday', photoCount: 1 }
 
@@ -36,14 +36,14 @@ describe('AlbumView', () => {
   })
 
   it('shows the photos once they are read', async () => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
 
     expect(screen.getByText('Reading photos')).toBeTruthy()
     expect(await screen.findByAltText('a.jpg')).toBeTruthy()
   })
 
   it('opens the compare view, and returns to the grid after the last group', async () => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
 
     fireEvent.keyDown(document.body, { key: 'a' })
@@ -61,7 +61,7 @@ describe('AlbumView', () => {
       aPhoto({ id: second, fileName: `${second}.jpg`, takenAt: `2026-05-01T10:00:${second}.000Z` }),
     )
     fake.readAlbum.mockResolvedValue({ ...contents, photos })
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('00.jpg')
 
     fireEvent.keyDown(document.body, { key: 'a' })
@@ -73,7 +73,7 @@ describe('AlbumView', () => {
 
   it('keeps showing only the unpicked after a photo is viewed, until all are asked for', async () => {
     fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'] })
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
 
     fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'unpicked' } })
@@ -88,7 +88,7 @@ describe('AlbumView', () => {
 
   it('keeps the open photo listed once it no longer passes the filter', async () => {
     fake.setMark.mockResolvedValue()
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'unpicked' } })
     fireEvent.keyDown(document.body, { key: 'Enter' })
@@ -100,7 +100,7 @@ describe('AlbumView', () => {
   })
 
   it('compares selected photos without a group, until the last is taken out', async () => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
 
     fireEvent.click(await screen.findByAltText('a.jpg'))
     fireEvent.click(screen.getByAltText('b.jpg'))
@@ -115,7 +115,7 @@ describe('AlbumView', () => {
   })
 
   it('goes from one photo to the next, then to its group', async () => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     fireEvent.keyDown(document.body, { key: 'a' })
 
@@ -129,7 +129,7 @@ describe('AlbumView', () => {
   })
 
   it('returns to the grid at the photo last seen alone', async () => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
 
     fireEvent.keyDown(document.body, { key: 'Enter' })
@@ -145,7 +145,7 @@ describe('AlbumView', () => {
       aPhoto({ id, fileName: `${id}.jpg`, takenAt: `${id}-06-01T10:00:00.000Z` }),
     )
     fake.readAlbum.mockResolvedValue({ ...contents, photos })
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('2019.jpg')
 
     fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2021' } })
@@ -160,7 +160,7 @@ describe('AlbumView', () => {
     ['timeline', ['Delete the 1 culled (Shift+X)']],
   ])('offers in the grid of %s to delete %j', async (id, expected) => {
     fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'], culledIds: ['b'] })
-    render(<AlbumView api={fake.api} album={{ id, name: 'Any' }} />)
+    renderAlbum(fake, { id, name: 'Any' })
     await screen.findByAltText('a.jpg')
 
     const buttons = screen.queryAllByText(/^Delete the/)
@@ -172,7 +172,7 @@ describe('AlbumView', () => {
     ['album-1', 'false'],
     ['timeline', 'true'],
   ])('opens %s with "Group by month" pressed: %s', async (id, expected) => {
-    render(<AlbumView api={fake.api} album={{ id, name: 'Any' }} />)
+    renderAlbum(fake, { id, name: 'Any' })
     await screen.findByAltText('a.jpg')
 
     expect(screen.getByText('Group by month').getAttribute('aria-pressed')).toBe(expected)
@@ -180,7 +180,7 @@ describe('AlbumView', () => {
 
   it('links to the other albums in the grid and for one photo, but not side by side', async () => {
     const link = 'Choose another album'
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     expect(screen.queryByText(link)).toBeTruthy()
 
@@ -202,7 +202,7 @@ describe('AlbumView', () => {
             textContent.startsWith('Undo'),
           ).length,
       )
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     expect(getUndoCounts()).toEqual([1, 0])
 
@@ -217,7 +217,7 @@ describe('AlbumView', () => {
 
   it('shows the message above the photos side by side', async () => {
     fake.setMark.mockRejectedValue(new Error('Immich said no'))
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     fireEvent.keyDown(document.body, { key: 'a' })
     fireEvent.keyDown(document.body, { key: 'Enter' })
@@ -229,7 +229,7 @@ describe('AlbumView', () => {
 
   it('shows the message in the console in the grid, and above an open photo', async () => {
     fake.setMark.mockRejectedValue(new Error('Immich said no'))
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
 
     fireEvent.keyDown(document.body, { key: 'p' })
@@ -247,7 +247,7 @@ describe('AlbumView', () => {
       anAddableAlbum({ id: 'album-2', name: 'Prints' }),
     ]
     fake.listAddableAlbums.mockResolvedValue({ albums, recentAlbumIds: [] })
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
 
     fireEvent.contextMenu(await screen.findByAltText('a.jpg'))
 
@@ -262,7 +262,7 @@ describe('AlbumView', () => {
       () => ['a', 'Enter'].forEach((key) => fireEvent.keyDown(document.body, { key })),
     ],
   ])("leaves the browser's menu alone when a photo is opened %s", async (_, openFn) => {
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     await screen.findByAltText('a.jpg')
     openFn()
 
@@ -276,7 +276,7 @@ describe('AlbumView', () => {
   it("shows the session's message", async () => {
     fake.readAlbum.mockRejectedValue(new Error('Immich said no'))
 
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
 
     expect((await screen.findByRole('alert')).textContent).toBe(
       'The album could not be opened. Immich said no',

@@ -14,8 +14,6 @@ export interface PhotoScreens {
   onShow: (photoId: string) => void
   onCompare: (groupId: string) => void
   onClose: () => void
-  /** Given the photo to show instead, or null when none is left. */
-  onArchived: (nextId: string | null) => void
 }
 
 export interface ListedPhoto {
@@ -47,7 +45,7 @@ export class PhotoActions {
     this.groupIndex = session.state.findGroupIndex(photo.id)
     this.archive = new MoveActionFactory(session).buildArchivePhoto(
       photo.id,
-      () => void this.archivePhoto(),
+      () => void session.archivePhotos([photo.id]),
     )
   }
 
@@ -96,10 +94,5 @@ export class PhotoActions {
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
       new Shortcut('Archive', { 'Shift+A': () => this.archive.run() }),
     ]
-  }
-
-  private async archivePhoto(): Promise<void> {
-    const hasMoved = await this.session.archivePhotos([this.photoId])
-    if (hasMoved) this.screens.onArchived((this.next ?? this.previous)?.id ?? null)
   }
 }

@@ -44,6 +44,32 @@ describe('PhotoFilter', () => {
     expect(getPassing(new PhotoFilter('all', null, orientation), shapes)).toEqual(expected)
   })
 
+  describe('parse', () => {
+    it.each(['all', 'unpicked', 'culled', 'picked', 'starred', 'starred-or-picked'])(
+      'keeps the mark %s',
+      (mark) => {
+        expect(PhotoFilter.parse(mark, null, null)).toEqual({ mark, year: null, orientation: null })
+      },
+    )
+
+    it.each(['landscape', 'portrait'])('keeps a year of four digits, and %s', (orientation) => {
+      const filter = PhotoFilter.parse(null, '2021', orientation)
+
+      expect(filter).toEqual({ mark: 'all', year: 2021, orientation })
+    })
+
+    it.each([
+      ['mark', ['constructor', '2021', 'portrait'], { mark: 'all' }],
+      ['year', ['picked', '20211', 'portrait'], { year: null }],
+      ['orientation', ['picked', '2021', 'square'], { orientation: null }],
+    ] as const)('counts an unknown %s as not set, and leaves the others', (_, texts, expected) => {
+      const [mark, year, orientation] = texts
+      const known = { mark: 'picked', year: 2021, orientation: 'portrait' }
+
+      expect(PhotoFilter.parse(mark, year, orientation)).toEqual({ ...known, ...expected })
+    })
+  })
+
   it('changes one part alone with each setter', () => {
     const filter = new PhotoFilter('picked', 2024, 'portrait')
     const orientation = 'portrait'

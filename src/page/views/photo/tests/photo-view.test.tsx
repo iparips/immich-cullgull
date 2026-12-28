@@ -18,8 +18,8 @@ const groups = [aGroup({ photoIds: ['x', 'y'] }), aGroup({ photoIds: ['a', 'b'] 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
 
 describe('PhotoView', () => {
-  const [onShow, onCompare, onClose, onArchived] = [vi.fn(), vi.fn(), vi.fn(), vi.fn()]
-  const screens = { onShow, onCompare, onClose, onArchived }
+  const [onShow, onCompare, onClose] = [vi.fn(), vi.fn(), vi.fn()]
+  const screens = { onShow, onCompare, onClose }
   let downloadFullSize: ReturnType<typeof aPageApi>['downloadFullSize']
 
   const renderPhoto = (
@@ -82,13 +82,12 @@ describe('PhotoView', () => {
     it.each([
       ['its button', () => fireEvent.click(screen.getByText('Open group 2, 2 photos (Enter)'))],
       ['Enter', () => press('Enter')],
-    ])('is selected and opened with %s', (_, actFn) => {
+    ])('is opened with %s, and left for its own view to select', (_, actFn) => {
       const session = renderPhoto(0)
 
       actFn()
 
-      const changeFn = vi.mocked(session.update).mock.lastCall?.[0]
-      expect(changeFn?.(session.state).currentIndex).toBe(1)
+      expect(session.update).not.toHaveBeenCalled()
       expect(onCompare.mock.calls).toEqual([['a-b']])
     })
 
@@ -179,29 +178,15 @@ describe('PhotoView', () => {
     })
   })
 
-  describe('archiving', () => {
-    it.each([
-      ['the next photo', 0, photos, 'b'],
-      ['the previous photo when it is the last', 2, photos, 'b'],
-      ['the grid when it is the only one', 0, [photos[0]], null],
-    ])('archives with Shift+A, then asks for %s', async (_, index, listed, nextId) => {
-      const session = renderPhoto(index, {}, listed)
+  it.each([
+    ['Shift+A', () => fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })],
+    ['its button', () => fireEvent.click(screen.getByText('Archive (Shift+A)'))],
+  ])('archives the photo with %s', (_, actFn) => {
+    const session = renderPhoto(0)
 
-      fireEvent.keyDown(document.body, { key: 'A', shiftKey: true })
+    actFn()
 
-      await expect.poll(() => onArchived.mock.calls).toEqual([[nextId]])
-      expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[[photos[index].id]]])
-    })
-
-    it('stays at the photo when it was not archived', async () => {
-      const archivePhotos = vi.fn(() => Promise.resolve(false))
-      renderPhoto(0, { archivePhotos })
-
-      fireEvent.click(screen.getByText('Archive (Shift+A)'))
-      await archivePhotos.mock.results[0].value
-
-      expect(onArchived).not.toHaveBeenCalled()
-    })
+    expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[['a']]])
   })
 
   it('goes back to the grid with Escape and from its button', () => {

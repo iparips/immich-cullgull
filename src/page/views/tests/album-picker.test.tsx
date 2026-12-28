@@ -16,7 +16,7 @@ describe('AlbumPicker', () => {
     }
     listAlbums.mockResolvedValue([album])
     const onChoose = vi.fn()
-    render(<AlbumPicker api={api} onChoose={onChoose} />)
+    render(<AlbumPicker api={api} notice={null} onChoose={onChoose} />)
 
     const button = await screen.findByRole('button', { name: /Beach/ })
     fireEvent.click(button)
@@ -36,7 +36,7 @@ describe('AlbumPicker', () => {
         { id: '2', name: 'beach', photoCount: 9, createdAt: '2026-03-01T00:00:00.000Z' },
         { id: '3', name: 'Trip 2', photoCount: 7, createdAt: '2026-01-01T00:00:00.000Z' },
       ])
-      render(<AlbumPicker api={api} onChoose={vi.fn()} />)
+      render(<AlbumPicker api={api} notice={null} onChoose={vi.fn()} />)
       await screen.findByText('beach')
     })
 
@@ -63,7 +63,7 @@ describe('AlbumPicker', () => {
     const { api, listAlbums } = aPageApi()
     listAlbums.mockRejectedValue(new Error('Immich said no'))
 
-    render(<AlbumPicker api={api} onChoose={vi.fn()} />)
+    render(<AlbumPicker api={api} notice={null} onChoose={vi.fn()} />)
 
     expect((await screen.findByRole('alert')).textContent).toBe(
       'The albums could not be read. Immich said no',

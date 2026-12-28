@@ -1,10 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { renderAlbum } from '../../../testUtils/render-album'
 import { stubResizeObserver } from '../../../testUtils/fake-layout'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
-import { AlbumView } from '../album-view'
 
 const album = { id: 'album-1', name: 'Beach Holiday', photoCount: 3 }
 const archivedA = { trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null }
@@ -25,7 +25,7 @@ describe('AlbumView, archiving the open photo', () => {
       hasMistralKey: true,
       fullSizePixelBudget: 9,
     })
-    render(<AlbumView api={fake.api} album={album} />)
+    renderAlbum(fake, album)
     fireEvent.doubleClick(await screen.findByAltText('a.jpg'))
   }
 

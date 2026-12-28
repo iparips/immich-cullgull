@@ -1,9 +1,9 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../../testUtils/a-photo'
+import { renderAlbum } from '../../../../../testUtils/render-album'
 import { anAddableAlbum } from '../../../../../testUtils/an-addable-album'
-import { AlbumView } from '../../../album-view'
 
 const HOLIDAY = { id: 'album-1', name: 'Holiday' }
 
@@ -39,7 +39,7 @@ describe('AlbumView, taking its only photo out of the open album', () => {
       refusals: [],
       failure: null,
     })
-    render(<AlbumView api={fake.api} album={HOLIDAY} />)
+    renderAlbum(fake, HOLIDAY)
     fireEvent.contextMenu(await screen.findByAltText('a.jpg'))
     await act(() => Promise.resolve())
     fireEvent.click(getBox())

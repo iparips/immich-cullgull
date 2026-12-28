@@ -108,4 +108,11 @@ describe('GridConsole', () => {
 
     expect(screen.getByRole('alert').textContent).toBe('Moved 2 photos to the trash.')
   })
+
+  it("shows why the grid shows above the session's message", () => {
+    renderGrid(aCullSession({ message: '1 photo archived.' }), null, { notice: 'It has gone.' })
+
+    const alerts = screen.getAllByRole('alert').map(({ textContent }) => textContent)
+    expect(alerts).toEqual(['It has gone.', '1 photo archived.'])
+  })
 })

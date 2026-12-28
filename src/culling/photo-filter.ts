@@ -15,6 +15,9 @@ const PASS_FNS: Record<MarkFilter, (photo: Photo, marks: PhotoMarks) => boolean>
   'starred-or-picked': ({ id, isFavourite }, { pickedIds }) => isFavourite || pickedIds.has(id),
 }
 
+const isMarkFilter = (text: string | null): text is MarkFilter =>
+  text !== null && Object.hasOwn(PASS_FNS, text)
+
 /** Which photos show. A photo must pass every part. */
 export class PhotoFilter {
   constructor(
@@ -24,6 +27,15 @@ export class PhotoFilter {
     /** Null for both, and for square photos. */
     readonly orientation: Orientation | null = null,
   ) {}
+
+  /** Anything it does not know counts as no filter, as does a year that is not four digits. */
+  static parse(mark: string | null, year: string | null, orientation: string | null): PhotoFilter {
+    return new PhotoFilter(
+      isMarkFilter(mark) ? mark : 'all',
+      year !== null && /^\d{4}$/.test(year) ? Number(year) : null,
+      orientation === 'landscape' || orientation === 'portrait' ? orientation : null,
+    )
+  }
 
   setMark(mark: MarkFilter): PhotoFilter {
     return new PhotoFilter(mark, this.year, this.orientation)

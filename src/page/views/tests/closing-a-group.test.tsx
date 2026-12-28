@@ -1,11 +1,11 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { renderAlbum } from '../../../testUtils/render-album'
 import { stubGridLayout, stubResizeObserver } from '../../../testUtils/fake-layout'
 import type { AlbumContents } from '../../../wire/models/album-contents'
 import type { MoveOutcome } from '../../../wire/models/move-outcome'
-import { AlbumView } from '../album-view'
 
 const press = (key: string, shiftKey = false) => fireEvent.keyDown(document.body, { key, shiftKey })
 /** Waits for the marks it depends on to be saved. */
@@ -54,7 +54,7 @@ describe('closing a group', () => {
         ...fields,
       },
     })
-    render(<AlbumView api={fake.api} album={{ id: 'album-1', name: 'Any' }} />)
+    renderAlbum(fake, { id: 'album-1', name: 'Any' })
     await screen.findByAltText('0.jpg')
     press('a')
   }

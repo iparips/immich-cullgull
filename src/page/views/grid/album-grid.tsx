@@ -12,13 +12,15 @@ interface AlbumGridProps extends AlbumGridPorts {
   onArrange: (arrangement: GridArrangement) => void
   /** Whether one press may delete every unpicked photo listed, looked at or not. */
   canDeleteUnpicked: boolean
+  /** Why the grid shows instead of another view. */
+  notice: string | null
   api: PageApi
   /** Its ID is TIMELINE_ID for the timeline. */
   openAlbum: NamedAlbum
 }
 
 export function AlbumGrid(props: AlbumGridProps) {
-  const { session, arrangement, onArrange, canDeleteUnpicked, api, openAlbum } = props
+  const { session, arrangement, onArrange, canDeleteUnpicked, notice, api, openAlbum } = props
   const grid = useAlbumGrid(props)
   const { target, handleContextMenu, close } = useAlbumMenu(grid.selection.selectedIds)
   return (
@@ -36,7 +38,7 @@ export function AlbumGrid(props: AlbumGridProps) {
         onDoubleClick={grid.handleDoubleClick}
         onContextMenu={handleContextMenu}
       />
-      <GridConsole {...{ session, arrangement, onArrange, canDeleteUnpicked, grid }} />
+      <GridConsole {...{ session, arrangement, onArrange, canDeleteUnpicked, notice, grid }} />
       <ShortcutsPane {...grid.pane} />
       {target && <AlbumMenu {...{ api, session, openAlbum, target }} onClose={close} />}
     </div>

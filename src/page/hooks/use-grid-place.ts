@@ -4,7 +4,7 @@ import type { GridPlace } from './grid/drawing/grid-place'
 type PhotoIds = readonly string[]
 
 /** What showed after the grid. */
-interface LastView {
+export interface LastView {
   viewedId: string | null
   comparedIds: PhotoIds
   keepsSelection: boolean

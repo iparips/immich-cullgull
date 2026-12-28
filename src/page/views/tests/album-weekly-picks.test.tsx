@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { moveInHistory } from '../../../testUtils/move-in-history'
+import { reloadPage, renderAlbum } from '../../../testUtils/render-album'
 import { stubResizeObserver } from '../../../testUtils/fake-layout'
 import { aPick, someWeeklyPicks } from '../../../testUtils/weekly-picks'
-import { AlbumView } from '../album-view'
 
 const contents = {
   photos: ['a', 'b', 'c', 'd'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
@@ -26,7 +27,7 @@ describe('AlbumView, with the weekly picks', () => {
 
   /** The list has b, and nothing was found in c. */
   const openWeeklyPicks = async () => {
-    render(<AlbumView api={fake.api} album={{ id: 'album-1', name: 'To Look Up' }} />)
+    renderAlbum(fake, { id: 'album-1', name: 'To Look Up' })
     fireEvent.click(await screen.findByAltText('b.jpg'))
     fireEvent.click(screen.getByAltText('c.jpg'))
     fireEvent.click(screen.getByText('Summarise the 2 selected with Mistral (Shift+S)'))
@@ -70,6 +71,31 @@ describe('AlbumView, with the weekly picks', () => {
     expect(getSelectedIds()).toEqual(['b', 'c'])
   })
 
+  describe('when the list was not kept', () => {
+    const NOT_KEPT = 'That list of weekly picks was not kept, so the album shows instead.'
+
+    it('shows the grid and says so after a reload, and has nothing read again', async () => {
+      await openWeeklyPicks()
+
+      reloadPage(fake)
+
+      expect((await screen.findByRole('alert')).textContent).toBe(NOT_KEPT)
+      expect(document.querySelectorAll('.cell')).toHaveLength(4)
+      expect(fake.readWeeklyPicks).toHaveBeenCalledOnce()
+    })
+
+    it('shows the grid and says so on going back, then forward', async () => {
+      await openWeeklyPicks()
+      await moveInHistory(-1)
+      expect(getSelectedIds()).toEqual(['b', 'c'])
+
+      await moveInHistory(1)
+
+      expect(screen.getByRole('alert').textContent).toBe(NOT_KEPT)
+      expect(window.location.pathname).toBe('/album/album-1')
+    })
+  })
+
   describe('when the list is copied and its screenshots deleted', () => {
     const outcome = { trashedIds: ['b', 'c'], archivedIds: [], keptIds: [], failure: null }
     const copyAndDelete = () => fireEvent.click(screen.getByText('Copy and delete 2'))
@@ -89,6 +115,33 @@ describe('AlbumView, with the weekly picks', () => {
       expect(getSelectedIds()).toEqual([])
       const focused = document.querySelector<HTMLElement>('.cell[aria-current="true"]')
       expect(focused?.dataset.photoId).toBe('d')
+    })
+
+    it('still shows the screenshots sent while those left are read again', async () => {
+      const reading = Promise.withResolvers<typeof contents>()
+      fake.applyMarks.mockResolvedValue({ ...outcome, trashedIds: ['b'], keptIds: ['c'] })
+      await openWeeklyPicks()
+      fake.readAlbum.mockReturnValue(reading.promise)
+
+      copyAndDelete()
+      await expect.poll(() => fake.readAlbum.mock.calls.length).toBe(2)
+
+      expect(screen.getByAltText('b.jpg')).toBeTruthy()
+    })
+
+    it('stays on a photo opened before the delete ends', async () => {
+      const moving = Promise.withResolvers<typeof outcome>()
+      fake.applyMarks.mockReturnValue(moving.promise)
+      await openWeeklyPicks()
+      copyAndDelete()
+      await expect.poll(() => fake.applyMarks.mock.calls.length).toBe(1)
+      await moveInHistory(-1)
+      fireEvent.doubleClick(screen.getByAltText('a.jpg'))
+
+      moving.resolve(outcome)
+
+      expect(await screen.findByText("2 photos moved to Immich's trash.")).toBeTruthy()
+      expect(screen.getByText('1 of 2')).toBeTruthy()
     })
 
     it('stays on the list, with the message, when deleting fails', async () => {

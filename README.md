@@ -13,19 +13,20 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 3. [Starting And Stopping](#starting-and-stopping)
 4. [Keyboard Shortcuts](#keyboard-shortcuts)
 5. [The Four Kinds Of Button](#the-four-kinds-of-button)
-6. [Keeping Groups](#keeping-groups)
-7. [Picks](#picks)
-8. [Culls](#culls)
-9. [Archiving](#archiving)
-10. [Albums Of A Photo](#albums-of-a-photo)
-11. [Summarising Screenshots](#summarising-screenshots)
-12. [Finishing A Group](#finishing-a-group)
-13. [The Timeline](#the-timeline)
-14. [Years And Order](#years-and-order)
-15. [Deleting And Restoring](#deleting-and-restoring)
-16. [Memory](#memory)
-17. [Starting Again](#starting-again)
-18. [Licence](#licence)
+6. [Addresses And Going Back](#addresses-and-going-back)
+7. [Keeping Groups](#keeping-groups)
+8. [Picks](#picks)
+9. [Culls](#culls)
+10. [Archiving](#archiving)
+11. [Albums Of A Photo](#albums-of-a-photo)
+12. [Summarising Screenshots](#summarising-screenshots)
+13. [Finishing A Group](#finishing-a-group)
+14. [The Timeline](#the-timeline)
+15. [Years And Order](#years-and-order)
+16. [Deleting And Restoring](#deleting-and-restoring)
+17. [Memory](#memory)
+18. [Starting Again](#starting-again)
+19. [Licence](#licence)
 
 ## What It Does
 
@@ -42,6 +43,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Summarises screenshots into a markdown list of picks and quotes for your notes, read by a model at Mistral, and deletes them. This is optional and needs a Mistral API key.
 - Remembers which groups you have looked at, so you can stop and carry on later.
 - Keeps your groups in the browser, so reloading or closing the page loses none.
+- Gives every view its own address, so the browser's back button, reload and bookmarks work.
 
 ## Setup
 
@@ -124,6 +126,16 @@ You can also zoom with the wheel or a pinch, and drag to move.
 In the album grid, one more section comes first: Metadata counts all the photos, those the filters show, and the groups, and lists the shortcuts. Plan there also opens photos, or compares them.
 
 There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
+
+## Addresses And Going Back
+
+Each album, photo and group has its own address, which you can reload or bookmark. The browser's back button goes back one view at a time, through every photo you stepped through. Chrome remembers the last 50 steps in a tab.
+
+- Going back from a group only leaves it. "Next group" and "Back to the grid" finish it.
+- An address of a deleted photo or a finished group opens the album's grid, and says why.
+- The filters you chose are part of the address too, and so is "Group by month" once you change it.
+- Photos you compare without a group come back after a reload, but not from a bookmark.
+- Weekly picks do not come back. Their address opens the grid, and nothing is sent to Mistral again.
 
 ## Keeping Groups
 

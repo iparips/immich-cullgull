@@ -272,7 +272,7 @@ describe('AlbumGrid', () => {
 
       fireEvent.click(screen.getByText('Compare group 1 (Enter)'))
 
-      expect(getUpdatedState(session).currentIndex).toBe(0)
+      expect(session.update).not.toHaveBeenCalled()
       expect(onCompare.mock.calls).toEqual([['a']])
     })
 

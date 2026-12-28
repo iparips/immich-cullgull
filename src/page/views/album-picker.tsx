@@ -1,24 +1,22 @@
 import type { PageApi } from '../../page-api'
-import type { AlbumSummary } from '../../wire/models/album-summary'
-import { TIMELINE_ID } from '../../wire/models/timeline'
 import { type AlbumOrder, AlbumSorter } from '../hooks/albums/album-sorter'
+import { type ChosenAlbum, TIMELINE } from '../hooks/albums/chosen-album'
 import { useAlbumList } from '../hooks/albums/use-album-list'
-
-export type ChosenAlbum = Pick<AlbumSummary, 'id' | 'name'>
 
 interface AlbumPickerProps {
   api: PageApi
+  /** Why the list shows instead of an album. */
+  notice: string | null
   onChoose: (album: ChosenAlbum) => void
 }
 
-const TIMELINE: ChosenAlbum = { id: TIMELINE_ID, name: 'All photos in the timeline' }
-
-export function AlbumPicker({ api, onChoose }: AlbumPickerProps) {
+export function AlbumPicker({ api, notice, onChoose }: AlbumPickerProps) {
   const list = useAlbumList(api)
   const { listed, failure } = list
   return (
     <main className="picker">
       <h1>Immich Keepers</h1>
+      {notice && <p role="alert">{notice}</p>}
       <button onClick={() => onChoose(TIMELINE)}>{TIMELINE.name}</button>
       <div className="picker-controls">
         <input

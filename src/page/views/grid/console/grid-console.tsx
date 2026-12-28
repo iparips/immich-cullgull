@@ -17,12 +17,14 @@ interface GridConsoleProps {
   onArrange: (arrangement: GridArrangement) => void
   /** Whether one press may delete every unpicked photo listed, looked at or not. */
   canDeleteUnpicked: boolean
+  /** Why the grid shows instead of another view. */
+  notice: string | null
   grid: AlbumGridState
 }
 
 /** Every control of the album grid, beside the photos. */
 export function GridConsole(props: GridConsoleProps) {
-  const { session, arrangement, onArrange, grid } = props
+  const { session, arrangement, onArrange, notice, grid } = props
   return (
     <aside className="console">
       <ControlSection kind="Metadata">
@@ -40,6 +42,7 @@ export function GridConsole(props: GridConsoleProps) {
       </CommitSection>
       <div className="console-foot">
         <UndoSection session={session} />
+        {notice && <p role="alert">{notice}</p>}
         {session.message && <p role="alert">{session.message}</p>}
       </div>
     </aside>
