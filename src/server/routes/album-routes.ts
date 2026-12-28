@@ -59,6 +59,8 @@ export class AlbumRoutes {
       trashIds: RequestIds.checkAll(body.trashIds),
       archiveIds: RequestIds.checkAll(body.archiveIds),
       keeperIds: RequestIds.checkAll(body.keeperIds),
+      // Left out by a page from before it was added, which then trashes only the culled.
+      trashesUnpicked: body.trashesUnpicked === true,
     })
     return Response.json(outcome)
   }

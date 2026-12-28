@@ -110,11 +110,12 @@ describe('PageApi', () => {
         trashIds: ['a'],
         archiveIds: ['b'],
         keeperIds: ['k'],
+        trashesUnpicked: true,
       })
 
       expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/apply-marks', {
         method: 'POST',
-        body: '{"trashIds":["a"],"archiveIds":["b"],"keeperIds":["k"]}',
+        body: '{"trashIds":["a"],"archiveIds":["b"],"keeperIds":["k"],"trashesUnpicked":true}',
       })
       expect(answer).toEqual(outcome)
     })

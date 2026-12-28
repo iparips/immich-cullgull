@@ -34,7 +34,7 @@ export class SessionPhotoMover {
   async trashCulled(photoIds: readonly string[]): Promise<void> {
     const { culledIds } = this.sessionRepository.get().state.album
     const trashIds = photoIds.filter((id) => culledIds.has(id))
-    const request = { trashIds, archiveIds: [], keeperIds: [] }
+    const request = { trashIds, archiveIds: [], keeperIds: [], trashesUnpicked: false }
     const outcome = await this.moveSender.applyMarks(request)
     if (outcome) await this.showOutcome(outcome)
   }
@@ -45,10 +45,10 @@ export class SessionPhotoMover {
     return outcome?.keptIds.length === 0
   }
 
-  /** Null when nothing may be trashed, or as from MoveSender.applyMarks. */
-  private async sendTrashOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
+  /** Null as from MoveSender.applyMarks. With no pick, all go. */
+  private sendTrashOf(photoIds: readonly string[]): Promise<MoveOutcome | null> {
     const rest = GroupRest.build(photoIds, this.sessionRepository.get().state.album)
-    return rest.canBeTrashed() ? this.moveSender.applyMarks(rest.buildTrashRequest()) : null
+    return this.moveSender.applyMarks(rest.buildTrashRequest())
   }
 
   private async showOutcome(outcome: MoveOutcome): Promise<void> {

@@ -7,15 +7,26 @@ import { MoveAction } from './move-action'
 const describe = (verb: string, count: number, noun: string) =>
   [verb, 'the', ...(count > 0 ? [count] : []), noun].join(' ')
 
+interface UnpickedOptions {
+  /** Such as ' of 2024' or ' (Shift+D)'. */
+  labelEnd?: string
+  /** Whether it waits for a pick, so that one press cannot take every photo. */
+  needsPick?: boolean
+}
+
 export class MoveActionFactory {
   constructor(private readonly session: CullSession) {}
 
-  /** The end of the label is such as ' of 2024' or ' (Shift+D)'. */
-  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd = ''): MoveAction {
+  buildTrashUnpicked(
+    photoIds: readonly string[],
+    trashFn: () => void,
+    { labelEnd = '', needsPick = false }: UnpickedOptions = {},
+  ): MoveAction {
     const rest = GroupRest.build(photoIds, this.session.state.album)
     const count = rest.photoIds.length
     const label = `${describe('Delete', count, 'unpicked')}${labelEnd}`
-    const ownReason = rest.keeperIds.length === 0 ? 'Pick a photo to keep first' : null
+    const isMissingPick = needsPick && rest.keeperIds.length === 0
+    const ownReason = isMissingPick ? 'Pick a photo to keep first' : null
     return this.buildTrash({ label, count }, trashFn, ownReason)
   }
 

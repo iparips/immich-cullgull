@@ -123,14 +123,20 @@ describe('ApiRoutes', () => {
       expect(response?.status).toBe(204)
     })
 
-    it('passes on the photos from apply-marks, and returns the outcome', async () => {
+    it.each([
+      ['as sent', { trashesUnpicked: true }, true],
+      ['as only the culled when an older page leaves it out', {}, false],
+    ])('passes on apply-marks, with trashesUnpicked %s', async (_, sent, trashesUnpicked) => {
       const outcome = { trashedIds: [PHOTO], archivedIds: [], keptIds: [], failure: null }
       vi.mocked(photoMover.applyMarks).mockResolvedValue(outcome)
       const request = { trashIds: [PHOTO], archiveIds: [ALBUM], keeperIds: [OTHER] }
 
-      const response = await send('POST', `/api/albums/${ALBUM}/apply-marks`, request)
+      const response = await send('POST', `/api/albums/${ALBUM}/apply-marks`, {
+        ...request,
+        ...sent,
+      })
 
-      expect(photoMover.applyMarks).toHaveBeenCalledWith(ALBUM, request)
+      expect(photoMover.applyMarks).toHaveBeenCalledWith(ALBUM, { ...request, trashesUnpicked })
       expect(await response?.json()).toEqual(outcome)
     })
   })

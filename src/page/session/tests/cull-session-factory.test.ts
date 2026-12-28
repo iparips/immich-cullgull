@@ -71,6 +71,7 @@ describe('CullSessionFactory', () => {
         trashIds: ['a'],
         archiveIds: [],
         keeperIds: [],
+        trashesUnpicked: false,
       })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['b'])
       expect(session.message).toBe("1 photo moved to Immich's trash.")

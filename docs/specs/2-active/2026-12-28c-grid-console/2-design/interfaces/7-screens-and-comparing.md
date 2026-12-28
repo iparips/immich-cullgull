@@ -90,8 +90,8 @@ export class MoveAction { // new
 // move-actions/move-action-factory.ts
 export class MoveActionFactory { // new
   constructor(session: CullSession) {}
-  /** labelEnd is such as ' of 2024' or ' (Shift+D)'. */
-  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, labelEnd?: string): MoveAction {}
+  /** labelEnd is such as ' of 2024' or ' (Shift+D)'. The grid alone gives needsPick. */
+  buildTrashUnpicked(photoIds: readonly string[], trashFn: () => void, options?: { labelEnd?: string; needsPick?: boolean }): MoveAction {}
   buildTrashCulled(photoIds: readonly string[]): MoveAction {}
   buildArchivePhoto(photoId: string | null, archiveFn: (photoId: string) => void): MoveAction {}
   buildArchiveSelected(photoIds: readonly string[]): MoveAction {}

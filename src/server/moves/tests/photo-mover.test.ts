@@ -25,7 +25,12 @@ describe('PhotoMover', () => {
 
   describe('applyMarks', () => {
     describe('when keepers are given', () => {
-      const request = { trashIds: ['a', 'b'], archiveIds: [], keeperIds: ['keeper'] }
+      const request = {
+        trashIds: ['a', 'b'],
+        archiveIds: [],
+        keeperIds: ['keeper'],
+        trashesUnpicked: true,
+      }
       const onlyAMoved = { trashedIds: ['a'], archivedIds: [], keptIds: ['b'], failure: null }
 
       beforeEach(() => {
@@ -83,7 +88,17 @@ describe('PhotoMover', () => {
       })
     })
 
-    describe('when no keeper is given', () => {
+    it('trashes the unmarked with no keeper too, but keeps a photo picked since', async () => {
+      immich.readMarks.mockResolvedValue({ ...noMarks, pickedIds: ['b'] })
+      const request = { trashIds: ['a', 'b'], archiveIds: [], keeperIds: [], trashesUnpicked: true }
+
+      const { keptIds } = await photoMover.applyMarks('album-1', request)
+
+      expect(immich.trash.mock.calls).toEqual([[['a']]])
+      expect(keptIds).toEqual(['b'])
+    })
+
+    describe('when only the culled are to be trashed', () => {
       it('trashes a photo still culled, and keeps one with no mark', async () => {
         immich.readMarks.mockResolvedValue({ ...noMarks, culledIds: ['a'] })
 
@@ -91,6 +106,7 @@ describe('PhotoMover', () => {
           trashIds: ['a', 'b'],
           archiveIds: [],
           keeperIds: [],
+          trashesUnpicked: false,
         })
 
         expect(immich.readMarks).toHaveBeenCalledWith('album-1')
@@ -106,7 +122,7 @@ describe('PhotoMover', () => {
     })
 
     describe('when photos are to be archived too', () => {
-      const request = { trashIds: ['a'], archiveIds: ['b'], keeperIds: [] }
+      const request = { trashIds: ['a'], archiveIds: ['b'], keeperIds: [], trashesUnpicked: false }
 
       beforeEach(() => {
         immich.readMarks.mockResolvedValue({ ...noMarks, culledIds: ['a'], toArchiveIds: ['b'] })

@@ -25,7 +25,7 @@ updated: 2026-12-28
 - Changing a favourite is undone by pressing the button again, not by the undo button. If undo should cover it, the page must remember each change.
 - The undo button covers culls, deletes and archives, per D10 and D11. If it should also step back through picks and favourites, the page must remember each change.
 - While the shortcuts pane is open, the other keys do nothing. If they should work, Escape has two meanings at once.
-- "Delete the unpicked" needs a pick, as "Delete the rest" does now. If it should work without one, a single press could delete a whole group.
+- Side by side, "Delete the unpicked" needs no pick, as the user asked, since some groups have no keeper. In the grid it still needs one. If it should not, a single press could delete an album nobody has looked at.
 - Side by side, neither delete button touches photos marked to archive. Only photos marked by an earlier version have that mark, per D9.
 - Shift+X deletes the culled in the grid and side by side, as the user asked, and does nothing for one open photo, which has no such button. If X and Shift+X prove too close, another key is needed.
 - A group stays open when some of its photos could not be deleted, as now, so that the user sees them. If it should close, the message about them shows in the grid instead.

@@ -60,6 +60,7 @@ describe('SessionPhotoMover', () => {
           trashIds: ['a', 'c'],
           archiveIds: [],
           keeperIds: ['b'],
+          trashesUnpicked: true,
         })
         expect(fake.markLookedAt).toHaveBeenCalledWith(['a', 'b', 'c'])
         expect(getAlbumIds()).toEqual(['b', 'x', 'y'])
@@ -142,6 +143,7 @@ describe('SessionPhotoMover', () => {
           trashIds: ['a', 'x'],
           archiveIds: [],
           keeperIds: ['b'],
+          trashesUnpicked: true,
         })
       })
 
@@ -173,12 +175,20 @@ describe('SessionPhotoMover', () => {
       })
     })
 
-    it('sends nothing for a group with no pick', async () => {
+    it('sends every photo of a group with no pick, then selects the next group', async () => {
       await openGroups({ culledIds: ['a'] })
+      fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a', 'b', 'c'] })
 
       await session.trashGroupUnpicked()
 
-      expect(fake.applyMarks).not.toHaveBeenCalled()
+      expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
+        trashIds: ['a', 'b', 'c'],
+        archiveIds: [],
+        keeperIds: [],
+        trashesUnpicked: true,
+      })
+      expect(getAlbumIds()).toEqual(['x', 'y'])
+      expect(session.state.getCurrentGroup()?.photoIds).toEqual(['x', 'y'])
     })
 
     it('sends nothing when no group is selected', async () => {
@@ -190,8 +200,8 @@ describe('SessionPhotoMover', () => {
     })
   })
 
-  it('sends nothing from trashUnpicked, and answers false, when nothing is picked', async () => {
-    await openAlbum({ culledIds: ['a'] })
+  it('sends nothing from trashUnpicked, and answers false, when every photo is picked', async () => {
+    await openAlbum({ pickedIds: ['a', 'b'] })
 
     expect(await session.trashUnpicked(['a', 'b'])).toBe(false)
     expect(fake.applyMarks).not.toHaveBeenCalled()
@@ -209,6 +219,7 @@ describe('SessionPhotoMover', () => {
         trashIds: ['a'],
         archiveIds: [],
         keeperIds: ['b'],
+        trashesUnpicked: true,
       })
       expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])
       expect(fake.markLookedAt).not.toHaveBeenCalled()
@@ -255,6 +266,7 @@ describe('SessionPhotoMover', () => {
         trashIds: ['b'],
         archiveIds: [],
         keeperIds: [],
+        trashesUnpicked: false,
       })
     })
 

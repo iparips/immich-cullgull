@@ -89,7 +89,7 @@ The whole section becomes:
 
 > Side by side, each button does one thing and says how many photos it takes.
 >
-> - "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. It needs a pick, and closes the group.
+> - "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. With no pick, it deletes the whole group. Either way it closes the group.
 > - "Delete the culled" deletes only those. The group stays open while photos are left in it.
 >
 > Closing a group takes you back to its place in the album grid. "Next group" opens the next one instead.

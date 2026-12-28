@@ -22,7 +22,7 @@ describe('MoveActionFactory', () => {
   })
 
   it('ends the label of the unpicked as asked', () => {
-    const { button } = factory.buildTrashUnpicked(ids, vi.fn(), ' of 2024')
+    const { button } = factory.buildTrashUnpicked(ids, vi.fn(), { labelEnd: ' of 2024' })
 
     expect(button.label).toBe('Delete the 1 unpicked of 2024')
   })
@@ -34,10 +34,11 @@ describe('MoveActionFactory', () => {
     expect(actions.buildTrashUnpicked(ids, vi.fn()).button.count).toBe(2)
   })
 
-  it('blocks deleting the unpicked with no pick, saying so', () => {
-    const { blocker } = unmarked.buildTrashUnpicked(ids, vi.fn())
-
-    expect(blocker).toBe('Pick a photo to keep first')
+  it.each([
+    ['blocks', { needsPick: true }, 'Pick a photo to keep first'],
+    ['allows', {}, null],
+  ])('%s deleting the unpicked with no pick when given %j', (_, options, expected) => {
+    expect(unmarked.buildTrashUnpicked(ids, vi.fn(), options).blocker).toBe(expected)
   })
 })
 

@@ -66,7 +66,7 @@ the group given is empty
 Test file: src/culling/tests/group-rest.test.ts. It takes the place of the cases on hasMarks and buildMarksRequest.
 
 ```text
-trashIds: neither picked nor marked. archiveIds: none. keeperIds: the picks
+trashIds: neither picked nor marked. archiveIds: none. keeperIds: the picks. trashesUnpicked: true
 ```
 
 ```text

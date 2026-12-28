@@ -63,5 +63,5 @@ function buildMoveActions(props: GridConsoleProps): MoveAction[] {
   if (!canDeleteUnpicked) return actions
   const labelEnd = year === null ? '' : ` of ${year}`
   const trashFn = () => void session.trashUnpicked(yearIds)
-  return [...actions, factory.buildTrashUnpicked(yearIds, trashFn, labelEnd)]
+  return [...actions, factory.buildTrashUnpicked(yearIds, trashFn, { labelEnd, needsPick: true })]
 }

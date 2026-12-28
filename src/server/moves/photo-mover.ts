@@ -55,19 +55,18 @@ export class PhotoMover {
   /** The photos asked for on which the page and Immich still agree. */
   private async findMovable(
     albumId: string,
-    { trashIds, archiveIds, keeperIds }: MarksRequest,
+    { trashIds, archiveIds, keeperIds, trashesUnpicked }: MarksRequest,
   ): Promise<Pick<MarksRequest, 'trashIds' | 'archiveIds'>> {
-    const hasKeepers = keeperIds.length > 0
     const [{ pickedIds, culledIds, toArchiveIds }, archivedIds] = await Promise.all([
       this.markRepository.readMarks(albumId),
-      hasKeepers ? this.archiveRepository.readArchivedIds(albumId) : [],
+      trashesUnpicked ? this.archiveRepository.readArchivedIds(albumId) : [],
     ])
-    if (hasKeepers) PhotoMover.refuseWhenNoneIsPicked(keeperIds, pickedIds)
+    if (keeperIds.length > 0) PhotoMover.refuseWhenNoneIsPicked(keeperIds, pickedIds)
     const culled = new Set(culledIds)
     const toArchive = new Set(toArchiveIds)
     const spared = new Set([...pickedIds, ...toArchiveIds, ...archivedIds])
     return {
-      trashIds: trashIds.filter((id) => (hasKeepers ? !spared.has(id) : culled.has(id))),
+      trashIds: trashIds.filter((id) => (trashesUnpicked ? !spared.has(id) : culled.has(id))),
       archiveIds: archiveIds.filter((id) => toArchive.has(id)),
     }
   }
