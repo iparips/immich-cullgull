@@ -37,7 +37,7 @@ describe('AlbumView, with the weekly picks', () => {
   beforeEach(() => {
     fake = aPageApi()
     fake.readAlbum.mockResolvedValue(contents)
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
     fake.readWeeklyPicks.mockResolvedValue(
       someWeeklyPicks({ picks: [aPick({ photoIds: ['b'] })], nothingFoundIds: ['c'] }),

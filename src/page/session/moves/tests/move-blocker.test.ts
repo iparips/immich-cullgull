@@ -9,7 +9,7 @@ describe('MoveBlocker', () => {
       isMoving: true,
       isTrashOn: false,
       hasUnsavedMarks: true,
-      otherAlbumNames: null,
+      otherAlbums: null,
     }
 
     describe('when photos are to be deleted', () => {
@@ -18,8 +18,8 @@ describe('MoveBlocker', () => {
       it.each<[string, Partial<CullSession>]>([
         ['Moving photos', blockedEveryWay],
         ["Immich's trash is off", { ...blockedEveryWay, isMoving: false }],
-        ['Saving marks', { hasUnsavedMarks: true, otherAlbumNames: null }],
-        ['Checking other albums', { otherAlbumNames: null }],
+        ['Saving marks', { hasUnsavedMarks: true, otherAlbums: null }],
+        ['Checking other albums', { otherAlbums: null }],
       ])('gives "%s" before the reasons after it', (reason, fields) => {
         expect(MoveBlocker.findReason(aCullSession(fields), planned)).toBe(reason)
       })
@@ -31,7 +31,7 @@ describe('MoveBlocker', () => {
 
     describe('when photos are only to be archived', () => {
       const planned = { trashCount: 0, archiveCount: 1, ownReason: null }
-      const noDelete = { isTrashOn: false, otherAlbumNames: null }
+      const noDelete = { isTrashOn: false, otherAlbums: null }
 
       it('returns null with the trash off and other albums still unread', () => {
         expect(MoveBlocker.findReason(aCullSession(noDelete), planned)).toBeNull()

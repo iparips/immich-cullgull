@@ -44,7 +44,7 @@ function mockAlbums(albumReader: AlbumReader) {
     listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
     listAddable: vi.spyOn(albumReader, 'listAddable').mockResolvedValue([]),
     readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
-    readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
+    readOtherAlbums: vi.spyOn(albumReader, 'readOtherAlbums').mockResolvedValue({}),
   }
 }
 

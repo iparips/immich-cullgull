@@ -42,7 +42,7 @@ describe('SessionPhotoMover', () => {
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.setMark.mockResolvedValue()
     fake.markLookedAt.mockResolvedValue()
     fake.applyMarks.mockResolvedValue(nothingMoved)

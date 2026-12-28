@@ -18,7 +18,7 @@ describe('PhotoTile', () => {
     vi.spyOn(loader, 'getStatus').mockReturnValue(status)
     vi.spyOn(loader, 'getDecoded').mockReturnValue(decoded)
     const marks = { isPicked: false, isCulled: false, isToArchive: false, isFocused: false }
-    const props = { ...marks, photo: aPhoto({ id: 'a' }), loader, otherNames: [] }
+    const props = { ...marks, photo: aPhoto({ id: 'a' }), loader, otherAlbums: [] }
     return render(<PhotoTile {...props} hasMarkButtons {...fields} />).container
   }
 

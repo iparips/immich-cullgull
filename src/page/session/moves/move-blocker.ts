@@ -20,7 +20,7 @@ export class MoveBlocker {
       [trashCount + archiveCount === 0, 'Nothing to delete or archive'],
       [isDelete && !session.isTrashOn, "Immich's trash is off"],
       [session.hasUnsavedMarks, 'Saving marks'],
-      [isDelete && session.otherAlbumNames === null, 'Checking other albums'],
+      [isDelete && session.otherAlbums === null, 'Checking other albums'],
     ]
     return reasons.find(([isBlocking]) => isBlocking)?.[1] ?? null
   }

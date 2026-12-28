@@ -8,7 +8,7 @@ export function aPageApi() {
     api,
     listAlbums: vi.spyOn(api, 'listAlbums'),
     readAlbum: vi.spyOn(api, 'readAlbum'),
-    readOtherAlbumNames: vi.spyOn(api, 'readOtherAlbumNames'),
+    readOtherAlbums: vi.spyOn(api, 'readOtherAlbums'),
     setMark: vi.spyOn(api, 'setMark'),
     setFavourite: vi.spyOn(api, 'setFavourite'),
     markLookedAt: vi.spyOn(api, 'markLookedAt'),

@@ -3,11 +3,12 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import type { AlbumAddOutcome } from '../../../../wire/models/album-adds/album-add-outcome'
 import type { MoveOutcome } from '../../../../wire/models/move-outcome'
-import type { OtherAlbumNames } from '../../../../wire/models/other-album-names'
+import type { OtherAlbumsByPhoto } from '../../../../wire/models/other-albums'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
 
 const BEACH = { id: 'album-2', name: 'Beach' }
+const PRINTS = { id: 'album-3', name: 'Prints' }
 
 const anOutcome = (inAlbumIds: string[]): AlbumAddOutcome => ({
   albumId: BEACH.id,
@@ -27,14 +28,14 @@ describe('SessionAlbumAdder', () => {
       session = changed
     })
 
-  /** Opens the album with its names still being read. Returns the function that ends the reading. */
-  const openWhileReadingNames = async () => {
-    const reading = Promise.withResolvers<OtherAlbumNames>()
-    fake.readOtherAlbumNames.mockReturnValue(reading.promise)
+  /** Opens the album with its other albums still being read. Returns the function that ends the reading. */
+  const openWhileReadingAlbums = async () => {
+    const reading = Promise.withResolvers<OtherAlbumsByPhoto>()
+    fake.readOtherAlbums.mockReturnValue(reading.promise)
     const opening = openAlbum()
-    await expect.poll(() => fake.readOtherAlbumNames.mock.calls.length).toBe(1)
-    return async (names: OtherAlbumNames) => {
-      reading.resolve(names)
+    await expect.poll(() => fake.readOtherAlbums.mock.calls.length).toBe(1)
+    return async (otherAlbums: OtherAlbumsByPhoto) => {
+      reading.resolve(otherAlbums)
       await opening
     }
   }
@@ -51,7 +52,7 @@ describe('SessionAlbumAdder', () => {
       hasMistralKey: true,
       fullSizePixelBudget: 9,
     })
-    fake.readOtherAlbumNames.mockResolvedValue({ a: ['Prints'] })
+    fake.readOtherAlbums.mockResolvedValue({ a: [PRINTS] })
   })
 
   describe('addToAlbum', () => {
@@ -63,14 +64,14 @@ describe('SessionAlbumAdder', () => {
       await session.addToAlbum(['a', 'b'], BEACH)
 
       expect(fake.addToAlbum.mock.calls).toEqual([['album-2', ['a', 'b']]])
-      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'] })
+      expect(session.otherAlbums).toEqual({ a: [PRINTS, BEACH] })
       expect(session.state).toBe(state)
     })
 
     it('reports the count in place of an older message', async () => {
       await openAlbum()
       fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
-      await session.addToAlbum(['a'], { id: 'album-3', name: 'Recipes' })
+      await session.addToAlbum(['a'], { id: 'album-4', name: 'Recipes' })
 
       await session.addToAlbum(['a'], BEACH)
 
@@ -78,27 +79,27 @@ describe('SessionAlbumAdder', () => {
     })
 
     it('shows the name with the others once they arrive, when they are still being read', async () => {
-      const finishReading = await openWhileReadingNames()
+      const finishReading = await openWhileReadingAlbums()
       fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
 
       await session.addToAlbum(['a'], BEACH)
-      expect(session.otherAlbumNames).toBeNull()
+      expect(session.otherAlbums).toBeNull()
 
-      await finishReading({ a: ['Prints'] })
-      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'] })
+      await finishReading({ a: [PRINTS] })
+      expect(session.otherAlbums).toEqual({ a: [PRINTS, BEACH] })
     })
 
-    it('leaves the names null when they could not be read', async () => {
-      fake.readOtherAlbumNames.mockRejectedValue(new Error('Immich said no'))
+    it('leaves the other albums null when they could not be read', async () => {
+      fake.readOtherAlbums.mockRejectedValue(new Error('Immich said no'))
       await openAlbum()
       fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
 
       await session.addToAlbum(['a'], BEACH)
 
-      expect(session.otherAlbumNames).toBeNull()
+      expect(session.otherAlbums).toBeNull()
     })
 
-    it('gives the reason and changes no name when the server refuses', async () => {
+    it('gives the reason and changes no card when the server refuses', async () => {
       await openAlbum()
       fake.addToAlbum.mockRejectedValue(new Error('The API key lacks albumAsset.create.'))
 
@@ -107,7 +108,7 @@ describe('SessionAlbumAdder', () => {
       expect(session.message).toBe(
         'The photos were not added to "Beach". The API key lacks albumAsset.create.',
       )
-      expect(session.otherAlbumNames).toEqual({ a: ['Prints'] })
+      expect(session.otherAlbums).toEqual({ a: [PRINTS] })
     })
 
     it("adds while photos are being moved, and keeps the move's message", async () => {
@@ -190,11 +191,11 @@ describe('SessionAlbumAdder', () => {
       await session.addToNewAlbum(['a', 'b'], 'Beach')
 
       expect(fake.addToNewAlbum.mock.calls).toEqual([['Beach', ['a', 'b']]])
-      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'], b: ['Beach'] })
+      expect(session.otherAlbums).toEqual({ a: [PRINTS, BEACH], b: [BEACH] })
       expect(session.message).toBe('2 photos added to "Beach".')
     })
 
-    it('gives the reason and changes no name when the server refuses', async () => {
+    it('gives the reason and changes no card when the server refuses', async () => {
       await openAlbum()
       fake.addToNewAlbum.mockRejectedValue(new Error('The API key lacks album.create.'))
 
@@ -203,7 +204,7 @@ describe('SessionAlbumAdder', () => {
       expect(session.message).toBe(
         'The album "Beach" was not made. The API key lacks album.create.',
       )
-      expect(session.otherAlbumNames).toEqual({ a: ['Prints'] })
+      expect(session.otherAlbums).toEqual({ a: [PRINTS] })
     })
   })
 })

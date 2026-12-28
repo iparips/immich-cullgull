@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import type { AlbumContents } from '../../../wire/models/album-contents'
+import type { OtherAlbumsByPhoto } from '../../../wire/models/other-albums'
 import type { CullSession } from '../../session/cull-session'
 import { useCullSession } from '../use-cull-session'
 
@@ -25,6 +26,8 @@ const contents: AlbumContents = {
   fullSizePixelBudget: 9,
 }
 
+const PHOTO_FRAME = { id: 'album-2', name: 'Photo Frame' }
+
 /** Runs the action, then lets every promise it set off finish. */
 const settle = (actFn: () => void = () => {}) =>
   act(() => {
@@ -46,25 +49,25 @@ describe('useCullSession', () => {
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({ a: ['Photo Frame'] })
+    fake.readOtherAlbums.mockResolvedValue({ a: [PHOTO_FRAME] })
     fake.setMark.mockResolvedValue()
     fake.markLookedAt.mockResolvedValue()
   })
 
   describe('opening an album', () => {
-    it('is null until its photos arrive, then has names once they arrive', async () => {
-      const names = Promise.withResolvers<Record<string, string[]>>()
-      fake.readOtherAlbumNames.mockReturnValue(names.promise)
+    it('is null until its photos arrive, then has the other albums once they arrive', async () => {
+      const reading = Promise.withResolvers<OtherAlbumsByPhoto>()
+      fake.readOtherAlbums.mockReturnValue(reading.promise)
       fake.readAlbum.mockResolvedValue(contents)
       rendered = renderHook(() => useCullSession(fake.api, 'album-1')).result
       expect(rendered.current).toBeNull()
 
       await settle()
-      expect(getSession()).toMatchObject({ otherAlbumNames: null, fullSizePixelBudget: 9 })
+      expect(getSession()).toMatchObject({ otherAlbums: null, fullSizePixelBudget: 9 })
       expect(getAlbumIds()).toEqual(['a', 'b', 'c', 'x', 'y'])
 
-      await settle(() => names.resolve({ a: ['Photo Frame'] }))
-      expect(getSession().otherAlbumNames).toEqual({ a: ['Photo Frame'] })
+      await settle(() => reading.resolve({ a: [PHOTO_FRAME] }))
+      expect(getSession().otherAlbums).toEqual({ a: [PHOTO_FRAME] })
     })
 
     it.each([true, false])('says whether there is a Mistral key: %s', async (hasMistralKey) => {
@@ -73,12 +76,12 @@ describe('useCullSession', () => {
       expect(getSession().hasMistralKey).toBe(hasMistralKey)
     })
 
-    it('keeps the names null and says so when they cannot be read', async () => {
-      fake.readOtherAlbumNames.mockRejectedValue(new Error('Immich said no'))
+    it('keeps the other albums null and says so when they cannot be read', async () => {
+      fake.readOtherAlbums.mockRejectedValue(new Error('Immich said no'))
 
       await openAlbum()
 
-      expect(getSession().otherAlbumNames).toBeNull()
+      expect(getSession().otherAlbums).toBeNull()
       expect(getSession().message).toBe(
         'Other albums could not be read, so nothing can be deleted. Reload the page. Immich said no',
       )

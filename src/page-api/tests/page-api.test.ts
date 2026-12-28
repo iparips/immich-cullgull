@@ -37,13 +37,13 @@ describe('PageApi', () => {
       expect(answer).toEqual({ photos: [] })
     })
 
-    it('returns the names by photo from readOtherAlbumNames', async () => {
-      fetchFn.mockResolvedValue(Response.json({ a: ['Photo Frame'] }))
+    it('returns the albums by photo from readOtherAlbums', async () => {
+      fetchFn.mockResolvedValue(Response.json({ a: [{ id: 'album-2', name: 'Photo Frame' }] }))
 
-      const answer = await api.readOtherAlbumNames('album-1')
+      const answer = await api.readOtherAlbums('album-1')
 
       expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-1/other-albums', {})
-      expect(answer).toEqual({ a: ['Photo Frame'] })
+      expect(answer).toEqual({ a: [{ id: 'album-2', name: 'Photo Frame' }] })
     })
   })
 

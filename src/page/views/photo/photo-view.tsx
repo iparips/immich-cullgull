@@ -7,7 +7,7 @@ import { PhotoToolbar } from './photo-toolbar'
 export function PhotoView(props: PhotoViewPorts) {
   const { photo, session } = props
   const { areaRef, loader, actions, pane } = usePhotoView(props)
-  const { state, otherAlbumNames } = session
+  const { state, otherAlbums } = session
   return (
     <section className="compare alone">
       <PhotoToolbar {...{ session, photo, actions, pane }} />
@@ -16,7 +16,7 @@ export function PhotoView(props: PhotoViewPorts) {
         <PhotoTile
           photo={photo}
           loader={loader}
-          otherNames={otherAlbumNames && (otherAlbumNames[photo.id] ?? [])}
+          otherAlbums={otherAlbums && (otherAlbums[photo.id] ?? [])}
           isPicked={state.album.pickedIds.has(photo.id)}
           isCulled={state.album.culledIds.has(photo.id)}
           isToArchive={state.album.toArchiveIds.has(photo.id)}

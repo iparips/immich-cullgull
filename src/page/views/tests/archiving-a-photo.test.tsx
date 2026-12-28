@@ -31,7 +31,7 @@ describe('AlbumView, archiving the open photo', () => {
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.downloadFullSize.mockReturnValue(new Promise(() => {}))
     fake.archive.mockResolvedValue(archivedA)
     stubResizeObserver()

@@ -61,7 +61,7 @@ describe('closing a group', () => {
 
   beforeEach(() => {
     fake = aPageApi()
-    fake.readOtherAlbumNames.mockResolvedValue({})
+    fake.readOtherAlbums.mockResolvedValue({})
     fake.markLookedAt.mockResolvedValue()
     fake.setMark.mockResolvedValue()
     fake.downloadFullSize.mockReturnValue(new Promise(() => {}))

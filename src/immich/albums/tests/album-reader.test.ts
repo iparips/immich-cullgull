@@ -154,51 +154,67 @@ describe('AlbumReader', () => {
     })
   })
 
-  describe('readOtherAlbumNames', () => {
-    it('lists both names when a photo is in two other albums', async () => {
+  describe('readOtherAlbums', () => {
+    const X = { id: 'x', name: 'Name of x' }
+    const Y = { id: 'y', name: 'Name of y' }
+
+    it('lists the ID and name of both when a photo is in two other albums', async () => {
       sendJson.mockResolvedValue([anAlbum('open'), anAlbum('x'), anAlbum('y')])
       findPhotos.mockResolvedValue([aPhoto({ id: 'photo-1' })])
 
-      const names = await reader.readOtherAlbumNames('open')
+      const otherAlbums = await reader.readOtherAlbums('open')
 
       expect(findPhotos.mock.calls).toEqual([
         [{ albumIds: { all: ['open', 'x'] } }],
         [{ albumIds: { all: ['open', 'y'] } }],
       ])
-      expect(names).toEqual({ 'photo-1': ['Name of x', 'Name of y'] })
+      expect(otherAlbums).toEqual({ 'photo-1': [X, Y] })
+    })
+
+    it('lists both when two other albums have the same name', async () => {
+      const namesakes = ['x', 'y'].map((id) => ({ ...anAlbum(id), albumName: 'Beach' }))
+      sendJson.mockResolvedValue(namesakes)
+      findPhotos.mockResolvedValue([aPhoto({ id: 'photo-1' })])
+
+      expect(await reader.readOtherAlbums('open')).toEqual({
+        'photo-1': [
+          { id: 'x', name: 'Beach' },
+          { id: 'y', name: 'Beach' },
+        ],
+      })
     })
 
     it('leaves out a photo that is in no other album', async () => {
       sendJson.mockResolvedValue([anAlbum('open'), anAlbum('x')])
 
-      expect(await reader.readOtherAlbumNames('open')).toEqual({})
+      expect(await reader.readOtherAlbums('open')).toEqual({})
     })
 
     it("names every album of the timeline's photos", async () => {
       sendJson.mockResolvedValue([anAlbum('x')])
       findPhotos.mockResolvedValue([aPhoto({ id: 'photo-1' })])
 
-      const names = await reader.readOtherAlbumNames('timeline')
+      const otherAlbums = await reader.readOtherAlbums('timeline')
 
       expect(findPhotos.mock.calls).toEqual([
         [{ visibility: { eq: 'timeline' }, albumIds: { any: ['x'] } }],
       ])
-      expect(names).toEqual({ 'photo-1': ['Name of x'] })
+      expect(otherAlbums).toEqual({ 'photo-1': [X] })
     })
 
     it('does not search an empty album', async () => {
       sendJson.mockResolvedValue([anAlbum('open'), anAlbum('x', 0)])
 
-      await reader.readOtherAlbumNames('open')
+      await reader.readOtherAlbums('open')
 
       expect(findPhotos).not.toHaveBeenCalled()
     })
 
-    it('rejects when one search fails, so no name is silently missing', async () => {
+    it('rejects when one search fails, so no album is silently missing', async () => {
       sendJson.mockResolvedValue([anAlbum('open'), anAlbum('x'), anAlbum('y')])
       findPhotos.mockRejectedValueOnce(new Error('search failed'))
 
-      await expect(reader.readOtherAlbumNames('open')).rejects.toThrow('search failed')
+      await expect(reader.readOtherAlbums('open')).rejects.toThrow('search failed')
     })
   })
 })

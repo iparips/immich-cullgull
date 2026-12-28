@@ -159,7 +159,7 @@ describe('WeeklyPicksView', () => {
     })
 
     it('names the other albums of each', async () => {
-      await openRead(READ, { otherAlbumNames: { b: ['Photo Frame'] } })
+      await openRead(READ, { otherAlbums: { b: [{ id: 'album-2', name: 'Photo Frame' }] } })
 
       expect(getCaption('a')).toEqual(['Example Book'])
       expect(getCaption('b')).toEqual(['Quote by A. Speaker', 'Also in Photo Frame'])

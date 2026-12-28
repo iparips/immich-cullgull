@@ -11,7 +11,7 @@ export class AlbumRoutes {
     {
       method: 'GET',
       path: /^\/api\/albums\/([^/]+)\/other-albums$/,
-      answerFn: (_, id) => this.readOtherAlbumNames(id),
+      answerFn: (_, id) => this.readOtherAlbums(id),
     },
     {
       method: 'POST',
@@ -47,10 +47,8 @@ export class AlbumRoutes {
     return Response.json(contents satisfies AlbumContents)
   }
 
-  private async readOtherAlbumNames(id: string): Promise<Response> {
-    return Response.json(
-      await this.services.albumReader.readOtherAlbumNames(RequestIds.checkAlbum(id)),
-    )
+  private async readOtherAlbums(id: string): Promise<Response> {
+    return Response.json(await this.services.albumReader.readOtherAlbums(RequestIds.checkAlbum(id)))
   }
 
   private async applyMarks(request: Request, id: string): Promise<Response> {

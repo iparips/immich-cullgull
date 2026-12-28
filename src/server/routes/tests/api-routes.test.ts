@@ -104,13 +104,13 @@ describe('ApiRoutes', () => {
       expect(immich.readPhotos).toHaveBeenCalledWith('timeline')
     })
 
-    it('returns the other album names by photo', async () => {
-      immich.readOtherAlbumNames.mockResolvedValue({ [PHOTO]: ['Photo Frame'] })
+    it('returns the other albums by photo', async () => {
+      immich.readOtherAlbums.mockResolvedValue({ [PHOTO]: [{ id: ALBUM, name: 'Photo Frame' }] })
 
       const response = await send('GET', `/api/albums/${ALBUM}/other-albums`)
 
-      expect(immich.readOtherAlbumNames).toHaveBeenCalledWith(ALBUM)
-      expect(await response?.json()).toEqual({ [PHOTO]: ['Photo Frame'] })
+      expect(immich.readOtherAlbums).toHaveBeenCalledWith(ALBUM)
+      expect(await response?.json()).toEqual({ [PHOTO]: [{ id: ALBUM, name: 'Photo Frame' }] })
     })
   })
 
