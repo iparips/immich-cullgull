@@ -8,7 +8,7 @@ updated: 2026-12-28
 - In a card's list, each name takes one line, and a name too long for it ends in an ellipsis. If the user wants them wrapped, only the card's style changes.
 - A card's list runs from Z to A, but for the name beside "Also in:", which is the first in this order that fits there. If the order must hold throughout, only a first name that is short goes on that line.
 - When a card's list is cut off, its last line says how many albums are missing, such as "and 5 more". If the user wants it simply cut, that line goes.
-- A card with several rows of labels, such as Pick and a star, can have room for one line alone. It then says "In 8 other albums". If a name is wanted there, only that line changes.
+- A card with several rows of labels, such as Pick and a star, can have room for one line alone. It then says "In 8 other albums". So does a card with room for two lines when no name fits beside "Also in:" and the list does not fit, since those lines would name no album. If a name is wanted there, only that line changes.
 - "Also in" on a card still leaves out the open album, since every photo in the grid is in it.
 - In the menu, the open album comes first among the ticked ones, and the rest run from Z to A, as the albums to add to do. If not, only the sort changes.
 - The search bar narrows only the albums to add to. If it should narrow the ticked ones as well, the same filter covers both.
