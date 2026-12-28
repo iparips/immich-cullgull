@@ -5,7 +5,7 @@ type PhotoIds = readonly string[]
 export interface PhotoSelection {
   selectedIds: ReadonlySet<string>
   toggle(photoId: string): void
-  /** Adds every photo from the last one toggled to this one, whichever comes first. */
+  /** Adds every photo from the last one clicked to this one, whichever comes first. */
   selectTo(photoId: string): void
   clear(): void
 }
@@ -16,13 +16,14 @@ export function usePhotoSelection(photoIds: PhotoIds, startSelectedIds: PhotoIds
   const [lastId, setLastId] = useState<string | null>(null)
   const selectedIds = useMemo(() => keepListed(chosenIds, photoIds), [chosenIds, photoIds])
   const toggle = (photoId: string) => {
-    const others = [...selectedIds].filter((id) => id !== photoId)
-    setChosenIds(new Set(selectedIds.has(photoId) ? others : [...others, photoId]))
+    setChosenIds(toggleId(selectedIds, photoId))
     setLastId(photoId)
   }
   const selectTo = (photoId: string) => {
-    const range = getRange(photoIds, lastId ?? photoId, photoId)
-    setChosenIds(new Set([...selectedIds, ...range]))
+    const listedLastId = photoIds.find((id) => id === lastId)
+    const fromId = listedLastId ?? findNearestSelected(photoIds, selectedIds, photoId)
+    setChosenIds(new Set([...selectedIds, ...getRange(photoIds, fromId, photoId)]))
+    setLastId(photoId)
   }
   const clear = () => {
     setChosenIds(new Set())
@@ -31,12 +32,30 @@ export function usePhotoSelection(photoIds: PhotoIds, startSelectedIds: PhotoIds
   return { selectedIds, toggle, selectTo, clear }
 }
 
+function toggleId(selectedIds: ReadonlySet<string>, photoId: string): Set<string> {
+  const others = [...selectedIds].filter((id) => id !== photoId)
+  return new Set(selectedIds.has(photoId) ? others : [...others, photoId])
+}
+
 function keepListed(chosenIds: ReadonlySet<string>, photoIds: readonly string[]): Set<string> {
   return new Set(photoIds.filter((id) => chosenIds.has(id)))
 }
 
-/** From one photo to the other, whichever comes first. Only the second when the first has gone. */
+/** Where a range starts when the last click is unknown, as after viewing a photo. */
+function findNearestSelected(
+  photoIds: readonly string[],
+  selectedIds: ReadonlySet<string>,
+  photoId: string,
+): string {
+  const index = photoIds.indexOf(photoId)
+  const distances = photoIds.flatMap((id, place) =>
+    selectedIds.has(id) ? [{ id, distance: Math.abs(place - index) }] : [],
+  )
+  return distances.sort((one, other) => one.distance - other.distance)[0]?.id ?? photoId
+}
+
+/** From one photo to the other, whichever comes first. */
 function getRange(photoIds: readonly string[], fromId: string, toId: string): readonly string[] {
-  const ends = [fromId, toId].map((id) => photoIds.indexOf(id)).filter((index) => index >= 0)
+  const ends = [fromId, toId].map((id) => photoIds.indexOf(id))
   return photoIds.slice(Math.min(...ends), Math.max(...ends) + 1)
 }
