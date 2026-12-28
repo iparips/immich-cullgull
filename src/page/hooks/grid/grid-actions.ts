@@ -97,6 +97,9 @@ export class GridActions {
         p: () => void this.session.toggleMark(focusedId, 'picked'),
       }),
       ...CullShortcuts.build(this.session, photoIds, labels, () => this.selected.cull(photoIds)),
+      new Shortcut('Make a favourite, or undo it, for one or all selected', {
+        f: () => this.selected.toggleFavourites(photoIds),
+      }),
     ]
   }
 

@@ -119,14 +119,6 @@ describe('AlbumGrid', () => {
     })
   })
 
-  it('does nothing with F', () => {
-    render(buildGrid())
-
-    press('f')
-
-    expect(onView).not.toHaveBeenCalled()
-  })
-
   describe('viewing', () => {
     it('opens the focused photo from its button when none is selected', () => {
       render(buildGrid())

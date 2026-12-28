@@ -33,6 +33,14 @@ export class SelectionActions {
     this.toggle('picked', this.findPicked())
   }
 
+  /** Makes them all favourites, or none once they all are. */
+  toggleFavourites(photoIds: readonly string[]): void {
+    const { album } = this.session.state
+    const others = photoIds.filter((id) => !album.isFavourite(id))
+    const toChange = others.length > 0 ? others : photoIds
+    toChange.forEach((id) => void this.session.toggleFavourite(id))
+  }
+
   buildArchive(): MoveAction {
     return new MoveActionFactory(this.session).buildArchiveSelected([...this.selection.selectedIds])
   }

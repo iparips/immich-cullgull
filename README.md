@@ -84,7 +84,7 @@ Press ? in any view of an album to list its shortcuts.
 | P            | Pick or unpick                                                       | Pick or unpick                        | Pick or unpick                        |
 | X            | Cull the photo, or all when several are selected                     | Cull                                  | Cull                                  |
 | U            | Take the cull off, from one or all selected                          | Take the cull off                     | Take out of the group or view         |
-| F            | -                                                                    | Make a favourite, or undo it          | Make a favourite, or undo it          |
+| F            | Make a favourite, or undo it, for one or all selected                | Make a favourite, or undo it          | Make a favourite, or undo it          |
 | Shift+A      | Archive the selected                                                 | Archive                               | Archive                               |
 | Shift+S      | Summarise the selected with Mistral                                  | -                                     | -                                     |
 | Z            | Undo the last cull, delete or archive                                | Undo the last cull, delete or archive | Undo the last cull, delete or archive |
@@ -126,7 +126,7 @@ There are two ways to plan. Pick the keepers, then press "Delete the unpicked". 
 
 A pick is a tag named "pick" in Immich, so you can see and search for your picks there too. Immich also writes the tag to the photo's .xmp file.
 
-A favourite in Immich counts as picked until you unpick it, and picking never changes the favourite itself. The page remembers favourites you unpicked in state/unpicked-favourites.txt. Deleting that file picks them again. When viewing or comparing photos, F or the star makes one a favourite in Immich, or takes that off. A new favourite is picked too. One that stops being a favourite keeps its pick.
+A favourite in Immich counts as picked until you unpick it, and picking never changes the favourite itself. The page remembers favourites you unpicked in state/unpicked-favourites.txt. Deleting that file picks them again. F, or the star side by side, makes a photo a favourite in Immich, or takes that off. A new favourite is picked too. One that stops being a favourite keeps its pick.
 
 Because favourites are keepers, an album holding one can be deleted down to it without you picking anything else.
 
