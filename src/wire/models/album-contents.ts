@@ -4,7 +4,6 @@ export interface AlbumContents {
   photos: Photo[]
   pickedIds: string[]
   culledIds: string[]
-  toArchiveIds: string[]
   lookedAtIds: string[]
   isTrashOn: boolean
   /** Whether screenshots can be read. */

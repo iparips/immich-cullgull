@@ -9,8 +9,8 @@ import { UndoHistory, type UndoStep } from '../../../session/undo/undo-history'
 import { UndoButton } from '../undo-button'
 
 describe('UndoButton', () => {
-  const trashed = new PhotoMove(['x', 'y'], [], [], [])
-  const archived = new PhotoMove([], ['x'], [], [])
+  const trashed = new PhotoMove(['x', 'y'], [], [])
+  const archived = new PhotoMove([], ['x'], [])
   const removed = new AlbumRemoval({ id: 'album-2', name: 'Beach' }, ['a'], false)
   const culled = new CullStep([{ photoId: 'a', markBefore: 'none' }])
   const renderButton = (steps: UndoStep[], fields: Partial<CullSession> = {}) => {

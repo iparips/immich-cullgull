@@ -13,16 +13,11 @@ export class MoveUndoer {
 
   /**
    * Throws at the first failure, and undoing it all again is safe. A photo leaves the archive only
-   * once its mark is back, so that no mark goes missing unnoticed.
+   * once its cull is back, so that no cull goes missing unnoticed.
    */
-  async undo({ trashedIds, archivedIds, culledIds, toArchiveIds }: UndoRequest): Promise<void> {
+  async undo({ trashedIds, archivedIds, culledIds }: UndoRequest): Promise<void> {
     await this.photoTrasher.restore(trashedIds)
-    await this.restoreMarks(culledIds, 'culled')
-    await this.restoreMarks(toArchiveIds, 'to-archive')
+    await BatchMover.sendAll(culledIds, (batch) => this.markRepository.restoreCulls(batch))
     await this.photoArchiver.unarchive(archivedIds)
-  }
-
-  private restoreMarks(photoIds: readonly string[], mark: 'culled' | 'to-archive'): Promise<void> {
-    return BatchMover.sendAll(photoIds, (batch) => this.markRepository.restoreMark(batch, mark))
   }
 }

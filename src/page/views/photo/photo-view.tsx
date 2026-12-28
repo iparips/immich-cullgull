@@ -19,7 +19,6 @@ export function PhotoView(props: PhotoViewPorts) {
           otherAlbums={otherAlbums && (otherAlbums[photo.id] ?? [])}
           isPicked={state.album.pickedIds.has(photo.id)}
           isCulled={state.album.culledIds.has(photo.id)}
-          isToArchive={state.album.toArchiveIds.has(photo.id)}
           isFocused={false}
           hasMarkButtons={false}
         />

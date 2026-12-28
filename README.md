@@ -147,13 +147,12 @@ Earlier versions named this tag "cull". If you used one, rename the tag before y
 
 ## Archiving
 
-Archiving happens at once, and the undo button takes it back. It needs no mark, and is there in every view.
+Archiving happens at once, and the undo button takes it back. It is there in every view.
 
 - With one photo open, "Archive" takes it and shows the next one.
 - Side by side, "Archive" takes the photo with the focus, or the one whose button you press.
 - In the grid, "Archive the selected" takes every photo selected.
 - An archived photo keeps its pick, but loses a cull.
-- Earlier versions marked photos to archive later, as the tag "to-be-archived" in Immich. Such a photo reads "To archive", and "Delete the unpicked" leaves it alone. Archive it, or press P twice to take the mark off.
 - Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
 
@@ -192,7 +191,7 @@ A model lists what your screenshots are about, such as a book, a film, a worksho
 - Several screenshots of one thing give one pick.
 - A web address is listed only when the screenshot shows all of it. The model can still misread a name, a quote or an address, so check them.
 - Deleting moves every screenshot left on the screen to Immich's trash, and out of every album it is in. That includes those in which nothing was found. The undo button brings them back, one step at a time as for any delete.
-- Those you excluded, picked or marked to archive stay in the grid, still selected. An Immich favourite counts as picked.
+- Those you excluded or picked stay in the grid, still selected. An Immich favourite counts as picked.
 - If copying fails, nothing is deleted. With nothing to copy, the button only deletes.
 - The list is not kept. Leaving the screen or reloading the page loses it, with your edits.
 

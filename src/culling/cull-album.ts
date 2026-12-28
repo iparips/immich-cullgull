@@ -3,7 +3,6 @@ import type { PhotoMark, ToggledMark } from '../wire/models/photo-mark'
 import type { PhotoMarks } from './photo-marks'
 import { type PhotoOrder, PhotoSorter } from './photo-sorter'
 
-/** The unpicked leave out photos marked to archive too. */
 export type MarkFilter = 'all' | 'unpicked' | 'picked' | 'culled'
 
 export class CullAlbum {
@@ -22,10 +21,6 @@ export class CullAlbum {
     return this.marks.culledIds
   }
 
-  get toArchiveIds(): ReadonlySet<string> {
-    return this.marks.toArchiveIds
-  }
-
   /** A favourite is picked before anyone has looked at it, so it is still offered beside the rest. */
   getPhotosToGroup(year: number | null = null): Photo[] {
     return this.getPhotosOf(year).filter(
@@ -33,7 +28,6 @@ export class CullAlbum {
         !isVideo &&
         !this.lookedAtIds.has(id) &&
         !this.culledIds.has(id) &&
-        !this.toArchiveIds.has(id) &&
         (isFavourite || !this.pickedIds.has(id)),
     )
   }
@@ -58,14 +52,8 @@ export class CullAlbum {
     return new CullAlbum(photos, this.marks, this.lookedAtIds, order)
   }
 
-  /** True for a photo that deleting the unpicked leaves alone. */
-  isKept(photoId: string): boolean {
-    return this.pickedIds.has(photoId) || this.toArchiveIds.has(photoId)
-  }
-
   getMark(photoId: string): PhotoMark {
     if (this.pickedIds.has(photoId)) return 'picked'
-    if (this.toArchiveIds.has(photoId)) return 'to-archive'
     return this.culledIds.has(photoId) ? 'culled' : 'none'
   }
 
@@ -88,7 +76,7 @@ export class CullAlbum {
     const photos = this.getPhotosOf(year)
     if (filter === 'all') return photos
     const passFns = {
-      unpicked: (id: string) => !this.isKept(id),
+      unpicked: (id: string) => !this.pickedIds.has(id),
       picked: (id: string) => this.pickedIds.has(id),
       culled: (id: string) => this.culledIds.has(id),
     }

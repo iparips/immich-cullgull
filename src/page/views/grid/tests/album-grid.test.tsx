@@ -76,13 +76,6 @@ describe('AlbumGrid', () => {
       expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(keptCount)
     })
 
-    it('says which photos are marked to archive', () => {
-      renderGrid(aCullSession({ state: aCullState({ toArchiveIds: ['b'] }) }))
-
-      const cell = screen.getByText('To archive').closest<HTMLElement>('li')
-      expect(cell?.dataset.photoId).toBe('b')
-    })
-
     it('does nothing when the album is empty', () => {
       const session = aCullSession({ state: aCullState({ photos: [] }) })
       renderGrid(session)

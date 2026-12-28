@@ -23,7 +23,6 @@ describe('AlbumView, taking its only photo out of the open album', () => {
       photos: [aPhoto({ id: 'a', fileName: 'a.jpg' })],
       pickedIds: [],
       culledIds: [],
-      toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
       hasMistralKey: true,

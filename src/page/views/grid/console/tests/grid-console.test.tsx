@@ -73,7 +73,7 @@ describe('GridConsole', () => {
   })
 
   it('says once why nothing may move while a mark is being saved', () => {
-    const state = aCullState({ photos, culledIds: ['2019'], toArchiveIds: ['2020'] })
+    const state = aCullState({ photos, culledIds: ['2019'] })
     renderGrid(aCullSession({ state, hasUnsavedMarks: true }))
 
     expect(screen.getAllByText('Saving marks')).toHaveLength(1)

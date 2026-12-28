@@ -12,7 +12,6 @@ interface StateFields {
   photos?: Photo[]
   pickedIds?: string[]
   culledIds?: string[]
-  toArchiveIds?: string[]
   groups?: PhotoGroup[]
   currentIndex?: number | null
 }
@@ -21,15 +20,10 @@ export function aCullState({
   photos = ['a', 'b', 'c'].map((id) => aPhoto({ id, fileName: `${id}.jpg` })),
   pickedIds = [],
   culledIds = [],
-  toArchiveIds = [],
   groups = [],
   currentIndex = null,
 }: StateFields = {}): CullState {
-  const album = new CullAlbum(
-    photos,
-    PhotoMarks.build({ pickedIds, culledIds, toArchiveIds }),
-    new Set(),
-  )
+  const album = new CullAlbum(photos, PhotoMarks.build({ pickedIds, culledIds }), new Set())
   return new CullState(album, groups, currentIndex)
 }
 

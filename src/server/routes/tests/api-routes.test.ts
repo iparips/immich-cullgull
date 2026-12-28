@@ -72,7 +72,7 @@ describe('ApiRoutes', () => {
     it("returns an album's photos, marks, looked-at IDs, trash state, pixel budget and that there is a Mistral key", async () => {
       const photo = aPhoto({ id: PHOTO })
       immich.readPhotos.mockResolvedValue([photo])
-      const marks = { pickedIds: ['p'], culledIds: ['c'], toArchiveIds: ['t'] }
+      const marks = { pickedIds: ['p'], culledIds: ['c'] }
       immich.readMarks.mockResolvedValue(marks)
       vi.mocked(lookedAtRepository.readAll).mockResolvedValue(new Set([PHOTO, OTHER]))
 
@@ -115,7 +115,7 @@ describe('ApiRoutes', () => {
   })
 
   describe('changes', () => {
-    it.each(['picked', 'culled', 'to-archive', 'none'])('marks a photo %s', async (mark) => {
+    it.each(['picked', 'culled', 'none'])('marks a photo %s', async (mark) => {
       const response = await send('PUT', `/api/marks/${PHOTO}`, { mark })
 
       expect(immich.setMark).toHaveBeenCalledWith(PHOTO, mark)
@@ -142,7 +142,7 @@ describe('ApiRoutes', () => {
     ])('passes on apply-marks, with trashesUnpicked %s', async (_, sent, trashesUnpicked) => {
       const outcome = { trashedIds: [PHOTO], archivedIds: [], keptIds: [], failure: null }
       vi.mocked(photoMover.applyMarks).mockResolvedValue(outcome)
-      const request = { trashIds: [PHOTO], archiveIds: [ALBUM], keeperIds: [OTHER] }
+      const request = { trashIds: [PHOTO], keeperIds: [OTHER] }
 
       const response = await send('POST', `/api/albums/${ALBUM}/apply-marks`, {
         ...request,
@@ -169,7 +169,6 @@ describe('ApiRoutes', () => {
       trashedIds: [PHOTO],
       archivedIds: [OTHER, ALBUM],
       culledIds: [OTHER],
-      toArchiveIds: [ALBUM],
     }
 
     const response = await send('POST', '/api/undo', request)
@@ -210,25 +209,12 @@ describe('ApiRoutes', () => {
       ['PUT', '/api/favourites/not-a-uuid', { isFavourite: true }],
       ['PUT', `/api/favourites/${PHOTO}`, { isFavourite: 'yes' }],
       ['POST', '/api/looked-at', { photoIds: ['not-a-uuid'] }],
-      [
-        'POST',
-        `/api/albums/${ALBUM}/apply-marks`,
-        { trashIds: [7], archiveIds: [], keeperIds: [] },
-      ],
-      [
-        'POST',
-        `/api/albums/${ALBUM}/apply-marks`,
-        { trashIds: [], archiveIds: [7], keeperIds: [] },
-      ],
-      [
-        'POST',
-        `/api/albums/${ALBUM}/apply-marks`,
-        { trashIds: [], archiveIds: [], keeperIds: [7] },
-      ],
-      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO], keeperIds: [] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [7], keeperIds: [] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [], keeperIds: [7] }],
+      ['POST', `/api/albums/${ALBUM}/apply-marks`, { trashIds: [PHOTO] }],
       ['POST', '/api/looked-at', undefined],
       ['POST', `/api/albums/${ALBUM}/archive`, { photoIds: [7] }],
-      ['POST', '/api/undo', { trashedIds: [PHOTO], archivedIds: [], culledIds: [] }],
+      ['POST', '/api/undo', { trashedIds: [PHOTO], archivedIds: [] }],
     ])('answers 400 and calls nothing for %s %s %j', async (method, path, body) => {
       const response = await send(method, path, body)
 

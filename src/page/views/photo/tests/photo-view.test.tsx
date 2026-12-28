@@ -202,12 +202,6 @@ describe('PhotoView', () => {
 
       expect(onArchived).not.toHaveBeenCalled()
     })
-
-    it('says that a photo was marked to archive', () => {
-      renderPhoto(0, { state: aCullState({ photos, toArchiveIds: ['a'] }) })
-
-      expect(screen.getByText('To archive')).toBeTruthy()
-    })
   })
 
   it('goes back to the grid with Escape and from its button', () => {

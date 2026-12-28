@@ -56,7 +56,6 @@ function buildMarkRepository(
       favouriteRepository,
       new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
     ),
-    new TagRepository(sender, searcher, 'to-be-archived'),
   )
 }
 

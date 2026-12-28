@@ -27,7 +27,7 @@ describe('MoveReport', () => {
     })
 
     it('still gives the failure when no photo was kept', () => {
-      const failure = 'The marks could not be removed. Immich said no'
+      const failure = 'The culls could not be removed. Immich said no'
       const outcome = { ...nothingMoved, archivedIds: ['a'], failure }
 
       expect(MoveReport.describe(outcome, [])).toBe(`1 photo archived. ${failure}`)
@@ -43,7 +43,7 @@ describe('MoveReport', () => {
         "2 photos restored from Immich's trash. 1 photo taken out of the archive.",
       ],
     ])('counts what came back when photos were %s', (_, archivedIds, expected) => {
-      const move = new PhotoMove(['a', 'b'], archivedIds, [], [])
+      const move = new PhotoMove(['a', 'b'], archivedIds, [])
 
       expect(MoveReport.describeUndo(move)).toBe(expected)
     })

@@ -16,7 +16,6 @@ export interface AlbumCellProps {
   isInCurrentGroup: boolean
   isPicked: boolean
   isCulled: boolean
-  isToArchive: boolean
   isSelected: boolean
   isFocused: boolean
 }
@@ -60,7 +59,6 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         )}
         <FavouriteStar photo={photo} />
         {photo.isVideo && <span>Video</span>}
-        {props.isToArchive && <span className="to-archive">To archive</span>}
       </div>
       <p className="file-name">
         <span title={photo.fileName}>{photo.fileName}</span>

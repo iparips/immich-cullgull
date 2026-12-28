@@ -9,11 +9,10 @@ describe('CullAlbum', () => {
   const lookedAt = aPhoto({ id: 'looked-at' })
   const video = aPhoto({ id: 'video', isVideo: true })
   const culled = aPhoto({ id: 'culled' })
-  const toArchive = aPhoto({ id: 'marked' })
-  const photos = [plain, picked, lookedAt, video, culled, toArchive]
+  const photos = [plain, picked, lookedAt, video, culled]
   const album = new CullAlbum(
     photos,
-    PhotoMarks.build({ pickedIds: ['picked'], culledIds: ['culled'], toArchiveIds: ['marked'] }),
+    PhotoMarks.build({ pickedIds: ['picked'], culledIds: ['culled'] }),
     new Set(['looked-at']),
   )
 
@@ -92,27 +91,10 @@ describe('CullAlbum', () => {
   })
 
   it.each([
-    [
-      'plain',
-      'picked',
-      { pickedIds: ['picked', 'plain'], culledIds: ['culled'], toArchiveIds: ['marked'] },
-    ],
-    ['picked', 'none', { pickedIds: [], culledIds: ['culled'], toArchiveIds: ['marked'] }],
-    [
-      'picked',
-      'culled',
-      { pickedIds: [], culledIds: ['culled', 'picked'], toArchiveIds: ['marked'] },
-    ],
-    [
-      'culled',
-      'to-archive',
-      { pickedIds: ['picked'], culledIds: [], toArchiveIds: ['marked', 'culled'] },
-    ],
-    [
-      'marked',
-      'picked',
-      { pickedIds: ['picked', 'marked'], culledIds: ['culled'], toArchiveIds: [] },
-    ],
+    ['plain', 'picked', { pickedIds: ['picked', 'plain'], culledIds: ['culled'] }],
+    ['picked', 'none', { pickedIds: [], culledIds: ['culled'] }],
+    ['picked', 'culled', { pickedIds: [], culledIds: ['culled', 'picked'] }],
+    ['culled', 'picked', { pickedIds: ['picked', 'culled'], culledIds: [] }],
   ] as const)('gives a photo one mark at most when setMark makes %s %s', (id, mark, expected) => {
     expect(album.setMark(id, mark).marks).toEqual(PhotoMarks.build(expected))
   })
@@ -122,7 +104,6 @@ describe('CullAlbum', () => {
     ['picked', 'culled', 'culled'],
     ['picked', 'picked', 'none'],
     ['culled', 'culled', 'none'],
-    ['marked', 'culled', 'culled'],
   ] as const)('toggles %s with %s to %s in getToggledMark', (id, mark, expected) => {
     expect(album.getToggledMark(id, mark)).toBe(expected)
   })
@@ -140,7 +121,7 @@ describe('CullAlbum', () => {
   })
 
   it('drops the photos and any marks on them on remove', () => {
-    expect(album.remove(['picked', 'video', 'culled', 'marked'])).toEqual(
+    expect(album.remove(['picked', 'video', 'culled'])).toEqual(
       new CullAlbum([plain, lookedAt], PhotoMarks.build(), new Set(['looked-at'])),
     )
   })

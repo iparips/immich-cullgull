@@ -8,15 +8,11 @@ describe('MarkSaver', () => {
   let fake: ReturnType<typeof aPageApi>
   let sessionRepository: CullSessionRepository
 
-  const open = (
-    marks: { [key in 'pickedIds' | 'culledIds' | 'toArchiveIds']?: string[] },
-    isFavourite: boolean,
-  ) =>
+  const open = (marks: { [key in 'pickedIds' | 'culledIds']?: string[] }, isFavourite: boolean) =>
     sessionRepository.replaceAlbum({
       photos: [aPhoto({ id: 'a', isFavourite })],
       pickedIds: [],
       culledIds: [],
-      toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
       hasMistralKey: true,
@@ -97,15 +93,6 @@ describe('MarkSaver', () => {
         ['a', 'picked'],
         ['a', false],
       ])
-    })
-
-    it('saves the favourite alone for a photo marked to archive', async () => {
-      open({ toArchiveIds: ['a'] }, true)
-
-      await toggleFavourite()
-
-      expect(getShown()).toEqual({ mark: 'to-archive', isFavourite: false })
-      expect(saved).toEqual([['a', false]])
     })
 
     it('goes back to the old favourite, but keeps a pick that was saved, on a failure', async () => {

@@ -23,7 +23,6 @@ describe('SessionAlbumRemover', () => {
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
       culledIds: ['a'],
-      toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
       hasMistralKey: true,

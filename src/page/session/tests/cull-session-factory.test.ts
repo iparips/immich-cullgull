@@ -11,12 +11,11 @@ describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
 
-  const openAlbum = (culledIds: string[], albumId = 'album-1', toArchiveIds: string[] = []) => {
+  const openAlbum = (culledIds: string[], albumId = 'album-1') => {
     fake.readAlbum.mockResolvedValue({
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
       culledIds,
-      toArchiveIds,
       lookedAtIds: [],
       isTrashOn: true,
       hasMistralKey: true,
@@ -70,7 +69,6 @@ describe('CullSessionFactory', () => {
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['a'],
-        archiveIds: [],
         keeperIds: [],
         trashesUnpicked: false,
       })
@@ -101,32 +99,10 @@ describe('CullSessionFactory', () => {
         trashedIds: ['a'],
         archivedIds: [],
         culledIds: [],
-        toArchiveIds: [],
       })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
       expect(session).toMatchObject({ history: new UndoHistory(), isMoving: false })
       expect(session.message).toBe("1 photo restored from Immich's trash.")
-    })
-
-    it('sends a photo marked to archive as archived and as marked, and says it came back', async () => {
-      fake.archive.mockResolvedValue({
-        trashedIds: [],
-        archivedIds: ['b'],
-        keptIds: [],
-        failure: null,
-      })
-      await openAlbum([], 'album-1', ['b'])
-      await session.archivePhotos(['b'])
-
-      await session.undo()
-
-      expect(fake.undo).toHaveBeenCalledWith({
-        trashedIds: [],
-        archivedIds: ['b'],
-        culledIds: [],
-        toArchiveIds: ['b'],
-      })
-      expect(session.message).toBe('1 photo taken out of the archive.')
     })
 
     it('sends the culled archived from the grid as archived and as culled', async () => {
@@ -145,7 +121,6 @@ describe('CullSessionFactory', () => {
         trashedIds: [],
         archivedIds: ['a'],
         culledIds: ['a'],
-        toArchiveIds: [],
       })
     })
 
@@ -162,7 +137,7 @@ describe('CullSessionFactory', () => {
 
       await session.undo()
 
-      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], [], []))
+      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], []))
       expect(session.message).toBe('The photos could not all be put back. Immich said no')
     })
 
@@ -185,7 +160,7 @@ describe('CullSessionFactory', () => {
       await session.undo()
       await session.undo()
 
-      const noIds = { trashedIds: [], archivedIds: [], culledIds: [], toArchiveIds: [] }
+      const noIds = { trashedIds: [], archivedIds: [], culledIds: [] }
       expect(fake.undo.mock.calls).toEqual([
         [{ ...noIds, archivedIds: ['b'] }],
         [{ ...noIds, trashedIds: ['a'] }],
@@ -205,7 +180,7 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled(['a', 'b'])
 
-      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], [], []))
+      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], []))
     })
   })
 })

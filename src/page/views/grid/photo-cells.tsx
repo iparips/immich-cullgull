@@ -71,7 +71,6 @@ export function PhotoCells({
               isInCurrentGroup={groupIndex !== null && groupIndex === state.currentIndex}
               isPicked={state.album.pickedIds.has(photo.id)}
               isCulled={state.album.culledIds.has(photo.id)}
-              isToArchive={state.album.toArchiveIds.has(photo.id)}
               isSelected={selectedIds.has(photo.id)}
               isFocused={photo.id === focusedId}
             />

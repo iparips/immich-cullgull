@@ -19,7 +19,6 @@ const contents: AlbumContents = {
   photos,
   pickedIds: [],
   culledIds: [],
-  toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   hasMistralKey: true,

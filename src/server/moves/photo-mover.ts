@@ -3,7 +3,6 @@ import type { MoveOutcome } from '../../wire/models/move-outcome'
 import type { MarksRequest } from '../../wire/models/move-requests'
 import type { MarkRepository } from '../mark-repository'
 import { MoveRefusal } from './move-refusal'
-import { MovedPhotos } from './moved-photos'
 import type { PhotoArchiver } from './photo-archiver'
 import type { PhotoTrasher } from './photo-trasher'
 
@@ -16,24 +15,12 @@ export class PhotoMover {
     private readonly photoArchiver: PhotoArchiver,
   ) {}
 
-  /**
-   * Throws MoveRefusal, having moved nothing, when moving would not be safe. Archives first, since
-   * that needs a permission the API key may lack, and trashes nothing when it fails.
-   */
+  /** Throws MoveRefusal, having trashed nothing, when trashing would not be safe. */
   async applyMarks(albumId: string, request: MarksRequest): Promise<MoveOutcome> {
-    const { trashIds, archiveIds } = await this.findMovable(albumId, request)
-    if (trashIds.length > 0) await this.photoTrasher.refuseWhenTrashIsOff()
-    const archived = await this.photoArchiver.archive(albumId, archiveIds)
-    const trashed =
-      archived.failure === null
-        ? await this.trashAfterArchiving(albumId, trashIds)
-        : new MovedPhotos([], archived.failure)
-    const keptIds = PhotoMover.findKept(
-      [...request.trashIds, ...request.archiveIds],
-      [...archived.movedIds, ...trashed.movedIds],
-    )
-    const { failure } = trashed
-    return { trashedIds: trashed.movedIds, archivedIds: archived.movedIds, keptIds, failure }
+    const trashIds = await this.findTrashable(albumId, request)
+    const { movedIds, failure } = await this.photoTrasher.trash(albumId, trashIds)
+    const keptIds = PhotoMover.findKept(request.trashIds, movedIds)
+    return { trashedIds: movedIds, archivedIds: [], keptIds, failure }
   }
 
   /** Needs no marks read, since each photo was chosen by hand. */
@@ -43,32 +30,19 @@ export class PhotoMover {
     return { trashedIds: [], archivedIds: movedIds, keptIds, failure }
   }
 
-  /** Never throws, since the page could not undo an archive it was not told about. */
-  private async trashAfterArchiving(albumId: string, photoIds: string[]): Promise<MovedPhotos> {
-    try {
-      return await this.photoTrasher.trash(albumId, photoIds)
-    } catch (error) {
-      return new MovedPhotos([], (error as Error).message)
-    }
-  }
-
   /** The photos asked for on which the page and Immich still agree. */
-  private async findMovable(
+  private async findTrashable(
     albumId: string,
-    { trashIds, archiveIds, keeperIds, trashesUnpicked }: MarksRequest,
-  ): Promise<Pick<MarksRequest, 'trashIds' | 'archiveIds'>> {
-    const [{ pickedIds, culledIds, toArchiveIds }, archivedIds] = await Promise.all([
+    { trashIds, keeperIds, trashesUnpicked }: MarksRequest,
+  ): Promise<string[]> {
+    const [{ pickedIds, culledIds }, archivedIds] = await Promise.all([
       this.markRepository.readMarks(albumId),
       trashesUnpicked ? this.archiveRepository.readArchivedIds(albumId) : [],
     ])
     if (keeperIds.length > 0) PhotoMover.refuseWhenNoneIsPicked(keeperIds, pickedIds)
     const culled = new Set(culledIds)
-    const toArchive = new Set(toArchiveIds)
-    const spared = new Set([...pickedIds, ...toArchiveIds, ...archivedIds])
-    return {
-      trashIds: trashIds.filter((id) => (trashesUnpicked ? !spared.has(id) : culled.has(id))),
-      archiveIds: archiveIds.filter((id) => toArchive.has(id)),
-    }
+    const spared = new Set([...pickedIds, ...archivedIds])
+    return trashIds.filter((id) => (trashesUnpicked ? !spared.has(id) : culled.has(id)))
   }
 
   private static findKept(askedIds: string[], movedIds: string[]): string[] {

@@ -8,7 +8,7 @@ const BEACH = { id: 'album-2', name: 'Beach' }
 const PRINTS = { id: 'album-3', name: 'Prints' }
 
 const aCull = (photoId: string) => new CullStep([{ photoId, markBefore: 'none' }])
-const aDelete = (photoId: string) => new PhotoMove([photoId], [], [], [])
+const aDelete = (photoId: string) => new PhotoMove([photoId], [], [])
 
 describe('UndoHistory', () => {
   describe('dropFrom', () => {

@@ -34,7 +34,6 @@ export function CompareView(props: CompareViewProps) {
             otherAlbums={otherAlbums && (otherAlbums[photo.id] ?? NO_ALBUMS)}
             isPicked={state.album.pickedIds.has(photo.id)}
             isCulled={false}
-            isToArchive={state.album.toArchiveIds.has(photo.id)}
             isFocused={photo.id === list.focusedId}
             hasMarkButtons
           />

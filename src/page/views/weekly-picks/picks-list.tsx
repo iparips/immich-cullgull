@@ -13,9 +13,9 @@ interface PicksListProps {
 /** The list, which the user can edit, and what was left out of it. */
 export function PicksList({ session, draft, onChange, largeId }: PicksListProps) {
   const { album } = session.state
-  const keptCount = draft.photoIds.filter((id) => album.isKept(id)).length
+  const pickedCount = draft.photoIds.filter((id) => album.pickedIds.has(id)).length
   const counts = {
-    keptCount,
+    pickedCount,
     excludedCount: draft.excludedIds.length,
   }
   return (

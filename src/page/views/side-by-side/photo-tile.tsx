@@ -26,7 +26,6 @@ interface PhotoTileProps {
   otherAlbums: readonly NamedAlbum[] | null
   isPicked: boolean
   isCulled: boolean
-  isToArchive: boolean
   isFocused: boolean
   /** False where the menu above holds them. */
   hasMarkButtons: boolean
@@ -60,7 +59,6 @@ export function PhotoTile(props: PhotoTileProps) {
         ) : (
           <FavouriteStar photo={photo} />
         )}
-        {props.isToArchive && <span className="to-archive">To archive</span>}
         <span title={photo.fileName}>{photo.fileName}</span>
         <CopyNameButton fileName={photo.fileName} />
         {label && (

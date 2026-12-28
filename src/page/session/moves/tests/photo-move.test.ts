@@ -7,7 +7,6 @@ describe('PhotoMove', () => {
     const marks = PhotoMarks.build({
       pickedIds: ['picked'],
       culledIds: ['culled', 'trashed'],
-      toArchiveIds: ['marked'],
     })
 
     it('returns null when nothing moved', () => {
@@ -16,16 +15,16 @@ describe('PhotoMove', () => {
       expect(PhotoMove.build(outcome, marks)).toBeNull()
     })
 
-    it('lists the marks of the archived photos, and not of the trashed', () => {
+    it('lists the culls of the archived photos, and not of the trashed', () => {
       const outcome = {
         trashedIds: ['trashed'],
-        archivedIds: ['picked', 'culled', 'marked'],
+        archivedIds: ['picked', 'culled'],
         keptIds: [],
         failure: null,
       }
 
       expect(PhotoMove.build(outcome, marks)).toEqual(
-        new PhotoMove(['trashed'], ['picked', 'culled', 'marked'], ['culled'], ['marked']),
+        new PhotoMove(['trashed'], ['picked', 'culled'], ['culled']),
       )
     })
   })

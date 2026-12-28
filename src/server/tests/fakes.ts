@@ -30,7 +30,6 @@ function buildServices() {
       new TagRepository(sender, searcher, 'pick'),
       new TagRepository(sender, searcher, 'to-be-deleted'),
       new FavouritePickRepository(favouriteRepository, new PhotoIdRepository('/nowhere')),
-      new TagRepository(sender, searcher, 'to-be-archived'),
     ),
     archiveRepository: new ArchiveRepository(sender, searcher),
     albumReader: new AlbumReader(sender, searcher),
@@ -53,10 +52,10 @@ function mockMarks(markRepository: MarkRepository) {
   return {
     readMarks: vi
       .spyOn(markRepository, 'readMarks')
-      .mockResolvedValue({ pickedIds: [], culledIds: [], toArchiveIds: [] }),
+      .mockResolvedValue({ pickedIds: [], culledIds: [] }),
     setMark: vi.spyOn(markRepository, 'setMark').mockResolvedValue(),
-    removeArchivedMarks: vi.spyOn(markRepository, 'removeArchivedMarks').mockResolvedValue(),
-    restoreMark: vi.spyOn(markRepository, 'restoreMark').mockResolvedValue(),
+    removeCulls: vi.spyOn(markRepository, 'removeCulls').mockResolvedValue(),
+    restoreCulls: vi.spyOn(markRepository, 'restoreCulls').mockResolvedValue(),
   }
 }
 

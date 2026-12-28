@@ -122,10 +122,6 @@ button.link:not(:disabled):hover {
   min-width: 0;
 }
 
-.to-archive {
-  color: var(--accent);
-}
-
 .count {
   color: var(--muted);
 }

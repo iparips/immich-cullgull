@@ -22,7 +22,7 @@ describe('Undoing culls', () => {
     fake.undo.mockResolvedValue()
     fake.readAlbum.mockResolvedValue({
       photos: ['a', 'b', 'c'].map((id) => aPhoto({ id })),
-      ...{ pickedIds: ['a'], culledIds: ['c'], toArchiveIds: [], lookedAtIds: [] },
+      ...{ pickedIds: ['a'], culledIds: ['c'], lookedAtIds: [] },
       ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
     })
     await CullSessionFactory.open(fake.api, 'album-1', (changed) => {
@@ -58,7 +58,7 @@ describe('Undoing culls', () => {
     const { photos } = session.state.album
     fake.readAlbum.mockResolvedValue({
       photos: [...photos, aPhoto({ id: 'c' })],
-      ...{ pickedIds: ['a'], culledIds: ['b', 'c'], toArchiveIds: [], lookedAtIds: [] },
+      ...{ pickedIds: ['a'], culledIds: ['b', 'c'], lookedAtIds: [] },
       ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
     })
 

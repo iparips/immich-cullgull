@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { aPick, aQuote, someWeeklyPicks } from '../../../../testUtils/weekly-picks'
 import { PicksReport } from '../picks-report'
 
-const NONE = { keptCount: 0, excludedCount: 0 }
+const NONE = { pickedCount: 0, excludedCount: 0 }
 
 describe('PicksReport', () => {
   describe('describe', () => {
@@ -35,10 +35,10 @@ describe('PicksReport', () => {
         'The answer for 1 of 4 screenshots could not be used. Exclude any you want to send again.',
       ],
       [
-        'how many are kept',
+        'how many are picked',
         listed,
-        { keptCount: 2 },
-        'Picked or marked to archive: 2 of 3 screenshots. These stay in the grid.',
+        { pickedCount: 2 },
+        'Picked: 2 of 3 screenshots. These stay in the grid.',
       ],
       [
         'how many the user excluded',

@@ -146,16 +146,15 @@ describe('WeeklyPicksView', () => {
     })
 
     it('says which are kept, and why, and counts them', async () => {
-      const state = aCullState({ photos, pickedIds: ['a', 'd'], toArchiveIds: ['b', 'e'] })
+      const state = aCullState({ photos, pickedIds: ['a', 'd'] })
       await openRead(READ, { state })
 
-      expect(['a', 'b', 'd', 'e'].map(getCaption)).toEqual([
+      expect(['a', 'b', 'd'].map(getCaption)).toEqual([
         ['Example Book', 'Picked, so it stays'],
-        ['Quote by A. Speaker', 'Marked to archive, so it stays'],
+        ['Quote by A. Speaker'],
         ['Nothing found', 'Picked, so it stays'],
-        ['Answer could not be used', 'Marked to archive, so it stays'],
       ])
-      expect(screen.getByText(/^Picked or marked to archive: 4 of 5 screenshots/)).toBeTruthy()
+      expect(screen.getByText(/^Picked: 2 of 5 screenshots/)).toBeTruthy()
     })
 
     it('names the other albums of each', async () => {

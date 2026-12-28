@@ -5,7 +5,7 @@ import { BadRequest } from './bad-request'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'to-archive', 'none']
+const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
 /** Marking photos, changing favourites, undoing a move, and reading images. */
@@ -67,7 +67,6 @@ export class PhotoRoutes {
       trashedIds: RequestIds.checkAll(body.trashedIds),
       archivedIds: RequestIds.checkAll(body.archivedIds),
       culledIds: RequestIds.checkAll(body.culledIds),
-      toArchiveIds: RequestIds.checkAll(body.toArchiveIds),
     })
     return new Response(null, { status: 204 })
   }

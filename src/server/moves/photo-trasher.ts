@@ -25,7 +25,7 @@ export class PhotoTrasher {
   }
 
   /** With its trash off, Immich would delete the photos for good that night. */
-  async refuseWhenTrashIsOff(): Promise<void> {
+  private async refuseWhenTrashIsOff(): Promise<void> {
     if (await this.assetTrasher.isTrashOn()) return
     throw new MoveRefusal("Immich's trash is turned off, so nothing was deleted.")
   }

@@ -48,7 +48,6 @@ describe('SessionAlbumAdder', () => {
       photos: ['a', 'b'].map((id) => aPhoto({ id })),
       pickedIds: [],
       culledIds: ['b'],
-      toArchiveIds: [],
       lookedAtIds: [],
       isTrashOn: true,
       hasMistralKey: true,

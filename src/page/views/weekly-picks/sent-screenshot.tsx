@@ -1,6 +1,5 @@
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
-import type { PhotoMark } from '../../../wire/models/photo-mark'
 import type { PicksDraft } from '../../hooks/weekly-picks/picks-draft'
 import { ScreenshotCaption } from '../../hooks/weekly-picks/screenshot-caption'
 import type { CullSession } from '../../session/cull-session'
@@ -51,7 +50,7 @@ interface CaptionProps extends DraftProps {
 function Caption({ session, draft, onChange, caption, photoId }: CaptionProps) {
   const { otherAlbums, state } = session
   const { text, isFound } = caption
-  const stayReason = findStayReason(state.album.getMark(photoId))
+  const isPicked = state.album.pickedIds.has(photoId)
   return (
     <div className="screenshot-caption">
       <div className="marks">
@@ -64,13 +63,8 @@ function Caption({ session, draft, onChange, caption, photoId }: CaptionProps) {
         </button>
       </div>
       <p className={isFound ? undefined : 'missing'}>{text}</p>
-      {stayReason && <p className="stays">{stayReason}</p>}
+      {isPicked && <p className="stays">Picked, so it stays</p>}
       <OtherAlbums albums={otherAlbums && (otherAlbums[photoId] ?? [])} />
     </div>
   )
-}
-
-function findStayReason(mark: PhotoMark): string | null {
-  if (mark === 'picked') return 'Picked, so it stays'
-  return mark === 'to-archive' ? 'Marked to archive, so it stays' : null
 }

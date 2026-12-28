@@ -56,7 +56,6 @@ export class AlbumRoutes {
     const body = await RequestIds.readBody<MarksRequest>(request)
     const outcome = await this.services.photoMover.applyMarks(albumId, {
       trashIds: RequestIds.checkAll(body.trashIds),
-      archiveIds: RequestIds.checkAll(body.archiveIds),
       keeperIds: RequestIds.checkAll(body.keeperIds),
       // Left out by a page from before it was added, which then trashes only the culled.
       trashesUnpicked: body.trashesUnpicked === true,

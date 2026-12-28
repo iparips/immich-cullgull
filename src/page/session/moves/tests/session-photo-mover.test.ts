@@ -13,7 +13,6 @@ const contents: AlbumContents = {
   photos,
   pickedIds: [],
   culledIds: [],
-  toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
   hasMistralKey: true,
@@ -59,7 +58,6 @@ describe('SessionPhotoMover', () => {
 
         expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
           trashIds: ['a', 'c'],
-          archiveIds: [],
           keeperIds: ['b'],
           trashesUnpicked: true,
         })
@@ -126,8 +124,8 @@ describe('SessionPhotoMover', () => {
       })
     })
 
-    describe('when the group also has a cull and a photo marked to archive', () => {
-      const marks = { pickedIds: ['b'], culledIds: ['a'], toArchiveIds: ['c'] }
+    describe('when the group also has a cull', () => {
+      const marks = { pickedIds: ['b', 'c'], culledIds: ['a'] }
       const grouped = ['a', 'b', 'c', 'x']
 
       beforeEach(async () => {
@@ -137,13 +135,12 @@ describe('SessionPhotoMover', () => {
         fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a', 'x'] })
       })
 
-      it('sends the cull and the unmarked, with the pick as keeper and none to archive', async () => {
+      it('sends the cull and the unmarked, with the picks as keepers', async () => {
         await session.trashGroupUnpicked()
 
         expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
           trashIds: ['a', 'x'],
-          archiveIds: [],
-          keeperIds: ['b'],
+          keeperIds: ['b', 'c'],
           trashesUnpicked: true,
         })
       })
@@ -184,7 +181,6 @@ describe('SessionPhotoMover', () => {
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['a', 'b', 'c'],
-        archiveIds: [],
         keeperIds: [],
         trashesUnpicked: true,
       })
@@ -209,17 +205,16 @@ describe('SessionPhotoMover', () => {
   })
 
   describe('trashUnpicked', () => {
-    beforeEach(() => openGroups({ pickedIds: ['b'], toArchiveIds: ['c'] }))
+    beforeEach(() => openGroups({ pickedIds: ['b', 'c'] }))
 
-    it('sends the unpicked given with their picks, but none to archive, and stays on the group', async () => {
+    it('sends the unpicked given with their picks, and stays on the group', async () => {
       fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a'] })
 
       await session.trashUnpicked(['a', 'b', 'c'])
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['a'],
-        archiveIds: [],
-        keeperIds: ['b'],
+        keeperIds: ['b', 'c'],
         trashesUnpicked: true,
       })
       expect(getAlbumIds()).toEqual(['b', 'c', 'x', 'y'])
@@ -265,7 +260,6 @@ describe('SessionPhotoMover', () => {
 
       expect(fake.applyMarks).toHaveBeenCalledWith('album-1', {
         trashIds: ['b'],
-        archiveIds: [],
         keeperIds: [],
         trashesUnpicked: false,
       })

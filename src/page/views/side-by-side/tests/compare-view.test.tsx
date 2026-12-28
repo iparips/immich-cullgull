@@ -121,16 +121,6 @@ describe('CompareView', () => {
     expect(vi.mocked(session.archivePhotos).mock.calls).toEqual([[['b']]])
   })
 
-  it('keeps a photo marked to archive in the view, and says so', () => {
-    const group = aGroup({ photoIds: ['a', 'b'] })
-    const state = aCullState({ photos, toArchiveIds: ['b'], groups: [group], currentIndex: 0 })
-
-    renderGroup(group, [], { state })
-
-    expect(getShownNames()).toEqual(['a.jpg', 'b.jpg'])
-    expect(screen.getAllByText('To archive')).toHaveLength(1)
-  })
-
   it('keeps the focus on its photo when a culled one before it comes back', () => {
     const group = aGroup({ photoIds: ['a', 'b', 'c'] })
     const { api, downloadFullSize } = aPageApi()
@@ -215,7 +205,7 @@ describe('CompareView', () => {
   describe('deleting and archiving', () => {
     const group = aGroup({ photoIds: ['a', 'b', 'c', 'd'] })
     const renderMarked = (fields: Partial<CullSession> = {}) => {
-      const marks = { pickedIds: ['a'], culledIds: ['b', 'c', 'i'], toArchiveIds: ['h'] }
+      const marks = { pickedIds: ['a'], culledIds: ['b', 'c', 'i'] }
       const state = aCullState({ photos, ...marks, groups: [group], currentIndex: 0 })
       return renderGroup(group, [], { state, ...fields })
     }

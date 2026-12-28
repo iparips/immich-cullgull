@@ -45,7 +45,7 @@ describe('closing a group', () => {
   /** Shows the album with its groups made, and the first of them selected. */
   const openAlbum = async (closeIds: string[], fields: Partial<AlbumContents> = {}, count = 8) => {
     fake.readAlbum.mockResolvedValue({
-      ...{ photos: buildPhotos(count, closeIds), pickedIds: [], culledIds: [], toArchiveIds: [] },
+      ...{ photos: buildPhotos(count, closeIds), pickedIds: [], culledIds: [] },
       ...{
         lookedAtIds: [],
         isTrashOn: true,

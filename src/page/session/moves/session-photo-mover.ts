@@ -36,7 +36,7 @@ export class SessionPhotoMover {
   async trashCulled(photoIds: readonly string[]): Promise<void> {
     const { culledIds } = this.sessionRepository.get().state.album
     const trashIds = photoIds.filter((id) => culledIds.has(id))
-    const request = { trashIds, archiveIds: [], keeperIds: [], trashesUnpicked: false }
+    const request = { trashIds, keeperIds: [], trashesUnpicked: false }
     const outcome = await this.moveSender.applyMarks(request)
     if (outcome) await this.showOutcome(outcome)
   }

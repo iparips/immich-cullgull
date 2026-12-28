@@ -17,7 +17,7 @@ describe('AlbumView, archiving the open photo', () => {
     [...document.querySelectorAll<HTMLImageElement>('.tile img')].map(({ alt }) => alt)
   const openFirst = async (ids: string[]) => {
     const photos = ids.map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
-    const marks = { pickedIds: [], culledIds: [], toArchiveIds: [], lookedAtIds: [] }
+    const marks = { pickedIds: [], culledIds: [], lookedAtIds: [] }
     fake.readAlbum.mockResolvedValue({
       photos,
       ...marks,

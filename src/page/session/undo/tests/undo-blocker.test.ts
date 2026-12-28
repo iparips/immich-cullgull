@@ -8,7 +8,7 @@ import { UndoBlocker } from '../undo-blocker'
 describe('UndoBlocker', () => {
   describe('isBlocked', () => {
     const cull = new CullStep([{ photoId: 'a', markBefore: 'none' }])
-    const move = new PhotoMove(['a'], [], [], [])
+    const move = new PhotoMove(['a'], [], [])
     const beach = { id: 'album-2', name: 'Beach' }
     const removal = new AlbumRemoval(beach, ['a'], false)
     const openRemoval = new AlbumRemoval({ id: 'album-1', name: 'Holiday' }, ['a'], true)

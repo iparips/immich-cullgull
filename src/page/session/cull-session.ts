@@ -37,7 +37,7 @@ export interface CullSession extends SessionContents {
   /** Trashes all of the current group but its picks and the marked, then closes it if all moved. */
   trashGroupUnpicked(): Promise<void>
   /**
-   * Trashes those of these photos neither picked nor marked to archive. True when every photo
+   * Trashes those of these photos not picked. True when every photo
    * asked for was moved.
    */
   trashUnpicked(photoIds: readonly string[]): Promise<boolean>

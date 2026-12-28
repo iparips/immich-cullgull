@@ -6,7 +6,7 @@ import { MoveActionFactory } from '../move-action-factory'
 const ids = ['a', 'b', 'c']
 
 describe('MoveActionFactory', () => {
-  const marks = { pickedIds: ['a'], culledIds: ['b'], toArchiveIds: ['c'] }
+  const marks = { pickedIds: ['a', 'c'], culledIds: ['b'] }
   const factory = new MoveActionFactory(aCullSession({ state: aCullState(marks) }))
   const unmarked = new MoveActionFactory(aCullSession())
 

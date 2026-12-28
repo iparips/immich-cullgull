@@ -1,8 +1,7 @@
 import type { WeeklyPicks } from '../../../wire/models/weekly-picks'
 
 interface ListCounts {
-  /** How many are picked or marked to archive. */
-  keptCount: number
+  pickedCount: number
   /** No longer among the weekly picks. */
   excludedCount: number
 }
@@ -28,11 +27,10 @@ export class PicksReport {
 
   /** Those that stay because of what the user did. */
   private static describeStaying(counts: ListCounts, ofAll: string): (string | false)[] {
-    const { keptCount, excludedCount } = counts
+    const { pickedCount, excludedCount } = counts
     return [
       excludedCount > 0 && `Excluded: ${excludedCount}. These stay in the grid.`,
-      keptCount > 0 &&
-        `Picked or marked to archive: ${keptCount} ${ofAll}. These stay in the grid.`,
+      pickedCount > 0 && `Picked: ${pickedCount} ${ofAll}. These stay in the grid.`,
     ]
   }
 }

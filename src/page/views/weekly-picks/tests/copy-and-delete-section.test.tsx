@@ -89,8 +89,8 @@ describe('CopyAndDeleteSection', () => {
     expect(onDeleted).toHaveBeenCalledTimes(1)
   })
 
-  it('leaves out one that is picked, and one marked to archive', async () => {
-    const session = renderSection({ state: aCullState({ pickedIds: ['a'], toArchiveIds: ['c'] }) })
+  it('leaves out those that are picked', async () => {
+    const session = renderSection({ state: aCullState({ pickedIds: ['a', 'c'] }) })
 
     await pressButton()
 

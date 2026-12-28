@@ -3,7 +3,7 @@ import type { MarkRepository } from '../mark-repository'
 import { BatchMover } from './batch-mover'
 import { MovedPhotos } from './moved-photos'
 
-/** Archives photos, then removes the marks they no longer need. */
+/** Archives photos, then removes the culls they no longer need. */
 export class PhotoArchiver {
   constructor(
     private readonly archiveRepository: ArchiveRepository,
@@ -16,8 +16,8 @@ export class PhotoArchiver {
       (batch) => this.archiveRepository.archive(batch),
       () => this.readIdsNowArchived(albumId, photoIds),
     )
-    const markFailure = await this.removeMarks(movedIds)
-    return new MovedPhotos(movedIds, failure ?? markFailure)
+    const cullFailure = await this.removeCulls(movedIds)
+    return new MovedPhotos(movedIds, failure ?? cullFailure)
   }
 
   /** Throws at the first batch Immich refuses. Unarchiving them all again is safe. */
@@ -31,12 +31,12 @@ export class PhotoArchiver {
   }
 
   /** Null when removed, or else why not. */
-  private async removeMarks(photoIds: string[]): Promise<string | null> {
+  private async removeCulls(photoIds: string[]): Promise<string | null> {
     try {
-      await BatchMover.sendAll(photoIds, (batch) => this.markRepository.removeArchivedMarks(batch))
+      await BatchMover.sendAll(photoIds, (batch) => this.markRepository.removeCulls(batch))
       return null
     } catch (error) {
-      return `The marks could not be removed. ${(error as Error).message}`
+      return `The culls could not be removed. ${(error as Error).message}`
     }
   }
 }

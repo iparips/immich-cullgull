@@ -26,9 +26,11 @@ export function useCopyAndDelete(session: CullSession, draft: PicksDraft, onDele
   }
 }
 
-/** Those still in the album, without the picked and those marked to archive. */
+/** Those still in the album, without the picked. */
 function findDeletable({ state }: CullSession, draft: PicksDraft): string[] {
   const sentIds = new Set(draft.photoIds)
   const { album } = state
-  return album.photos.map(({ id }) => id).filter((id) => sentIds.has(id) && !album.isKept(id))
+  return album.photos
+    .map(({ id }) => id)
+    .filter((id) => sentIds.has(id) && !album.pickedIds.has(id))
 }
