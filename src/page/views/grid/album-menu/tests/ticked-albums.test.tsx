@@ -95,6 +95,16 @@ describe('TickedAlbums', () => {
     })
   })
 
+  it('keeps the row when the photos have left before the menu hears which came out', async () => {
+    removeFromAlbum.mockReturnValue(new Promise(() => {}))
+    await show({ otherAlbums: { a: [BEACH], b: [BEACH] } })
+
+    await press('Beach')
+    await showAgain({ otherAlbums: {} })
+
+    expect(getBox('Beach').checked).toBe(false)
+  })
+
   it('puts back what both removals took out when Immich refused some of the first', async () => {
     await show({ otherAlbums: { a: [BEACH], b: [BEACH] } })
     removeFromAlbum.mockResolvedValueOnce(['a']).mockResolvedValueOnce(['b'])
@@ -146,6 +156,19 @@ describe('TickedAlbums', () => {
 
     expect(removeFromAlbum).not.toHaveBeenCalled()
     expect(session.addToAlbum).not.toHaveBeenCalled()
+  })
+
+  it('dims an album with a change under way in both lists, and can still focus it', async () => {
+    const changingAlbums = new Map([['beach', 'adding']] as const)
+    await show({ otherAlbums: { a: [BEACH] }, changingAlbums })
+
+    const controls = [getBox('Beach, 1 of 2'), screen.getByRole('button', { name: 'Beach' })]
+
+    expect(controls.map((control) => control.getAttribute('aria-disabled'))).toEqual([
+      'true',
+      'true',
+    ])
+    expect(getBox('Beach, 1 of 2').disabled).toBe(false)
   })
 
   it('disables an album the user may only view, and says why', async () => {

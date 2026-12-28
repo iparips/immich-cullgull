@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { anAlbumChangeOutcome } from '../../../../testUtils/an-album-change-outcome'
 import type { AlbumChangeOutcome } from '../../../../wire/models/album-adds/album-change-outcome'
 import { AlbumRemovalReport } from '../album-removal-report'
-
-const anOutcome = (fields: Partial<AlbumChangeOutcome>): AlbumChangeOutcome => ({
-  albumId: 'album-2',
-  changedIds: [],
-  unchangedIds: [],
-  refusals: [],
-  failure: null,
-  ...fields,
-})
 
 describe('AlbumRemovalReport', () => {
   describe('describeRemoval', () => {
@@ -36,7 +28,9 @@ describe('AlbumRemovalReport', () => {
         'Immich refused to take 3 photos out of "Beach". The API key lacks albumAsset.delete.',
       ],
     ])('says so when %s', (_, fields, expected) => {
-      expect(AlbumRemovalReport.describeRemoval('Beach', anOutcome(fields), 3)).toBe(expected)
+      expect(AlbumRemovalReport.describeRemoval('Beach', anAlbumChangeOutcome(fields), 3)).toBe(
+        expected,
+      )
     })
   })
 
@@ -59,7 +53,9 @@ describe('AlbumRemovalReport', () => {
         'Immich refused to put 3 photos back in "Beach". The API key lacks albumAsset.create.',
       ],
     ])('says so when %s', (_, fields, expected) => {
-      expect(AlbumRemovalReport.describePutBack('Beach', anOutcome(fields), 3)).toBe(expected)
+      expect(AlbumRemovalReport.describePutBack('Beach', anAlbumChangeOutcome(fields), 3)).toBe(
+        expected,
+      )
     })
   })
 })

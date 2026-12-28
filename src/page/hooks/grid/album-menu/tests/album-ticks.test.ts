@@ -67,6 +67,21 @@ describe('AlbumTicks', () => {
       expect(build({}, takenOut).fullIds.has(PRINTS.id)).toBe(false)
     })
 
+    it('has nothing to put back in an album once its photos are back, and counts it as full', () => {
+      const takenOut = new Map([[PRINTS.id, { album: PRINTS, photoIds: ['a', 'b'] }]])
+
+      const ticks = build({ otherAlbums: { a: [PRINTS], b: [PRINTS] } }, takenOut)
+
+      expect(ticks.rows[1]).toMatchObject({ isTicked: true, takenOutIds: [] })
+      expect(ticks.fullIds.has(PRINTS.id)).toBe(true)
+    })
+
+    it('waits on the open album alone while marks are being saved', () => {
+      const ticks = build({ otherAlbums: { a: [BEACH] }, hasUnsavedMarks: true })
+
+      expect(ticks.rows.map(({ isWaiting }) => isWaiting)).toEqual([true, false])
+    })
+
     it('waits on an album unticked here when nothing came out', () => {
       const takenOut = new Map([[PRINTS.id, { album: PRINTS, photoIds: [] }]])
 

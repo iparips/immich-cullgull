@@ -63,9 +63,8 @@ export class AlbumTicks {
 
   private buildRow(album: NamedAlbum): AlbumTick {
     const heldIds = this.findHeldIds(album.id)
-    const takenOutIds = (this.takenOut.get(album.id)?.photoIds ?? []).filter(
-      (id) => !heldIds.includes(id),
-    )
+    const held = new Set(heldIds)
+    const takenOutIds = (this.takenOut.get(album.id)?.photoIds ?? []).filter((id) => !held.has(id))
     const change = this.session.changingAlbums.get(album.id)
     const isTicked = change ? change === 'adding' : heldIds.length > 0
     const isOpen = album.id === this.openAlbum.id

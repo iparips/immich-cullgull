@@ -80,6 +80,18 @@ describe('SessionUndoer', () => {
     })
   })
 
+  it('undoes a delete once, however often it is pressed', async () => {
+    const undoing = Promise.withResolvers<void>()
+    fake.undo.mockReturnValue(undoing.promise)
+
+    const undone = session.undo()
+    await session.undo()
+    undoing.resolve()
+    await undone
+
+    expect(fake.undo).toHaveBeenCalledOnce()
+  })
+
   it('still has a removal to undo that was answered while a delete was being undone', async () => {
     const undoing = Promise.withResolvers<void>()
     fake.undo.mockReturnValue(undoing.promise)

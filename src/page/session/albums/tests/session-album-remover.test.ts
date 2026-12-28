@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { anAlbumChangeOutcome } from '../../../../testUtils/an-album-change-outcome'
 import type { AlbumChangeOutcome } from '../../../../wire/models/album-adds/album-change-outcome'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
@@ -10,15 +11,6 @@ import { AlbumRemoval } from '../album-removal'
 const HOLIDAY = { id: 'album-1', name: 'Holiday' }
 const BEACH = { id: 'album-2', name: 'Beach' }
 const PRINTS = { id: 'album-3', name: 'Prints' }
-
-const anOutcome = (fields: Partial<AlbumChangeOutcome> = {}): AlbumChangeOutcome => ({
-  albumId: BEACH.id,
-  changedIds: [],
-  unchangedIds: [],
-  refusals: [],
-  failure: null,
-  ...fields,
-})
 
 describe('SessionAlbumRemover', () => {
   let fake: ReturnType<typeof aPageApi>
@@ -67,18 +59,21 @@ describe('SessionAlbumRemover', () => {
 
       it('ignores another change to that album', async () => {
         await session.addToAlbum(['c'], BEACH)
+        await session.putBackInAlbum(['c'], BEACH)
         const removedIds = await session.removeFromAlbum(['a'], BEACH)
 
         expect(removedIds).toEqual([])
+        expect(fake.putBackInAlbum).not.toHaveBeenCalled()
         expect(fake.addToAlbum).not.toHaveBeenCalled()
         expect(fake.removeFromAlbum).toHaveBeenCalledOnce()
       })
 
       it('takes photos out of another album, and keeps both messages', async () => {
-        fake.removeFromAlbum.mockResolvedValueOnce(anOutcome({ changedIds: ['a'] }))
+        fake.removeFromAlbum.mockResolvedValueOnce(anAlbumChangeOutcome({ changedIds: ['a'] }))
 
         await session.removeFromAlbum(['a'], PRINTS)
-        await answer(anOutcome({ changedIds: ['a', 'b'] }))
+        expect(session.changingAlbums).toEqual(new Map([[BEACH.id, 'removing']]))
+        await answer(anAlbumChangeOutcome({ changedIds: ['a', 'b'] }))
 
         expect(session.otherAlbums).toEqual({ a: [], b: [] })
         expect(session.message).toBe(
@@ -89,7 +84,9 @@ describe('SessionAlbumRemover', () => {
 
     it('drops the album for those out of it, and returns and remembers those that came out', async () => {
       const { state } = session
-      fake.removeFromAlbum.mockResolvedValue(anOutcome({ changedIds: ['a'], unchangedIds: ['b'] }))
+      fake.removeFromAlbum.mockResolvedValue(
+        anAlbumChangeOutcome({ changedIds: ['a'], unchangedIds: ['b'] }),
+      )
 
       const removedIds = await session.removeFromAlbum(['a', 'b'], BEACH)
 
@@ -103,7 +100,7 @@ describe('SessionAlbumRemover', () => {
 
     it('still names the album under a photo that Immich refused', async () => {
       const refusals = [{ reason: 'no_permission', count: 1 }]
-      fake.removeFromAlbum.mockResolvedValue(anOutcome({ changedIds: ['a'], refusals }))
+      fake.removeFromAlbum.mockResolvedValue(anAlbumChangeOutcome({ changedIds: ['a'], refusals }))
 
       await session.removeFromAlbum(['a', 'b'], BEACH)
 
@@ -113,7 +110,7 @@ describe('SessionAlbumRemover', () => {
     it.each([
       [
         'refuses the whole request',
-        () => Promise.resolve(anOutcome({ failure: 'Immich said no' })),
+        () => Promise.resolve(anAlbumChangeOutcome({ failure: 'Immich said no' })),
         'Immich refused to take 2 photos out of "Beach". Immich said no',
       ],
       [
@@ -137,7 +134,7 @@ describe('SessionAlbumRemover', () => {
     )
 
     it('drops the album, and has nothing to undo, when every photo had left already', async () => {
-      fake.removeFromAlbum.mockResolvedValue(anOutcome({ unchangedIds: ['a', 'b'] }))
+      fake.removeFromAlbum.mockResolvedValue(anAlbumChangeOutcome({ unchangedIds: ['a', 'b'] }))
 
       await session.removeFromAlbum(['a', 'b'], BEACH)
 
@@ -159,13 +156,14 @@ describe('SessionAlbumRemover', () => {
         const removed = session.removeFromAlbum(['a'], HOLIDAY)
         expect(session.isMoving).toBe(true)
         expect(getPhotoIds()).toEqual(['a', 'b', 'c'])
-        removing.resolve(anOutcome({ changedIds: ['a'] }))
+        removing.resolve(anAlbumChangeOutcome({ changedIds: ['a'] }))
         await removed
 
         expect(session.isMoving).toBe(false)
         expect(getPhotoIds()).toEqual(['b', 'c'])
         expect(session.state.album.culledIds).toEqual(new Set())
         expect(session.state.album.pickedIds).toEqual(new Set(['c']))
+        expect(session.history).toEqual(new UndoHistory([new AlbumRemoval(HOLIDAY, ['a'], true)]))
       })
 
       it('sends nothing while marks are being saved', async () => {
