@@ -16,6 +16,16 @@ export class SelectionActions {
     this.selection.clear()
   }
 
+  /** How many groups the selected photos are in. */
+  countGroups(): number {
+    return this.session.state.findGroupsOf([...this.selection.selectedIds]).length
+  }
+
+  /** Keeps the photos, and the selection, so that they can be grouped again at once. */
+  deleteGroups(): void {
+    this.session.update((state) => state.deleteGroupsOf([...this.selection.selectedIds]))
+  }
+
   /** Leaves alone a photo that is picked already. */
   pick(): void {
     this.toggle('picked', this.findUnmarked('picked'))

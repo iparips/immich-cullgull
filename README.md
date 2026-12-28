@@ -129,6 +129,8 @@ There are two ways to plan. Pick the keepers, then press "Delete the unpicked". 
 
 Groups are kept in the browser you made them in, for each album. A group goes once you finish it, or take out its last photo.
 
+To drop a group you do not want, select one of its photos in the grid and press "Delete group, keep photos". The photos stay in the album, and can be grouped again.
+
 Clearing the browser's data for localhost also clears the groups. With one album open in two tabs, the last change to the groups wins.
 
 ## Picks

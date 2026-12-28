@@ -65,6 +65,15 @@ export class CullState {
     return new CullState(this.album, groups, this.currentIndex)
   }
 
+  /** Drops every group holding one of the photos, and marks none of their photos looked at. */
+  deleteGroupsOf(photoIds: readonly string[]): CullState {
+    const deleted = new Set(this.findGroupsOf(photoIds))
+    const groups = this.groups.filter((group) => !deleted.has(group))
+    const current = this.getCurrentGroup()
+    const isKept = current !== null && !deleted.has(current)
+    return new CullState(this.album, groups, isKept ? groups.indexOf(current) : null)
+  }
+
   /** Drops photos no longer in the album from every group. */
   replaceAlbum(album: CullAlbum): CullState {
     const albumIds = new Set(album.photos.map(({ id }) => id))
@@ -86,6 +95,12 @@ export class CullState {
 
   findGroup(groupId: string): PhotoGroup | null {
     return this.groups.find(({ id }) => id === groupId) ?? null
+  }
+
+  /** Each group once, however many of the photos it holds. */
+  findGroupsOf(photoIds: readonly string[]): PhotoGroup[] {
+    const ids = new Set(photoIds)
+    return this.groups.filter((group) => group.photoIds.some((id) => ids.has(id)))
   }
 
   /** Null when the photo is in no group. */

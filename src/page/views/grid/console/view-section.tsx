@@ -5,6 +5,7 @@ import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import type { CullSession } from '../../../session/cull-session'
 import { ControlSection } from '../../sections/control-section'
 import { ChoiceSelect } from './choice-select'
+import { DeleteGroupButton } from './delete-group-button'
 import { FilterControls } from './filter-controls'
 
 const ORDERS: readonly { value: PhotoOrder; label: string }[] = [
@@ -73,6 +74,7 @@ function GroupControls({ arrangement, onArrange, grid }: Omit<ViewSectionProps, 
           onChange={({ target }) => grid.setGapText(target.value)}
         />
       </label>
+      <DeleteGroupButton selected={grid.actions.selected} />
     </>
   )
 }

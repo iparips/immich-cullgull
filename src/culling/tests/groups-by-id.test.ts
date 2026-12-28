@@ -18,6 +18,34 @@ describe('CullState, by group ID', () => {
     })
   })
 
+  describe('findGroupsOf', () => {
+    it('returns each group once for two photos in one and one in another', () => {
+      expect(aState(null).findGroupsOf(['a', 'b', 'd'])).toEqual([first, second])
+    })
+
+    it('returns none for photos in no group', () => {
+      expect(aState(null).findGroupsOf(['ungrouped'])).toEqual([])
+    })
+  })
+
+  describe('deleteGroupsOf', () => {
+    const third = aGroup({ photoIds: ['x', 'y'] })
+    const deleteFrom = (currentIndex: number | null, photoIds: string[]) =>
+      aCullState({ groups: [first, second, third], currentIndex }).deleteGroupsOf(photoIds)
+
+    it('drops the groups of the photos, and marks none looked at', () => {
+      expect(deleteFrom(null, ['a', 'x'])).toEqual(aCullState({ groups: [second] }))
+    })
+
+    it('keeps another group selected at its new place', () => {
+      expect(deleteFrom(2, ['a']).currentIndex).toBe(1)
+    })
+
+    it('selects none when the selected one is dropped', () => {
+      expect(deleteFrom(1, ['c']).currentIndex).toBeNull()
+    })
+  })
+
   describe('replaceGroup', () => {
     it('changes only the one with that id', () => {
       const changed = second.remove(['d'])
