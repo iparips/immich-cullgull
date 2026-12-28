@@ -25,6 +25,10 @@ NODE_ENV=production bun build src/page/index.html --outdir dist --minify --publi
 
 dist/index.html then loads /index-HASH.js and its styles from the root, whatever the page's address. This was tried on 2026-12-27 with bun 1.3.13. Requests to /api already start at the root.
 
+## No Output From TypeScript
+
+tsconfig.json gains `"noEmit": true` in step 5, since bun builds the page and the typecheck script already passes --noEmit. Without it, TypeScript reports that test-files.mjs would be overwritten. That error stops fallow's type-aware pass, which then reports AlbumNavigator.showPhotos and AlbumNavigator.arrange as unused.
+
 ## README Text
 
 Under What It Does, after the bullet on looked-at groups:

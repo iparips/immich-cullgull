@@ -73,3 +73,5 @@ Measured on 2026-12-27 in Chromium's headless shell:
 ### When A Step Is Dropped
 
 The view must not freeze, so usePageAddress shows the new address whether or not the browser took the step. While the browser's path differs from the address on show, the hook pushes that address again every second until it is taken. A reload soon after a long key press then opens the right photo. Going back skips the photos whose steps were dropped.
+
+The built page did this on 2026-12-28 in Chromium, with a step every 25 ms through 300 photos. The view reached photo 300 while the address stopped at 200, and the address caught up 3 seconds after the last step.

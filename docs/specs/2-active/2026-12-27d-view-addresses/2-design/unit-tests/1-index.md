@@ -30,4 +30,4 @@ Tried on 2026-12-27 in happy-dom 21.0.4, with Vitest 4.1.12:
 - src/testUtils/render-album.tsx (new) exports renderAlbum(fake, album, view = ''). It has listAlbums answer with that album, pushes its address with view at the end, and renders App. fake is what aPageApi returns.
 - src/testUtils/move-in-history.ts (new) exports moveInHistory(steps). It calls history.go inside act, so -1 goes back, and resolves once popstate has arrived.
 - Five files call renderAlbum where they now render AlbumView, and keep their assertions bar those named in these files. They are album-view, album-weekly-picks, archiving-a-photo and closing-a-group in src/page/views/tests, and taking-photos-out in src/page/views/grid/album-menu/tests.
-- A reload is tested by unmounting and rendering again. The address, history.state and localStorage stay, as they do in a browser.
+- A reload is tested by reloadPage(fake), also in render-album.tsx, which unmounts and renders App again. The address, history.state and localStorage stay, as they do in a browser.

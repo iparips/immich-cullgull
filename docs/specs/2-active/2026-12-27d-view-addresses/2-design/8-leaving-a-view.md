@@ -70,7 +70,7 @@ useGridPlace stays as it is: it holds where the grid was when a button or key la
 |-------------------|-----------|--------------------------------------|----------------------|
 | One photo         | The photo | None                                 | Yes                  |
 | A group           | None      | Its photos when it opened            | No                   |
-| Selected photos   | None      | Those last compared                  | No                   |
+| Selected photos   | None      | Those last compared, still there     | No                   |
 | Weekly picks      | None      | The screenshots sent                 | Yes                  |
 | None since a load | None      | None                                 | No                   |
 

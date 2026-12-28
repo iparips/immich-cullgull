@@ -51,6 +51,21 @@ class AlbumAddress {
 }
 ```
 
+## The Browser's Steps
+
+```typescript
+// src/page/address/browser-history.ts, new
+/** The browser's own steps, each holding an address. */
+class BrowserHistory {
+  static readAddress(): AlbumAddress | null {} // puts right a path AlbumAddress would write in another way
+  static isAt(address: AlbumAddress | null): boolean {}
+  static push(address: AlbumAddress | null): void {}
+  static replace(address: AlbumAddress | null): void {}
+}
+```
+
+Only usePageAddress calls it. It keeps the calls to window.history out of the hook.
+
 ## What An Address Shows
 
 ```typescript

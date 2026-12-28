@@ -52,7 +52,7 @@ So useCullSession aborts an AbortSignal when it closes, and GroupRepository.save
 
 ### When The Browser Refuses To Store
 
-GroupRepository.save returns false, and the session's message gains "The groups could not be kept in this browser, so a reload will lose them." This shows once per change to the groups. GroupRepository reads window.localStorage inside its own try, because the browser can refuse even that.
+GroupRepository.save returns false, and the session's message gains "The groups could not be kept in this browser, so a reload will lose them." Each change to the groups that is not kept adds it, unless the message already holds it. GroupRepository reads window.localStorage inside its own try, because the browser can refuse even that.
 
 ## The "Delete Group" Button
 
