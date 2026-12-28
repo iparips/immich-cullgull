@@ -30,7 +30,10 @@ function getListStyle({ heightAbove, heightBelow }: DrawnPhotos): CSSProperties 
   } as CSSProperties
 }
 
-interface PhotoCellsProps extends Pick<ComponentProps<'ul'>, 'onClick' | 'onDoubleClick'> {
+interface PhotoCellsProps extends Pick<
+  ComponentProps<'ul'>,
+  'onClick' | 'onDoubleClick' | 'onContextMenu'
+> {
   session: CullSession
   listRef: RefObject<HTMLUListElement | null>
   listing: GridListing

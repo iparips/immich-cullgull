@@ -5,6 +5,7 @@ import { GroupMover } from './group-mover'
 import { MarkSaver } from './mark-saver'
 import { AlbumReloader } from './moves/album-reloader'
 import { MoveSender } from './moves/move-sender'
+import { SessionAlbumAdder } from './session-album-adder'
 import { SessionCuller } from './session-culler'
 import { SessionOpener } from './session-opener'
 import { SessionPhotoMover } from './moves/session-photo-mover'
@@ -16,7 +17,9 @@ type MoveChanges = Pick<
 >
 /** Undo is among them, since it can take back a cull. */
 type MarkChanges = Pick<CullSession, 'toggleMark' | 'cull' | 'toggleFavourite' | 'undo'>
-type SessionChanges = MoveChanges & MarkChanges & Pick<CullSession, 'update' | 'moveOn'>
+type SessionChanges = MoveChanges &
+  MarkChanges &
+  Pick<CullSession, 'update' | 'moveOn' | 'addToAlbum'>
 
 export class CullSessionFactory {
   /** Opens an album, passing on its session once it is read and after every change. */
@@ -38,6 +41,7 @@ export class CullSessionFactory {
     sessionRepository: CullSessionRepository,
   ): SessionChanges {
     const groupMover = new GroupMover(api, sessionRepository)
+    const albumAdder = new SessionAlbumAdder(api, sessionRepository)
     return {
       ...CullSessionFactory.buildMarkChanges(api, albumId, sessionRepository),
       moveOn: () => groupMover.moveOn(),
@@ -45,6 +49,7 @@ export class CullSessionFactory {
       update: (changeFn) => {
         if (!sessionRepository.get().isMoving) sessionRepository.changeState(changeFn)
       },
+      addToAlbum: (photoIds, album) => albumAdder.addToAlbum(photoIds, album),
     }
   }
 

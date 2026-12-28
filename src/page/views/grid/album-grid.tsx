@@ -1,16 +1,23 @@
+import type { PageApi } from '../../../page-api'
+import { useAlbumMenu } from '../../hooks/grid/album-menu/use-album-menu'
 import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
 import { ShortcutsPane } from '../shortcuts-pane'
+import { AlbumMenu } from './album-menu/album-menu'
 import { GridConsole } from './console/grid-console'
 import { PhotoCells } from './photo-cells'
 
 interface AlbumGridProps extends AlbumGridPorts {
   /** Whether one press may delete every unpicked photo listed, looked at or not. */
   canDeleteUnpicked: boolean
+  api: PageApi
+  /** Left out of the menu, since its photos are in it already. TIMELINE_ID for the timeline. */
+  openAlbumId: string
 }
 
 export function AlbumGrid(props: AlbumGridProps) {
-  const { session, arrangement, onArrange, canDeleteUnpicked } = props
+  const { session, arrangement, onArrange, canDeleteUnpicked, api, openAlbumId } = props
   const grid = useAlbumGrid(props)
+  const { target, handleContextMenu, close } = useAlbumMenu(grid.selection.selectedIds)
   return (
     <div className="grid-layout">
       <PhotoCells
@@ -24,9 +31,11 @@ export function AlbumGrid(props: AlbumGridProps) {
         returnPlace={grid.returnPlace}
         onClick={grid.handleClick}
         onDoubleClick={grid.handleDoubleClick}
+        onContextMenu={handleContextMenu}
       />
       <GridConsole {...{ session, arrangement, onArrange, canDeleteUnpicked, grid }} />
       <ShortcutsPane {...grid.pane} />
+      {target && <AlbumMenu {...{ api, session, openAlbumId, target }} onClose={close} />}
     </div>
   )
 }

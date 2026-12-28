@@ -4,7 +4,7 @@ import type { PhotoMove } from './photo-move'
 
 const MOST_NAMES = 10
 
-const countPhotos = (count: number) => `${count} ${count === 1 ? 'photo' : 'photos'}`
+export const countPhotos = (count: number) => `${count} ${count === 1 ? 'photo' : 'photos'}`
 
 /** Says what a move did, naming the photos it left in the album. */
 export class MoveReport {

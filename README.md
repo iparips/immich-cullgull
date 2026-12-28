@@ -16,13 +16,14 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 6. [Picks](#picks)
 7. [Culls](#culls)
 8. [Archiving](#archiving)
-9. [Finishing A Group](#finishing-a-group)
-10. [The Timeline](#the-timeline)
-11. [Years And Order](#years-and-order)
-12. [Deleting And Restoring](#deleting-and-restoring)
-13. [Memory](#memory)
-14. [Starting Again](#starting-again)
-15. [Licence](#licence)
+9. [Adding To An Album](#adding-to-an-album)
+10. [Finishing A Group](#finishing-a-group)
+11. [The Timeline](#the-timeline)
+12. [Years And Order](#years-and-order)
+13. [Deleting And Restoring](#deleting-and-restoring)
+14. [Memory](#memory)
+15. [Starting Again](#starting-again)
+16. [Licence](#licence)
 
 ## What It Does
 
@@ -31,6 +32,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Marks each photo as a keeper or to be deleted, and archives photos at once. Immich favourites show a star and start out as keepers.
 - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes and archives back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
+- Adds photos to another album from a right-click menu.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
@@ -44,9 +46,10 @@ You need [Bun](https://bun.sh) and a running Immich server.
 2. In Immich, create an API key under Account Settings, API Keys, with the permissions below.
 3. Copy .env.example to .env, then fill in your Immich address and the key.
 
-The key needs these nine permissions:
+The key needs these ten permissions:
 
 - album.read
+- albumAsset.create
 - asset.read
 - asset.view
 - asset.download
@@ -56,7 +59,7 @@ The key needs these nine permissions:
 - tag.create
 - tag.asset
 
-Only archiving and changing favourites use asset.update. Without it, everything else still works.
+Only archiving and changing favourites use asset.update. Only adding photos to albums uses albumAsset.create. Without them, everything else still works.
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
@@ -144,6 +147,15 @@ Archiving happens at once, and the undo button takes it back. It needs no mark, 
 - Earlier versions marked photos to archive later, as the tag "to-be-archived" in Immich. Such a photo reads "To archive", and "Delete the unpicked" leaves it alone. Archive it, or press P twice to take the mark off.
 - Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
+
+## Adding To An Album
+
+Right-click a photo in the album grid to add it to another album. Right-click a selected photo to add every selected one. The menu says how many it will add.
+
+- The last album you added to here is at the top, and the rest run from Z to A. Type in the search bar to find one by name.
+- The photos stay in the album you are in, with their marks. To take one out of an album again, use Immich.
+- Shared albums that you may only view are not listed.
+- The page remembers the last album in state/last-album.txt. Until your first add, or after you delete that file, the album that Immich updated last is at the top.
 
 ## Finishing A Group
 

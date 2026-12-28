@@ -15,6 +15,8 @@ export function aPageApi() {
     applyMarks: vi.spyOn(api, 'applyMarks'),
     archive: vi.spyOn(api, 'archive'),
     undo: vi.spyOn(api, 'undo'),
+    listAddableAlbums: vi.spyOn(api, 'listAddableAlbums'),
+    addToAlbum: vi.spyOn(api, 'addToAlbum'),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

@@ -24,7 +24,7 @@ export class AlbumSorter {
     label,
   }))
 
-  static sort(albums: readonly AlbumSummary[], order: AlbumOrder): AlbumSummary[] {
+  static sort<T extends AlbumSummary>(albums: readonly T[], order: AlbumOrder): T[] {
     return albums.toSorted(ORDERS[order].compareFn)
   }
 }

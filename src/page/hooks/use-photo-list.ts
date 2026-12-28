@@ -92,7 +92,12 @@ function countToNextRow(list: HTMLElement, index: number, direction: Direction):
 /** Passes on which photo was clicked, on which of its buttons, and whether with Shift. */
 function readClick(event: MouseEvent, onPhotoClick: PhotoClickHandler): void {
   const target = event.target as Element
-  const photoId = target.closest<HTMLElement>('[data-photo-id]')?.dataset.photoId
+  const photoId = findPhotoId(target)
   const action = target.closest<HTMLElement>('[data-action]')?.dataset.action
   if (photoId) onPhotoClick(photoId, action, event.shiftKey)
+}
+
+/** The photo whose cell holds the element. Null when it is in none. */
+export function findPhotoId(element: Element): string | null {
+  return element.closest<HTMLElement>('[data-photo-id]')?.dataset.photoId ?? null
 }

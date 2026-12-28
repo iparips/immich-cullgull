@@ -1,3 +1,5 @@
+import type { AddableAlbums } from '../wire/models/album-adds/addable-albums'
+import type { AlbumAddOutcome } from '../wire/models/album-adds/album-add-outcome'
 import type { AlbumContents } from '../wire/models/album-contents'
 import type { AlbumSummary } from '../wire/models/album-summary'
 import type { FetchFn } from '../wire/models/fetch-fn'
@@ -47,6 +49,14 @@ export class PageApi {
 
   async undo(request: UndoRequest): Promise<void> {
     await this.send('/api/undo', { method: 'POST', body: JSON.stringify(request) })
+  }
+
+  listAddableAlbums(): Promise<AddableAlbums> {
+    return this.readJson('/api/addable-albums')
+  }
+
+  addToAlbum(albumId: string, photoIds: readonly string[]): Promise<AlbumAddOutcome> {
+    return this.postJson(`/api/albums/${albumId}/photos`, { photoIds })
   }
 
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {

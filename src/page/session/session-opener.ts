@@ -22,8 +22,7 @@ export class SessionOpener {
 
   private async readOtherAlbumNames(albumId: string): Promise<void> {
     try {
-      const otherAlbumNames = await this.api.readOtherAlbumNames(albumId)
-      this.sessionRepository.change({ otherAlbumNames })
+      this.sessionRepository.setOtherAlbumNames(await this.api.readOtherAlbumNames(albumId))
     } catch (error) {
       const message = 'Other albums could not be read, so nothing can be deleted. Reload the page.'
       this.sessionRepository.addToMessage(`${message} ${(error as Error).message}`)

@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
+import { anAddableAlbum } from '../../../testUtils/an-addable-album'
 import { stubResizeObserver } from '../../../testUtils/fake-layout'
 import { AlbumView } from '../album-view'
 
@@ -225,6 +226,38 @@ describe('AlbumView', () => {
     expect(
       screen.getByRole('alert').nextElementSibling?.contains(screen.getByText('1 of 2')),
     ).toBeTruthy()
+  })
+
+  it('offers every album but the open one when a photo in the grid is right-clicked', async () => {
+    const albums = [
+      anAddableAlbum({ id: 'album-1', name: 'Beach Holiday' }),
+      anAddableAlbum({ id: 'album-2', name: 'Prints' }),
+    ]
+    fake.listAddableAlbums.mockResolvedValue({ albums, lastAlbumId: null })
+    render(<AlbumView api={fake.api} album={album} />)
+
+    fireEvent.contextMenu(await screen.findByAltText('a.jpg'))
+
+    expect(await screen.findByText('Prints')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Beach Holiday' })).toBeNull()
+  })
+
+  it.each([
+    ['alone', () => fireEvent.doubleClick(screen.getByAltText('a.jpg'))],
+    [
+      'side by side',
+      () => ['a', 'Enter'].forEach((key) => fireEvent.keyDown(document.body, { key })),
+    ],
+  ])("leaves the browser's menu alone when a photo is opened %s", async (_, openFn) => {
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    openFn()
+
+    const isLeftToBrowser = fireEvent.contextMenu(screen.getByAltText('a.jpg'))
+
+    expect(document.querySelector('.grid')).toBeNull()
+    expect(isLeftToBrowser).toBe(true)
+    expect(screen.queryByRole('dialog')).toBeNull()
   })
 
   it("shows the session's message", async () => {

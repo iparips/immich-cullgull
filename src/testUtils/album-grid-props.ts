@@ -1,5 +1,6 @@
 import { vi } from 'vitest'
 import { GridArrangement } from '../page/hooks/grid/grid-arrangement'
+import { aPageApi } from './a-page-api'
 
 /** What AlbumGrid is given besides its session, with a fresh mock for each callback. */
 export function albumGridProps() {
@@ -12,5 +13,7 @@ export function albumGridProps() {
     onLeave: vi.fn(),
     onCompare: vi.fn(),
     onView: vi.fn(),
+    api: aPageApi().api,
+    openAlbumId: 'album-1',
   }
 }

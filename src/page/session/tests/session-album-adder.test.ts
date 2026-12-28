@@ -1,0 +1,132 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+import { aPageApi } from '../../../testUtils/a-page-api'
+import { aPhoto } from '../../../testUtils/a-photo'
+import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-outcome'
+import type { OtherAlbumNames } from '../../../wire/models/other-album-names'
+import type { CullSession } from '../cull-session'
+import { CullSessionFactory } from '../cull-session-factory'
+
+const BEACH = { id: 'album-2', name: 'Beach' }
+
+const anOutcome = (inAlbumIds: string[]): AlbumAddOutcome => ({
+  albumId: BEACH.id,
+  inAlbumIds,
+  addedCount: inAlbumIds.length,
+  alreadyInCount: 0,
+  refusals: [],
+  rememberFailure: null,
+})
+
+describe('SessionAlbumAdder', () => {
+  let fake: ReturnType<typeof aPageApi>
+  let session: CullSession
+
+  const openAlbum = () =>
+    CullSessionFactory.open(fake.api, 'album-1', (changed) => {
+      session = changed
+    })
+
+  /** Opens the album with its names still being read. Returns the function that ends the reading. */
+  const openWhileReadingNames = async () => {
+    const reading = Promise.withResolvers<OtherAlbumNames>()
+    fake.readOtherAlbumNames.mockReturnValue(reading.promise)
+    const opening = openAlbum()
+    await expect.poll(() => fake.readOtherAlbumNames.mock.calls.length).toBe(1)
+    return async (names: OtherAlbumNames) => {
+      reading.resolve(names)
+      await opening
+    }
+  }
+
+  beforeEach(() => {
+    fake = aPageApi()
+    fake.readAlbum.mockResolvedValue({
+      photos: ['a', 'b'].map((id) => aPhoto({ id })),
+      pickedIds: [],
+      culledIds: ['b'],
+      toArchiveIds: [],
+      lookedAtIds: [],
+      isTrashOn: true,
+      fullSizePixelBudget: 9,
+    })
+    fake.readOtherAlbumNames.mockResolvedValue({ a: ['Prints'] })
+  })
+
+  describe('addToAlbum', () => {
+    it('names the album under each photo in it, and changes nothing else', async () => {
+      await openAlbum()
+      const { state } = session
+      fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+
+      await session.addToAlbum(['a', 'b'], BEACH)
+
+      expect(fake.addToAlbum.mock.calls).toEqual([['album-2', ['a', 'b']]])
+      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'] })
+      expect(session.state).toBe(state)
+    })
+
+    it('reports the count in place of an older message', async () => {
+      await openAlbum()
+      fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+      await session.addToAlbum(['a'], { id: 'album-3', name: 'Recipes' })
+
+      await session.addToAlbum(['a'], BEACH)
+
+      expect(session.message).toBe('1 photo added to "Beach".')
+    })
+
+    it('shows the name with the others once they arrive, when they are still being read', async () => {
+      const finishReading = await openWhileReadingNames()
+      fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+
+      await session.addToAlbum(['a'], BEACH)
+      expect(session.otherAlbumNames).toBeNull()
+
+      await finishReading({ a: ['Prints'] })
+      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'] })
+    })
+
+    it('leaves the names null when they could not be read', async () => {
+      fake.readOtherAlbumNames.mockRejectedValue(new Error('Immich said no'))
+      await openAlbum()
+      fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+
+      await session.addToAlbum(['a'], BEACH)
+
+      expect(session.otherAlbumNames).toBeNull()
+    })
+
+    it('gives the reason and changes no name when the server refuses', async () => {
+      await openAlbum()
+      fake.addToAlbum.mockRejectedValue(new Error('The API key lacks albumAsset.create.'))
+
+      await session.addToAlbum(['a'], BEACH)
+
+      expect(session.message).toBe(
+        'The photos were not added to "Beach". The API key lacks albumAsset.create.',
+      )
+      expect(session.otherAlbumNames).toEqual({ a: ['Prints'] })
+    })
+
+    it("adds while photos are being moved, and keeps the move's message", async () => {
+      await openAlbum()
+      const adding = Promise.withResolvers<AlbumAddOutcome>()
+      fake.addToAlbum.mockReturnValue(adding.promise)
+      fake.applyMarks.mockResolvedValue({
+        trashedIds: ['b'],
+        archivedIds: [],
+        keptIds: [],
+        failure: null,
+      })
+
+      const moved = session.trashCulled(['b'])
+      expect(session.isMoving).toBe(true)
+      const added = session.addToAlbum(['a'], BEACH)
+      await moved
+      adding.resolve(anOutcome(['a']))
+      await added
+
+      expect(session.message).toBe(`1 photo moved to Immich's trash. 1 photo added to "Beach".`)
+    })
+  })
+})

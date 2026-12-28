@@ -78,7 +78,8 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
     <>
       <AlbumHeader name={name} hasAlbumsLink />
       <AlbumGrid
-        {...{ session, viewedId, arrangement, returnPlace }}
+        {...{ api, session, viewedId, arrangement, returnPlace }}
+        openAlbumId={albumId}
         onArrange={setArrangement}
         // The timeline can be the whole library, so only a group's rest or the culled go.
         canDeleteUnpicked={albumId !== TIMELINE_ID}

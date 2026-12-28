@@ -47,6 +47,32 @@ describe('PageApi', () => {
     })
   })
 
+  describe('adding to an album', () => {
+    const outcome = { albumId: 'album-2', addedCount: 2 }
+
+    it("returns the albums and the last album's ID from listAddableAlbums", async () => {
+      const addable = { albums: [], lastAlbumId: 'album-2' }
+      fetchFn.mockResolvedValue(Response.json(addable))
+
+      const answer = await api.listAddableAlbums()
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/addable-albums', {})
+      expect(answer).toEqual(addable)
+    })
+
+    it('sends the photos and returns the outcome from addToAlbum', async () => {
+      fetchFn.mockResolvedValue(Response.json(outcome))
+
+      const answer = await api.addToAlbum('album-2', ['a', 'b'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-2/photos', {
+        method: 'POST',
+        body: '{"photoIds":["a","b"]}',
+      })
+      expect(answer).toEqual(outcome)
+    })
+  })
+
   describe('changing', () => {
     it('sends the mark from setMark', async () => {
       await api.setMark('photo-1', 'culled')

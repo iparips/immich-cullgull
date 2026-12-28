@@ -472,6 +472,74 @@ dialog::backdrop {
   background: rgb(0 0 0 / 60%);
 }
 
+/* AlbumMenu sets --pointer-x and --pointer-y. Its size is fixed, so that it always fits the window. */
+.album-menu {
+  --menu-width: 280px;
+  --menu-height: min(420px, 100vh - 16px);
+  position: fixed;
+  inset: auto;
+  top: max(8px, min(var(--pointer-y), 100vh - var(--menu-height) - 8px));
+  left: max(8px, min(var(--pointer-x), 100vw - var(--menu-width) - 8px));
+  width: var(--menu-width);
+  height: var(--menu-height);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.album-menu::backdrop {
+  background: transparent;
+}
+
+.album-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 14px 16px;
+}
+
+.album-menu-content > * {
+  flex: none;
+}
+
+.album-menu h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.album-menu input {
+  width: 100%;
+  background: var(--background);
+}
+
+.album-menu .album-menu-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.album-menu-list p {
+  margin: 0;
+}
+
+.album-menu-list button {
+  width: 100%;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-album {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #454c55;
+  padding-bottom: 2px;
+}
+
 .pane-title {
   display: flex;
   align-items: center;
