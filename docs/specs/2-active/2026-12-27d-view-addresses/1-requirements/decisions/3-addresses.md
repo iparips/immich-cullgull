@@ -1,9 +1,45 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Decisions: What an address holds
+
+## D13: Do a group and selected photos share an address? [resolved 2026-12-28]
+
+### Decision
+
+Option 2. The user asked whether a group needs an address of its own, since both open the same page, and agreed to this.
+
+### Problem
+
+Photos selected in the grid and a group both open the side-by-side view. A group is saved in the browser and can be finished. A selection is a one-off choice that nothing saves.
+
+Scenario: the user opens a group, bookmarks it, then opens the bookmark in a new tab.
+
+### Option 1: One Address For Both
+
+The user sees the album's grid, since the address does not say which photos to show.
+
+Pros
+- One address for one page.
+
+Cons
+- "Next group" has to find its group some other way.
+
+### Option 2: One Path, With The Group's ID At The End
+
+The user sees the group. A selection has the address /album/ALBUM/compare, and a group /album/ALBUM/compare/GROUP.
+
+Pros
+- The addresses show that both are the same page.
+
+Cons
+- Two forms of one address to read and write.
+
+### Recommendation
+
+Option 2: a group's address has to name the group, or it cannot be bookmarked.
 
 ## D3: Does an address name a photo by its number or its Immich ID? [resolved 2026-12-27]
 

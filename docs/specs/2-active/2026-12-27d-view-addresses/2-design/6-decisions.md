@@ -1,11 +1,11 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Design Decisions
 
-D1 to D8 are in the [requirements decisions](../1-requirements/decisions/1-index.md).
+D1 to D8, and D10 to D13, are in the [requirements decisions](../1-requirements/decisions/1-index.md).
 
 ## D9: Is the year chosen in the grid part of the address? [resolved 2026-12-27]
 
@@ -46,9 +46,10 @@ Option 1: it is a filter on the grid, which is why "Show unpicked" is in the add
 
 ## Assumptions
 
-- Ungrouping a group's last photo opens the grid, not the next group. If the user expects the next one, CullState.replaceGroup selects it instead.
+- Archiving the open photo adds a step, like every other move, so going back to it opens the grid and says why. If that annoys after several in a row, useMissingView replaces the address instead.
 - Taking a photo out of a comparison adds no step, since its address stays the same, so going back does not undo it. If it should, that call pushes instead of replacing.
-- "Group by time" makes new groups even where the photos are the same, so going back to an older time group opens the grid. If that annoys, unchanged groups can keep their id.
+- "Auto group" makes new groups even where the photos are the same, so going back to an older time group opens the grid. If that annoys, unchanged groups can keep their id.
 - The page is used in Chrome. Safari may throw an error after a burst of address changes, and usePageAddress.push would then have to catch it.
 - An album deleted in Immich leaves its small entry of groups in the browser. If those add up, the page can remove entries for albums not in the list.
+- Choosing an album in the list does not read the list again, so an album deleted in Immich since then shows that it could not be opened. If it should lead back to the list, useAlbumName has to read it every time.
 - Going back to the list of albums and straight in again can read the album before a pick has been saved, though the pick still reaches Immich. If this is noticed, the list has to wait for unsaved picks.

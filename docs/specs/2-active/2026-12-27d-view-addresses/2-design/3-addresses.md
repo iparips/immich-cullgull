@@ -1,93 +1,66 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Addresses
 
-How the address decides what shows, and what happens when it leads nowhere.
-
-## Table of Contents
-
-1. [What Each Address Looks Like](#what-each-address-looks-like)
-2. [The Address Is The One Source](#the-address-is-the-one-source)
-3. [What The Address Shows](#what-the-address-shows)
-4. [What Stays Outside The Address](#what-stays-outside-the-address)
-5. [Limits Of The Browser](#limits-of-the-browser)
+How the address decides what shows. [8-leaving-a-view.md](8-leaving-a-view.md) covers an address that leads nowhere.
 
 ## What Each Address Looks Like
 
-| View                       | Address                         | Kept with the step, not in the address |
-|----------------------------|---------------------------------|----------------------------------------|
-| List of albums             | /                               | -                                      |
-| An album's grid            | /album/ALBUM                    | -                                      |
-| One photo                  | /album/ALBUM/photo/PHOTO        | -                                      |
-| A group                    | /album/ALBUM/group/GROUP        | -                                      |
-| Selected photos, compared  | /album/ALBUM/compare            | The photos' IDs                        |
+| View                       | Address                         | Kept outside the address                       |
+|----------------------------|---------------------------------|------------------------------------------------|
+| List of albums             | /                               | -                                              |
+| An album's grid            | /album/ALBUM                    | -                                              |
+| One photo                  | /album/ALBUM/photo/PHOTO        | -                                              |
+| A group                    | /album/ALBUM/compare/GROUP      | -                                              |
+| Selected photos, compared  | /album/ALBUM/compare            | The photos' IDs, with the browser's step       |
+| Weekly picks               | /album/ALBUM/weekly-picks       | The screenshots, in memory until the view goes |
 
 - ALBUM and PHOTO are Immich IDs. GROUP is the ID in [4-groups.md](4-groups.md).
-- "Photos not in an album" has the address /album/no-album, from NO_ALBUM_ID. AlbumScreen compares the address's album ID with it to set canDeleteUnpicked.
-- The grid's filter ends every address inside an album, as in `?show=unpicked&year=2021`. The year is a parameter per D9 in [6-decisions.md](6-decisions.md).
+- The timeline has the address /album/timeline, from TIMELINE_ID.
 - An ID holds only letters, digits, hyphens and underscores. The album's ID goes into a request path, so a crafted address must not reach another one.
 
-AlbumAddress (new) reads and writes these. It is a value, and null stands for the list of albums. Each of its move methods keeps the album and the filter, so no caller has to carry them.
+### The Filters
+
+They end every address inside an album, as in `?show=starred-or-picked&year=2021&orientation=portrait&month=on`. Each is left out when it is not set.
+
+| Parameter   | Values                                                    | Left out for               |
+|-------------|-----------------------------------------------------------|----------------------------|
+| show        | unpicked, culled, picked, starred, starred-or-picked      | All marks                  |
+| year        | Four digits                                               | All years                  |
+| orientation | landscape, portrait                                       | All orientations           |
+| month       | on, off                                                   | How that album starts      |
+
+- The timeline starts with "Group by month" on, so only `month=off` is ever written there. An album starts with it off, so only `month=on` is.
+- Any other value counts as not set, and any other parameter is dropped.
+
+AlbumAddress (new) reads and writes addresses. It is a value, and null stands for the list of albums. It holds the filters as a GridArrangement, which GridSearch (new) turns to and from the parameters. Each of its move methods keeps the album and the arrangement, so no caller has to carry them.
 
 ## The Address Is The One Source
 
-usePageAddress (new) runs once, in App. It holds the current address and gives two ways to change it:
+usePageAddress (new) runs once, in App. It holds the current address and gives three ways to change it:
 
 - push adds a step. Every button and key that changes the address uses it, per D7.
+- pushFrom does the same, but only while the step it names still shows. A delete that ends late uses it, so that it cannot close a view opened since.
 - replace changes the current step. It serves an address that leads nowhere, and taking a photo out of a comparison.
 
 It listens for popstate, which the browser sends on back and forward, and reads the address again. When the path is not one AlbumAddress would write, it replaces it with the one it would. So /album/ALBUM/compare with no photos becomes the grid's address, and an unknown path becomes the list of albums.
 
-The browser would also restore its own scroll position on going back. usePageAddress sets history.scrollRestoration to manual, since the grid scrolls to the photo last viewed.
+The browser would also restore its own scroll position on going back. usePageAddress sets history.scrollRestoration to manual, since the grid finds its own place.
 
 ### Moving Does Not Read The Album Again
 
-App renders AlbumView with the album's ID as its key. While that ID stays, AlbumView and the session in useCullSession stay too. So groups, unsaved picks and "Undo delete" survive every move inside an album, and only the views under it are swapped.
+App renders AlbumView with the album's ID as its key. While that ID stays, AlbumView and the session in useCullSession stay too. So groups, unsaved picks and what undo can take back survive every move inside an album, and only the views under it are swapped.
 
 "Choose another album" stays a plain link to /, which loads the page afresh as it does today. Going back to the list with the browser closes the session without a load, as [4-groups.md](4-groups.md) describes.
 
 ### The Album's Name
 
-An address holds no name. useAlbumName (new) reads the list of albums once when AlbumView opens, beside the album itself. "Photos not in an album" needs no lookup. Until the name is known, or if the list cannot be read, the heading says "Album".
+An address holds no name. App remembers the album last chosen in the list, and passes on its name when the address holds the same ID. The timeline's name is fixed. For any other album, useAlbumName (new) reads the list of albums once when AlbumView opens, beside the album itself. Until the name is known, or if the list cannot be read, the heading and the album menu say "Album".
 
 An album missing from that list is gone. The hook then replaces the address with the list of albums, and says why. It ignores an answer that arrives after AlbumView has closed, which would otherwise move the user off another view.
-
-## What The Address Shows
-
-AddressedView.find (new) looks the address up in the album as it is now: its photo, its group, or those of its compared photos still in the album. When none is left it gives the reason, one of these:
-
-- "That photo is no longer in this album."
-- "That group is no longer here. It was finished or deleted."
-- "Those photos are no longer in this album."
-
-The gone album's text is "That album is no longer in Immich."
-
-AlbumScreen renders nothing while there is a reason, and useMissingView (new) moves on before the browser paints:
-
-| What went missing                               | Move                                                     |
-|-------------------------------------------------|----------------------------------------------------------|
-| The group that was on screen at this address    | push the group now selected, or the grid when there is none |
-| Anything else                                   | replace with the grid, and show the reason               |
-
-The first row is "Next group", "Delete the rest" and ungrouping the last photo: the group went while the user watched, so no reason is needed. The hook remembers the ID of the group on screen in a ref, and clears it in every other view. "Delete the rest" can finish after the user has left, and then nothing moves.
-
-It runs in useLayoutEffect, and is the only place that moves on from a finished group. "Back to the grid" finishes the group and pushes the grid in the same key press, so React renders both at once and the hook sees no missing group.
-
-A reason shows as an alert above the view, and goes at the next change of address.
-
-### An Album That Could Not Be Read
-
-With no photos, every photo and group would look missing, and a short failure of Immich would lose the user's place. So AlbumView shows AlbumScreen only once SessionContents.isAlbumRead (new field) is true. Until then the message shows alone, and a reload tries the same address again.
-
-## What Stays Outside The Address
-
-- The photo the grid starts at. useViewedId (new) remembers it, and after a group the grid starts at that group's first photo, as today.
-- The selected group in the grid. useShownGroup (new) selects the group on screen, and again when isTrashing ends, because CullSession.update is ignored until then.
-- The order of the photos. It stays in the session, so it survives moves, and a reload goes back to the order the album opens in.
-- Which comparison is on screen, since two of them share one address. PageNavigation.step counts moves and is part of CompareView's key, and taking a photo out does not change it.
 
 ## Limits Of The Browser
 
@@ -99,4 +72,4 @@ Measured on 2026-12-27 in Chromium's headless shell:
 
 ### When A Step Is Dropped
 
-The view must not freeze, so usePageAddress.push shows the new address whether or not the browser took the step. While the browser's path differs from the address on show, the hook pushes that address again every second until it is taken. A reload soon after a long key press then opens the right photo. Going back skips the photos whose steps were dropped.
+The view must not freeze, so usePageAddress shows the new address whether or not the browser took the step. While the browser's path differs from the address on show, the hook pushes that address again every second until it is taken. A reload soon after a long key press then opens the right photo. Going back skips the photos whose steps were dropped.

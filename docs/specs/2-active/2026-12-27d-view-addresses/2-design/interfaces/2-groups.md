@@ -1,11 +1,11 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Group Interfaces
 
-## Groups By Id
+## Groups By ID
 
 ```typescript
 // src/culling/photo-group.ts
@@ -16,13 +16,13 @@ class PhotoGroup {
 }
 ```
 
-Every `new PhotoGroup` in the repo, and where its id comes from:
+Every `new PhotoGroup` in the repo, and where its ID comes from:
 
 - TimeGrouper.group and CullState.groupByHand - call PhotoGroup.build instead
 - PhotoGroup.remove - passes this.id
-- GroupRepository.read (new) - passes the stored id
-- aGroup in src/testUtils/a-group.ts - gains an id field, "group" by default. A test with two groups names both
-- src/culling/tests/photo-group.test.ts, time-grouper.test.ts and cull-state.test.ts - name an id, or compare photoIds where the id is random
+- GroupRepository.read (new) - passes the stored ID
+- aGroup in src/testUtils/a-group.ts - gains an id field, by default its photo IDs joined by a hyphen, so that two groups differ
+- src/culling/tests/photo-group.test.ts, time-grouper.test.ts and cull-state.test.ts - name an ID, or compare photoIds where the ID is random
 
 ```typescript
 // src/culling/cull-state.ts
@@ -31,13 +31,12 @@ class CullState {
   findGroupsOf(photoIds: readonly string[]): PhotoGroup[] {} // new, each group once
   selectGroup(groupId: string): CullState {} // took an index. Unchanged when there is no such group
   moveOn(groupId: string): CullState {} // took nothing. Unchanged when there is no such group
-  replaceGroup(group: PhotoGroup): CullState {} // was replaceCurrentGroup. Finds it by id, drops it when empty
+  replaceGroup(group: PhotoGroup): CullState {} // was replaceCurrentGroup. Finds it by ID, drops it when empty
   deleteGroupsOf(photoIds: readonly string[]): CullState {} // new, marks nothing looked at
-  // selectAnyGroup is removed
 }
 ```
 
-The constructor, findGroupIndex, getCurrentGroup, groupByTime, groupByHand and replaceAlbum keep their signatures.
+The constructor, findGroupIndex, findGroupToOpen, getCurrentGroup, groupByTime, groupByHand, sortPhotos and replaceAlbum keep their signatures.
 
 ## The Session
 
@@ -48,55 +47,66 @@ interface SessionContents {
 }
 interface CullSession extends SessionContents {
   moveOn(groupId: string): Promise<void> // gains groupId
-  trashRestOfGroup(groupId: string): Promise<void> // gains groupId
+  trashGroupUnpicked(groupId: string): Promise<void> // gains groupId
 }
 
 // src/page/session/group-mover.ts
 class GroupMover {
-  moveOn(groupId: string): Promise<void> {} // gains groupId
+  moveOn(groupId: string, message: string | null = null): Promise<void> {} // gains groupId
 }
 
-// src/page/session/session-trasher.ts
-class SessionTrasher {
-  trashRestOfGroup(groupId: string): Promise<void> {} // gains groupId
+// src/page/session/moves/session-photo-mover.ts
+class SessionPhotoMover {
+  trashGroupUnpicked(groupId: string): Promise<void> {} // gains groupId, and passes it to GroupMover.moveOn
 }
 ```
 
-- CullSessionFactory.buildChanges passes groupId through to both.
-- GroupComparison calls them with its group's id, and calls CullState.replaceGroup from takeOut. Its constructor is unchanged.
-- aCullSession in src/testUtils/a-cull-session.ts and NOTHING_READ_YET in cull-session-repository.ts each gain isAlbumRead: true in the first, false in the second.
+- CullSessionFactory.buildChanges and CullSessionFactory.buildMoveChanges pass groupId through.
+- aCullSession in src/testUtils/a-cull-session.ts gains isAlbumRead: true, and NOTHING_READ_YET in cull-session-repository.ts gains false. Both come with step 2 of the build.
 
-## Opening And Deleting Groups In The Grid
+## Opening Groups
+
+Every onCompare takes the group's ID in place of its photos' IDs.
 
 ```typescript
-// src/page/hooks/grid/grid-actions.ts
-interface ScreenOpeners {
-  onCompare: (groupId: string) => void // gains groupId
+// src/page/hooks/group-opener.ts
+class GroupOpener {
+  // Passes on the group's ID. Selects nothing once useShownGroup does it, in step 5 of the build
+  static open(session: CullSession, groupIndex: number | null, onCompare: (groupId: string) => void): void {}
 }
-class GridActions {
-  // selectGroupOf, private, finds the group by its photo and passes its id to CullState.selectGroup
-  compareGroup(): void {} // same signature. Passes on the selected group's id, or the first's, and selects nothing
-  deleteGroups(): void {} // new. Deletes the groups of the selected photos
+
+// src/page/hooks/grid/grid-opener.ts
+interface ScreenOpeners {
+  onCompare: (groupId: string) => void // took groupIds
 }
 
 // src/page/hooks/photo/photo-actions.ts
 interface PhotoScreens {
-  onCompare: (groupId: string) => void // gains groupId
-}
-class PhotoActions {
-  viewGroup(): void {} // same signature. Passes on the group's id, and selects nothing
+  onCompare: (groupId: string) => void // took groupIds
+  // onArchived is removed in step 5 of the build: useMissingView shows the next photo
 }
 
-// src/page/views/grid/delete-group-button.tsx, new
-interface DeleteGroupButtonProps {
-  groupCount: number
-  onDelete: () => void
-}
-function DeleteGroupButton(props: DeleteGroupButtonProps): JSX.Element {}
-
-// src/page/views/grid/grid-toolbar.tsx
-interface GridToolbarProps {
-  selectedGroupCount: number // new. AlbumGrid counts CullState.findGroupsOf for the selected photos
-  onDeleteGroups: () => void // new
+// src/page/hooks/side-by-side/group-comparison.ts
+class GroupComparison {
+  constructor(session: CullSession, group: PhotoGroup, onOpenNext: (groupId: string) => void) {} // onOpenNext took groupIds
 }
 ```
+
+- buildScreens in src/page/hooks/grid/leaving-screens.ts wraps onCompare as it does now, with the new parameter type.
+- GridActions.selectGroupOf, private, finds the group by its photo and passes its ID to CullState.selectGroup.
+- GroupComparison calls CullSession.moveOn, CullSession.trashGroupUnpicked and CullState.replaceGroup with its own group.
+
+## Deleting Groups In The Grid
+
+```typescript
+// src/page/hooks/grid/selection-actions.ts
+class SelectionActions {
+  countGroups(): number {} // new. Those the selected photos are in
+  deleteGroups(): void {} // new. Keeps the selection
+}
+
+// src/page/views/grid/console/delete-group-button.tsx, new
+function DeleteGroupButton(props: { selected: SelectionActions }): JSX.Element {}
+```
+
+GroupControls in view-section.tsx renders it last, with grid.actions.selected.

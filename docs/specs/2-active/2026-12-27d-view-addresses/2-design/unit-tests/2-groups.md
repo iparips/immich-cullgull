@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Group Tests
@@ -21,17 +21,15 @@ gives two groups of the same photos different ids
 
 ### remove
 
-Test file: src/culling/tests/photo-group.test.ts. It keeps the id, which the existing test also expects.
+Test file: the same. It keeps the id, which the existing test also expects.
 
-## TimeGrouper
-
-### group
+## TimeGrouper.group
 
 Test file: src/culling/tests/time-grouper.test.ts. Its tests compare photoIds and isMadeByHand, and no case is added.
 
 ## CullState
 
-selectGroup and moveOn stay in src/culling/tests/cull-state.test.ts. The rest go in src/culling/tests/groups-by-id.test.ts (new), as the first nears ESLint's limit of 240 lines. groupByTime and groupByHand change only in calling PhotoGroup.build, so their tests compare photoIds. The selectAnyGroup test goes with the method.
+CullState.selectGroup and CullState.moveOn stay in src/culling/tests/cull-state.test.ts. The rest go in src/culling/tests/groups-by-id.test.ts (new), as the first nears ESLint's limit of 240 lines. CullState.groupByTime and CullState.groupByHand change only in calling PhotoGroup.build, so their tests compare photoIds. The tests of replaceCurrentGroup move with the method, renamed.
 
 ### findGroup and selectGroup
 
@@ -90,30 +88,32 @@ the group has gone
 
 ```text
 swap the group with the same id
-now empty: drop it, and select none if it was selected
+now empty: drop it, and select as CullState.moveOn does
 ```
 
 ```text
 two groups
   changes only the one with that id
 its last photo was taken out
-  drops it and selects none
+  drops it, selects the next, and marks nothing looked at
+its last photo was taken out, and it was the last group
+  selects none
+the group has gone
+  changes nothing
 ```
 
 ### deleteGroupsOf
 
 ```text
-drop findGroupsOf(photoIds)
+drop CullState.findGroupsOf(photoIds)
 keep the selected group selected, or select none when it was dropped
 ```
 
 ```text
-a photo of one group
-  drops that group alone, and marks none of its photos looked at
-photos of two groups
-  drops both
+photos of two groups out of three
+  drops both, and marks none of their photos looked at
 another group is selected
   keeps it selected at its new place
-the selected group
+the selected one
   selects none
 ```

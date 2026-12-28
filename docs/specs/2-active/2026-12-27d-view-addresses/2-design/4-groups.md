@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Groups
@@ -9,11 +9,11 @@ updated: 2026-12-27
 
 PhotoGroup gains an id, made by crypto.randomUUID when the group is made. Every change to a group keeps its id, so its address holds while other groups finish and its number changes.
 
-- "Group by time" makes new groups, each with a new id. An address of a time group it replaced leads to the grid.
+- "Auto group" makes new groups, each with a new id. An address of a group it replaced leads to the grid.
 - An id made from the group's photos was rejected. A photo ungrouped from one group can start another, and both would then share an id.
 - crypto.randomUUID needs a secure page. Browsers count localhost and 127.0.0.1 as secure.
 
-CullState finds, selects, finishes and replaces groups by id. CullState.currentIndex stays, as the group selected in the grid and nothing more. "Next group", "Delete the rest" and "Ungroup" name the group they act on, so none of them can reach the wrong one.
+CullState finds, selects, finishes and replaces groups by id. CullState.currentIndex stays, as the group selected in the grid and nothing more. "Next group", "Delete the unpicked" and taking a photo out name the group they act on, so none of them can reach the wrong one.
 
 ### Which Group Is Selected Afterwards
 
@@ -21,7 +21,7 @@ CullState finds, selects, finishes and replaces groups by id. CullState.currentI
 |------------------------------------|---------------------------------------------------------------|
 | CullState.moveOn, the selected one | The group after it, or none when it was last, as today        |
 | CullState.moveOn, another one      | The same group as before                                      |
-| CullState.replaceGroup, now empty  | None. The group is dropped                                    |
+| CullState.replaceGroup, now empty  | As for CullState.moveOn, but no photo is marked looked at     |
 | CullState.deleteGroupsOf           | The same group as before, or none when it was deleted         |
 
 With none selected, CullState.moveOn also selects the group after the one it finishes.
@@ -46,7 +46,7 @@ GroupRepository (new) keeps one entry per album in the browser's localStorage. T
 
 ### When The Album Is Closed
 
-Going back to the list of albums leaves a "Delete the rest" running with nobody watching. If the album is opened again, that older session would finish by writing its own list over the new one's.
+Going back to the list of albums leaves a "Delete the unpicked" running with nobody watching. If the album is opened again, that older session would finish by writing its own list over the new one's.
 
 So useCullSession aborts an AbortSignal when it closes, and GroupRepository.save writes nothing after that. The group being deleted then stays stored, less its deleted photos, until the user finishes it.
 
@@ -56,7 +56,7 @@ GroupRepository.save returns false, and the session's message gains "The groups 
 
 ## The "Delete Group" Button
 
-It sits in the grid's toolbar, after the "Compare group" button. Its label says that the photos stay:
+It is the last control in the Group block of the grid's View section, whose controls change no photo. Its label says that the photos stay:
 
 | Groups the selected photos are in | Label                             | State    |
 |-----------------------------------|-----------------------------------|----------|
@@ -64,8 +64,8 @@ It sits in the grid's toolbar, after the "Compare group" button. Its label says 
 | One                               | Delete group, keep photos         | Enabled  |
 | Two or more, such as 2            | Delete 2 groups, keep photos      | Enabled  |
 
-- It has the plain look. The delete class, which colours the buttons that trash photos, stays off it.
+- It has the plain look, not the muted red of the buttons that trash photos.
 - It has no keyboard shortcut, and does not ask for confirmation.
 - The selection stays, so the photos can be grouped again at once. The button then turns disabled, as they are in no group.
 - Nothing is sent to the server, so the photos do not count as looked at.
-- Pressed while photos move to or from the trash, it does nothing, like the other grouping buttons.
+- Pressed while photos move, it does nothing, like "Auto group".

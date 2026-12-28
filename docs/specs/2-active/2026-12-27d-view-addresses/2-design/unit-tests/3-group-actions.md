@@ -1,57 +1,91 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Group Action Tests
 
-## GroupMover.moveOn and SessionTrasher.trashRestOfGroup
+## Table of Contents
 
-Test file: src/page/hooks/tests/use-cull-session.test.ts for the existing tests, and kept-groups.test.ts (new) beside it for the new cases, as the first is near ESLint's limit. Each existing call passes the id of the group it means. The two cases with no group selected become cases of an id that has gone.
+1. [GroupMover](#groupmover)
+2. [SessionPhotoMover](#sessionphotomover)
+3. [GroupComparison](#groupcomparison)
+4. [GroupOpener](#groupopener)
+5. [GridActions](#gridactions)
+6. [SelectionActions](#selectionactions)
+
+## GroupMover
+
+### moveOn
+
+Test file: src/page/hooks/tests/use-cull-session.test.ts for the existing tests, which pass the ID of the group they mean. "sends nothing when no group is selected" becomes the case of an ID that has gone. The new case goes in src/page/hooks/tests/kept-groups.test.ts (new).
 
 ```text
-no such group, or photos are moving to or from the trash: do nothing
+no such group, or photos are moving: do nothing
 otherwise as today, for the group named
 ```
 
 ```text
 the group named is not the selected one
-  moveOn sends the named group's photos as looked at
-  trashRestOfGroup sends the named group's unpicked photos
-the id has gone
-  neither sends anything
+  sends the named group's photos as looked at
+the ID has gone
+  sends nothing
+```
+
+## SessionPhotoMover
+
+### trashGroupUnpicked
+
+Test file: src/page/session/moves/tests/session-photo-mover.test.ts for the existing tests, which pass the ID of the group they mean, as does the one in src/page/session/albums/tests/session-album-adder.test.ts. That first file is near ESLint's limit of 240 lines, so new cases go in kept-groups.test.ts.
+
+```text
+no such group: do nothing
+otherwise as today, for the group named
+```
+
+```text
+the group named is not the selected one
+  sends the named group's unpicked photos, and drops that group
+the ID has gone
+  sends nothing
 ```
 
 ## GroupComparison
 
-Test file: src/page/views/side-by-side/tests/compare-view.test.tsx. The existing tests of "Next group", "Delete the rest" and "Ungroup" also expect the group's id. No case is added.
+Test file: src/page/hooks/side-by-side/tests/group-comparison.test.ts. Its cases expect the next group's ID, and CullSession.moveOn called with this group's. The tests of src/page/views/side-by-side/tests/compare-view.test.tsx that delete or finish a group expect its ID too. No case is added.
 
-## GridActions.compareGroup
+## GroupOpener
 
-Test file: src/page/views/grid/tests/grid-viewing.test.tsx, and both "comparing" tests of album-grid.test.tsx, which expect the id and no change to the session
+### open, through GridOpener.compareGroup and PhotoActions.viewGroup
+
+Test files: src/page/views/grid/tests/grid-viewing.test.tsx, the "comparing" tests of album-grid.test.tsx beside it, and src/page/views/photo/tests/photo-view.test.tsx. In step 1 of the build they expect the ID. From step 5 they expect no change to the session.
 
 ```text
-none, or photos are moving: do nothing
-onCompare(the selected group's id, or the first's)
+no group, or photos are moving: do nothing
+onCompare(the group's ID)
 ```
 
 ```text
 the second of two groups is selected
-  the button passes on its id
-no group is selected
-  Enter passes on the first group's id, and changes nothing in the session
+  the button passes on its ID
+a photo in a group is open
+  Enter passes on that group's ID
 ```
 
-## GridActions.handleClick, through selectGroupOf
+## GridActions
 
-Test file: src/page/views/grid/tests/album-grid.test.tsx. The existing test "selects a photo's group from its label" gives its two groups an id each. No case is added.
+### handleClick, through selectGroupOf
 
-## GridActions.deleteGroups and DeleteGroupButton
+Test file: src/page/views/grid/tests/album-grid.test.tsx. The existing test "selects a photo's group from its label" covers it. No case is added.
 
-Test file: src/page/views/grid/tests/delete-group-button.test.tsx (new), rendering AlbumGrid
+## SelectionActions
+
+### countGroups and deleteGroups, through DeleteGroupButton
+
+Test file: src/page/views/grid/console/tests/delete-group-button.test.tsx (new), rendering AlbumGrid
 
 ```text
-label and disabled from the number of groups the selected photos are in
+label and disabled from countGroups
 press: session.update(deleteGroupsOf(selected photos))
 ```
 
@@ -61,12 +95,8 @@ no photo selected
 a selected photo in no group
   is disabled
 a selected photo in a group
-  says that the photos are kept, and lacks the delete class
+  says that the photos are kept
   deletes that group, sends nothing to be trashed, and keeps the photo selected
 photos of two groups selected
   says "Delete 2 groups, keep photos"
 ```
-
-## PhotoActions.viewGroup
-
-Test file: src/page/views/photo/tests/photo-view.test.tsx. The existing test expects onCompare to get the group's id, in place of the session's change.

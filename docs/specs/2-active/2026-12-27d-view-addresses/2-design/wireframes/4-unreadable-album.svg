@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" font-family="system-ui, sans-serif">
+<rect width="1280" height="400" rx="6" fill="#16181b"/>
+<text x="16" y="38" fill="#e8eaed" font-size="26" font-weight="700">Coast Trip</text>
+<text x="170" y="38" fill="#7db4ff" font-size="14">Choose another album</text>
+<text x="16" y="82" fill="#e8eaed" font-size="14">The album could not be opened. Immich did not answer.</text>
+</svg>

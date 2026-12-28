@@ -1,17 +1,19 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Build Order
 
 Each step is one commit that leaves the tests green. fallow fails code that nothing uses, so each step brings its own callers.
 
-1. Groups by id: PhotoGroup, CullState, the group arguments on the session, and onCompare passing a group's id. useScreen still holds the view in React state: showGroup takes the id and selects that group. CompareView's key becomes the group's id.
-2. Keeping groups: GroupRepository, CullSessionRepository.openAlbum and SessionContents.isAlbumRead, with AlbumView waiting for it. README: the kept groups.
-3. DeleteGroupButton, GridActions.deleteGroups, CullState.findGroupsOf and CullState.deleteGroupsOf. README: the button.
+1. Groups by ID: PhotoGroup, CullState, the group arguments on the session, and every onCompare passing a group's ID. useScreen still holds the view in React state, with the group's ID beside comparedIds. GroupOpener still selects the group. CompareView's key becomes the group's ID. In use-screen.test.ts the case of showGroup passes an ID.
+2. Keeping groups: GroupRepository, CullSessionRepository.openAlbum and SessionContents.isAlbumRead, with AlbumView waiting for it. reset-browser.ts and its setupFiles line, since tests now share stored groups. README: the kept groups.
+3. DeleteGroupButton, SelectionActions.countGroups and SelectionActions.deleteGroups, CullState.findGroupsOf and CullState.deleteGroupsOf. README: the button.
 4. The server and the build: StaticFiles.read, and the flag below.
-5. The addresses: everything in [4-addresses.md](interfaces/4-addresses.md), and the views in [5-views-and-server.md](interfaces/5-views-and-server.md). README: the addresses.
+5. The addresses: everything in [4-addresses.md](interfaces/4-addresses.md) and [6-hooks.md](interfaces/6-hooks.md), and the views in [5-views-and-server.md](interfaces/5-views-and-server.md). README: the addresses.
+
+Step 5 is large, since the address and React state cannot both decide the view. Its values can go first in a commit of their own only if fallow lets unused exports pass, which it does not today.
 
 ## The Build Flag
 
@@ -30,7 +32,7 @@ Under What It Does, after the bullet on looked-at groups:
 > - Keeps your groups in the browser, so reloading or closing the page loses none.
 > - Gives every view its own address, so the browser's back button, reload and bookmarks work.
 
-A new section after Keyboard Shortcuts:
+Two new sections after The Four Kinds Of Button, both added to the table of contents:
 
 > ## Addresses And Going Back
 >
@@ -38,12 +40,11 @@ A new section after Keyboard Shortcuts:
 >
 > - Going back from a group only leaves it. "Next group" and "Back to the grid" finish it.
 > - An address of a deleted photo or a finished group opens the album's grid, and says why.
-> - "Show unpicked" and the year you chose are part of the address too.
+> - The filters you chose are part of the address too, and so is "Group by month" once you change it.
 > - Photos you compare without a group come back after a reload, but not from a bookmark.
-
-A new section after that one:
-
-> ## Groups
+> - Weekly picks do not come back. Their address opens the grid, and nothing is sent to Mistral again.
+>
+> ## Keeping Groups
 >
 > Groups are kept in the browser you made them in, for each album. A group goes once you finish it, or take out its last photo.
 >

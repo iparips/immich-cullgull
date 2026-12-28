@@ -1,9 +1,18 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Tests For Storing Groups
+
+## Table of Contents
+
+1. [GroupRepository](#grouprepository)
+2. [CullSessionRepository.openAlbum and SessionOpener.open](#cullsessionrepositoryopenalbum-and-sessionopeneropen)
+3. [CullSessionRepository.replaceAlbum](#cullsessionrepositoryreplacealbum)
+4. [CullSessionRepository.change](#cullsessionrepositorychange)
+5. [CullSessionFactory.open](#cullsessionfactoryopen)
+6. [useCullSession](#usecullsession)
 
 ## GroupRepository
 
@@ -21,9 +30,7 @@ groups were saved for the album
   returns them with the same ids, photos and isMadeByHand
 groups were saved for another album
   returns none
-the entry is not JSON, or not a list of groups
-  returns none
-the browser refuses localStorage
+the entry is not JSON or not a list of groups, or the browser refuses localStorage
   returns none
 ```
 
@@ -48,7 +55,7 @@ the browser refuses to store them
   returns false, then true when asked again with the same groups
 ```
 
-The browser's refusal is a spy on Storage.prototype that throws.
+The browser's refusal is `vi.spyOn(window, 'localStorage', 'get')` that throws, undone by vi.restoreAllMocks. So GroupRepository reads window.localStorage at each use, and never keeps it.
 
 ## CullSessionRepository.openAlbum and SessionOpener.open
 
@@ -69,6 +76,10 @@ they were stored newest first
 the album cannot be read
   isAlbumRead is false, and the stored groups are unchanged
 ```
+
+## CullSessionRepository.replaceAlbum
+
+Test file: src/page/session/tests/cull-session-factory.test.ts. It loses its order parameter, and its existing tests of reading the album again stay as they are.
 
 ## CullSessionRepository.change
 
@@ -92,7 +103,7 @@ the browser refuses to store the groups
 
 ## CullSessionFactory.open
 
-Test file: src/page/session/tests/cull-session-factory.test.ts. It only builds the GroupRepository for its album, which the tests above reach. Its tests change only in clearing localStorage and passing a signal.
+Test file: src/page/session/tests/cull-session-factory.test.ts. It only builds the GroupRepository for its album, which the tests above reach. Its tests, and the six other files that call it, change only in passing a signal.
 
 ## useCullSession
 
@@ -103,6 +114,6 @@ open with a signal, aborted on closing
 ```
 
 ```text
-the hook unmounts while a group's rest is being deleted, then the delete ends
+the hook unmounts while a group's unpicked photos are being deleted, then the delete ends
   leaves the stored groups as they were
 ```

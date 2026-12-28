@@ -1,43 +1,28 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Address Tests
 
-## GridFilter
-
-Test file: src/page/address/tests/grid-filter.test.ts (new)
-
-```text
-parse reads show and year, getSearch writes them
-toggleUnpicked and chooseYear each change one
-```
-
-```text
-no filter, the unpicked, a year, and both
-  parse gives back what getSearch wrote
-a year that is not four digits
-  counts as none
-toggleUnpicked and chooseYear
-  leave the other as it was
-```
-
 ## AlbumAddress
+
+### build, parse, getPath and getHistoryState
 
 Test file: src/page/address/tests/album-address.test.ts (new)
 
-### parse, getPath and getHistoryState
-
 ```text
-/album/ID, then nothing, photo/ID, group/ID or compare
+build: the album's grid, arranged as GridArrangement.start gives
+parse: /album/ID, then nothing, photo/ID, compare/ID, compare or weekly-picks
 compare without a list of photo IDs in the state: the grid
 anything else: null
-filter = GridFilter.parse
+arrangement = GridSearch.parse
 ```
 
 ```text
-the grid, a photo, a group and a comparison, each with and without the filter
+an album just chosen
+  has the grid's address, with no parameters
+the grid, a photo, a group, a comparison and the weekly picks, each with and without a filter
   parse gives back what getPath and getHistoryState wrote
 a comparison without its photos, or with something else in the state
   is the album's grid
@@ -47,39 +32,43 @@ an unknown parameter
   is left out of getPath
 ```
 
-### The getters and move methods
+### The move methods and arrange
+
+Test file: src/page/address/tests/album-address.test.ts (new)
 
 ```text
-each move keeps albumId and filter
-each getter is null for the other kinds
+each move keeps albumId and arrangement
+arrange keeps the view
 ```
 
 ```text
-moving to a photo, a group, a comparison and the grid, with the filter on
+moving to each view, with a filter on
   gives the path of each, with the filter
-toggleUnpicked and chooseYear
-  keep the photo, and change the filter
-a photo's address
-  has a photo ID, and no group or compared IDs
+arranging a photo's address
+  keeps the photo, and changes the filter
 ```
 
-## AddressedView.find
+## ViewFinder
 
-Test file: src/page/address/tests/addressed-view.test.ts (new)
+### find
+
+Test file: src/page/address/tests/view-finder.test.ts (new)
 
 ```text
-the photo, the group or the compared photos still in the album
-none left: the reason
+the photo, the group, the compared photos still in the album, or the screenshots
+none left: missing, with the reason
 ```
 
 ```text
-the grid
-  has no reason, though the album is empty
-a photo, a group or a comparison that is there
-  has it, and no reason
+the grid, though the album is empty
+  is the grid
+a photo, a group, a comparison or weekly picks that are there
+  has them
 a comparison with one photo gone
   has the others
-each of the three with nothing left
+weekly picks whose screenshots have left the album
+  still has them
+each of the four with nothing left
   has its own reason
 ```
 
@@ -88,22 +77,33 @@ each of the three with nothing left
 Test file: src/page/views/tests/app.test.tsx
 
 ```text
-the photos in no album: their fixed name
+the known name, or the timeline's: no list is read
 otherwise the name in the list of albums
 not in the list: replace with the list of albums, unless closed
 ```
 
 ```text
-an album is chosen
+an album is chosen in the list
+  shows its name at once, and does not read the list again
+an album's address is opened
   shows its name once the list is read
-the photos in no album
-  shows their name, though the list is still being read
+the timeline's address is opened
+  shows its name at once
 the album has gone
   shows the list of albums and says why, at the address /
 the user went back to the list before the answer came
   shows no reason
 the list cannot be read
   heads the album "Album"
+```
+
+## App and AlbumView
+
+Test file: src/page/views/tests/app.test.tsx. Its two existing tests stay. Choosing an album also expects its address. The rest of App and AlbumView is reached through renderAlbum, in address-moves.test.tsx and group-moves.test.tsx.
+
+```text
+an album is chosen in the list, then the user goes back
+  shows the list again
 ```
 
 ## AlbumPicker

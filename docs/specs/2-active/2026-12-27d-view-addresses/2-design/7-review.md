@@ -1,6 +1,6 @@
 ---
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Review Notes
@@ -9,7 +9,7 @@ updated: 2026-12-27
 
 2026-12-27. The reviewer's verdict was not ready. All nine findings are settled, the last by the user's answer to D9.
 
-The code has changed since the review. Before the build starts, check the design's line numbers and names against it, "Photos not in an album" above all: the whole timeline has replaced it.
+The page changed a lot after this round, so the design was rewritten against commit 432f307 and reviewed again below.
 
 ### Des-1: D9 is still open [fixed]
 
@@ -64,3 +64,41 @@ Fixed: an AbortSignal stops GroupRepository.save once the album is closed.
 [3-addresses.md](3-addresses.md) had six sections and no table of contents, and ten bullets ran past two sentences.
 
 Fixed: it has one, and the bullets are shortened.
+
+## Design Review (round 2)
+
+2026-12-28, of the design rewritten against commit 432f307. The reviewer's verdict was not ready. All seven findings are fixed, so the design is ready.
+
+### Des-10: The planned localStorage refusal does not work in happy-dom [fixed]
+
+A spy on Storage.prototype is ignored once localStorage has been used. A scratch test here agreed.
+
+Fixed: [4-storing-groups.md](unit-tests/4-storing-groups.md) spies on window's localStorage getter, which the same scratch test showed to work.
+
+### Des-11: Step 1 breaks a test named only in step 5 [fixed]
+
+use-screen.test.ts calls showGroup with a list of photo IDs, and step 1 makes it take a group's ID.
+
+Fixed: step 1 in [5-tasks.md](5-tasks.md) names that test.
+
+### Des-12: Two line ranges were off, and four files were missing from the references [fixed]
+
+Fixed: [9-references.md](9-references.md) has the right lines, and lists cull-session.ts, album-grid.tsx, vite.config.mts and README.md.
+
+### Des-13: The view of an unreadable album was not drawn [fixed]
+
+Fixed: the [wireframes](wireframes/1-index.md) include it.
+
+### Des-14: AlbumAddress.build, App and AlbumView had no heading in the test plan [fixed]
+
+Fixed: [5-addresses.md](unit-tests/5-addresses.md) has them.
+
+### Des-15: Some methods were named without their class [fixed]
+
+Fixed where the class was not already in the heading above.
+
+### Des-16: Text rules [fixed]
+
+One file ran past 120 lines, three lacked a table of contents, one table was misaligned, and some bullets ran past two sentences.
+
+Fixed: all are within the rules.
