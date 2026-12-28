@@ -80,6 +80,12 @@ describe('WeeklyPicksReader', () => {
       })
     })
 
+    it('merges the picks with the signal of the caller, so that cancelling stops it', async () => {
+      await reader.read([], caller.signal)
+
+      expect(vi.mocked(pickMerger.mergeRepeats).mock.calls[0][1]).toBe(caller.signal)
+    })
+
     describe('when screenshots are still being read', () => {
       let readings: PromiseWithResolvers<ScreenshotOutcome>[]
       let reading: Promise<unknown>

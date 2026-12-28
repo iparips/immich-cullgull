@@ -118,6 +118,7 @@ describe('MistralRequestSender', () => {
 
         await abort
         expect(fetchFn).toHaveBeenCalledTimes(1)
+        expect(vi.getTimerCount()).toBe(0)
       })
     })
 
