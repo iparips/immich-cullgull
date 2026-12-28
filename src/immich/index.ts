@@ -1,5 +1,5 @@
 export { AlbumReader } from './albums/album-reader'
-export { AlbumWriter, type PhotoAddition } from './albums/album-writer'
+export { AlbumWriter, type PhotoAnswer } from './albums/album-writer'
 export { ArchiveRepository } from './archive-repository'
 export { AssetSearcher } from './asset-searcher'
 export { AssetTrasher } from './asset-trasher'

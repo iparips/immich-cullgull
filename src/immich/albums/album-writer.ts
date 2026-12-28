@@ -4,7 +4,7 @@ import type { ImmichRequestSender } from '../immich-request-sender'
 const ALBUM_IS_CLOSED = 'The album is gone from Immich, or you may no longer add to it.'
 
 /** Immich's answer for one photo. */
-export interface PhotoAddition {
+export interface PhotoAnswer {
   id: string
   success: boolean
   error?: string
@@ -18,9 +18,9 @@ export interface CreatedAlbum {
 export class AlbumWriter {
   constructor(private readonly sender: ImmichRequestSender) {}
 
-  async addPhotos(albumId: string, photoIds: string[]): Promise<PhotoAddition[]> {
+  async addPhotos(albumId: string, photoIds: string[]): Promise<PhotoAnswer[]> {
     return this.sender
-      .sendJson<PhotoAddition[]>('PUT', `/api/albums/${albumId}/assets`, { ids: photoIds })
+      .sendJson<PhotoAnswer[]>('PUT', `/api/albums/${albumId}/assets`, { ids: photoIds })
       .catch((error: unknown) =>
         AlbumWriter.throwExplained(error, {
           400: ALBUM_IS_CLOSED,

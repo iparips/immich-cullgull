@@ -9,6 +9,7 @@ import { SessionAlbumAdder } from './albums/session-album-adder'
 import { SessionCuller } from './session-culler'
 import { SessionOpener } from './session-opener'
 import { SessionPhotoMover } from './moves/session-photo-mover'
+import { PhotoMoveUndoer } from './undo/photo-move-undoer'
 import { SessionUndoer } from './undo/session-undoer'
 
 type MoveChanges = Pick<
@@ -62,7 +63,8 @@ export class CullSessionFactory {
     const markSaver = new MarkSaver(api, sessionRepository)
     const culler = new SessionCuller(markSaver, sessionRepository)
     const reloader = new AlbumReloader(api, albumId, sessionRepository)
-    const undoer = new SessionUndoer(api, sessionRepository, reloader, culler)
+    const moveUndoer = new PhotoMoveUndoer(api, sessionRepository, reloader)
+    const undoer = new SessionUndoer(sessionRepository, culler, moveUndoer)
     return {
       toggleMark: (photoId, mark) => culler.toggle(photoId, mark),
       cull: (photoIds) => culler.cull(photoIds),

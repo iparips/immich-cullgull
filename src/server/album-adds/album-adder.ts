@@ -1,6 +1,7 @@
-import type { AlbumWriter, PhotoAddition } from '../../immich'
-import type { AlbumAddOutcome, PhotoRefusal } from '../../wire/models/album-adds/album-add-outcome'
+import type { AlbumWriter } from '../../immich'
+import type { AlbumAddOutcome } from '../../wire/models/album-adds/album-add-outcome'
 import type { LastAlbumRepository } from './last-album-repository'
+import { PhotoAnswers } from './photo-answers'
 
 export class AlbumAdder {
   constructor(
@@ -10,15 +11,16 @@ export class AlbumAdder {
 
   async addToAlbum(albumId: string, photoIds: string[]): Promise<AlbumAddOutcome> {
     const additions = await this.albumWriter.addPhotos(albumId, photoIds)
-    const added = additions.filter(({ success }) => success)
-    const alreadyIn = additions.filter(AlbumAdder.isAlreadyIn)
+    const answers = new PhotoAnswers(additions, 'duplicate')
+    const addedIds = answers.getChangedIds()
+    const alreadyInIds = answers.getUnchangedIds()
     return {
       albumId,
-      inAlbumIds: [...added, ...alreadyIn].map(({ id }) => id),
-      addedCount: added.length,
-      alreadyInCount: alreadyIn.length,
-      refusals: AlbumAdder.countRefusals(additions),
-      rememberFailure: await this.rememberAlbum(albumId, added.length),
+      inAlbumIds: [...addedIds, ...alreadyInIds],
+      addedCount: addedIds.length,
+      alreadyInCount: alreadyInIds.length,
+      refusals: answers.countRefusals(),
+      rememberFailure: await this.rememberAlbum(albumId, addedIds.length),
     }
   }
 
@@ -42,17 +44,5 @@ export class AlbumAdder {
       () => null,
       (error: Error) => error.message,
     )
-  }
-
-  private static countRefusals(additions: PhotoAddition[]): PhotoRefusal[] {
-    const refused = additions.filter(
-      (addition) => !addition.success && !AlbumAdder.isAlreadyIn(addition),
-    )
-    const byReason = Map.groupBy(refused, ({ error }) => error ?? null)
-    return [...byReason].map(([reason, { length }]) => ({ reason, count: length }))
-  }
-
-  private static isAlreadyIn({ error }: PhotoAddition): boolean {
-    return error === 'duplicate'
   }
 }
