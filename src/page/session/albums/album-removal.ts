@@ -10,7 +10,8 @@ export class AlbumRemoval {
 
   /** Null when none is left to put back. */
   without(photoIds: readonly string[]): AlbumRemoval | null {
-    const left = this.photoIds.filter((id) => !photoIds.includes(id))
+    const givenIds = new Set(photoIds)
+    const left = this.photoIds.filter((id) => !givenIds.has(id))
     return left.length === 0 ? null : new AlbumRemoval(this.album, left, this.isFromOpenAlbum)
   }
 }

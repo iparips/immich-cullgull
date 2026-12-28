@@ -13,7 +13,7 @@ Active.
 |--------------|------------|---------------------------------------|
 | Requirements | 2026-12-28 | 8: 7 fixed, 1 rejected                |
 | Design       | 2026-12-28 | 9: 9 fixed                            |
-| Build        | no         |                                       |
+| Build        | 2026-12-28 | 4: 4 fixed                            |
 
 Each photo's card in the album grid lists the other albums it is in. The right-click menu lists every album the photos are in, ticked, and unticking one takes them out of it.
 
@@ -36,3 +36,5 @@ Each photo's card in the album grid lists the other albums it is in. The right-c
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - where the build departed from the design, and the gate findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found, and how each finding was fixed
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - which tests cover each changed method, and the gaps

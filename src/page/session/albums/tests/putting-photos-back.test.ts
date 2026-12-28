@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
+import { anAlbumChangeOutcome } from '../../../../testUtils/an-album-change-outcome'
 import type { AlbumChangeOutcome } from '../../../../wire/models/album-adds/album-change-outcome'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
@@ -9,15 +10,6 @@ import { AlbumRemoval } from '../album-removal'
 
 const HOLIDAY = { id: 'album-1', name: 'Holiday' }
 const BEACH = { id: 'album-2', name: 'Beach' }
-
-const anOutcome = (fields: Partial<AlbumChangeOutcome> = {}): AlbumChangeOutcome => ({
-  albumId: BEACH.id,
-  changedIds: [],
-  unchangedIds: [],
-  refusals: [],
-  failure: null,
-  ...fields,
-})
 
 describe('SessionAlbumRemover', () => {
   let fake: ReturnType<typeof aPageApi>
@@ -39,7 +31,7 @@ describe('SessionAlbumRemover', () => {
     })
     fake.readOtherAlbums.mockResolvedValue({ a: [BEACH], b: [BEACH] })
     fake.removeFromAlbum.mockImplementation((_, photoIds) =>
-      Promise.resolve(anOutcome({ changedIds: [...photoIds] })),
+      Promise.resolve(anAlbumChangeOutcome({ changedIds: [...photoIds] })),
     )
     await CullSessionFactory.open(fake.api, HOLIDAY.id, (changed) => {
       session = changed
@@ -60,13 +52,15 @@ describe('SessionAlbumRemover', () => {
 
         expect(session.changingAlbums).toEqual(new Map([[BEACH.id, 'adding']]))
         expect(session.otherAlbums).toEqual({ a: [], b: [] })
-        returning.resolve(anOutcome())
+        returning.resolve(anAlbumChangeOutcome())
         await returned
         expect(session.changingAlbums).toEqual(new Map())
       })
 
       it('names the album again, and has nothing left to undo', async () => {
-        fake.putBackInAlbum.mockResolvedValue(anOutcome({ changedIds: ['a'], unchangedIds: ['b'] }))
+        fake.putBackInAlbum.mockResolvedValue(
+          anAlbumChangeOutcome({ changedIds: ['a'], unchangedIds: ['b'] }),
+        )
 
         await session.putBackInAlbum(['a', 'b'], BEACH)
 
@@ -92,7 +86,7 @@ describe('SessionAlbumRemover', () => {
         ],
       ])('says why, and has nothing left to undo, when Immich refuses %s', async (...row) => {
         const [, fields, otherAlbums, message] = row
-        fake.putBackInAlbum.mockResolvedValue(anOutcome(fields))
+        fake.putBackInAlbum.mockResolvedValue(anAlbumChangeOutcome(fields))
 
         await session.putBackInAlbum(['a', 'b'], BEACH)
 
@@ -126,7 +120,7 @@ describe('SessionAlbumRemover', () => {
       })
 
       it.each([
-        ['answers', () => Promise.resolve(anOutcome({ changedIds: ['a'] }))],
+        ['answers', () => Promise.resolve(anAlbumChangeOutcome({ changedIds: ['a'] }))],
         ['does not answer', () => Promise.reject(new Error('Could not reach Immich'))],
       ])('reads the album again, marks included, when Immich %s', async (_, answerFn) => {
         fake.putBackInAlbum.mockImplementation(answerFn)
@@ -140,7 +134,7 @@ describe('SessionAlbumRemover', () => {
       })
 
       it('names the open album on no card', async () => {
-        fake.putBackInAlbum.mockResolvedValue(anOutcome({ changedIds: ['a'] }))
+        fake.putBackInAlbum.mockResolvedValue(anAlbumChangeOutcome({ changedIds: ['a'] }))
 
         await session.putBackInAlbum(['a'], HOLIDAY)
 

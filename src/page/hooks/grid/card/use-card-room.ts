@@ -16,11 +16,8 @@ function readRoom(box: HTMLElement): CardRoom {
   }
 }
 
-/** The same object when nothing changed, so that the card is not drawn again. */
-function keepIfSame(old: CardRoom, room: CardRoom): CardRoom {
-  const isSame =
-    old.lineCount === room.lineCount && old.width === room.width && old.font === room.font
-  return isSame ? old : room
+function isSameRoom(old: CardRoom, room: CardRoom): boolean {
+  return old.lineCount === room.lineCount && old.width === room.width && old.font === room.font
 }
 
 /** The space that a card has left for its list of albums. */
@@ -30,8 +27,15 @@ export function useCardRoom(): { roomRef: RefObject<HTMLDivElement | null>; room
   useLayoutEffect(() => {
     const box = roomRef.current
     if (!box) return
-    const measure = () => setRoom((old) => keepIfSame(old, readRoom(box)))
-    measure()
+    let shown = readRoom(box)
+    setRoom(shown)
+    // Sets nothing when nothing changed, since React may draw the card again even for the same object.
+    const measure = () => {
+      const measured = readRoom(box)
+      if (isSameRoom(shown, measured)) return
+      shown = measured
+      setRoom(measured)
+    }
     const observer = new ResizeObserver(measure)
     observer.observe(box)
     return () => observer.disconnect()
