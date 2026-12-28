@@ -1,5 +1,6 @@
 import {
   AlbumReader,
+  AlbumWriter,
   ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
@@ -10,8 +11,10 @@ import {
 } from './immich'
 import { PhotoIdRepository } from './photo-ids'
 import {
+  AlbumAdder,
   ApiRoutes,
   FavouritePickRepository,
+  LastAlbumRepository,
   MarkRepository,
   MoveUndoer,
   PAGE_PORT,
@@ -56,12 +59,22 @@ function buildMarkRepository(
 function buildMoveServices(
   photoTrasher: PhotoTrasher,
   markRepository: MarkRepository,
-  archiveRepository: ArchiveRepository,
+  sender: ImmichRequestSender,
+  searcher: AssetSearcher,
 ) {
+  const archiveRepository = new ArchiveRepository(sender, searcher)
   const photoArchiver = new PhotoArchiver(archiveRepository, markRepository)
   return {
     photoMover: new PhotoMover(photoTrasher, markRepository, archiveRepository, photoArchiver),
     moveUndoer: new MoveUndoer(photoTrasher, markRepository, photoArchiver),
+  }
+}
+
+function buildAlbumAddServices(sender: ImmichRequestSender) {
+  const lastAlbumRepository = new LastAlbumRepository(`${REPO_ROOT}/state/last-album.txt`)
+  return {
+    lastAlbumRepository,
+    albumAdder: new AlbumAdder(new AlbumWriter(sender), lastAlbumRepository),
   }
 }
 
@@ -71,7 +84,6 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const albumReader = new AlbumReader(sender, searcher)
   const favouriteRepository = new FavouriteRepository(sender, searcher)
   const markRepository = buildMarkRepository(sender, searcher, favouriteRepository)
-  const archiveRepository = new ArchiveRepository(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
   const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
   return new ApiRoutes({
@@ -80,9 +92,10 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
     assetTrasher,
     imageReader: new ImageReader(sender),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
-    ...buildMoveServices(photoTrasher, markRepository, archiveRepository),
+    ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
     favouriteRepository,
+    ...buildAlbumAddServices(sender),
   })
 }
 

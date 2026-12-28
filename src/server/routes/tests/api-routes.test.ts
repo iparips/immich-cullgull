@@ -7,7 +7,7 @@ import { MoveUndoer } from '../../moves/move-undoer'
 import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoTrasher } from '../../moves/photo-trasher'
 import { PhotoMover } from '../../moves/photo-mover'
-import { aFakeImmich } from '../../tests/fakes'
+import { aFakeAlbumAdder, aFakeImmich } from '../../tests/fakes'
 
 const ALBUM = '11111111-1111-4111-8111-111111111111'
 const PHOTO = '22222222-2222-4222-8222-222222222222'
@@ -50,6 +50,7 @@ describe('ApiRoutes', () => {
       photoMover,
       moveUndoer,
       fullSizePixelBudget: 9,
+      ...aFakeAlbumAdder(),
     })
   })
 

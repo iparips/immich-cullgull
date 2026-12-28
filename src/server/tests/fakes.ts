@@ -1,6 +1,7 @@
 import { vi } from 'vitest'
 import {
   AlbumReader,
+  AlbumWriter,
   ArchiveRepository,
   AssetSearcher,
   AssetTrasher,
@@ -10,6 +11,8 @@ import {
   TagRepository,
 } from '../../immich'
 import { PhotoIdRepository } from '../../photo-ids'
+import { AlbumAdder } from '../album-adds/album-adder'
+import { LastAlbumRepository } from '../album-adds/last-album-repository'
 import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
 
@@ -32,6 +35,15 @@ function buildServices() {
   }
 }
 
+function mockAlbums(albumReader: AlbumReader) {
+  return {
+    listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
+    listAddable: vi.spyOn(albumReader, 'listAddable').mockResolvedValue([]),
+    readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
+    readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
+  }
+}
+
 function mockMarks(markRepository: MarkRepository) {
   return {
     readMarks: vi
@@ -43,6 +55,21 @@ function mockMarks(markRepository: MarkRepository) {
   }
 }
 
+/** The services that add photos to an album, with every method a test may call mocked. */
+export function aFakeAlbumAdder() {
+  const albumWriter = new AlbumWriter(new ImmichRequestSender('http://immich.test', 'key', vi.fn()))
+  const lastAlbumRepository = new LastAlbumRepository('/nowhere')
+  const albumAdder = new AlbumAdder(albumWriter, lastAlbumRepository)
+  return {
+    lastAlbumRepository,
+    albumAdder,
+    addPhotos: vi.spyOn(albumWriter, 'addPhotos').mockResolvedValue([]),
+    createAlbum: vi.spyOn(albumWriter, 'createAlbum'),
+    readLastAlbum: vi.spyOn(lastAlbumRepository, 'read').mockResolvedValue(null),
+    writeLastAlbum: vi.spyOn(lastAlbumRepository, 'write').mockResolvedValue(),
+  }
+}
+
 /** The Immich services with every method a test may call replaced by a mock. */
 export function aFakeImmich() {
   const services = buildServices()
@@ -50,9 +77,7 @@ export function aFakeImmich() {
   const { favouriteRepository } = services
   return {
     ...services,
-    listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
-    readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
-    readOtherAlbumNames: vi.spyOn(albumReader, 'readOtherAlbumNames').mockResolvedValue({}),
+    ...mockAlbums(albumReader),
     ...mockMarks(markRepository),
     readArchivedIds: vi.spyOn(archiveRepository, 'readArchivedIds').mockResolvedValue([]),
     archive: vi.spyOn(archiveRepository, 'archive').mockResolvedValue(),

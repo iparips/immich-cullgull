@@ -1,4 +1,5 @@
 import type { ImageSize } from '../../wire/models/image-size'
+import { AlbumAddRoutes } from './album-add-routes'
 import { AlbumRoutes } from './album-routes'
 import { BadRequest } from './bad-request'
 import { PhotoRoutes } from './photo-routes'
@@ -8,7 +9,11 @@ export class ApiRoutes {
   private readonly routes: readonly Route[]
 
   constructor(services: ApiServices) {
-    this.routes = [...new AlbumRoutes(services).routes, ...new PhotoRoutes(services).routes]
+    this.routes = [
+      ...new AlbumRoutes(services).routes,
+      ...new PhotoRoutes(services).routes,
+      ...new AlbumAddRoutes(services).routes,
+    ]
   }
 
   /** Null when no route matches. */

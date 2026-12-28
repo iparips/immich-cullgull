@@ -126,6 +126,60 @@ describe('PageServer', () => {
       })
     })
 
+    describe('when adding photos to an album', () => {
+      const outcome = {
+        albumId: 'album-1',
+        inAlbumIds: ['a', 'b', 'c'],
+        addedCount: 2,
+        alreadyInCount: 1,
+        refusals: [
+          { reason: 'no_permission', count: 3 },
+          { reason: 'validation', count: 1 },
+        ],
+        rememberFailure: null,
+      }
+
+      it.each(['/api/albums/album-1/photos', '/api/albums'])(
+        'logs the counts and returns the outcome from %s',
+        async (path) => {
+          routes.handle.mockResolvedValue(Response.json(outcome))
+
+          const response = await send(path, { method: 'POST' })
+
+          expect(logger.info.mock.calls).toEqual([
+            ['Added: album album-1, added 2, already in 1, refused 4'],
+          ])
+          expect(logger.warn).not.toHaveBeenCalled()
+          expect(await response.json()).toEqual(outcome)
+        },
+      )
+
+      it('also warns with the cause when the last album was not saved', async () => {
+        const rememberFailure = 'disk full'
+        routes.handle.mockResolvedValue(Response.json({ ...outcome, rememberFailure }))
+
+        await send('/api/albums', { method: 'POST' })
+
+        expect(logger.warn.mock.calls).toEqual([['Last album not saved: disk full']])
+      })
+
+      it('logs no counts when the request was malformed', async () => {
+        routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
+
+        await send('/api/albums/album-1/photos', { method: 'POST' })
+
+        expect(logger.info).not.toHaveBeenCalled()
+      })
+
+      it('logs nothing when the albums are only listed', async () => {
+        routes.handle.mockResolvedValue(Response.json([]))
+
+        await send('/api/albums')
+
+        expect(logger.info).not.toHaveBeenCalled()
+      })
+    })
+
     it('answers 502 with the message, and logs it, when Immich fails', async () => {
       routes.handle.mockRejectedValue(new ImmichError('Immich rejected the API key', 401))
 

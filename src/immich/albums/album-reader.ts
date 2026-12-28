@@ -1,4 +1,5 @@
 import { ConcurrencyLimiter } from '../../concurrency'
+import type { AddableAlbum } from '../../wire/models/album-adds/addable-albums'
 import type { AlbumSummary } from '../../wire/models/album-summary'
 import { TIMELINE_ID } from '../../wire/models/timeline'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
@@ -9,11 +10,18 @@ import { ScopeFilter } from '../scope-filter'
 
 const ALBUM_SEARCHES_AT_ONCE = 8
 
+interface AlbumMember {
+  user: { id: string }
+  role: 'owner' | 'editor' | 'viewer'
+}
+
 interface FoundAlbum {
   id: string
   albumName: string
   assetCount: number
   createdAt: string
+  updatedAt: string
+  albumUsers: AlbumMember[]
 }
 
 export class AlbumReader {
@@ -29,6 +37,24 @@ export class AlbumReader {
       name: albumName,
       photoCount: assetCount,
       createdAt,
+    }))
+  }
+
+  /** The user's own albums, and those shared with them that they may add to. */
+  async listAddable(): Promise<AddableAlbum[]> {
+    const [owned, shared] = await Promise.all([
+      this.sender.sendJson<FoundAlbum[]>('GET', '/api/albums?isOwned=true'),
+      this.sender.sendJson<FoundAlbum[]>('GET', '/api/albums?isOwned=false'),
+    ])
+    // Immich does not say who the key belongs to, but the user owns every owned album.
+    const userId = owned[0]?.albumUsers.find(({ role }) => role === 'owner')?.user.id ?? null
+    const open = shared.filter((album) => AlbumReader.mayAddTo(album, userId))
+    return [...owned, ...open].map(({ id, albumName, assetCount, createdAt, updatedAt }) => ({
+      id,
+      name: albumName,
+      photoCount: assetCount,
+      createdAt,
+      updatedAt,
     }))
   }
 
@@ -57,6 +83,12 @@ export class AlbumReader {
         : { albumIds: { all: [albumId, id] } }
     const photos = await this.searcher.findPhotos(filter)
     return photos.map((photo) => ({ photoId: photo.id, name }))
+  }
+
+  /** Without the user's ID, true when any member but the owner may add. */
+  private static mayAddTo({ albumUsers }: FoundAlbum, userId: string | null): boolean {
+    if (userId === null) return albumUsers.some(({ role }) => role === 'editor')
+    return albumUsers.some(({ user, role }) => user.id === userId && role !== 'viewer')
   }
 
   private static collectNamesByPhoto(

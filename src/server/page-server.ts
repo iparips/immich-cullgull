@@ -1,4 +1,5 @@
 import { ImmichError } from '../immich'
+import type { AlbumAddOutcome } from '../wire/models/album-adds/album-add-outcome'
 import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
@@ -6,6 +7,7 @@ import type { StaticFiles } from './static-files'
 import { MoveRefusal } from './moves/move-refusal'
 
 const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
+const ADD_PATH = /^\/api\/albums(?:\/[^/]+\/photos)?$/
 const CLIENT_CLOSED_REQUEST = 499
 
 export type Logger = Pick<Console, 'info' | 'warn' | 'error'>
@@ -37,6 +39,9 @@ export class PageServer {
     }
     const albumId = MOVE_PATH.exec(pathname)?.[1]
     if (albumId && answer.ok) await this.logMove(albumId, answer.clone())
+    if (PageServer.isAdd(request) && answer.ok) {
+      this.logAdd((await answer.clone().json()) as AlbumAddOutcome)
+    }
     return answer
   }
 
@@ -47,6 +52,14 @@ export class PageServer {
     const counts = `album ${albumId}, ${moved}, kept ${keptIds.length}`
     if (failure === null) this.logger.info(`Moved: ${counts}`)
     else this.logger.error(`Move stopped: ${counts}, cause: ${failure}`)
+  }
+
+  private logAdd(outcome: AlbumAddOutcome): void {
+    const { albumId, addedCount, alreadyInCount, refusals, rememberFailure } = outcome
+    const refusedCount = refusals.reduce((sum, { count }) => sum + count, 0)
+    const counts = `added ${addedCount}, already in ${alreadyInCount}, refused ${refusedCount}`
+    this.logger.info(`Added: album ${albumId}, ${counts}`)
+    if (rememberFailure !== null) this.logger.warn(`Last album not saved: ${rememberFailure}`)
   }
 
   private answerError(request: Request, error: unknown): Response {
@@ -64,6 +77,11 @@ export class PageServer {
   private refuse(request: Request, status: number, reason: string): Response {
     this.logger.warn(`Refused: ${PageServer.describeCall(request)}, ${reason}`)
     return PageServer.buildError(status, reason)
+  }
+
+  /** GET /api/albums shares its path with making an album. */
+  private static isAdd({ method, url }: Request): boolean {
+    return method === 'POST' && ADD_PATH.test(new URL(url).pathname)
   }
 
   private static describeCall(request: Request): string {

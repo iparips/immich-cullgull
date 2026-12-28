@@ -1,3 +1,5 @@
+export { AlbumAdder } from './album-adds/album-adder'
+export { LastAlbumRepository } from './album-adds/last-album-repository'
 export { ApiRoutes } from './routes/api-routes'
 export { FavouritePickRepository } from './favourite-pick-repository'
 export { MarkRepository } from './mark-repository'

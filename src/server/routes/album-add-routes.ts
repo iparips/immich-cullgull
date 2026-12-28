@@ -1,0 +1,51 @@
+import type { AddableAlbums } from '../../wire/models/album-adds/addable-albums'
+import { BadRequest } from './bad-request'
+import { RequestIds } from './request-ids'
+import type { ApiServices, Route } from './route'
+
+/** Listing the albums photos can go into, and adding to one. */
+export class AlbumAddRoutes {
+  readonly routes: readonly Route[] = [
+    { method: 'GET', path: /^\/api\/addable-albums$/, answerFn: () => this.listAddable() },
+    {
+      method: 'POST',
+      path: /^\/api\/albums\/([^/]+)\/photos$/,
+      answerFn: (request, id) => this.addToAlbum(request, id),
+    },
+    {
+      method: 'POST',
+      path: /^\/api\/albums$/,
+      answerFn: (request) => this.addToNewAlbum(request),
+    },
+  ]
+
+  constructor(private readonly services: ApiServices) {}
+
+  private async listAddable(): Promise<Response> {
+    const [albums, lastAlbumId] = await Promise.all([
+      this.services.albumReader.listAddable(),
+      this.services.lastAlbumRepository.read(),
+    ])
+    return Response.json({ albums, lastAlbumId } satisfies AddableAlbums)
+  }
+
+  private async addToAlbum(request: Request, id: string): Promise<Response> {
+    const albumId = RequestIds.check(id)
+    const { photoIds } = await RequestIds.readBody<{ photoIds: string[] }>(request)
+    const checkedIds = RequestIds.checkAll(photoIds)
+    return Response.json(await this.services.albumAdder.addToAlbum(albumId, checkedIds))
+  }
+
+  private async addToNewAlbum(request: Request): Promise<Response> {
+    const body = await RequestIds.readBody<{ name: string; photoIds: string[] }>(request)
+    const name = AlbumAddRoutes.checkName(body.name)
+    const checkedIds = RequestIds.checkAll(body.photoIds)
+    return Response.json(await this.services.albumAdder.addToNewAlbum(name, checkedIds))
+  }
+
+  private static checkName(name: unknown): string {
+    const trimmed = typeof name === 'string' ? name.trim() : ''
+    if (trimmed === '') throw new BadRequest('A new album needs a name.')
+    return trimmed
+  }
+}

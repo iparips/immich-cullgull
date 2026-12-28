@@ -1,6 +1,8 @@
 import type { AlbumReader, AssetTrasher, FavouriteRepository, ImageReader } from '../../immich'
 import type { PhotoIdRepository } from '../../photo-ids'
 import type { ImageSize } from '../../wire/models/image-size'
+import type { AlbumAdder } from '../album-adds/album-adder'
+import type { LastAlbumRepository } from '../album-adds/last-album-repository'
 import type { MarkRepository } from '../mark-repository'
 import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
@@ -15,6 +17,8 @@ export interface ApiServices {
   moveUndoer: MoveUndoer
   fullSizePixelBudget: number
   favouriteRepository: FavouriteRepository
+  albumAdder: AlbumAdder
+  lastAlbumRepository: LastAlbumRepository
 }
 
 export interface Route {
