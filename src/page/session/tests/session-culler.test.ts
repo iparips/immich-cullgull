@@ -3,7 +3,7 @@ import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import type { CullSession } from '../cull-session'
 import { CullSessionFactory } from '../cull-session-factory'
-import { UndoHistory } from '../moves/undo-history'
+import { UndoHistory } from '../undo/undo-history'
 
 describe('Undoing culls', () => {
   let fake: ReturnType<typeof aPageApi>

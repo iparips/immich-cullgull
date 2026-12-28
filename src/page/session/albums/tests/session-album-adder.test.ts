@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { aPageApi } from '../../../testUtils/a-page-api'
-import { aPhoto } from '../../../testUtils/a-photo'
-import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-outcome'
-import type { MoveOutcome } from '../../../wire/models/move-outcome'
-import type { OtherAlbumNames } from '../../../wire/models/other-album-names'
-import type { CullSession } from '../cull-session'
-import { CullSessionFactory } from '../cull-session-factory'
+import { aPageApi } from '../../../../testUtils/a-page-api'
+import { aPhoto } from '../../../../testUtils/a-photo'
+import type { AlbumAddOutcome } from '../../../../wire/models/album-adds/album-add-outcome'
+import type { MoveOutcome } from '../../../../wire/models/move-outcome'
+import type { OtherAlbumNames } from '../../../../wire/models/other-album-names'
+import type { CullSession } from '../../cull-session'
+import { CullSessionFactory } from '../../cull-session-factory'
 
 const BEACH = { id: 'album-2', name: 'Beach' }
 

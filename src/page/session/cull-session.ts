@@ -2,7 +2,7 @@ import type { CullState } from '../../culling'
 import type { AlbumSummary } from '../../wire/models/album-summary'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
 import type { ToggledMark } from '../../wire/models/photo-mark'
-import type { UndoHistory } from './moves/undo-history'
+import type { UndoHistory } from './undo/undo-history'
 
 export interface SessionContents {
   state: CullState

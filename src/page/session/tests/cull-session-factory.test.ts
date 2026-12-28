@@ -5,7 +5,7 @@ import { TIMELINE_ID } from '../../../wire/models/timeline'
 import type { CullSession } from '../cull-session'
 import { CullSessionFactory } from '../cull-session-factory'
 import { PhotoMove } from '../moves/photo-move'
-import { UndoHistory } from '../moves/undo-history'
+import { UndoHistory } from '../undo/undo-history'
 
 describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>

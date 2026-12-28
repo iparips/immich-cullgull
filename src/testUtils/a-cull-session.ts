@@ -4,7 +4,7 @@ import { CullState } from '../culling/cull-state'
 import { PhotoMarks } from '../culling/photo-marks'
 import type { PhotoGroup } from '../culling/photo-group'
 import type { CullSession } from '../page/session/cull-session'
-import { UndoHistory } from '../page/session/moves/undo-history'
+import { UndoHistory } from '../page/session/undo/undo-history'
 import type { Photo } from '../wire/models/photo'
 import { aPhoto } from './a-photo'
 
