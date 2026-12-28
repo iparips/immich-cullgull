@@ -66,7 +66,7 @@ describe('PlanSelectedSection', () => {
 
     expect(getButtons().map(({ textContent, disabled }) => [textContent, disabled])).toEqual([
       ['Open (Enter)', false],
-      ['Compare group', true],
+      ['Compare next group', true],
       ['Pick the selected', true],
       ['Cull the selected', true],
       ['Unpick the selected', true],

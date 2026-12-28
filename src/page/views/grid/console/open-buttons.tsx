@@ -11,7 +11,7 @@ export function OpenButtons({ grid }: { grid: AlbumGridState }) {
         {!opener.isEnterForGroup && ' (Enter)'}
       </button>
       <button onClick={() => opener.compareGroup()} disabled={opener.groupIndex === null}>
-        Compare group{opener.groupIndex !== null && ` ${opener.groupIndex + 1}`}
+        Compare next group
         {opener.isEnterForGroup && ' (Enter)'}
       </button>
     </div>

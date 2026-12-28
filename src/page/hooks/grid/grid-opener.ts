@@ -9,7 +9,7 @@ export interface ScreenOpeners {
 
 /** What Open, Compare and Enter open from the grid. */
 export class GridOpener {
-  /** The group that "Compare group" opens, or null with no groups. */
+  /** The group that "Compare next group" opens, or null with no groups. */
   readonly groupIndex: number | null
   readonly isEnterForGroup: boolean
   /** Whether there are selected photos, a key to send them with, and no move under way. */

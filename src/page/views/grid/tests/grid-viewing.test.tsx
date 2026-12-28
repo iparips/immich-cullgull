@@ -89,9 +89,9 @@ describe('AlbumGrid', () => {
     })
 
     it.each([
-      [['a'], 'Open (Enter)', 'Compare group 2'],
-      [['a', 'c'], 'Compare the 2 selected (Enter)', 'Compare group 2'],
-      [[], 'Open', 'Compare group 2 (Enter)'],
+      [['a'], 'Open (Enter)', 'Compare next group'],
+      [['a', 'c'], 'Compare the 2 selected (Enter)', 'Compare next group'],
+      [[], 'Open', 'Compare next group (Enter)'],
     ])('is named, with %j selected, on what it opens', (selected, openLabel, groupLabel) => {
       renderGroups(1)
 
@@ -133,7 +133,7 @@ describe('AlbumGrid', () => {
     it('has no group to compare when there are none', () => {
       render(buildGrid())
 
-      expect(screen.getByText<HTMLButtonElement>('Compare group').disabled).toBe(true)
+      expect(screen.getByText<HTMLButtonElement>('Compare next group').disabled).toBe(true)
     })
 
     it.each([

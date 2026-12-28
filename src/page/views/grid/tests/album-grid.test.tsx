@@ -270,7 +270,7 @@ describe('AlbumGrid', () => {
       const session = aCullSession({ state: aCullState({ groups }) })
       renderGrid(session)
 
-      fireEvent.click(screen.getByText('Compare group 1 (Enter)'))
+      fireEvent.click(screen.getByText('Compare next group (Enter)'))
 
       expect(session.update).not.toHaveBeenCalled()
       expect(onCompare.mock.calls).toEqual([['a']])
