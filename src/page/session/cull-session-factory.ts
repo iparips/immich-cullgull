@@ -3,23 +3,18 @@ import type { CullSession } from './cull-session'
 import { CullSessionRepository } from './cull-session-repository'
 import { GroupMover } from './group-mover'
 import { GroupRepository } from './group-repository'
-import { MarkSaver } from './mark-saver'
+import { type MarkChanges, MarkChangesFactory } from './mark-changes-factory'
 import { AlbumReloader } from './moves/album-reloader'
 import { MoveSender } from './moves/move-sender'
 import { SessionAlbumAdder } from './albums/session-album-adder'
 import { SessionAlbumRemover } from './albums/session-album-remover'
-import { SessionCuller } from './session-culler'
 import { SessionOpener } from './session-opener'
 import { SessionPhotoMover } from './moves/session-photo-mover'
-import { PhotoMoveUndoer } from './undo/photo-move-undoer'
-import { SessionUndoer } from './undo/session-undoer'
 
 type MoveChanges = Pick<
   CullSession,
   'trashGroupUnpicked' | 'trashUnpicked' | 'trashCulled' | 'archivePhotos'
 >
-/** Undo is among them, since it can take back a cull. */
-type MarkChanges = Pick<CullSession, 'toggleMark' | 'cull' | 'toggleFavourite' | 'undo'>
 type AlbumChanges = Pick<
   CullSession,
   'addToAlbum' | 'addToNewAlbum' | 'removeFromAlbum' | 'putBackInAlbum'
@@ -57,7 +52,7 @@ export class CullSessionFactory {
     const reloader = new AlbumReloader(api, albumId, sessionRepository)
     const albumRemover = new SessionAlbumRemover(api, albumId, sessionRepository, reloader)
     return {
-      ...CullSessionFactory.buildMarkChanges(api, albumId, sessionRepository, albumRemover),
+      ...MarkChangesFactory.build(api, albumId, sessionRepository, albumRemover),
       moveOn: (groupId) => groupMover.moveOn(groupId),
       ...CullSessionFactory.buildMoveChanges(api, albumId, sessionRepository, groupMover),
       update: (changeFn) => {
@@ -78,25 +73,6 @@ export class CullSessionFactory {
       addToNewAlbum: (photoIds, name) => albumAdder.addToNewAlbum(photoIds, name),
       removeFromAlbum: (photoIds, album) => albumRemover.remove(photoIds, album),
       putBackInAlbum: (photoIds, album) => albumRemover.putBack(photoIds, album),
-    }
-  }
-
-  private static buildMarkChanges(
-    api: PageApi,
-    albumId: string,
-    sessionRepository: CullSessionRepository,
-    albumRemover: SessionAlbumRemover,
-  ): MarkChanges {
-    const markSaver = new MarkSaver(api, sessionRepository)
-    const culler = new SessionCuller(markSaver, sessionRepository)
-    const reloader = new AlbumReloader(api, albumId, sessionRepository)
-    const moveUndoer = new PhotoMoveUndoer(api, sessionRepository, reloader)
-    const undoer = new SessionUndoer(sessionRepository, culler, moveUndoer, albumRemover)
-    return {
-      toggleMark: (photoId, mark) => culler.toggle(photoId, mark),
-      cull: (photoIds) => culler.cull(photoIds),
-      toggleFavourite: (photoId) => markSaver.toggleFavourite(photoId),
-      undo: () => undoer.undo(),
     }
   }
 

@@ -7,7 +7,6 @@ import {
   FavouriteRepository,
   ImageReader,
   ImmichRequestSender,
-  TagRepository,
 } from './immich'
 import type { MistralSettings } from './mistral'
 import { PhotoIdRepository } from './photo-ids'
@@ -15,9 +14,8 @@ import {
   AlbumAdder,
   AlbumRemover,
   ApiRoutes,
-  FavouritePickRepository,
   RecentAlbumRepository,
-  MarkRepository,
+  type MarkRepository,
   MoveUndoer,
   PAGE_PORT,
   PageServer,
@@ -29,7 +27,7 @@ import {
   StaticFiles,
   WEEKLY_PICKS_PATH,
 } from './server'
-import { WeeklyPicksReaderFactory } from './wiring'
+import { MarkRepositoryFactory, WeeklyPicksReaderFactory } from './wiring'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
 // Bun's longest. Trashing a large album can outlast its default of 10 seconds.
@@ -44,19 +42,18 @@ function readConfig(): ServerConfig {
   }
 }
 
-function buildMarkRepository(
-  sender: ImmichRequestSender,
-  searcher: AssetSearcher,
-  favouriteRepository: FavouriteRepository,
-): MarkRepository {
-  return new MarkRepository(
-    new TagRepository(sender, searcher, 'pick'),
-    new TagRepository(sender, searcher, 'to-be-deleted'),
-    new FavouritePickRepository(
+function buildMarkServices(sender: ImmichRequestSender, searcher: AssetSearcher) {
+  const favouriteRepository = new FavouriteRepository(sender, searcher)
+  const unpickedFavourites = new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`)
+  return {
+    favouriteRepository,
+    markRepository: MarkRepositoryFactory.build(
+      sender,
+      searcher,
       favouriteRepository,
-      new PhotoIdRepository(`${REPO_ROOT}/state/unpicked-favourites.txt`),
+      unpickedFavourites,
     ),
-  )
+  }
 }
 
 function buildMoveServices(
@@ -92,19 +89,18 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
   const albumReader = new AlbumReader(sender, searcher)
-  const favouriteRepository = new FavouriteRepository(sender, searcher)
-  const markRepository = buildMarkRepository(sender, searcher, favouriteRepository)
+  const markServices = buildMarkServices(sender, searcher)
+  const { markRepository } = markServices
   const assetTrasher = new AssetTrasher(sender)
   const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
   return new ApiRoutes({
     albumReader,
-    markRepository,
+    ...markServices,
     assetTrasher,
     ...buildImageServices(sender, config.mistral),
     lookedAtRepository: new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`),
     ...buildMoveServices(photoTrasher, markRepository, sender, searcher),
     fullSizePixelBudget: config.fullSizePixelBudget,
-    favouriteRepository,
     ...buildAlbumAddServices(new AlbumWriter(sender)),
   })
 }
