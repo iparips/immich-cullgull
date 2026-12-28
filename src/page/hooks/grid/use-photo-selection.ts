@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import type { ReplacedPhotos } from '../../session/crops/replaced-photos'
+import type { SessionContents } from '../../session/cull-session'
 
 type PhotoIds = readonly string[]
 
@@ -10,11 +12,17 @@ export interface PhotoSelection {
   clear(): void
 }
 
+interface SelectionPorts {
+  startSelectedIds: PhotoIds
+  /** A photo that took a selected one's place is selected too. */
+  session: Pick<SessionContents, 'replacedPhotos'>
+}
+
 /** The photos selected in the grid. One that leaves the grid is no longer selected. */
-export function usePhotoSelection(photoIds: PhotoIds, startSelectedIds: PhotoIds): PhotoSelection {
-  const [chosenIds, setChosenIds] = useState<ReadonlySet<string>>(() => new Set(startSelectedIds))
+export function usePhotoSelection(photoIds: PhotoIds, ports: SelectionPorts): PhotoSelection {
+  const [chosenIds, setChosenIds] = useState<Iterable<string>>(ports.startSelectedIds)
   const [lastId, setLastId] = useState<string | null>(null)
-  const selectedIds = useMemo(() => keepListed(chosenIds, photoIds), [chosenIds, photoIds])
+  const selectedIds = useSelectedIds(chosenIds, photoIds, ports.session.replacedPhotos)
   const toggle = (photoId: string) => {
     setChosenIds(toggleId(selectedIds, photoId))
     setLastId(photoId)
@@ -30,6 +38,17 @@ export function usePhotoSelection(photoIds: PhotoIds, startSelectedIds: PhotoIds
     setLastId(null)
   }
   return { selectedIds, toggle, selectTo, clear }
+}
+
+function useSelectedIds(
+  chosenIds: Iterable<string>,
+  photoIds: PhotoIds,
+  replacedPhotos: ReplacedPhotos,
+): ReadonlySet<string> {
+  return useMemo(() => {
+    const shownIds = [...chosenIds].map((id) => replacedPhotos.find(id))
+    return keepListed(new Set(shownIds), photoIds)
+  }, [chosenIds, photoIds, replacedPhotos])
 }
 
 function toggleId(selectedIds: ReadonlySet<string>, photoId: string): Set<string> {

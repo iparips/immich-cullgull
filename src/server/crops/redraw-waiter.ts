@@ -2,6 +2,7 @@ import { Poller } from '../../concurrency'
 import type { AssetReader } from '../../immich'
 import type { AssetDetails } from '../../immich/models/asset-details'
 import type { Photo } from '../../wire/models/photo'
+import { CropRefusal } from './crop-refusal'
 
 const LIMIT_MS = 30_000
 
@@ -19,16 +20,29 @@ export class RedrawWaiter {
 
   /** Sends the change, then waits. isRedrawn is false when the time ran out. */
   async run(before: AssetDetails, sendFn: () => Promise<void>): Promise<RedrawOutcome> {
-    const readFn = () => this.assetReader.read(before.photo.id)
+    const { id } = before.photo
     await sendFn()
     // Read after the edit, since storing one moves updatedAt on as well.
-    const baseline = await readFn()
+    const baseline = await this.readBaseline(id)
+    const readFn = () => this.assetReader.read(id).catch(() => baseline)
     const isRedrawnFn = (details: AssetDetails) =>
       RedrawWaiter.hasNewSize(before, details) || RedrawWaiter.isLater(details, baseline)
     const last = isRedrawnFn(baseline)
       ? baseline
       : await new Poller(LIMIT_MS).poll(readFn, isRedrawnFn)
     return { photo: last.photo, isRedrawn: isRedrawnFn(last) }
+  }
+
+  /** The change is stored by now, so a read that fails must not pass for a refusal of it. */
+  private async readBaseline(photoId: string): Promise<AssetDetails> {
+    const baseline = await new Poller(LIMIT_MS).poll(
+      () => this.assetReader.read(photoId).catch(() => null),
+      (details) => details !== null,
+    )
+    if (baseline) return baseline
+    throw new CropRefusal(
+      'Immich took the change, but then stopped answering. Reload the page in a moment.',
+    )
   }
 
   private static hasNewSize(before: AssetDetails, now: AssetDetails): boolean {

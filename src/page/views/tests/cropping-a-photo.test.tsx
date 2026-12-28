@@ -115,6 +115,18 @@ describe('AlbumView, cropping the open photo', () => {
       await waitFor(() => expect(getFocused()).toBe('a.jpg'))
     })
 
+    it('keeps the photo selected in the grid, through the crop and once undone', async () => {
+      const getSelected = () =>
+        document.querySelector('[aria-selected="true"] img')?.getAttribute('alt')
+      await saveTilted()
+      press('Escape')
+      press(' ')
+
+      press('z')
+
+      await waitFor(() => expect(getSelected()).toBe('a.jpg'))
+    })
+
     it('shows the next photo in an album one may only view', async () => {
       const next = aPhoto({ id: 'b', fileName: 'b.jpg', takenAt: '2026-06-01T10:00:00.000Z' })
       const contents = await fake.api.readAlbum('album-1')
