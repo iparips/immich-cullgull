@@ -35,6 +35,7 @@ describe('useTilting', () => {
   it.each([
     ['let go', fireEvent.pointerUp],
     ['taken away', fireEvent.pointerCancel],
+    ['let go unnoticed, and moves on', fireEvent.pointerMove],
   ])('stays true while the pointer is held, until a second after it is %s', (_, releaseFn) => {
     const { result, rerender } = renderTilt()
 

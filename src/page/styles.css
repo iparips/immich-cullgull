@@ -465,6 +465,21 @@ button.link:not(:disabled):hover {
   overflow: hidden;
 }
 
+/* Outside the frame, a drag tilts the photo. */
+.crop-stage,
+.crop-stage .reactEasyCrop_Container {
+  touch-action: none;
+  user-select: none;
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='a'%3E%3Cpath stroke='white' stroke-width='5' d='M19 12a7 7 0 1 1-2-5m0-4v4h-4'/%3E%3Cpath stroke='black' stroke-width='2' d='M19 12a7 7 0 1 1-2-5m0-4v4h-4'/%3E%3C/g%3E%3C/svg%3E")
+      12 12,
+    grab;
+}
+
+.crop-stage .reactEasyCrop_CropArea {
+  cursor: move;
+}
+
 /* A line at every twelfth of the frame, in place of the thirds, to level a horizon against. */
 .crop-stage .tilting::before,
 .crop-stage .tilting::after {
@@ -532,14 +547,10 @@ button.link:not(:disabled):hover {
 }
 
 /* Each is placed for the top left corner, and turned with its own. */
-.resize-handle,
-.tilt-handle {
+.resize-handle {
   position: absolute;
   pointer-events: auto;
   touch-action: none;
-}
-
-.resize-handle {
   left: -10px;
   top: -10px;
   width: 40px;
@@ -563,17 +574,6 @@ button.link:not(:disabled):hover {
   border-width: 6px 0 0 6px;
   /* Keeps them clear of a white sky. */
   filter: drop-shadow(0 0 2px rgb(0 0 0 / 80%));
-}
-
-.tilt-handle {
-  left: -46px;
-  top: -46px;
-  width: 72px;
-  height: 72px;
-  cursor:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='a'%3E%3Cpath stroke='white' stroke-width='5' d='M19 12a7 7 0 1 1-2-5m0-4v4h-4'/%3E%3Cpath stroke='black' stroke-width='2' d='M19 12a7 7 0 1 1-2-5m0-4v4h-4'/%3E%3C/g%3E%3C/svg%3E")
-      12 12,
-    grab;
 }
 
 .control-section[data-kind='Tilt'] input {

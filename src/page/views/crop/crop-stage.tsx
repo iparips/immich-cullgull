@@ -1,6 +1,7 @@
 import Cropper from 'react-easy-crop'
 import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
+import { useOutsideTilt } from '../../hooks/crop/dragging/use-outside-tilt'
 import { type CropStagePorts, useCropStage } from '../../hooks/crop/use-crop-stage'
 import { FrameCorners } from './frame-corners'
 
@@ -18,8 +19,13 @@ export function CropStage({ photo, pictureId, isSaving, isLightsOut, ...ports }:
   const { areaRef, frameSize, isLoaded, setMedia, placed, gestures, isTilting } =
     useCropStage(ports)
   const { width, height } = frameSize
+  const tiltHandlers = useOutsideTilt({ ...ports, areaRef, frameSize })
   return (
-    <div className={isLightsOut ? 'crop-stage lights-out' : 'crop-stage'} ref={areaRef}>
+    <div
+      className={isLightsOut ? 'crop-stage lights-out' : 'crop-stage'}
+      ref={areaRef}
+      {...tiltHandlers}
+    >
       {width > 0 && (
         <Cropper
           // The library misses a new size that comes with a new zoom.
@@ -38,7 +44,7 @@ export function CropStage({ photo, pictureId, isSaving, isLightsOut, ...ports }:
           {...gestures}
         />
       )}
-      {isLoaded && !isSaving && <FrameCorners {...ports} {...{ areaRef, frameSize }} />}
+      {isLoaded && !isSaving && <FrameCorners {...ports} frameSize={frameSize} />}
     </div>
   )
 }

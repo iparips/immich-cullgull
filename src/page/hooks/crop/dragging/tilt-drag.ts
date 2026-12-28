@@ -1,5 +1,5 @@
 import type { ChangeDraftFn } from '../crop-actions'
-import type { Drag, PointerPlace } from './use-drag'
+import type { Drag, PointerPlace } from './drag-tracker'
 
 const FULL_TURN = 360
 

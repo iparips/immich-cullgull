@@ -1,6 +1,6 @@
 import type { ChangeDraftFn } from '../crop-actions'
 import type { FrameCorner, FrameResizer } from './frame-resizer'
-import type { Drag, PointerPlace } from './use-drag'
+import type { Drag, PointerPlace } from './drag-tracker'
 
 export interface Resizing {
   corner: FrameCorner
