@@ -6,7 +6,7 @@ import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { GroupColour } from '../group-colour'
 import { MarkButtons } from '../mark-buttons'
-import { OtherAlbums } from '../other-albums'
+import { CardAlbums } from './card-albums'
 
 export interface AlbumCellProps {
   photo: Photo
@@ -66,7 +66,7 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         <span title={photo.fileName}>{photo.fileName}</span>
         <CopyNameButton fileName={photo.fileName} />
       </p>
-      <OtherAlbums albums={props.otherAlbums} />
+      <CardAlbums albums={props.otherAlbums} />
     </li>
   )
 })

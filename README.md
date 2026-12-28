@@ -33,7 +33,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Marks each photo as a keeper or to be deleted, and archives photos at once. Immich favourites show a star and start out as keepers.
 - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes and archives back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
-- Adds photos to another album, or to a new one, from a right-click menu.
+- Lists the albums a photo is in on its card. Adds photos to another album, or to a new one, from a right-click menu.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
