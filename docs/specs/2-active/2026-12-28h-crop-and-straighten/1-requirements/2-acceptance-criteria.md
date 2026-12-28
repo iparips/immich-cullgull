@@ -16,15 +16,8 @@ updated: 2026-12-28
 ```gherkin
 Given the tilted photo is open in the crop tool
 When  the user drags the tilt slider
-Then  the photo turns smoothly, and the finer grid is easy to line the horizon up against
-```
-
-### A tilted photo never shows a blank corner
-
-```gherkin
-Given a portrait 3:2 frame over the photo
-When  the user tilts it to 45 degrees, then moves and zooms it as far as it goes
-Then  the frame is filled by the photo throughout
+Then  the photo turns smoothly behind the frame, and the finer grid is easy to line the horizon up against
+And   the photo fills the frame throughout, also when dragged and zoomed as far as it goes
 ```
 
 ### A crop with no tilt stays the same photo in Immich
@@ -43,6 +36,8 @@ When  the user levels it and saves
 Then  Immich shows a level photo named with the "-cropped" suffix
 And   it has the original's date, place, camera, description, favourite and both albums
 ```
+
+If the date, place or camera is missing, Immich did not read the XMP in the new file.
 
 ### An iPhone photo is never replaced by a small copy
 

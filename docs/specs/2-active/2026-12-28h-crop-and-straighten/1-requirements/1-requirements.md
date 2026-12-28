@@ -37,7 +37,7 @@ Finishing:
 - "Cancel" and Escape leave without changing anything.
 - When Immich refuses a crop, the page says why and the tool stays open with the frame as it was.
 - The undo button takes back a saved crop, whichever way it was saved.
-- The README describes the tool, its keys and the new API key permissions. Without those permissions, everything else still works.
+- The README lists the new API key permissions, and the user guide in docs/user describes the tool and its keys. Without those permissions, everything else still works.
 
 Saving without a tilt, per D1, unless it is a live photo:
 
@@ -48,7 +48,7 @@ Saving with a tilt, or any crop of a live photo, per D1, D2 and D4:
 
 - The page makes a new photo and uploads it to Immich. The tool says so before the user saves.
 - Immich refuses to edit a live photo, so its new photo is a still. The tool says that too.
-- When Immich has no full-size picture of the photo, as for HEIC and raw photos with its full-size image setting off, the page refuses to make the new photo, per D5. It says so and names the setting. The README says so too.
+- When Immich has no full-size picture of the photo, as for HEIC and raw photos with its full-size image setting off, the page refuses to make the new photo, per D5. Only then does it name the setting: it says nothing up front, nor for a photo that has a full-size picture. The user guide names the setting too.
 - The new photo is named after the original with a suffix, as in IMG_0001-cropped.jpg.
 - It takes the original's date taken, place, camera details, description, rating, tags, pick, favourite and albums. It does not take a cull.
 - The original stays in Immich as a backup. It leaves its albums, loses its favourite, pick or cull, and goes to the archive, so this page no longer shows it.
@@ -72,5 +72,5 @@ Saving with a tilt, or any crop of a live photo, per D1, D2 and D4:
 ### Architecture
 
 - [Immich's edit rules](https://github.com/immich-app/immich/blob/v4.0.1/server/src/dtos/editing.dto.ts) - open when saving a crop: whole-pixel crops, and turns of 0, 90, 180 or 270 degrees only
-- [Immich's edit and copy services](https://github.com/immich-app/immich/blob/v4.0.1/server/src/services/asset.service.ts) - open when saving: which photos it refuses to edit, and what it copies from one photo to another
+- [Immich's edit and copy services](https://github.com/immich-app/immich/blob/v4.0.1/server/src/services/asset.service.ts) - open when saving: which photos it refuses to edit, and why its copy call is not used
 - [react-easy-crop](https://github.com/ValentinH/react-easy-crop) - open when designing the frame, since it is the suggested library

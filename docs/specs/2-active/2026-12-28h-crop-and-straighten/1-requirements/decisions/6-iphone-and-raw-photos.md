@@ -11,6 +11,12 @@ updated: 2026-12-28
 
 Option 1, the recommendation, taken by the user: refuse, and say which Immich setting to switch on.
 
+The user added on 2026-12-28, passed on by another session, that the page names the setting only when it meets a photo it cannot get the full version of:
+
+- Nothing is checked or said up front: not when the page starts, not when an album opens, and not for a photo that is fine.
+- A HEIC or raw photo that has a full-size picture is levelled with no mention of the setting.
+- A crop stored as an edit in Immich is not affected.
+
 ### Problem
 
 For an iPhone photo named IMG_0002.HEIC, this page asks Immich for the full-size picture. Immich makes one only when an administrator has switched on its full-size image setting, which is off to begin with. Otherwise it sends its preview, 1440 pixels in size by default, without saying so. Raw camera files do the same. JPEG, PNG and WebP photos are not affected.
