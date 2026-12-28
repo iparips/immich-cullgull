@@ -1,6 +1,4 @@
 import { vi } from 'vitest'
-import { CardLines } from '../page/hooks/grid/card/card-lines'
-import { TextMeasurer } from '../page/hooks/grid/card/text-measurer'
 
 /** happy-dom does no layout, so every element measures this size at the page's top left. */
 export function stubElementSize(width: number, height: number) {
@@ -23,15 +21,6 @@ export function stubResizeObserver(): () => void {
   }
   vi.stubGlobal('ResizeObserver', FakeResizeObserver)
   return () => callbacks.forEach((callbackFn) => callbackFn())
-}
-
-/** Gives every card's list room for that many lines, each as wide as that many letters. */
-export function stubCardRoom(lineCount: number, width: number): void {
-  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(
-    lineCount * CardLines.LINE_HEIGHT,
-  )
-  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width)
-  vi.spyOn(TextMeasurer, 'measure').mockImplementation((text) => text.length)
 }
 
 /**

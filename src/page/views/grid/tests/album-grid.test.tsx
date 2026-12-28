@@ -286,13 +286,13 @@ describe('AlbumGrid', () => {
     })
   })
 
-  it('names the other albums under each photo, and marks a video', () => {
+  it('marks a video, and leaves its other albums to the menu', () => {
     const photos = [aPhoto({ id: 'a', isVideo: true })]
     const otherAlbums = { a: [{ id: 'album-2', name: 'Photo Frame' }] }
 
     renderGrid(aCullSession({ state: aCullState({ photos }), otherAlbums }))
 
-    expect(screen.getByText('Also in Photo Frame')).toBeTruthy()
+    expect(screen.queryByText(/Photo Frame/)).toBeNull()
     expect(screen.getByText('Video')).toBeTruthy()
   })
 })

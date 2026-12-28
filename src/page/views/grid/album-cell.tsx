@@ -1,17 +1,14 @@
 import { memo } from 'react'
 import { PageApi } from '../../../page-api'
-import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type { Photo } from '../../../wire/models/photo'
 import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { GroupColour } from '../group-colour'
 import { MarkButtons } from '../mark-buttons'
-import { CardAlbums } from './card-albums'
 import { FileSize } from './file-size'
 
 export interface AlbumCellProps {
   photo: Photo
-  otherAlbums: readonly NamedAlbum[] | null
   /** Null when the photo is in no group. */
   groupNumber: number | null
   isInCurrentGroup: boolean
@@ -66,7 +63,6 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         <CopyNameButton fileName={photo.fileName} />
       </p>
       {photo.fileSizeBytes !== null && <FileSize bytes={photo.fileSizeBytes} />}
-      <CardAlbums albums={props.otherAlbums} />
     </li>
   )
 })

@@ -34,7 +34,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes, archives and removals from an album back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
 - Shows each photo's file size on its card, to tell apart files of the same name. It is the size of the original file.
-- Lists the albums a photo is in on its card. From a right-click menu, takes photos out of them, or adds photos to another album or a new one.
+- Lists the albums a photo is in from a right-click menu. There you can take photos out of them, or add photos to another album or a new one.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
@@ -157,8 +157,6 @@ Archiving happens at once, and the undo button takes it back. It is there in eve
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
 
 ## Albums Of A Photo
-
-Each card in the album grid lists the other albums the photo is in. When they do not all fit, the card says how many more there are.
 
 Right-click a photo to see every album it is in, and to add it to another. Right-click a selected photo to do the same for every selected one. The menu says how many photos it is for.
 

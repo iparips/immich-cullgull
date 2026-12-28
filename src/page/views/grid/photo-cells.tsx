@@ -1,6 +1,5 @@
 import { type ComponentProps, type CSSProperties, Fragment, type RefObject, useMemo } from 'react'
 import type { CullState } from '../../../culling'
-import type { NamedAlbum } from '../../../wire/models/album-summary'
 import type { DrawnPhotos } from '../../hooks/grid/drawing/drawn-photos'
 import type { GridListing } from '../../hooks/grid/drawing/grid-listing'
 import type { GridPlace } from '../../hooks/grid/drawing/grid-place'
@@ -9,8 +8,6 @@ import { useDrawnPhotos } from '../../hooks/grid/drawing/use-drawn-photos'
 import type { CullSession } from '../../session/cull-session'
 import { AlbumCell } from './album-cell'
 import { MonthHeading } from './month-heading'
-
-const NO_ALBUMS: readonly NamedAlbum[] = []
 
 function getGroupIndexes({ groups }: CullState): Map<string, number> {
   return new Map(groups.flatMap(({ photoIds }, index) => photoIds.map((id) => [id, index])))
@@ -52,7 +49,7 @@ export function PhotoCells({
   returnPlace,
   ...listProps
 }: PhotoCellsProps) {
-  const { state, otherAlbums } = session
+  const { state } = session
   const monthLabels = useMemo(() => getMonthLabels(listing), [listing])
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   const drawn = useDrawnPhotos(listRef, listing, focusedId, returnPlace)
@@ -66,7 +63,6 @@ export function PhotoCells({
             {monthLabel !== undefined && <MonthHeading label={monthLabel} />}
             <AlbumCell
               photo={photo}
-              otherAlbums={otherAlbums && (otherAlbums[photo.id] ?? NO_ALBUMS)}
               groupNumber={groupIndex === null ? null : groupIndex + 1}
               isInCurrentGroup={groupIndex !== null && groupIndex === state.currentIndex}
               isPicked={state.album.pickedIds.has(photo.id)}
