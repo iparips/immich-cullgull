@@ -1,9 +1,9 @@
 import { CullAlbum, CullState, PhotoMarks, type PhotoOrder } from '../../culling'
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
-import { AddedAlbums } from './added-albums'
+import { AddedAlbums } from './albums/added-albums'
 import type { SessionContents } from './cull-session'
-import { UndoHistory } from './moves/undo-history'
+import { UndoHistory } from './undo/undo-history'
 
 const NOTHING_READ_YET: SessionContents = {
   state: new CullState(new CullAlbum([], PhotoMarks.build(), new Set()), [], null),

@@ -4,7 +4,7 @@ import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import type { CullSession } from '../../../session/cull-session'
 import { CullStep } from '../../../session/moves/cull-step'
 import { PhotoMove } from '../../../session/moves/photo-move'
-import { UndoHistory, type UndoStep } from '../../../session/moves/undo-history'
+import { UndoHistory, type UndoStep } from '../../../session/undo/undo-history'
 import { UndoButton } from '../undo-button'
 
 describe('UndoButton', () => {

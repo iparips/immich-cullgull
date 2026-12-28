@@ -1,5 +1,8 @@
-import type { AlbumAddOutcome, PhotoRefusal } from '../../wire/models/album-adds/album-add-outcome'
-import { countPhotos } from './moves/move-report'
+import type {
+  AlbumAddOutcome,
+  PhotoRefusal,
+} from '../../../wire/models/album-adds/album-add-outcome'
+import { countPhotos } from '../moves/move-report'
 
 /** Says what an add did. Leaves out a count of zero. */
 export class AlbumAddReport {

@@ -1,6 +1,6 @@
 import type { CullAlbum } from '../../../culling'
-import { CullStep } from './cull-step'
-import type { PhotoMove } from './photo-move'
+import { CullStep } from '../moves/cull-step'
+import type { PhotoMove } from '../moves/photo-move'
 
 export type UndoStep = PhotoMove | CullStep
 

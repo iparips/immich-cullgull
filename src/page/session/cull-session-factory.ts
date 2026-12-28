@@ -5,11 +5,11 @@ import { GroupMover } from './group-mover'
 import { MarkSaver } from './mark-saver'
 import { AlbumReloader } from './moves/album-reloader'
 import { MoveSender } from './moves/move-sender'
-import { SessionAlbumAdder } from './session-album-adder'
+import { SessionAlbumAdder } from './albums/session-album-adder'
 import { SessionCuller } from './session-culler'
 import { SessionOpener } from './session-opener'
 import { SessionPhotoMover } from './moves/session-photo-mover'
-import { SessionUndoer } from './moves/session-undoer'
+import { SessionUndoer } from './undo/session-undoer'
 
 type MoveChanges = Pick<
   CullSession,

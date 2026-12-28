@@ -1,8 +1,8 @@
-import type { PageApi } from '../../page-api'
-import type { AlbumAddOutcome } from '../../wire/models/album-adds/album-add-outcome'
-import type { AlbumSummary } from '../../wire/models/album-summary'
+import type { PageApi } from '../../../page-api'
+import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-outcome'
+import type { AlbumSummary } from '../../../wire/models/album-summary'
 import { AlbumAddReport } from './album-add-report'
-import type { CullSessionRepository } from './cull-session-repository'
+import type { CullSessionRepository } from '../cull-session-repository'
 
 /** Adds while photos move too, since the two change nothing of each other's. */
 export class SessionAlbumAdder {

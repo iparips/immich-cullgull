@@ -1,4 +1,4 @@
-import type { OtherAlbumNames } from '../../wire/models/other-album-names'
+import type { OtherAlbumNames } from '../../../wire/models/other-album-names'
 
 interface AlbumAdd {
   photoIds: readonly string[]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-outcome'
+import type { AlbumAddOutcome } from '../../../../wire/models/album-adds/album-add-outcome'
 import { AlbumAddReport } from '../album-add-report'
 
 const describeAdd = (fields: Partial<AlbumAddOutcome>) =>
