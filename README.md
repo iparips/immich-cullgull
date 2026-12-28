@@ -1,6 +1,6 @@
 # Immich Cullgull
 
-![A scowling seagull in a cowboy hat and poncho, holding a camera outside the Last Shot Saloon](cullgull.jpeg)
+<img src="cullgull.jpeg" width="67%" alt="A scowling seagull in a cowboy hat and poncho, holding a camera outside the Last Shot Saloon">
 
 Your photo library is full. You could buy more storage, and give those 12 photos of the same sunset a roomier home. Or you could admit that the sun was not doing anything different in the other 11.
 
