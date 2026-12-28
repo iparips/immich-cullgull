@@ -28,3 +28,5 @@ The album grid can show only starred photos, those starred or picked, or those o
 - [3-decisions.md](2-design/3-decisions.md) - the design's two assumptions, with no decision open
 - [4-styles-and-readme.md](2-design/4-styles-and-readme.md) - the spacing of the blocks, and the README's new text
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
+- [1-handoff-to-review.md](3-build/1-handoff-to-review.md) - what the build did differently, and the gate finding it cleared
+- [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
