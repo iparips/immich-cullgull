@@ -24,11 +24,12 @@ const anOutcome = (inAlbumIds: string[]): AlbumAddOutcome => ({
 describe('SessionAlbumAdder', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
 
-  const openAlbum = () =>
-    CullSessionFactory.open(fake.api, 'album-1', (changed) => {
-      session = changed
-    })
+  const openAlbum = () => CullSessionFactory.open(fake.api, 'album-1', keepSession, signal)
 
   /** Opens the album with its other albums still being read. Returns the function that ends the reading. */
   const openWhileReadingAlbums = async () => {

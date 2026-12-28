@@ -52,6 +52,7 @@ function buildMockChanges() {
 export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
   return {
     state: aCullState(),
+    isAlbumRead: true,
     otherAlbums: {},
     hasOtherAlbumsFailed: false,
     changingAlbums: new Map(),

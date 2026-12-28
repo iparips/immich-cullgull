@@ -6,6 +6,8 @@ import type { UndoHistory } from './undo/undo-history'
 
 export interface SessionContents {
   state: CullState
+  /** False until the album is read, and when it cannot be. */
+  isAlbumRead: boolean
   /** Null while still being read, or when it could not be. */
   otherAlbums: OtherAlbumsByPhoto | null
   hasOtherAlbumsFailed: boolean

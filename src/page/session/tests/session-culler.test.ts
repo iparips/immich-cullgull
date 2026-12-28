@@ -8,6 +8,10 @@ import { UndoHistory } from '../undo/undo-history'
 describe('Undoing culls', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
 
   const getMarks = () => ['a', 'b', 'c'].map((id) => session.state.album.getMark(id))
   const getUndoLabel = () => {
@@ -25,9 +29,7 @@ describe('Undoing culls', () => {
       ...{ pickedIds: ['a'], culledIds: ['c'], lookedAtIds: [] },
       ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
     })
-    await CullSessionFactory.open(fake.api, 'album-1', (changed) => {
-      session = changed
-    })
+    await CullSessionFactory.open(fake.api, 'album-1', keepSession, signal)
   })
 
   it('takes back a cull of several in one step, each to the mark it had', async () => {

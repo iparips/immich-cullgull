@@ -13,18 +13,19 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 3. [Starting And Stopping](#starting-and-stopping)
 4. [Keyboard Shortcuts](#keyboard-shortcuts)
 5. [The Four Kinds Of Button](#the-four-kinds-of-button)
-6. [Picks](#picks)
-7. [Culls](#culls)
-8. [Archiving](#archiving)
-9. [Albums Of A Photo](#albums-of-a-photo)
-10. [Summarising Screenshots](#summarising-screenshots)
-11. [Finishing A Group](#finishing-a-group)
-12. [The Timeline](#the-timeline)
-13. [Years And Order](#years-and-order)
-14. [Deleting And Restoring](#deleting-and-restoring)
-15. [Memory](#memory)
-16. [Starting Again](#starting-again)
-17. [Licence](#licence)
+6. [Keeping Groups](#keeping-groups)
+7. [Picks](#picks)
+8. [Culls](#culls)
+9. [Archiving](#archiving)
+10. [Albums Of A Photo](#albums-of-a-photo)
+11. [Summarising Screenshots](#summarising-screenshots)
+12. [Finishing A Group](#finishing-a-group)
+13. [The Timeline](#the-timeline)
+14. [Years And Order](#years-and-order)
+15. [Deleting And Restoring](#deleting-and-restoring)
+16. [Memory](#memory)
+17. [Starting Again](#starting-again)
+18. [Licence](#licence)
 
 ## What It Does
 
@@ -40,6 +41,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
 - Summarises screenshots into a markdown list of picks and quotes for your notes, read by a model at Mistral, and deletes them. This is optional and needs a Mistral API key.
 - Remembers which groups you have looked at, so you can stop and carry on later.
+- Keeps your groups in the browser, so reloading or closing the page loses none.
 
 ## Setup
 
@@ -122,6 +124,12 @@ You can also zoom with the wheel or a pinch, and drag to move.
 In the album grid, one more section comes first: Metadata counts all the photos, those the filters show, and the groups, and lists the shortcuts. Plan there also opens photos, or compares them.
 
 There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
+
+## Keeping Groups
+
+Groups are kept in the browser you made them in, for each album. A group goes once you finish it, or take out its last photo.
+
+Clearing the browser's data for localhost also clears the groups. With one album open in two tabs, the last change to the groups wins.
 
 ## Picks
 

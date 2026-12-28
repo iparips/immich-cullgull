@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { CullSessionRepository } from '../cull-session-repository'
+import { GroupRepository } from '../group-repository'
 import { MarkSaver } from '../mark-saver'
 
 describe('MarkSaver', () => {
@@ -9,20 +10,26 @@ describe('MarkSaver', () => {
   let sessionRepository: CullSessionRepository
 
   const open = (marks: { [key in 'pickedIds' | 'culledIds']?: string[] }, isFavourite: boolean) =>
-    sessionRepository.replaceAlbum({
-      photos: [aPhoto({ id: 'a', isFavourite })],
-      pickedIds: [],
-      culledIds: [],
-      lookedAtIds: [],
-      isTrashOn: true,
-      hasMistralKey: true,
-      fullSizePixelBudget: 9,
-      ...marks,
-    })
+    sessionRepository.openAlbum(
+      {
+        photos: [aPhoto({ id: 'a', isFavourite })],
+        pickedIds: [],
+        culledIds: [],
+        lookedAtIds: [],
+        isTrashOn: true,
+        hasMistralKey: true,
+        fullSizePixelBudget: 9,
+        ...marks,
+      },
+      'oldest',
+    )
 
   beforeEach(() => {
     fake = aPageApi()
-    sessionRepository = new CullSessionRepository(vi.fn())
+    sessionRepository = new CullSessionRepository(
+      vi.fn(),
+      new GroupRepository('album-1', new AbortController().signal),
+    )
   })
 
   describe('when one photo is changed again before the first change is saved', () => {

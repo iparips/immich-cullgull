@@ -18,6 +18,10 @@ const CHANGED_B: AlbumChangeOutcome = {
 describe('SessionUndoer', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
 
   const describeLastStep = () => {
     const step = session.history.findLast(session.state.album)
@@ -47,9 +51,7 @@ describe('SessionUndoer', () => {
   beforeEach(async () => {
     fake = aPageApi()
     answerRequests()
-    await CullSessionFactory.open(fake.api, 'album-1', (changed) => {
-      session = changed
-    })
+    await CullSessionFactory.open(fake.api, 'album-1', keepSession, signal)
     await session.trashCulled(['a'])
   })
 

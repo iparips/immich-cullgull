@@ -12,7 +12,7 @@ export class SessionOpener {
   async open(albumId: string): Promise<void> {
     try {
       const order = albumId === TIMELINE_ID ? 'newest' : 'oldest'
-      this.sessionRepository.replaceAlbum(await this.api.readAlbum(albumId), order)
+      this.sessionRepository.openAlbum(await this.api.readAlbum(albumId), order)
     } catch (error) {
       const message = `The album could not be opened. ${(error as Error).message}`
       return this.sessionRepository.change({ message })

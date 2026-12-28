@@ -10,6 +10,10 @@ import { UndoHistory } from '../undo/undo-history'
 describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
 
   const openAlbum = (culledIds: string[], albumId = 'album-1') => {
     fake.readAlbum.mockResolvedValue({
@@ -21,9 +25,7 @@ describe('CullSessionFactory', () => {
       hasMistralKey: true,
       fullSizePixelBudget: 9,
     })
-    return CullSessionFactory.open(fake.api, albumId, (changed) => {
-      session = changed
-    })
+    return CullSessionFactory.open(fake.api, albumId, keepSession, signal)
   }
 
   const findLastStep = () => session.history.findLast(session.state.album)

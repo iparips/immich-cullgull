@@ -2,6 +2,7 @@ import type { PageApi } from '../../page-api'
 import type { CullSession } from './cull-session'
 import { CullSessionRepository } from './cull-session-repository'
 import { GroupMover } from './group-mover'
+import { GroupRepository } from './group-repository'
 import { MarkSaver } from './mark-saver'
 import { AlbumReloader } from './moves/album-reloader'
 import { MoveSender } from './moves/move-sender'
@@ -29,14 +30,19 @@ type SessionChanges = MoveChanges &
   Pick<CullSession, 'update' | 'moveOn'>
 
 export class CullSessionFactory {
-  /** Opens an album, passing on its session once it is read and after every change. */
+  /**
+   * Opens an album, passing on its session once it is read and after every change. Keeps no groups
+   * in the browser once the signal is aborted.
+   */
   static open(
     api: PageApi,
     albumId: string,
     onChange: (session: CullSession) => void,
+    closedSignal: AbortSignal,
   ): Promise<void> {
-    const sessionRepository = new CullSessionRepository((contents) =>
-      onChange({ ...contents, ...changes }),
+    const sessionRepository = new CullSessionRepository(
+      (contents) => onChange({ ...contents, ...changes }),
+      new GroupRepository(albumId, closedSignal),
     )
     const changes = CullSessionFactory.buildChanges(api, albumId, sessionRepository)
     return new SessionOpener(api, sessionRepository).open(albumId)

@@ -18,12 +18,12 @@ export function AlbumView({ api, album }: { api: PageApi; album: ChosenAlbum }) 
   const session = useCullSession(api, album.id)
   return (
     <main className="album">
-      {session ? (
+      {session?.isAlbumRead ? (
         <AlbumScreen {...{ api, session, album }} />
       ) : (
         <>
           <AlbumHeader name={album.name} hasAlbumsLink />
-          <p>Reading photos</p>
+          {session ? <p role="alert">{session.message}</p> : <p>Reading photos</p>}
         </>
       )}
     </main>

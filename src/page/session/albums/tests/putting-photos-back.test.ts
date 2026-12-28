@@ -14,6 +14,10 @@ const BEACH = { id: 'album-2', name: 'Beach' }
 describe('SessionAlbumRemover', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
 
   const getPhotoIds = () => session.state.album.photos.map(({ id }) => id)
 
@@ -32,9 +36,7 @@ describe('SessionAlbumRemover', () => {
     fake.removeFromAlbum.mockImplementation((_, photoIds) =>
       Promise.resolve(anAlbumChangeOutcome({ changedIds: [...photoIds] })),
     )
-    await CullSessionFactory.open(fake.api, HOLIDAY.id, (changed) => {
-      session = changed
-    })
+    await CullSessionFactory.open(fake.api, HOLIDAY.id, keepSession, signal)
   })
 
   describe('putBack', () => {

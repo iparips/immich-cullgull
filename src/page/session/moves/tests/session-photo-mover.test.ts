@@ -23,13 +23,15 @@ const nothingMoved: MoveOutcome = { trashedIds: [], archivedIds: [], keptIds: []
 describe('SessionPhotoMover', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
+  const { signal } = new AbortController()
+  const keepSession = (changed: CullSession) => {
+    session = changed
+  }
   const getAlbumIds = () => session.state.album.photos.map(({ id }) => id)
 
   const openAlbum = (fields: Partial<AlbumContents> = {}) => {
     fake.readAlbum.mockResolvedValue({ ...contents, ...fields })
-    return CullSessionFactory.open(fake.api, 'album-1', (changed) => {
-      session = changed
-    })
+    return CullSessionFactory.open(fake.api, 'album-1', keepSession, signal)
   }
 
   /** Opens an album with the group a, b and c selected, and x and y grouped after it. */

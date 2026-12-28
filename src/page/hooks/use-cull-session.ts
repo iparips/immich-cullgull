@@ -8,7 +8,9 @@ export function useCullSession(api: PageApi, albumId: string): CullSession | nul
   const [session, setSession] = useState<CullSession | null>(null)
 
   useEffect(() => {
-    void CullSessionFactory.open(api, albumId, setSession)
+    const closing = new AbortController()
+    void CullSessionFactory.open(api, albumId, setSession, closing.signal)
+    return () => closing.abort()
   }, [api, albumId])
 
   return session

@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     environment: 'happy-dom',
+    setupFiles: ['src/testUtils/reset-browser.ts'],
     testTimeout: 10000,
     hookTimeout: 10000,
     teardownTimeout: 5000,

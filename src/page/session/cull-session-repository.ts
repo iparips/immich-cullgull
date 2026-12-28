@@ -3,10 +3,12 @@ import type { AlbumContents } from '../../wire/models/album-contents'
 import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { AlbumChange } from './albums/album-change'
 import type { SessionContents } from './cull-session'
+import type { GroupRepository } from './group-repository'
 import { UndoHistory } from './undo/undo-history'
 
 const NOTHING_READ_YET: SessionContents = {
   state: new CullState(new CullAlbum([], PhotoMarks.build(), new Set()), [], null),
+  isAlbumRead: false,
   otherAlbums: null,
   hasOtherAlbumsFailed: false,
   changingAlbums: new Map(),
@@ -19,12 +21,20 @@ const NOTHING_READ_YET: SessionContents = {
   history: new UndoHistory(),
 }
 
-/** Holds the open album's session, and passes on a new copy of it after every change. */
+const GROUPS_NOT_KEPT = 'The groups could not be kept in this browser, so a reload will lose them.'
+
+/**
+ * Holds the open album's session, and passes on a new copy of it after every change. Keeps its
+ * groups in the browser.
+ */
 export class CullSessionRepository {
   private contents = NOTHING_READ_YET
   private changesBeforeRead: readonly AlbumChange[] = []
 
-  constructor(private readonly onChange: (contents: SessionContents) => void) {}
+  constructor(
+    private readonly onChange: (contents: SessionContents) => void,
+    private readonly groupRepository: GroupRepository,
+  ) {}
 
   get(): SessionContents {
     return this.contents
@@ -32,6 +42,7 @@ export class CullSessionRepository {
 
   change(changes: Partial<SessionContents>): void {
     this.contents = { ...this.contents, ...changes }
+    if (changes.state && !this.saveGroups()) this.contents = this.addGroupsNotKept()
     this.onChange(this.contents)
   }
 
@@ -39,16 +50,20 @@ export class CullSessionRepository {
     this.change({ state: changeFn(this.contents.state) })
   }
 
-  /** Keeps the order the photos are in, unless given another. */
-  replaceAlbum(
-    { photos, lookedAtIds, ...contents }: AlbumContents,
-    order: PhotoOrder = this.contents.state.album.order,
-  ): void {
-    const { pickedIds, culledIds, ...settings } = contents
-    const marks = PhotoMarks.build({ pickedIds, culledIds })
+  /** Shows an album just read, with the groups kept in the browser. */
+  openAlbum(contents: AlbumContents, order: PhotoOrder): void {
+    const { album, settings } = CullSessionRepository.splitContents(contents)
+    const kept = new CullState(album, this.groupRepository.read(), null)
+    // Drops the photos that have gone since from the groups.
+    const state = kept.replaceAlbum(album).sortPhotos(order)
+    this.change({ ...settings, isAlbumRead: true, state })
+  }
+
+  /** Keeps the order the photos are in. */
+  replaceAlbum(contents: AlbumContents): void {
+    const { album, settings } = CullSessionRepository.splitContents(contents)
     const { state } = this.contents
-    const album = new CullAlbum(photos, marks, new Set(lookedAtIds)).sortPhotos(order)
-    this.change({ ...settings, state: state.replaceAlbum(album) })
+    this.change({ ...settings, state: state.replaceAlbum(album.sortPhotos(state.album.order)) })
   }
 
   /** Applies the changes made while these were being read. */
@@ -75,6 +90,27 @@ export class CullSessionRepository {
   }
 
   addToMessage(text: string): void {
-    this.change({ message: [this.contents.message, text].filter(Boolean).join(' ') })
+    this.change({ message: this.buildMessageWith(text) })
+  }
+
+  /** False when the browser refuses. An album not read has none to save, so those kept stay. */
+  private saveGroups(): boolean {
+    const { state, isAlbumRead } = this.contents
+    return !isAlbumRead || this.groupRepository.save(state.groups)
+  }
+
+  private addGroupsNotKept(): SessionContents {
+    if (this.contents.message?.includes(GROUPS_NOT_KEPT)) return this.contents
+    return { ...this.contents, message: this.buildMessageWith(GROUPS_NOT_KEPT) }
+  }
+
+  private buildMessageWith(text: string): string {
+    return [this.contents.message, text].filter(Boolean).join(' ')
+  }
+
+  private static splitContents({ photos, lookedAtIds, ...contents }: AlbumContents) {
+    const { pickedIds, culledIds, ...settings } = contents
+    const marks = PhotoMarks.build({ pickedIds, culledIds })
+    return { album: new CullAlbum(photos, marks, new Set(lookedAtIds)), settings }
   }
 }
