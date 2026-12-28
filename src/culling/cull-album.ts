@@ -56,10 +56,9 @@ export class CullAlbum {
     return this.culledIds.has(photoId) ? 'culled' : 'none'
   }
 
-  /** The mark, or what replaces it when the photo has it already. A favourite goes back to picked. */
+  /** The mark, or none when the photo has it already, even for a favourite. */
   getToggledMark(photoId: string, mark: ToggledMark): PhotoMark {
-    if (this.getMark(photoId) !== mark) return mark
-    return mark !== 'picked' && this.isFavourite(photoId) ? 'picked' : 'none'
+    return this.getMark(photoId) === mark ? 'none' : mark
   }
 
   isFavourite(photoId: string): boolean {

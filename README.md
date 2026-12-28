@@ -141,7 +141,7 @@ Earlier versions named this tag "cull". If you used one, rename the tag before y
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
 - In the grid, select several photos and press X to cull them all, or U to take their picks and culls off. X never takes a cull off.
 - Side by side, a culled photo leaves the view. Undo brings it back, with the mark it had before. To take off a cull made before you opened the album, choose "Culled" in the grid, then press U.
-- Taking the cull off a favourite makes it picked again.
+- Taking the cull off a photo leaves it unpicked, a favourite included. Press P to pick it again.
 - A photo culled in one album is culled in every album it is in.
 
 ## Archiving

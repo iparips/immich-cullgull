@@ -111,12 +111,12 @@ describe('CullAlbum', () => {
     expect(album.getToggledMark(id, mark)).toBe(expected)
   })
 
-  it('makes a favourite picked again when it is no longer culled', () => {
+  it('leaves a favourite unpicked when it is no longer culled', () => {
     const favourite = aPhoto({ id: 'favourite', isFavourite: true })
     const marks = PhotoMarks.build().setMark('favourite', 'culled')
     const album = new CullAlbum([favourite], marks, new Set())
 
-    expect(album.getToggledMark('favourite', 'culled')).toBe('picked')
+    expect(album.getToggledMark('favourite', 'culled')).toBe('none')
   })
 
   it('keeps the earlier looked-at photos and adds these on markLookedAt', () => {
