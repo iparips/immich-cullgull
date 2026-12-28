@@ -1,4 +1,5 @@
 import type { PageApi } from '../../page-api'
+import type { AlbumAddOutcome } from '../../wire/models/album-adds/album-add-outcome'
 import type { AlbumSummary } from '../../wire/models/album-summary'
 import { AlbumAddReport } from './album-add-report'
 import type { CullSessionRepository } from './cull-session-repository'
@@ -14,14 +15,27 @@ export class SessionAlbumAdder {
     photoIds: readonly string[],
     { id, name }: Pick<AlbumSummary, 'id' | 'name'>,
   ): Promise<void> {
+    const failureText = `The photos were not added to "${name}".`
+    await this.send(name, failureText, () => this.api.addToAlbum(id, photoIds))
+  }
+
+  async addToNewAlbum(photoIds: readonly string[], name: string): Promise<void> {
+    const failureText = `The album "${name}" was not made.`
+    await this.send(name, failureText, () => this.api.addToNewAlbum(name, photoIds))
+  }
+
+  private async send(
+    albumName: string,
+    failureText: string,
+    sendFn: () => Promise<AlbumAddOutcome>,
+  ): Promise<void> {
     this.sessionRepository.change({ message: null })
     try {
-      const outcome = await this.api.addToAlbum(id, photoIds)
-      this.sessionRepository.addAlbumName(outcome.inAlbumIds, name)
-      this.sessionRepository.addToMessage(AlbumAddReport.describe(name, outcome))
+      const outcome = await sendFn()
+      this.sessionRepository.addAlbumName(outcome.inAlbumIds, albumName)
+      this.sessionRepository.addToMessage(AlbumAddReport.describe(albumName, outcome))
     } catch (error) {
-      const message = `The photos were not added to "${name}". ${(error as Error).message}`
-      this.sessionRepository.addToMessage(message)
+      this.sessionRepository.addToMessage(`${failureText} ${(error as Error).message}`)
     }
   }
 }

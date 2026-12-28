@@ -19,7 +19,7 @@ type MoveChanges = Pick<
 type MarkChanges = Pick<CullSession, 'toggleMark' | 'cull' | 'toggleFavourite' | 'undo'>
 type SessionChanges = MoveChanges &
   MarkChanges &
-  Pick<CullSession, 'update' | 'moveOn' | 'addToAlbum'>
+  Pick<CullSession, 'update' | 'moveOn' | 'addToAlbum' | 'addToNewAlbum'>
 
 export class CullSessionFactory {
   /** Opens an album, passing on its session once it is read and after every change. */
@@ -50,6 +50,7 @@ export class CullSessionFactory {
         if (!sessionRepository.get().isMoving) sessionRepository.changeState(changeFn)
       },
       addToAlbum: (photoIds, album) => albumAdder.addToAlbum(photoIds, album),
+      addToNewAlbum: (photoIds, name) => albumAdder.addToNewAlbum(photoIds, name),
     }
   }
 

@@ -48,6 +48,7 @@ function buildMockChanges() {
     archivePhotos: vi.fn(() => Promise.resolve(true)),
     undo: aMockChange(),
     addToAlbum: aMockChange(),
+    addToNewAlbum: aMockChange(),
   }
 }
 

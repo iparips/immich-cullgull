@@ -129,4 +129,29 @@ describe('SessionAlbumAdder', () => {
       expect(session.message).toBe(`1 photo moved to Immich's trash. 1 photo added to "Beach".`)
     })
   })
+
+  describe('addToNewAlbum', () => {
+    it('makes the album, names it under the photos and reports the count', async () => {
+      await openAlbum()
+      fake.addToNewAlbum.mockResolvedValue(anOutcome(['a', 'b']))
+
+      await session.addToNewAlbum(['a', 'b'], 'Beach')
+
+      expect(fake.addToNewAlbum.mock.calls).toEqual([['Beach', ['a', 'b']]])
+      expect(session.otherAlbumNames).toEqual({ a: ['Prints', 'Beach'], b: ['Beach'] })
+      expect(session.message).toBe('2 photos added to "Beach".')
+    })
+
+    it('gives the reason and changes no name when the server refuses', async () => {
+      await openAlbum()
+      fake.addToNewAlbum.mockRejectedValue(new Error('The API key lacks album.create.'))
+
+      await session.addToNewAlbum(['a'], 'Beach')
+
+      expect(session.message).toBe(
+        'The album "Beach" was not made. The API key lacks album.create.',
+      )
+      expect(session.otherAlbumNames).toEqual({ a: ['Prints'] })
+    })
+  })
 })

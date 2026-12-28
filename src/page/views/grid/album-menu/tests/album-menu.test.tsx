@@ -34,6 +34,13 @@ describe('AlbumMenu', () => {
   const getDialog = () => screen.getByRole<HTMLDialogElement>('dialog')
   const getAlbumNames = () =>
     [...document.querySelectorAll('li button')].map(({ textContent }) => textContent)
+  const getNewAlbumButton = () => screen.queryByRole('button', { name: 'New album' })
+  const getNameField = () => screen.getByLabelText<HTMLInputElement>('Name of the new album')
+  const submitName = (value: string) => {
+    fireEvent.click(screen.getByText('New album'))
+    fireEvent.change(getNameField(), { target: { value } })
+    fireEvent.submit(getNameField())
+  }
   const search = (value: string) =>
     fireEvent.change(screen.getByLabelText('Find an album'), { target: { value } })
 
@@ -54,15 +61,16 @@ describe('AlbumMenu', () => {
     expect(getDialog().style.getPropertyValue('--pointer-y')).toBe('20px')
   })
 
-  it('says that the albums are being read', () => {
+  it('says that the albums are being read, and offers a new one', () => {
     fake.listAddableAlbums.mockReturnValue(new Promise(() => {}))
 
     renderMenu()
 
     expect(screen.getByText('Reading albums')).toBeTruthy()
+    expect(getNewAlbumButton()).toBeTruthy()
   })
 
-  it('gives the reason when the albums cannot be read', async () => {
+  it('gives the reason when the albums cannot be read, and offers a new one', async () => {
     fake.listAddableAlbums.mockRejectedValue(new Error('Immich said no'))
 
     renderMenu()
@@ -71,6 +79,7 @@ describe('AlbumMenu', () => {
       'The albums could not be read. Immich said no',
     )
     expect(screen.queryByText('Reading albums')).toBeNull()
+    expect(getNewAlbumButton()).toBeTruthy()
   })
 
   it('lists the top album, then the others', async () => {
@@ -88,12 +97,13 @@ describe('AlbumMenu', () => {
     expect(getAlbumNames()).toEqual(['Prints'])
   })
 
-  it('says that there are none when nothing matches', async () => {
+  it('says that there are none when nothing matches, and offers a new one', async () => {
     await renderWithAlbums()
 
     search('nowhere')
 
     expect(screen.getByText('No albums to show')).toBeTruthy()
+    expect(getNewAlbumButton()).toBeTruthy()
   })
 
   it('adds the photos to the album clicked, and closes', async () => {
@@ -103,6 +113,36 @@ describe('AlbumMenu', () => {
 
     expect(vi.mocked(session.addToAlbum).mock.calls).toEqual([[['a', 'b'], beach]])
     expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('asks for a name, starting with the text searched for, from "New album"', async () => {
+    await renderWithAlbums()
+    search('Mountains')
+
+    fireEvent.click(screen.getByText('New album'))
+
+    expect(getNameField().value).toBe('Mountains')
+    expect(document.activeElement).toBe(getNameField())
+    expect(screen.queryByLabelText('Find an album')).toBeNull()
+  })
+
+  it('makes an album under the trimmed name, and closes', async () => {
+    await renderWithAlbums()
+
+    submitName('  Mountains ')
+
+    expect(vi.mocked(session.addToNewAlbum).mock.calls).toEqual([[['a', 'b'], 'Mountains']])
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('makes no album and stays open when the name is blank', async () => {
+    await renderWithAlbums()
+
+    submitName('  ')
+
+    expect(screen.getByText<HTMLButtonElement>('Create').disabled).toBe(true)
+    expect(session.addToNewAlbum).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
   })
 
   it.each([

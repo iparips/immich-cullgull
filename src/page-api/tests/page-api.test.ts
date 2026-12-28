@@ -71,6 +71,18 @@ describe('PageApi', () => {
       })
       expect(answer).toEqual(outcome)
     })
+
+    it('sends the name and the photos and returns the outcome from addToNewAlbum', async () => {
+      fetchFn.mockResolvedValue(Response.json(outcome))
+
+      const answer = await api.addToNewAlbum('Beach', ['a', 'b'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums', {
+        method: 'POST',
+        body: '{"name":"Beach","photoIds":["a","b"]}',
+      })
+      expect(answer).toEqual(outcome)
+    })
   })
 
   describe('changing', () => {

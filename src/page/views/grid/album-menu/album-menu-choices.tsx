@@ -4,10 +4,11 @@ import type { useAlbumMenuList } from '../../../hooks/grid/album-menu/use-album-
 interface AlbumMenuChoicesProps {
   menuList: ReturnType<typeof useAlbumMenuList>
   onChoose: (album: AddableAlbum) => void
+  onNewAlbum: () => void
 }
 
-/** The albums the photos can go into, narrowed by name. */
-export function AlbumMenuChoices({ menuList, onChoose }: AlbumMenuChoicesProps) {
+/** The albums the photos can go into, narrowed by name, and the way to a new one. */
+export function AlbumMenuChoices({ menuList, onChoose, onNewAlbum }: AlbumMenuChoicesProps) {
   const { list, failure, nameText, setNameText } = menuList
   const drawAlbum = (album: AddableAlbum) => (
     <li key={album.id}>
@@ -33,6 +34,7 @@ export function AlbumMenuChoices({ menuList, onChoose }: AlbumMenuChoicesProps) 
         {list?.top && <ul className="top-album">{drawAlbum(list.top)}</ul>}
         <ul>{list?.others.map(drawAlbum)}</ul>
       </div>
+      <button onClick={onNewAlbum}>New album</button>
     </>
   )
 }

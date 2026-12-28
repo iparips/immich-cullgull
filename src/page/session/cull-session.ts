@@ -41,4 +41,6 @@ export interface CullSession extends SessionContents {
   /** Takes back the latest cull, delete or archive. Photos return with their marks. */
   undo(): Promise<void>
   addToAlbum(photoIds: readonly string[], album: Pick<AlbumSummary, 'id' | 'name'>): Promise<void>
+  /** Makes the album with the photos in it. */
+  addToNewAlbum(photoIds: readonly string[], name: string): Promise<void>
 }
