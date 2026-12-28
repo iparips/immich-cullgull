@@ -20,7 +20,8 @@ export class AddedAlbums {
 
   private static mergeAdd(names: OtherAlbumNames, { photoIds, name }: AlbumAdd): OtherAlbumNames {
     const unnamedIds = photoIds.filter((id) => !names[id]?.includes(name))
-    const changed = unnamedIds.map((id) => ({ [id]: [...(names[id] ?? []), name] }))
-    return Object.assign({}, names, ...changed) as OtherAlbumNames
+    const nameAfterOthers = (id: string): [string, string[]] => [id, [...(names[id] ?? []), name]]
+    const changed = unnamedIds.map(nameAfterOthers)
+    return { ...names, ...Object.fromEntries(changed) }
   }
 }

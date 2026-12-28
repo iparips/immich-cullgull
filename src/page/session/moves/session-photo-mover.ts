@@ -20,7 +20,9 @@ export class SessionPhotoMover {
     const outcome = group && (await this.sendTrashOf(group.photoIds))
     if (!outcome) return
     // Its request is waited for last, so that the group and its deleted photos go in one render.
-    const movingOn = outcome.keptIds.length === 0 ? this.groupMover.moveOn() : null
+    // An add to an album may have reported meanwhile, so the message is kept.
+    const { message } = this.sessionRepository.get()
+    const movingOn = outcome.keptIds.length === 0 ? this.groupMover.moveOn(message) : null
     await this.showOutcome(outcome)
     await movingOn
   }

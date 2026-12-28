@@ -29,10 +29,11 @@ export class SessionUndoer {
       await this.api.undo(move)
       const message = MoveReport.describeUndo(move)
       const history = this.sessionRepository.get().history.dropFrom(move)
-      this.sessionRepository.change({ history, message })
+      this.sessionRepository.change({ history })
+      this.sessionRepository.addToMessage(message)
     } catch (error) {
       const message = `The photos could not all be put back. ${(error as Error).message}`
-      this.sessionRepository.change({ message })
+      this.sessionRepository.addToMessage(message)
     }
     await this.albumReloader.reload()
   }

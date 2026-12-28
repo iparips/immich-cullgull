@@ -13,7 +13,7 @@ Active. Built on the branch add-to-album-menu, in a worktree beside the build of
 |--------------|------------|------------------------------------|
 | Requirements | 2026-12-28 | 8: 7 fixed, 1 parked (D4, settled) |
 | Design       | 2026-12-28 | 11: 11 fixed                       |
-| Build        | no         |                                    |
+| Build        | 2026-12-28 | 2: 2 fixed                         |
 
 In the album grid, the user right-clicks a photo, or a selection of photos, and adds it to an album from a menu. The menu finds albums by name and can make a new one.
 
@@ -35,3 +35,5 @@ In the album grid, the user right-clicks a photo, or a selection of photos, and 
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, and what it leaves for later
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - which branches of the changed code the tests cover, and the gaps

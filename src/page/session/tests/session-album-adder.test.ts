@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
 import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-outcome'
+import type { MoveOutcome } from '../../../wire/models/move-outcome'
 import type { OtherAlbumNames } from '../../../wire/models/other-album-names'
 import type { CullSession } from '../cull-session'
 import { CullSessionFactory } from '../cull-session-factory'
@@ -127,6 +128,56 @@ describe('SessionAlbumAdder', () => {
       await added
 
       expect(session.message).toBe(`1 photo moved to Immich's trash. 1 photo added to "Beach".`)
+    })
+  })
+
+  describe('when a move that began before the add ends after it', () => {
+    const TRASHED_B = { trashedIds: ['b'], archivedIds: [], keptIds: [], failure: null }
+
+    /** Adds photo a while the move runs, then lets the move end. */
+    const addDuring = async (moveFn: () => Promise<unknown>, endMoveFn: () => void) => {
+      fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+      const moved = moveFn()
+      await session.addToAlbum(['a'], BEACH)
+      endMoveFn()
+      await moved
+    }
+
+    it.each([
+      ['works', () => Promise.resolve(), "1 photo restored from Immich's trash."],
+      [
+        'fails',
+        () => Promise.reject(new Error('Immich said no')),
+        'The photos could not all be put back. Immich said no',
+      ],
+    ])('keeps the report of the add when an undo %s', async (_, answerFn, undoReport) => {
+      await openAlbum()
+      fake.applyMarks.mockResolvedValue(TRASHED_B)
+      await session.trashCulled(['b'])
+      const undoing = Promise.withResolvers<void>()
+      fake.undo.mockReturnValue(undoing.promise)
+
+      await addDuring(
+        () => session.undo(),
+        () => undoing.resolve(answerFn()),
+      )
+
+      expect(session.message).toBe(`1 photo added to "Beach". ${undoReport}`)
+    })
+
+    it('keeps the report of the add when deleting the rest of a group closes the group', async () => {
+      await openAlbum()
+      session.update((state) => state.groupByHand(['a', 'b']).selectGroup(0))
+      fake.markLookedAt.mockResolvedValue()
+      const trashing = Promise.withResolvers<MoveOutcome>()
+      fake.applyMarks.mockReturnValue(trashing.promise)
+
+      await addDuring(
+        () => session.trashGroupUnpicked(),
+        () => trashing.resolve(TRASHED_B),
+      )
+
+      expect(session.message).toBe(`1 photo added to "Beach". 1 photo moved to Immich's trash.`)
     })
   })
 
