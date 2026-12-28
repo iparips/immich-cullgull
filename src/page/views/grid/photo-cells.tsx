@@ -61,6 +61,7 @@ export function PhotoCells({
   const monthLabels = useMemo(() => getMonthLabels(listing), [listing])
   const groupIndexes = useMemo(() => getGroupIndexes(state), [state])
   const drawn = useDrawnPhotos(listRef, listing, focusedId, returnPlace)
+  const imageSize = thumbnailSize.getImageSize(window.devicePixelRatio)
   return (
     <ul className="grid" ref={listRef} style={getListStyle(drawn, thumbnailSize)} {...listProps}>
       {listing.photos.slice(drawn.start, drawn.end).map((photo, index) => {
@@ -77,6 +78,7 @@ export function PhotoCells({
               isCulled={state.album.culledIds.has(photo.id)}
               isSelected={selectedIds.has(photo.id)}
               isFocused={photo.id === focusedId}
+              imageSize={imageSize}
             />
           </Fragment>
         )

@@ -21,6 +21,7 @@ const getSizes = () => {
     style.getPropertyValue(name),
   )
 }
+const countPreviews = () => document.querySelectorAll('img[src*="preview"]').length
 const moveToLargest = () =>
   fireEvent.change(screen.getByLabelText('Thumbnail size'), { target: { value: '480' } })
 
@@ -73,6 +74,15 @@ describe('AlbumGrid with a thumbnail size', () => {
       moveToLargest()
 
       expect(window.scrollY).toBe(GRID_TOP + 100 * 634 - 50)
+    })
+
+    it('loads previews', () => {
+      renderGrid()
+      expect(countPreviews()).toBe(0)
+
+      moveToLargest()
+
+      expect(countPreviews()).toBe(screen.getAllByRole('listitem').length)
     })
   })
 })

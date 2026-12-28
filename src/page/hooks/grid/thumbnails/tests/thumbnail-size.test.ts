@@ -26,4 +26,18 @@ describe('ThumbnailSize', () => {
       expect([size.cellHeight, size.columnWidth]).toEqual([cellHeight, columnWidth])
     })
   })
+
+  describe('getImageSize', () => {
+    it('is the thumbnail at the smallest, on a screen of any density', () => {
+      expect(ThumbnailSize.SMALLEST.getImageSize(3)).toBe('thumbnail')
+    })
+
+    it('is the thumbnail above the smallest while it fills the box', () => {
+      expect(new ThumbnailSize(240).getImageSize(1)).toBe('thumbnail')
+    })
+
+    it('is the preview above the smallest once it does not', () => {
+      expect(new ThumbnailSize(256).getImageSize(1)).toBe('preview')
+    })
+  })
 })

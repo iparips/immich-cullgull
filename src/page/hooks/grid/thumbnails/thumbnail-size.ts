@@ -1,6 +1,12 @@
+import type { ImageSize } from '../../../../wire/models/image-size'
+
 /** Three lines of labels, the most a photo has in the narrowest cell, and the cell's own edges. */
 const LABELS_HEIGHT = 144
 const SMALLEST_COLUMN_WIDTH = 190
+/** The shorter side of Immich's thumbnail, by default. */
+const THUMBNAIL_PIXELS = 250
+
+export type GridImageSize = Extract<ImageSize, 'thumbnail' | 'preview'>
 
 /** How large the grid draws its photos. */
 export class ThumbnailSize {
@@ -24,6 +30,12 @@ export class ThumbnailSize {
   /** Of the narrowest column. */
   get columnWidth(): number {
     return (this.imageHeight * SMALLEST_COLUMN_WIDTH) / ThumbnailSize.SMALLEST.imageHeight
+  }
+
+  /** The preview once a thumbnail could look stretched, but never at the smallest size. */
+  getImageSize(pixelRatio: number): GridImageSize {
+    const isEnlarged = this.imageHeight > ThumbnailSize.SMALLEST.imageHeight
+    return isEnlarged && this.imageHeight * pixelRatio > THUMBNAIL_PIXELS ? 'preview' : 'thumbnail'
   }
 
   private static isOnSlider(height: number): boolean {
