@@ -116,3 +116,5 @@ export class WeeklyPicksReader {
 ```
 
 WeeklyPicksReader.read joins the caller's signal with one of its own through AbortSignal.any. It aborts its own inside the task that failed, since the limiter starts the next screenshot as soon as that task ends. It checks the signal before each screenshot starts.
+
+Two small helpers sit beside their callers: JsonText.parse gives null for text that is not JSON, and SingleLineText.build trims a text and joins its white space.

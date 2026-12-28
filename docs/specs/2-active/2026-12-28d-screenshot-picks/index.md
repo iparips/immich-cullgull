@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. The design matches main at 5b4e47b, with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md) merged. No review covers what came after the design review: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with the console. The user chose to build without a second one.
+Active. Built on the branch screenshot-picks, with its review owed. No design review covers what came after the first: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md).
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|
@@ -35,3 +35,4 @@ The user selects screenshots in the grid, a model hosted by Mistral reads them, 
 - [9-review.md](2-design/9-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - where the build departed from the design, and the findings it cleared

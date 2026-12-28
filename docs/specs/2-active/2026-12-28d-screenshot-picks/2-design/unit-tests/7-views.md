@@ -93,7 +93,7 @@ Immich's trash is off
 
 ## AlbumView
 
-Test file: tests/album-view.test.tsx
+Test file: tests/album-weekly-picks.test.tsx, new, since album-view.test.tsx is near its 240 lines.
 
 ```text
 goes from the grid to the weekly picks, and back with the same photos selected

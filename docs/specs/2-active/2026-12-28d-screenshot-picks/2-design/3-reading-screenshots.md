@@ -59,7 +59,7 @@ ScreenshotAnswer.check (new) then applies these in order. All text is trimmed, a
 3. The text is empty: unusable. A quote with no name is sound, and its author is null.
 4. An empty source becomes null, and the address goes through WebAddress.findFull (new).
 
-WebAddress.findFull gives null for an address that cannot be whole. It holds white space, "...", "…" or "›", or is no http or https address, or its host has no dot. One with no scheme gets https://, since browsers hide it and Obsidian links only an address that has one.
+WebAddress.findFull gives null for an address that cannot be whole. It holds white space, "...", "…" or "›", or is no http or https address, or its host has no dot. A word and a colon with no digit after it, as in mailto:, counts as a scheme. One with no scheme gets https://, since browsers hide it and Obsidian links only an address that has one.
 
 None of this can prove that an address was on screen, or that a quote is word for word. The instructions ask for both, and the acceptance criteria check them.
 

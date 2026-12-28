@@ -51,6 +51,15 @@ export function PicksList(props: { // new
   largeId: string | null
 }): JSX.Element {}
 
+// weekly-picks/sent-screenshot.tsx
+/** One of them, with its caption once weeklyPicks is there. */
+export function SentScreenshot(props: { // new
+  session: CullSession
+  photo: Photo
+  weeklyPicks: WeeklyPicks | null
+  onPress: () => void
+}): JSX.Element {}
+
 // weekly-picks/sent-screenshots.tsx
 /** weeklyPicks is null while they are read, and the captions are left out. */
 export function SentScreenshots(props: { // new
@@ -69,5 +78,5 @@ export function SentScreenshots(props: { // new
 - WeeklyPicksToolbar ends with UndoSection. Its "Shortcuts (?)" button has the class link, as in the other toolbars.
 - PicksList writes each line's text in the pre element, with the marked one in a mark element. The line breaks stay, so its text equals PicksMarkdown.build.
 - SentScreenshots takes the marks and the names of other albums from the session.
-- AlbumScreen in album-view.tsx renders WeeklyPicksView, under the header and the message, when the screen is weekly-picks. closeWeeklyPicks is its onClose. It gives AlbumGrid the IDs of screenshots as startSelectedIds, and showWeeklyPicks as onSummarise.
+- AlbumScreen in album-view.tsx renders WeeklyPicksView, through WeeklyPicksScreen (new) in the same file, since it is at its 60 lines. It goes under the header and the message, when the screen is weekly-picks. closeWeeklyPicks is its onClose. It gives AlbumGrid the IDs of screenshots as startSelectedIds, and showWeeklyPicks as onSummarise.
 - Every test that renders AlbumGrid spreads albumGridProps in src/testUtils/album-grid-props.ts, which gains startSelectedIds, empty, and onSummarise, a mock.

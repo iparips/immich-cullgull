@@ -40,6 +40,7 @@ Mistral cannot be reached
   throws a MistralError with a null status
 the request is aborted
   rethrows the abort
+  ends a wait between tries, and asks no more
 ```
 
 ## MistralAnswer
