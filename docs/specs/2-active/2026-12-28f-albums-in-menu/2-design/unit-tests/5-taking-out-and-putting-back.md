@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## SessionAlbumRemover
 
-In src/page/session/albums/tests/session-album-remover.test.ts, through CullSessionFactory.open as session-album-adder.test.ts does. "Beach" is another album, and "Holiday" is open.
+In src/page/session/albums/tests/session-album-remover.test.ts, and putting-photos-back.test.ts beside it for SessionAlbumRemover.putBack, through CullSessionFactory.open as session-album-adder.test.ts does. "Beach" is another album, and "Holiday" is open.
 
 ### remove
 

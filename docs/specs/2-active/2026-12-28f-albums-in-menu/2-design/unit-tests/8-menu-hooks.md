@@ -65,5 +65,5 @@ That is the case for the open album today, with the set in its place. It stays o
 
 ## Tested Through The Views
 
-- useAlbumMenuList, its getAccess included, and useAlbumTicks through AlbumMenu.
+- useAlbumMenuList, its AlbumAccess included, and useAlbumTicks through AlbumMenu.
 - useModal through AlbumMenu, its focus included.

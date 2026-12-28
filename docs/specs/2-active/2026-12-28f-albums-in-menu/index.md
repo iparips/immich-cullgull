@@ -35,3 +35,4 @@ Each photo's card in the album grid lists the other albums it is in. The right-c
 - [9-review.md](2-design/9-review.md) - what the design review found, and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - where the build departed from the design, and the gate findings it cleared

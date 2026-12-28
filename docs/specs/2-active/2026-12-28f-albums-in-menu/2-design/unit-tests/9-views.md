@@ -41,7 +41,7 @@ In src/page/views/grid/tests/album-grid.test.tsx, the existing case at lines 285
 In a new file, src/page/views/grid/album-menu/tests/ticked-albums.test.tsx. It renders AlbumMenu with a session whose CullSession.removeFromAlbum the test answers, and draws it again with the changed session.
 
 ```text
-a press on a row that is waiting or locked, or while getAccess is reading: nothing
+a press on a row that is waiting or locked, or while getAccessFn says reading: nothing
 ticked: CullSession.removeFromAlbum with its held photos, then keep what came out
 unticked: CullSession.putBackInAlbum with the photos taken out
 ```
@@ -86,7 +86,7 @@ the menu opens
 
 ## AlbumView
 
-In a new file, src/page/views/tests/taking-photos-out.test.tsx, with a whole AlbumView and a fake PageApi.
+In a new file, src/page/views/grid/album-menu/tests/taking-photos-out.test.tsx, with a whole AlbumView and a fake PageApi.
 
 ```text
 the only photo of the open album is unticked from it

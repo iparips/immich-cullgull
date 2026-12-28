@@ -15,7 +15,7 @@ Every new and changed type, in build order. A stub of an existing class holds on
 
 ## Logging
 
-PageServer logs these, as it logs moves and adds. Neither holds an album's name or a photo's.
+AnswerLogger (new) logs these, beside the moves and adds that it takes over from PageServer. Neither holds an album's name or a photo's.
 
 | Priority | Point                                      | Level | Message shape                                                    |
 |----------|--------------------------------------------|-------|------------------------------------------------------------------|

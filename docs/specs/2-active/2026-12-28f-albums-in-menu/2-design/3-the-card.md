@@ -28,7 +28,7 @@ CardAlbums (new) replaces OtherAlbums on the cards of the grid alone. OtherAlbum
 1. The card becomes a flex column. The list takes the height left over, so its size never depends on its text and measuring cannot loop.
 2. useCardRoom (new) reads that height and width before the browser paints, then again whenever a ResizeObserver reports a change. The Group label and a resized window both cause one. CardAlbums always draws the measured box, empty or not, since the albums usually arrive after the card is drawn.
 3. The number of lines is the height divided by CardLines.LINE_HEIGHT (new), 17 pixels, rounded down, and at least one. The view sets the same number as the list's line height.
-4. TextMeasurer (new) measures "Also in: - " with a name, using a canvas and the list's own font.
+4. TextMeasurer (new) measures "Also in: - " with a name, using a canvas and the list's own font. The text must be one pixel narrower than the list, since the browser rounds the width it gives.
 5. CardLines.build (new) turns the names, the number of lines and the width test into the lines to draw. It is pure, so its rules are tested without layout.
 
 useCardRoom keeps the same object when nothing changed, so a card is not drawn twice for the observer's first report.

@@ -18,13 +18,13 @@ Replacement text for README.md, by its lines at commit fde4abd. The number is th
 
 ## What It Does
 
-Line 34, commit 7. Its third sentence becomes:
+Line 34, commit 8. Its third sentence becomes:
 
 ```markdown
 Undo takes culls, deletes, archives and removals from an album back, one at a time.
 ```
 
-Line 36, commit 6:
+Line 36, commit 7:
 
 ```markdown
 - Lists the albums a photo is in on its card. From a right-click menu, takes photos out of them, or adds photos to another album or a new one.
@@ -34,23 +34,23 @@ Commit 4 brings only the first sentence, before the line as it is today.
 
 ## Setup
 
-Line 51, commit 6, with "albumAsset.delete" on a line of its own after "albumAsset.create" in the list below it:
+Line 51, commit 7, with "albumAsset.delete" on a line of its own after "albumAsset.create" in the list below it:
 
 ```markdown
 The key needs these twelve permissions:
 ```
 
-Line 65, commit 6:
+Line 65, commit 7:
 
 ```markdown
 Only archiving and changing favourites use asset.update. Only adding photos to albums uses albumAsset.create, only taking them out uses albumAsset.delete, and only making a new album uses album.create. Without them, everything else still works.
 ```
 
-Commit 7 changes "Only adding photos to albums uses albumAsset.create" to "Only adding photos to albums, or putting them back, uses albumAsset.create".
+Commit 8 changes "Only adding photos to albums uses albumAsset.create" to "Only adding photos to albums, or putting them back, uses albumAsset.create".
 
 ## The Keys
 
-Line 90, commit 7. All three cells of Z read:
+Line 90, commit 8. All three cells of Z read:
 
 ```markdown
 Undo the last cull, delete, archive or removal
@@ -60,7 +60,7 @@ The table's columns are padded to match.
 
 ## The Four Kinds Of Button
 
-Line 119, commit 7:
+Line 119, commit 8:
 
 ```markdown
 - Undo takes back the culls, deletes, archives and removals from an album one at a time, the latest first.
@@ -68,7 +68,7 @@ Line 119, commit 7:
 
 ## Adding To An Album
 
-Lines 159-167, commit 6. The section becomes "Albums Of A Photo":
+Lines 159-167, commit 7. The section becomes "Albums Of A Photo":
 
 ```markdown
 ## Albums Of A Photo
@@ -92,7 +92,7 @@ To add the photos to an album, choose it from the list below.
 - The page remembers the last album in state/last-album.txt. Until your first add, or after you delete that file, the album that Immich updated last is at the top.
 ```
 
-Commit 7 adds after "They leave it at once, and the menu stays open.":
+Commit 8 adds after "They leave it at once, and the menu stays open.":
 
 ```markdown
 Tick it again to put them back, or close the menu and press Z. Adding to an album has no undo.
@@ -106,7 +106,7 @@ It also adds a bullet after "You cannot untick a shared album that you may only 
 
 ## Deleting And Restoring
 
-Line 226, commit 7. Its first sentence becomes:
+Line 226, commit 8. Its first sentence becomes:
 
 ```markdown
 The undo button, in every view, takes back the latest cull, delete, archive or removal from an album, then the one before it.

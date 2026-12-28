@@ -88,7 +88,7 @@ for each of the two paths
 
 Renamed from AlbumRoutes.readOtherAlbumNames. In src/server/routes/tests/api-routes.test.ts, the case at lines 107-114 takes the new name, and expects { id, name } in place of each name.
 
-## PageServer
+## AnswerLogger
 
 ### handle
 
