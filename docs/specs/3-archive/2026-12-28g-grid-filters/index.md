@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active.
+Shipped 2026-12-28 in 4322591.
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|

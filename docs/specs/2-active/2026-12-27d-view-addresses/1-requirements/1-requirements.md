@@ -50,5 +50,5 @@ The user asked for the back button to work, with an address for each view: the l
 ### Architecture
 
 - [2-design.md](../../../3-archive/2026-12-27c-album-culling-page/2-design/2-design.md) - open when checking what the page remembers, and where
-- [Grid filters](../../2026-12-28g-grid-filters/1-requirements/1-requirements.md) - open when checking what each filter shows
+- [Grid filters](../../../3-archive/2026-12-28g-grid-filters/1-requirements/1-requirements.md) - open when checking what each filter shows
 - [5-changes-after-review.md](../../../3-archive/2026-12-27c-album-culling-page/3-build/5-changes-after-review.md) - open when that design disagrees with the code, since it lists what changed later
