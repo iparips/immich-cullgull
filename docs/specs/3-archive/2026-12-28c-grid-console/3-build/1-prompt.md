@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the root of the worktree that has the branch grid-console checked out.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28c-grid-console: the page's controls in clear sections, separate delete buttons that return to the group just closed, month headings in the album grid, and changing favourites.
+Build the spec in docs/specs/3-archive/2026-12-28c-grid-console: the page's controls in clear sections, separate delete buttons that return to the group just closed, month headings in the album grid, and changing favourites.
 
 Read first: index.md, everything in 1-requirements, then in 2-design: 2-design.md, 6-tasks.md, 8-decisions.md and wireframes/1-index.md. Read the rest just before the commit that needs it: 4-closing-a-group.md for part 1, 5-controls.md for part 2, 3-month-headings.md for part 3, interfaces/9-favourites.md for part 4, and with each the matching files in interfaces and unit-tests. 7-readme-text.md goes with every commit that changes behaviour.
 

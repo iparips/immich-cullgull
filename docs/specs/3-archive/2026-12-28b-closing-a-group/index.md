@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Dropped 2026-12-28: merged into [the grid console](../../2-active/2026-12-28c-grid-console/index.md), which changes the same buttons.
+Dropped 2026-12-28: merged into [the grid console](../2026-12-28c-grid-console/index.md), which changes the same buttons.
 
 | Stage        | Reviewed | Findings |
 |--------------|----------|----------|

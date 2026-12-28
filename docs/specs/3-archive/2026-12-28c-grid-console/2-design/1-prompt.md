@@ -8,7 +8,7 @@ updated: 2026-12-28
 Paste the block into a fresh session at the repo root to write the design.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-28c-grid-console. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-28c-grid-console. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, then 1-requirements.md, 4-album-grid.md, 5-viewing-photos.md, the decisions folder, 3-acceptance-criteria.md and 6-review.md in 1-requirements. D1 to D6 are settled: implement them, do not reopen them.
 

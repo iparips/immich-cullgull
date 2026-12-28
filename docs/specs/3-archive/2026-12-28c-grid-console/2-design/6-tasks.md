@@ -57,7 +57,7 @@ happy-dom does no layout, so check these by hand in headless Chrome, with made-u
 
 ## The View Addresses Spec
 
-[View addresses](../../2026-12-27d-view-addresses/2-design/2-design.md) is designed and not built. If this spec is built first, that design needs these brought up to date:
+[View addresses](../../../2-active/2026-12-27d-view-addresses/2-design/2-design.md) is designed and not built. If this spec is built first, that design needs these brought up to date:
 
 - useScreen, which it rewrites, now closes a group by comparing IDs. Its group IDs can replace that.
 - Its "Show unpicked" address parameter becomes one of three filters, and may take the month switch.

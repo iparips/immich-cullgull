@@ -69,6 +69,6 @@ The page itself makes the kinds clear, so that a user can tell what a button wil
 
 ### Project
 
-- [View addresses](../../2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when either spec is built second. It puts "Show unpicked" in the address and adds a "Delete group" button to the grid. It returns to the photo last viewed, where this spec returns from a group to the same scroll position
-- [Moving between groups](../../2026-12-27d-view-addresses/2-design/unit-tests/7-moving-between-groups.md) - open with it: there, deleting the rest opens the next group, which this spec changes
-- [Closing a group](../../../3-archive/2026-12-28b-closing-a-group/1-requirements/1-requirements.md) - open when tracing where the two delete buttons came from. This spec replaces it
+- [View addresses](../../../2-active/2026-12-27d-view-addresses/1-requirements/1-requirements.md) - open when either spec is built second. It puts "Show unpicked" in the address and adds a "Delete group" button to the grid. It returns to the photo last viewed, where this spec returns from a group to the same scroll position
+- [Moving between groups](../../../2-active/2026-12-27d-view-addresses/2-design/unit-tests/7-moving-between-groups.md) - open with it: there, deleting the rest opens the next group, which this spec changes
+- [Closing a group](../../2026-12-28b-closing-a-group/1-requirements/1-requirements.md) - open when tracing where the two delete buttons came from. This spec replaces it

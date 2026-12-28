@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Album Menu Design
 
-Every class in these design files belongs to this repo's culling page or its server, unless said otherwise. Marked (new) means this change adds it. This change is built after the [grid console](../../2026-12-28c-grid-console/index.md), which is part-built on the branch grid-console. Line numbers are those of commit 2c16c43 on that branch.
+Every class in these design files belongs to this repo's culling page or its server, unless said otherwise. Marked (new) means this change adds it. This change is built after the [grid console](../../../3-archive/2026-12-28c-grid-console/index.md), which is part-built on the branch grid-console. Line numbers are those of commit 2c16c43 on that branch.
 
 ## Goal
 

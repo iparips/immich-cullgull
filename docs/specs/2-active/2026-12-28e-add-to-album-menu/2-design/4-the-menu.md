@@ -85,7 +85,7 @@ GridConsole shows the page's message at the foot of the window, so it is in sigh
 
 ### The Grid Console
 
-Its last parts, month headings and favourites, were not built at commit 2c16c43. Its [interfaces](../../2026-12-28c-grid-console/2-design/interfaces/1-index.md) show what they change.
+Its last parts, month headings and favourites, were not built at commit 2c16c43. Its [interfaces](../../../3-archive/2026-12-28c-grid-console/2-design/interfaces/1-index.md) show what they change.
 
 - Month headings add a parameter to usePhotoList, and rows to the grid's list. A right-click on a heading is not on a photo, so the browser's menu shows.
 - Favourites add a service to ApiServices, a route and a line to buildRoutes in src/main.ts. This change adds its own beside them.

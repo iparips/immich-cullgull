@@ -63,7 +63,7 @@ The user asked for a menu on right-click, for one photo or a selection, that add
 
 ### Project
 
-- [Grid console](../../2026-12-28c-grid-console/1-requirements/1-requirements.md) - open when either spec is built second. It sorts every control that acts on photos into four kinds, and moves the grid's own controls into a panel
+- [Grid console](../../../3-archive/2026-12-28c-grid-console/1-requirements/1-requirements.md) - open when either spec is built second. It sorts every control that acts on photos into four kinds, and moves the grid's own controls into a panel
 
 ### Architecture
 

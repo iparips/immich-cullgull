@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. The design matches main at 5b4e47b, with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md) merged. No review covers what came after the design review: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with the console.
+Active. The design matches main at 5b4e47b, with [the grid console](../../3-archive/2026-12-28c-grid-console/index.md) merged. No review covers what came after the design review: deleting in place of archiving, the button in the Commit section, the large screenshot, quotes, and the fit with the console. The user chose to build without a second one.
 
 | Stage        | Reviewed   | Findings   |
 |--------------|------------|------------|
