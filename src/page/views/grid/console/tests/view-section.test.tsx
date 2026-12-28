@@ -10,7 +10,7 @@ import { AlbumGrid } from '../../album-grid'
 describe('ViewSection', () => {
   afterEach(cleanup)
 
-  it('parts the filters, the order and the grouping, in that order', () => {
+  it('parts the filters, the order, the grouping and the size, in that order', () => {
     render(<AlbumGrid {...albumGridProps()} session={aCullSession()} />)
 
     const blocks = [...document.querySelectorAll('.view-block')]
@@ -18,6 +18,7 @@ describe('ViewSection', () => {
       'Filter',
       'Sort',
       'Group',
+      'Size',
     ])
   })
 

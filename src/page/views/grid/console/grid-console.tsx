@@ -1,5 +1,6 @@
 import type { CullState, PhotoFilter } from '../../../../culling'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
+import type { ThumbnailSizeState } from '../../../hooks/grid/thumbnails/use-thumbnail-size'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { MoveAction } from '../../../hooks/move-actions/move-action'
 import { MoveActionFactory } from '../../../hooks/move-actions/move-action-factory'
@@ -20,11 +21,12 @@ interface GridConsoleProps {
   /** Why the grid shows instead of another view. */
   notice: string | null
   grid: AlbumGridState
+  thumbnails: ThumbnailSizeState
 }
 
 /** Every control of the album grid, beside the photos. */
 export function GridConsole(props: GridConsoleProps) {
-  const { session, arrangement, onArrange, notice, grid } = props
+  const { session, arrangement, onArrange, notice, grid, thumbnails } = props
   return (
     <aside className="console">
       <ControlSection kind="Metadata">
@@ -35,7 +37,7 @@ export function GridConsole(props: GridConsoleProps) {
           Shortcuts (?)
         </button>
       </ControlSection>
-      <ViewSection {...{ session, arrangement, onArrange, grid }} />
+      <ViewSection {...{ session, arrangement, onArrange, grid, thumbnails }} />
       <PlanSelectedSection grid={grid} selected={grid.actions.selected} />
       <CommitSection actions={buildMoveActions(props)}>
         <SummariseButton {...{ session, grid }} />

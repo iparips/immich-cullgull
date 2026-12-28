@@ -2,6 +2,7 @@ import type { PageApi } from '../../../page-api'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import { useAlbumMenu } from '../../hooks/grid/album-menu/use-album-menu'
 import type { GridArrangement } from '../../hooks/grid/grid-arrangement'
+import { useThumbnailSize } from '../../hooks/grid/thumbnails/use-thumbnail-size'
 import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
 import { ShortcutsPane } from '../shortcuts-pane'
 import { AlbumMenu } from './album-menu/album-menu'
@@ -22,6 +23,7 @@ interface AlbumGridProps extends AlbumGridPorts {
 export function AlbumGrid(props: AlbumGridProps) {
   const { session, arrangement, onArrange, canDeleteUnpicked, notice, api, openAlbum } = props
   const grid = useAlbumGrid(props)
+  const thumbnails = useThumbnailSize()
   const { target, handleContextMenu, close } = useAlbumMenu(grid.selection.selectedIds)
   return (
     <div className="grid-layout">
@@ -34,11 +36,14 @@ export function AlbumGrid(props: AlbumGridProps) {
         selectedIds={grid.selection.selectedIds}
         focusedId={grid.list.focusedId}
         returnPlace={grid.returnPlace}
+        thumbnailSize={thumbnails.size}
         onClick={grid.handleClick}
         onDoubleClick={grid.handleDoubleClick}
         onContextMenu={handleContextMenu}
       />
-      <GridConsole {...{ session, arrangement, onArrange, canDeleteUnpicked, notice, grid }} />
+      <GridConsole
+        {...{ session, arrangement, onArrange, canDeleteUnpicked, notice, grid, thumbnails }}
+      />
       <ShortcutsPane {...grid.pane} />
       {target && <AlbumMenu {...{ api, session, openAlbum, target }} onClose={close} />}
     </div>
