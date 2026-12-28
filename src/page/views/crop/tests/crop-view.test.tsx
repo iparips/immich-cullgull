@@ -172,6 +172,17 @@ describe('CropView', () => {
     expect(document.querySelector('.lights-out')).toBeNull()
   })
 
+  it('does the same with its button, which stays pressed meanwhile', async () => {
+    await openTool()
+
+    fireEvent.click(getButton('Black out (L)'))
+    expect(document.querySelector('.lights-out')).toBeTruthy()
+    expect(getPressed()).toContain('Black out (L)')
+
+    fireEvent.click(getButton('Black out (L)'))
+    expect(document.querySelector('.lights-out')).toBeNull()
+  })
+
   it('disables every control, and says so, while a crop is saved', async () => {
     await openTool(aCropStart(), { isMoving: true })
     expect(document.querySelector('.frame-corners')).toBeNull()

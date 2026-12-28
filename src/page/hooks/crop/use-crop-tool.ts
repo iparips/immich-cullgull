@@ -43,9 +43,9 @@ export function useCropTool(ports: CropToolPorts) {
     (changeDraftFn) => setChanged((last) => opened && changeDraftFn(last ?? opened)),
     onClose,
   )
-  const { isLightsOut, shortcut } = useLightsOut()
-  const pane = useShortcuts([...actions.buildShortcuts(draft), shortcut])
+  const lights = useLightsOut()
+  const pane = useShortcuts([...actions.buildShortcuts(draft), lights.shortcut])
   const blocker = actions.findBlocker(draft)
   const isSaving = session.isMoving
-  return { ...source, draft, actions, pane, blocker, isSaving, isLightsOut }
+  return { ...source, draft, actions, pane, blocker, isSaving, lights }
 }
