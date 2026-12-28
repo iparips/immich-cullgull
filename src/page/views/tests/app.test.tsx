@@ -35,7 +35,7 @@ describe('App', () => {
     expect(fake.listAlbums).toHaveBeenCalledOnce()
 
     await moveInHistory(-1)
-    expect(getHeading()).toBe('Immich Keepers')
+    expect(getHeading()).toBe('Immich Cullgull')
   })
 
   it('opens the whole timeline', () => {
@@ -78,7 +78,7 @@ describe('App', () => {
       expect((await screen.findByRole('alert')).textContent).toBe(
         'That album is no longer in Immich.',
       )
-      expect(getHeading()).toBe('Immich Keepers')
+      expect(getHeading()).toBe('Immich Cullgull')
       expect(window.location.pathname).toBe('/')
     })
 
@@ -93,7 +93,7 @@ describe('App', () => {
         await listing.promise
       })
 
-      expect(getHeading()).toBe('Immich Keepers')
+      expect(getHeading()).toBe('Immich Cullgull')
       expect(screen.queryByRole('alert')).toBeNull()
     })
 

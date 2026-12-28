@@ -25,6 +25,8 @@ Groups are kept for each album, in the browser you made them in. Clearing the br
 
 For your last 500 crops that made a new photo, the browser keeps the frame and which photo was the original, so that [you can change the crop later](2-culling-an-album.md#cropping-and-straightening). The photos themselves are only in Immich.
 
+The browser's entries start with `immich-keepers.`, this page's former name, so that what was saved under it still works.
+
 The size chosen with "Thumbnail size" is kept too, once for all albums. Clearing the same data forgets the crops too, and sets the size back to the smallest.
 
 ## Kept on Disk

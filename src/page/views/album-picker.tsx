@@ -15,7 +15,7 @@ export function AlbumPicker({ api, notice, onChoose }: AlbumPickerProps) {
   const { listed, failure } = list
   return (
     <main className="picker">
-      <h1>Immich Keepers</h1>
+      <h1>Immich Cullgull</h1>
       {notice && <p role="alert">{notice}</p>}
       <button onClick={() => onChoose(TIMELINE)}>{TIMELINE.name}</button>
       <div className="picker-controls">

@@ -1,4 +1,4 @@
-# Immich Keepers User Guide
+# Immich Cullgull User Guide
 
 [Installing](../../README.md#getting-started) and the [main ways to use it](../../README.md#ways-to-use-it) are in the README.
 

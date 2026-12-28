@@ -1,5 +1,5 @@
 {
-  "name": "immich-keepers",
+  "name": "immich-cullgull",
   "version": "0.1.0",
   "private": true,
   "description": "A local web page for culling an Immich album by picking keepers. Unofficial, not affiliated with Immich.",
