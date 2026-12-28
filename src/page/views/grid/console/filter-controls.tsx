@@ -3,7 +3,7 @@ import type { CullAlbum, MarkFilter, Orientation, PhotoFilter } from '../../../.
 import { ChoiceSelect } from './choice-select'
 
 const MARKS: readonly { value: MarkFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: 'All marks' },
   { value: 'unpicked', label: 'Unpicked' },
   { value: 'culled', label: 'Culled' },
   { value: 'picked', label: 'Picked' },

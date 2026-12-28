@@ -224,7 +224,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - Neither keeps to the other filters. When they hide some of the unpicked, "Delete the unpicked" says how many.
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
-- "All", "Unpicked", "Culled", "Picked", "Starred" and "Starred or Picked" choose which photos show. Starred photos are your favourites in Immich. Unpicked includes the culled.
+- "All marks", "Unpicked", "Culled", "Picked", "Starred" and "Starred or Picked" choose which photos show. Starred photos are your favourites in Immich. Unpicked includes the culled.
 - "Landscape" and "Portrait" show only photos of that shape. A square photo shows only under "All orientations".
 - "Group by month" puts a heading above each month's photos, and is on to begin with in the timeline, but off in an album. It changes no group.
 

@@ -51,7 +51,7 @@ describe('FilterControls', () => {
     choose('Photos to show', 'culled')
 
     expect(getOptions('Photos to show')).toEqual([
-      'All',
+      'All marks',
       'Unpicked',
       'Culled',
       'Picked',
