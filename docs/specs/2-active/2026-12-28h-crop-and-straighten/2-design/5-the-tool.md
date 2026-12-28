@@ -60,6 +60,7 @@ The library's own limit let a corner go 260 pixels outside the photo in a trial 
 - The transform prop draws turn, mirror and tilt: `translate(X, Y) rotate(turn + tilt) scaleX(-1 when mirrored) scale(zoom)`.
 - cropperProps takes the library's own keys away, with tabIndex -1 and an empty onKeyDown.
 - The image is the preview of the whole photo, from PageApi.getWholePreviewUrl. It also shows what a saved crop hides.
+- The library misses a new cropSize that comes with a new zoom, so CropStage makes it afresh for each size of the frame.
 - The frame is the largest box of its shape within 90% of the area's width and height, measured by useFrameSize (new).
 - main.tsx imports the library's CSS file, and disableAutomaticStylesInjection is set.
 
@@ -82,7 +83,7 @@ The keys work while the slider has the focus. useShortcuts then stops the browse
 
 ## Warnings Before Saving
 
-Under the controls, in the class blocker:
+Under the controls, in the class blocker. Its line is kept when there is no warning, so that the first tilt does not move the photo.
 
 - Tilted: "Saves a new photo, and archives the original."
 - A live photo, tilted or not: "Saves a new photo without the motion, and archives the original."

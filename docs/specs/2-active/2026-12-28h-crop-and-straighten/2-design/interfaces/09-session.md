@@ -27,7 +27,7 @@ export class CropBlocker {
 
 // src/page/session/crops/session-cropper.ts
 export class SessionCropper {
-  constructor(private readonly api: PageApi, private readonly albumId: string, private readonly sessionRepository: CullSessionRepository, private readonly albumReloader: AlbumReloader) {}
+  constructor(private readonly api: PageApi, openAlbumId: string, private readonly sessionRepository: CullSessionRepository, private readonly albumReloader: AlbumReloader) {}
   /** Does nothing while CropBlocker has a reason. A refusal goes into the session's message. */
   save(photoId: string, frame: CropFrameValues): Promise<void> {}
   undo(step: CropStep): Promise<void> {}
@@ -55,7 +55,7 @@ interface CullSession {
 }
 ```
 
-replacedPhotos starts empty in NOTHING_READ_YET, and in aCullSession of src/testUtils/a-cull-session.ts, which also gains a mock saveCrop. SessionContents has no other construction site.
+replacedPhotos starts empty in NOTHING_READ_YET, and in aCullSession of src/testUtils/a-cull-session.ts, which also gains a mock saveCrop. SessionContents has no other construction site. SessionCropper builds a CropSwapper (new), in crop-swapper.ts beside it, whose swapIn and swapBack show each outcome in one change.
 
 ## Undo
 

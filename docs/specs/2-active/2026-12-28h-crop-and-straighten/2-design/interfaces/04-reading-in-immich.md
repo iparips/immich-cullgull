@@ -15,6 +15,8 @@ Step 3, the reason. ImmichRequestSender reads it from the message in Immich's an
 // src/immich/immich-error.ts
 class ImmichError extends Error {
   constructor(message: string, readonly status: number | null, readonly reason: string | null = null) {} // gains reason
+  /** Says what a status means for this request, such as the permission that a 403 lacks. */
+  static throwExplained(error: unknown, messages: Record<number, string>): never {} // moved out of AlbumWriter
 }
 ```
 

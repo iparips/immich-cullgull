@@ -34,7 +34,7 @@ export class CropServiceFactory {
 }
 ```
 
-buildRoutes in src/main.ts is at the limit of 20 lines. A function buildCropServices(sender, albumReader, markRepository) returns lookedAtRepository and cropService, and is spread into the services where lookedAtRepository stands now. CropServiceFactory.build makes its own AssetReader, EditRepository, AssetUploader, ImageReader, AssetSearcher, ArchiveRepository, AssetTrasher and AlbumWriter, since none of them holds state.
+buildRoutes in src/main.ts is at the limit of 20 lines, and the file at 120. So buildMarkServices(sender, searcher) returns favouriteRepository and markRepository, and buildRoutes gives one object of albumReader, markRepository and lookedAtRepository both to CropServiceFactory.build and to the routes. CropServiceFactory.build makes its own AssetReader, EditRepository, AssetUploader, ImageReader, AssetSearcher, ArchiveRepository, AssetTrasher and AlbumWriter, since none of them holds state.
 
 ## Routes
 
@@ -68,8 +68,9 @@ interface ApiServices {
 
 - ApiRoutes adds CropRoutes to its list. ApiServices is built in src/main.ts, and in src/server/tests/fakes.ts and the route tests that spread it, which gain a CropService whose methods are mocks.
 - Every ID is checked with RequestIds.check, those in ReplacedOriginal.albums included.
+- RequestMarks.check (new), in src/server/routes/request-marks.ts, checks a mark for CropBodies and for the route that sets one.
 - CropBodies.checkUndo passes on only the fields of a PhotoEdit it knows.
 
 ## Refusals And The Log
 
-PageServer.answerError answers 409 for a CropRefusal, as it does for a MoveRefusal. AnswerLogger.log gains the lines in [6-tasks.md](../6-tasks.md#logging), found by a CROP_PATH beside its other paths. It reads the kind, the new ID and the failure from the answer, and the ID before the crop from the path.
+PageServer.answerError answers 409 for a CropRefusal, as it does for a MoveRefusal. AnswerLogger.log hands every answer to CropLogger.log (new), in src/server/crops/crop-logger.ts, which writes the lines in [6-tasks.md](../6-tasks.md#logging). Both take the Logger type of src/server/logger.ts (new). CropLogger.log reads the kind, the new ID and the failure from the answer, and the ID before the crop from the path.

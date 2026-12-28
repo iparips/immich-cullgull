@@ -53,7 +53,7 @@ a key pressed in a text input
 
 ## useCropStart, useFrameSize And useTilting
 
-Test file: src/page/hooks/crop/tests/use-crop-tool.test.ts (new), through useCropTool. The frame's size uses stubResizeObserver and stubElementSize from src/testUtils/fake-layout.ts.
+Test file: src/page/hooks/crop/tests/use-crop-tool.test.ts (new), through useCropTool. use-frame-size.test.ts and use-tilting.test.ts (new) are beside it. The frame's size uses stubResizeObserver and stubElementSize from src/testUtils/fake-layout.ts.
 
 ```text
 useCropStart

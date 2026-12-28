@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## SessionCropper
 
-Test file: src/page/session/crops/tests/session-cropper.test.ts (new). Sessions are opened with CullSessionFactory.open, as in src/page/session/undo/tests/session-undoer.test.ts.
+Test file: src/page/session/crops/tests/session-cropper.test.ts (new) for an edit, and session-cropper-new-photo.test.ts (new) beside it for a new photo. Sessions are opened with CullSessionFactory.open, as in src/page/session/undo/tests/session-undoer.test.ts.
 
 ### save
 

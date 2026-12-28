@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Server Types
 
-The classes are in src/server/crops. src/server/index.ts exports CropService and every class CropServiceFactory builds for it.
+The classes are in src/server/crops, and those of step 4 in its folder replacing, since a package holds ten files at most. src/server/index.ts exports CropService and every class CropServiceFactory builds for it.
 
 ## Saving A Crop
 
@@ -63,14 +63,14 @@ export class Poller {
 Step 4.
 
 ```typescript
-// src/server/crops/levelled-photo-maker.ts
+// src/server/crops/replacing/levelled-photo-maker.ts
 export class LevelledPhotoMaker {
   constructor(private readonly imageReader: ImageReader) {}
   /** Throws CropRefusal when Immich has no full-size picture. */
   make(source: CropSource, frame: CropFrame): Promise<LevelledPhoto> {}
 }
 
-// src/server/crops/new-photo-repository.ts
+// src/server/crops/replacing/new-photo-repository.ts
 export class NewPhotoRepository {
   constructor(private readonly uploader: AssetUploader, private readonly assetReader: AssetReader, private readonly assetTrasher: AssetTrasher) {}
   upload(photo: LevelledPhoto, original: AssetDetails): Promise<string> {}
@@ -80,18 +80,19 @@ export class NewPhotoRepository {
   discard(photoId: string, fileName: string): Promise<string> {}
   /** Throws CropRefusal when Immich's trash is off. */
   requireTrash(): Promise<void> {}
+  trash(photoId: string): Promise<void> {}
   /** For PhotoReplacer.undo, which returns the original. */
   read(photoId: string): Promise<Photo> {}
 }
 
-// src/server/crops/details-copier.ts
+// src/server/crops/replacing/details-copier.ts
 export class DetailsCopier {
   constructor(private readonly albumReader: AlbumReader, private readonly albumWriter: AlbumWriter, private readonly markRepository: MarkRepository, private readonly lookedAtRepository: PhotoIdRepository) {}
   /** Returns the albums joined. Throws CropRefusal when one refuses the photo. */
   copy(original: AssetDetails, newId: string, mark: PhotoMark): Promise<NamedAlbum[]> {}
 }
 
-// src/server/crops/original-retirer.ts
+// src/server/crops/replacing/original-retirer.ts
 export class OriginalRetirer {
   constructor(private readonly archiveRepository: ArchiveRepository, private readonly markRepository: MarkRepository, private readonly albumWriter: AlbumWriter, private readonly assetReader: AssetReader) {}
   /** Throws while the original is unchanged. Afterwards returns what was left undone, or null. */
@@ -100,11 +101,11 @@ export class OriginalRetirer {
   reinstate(original: ReplacedOriginal): Promise<string[]> {}
 }
 
-// src/server/crops/unknown-outcome.ts
+// src/server/crops/replacing/unknown-outcome.ts
 /** The original may or may not be archived, so the new photo has to stay. Only PhotoReplacer.save sees it, and throws a CropRefusal. */
 export class UnknownOutcome extends Error {}
 
-// src/server/crops/photo-replacer.ts
+// src/server/crops/replacing/photo-replacer.ts
 export class PhotoReplacer {
   constructor(private readonly maker: LevelledPhotoMaker, private readonly newPhotos: NewPhotoRepository, private readonly copier: DetailsCopier, private readonly retirer: OriginalRetirer) {}
   save(source: CropSource, frame: CropFrame, mark: PhotoMark): Promise<CropOutcome> {}

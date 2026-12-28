@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Tests Of Replacing The Original
 
-All in the node environment, in src/server/crops/tests.
+All in the node environment, in src/server/crops/replacing/tests.
 
 ## OriginalRetirer
 

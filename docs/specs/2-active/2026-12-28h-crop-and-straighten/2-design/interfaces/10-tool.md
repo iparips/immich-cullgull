@@ -17,15 +17,15 @@ export class CropDraft {
   static open(start: CropStart): CropDraft {}
   readonly frame: CropFrame
   /** Null when the frame has none of the shapes. */
-  readonly shape: CropShape | null
+  readonly shape: CropShape | null // also orientation and isSquare, for the buttons
   readonly isChanged: boolean
   /** Whether saving makes a new photo. */
   readonly makesNewPhoto: boolean
   /** The least width, in the photo's pixels, that zooming in may reach. */
-  readonly smallestWidth: number
+  readonly smallestWidth: number // also largestWidth, for zooming out
   setFrame(frame: CropFrame): CropDraft {}
   /** Held within 45 degrees either way, and rounded to a tenth. */
-  setTilt(tilt: number): CropDraft {}
+  setTilt(tilt: number): CropDraft {} // also tiltBy(degrees), for the keys
   chooseShape(name: ShapeName): CropDraft {}
   chooseOrientation(orientation: FrameOrientation): CropDraft {}
   zoomBy(factor: number): CropDraft {}
@@ -35,25 +35,22 @@ export class CropDraft {
 // src/page/hooks/crop/crop-placement.ts
 /** Between the frame, in the photo's pixels, and react-easy-crop, in the screen's. */
 export class CropPlacement {
-  /** media is the image at zoom 1, before its turn. frameSize is the frame on the screen. */
+  /** media is the image at zoom 1, before its turn. */
   constructor(private readonly start: CropStart, private readonly media: PictureSize, private readonly frameSize: PictureSize) {}
-  getCrop(frame: CropFrame): { x: number; y: number } {}
-  getZoom(frame: CropFrame): number {}
-  /** How far the frame shown can zoom out and in. */
-  getZoomRange(draft: CropDraft): { minZoom: number; maxZoom: number } {}
-  getTransform(frame: CropFrame): string {}
+  /** All that react-easy-crop needs to show the draft: crop, zoom, minZoom, maxZoom and transform. */
+  place(draft: CropDraft): Pick<CropperProps, 'crop' | 'zoom' | 'minZoom' | 'maxZoom' | 'transform'> {}
   /** Where the user dragged the photo to. Takes the frame shown. */
   drag(frame: CropFrame, crop: { x: number; y: number }): CropFrame {}
-  /** Keeps the library's crop, which it moves by itself to zoom at the pointer. */
-  zoom(frame: CropFrame, zoom: number): CropFrame {}
+  /** At the crop that the library reports just before the zoom, which keeps what is under the pointer in place. */
+  zoom(frame: CropFrame, crop: { x: number; y: number }, zoom: number): CropFrame {}
 }
 
 // src/page/hooks/crop/crop-actions.ts
 export class CropActions {
-  constructor(private readonly session: CullSession, private readonly photo: Photo, private readonly changeFn: (changeDraftFn: (draft: CropDraft) => CropDraft) => void, private readonly onClose: () => void) {}
+  constructor(private readonly session: CullSession, private readonly photoId: string, private readonly changeFn: (changeDraftFn: (draft: CropDraft) => CropDraft) => void, private readonly onClose: () => void) {}
   /** Why the draft may not be saved, or null. */
   findBlocker(draft: CropDraft | null): string | null {}
-  save(draft: CropDraft | null): void {}
+  save(draft: CropDraft | null): void {} // also change, reset and close, which do nothing while a crop is saved
   buildShortcuts(draft: CropDraft | null): readonly Shortcut[] {}
 }
 ```
@@ -73,6 +70,8 @@ export function useCropStart(api: PageApi, photoId: string): { start: CropStart 
 export function useFrameSize(area: RefObject<HTMLElement | null>, aspect: number): PictureSize {}
 // src/page/hooks/crop/use-tilting.ts, true for one second after the tilt changes
 export function useTilting(tilt: number): boolean {}
+// src/page/hooks/crop/use-crop-stage.ts, what CropStage gives react-easy-crop
+export function useCropStage(ports: CropStagePorts) {}
 // src/page/hooks/crop/use-crop-tool.ts, all that CropView shows
 export function useCropTool(ports: CropToolPorts): CropTool {}
 export interface CropToolPorts { api: PageApi; session: CullSession; photo: Photo; onClose: () => void }
@@ -80,7 +79,7 @@ export interface CropToolPorts { api: PageApi; session: CullSession; photo: Phot
 export function useCropping(): { isCropping: boolean; open: () => void; close: () => void } {}
 ```
 
-CropTool is the return type of useCropTool: draft, failure, actions, pane, blocker and changeDraft. An edited photo's draft is thrown away with the view, whose key changes.
+CropTool is the return type of useCropTool: start, draft, failure, actions, pane, blocker and isSaving. An edited photo's draft is thrown away with the view, whose key changes.
 
 ```typescript
 // src/page/hooks/photo/photo-actions.ts

@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Tests Of Making The New Photo
 
-All in the node environment, in src/server/crops/tests.
+All in the node environment, in src/server/crops/replacing/tests.
 
 ## LevelledPhotoMaker.make
 
@@ -61,11 +61,13 @@ Immich refuses
   names the photo, and throws nothing
 ```
 
-### requireTrash and read
+### requireTrash, trash and read
 
 ```text
 requireTrash
   throws a CropRefusal when the trash is off
+trash
+  trashes the photo
 read
   returns the photo of the details
 ```

@@ -35,3 +35,4 @@ With one photo open, the user can crop it to a landscape or portrait shape and l
 - [wireframes](2-design/wireframes/1-index.md) - the view of one photo, and the crop tool
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did otherwise than the design, and the findings it cleared
