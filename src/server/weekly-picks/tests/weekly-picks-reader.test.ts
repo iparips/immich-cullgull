@@ -11,7 +11,7 @@ const settle = () => new Promise((resolveFn) => setTimeout(resolveFn, 0))
 
 const aPick = (photoId: string): WeeklyPick => ({
   name: `Thing in ${photoId}`,
-  summary: 'A made-up thing.',
+  points: ['a made-up thing'],
   source: null,
   address: null,
   photoIds: [photoId],

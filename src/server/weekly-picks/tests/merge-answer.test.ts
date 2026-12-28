@@ -5,7 +5,7 @@ import { MergeAnswer } from '../merge-answer'
 const aRepeat = (fields: object = {}) => ({
   numbers: [1, 3],
   name: 'Example Book',
-  summary: 'A made-up novel.',
+  points: ['A made-up novel.'],
   ...fields,
 })
 
@@ -13,11 +13,11 @@ describe('MergeAnswer', () => {
   describe('check', () => {
     it('returns the repeats of a sound answer, each text a single line', () => {
       const answer = {
-        repeats: [aRepeat({ name: 'Example\nBook ', summary: ' A made-up  novel.' })],
+        repeats: [aRepeat({ name: 'Example\nBook ', points: [' A made-up  novel.', ' '] })],
       }
 
       expect(MergeAnswer.check(answer, 3)).toEqual([
-        { numbers: [1, 3], name: 'Example Book', summary: 'A made-up novel.' },
+        { numbers: [1, 3], name: 'Example Book', points: ['A made-up novel.'] },
       ])
     })
 
@@ -30,7 +30,8 @@ describe('MergeAnswer', () => {
       ['repeats is not a list', { repeats: 'none' }],
       ['an item is null', { repeats: [null] }],
       ['a name is empty', { repeats: [aRepeat({ name: ' ' })] }],
-      ['a summary is empty', { repeats: [aRepeat({ summary: '' })] }],
+      ['there are no points', { repeats: [aRepeat({ points: [' '] })] }],
+      ['a point is not a string', { repeats: [aRepeat({ points: [1] })] }],
       ['the numbers are not a list', { repeats: [aRepeat({ numbers: 1 })] }],
       ['an item has one number', { repeats: [aRepeat({ numbers: [1] })] }],
       ['a number is not whole', { repeats: [aRepeat({ numbers: [1, 1.5] })] }],

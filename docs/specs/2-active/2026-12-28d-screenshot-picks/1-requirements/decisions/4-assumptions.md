@@ -17,6 +17,6 @@ updated: 2026-12-28
 - DeepSeek V4.1 Flash 1017 reads screenshots well enough. It has read one made-up image, and no real screenshot. Mistral deprecated it on 2026-12-22 for 1214, which its API did not accept on 2026-12-28. If it misreads them or is withdrawn, another of Mistral's image models takes its place in .env, and nothing else changes.
 - After copying and deleting, the page goes back to the grid. If the list should stay on screen in case the clipboard is overwritten, the screen stays open instead. It has an undo button of its own.
 - A screenshot filling the right side is large enough to check. If small text on a wide one cannot be read there, it needs the zoom the page has for photos.
-- Quotes go in a list of their own, tagged #quotes, below the picks. If the user's notes hold quotes in another shape, or among the picks, the text the page builds changes and nothing else.
+- Quotes go below the picks, each on a line of its own with no tag. The user settled this and the shape of a pick on 2026-12-28, after the build. The wireframes show the shapes before that.
 - A screenshot gives a pick or a quote, never both. A quote from a book keeps the book as its source. If both are wanted, the model has to return two things for one screenshot.
 - Two screenshots of one quote give two lines. Joining them would mean rewriting the words, and the user removes a repeat in Obsidian.

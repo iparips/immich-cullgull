@@ -86,6 +86,7 @@ Press ? in any view of an album to list its shortcuts.
 | U            | Take the cull off, from one or all selected                          | Take the cull off                     | Take out of the group or view         |
 | F            | -                                                                    | Make a favourite, or undo it          | Make a favourite, or undo it          |
 | Shift+A      | Archive the selected                                                 | Archive                               | Archive                               |
+| Shift+S      | Summarise the selected with Mistral                                  | -                                     | -                                     |
 | Z            | Undo the last cull, delete or archive                                | Undo the last cull, delete or archive | Undo the last cull, delete or archive |
 | Shift+X      | Delete the culled                                                    | -                                     | Delete the culled                     |
 | Shift+D      | -                                                                    | -                                     | Delete the unpicked                   |
@@ -165,15 +166,15 @@ Right-click a photo in the album grid to add it to another album. Right-click a 
 
 ## Summarising Screenshots
 
-A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead, under a tag of its own. This has nothing to do with picking photos to keep.
+A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead. This has nothing to do with picking photos to keep.
 
 1. Select the screenshots in the grid.
-2. Press "Summarise the 3 selected with Mistral".
-3. Check the list against the screenshots beside it. Click one to see it large, with its line marked, and click it again to go back.
+2. Press "Summarise the 3 selected with Mistral", or Shift+S.
+3. Check the list against the screenshots beside it. Click one to see it large, with its lines marked, and click it again to go back.
 4. Press "Copy and delete", then paste the list into your notes.
 
-- Only the selected images go to Mistral, and only when you press that button. Everything visible in them goes too. A photo you cropped in Immich goes cropped.
-- Several screenshots of one thing give one line.
+- Only the selected images go to Mistral, and only when you press that button or its key. Everything visible in them goes too. A photo you cropped in Immich goes cropped.
+- Several screenshots of one thing give one pick.
 - A web address is listed only when the screenshot shows all of it. The model can still misread a name, a quote or an address, so check them.
 - Deleting moves the screenshots in the list to Immich's trash, out of every album they are in. The undo button brings them back, one step at a time as for any delete.
 - Screenshots in which nothing was found stay in the grid, still selected. So do any you picked or marked to archive.

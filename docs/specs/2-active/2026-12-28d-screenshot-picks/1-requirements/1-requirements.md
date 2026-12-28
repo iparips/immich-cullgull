@@ -18,8 +18,8 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 ### Choosing The Screenshots
 
 - The user selects one or more screenshots in the grid, in an album or the timeline, with the selection that is there now.
-- A button in the console's Commit section, "Summarise the 3 selected with Mistral", sends the selected screenshots to be read.
-- Nothing is sent to Mistral until that button is pressed, and then only the selected images.
+- A button in the console's Commit section, "Summarise the 3 selected with Mistral", sends the selected screenshots to be read. Shift+S does the same.
+- Nothing is sent to Mistral until that button or its key is pressed, and then only the selected images.
 
 ### Reading Them
 
@@ -27,7 +27,7 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 - It finds the most important thing the screenshot refers to, such as a book, a film, an author, a product, or a workshop and its facilitator.
 - A photo of a product gives a pick. Its name is the brand and model where they can be read, or else a plain description. The model does not guess a brand from the look of the thing.
 - When the point of the screenshot is the words themselves, it is a quote. The model copies them word for word, with who said them and where when the screenshot shows it.
-- For anything else, it returns the name of that thing and a short summary. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
+- For anything else, it returns the name of that thing and one to five short points about it. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
 - The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1017, so the page uses it unless .env names another.
 - The page shows that it is working, and the user can cancel.
 - When Mistral refuses or cannot be reached, the page says why. The selection stays, so the user can try again.
@@ -35,12 +35,12 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 ### The Weekly Picks Screen
 
 - It shows the picks as a markdown list, ready to paste into the week's note in Obsidian.
-- The list is a line holding the tag #picks, then one bullet per pick. A bullet is the name, a colon, the short summary, then in brackets the publication or site where the screenshot shows one. A full web address takes that place where there is one.
-- Quotes come after the picks, under a line holding the tag #quotes. A bullet is the words in quotation marks, then a dash and who said them, then the source in brackets.
+- A pick is a line with the name, and its author, maker or host after a hyphen. Under it come bullets: the publication or site where the screenshot shows one, then the points. A full web address takes the place of the publication where there is one. A blank line parts one pick from the next. Nothing is tagged, since the user adds tags in Obsidian.
+- Quotes come after the picks, each on a line of its own. The line is the words in quotation marks, then a dash and who said them, then the source in brackets.
 - Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to delete.
 - The list cannot be edited on the page, per D2. The user edits it in Obsidian.
 - It shows the screenshots in a grid on the right of the list, so the user can check one against the other.
-- A click on a screenshot makes it fill the right side, with the list still beside it and its line marked. Another click brings the grid back, where the user can choose another.
+- A click on a screenshot makes it fill the right side, with the list still beside it and its lines marked. Another click brings the grid back, where the user can choose another.
 - Screenshots the model could make nothing of are pointed out. They are not deleted and stay in the grid, per D3 in [the decisions](decisions/1-index.md).
 - One button copies the list and moves the other screenshots to Immich's trash, per D4. It says how many it will delete.
 - A screenshot that is picked, a favourite that counts as picked, or one marked to archive is not deleted. The page points it out.

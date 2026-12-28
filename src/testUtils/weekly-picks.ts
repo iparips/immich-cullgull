@@ -3,7 +3,7 @@ import type { Quote, WeeklyPick, WeeklyPicks } from '../wire/models/weekly-picks
 export function aPick(fields: Partial<WeeklyPick> = {}): WeeklyPick {
   return {
     name: 'Example Book',
-    summary: 'A made-up novel.',
+    points: ['a made-up novel'],
     source: null,
     address: null,
     photoIds: ['a'],

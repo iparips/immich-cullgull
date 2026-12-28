@@ -17,9 +17,9 @@ updated: 2026-12-28
 
 ## The Button In The Grid
 
-SummariseButton (new) is the last button in the Commit section of the grid's console. It is always there, and reads "Summarise the 3 selected with Mistral". One press opens the screen, which starts the reading. The press deletes nothing.
+SummariseButton (new) is the last button in the Commit section of the grid's console. It is always there, and reads "Summarise the 3 selected with Mistral". One press, or Shift+S, opens the screen, which starts the reading. The press deletes nothing.
 
-It is disabled in three cases:
+GridOpener.canSummarise (new) decides for the button and the key. The button is disabled, and the key does nothing, in three cases:
 
 - Nothing is selected. It then reads "Summarise with Mistral".
 - CullSession.hasMistralKey (new) is false. "MISTRAL_API_KEY is missing from .env" shows under it once something is selected.
@@ -84,18 +84,22 @@ useScreen.closeWeeklyPicks (new) returns to the grid only while this screen stil
 
 ## The Markdown
 
-PicksMarkdown.build (new) returns the picks, a blank line, then the quotes, each under its tag. A part with nothing in it is left out, tag included. There is no line break at the end.
+PicksMarkdown.build (new) returns the picks, then the quotes, with a blank line between any two of them. There is no line break at the end.
 
 ```markdown
-#picks
-- Example Book by A. Writer: A made-up novel about a lighthouse. (The Example Times)
-- Example Workshop with B. Teacher: A made-up day of printing. (https://example.org/workshops/printing)
+Example Book - A. Writer
+- The Example Times
+- a novel about a lighthouse
 
-#quotes
-- "A made-up sentence worth keeping." - A. Speaker (The Example Times)
+Example Workshop - B. Teacher
+- https://example.org/workshops/printing
+- a day of printing
+- Saturday 9 January
+
+"A made-up sentence worth keeping." - A. Speaker (The Example Times)
 ```
 
-- The brackets hold the address, or else the source, or are left out. So is the dash after a quote when the screenshot names no speaker.
+- The first bullet of a pick, and the brackets of a quote, hold the address, or else the source, or are left out. So is the dash after a quote when the screenshot names no speaker.
 - A backslash goes before each of these in every text but the address: \ ` * _ [ ] < # $ ~ and before a = or % that another one follows. Without it, a # in a title would become a tag in Obsidian.
 - The server has already made each text a single line.
 

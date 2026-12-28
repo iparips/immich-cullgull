@@ -30,7 +30,7 @@ describe('AlbumView, with the weekly picks', () => {
     render(<AlbumView api={fake.api} album={{ id: 'album-1', name: 'To Look Up' }} />)
     fireEvent.click(await screen.findByAltText('b.jpg'))
     fireEvent.click(screen.getByAltText('c.jpg'))
-    fireEvent.click(screen.getByText('Summarise the 2 selected with Mistral'))
+    fireEvent.click(screen.getByText('Summarise the 2 selected with Mistral (Shift+S)'))
     await screen.findByText(/^Nothing found in 1 of 2/)
   }
 

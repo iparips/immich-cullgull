@@ -35,9 +35,9 @@ returns null for a host with no dot
 Test file: screenshot-answer.test.ts
 
 ```text
-not five strings, or an unknown kind -> unusable
+not five strings and a list of them, or an unknown kind -> unusable
 nothing, or a pick with no name      -> nothing-found
-text empty                           -> unusable
+a pick with no points, or a quote with no text -> unusable
 else a pick or a quote, its address from WebAddress.findFull
 ```
 

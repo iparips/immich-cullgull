@@ -80,6 +80,9 @@ export class GridActions {
       new Shortcut('Archive the selected', {
         'Shift+A': () => this.selected.buildArchive().run(),
       }),
+      new Shortcut('Summarise the selected with Mistral', {
+        'Shift+S': () => this.opener.summarise(),
+      }),
     ]
   }
 

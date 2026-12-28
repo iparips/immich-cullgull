@@ -21,6 +21,9 @@ there is no Mistral key
   is disabled, and names the setting
 photos are moving
   is disabled, and says so
+Shift+S
+  passes on their IDs, as the button does
+  sends nothing in each of the three cases above
 ```
 
 ## AlbumGrid, GridConsole And CommitSection

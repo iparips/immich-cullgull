@@ -12,6 +12,8 @@ export class GridOpener {
   /** The group that "Compare group" opens, or null with no groups. */
   readonly groupIndex: number | null
   readonly isEnterForGroup: boolean
+  /** Whether there are selected photos, a key to send them with, and no move under way. */
+  readonly canSummarise: boolean
 
   constructor(
     private readonly session: CullSession,
@@ -21,6 +23,7 @@ export class GridOpener {
   ) {
     this.groupIndex = session.state.findGroupToOpen(focusedId)
     this.isEnterForGroup = selectedIds.size === 0 && this.groupIndex !== null
+    this.canSummarise = selectedIds.size > 0 && session.hasMistralKey && !session.isMoving
   }
 
   /** Shows the selected photos, or the focused one when none is selected. */
@@ -37,9 +40,9 @@ export class GridOpener {
     GroupOpener.open(this.session, this.groupIndex, this.screens.onCompare)
   }
 
-  /** Sends the selected photos to be read. */
+  /** Sends the selected photos to be read, or does nothing when they cannot be. */
   summarise(): void {
-    this.screens.onSummarise([...this.selectedIds])
+    if (this.canSummarise) this.screens.onSummarise([...this.selectedIds])
   }
 
   openWithEnter(): void {

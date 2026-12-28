@@ -13,7 +13,7 @@ In build order, all in the first commit.
 // src/wire/models/weekly-picks.ts, new
 export interface WeeklyPick {
   name: string
-  summary: string
+  points: string[] // a few words each
   source: string | null // the publication or site
   address: string | null // a full web address
   photoIds: string[] // every screenshot of this thing
@@ -91,7 +91,7 @@ export class ScreenshotReader {
 }
 
 // merge-answer.ts
-export interface Repeat { numbers: number[]; name: string; summary: string }
+export interface Repeat { numbers: number[]; name: string; points: string[] }
 export class MergeAnswer {
   static readonly INSTRUCTIONS: string // in 3-reading-screenshots.md
   static readonly SCHEMA: object

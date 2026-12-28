@@ -14,7 +14,7 @@ In the first commit, in new files under src/server/weekly-picks/tests.
 Test file: merge-answer.test.ts
 
 ```text
-repeats is a list, each with a name and a summary
+repeats is a list, each with a name and one point or more
 each has two or more whole numbers, from 1 to the count
 no number twice
 any of these fails -> null
@@ -25,7 +25,7 @@ returns the repeats of a sound answer
 returns an empty list when nothing repeats
 returns null
   when repeats is not a list
-  when a name or summary is empty
+  when a name is empty, there are no points, or a point is not a string
   when an item has one number
   when a number is not whole
   when a number is 0, or above the count

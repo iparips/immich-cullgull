@@ -39,7 +39,14 @@ describe('ScreenshotReader', () => {
     )
 
     it('returns what the answer amounts to, under the ID it was given', async () => {
-      const answer = { kind: 'quote', name: '', text: 'Made-up words.', source: '', address: '' }
+      const answer = {
+        kind: 'quote',
+        name: '',
+        points: [],
+        text: 'Made-up words.',
+        source: '',
+        address: '',
+      }
 
       const { outcome } = await read(answer)
 

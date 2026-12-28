@@ -17,7 +17,7 @@ export class PickMerger {
   }
 
   private static buildQuestion(picks: WeeklyPick[]): JsonQuestion {
-    const entries = picks.map(({ name, summary }, index) => ({ number: index + 1, name, summary }))
+    const entries = picks.map(({ name, points }, index) => ({ number: index + 1, name, points }))
     return new JsonQuestion(
       MergeAnswer.INSTRUCTIONS,
       { text: JSON.stringify(entries) },
@@ -35,11 +35,11 @@ export class PickMerger {
     })
   }
 
-  private static join(picks: WeeklyPick[], { numbers, name, summary }: Repeat): WeeklyPick {
+  private static join(picks: WeeklyPick[], { numbers, name, points }: Repeat): WeeklyPick {
     const entries = picks.filter((_, index) => numbers.includes(index + 1))
     return {
       name,
-      summary,
+      points,
       source: entries.find(({ source }) => source)?.source ?? null,
       address: entries.find(({ address }) => address)?.address ?? null,
       photoIds: entries.flatMap(({ photoIds }) => photoIds),

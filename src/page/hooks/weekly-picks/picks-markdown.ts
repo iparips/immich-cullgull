@@ -2,7 +2,7 @@ import type { Quote, WeeklyPick, WeeklyPicks } from '../../../wire/models/weekly
 
 export interface MarkdownLine {
   text: string
-  /** None for a tag or a blank line. */
+  /** None for a blank line. */
   photoIds: readonly string[]
 }
 
@@ -19,33 +19,29 @@ export class PicksMarkdown {
 
   /** Empty with no picks and no quotes. */
   static buildLines({ picks, quotes }: WeeklyPicks): MarkdownLine[] {
-    const pickLines = picks.map((pick) => PicksMarkdown.buildPickLine(pick))
-    const quoteLines = quotes.map((quote) => PicksMarkdown.buildQuoteLine(quote))
-    return [
-      ...PicksMarkdown.putUnderTag('#picks', pickLines),
-      ...(picks.length > 0 && quotes.length > 0 ? [BLANK_LINE] : []),
-      ...PicksMarkdown.putUnderTag('#quotes', quoteLines),
+    const blocks = [
+      ...picks.map((pick) => PicksMarkdown.buildPickLines(pick)),
+      ...quotes.map((quote) => [PicksMarkdown.buildQuoteLine(quote)]),
     ]
+    return blocks.flatMap((block, index) => (index > 0 ? [BLANK_LINE, ...block] : block))
   }
 
-  private static putUnderTag(tag: string, lines: MarkdownLine[]): MarkdownLine[] {
-    return lines.length > 0 ? [{ text: tag, photoIds: [] }, ...lines] : []
-  }
-
-  private static buildPickLine(pick: WeeklyPick): MarkdownLine {
-    const [name, summary] = [pick.name, pick.summary].map(PicksMarkdown.escape)
-    const text = `- ${name}: ${summary}${PicksMarkdown.describeOrigin(pick)}`
-    return { text, photoIds: pick.photoIds }
+  /** The name, then its address or else its source, then its points. */
+  private static buildPickLines({ name, points, address, source, photoIds }: WeeklyPick) {
+    const origin = address ?? (source === null ? null : PicksMarkdown.escape(source))
+    const bullets = [...(origin === null ? [] : [origin]), ...points.map(PicksMarkdown.escape)]
+    const texts = [PicksMarkdown.escape(name), ...bullets.map((bullet) => `- ${bullet}`)]
+    return texts.map((text) => ({ text, photoIds }))
   }
 
   private static buildQuoteLine(quote: Quote): MarkdownLine {
     const author = quote.author === null ? '' : ` - ${PicksMarkdown.escape(quote.author)}`
-    const words = `- "${PicksMarkdown.escape(quote.text)}"`
+    const words = `"${PicksMarkdown.escape(quote.text)}"`
     const text = `${words}${author}${PicksMarkdown.describeOrigin(quote)}`
     return { text, photoIds: quote.photoIds }
   }
 
-  private static describeOrigin({ address, source }: WeeklyPick | Quote): string {
+  private static describeOrigin({ address, source }: Quote): string {
     if (address !== null) return ` (${address})`
     return source === null ? '' : ` (${PicksMarkdown.escape(source)})`
   }

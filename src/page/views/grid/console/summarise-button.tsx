@@ -13,14 +13,17 @@ export function SummariseButton({ session, grid }: SummariseButtonProps) {
   const { hasMistralKey, isMoving } = session
   const count = grid.selection.selectedIds.size
   const hasSelected = count > 0
+  const label = hasSelected
+    ? `Summarise the ${count} selected with Mistral`
+    : 'Summarise with Mistral'
   return (
     <>
       <button
         title={isMoving ? 'Moving photos' : undefined}
-        disabled={!hasSelected || !hasMistralKey || isMoving}
+        disabled={!opener.canSummarise}
         onClick={() => opener.summarise()}
       >
-        {hasSelected ? `Summarise the ${count} selected with Mistral` : 'Summarise with Mistral'}
+        {label} (Shift+S)
       </button>
       {hasSelected && !hasMistralKey && (
         <span className="blocker">MISTRAL_API_KEY is missing from .env</span>

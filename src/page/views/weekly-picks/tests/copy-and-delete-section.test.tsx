@@ -7,11 +7,10 @@ import { CopyAndDeleteSection } from '../copy-and-delete-section'
 
 const COPY_FAILED = 'Could not copy the list, so nothing was deleted.'
 const lines = [
-  { text: '#picks', photoIds: [] },
-  { text: '- Book: A novel.', photoIds: ['a', 'b'] },
+  { text: 'Book', photoIds: ['a', 'b'] },
+  { text: '- a novel', photoIds: ['a', 'b'] },
   { text: '', photoIds: [] },
-  { text: '#quotes', photoIds: [] },
-  { text: '- "Words."', photoIds: ['c'] },
+  { text: '"Words."', photoIds: ['c'] },
 ]
 
 describe('CopyAndDeleteSection', () => {
@@ -47,7 +46,7 @@ describe('CopyAndDeleteSection', () => {
 
     await pressButton()
 
-    expect(writeText).toHaveBeenCalledWith('#picks\n- Book: A novel.\n\n#quotes\n- "Words."')
+    expect(writeText).toHaveBeenCalledWith('Book\n- a novel\n\n"Words."')
     expect(session.trashUnpicked).toHaveBeenCalledWith(['a', 'b', 'c'])
     expect(writeText.mock.invocationCallOrder[0]).toBeLessThan(
       vi.mocked(session.trashUnpicked).mock.invocationCallOrder[0],

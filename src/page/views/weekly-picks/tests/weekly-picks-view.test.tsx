@@ -16,8 +16,7 @@ const READ = someWeeklyPicks({
   nothingFoundIds: ['d'],
   unusableIds: ['e'],
 })
-const MARKDOWN =
-  '#picks\n- Example Book: A made-up novel.\n\n#quotes\n- "Made-up words." - A. Speaker'
+const MARKDOWN = 'Example Book\n- a made-up novel\n\n"Made-up words." - A. Speaker'
 
 const press = (key: string) => fireEvent.keyDown(document.body, { key })
 const getShownNames = () => screen.getAllByRole('img').map((image) => image.getAttribute('alt'))
@@ -172,7 +171,7 @@ describe('WeeklyPicksView', () => {
 
       expect(getShownNames()).toEqual(['b.jpg'])
       expect(screen.getByText('Quote by A. Speaker')).toBeTruthy()
-      expect(getMarkedText()).toBe('- "Made-up words." - A. Speaker')
+      expect(getMarkedText()).toBe('"Made-up words." - A. Speaker')
       expect(document.querySelector('pre')?.textContent).toBe(MARKDOWN)
     })
 

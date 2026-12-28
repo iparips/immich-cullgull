@@ -8,7 +8,7 @@ import { PickMerger } from '../pick-merger'
 
 const aPick = (name: string, fields: Partial<WeeklyPick> = {}): WeeklyPick => ({
   name,
-  summary: `About ${name}.`,
+  points: [`About ${name}.`],
   source: null,
   address: null,
   photoIds: [`photo-of-${name}`],
@@ -44,7 +44,7 @@ describe('PickMerger', () => {
         aPick('Book again', { source: 'Example Post', address: 'https://example.org/2' }),
       ]
 
-      it('asks with their numbers, names and summaries alone', async () => {
+      it('asks with their numbers, names and points alone', async () => {
         mistral.askForJson.mockResolvedValue({ repeats: [] })
 
         await merger.mergeRepeats(picks.slice(2, 4), signal)
@@ -54,8 +54,8 @@ describe('PickMerger', () => {
             MergeAnswer.INSTRUCTIONS,
             {
               text: JSON.stringify([
-                { number: 1, name: 'Lamp', summary: 'About Lamp.' },
-                { number: 2, name: 'The Book', summary: 'About The Book.' },
+                { number: 1, name: 'Lamp', points: ['About Lamp.'] },
+                { number: 2, name: 'The Book', points: ['About The Book.'] },
               ]),
             },
             'repeats',
@@ -67,7 +67,7 @@ describe('PickMerger', () => {
 
       it("puts a merged pick in the first one's place, with every screenshot and the first source and address, and keeps the rest", async () => {
         mistral.askForJson.mockResolvedValue({
-          repeats: [{ numbers: [5, 2, 4], name: 'Book', summary: 'A made-up novel.' }],
+          repeats: [{ numbers: [5, 2, 4], name: 'Book', points: ['A made-up novel.'] }],
         })
 
         expect(await merger.mergeRepeats(picks, signal)).toEqual({
@@ -75,7 +75,7 @@ describe('PickMerger', () => {
             picks[0],
             {
               name: 'Book',
-              summary: 'A made-up novel.',
+              points: ['A made-up novel.'],
               source: 'The Example Times',
               address: 'https://example.org/1',
               photoIds: ['photo-of-Book', 'photo-of-The Book', 'photo-of-Book again'],
@@ -87,7 +87,7 @@ describe('PickMerger', () => {
       })
 
       it('gives a merged pick no source or address when none of its entries has one', async () => {
-        const repeat = { numbers: [1, 2], name: 'Film', summary: 'A made-up film.' }
+        const repeat = { numbers: [1, 2], name: 'Film', points: ['A made-up film.'] }
         mistral.askForJson.mockResolvedValue({ repeats: [repeat] })
 
         const merged = await merger.mergeRepeats(picks.slice(0, 2), signal)
@@ -95,7 +95,7 @@ describe('PickMerger', () => {
         expect(merged.picks).toEqual([
           {
             name: 'Film',
-            summary: 'A made-up film.',
+            points: ['A made-up film.'],
             source: null,
             address: null,
             photoIds: ['photo-of-Film', 'photo-of-Book'],

@@ -7,7 +7,7 @@ import type { CullSession } from '../../session/cull-session'
 interface PicksListProps {
   session: CullSession
   weeklyPicks: WeeklyPicks
-  /** Its line is marked. Null when none is large. */
+  /** Its lines are marked. Null when none is large. */
   largeId: string | null
 }
 
@@ -15,7 +15,8 @@ interface PicksListProps {
 export function PicksList({ session, weeklyPicks, largeId }: PicksListProps) {
   const { album } = session.state
   const lines = PicksMarkdown.buildLines(weeklyPicks)
-  const keptIds = lines.flatMap(({ photoIds }) => photoIds).filter((id) => album.isKept(id))
+  const listedIds = [...new Set(lines.flatMap(({ photoIds }) => photoIds))]
+  const keptCount = listedIds.filter((id) => album.isKept(id)).length
   return (
     <>
       {lines.length > 0 && (
@@ -28,7 +29,7 @@ export function PicksList({ session, weeklyPicks, largeId }: PicksListProps) {
           ))}
         </pre>
       )}
-      {PicksReport.describe(weeklyPicks, keptIds.length).map((line) => (
+      {PicksReport.describe(weeklyPicks, keptCount).map((line) => (
         <p key={line}>{line}</p>
       ))}
     </>

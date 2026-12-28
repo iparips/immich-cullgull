@@ -20,7 +20,7 @@ updated: 2026-12-28
 ```gherkin
 Given the book, film and workshop screenshots selected in the grid
 When  the user sends them to be read
-Then  the list names the book, the film, and the workshop with its facilitator, each with a short summary that matches its screenshot
+Then  the list names the book, the film, and the workshop with its facilitator, each with short points that match its screenshot
 ```
 
 ### A quote is copied word for word
@@ -28,7 +28,7 @@ Then  the list names the book, the film, and the workshop with its facilitator, 
 ```gherkin
 Given the screenshot of a quote
 When  the user sends it to be read
-Then  the list has it under #quotes, with the same words as the screenshot and who said them
+Then  the list has it on a line of its own, with the same words as the screenshot and who said them
 ```
 
 ### A product is named only from what shows
@@ -72,7 +72,7 @@ Then  its line in the list has no web address
 ```gherkin
 Given a list on the weekly picks screen
 When  the user presses the button that copies and deletes, then pastes into a note in Obsidian
-Then  the note shows the #picks tag and one bullet per pick, with nothing to tidy up
+Then  the note shows each pick as a name over its bullets, and each quote on one line, with nothing to tidy up
 ```
 
 ### Read screenshots go to the trash, and unread ones stay

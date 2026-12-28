@@ -24,7 +24,7 @@ describe('SummariseButton', () => {
   it('is disabled, names no count and gives no reason when nothing is selected', () => {
     const button = renderSelecting([], { hasMistralKey: false })
 
-    expect(button.textContent).toBe('Summarise with Mistral')
+    expect(button.textContent).toBe('Summarise with Mistral (Shift+S)')
     expect(button.disabled).toBe(true)
     expect(screen.queryByText(MISSING_KEY)).toBeNull()
   })
@@ -34,7 +34,7 @@ describe('SummariseButton', () => {
 
     fireEvent.click(button)
 
-    expect(button.textContent).toBe('Summarise the 2 selected with Mistral')
+    expect(button.textContent).toBe('Summarise the 2 selected with Mistral (Shift+S)')
     expect(onSummarise.mock.calls).toEqual([[['a', 'c']]])
   })
 
@@ -50,5 +50,29 @@ describe('SummariseButton', () => {
 
     expect(button.disabled).toBe(true)
     expect(button.title).toBe('Moving photos')
+  })
+
+  describe('Shift+S', () => {
+    const pressKey = () => fireEvent.keyDown(document.body, { key: 'S', shiftKey: true })
+
+    it('passes on the IDs of the selected photos, as the button does', () => {
+      renderSelecting(['a', 'c'])
+
+      pressKey()
+
+      expect(onSummarise.mock.calls).toEqual([[['a', 'c']]])
+    })
+
+    it.each<[string, string[], Partial<CullSession>]>([
+      ['nothing is selected', [], {}],
+      ['there is no Mistral key', ['a'], { hasMistralKey: false }],
+      ['photos are moving', ['a'], { isMoving: true }],
+    ])('sends nothing when %s', (_, startSelectedIds, fields) => {
+      renderSelecting(startSelectedIds, fields)
+
+      pressKey()
+
+      expect(onSummarise).not.toHaveBeenCalled()
+    })
   })
 })

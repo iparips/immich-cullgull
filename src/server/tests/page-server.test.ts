@@ -184,7 +184,7 @@ describe('PageServer', () => {
     describe('when screenshots were read', () => {
       const pick = {
         name: 'Example Book',
-        summary: 'A made-up novel.',
+        points: ['A made-up novel'],
         source: 'The Example Times',
         address: 'https://example.org/book',
         photoIds: ['a', 'b'],
