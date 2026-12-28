@@ -20,16 +20,15 @@ View:
 - Filter by year, as now.
 - Filter by picked, unpicked, culled or all. This replaces the "Show unpicked" button.
 - Sort by oldest or newest first, as now.
-- Group by month, on or off. It starts on.
-- "Auto group photos taken within [10] seconds of each other", which replaces "Group by time" and its "Gap in seconds" field, per D2 in [the decisions](decisions/1-index.md).
-- Group the selected.
+- Group by month, on or off. It starts on in the timeline, and off in an album.
+- "Auto group", with "Auto group tolerance (sec)" under it, which replaces "Group by time" and its "Gap in seconds" field, per D2 in [the decisions](decisions/1-index.md).
 
 Plan:
 
 - Pick the selected, and cull the selected. The buttons are new, though X already culls a selection.
 - Unpick the selected, which is new. It takes the pick off every selected photo that has one.
 
-Act:
+Commit:
 
 - Delete the culled.
 - Archive the selected, at once and whatever their marks, from the button or with Shift+A.
@@ -37,7 +36,7 @@ Act:
 
 Undo:
 
-- Undo the latest delete or archive, then the one before it. The button moves here from the page header, and stays in sight at the foot of the console.
+- Undo the latest cull, delete or archive, then the one before it. The button moves here from the page header, and stays in sight at the foot of the console.
 
 Each photo in the grid keeps its own Pick and Cull buttons.
 

@@ -30,25 +30,28 @@ describe('GridConsole', () => {
 
     const sections = [...document.querySelectorAll<HTMLElement>('.console [data-kind]')]
     const kinds = sections.map(({ dataset }) => dataset.kind)
-    expect(kinds).toEqual(['Album', 'View', 'Plan', 'Act', 'Undo'])
+    expect(kinds).toEqual(['Metadata', 'Actions', 'View', 'Plan', 'Commit', 'Undo'])
   })
 
-  it('has every Act and Undo button, disabled, when nothing is marked, selected or moved', () => {
+  it('has every Commit and Undo button, disabled, when nothing is marked, selected or moved', () => {
     renderGrid(aCullSession())
 
-    expect(getButtons('Act')).toEqual([
-      ['Delete the culled', true],
+    expect(getButtons('Commit')).toEqual([
+      ['Delete the culled (Shift+X)', true],
       ['Archive the selected (Shift+A)', true],
       ['Delete the 3 unpicked', true],
     ])
-    expect(getButtons('Undo')).toEqual([['Undo delete or archive', true]])
+    expect(getButtons('Undo')).toEqual([['Undo (Z)', true]])
   })
 
-  it('deletes the culled of the whole album, though a year is chosen', () => {
+  it.each([
+    ['its button', () => fireEvent.click(screen.getByText('Delete the 1 culled (Shift+X)'))],
+    ['Shift+X', () => fireEvent.keyDown(document.body, { key: 'X', shiftKey: true })],
+  ])('deletes the culled of every year with %s, though one is chosen', (_, actFn) => {
     const session = aCullSession({ state: aCullState({ photos, culledIds: ['2019'] }) })
     renderGrid(session, 2020)
 
-    fireEvent.click(screen.getByText('Delete the 1 culled'))
+    actFn()
 
     expect(session.trashCulled).toHaveBeenCalledWith(albumIds)
   })

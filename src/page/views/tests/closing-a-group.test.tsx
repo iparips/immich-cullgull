@@ -89,7 +89,7 @@ describe('closing a group', () => {
       press('Enter')
       press('x')
 
-      await clickOnceReady('Delete the 1 culled')
+      await clickOnceReady('Delete the 1 culled (Shift+X)')
       await screen.findByText("1 photo moved to Immich's trash.")
 
       expect(getComparedIds()).toEqual(['1'])
@@ -102,7 +102,7 @@ describe('closing a group', () => {
       press('x')
       press('x')
 
-      await clickOnceReady('Delete the 2 culled')
+      await clickOnceReady('Delete the 2 culled (Shift+X)')
       await waitFor(() => expect(isGridShown()).toBe(true))
 
       expect(getDrawnIds()).toEqual(['2', '3', '4', '5', '6', '7'])

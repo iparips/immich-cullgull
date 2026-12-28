@@ -24,7 +24,7 @@ Each is one commit that leaves the tests green. fallow fails code that nothing u
 
 ### Part 1
 
-1. Split the delete. GroupRest.buildTrashRequest, the changed methods of CullSession, SessionPhotoMover and GroupMover, MoveAction, its factory, and ActSection. ControlSection comes with it. ActSection replaces the grid's four move buttons inside GridToolbar, and the one button in CompareToolbar. FinishLabel goes. The next group still opens after a delete.
+1. Split the delete. GroupRest.buildTrashRequest, the changed methods of CullSession, SessionPhotoMover and GroupMover, MoveAction, its factory, and CommitSection. ControlSection comes with it. CommitSection replaces the grid's four move buttons inside GridToolbar, and the one button in CompareToolbar. FinishLabel goes. The next group still opens after a delete.
 2. Close to the grid. The change to CullState.replaceCurrentGroup, useScreen's IDs, both comparisons, and usePhotoList's initialId. GridPlace, GridScreen.isPartlyShownAfter, and the place in GridScroller, useDrawnPhotos and PhotoCells. AlbumGridPorts gains returnPlace and onLeave. ScreenOpeners.onCompare and PhotoScreens.onCompare pass the group's IDs.
 
 ### Part 2

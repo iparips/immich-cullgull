@@ -115,23 +115,32 @@ describe('PhotoView', () => {
       renderPhoto(0)
 
       const sections = [...document.querySelectorAll<HTMLElement>('.control-section')]
-      expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['Plan', 'Act', 'Undo'])
+      expect(sections.map(({ dataset }) => dataset.kind)).toEqual(['Plan', 'Commit', 'Undo'])
       expect(document.querySelectorAll('.tile [data-action]')).toHaveLength(0)
     })
 
-    it.each([
-      ['Pick (P)', 'p', 'picked'],
-      ['Cull (X)', 'x', 'culled'],
-    ])('marks the photo from "%s" and with its key', (label, key, mark) => {
+    it('marks the photo from the menu and with the keys', () => {
       const session = renderPhoto(0)
 
-      fireEvent.click(screen.getByText(label))
-      fireEvent.keyDown(document.body, { key })
+      fireEvent.click(screen.getByText('Pick (P)'))
+      fireEvent.click(screen.getByText('Cull (X)'))
+      press('p')
+      press('x')
 
       expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-        ['a', mark],
-        ['a', mark],
+        ['a', 'picked'],
+        ['a', 'culled'],
+        ['a', 'picked'],
       ])
+      expect(vi.mocked(session.cull).mock.calls).toEqual([[['a']]])
+    })
+
+    it('undoes with Z', () => {
+      const session = renderPhoto(0)
+
+      press('z')
+
+      expect(session.undo).toHaveBeenCalledOnce()
     })
 
     it.each([

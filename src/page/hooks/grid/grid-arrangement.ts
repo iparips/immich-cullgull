@@ -1,4 +1,5 @@
 import type { MarkFilter } from '../../../culling'
+import { TIMELINE_ID } from '../../../wire/models/timeline'
 
 /** Which photos the grid lists, and whether by month. */
 export class GridArrangement {
@@ -6,8 +7,13 @@ export class GridArrangement {
     readonly filter: MarkFilter = 'all',
     /** The only year shown, or null for every year. */
     readonly year: number | null = null,
-    readonly isByMonth = true,
+    readonly isByMonth = false,
   ) {}
+
+  /** The timeline spans years, so it starts by month. An album seldom does. */
+  static start(albumId: string): GridArrangement {
+    return new GridArrangement('all', null, albumId === TIMELINE_ID)
+  }
 
   setFilter(filter: MarkFilter): GridArrangement {
     return new GridArrangement(filter, this.year, this.isByMonth)

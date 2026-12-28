@@ -1,43 +1,53 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { aCullSession } from '../../../../testUtils/a-cull-session'
+import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
+import type { CullSession } from '../../../session/cull-session'
+import { CullStep } from '../../../session/moves/cull-step'
 import { PhotoMove } from '../../../session/moves/photo-move'
+import { UndoHistory, type UndoStep } from '../../../session/moves/undo-history'
 import { UndoButton } from '../undo-button'
 
 describe('UndoButton', () => {
-  const trashed = new PhotoMove(['a', 'b'], [], [], [])
-  const getButton = () => screen.queryByRole<HTMLButtonElement>('button')
+  const trashed = new PhotoMove(['x', 'y'], [], [], [])
+  const archived = new PhotoMove([], ['x'], [], [])
+  const culled = new CullStep([{ photoId: 'a', markBefore: 'none' }])
+  const renderButton = (steps: UndoStep[], fields: Partial<CullSession> = {}) => {
+    const state = aCullState({ culledIds: ['a'] })
+    const session = aCullSession({ state, history: new UndoHistory(steps), ...fields })
+    render(<UndoButton session={session} />)
+    return { session, button: screen.getByRole<HTMLButtonElement>('button') }
+  }
 
   afterEach(cleanup)
 
-  it('undoes the latest move, which it names', () => {
-    const session = aCullSession({ moves: [new PhotoMove([], ['c'], [], []), trashed] })
-    render(<UndoButton session={session} />)
+  it('undoes the latest step', () => {
+    const { session, button } = renderButton([archived, trashed])
 
-    fireEvent.click(screen.getByText('Undo delete (2)'))
+    fireEvent.click(button)
 
     expect(session.undo).toHaveBeenCalledOnce()
   })
 
   it.each([
-    ['Undo archive (1)', new PhotoMove([], ['a'], [], [])],
-    ['Undo archive and delete (3)', new PhotoMove(['a', 'b'], ['c'], [], [])],
-  ])('reads "%s" for what the press moved', (label, move) => {
-    render(<UndoButton session={aCullSession({ moves: [move] })} />)
-
-    expect(getButton()?.textContent).toBe(label)
+    ['Undo delete of 2 (Z)', [archived, trashed]],
+    ['Undo archive of 1 (Z)', [trashed, archived]],
+    ['Undo cull of 1 (Z)', [trashed, culled]],
+  ])('reads "%s" for the latest step', (label, steps) => {
+    expect(renderButton(steps).button.textContent).toBe(label)
   })
 
   it('is disabled when there is nothing to undo', () => {
-    render(<UndoButton session={aCullSession()} />)
+    const { button } = renderButton([])
 
-    expect(getButton()?.textContent).toBe('Undo delete or archive')
-    expect(getButton()?.disabled).toBe(true)
+    expect(button.textContent).toBe('Undo (Z)')
+    expect(button.disabled).toBe(true)
   })
 
-  it.each([{ isMoving: true }, { hasUnsavedMarks: true }])('is disabled during %j', (fields) => {
-    render(<UndoButton session={aCullSession({ moves: [trashed], ...fields })} />)
-
-    expect(getButton()?.disabled).toBe(true)
+  it.each([
+    ['a move while photos move', trashed, { isMoving: true }, true],
+    ['a move while marks are saved', trashed, { hasUnsavedMarks: true }, true],
+    ['no cull while marks are saved', culled, { hasUnsavedMarks: true }, false],
+  ])('blocks %s', (_, step, fields, isDisabled) => {
+    expect(renderButton([step], fields).button.disabled).toBe(isDisabled)
   })
 })

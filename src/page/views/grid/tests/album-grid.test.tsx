@@ -30,30 +30,40 @@ describe('AlbumGrid', () => {
   })
 
   describe('marking', () => {
-    it.each([
-      ['p', 'Pick', 'picked'],
-      ['x', 'Cull', 'culled'],
-    ])('marks the focused photo with %s, and another from its %s button', (key, label, mark) => {
+    it('picks the focused photo with P, and others from their buttons', () => {
       const session = aCullSession()
       renderGrid(session)
 
-      press(key)
-      fireEvent.click(screen.getAllByText(label)[1])
+      press('p')
+      fireEvent.click(screen.getAllByText('Pick')[1])
+      fireEvent.click(screen.getAllByText('Cull')[2])
 
       expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-        ['a', mark],
-        ['b', mark],
+        ['a', 'picked'],
+        ['b', 'picked'],
+        ['c', 'culled'],
       ])
     })
 
+    it('undoes with Z', () => {
+      const session = aCullSession()
+      renderGrid(session)
+
+      press('z')
+
+      expect(session.undo).toHaveBeenCalledOnce()
+    })
+
     it.each([
-      ['the focused photo when only another is selected', ['c'], ['a']],
+      ['the focused photo, and keeps another selected', ['c'], ['a'], 1],
+      ['the focused photo, and clears it when it is the one selected', ['a'], ['a'], 0],
       [
-        'every selected photo when there are several, though another has the focus',
+        'several selected, though another has the focus, and clears them',
         ['b', 'c'],
         ['b', 'c'],
+        0,
       ],
-    ])('culls with X %s', (_, selected, culled) => {
+    ])('culls with X %s', (_, selected, culled, keptCount) => {
       const session = aCullSession()
       renderGrid(session)
       selected.forEach((id) => fireEvent.click(screen.getByAltText(`${id}.jpg`)))
@@ -62,8 +72,8 @@ describe('AlbumGrid', () => {
 
       press('x')
 
-      expect(vi.mocked(session.toggleMark).mock.calls).toEqual(culled.map((id) => [id, 'culled']))
-      expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(selected.length)
+      expect(vi.mocked(session.cull).mock.calls).toEqual([[culled]])
+      expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(keptCount)
     })
 
     it('says which photos are marked to archive', () => {
@@ -116,13 +126,13 @@ describe('AlbumGrid', () => {
   })
 
   describe('grouping', () => {
-    it('groups the photos selected with Space and by click', () => {
+    it('groups with G the photos selected with Space and by click', () => {
       const session = aCullSession()
       renderGrid(session)
 
       press(' ')
       fireEvent.click(screen.getByAltText('c.jpg'))
-      fireEvent.click(screen.getByText('Group the 2 selected (G)'))
+      press('g')
 
       expect(getUpdatedState(session).groups).toEqual([
         { photoIds: ['a', 'c'], isMadeByHand: true },
@@ -167,7 +177,7 @@ describe('AlbumGrid', () => {
       const session = aCullSession({ state: aCullState({ photos }) })
       renderGrid(session)
 
-      fireEvent.change(screen.getByLabelText(/^Most seconds/), { target: { value: gap } })
+      fireEvent.change(screen.getByLabelText(/^Auto group tolerance/), { target: { value: gap } })
       press('a')
 
       expect(getGroupedIds(getUpdatedState(session))).toEqual(expected)

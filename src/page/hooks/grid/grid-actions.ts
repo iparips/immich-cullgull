@@ -1,5 +1,7 @@
 import { DEFAULT_GAP_SECONDS } from '../../../culling'
 import type { CullSession } from '../../session/cull-session'
+import type { MoveAction } from '../move-actions/move-action'
+import { MoveActionFactory } from '../move-actions/move-action-factory'
 import { CullShortcuts } from '../shortcuts/cull-shortcuts'
 import { Shortcut } from '../shortcuts/shortcut'
 import type { GridOpener } from './grid-opener'
@@ -33,6 +35,12 @@ export class GridActions {
     )
   }
 
+  /** Those of the whole album, whatever the year or filter. */
+  buildTrashCulled(): MoveAction {
+    const { photos } = this.session.state.album
+    return new MoveActionFactory(this.session).buildTrashCulled(photos.map(({ id }) => id))
+  }
+
   handleClick(photoId: string, action: string | undefined, isShifted: boolean): void {
     if (action === 'pick') void this.session.toggleMark(photoId, 'picked')
     else if (action === 'cull') void this.session.toggleMark(photoId, 'culled')
@@ -55,27 +63,37 @@ export class GridActions {
         Enter: () => this.opener.openWithEnter(),
       }),
       ...(focusedId === null ? [] : [select(focusedId)]),
-      new Shortcut('Group the selected', { g: () => this.selected.group() }),
-      new Shortcut('Archive the selected', {
-        'Shift+A': () => this.selected.buildArchive().run(),
-      }),
+      ...this.buildSelectedShortcuts(),
       new Shortcut('Auto group by time', { a: () => this.groupByTime() }),
       new Shortcut('Show only the unpicked, or all', {
         r: () => this.arranging.onToggleUnpicked(),
       }),
+      new Shortcut('Delete the culled', { 'Shift+X': () => this.buildTrashCulled().run() }),
+      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
       new Shortcut('Clear the selection', { Escape: () => this.selection.clear() }),
     ]
   }
 
+  private buildSelectedShortcuts(): readonly Shortcut[] {
+    return [
+      new Shortcut('Group the selected', { g: () => this.selected.group() }),
+      new Shortcut('Archive the selected', {
+        'Shift+A': () => this.selected.buildArchive().run(),
+      }),
+    ]
+  }
+
   private buildPhotoShortcuts(focusedId: string): readonly Shortcut[] {
+    const photoIds = this.getSelectedOrFocused(focusedId)
+    const labels = {
+      cull: 'Cull the photo, or all when several are selected',
+      takeOff: 'Take the cull off, from one or all selected',
+    }
     return [
       new Shortcut('Pick or unpick', {
         p: () => void this.session.toggleMark(focusedId, 'picked'),
       }),
-      ...CullShortcuts.build(this.session, this.getSelectedOrFocused(focusedId), {
-        cull: 'Cull the photo, or all when several are selected',
-        takeOff: 'Take the cull off, from one or all selected',
-      }),
+      ...CullShortcuts.build(this.session, photoIds, labels, () => this.selected.cull(photoIds)),
     ]
   }
 

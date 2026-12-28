@@ -9,7 +9,7 @@ updated: 2026-12-28
 
 ### Decision
 
-Option 1. The user: go with the rename.
+Option 1, with a shorter label. The user: go with the rename. Once it was built, its sentence broke over two lines, and the user retitled the field: autogroup tolerance (sec).
 
 ### Problem
 

@@ -76,3 +76,26 @@ SessionPhotoMover.trashGroupUnpicked relies on GroupMover.moveOn changing the st
 ## No Constructor Changes
 
 SessionPhotoMover, GroupMover and MoveSender are built as now, in CullSessionFactory. MoveBlocker and MoveReport are unchanged.
+
+## Undoing
+
+```typescript
+// src/page/session/moves/undo-history.ts
+export class UndoHistory { // new, in SessionContents.history in place of lastMove
+  add(step: PhotoMove | CullStep): UndoHistory {}
+  /** Passes over culls since taken off. */
+  findLast(album: CullAlbum): PhotoMove | CullStep | null {}
+  dropFrom(move: PhotoMove): UndoHistory {}
+}
+
+// src/page/session/session-culler.ts
+/** Behind CullSession.cull and CullSession.toggleMark. */
+export class SessionCuller { // new
+  toggle(photoId: string, mark: ToggledMark): Promise<void> {}
+  cull(photoIds: readonly string[]): Promise<void> {}
+  takeBack(step: CullStep): Promise<void> {}
+}
+```
+
+- PhotoMove is LastMove renamed. CullStep (new) holds the photos one press culled, each with the mark it had.
+- A cull is never dropped from the history. Once its photos are no longer culled, UndoHistory.findLast passes over it, so an undo that could not be saved can be tried again.

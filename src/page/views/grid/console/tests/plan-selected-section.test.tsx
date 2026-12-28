@@ -2,12 +2,13 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
 import { albumGridProps } from '../../../../../testUtils/album-grid-props'
+import type { CullSession } from '../../../../session/cull-session'
 import { AlbumGrid } from '../../album-grid'
 
 describe('PlanSelectedSection', () => {
   /** The grid of photos a, b and c, with b picked. */
-  const renderWithSelected = (selectedIds: string[]) => {
-    const session = aCullSession({ state: aCullState({ pickedIds: ['b'] }) })
+  const renderWithSelected = (selectedIds: string[], fields: Partial<CullSession> = {}) => {
+    const session = aCullSession({ state: aCullState({ pickedIds: ['b'] }), ...fields })
     render(<AlbumGrid {...albumGridProps()} session={session} />)
     selectedIds.forEach((id) => fireEvent.click(screen.getByAltText(`${id}.jpg`)))
     return session
@@ -21,19 +22,30 @@ describe('PlanSelectedSection', () => {
   it.each([
     ['Pick the 2 selected', [['a', 'picked']]],
     ['Unpick the 2 selected', [['b', 'picked']]],
-    [
-      'Cull the 2 selected (X)',
-      [
-        ['a', 'culled'],
-        ['b', 'culled'],
-      ],
-    ],
   ])('changes only the selected photos that "%s" is for, and keeps both', (label, expected) => {
     const session = renderWithSelected(['a', 'b'])
 
     fireEvent.click(screen.getByText(label))
 
     expect(vi.mocked(session.toggleMark).mock.calls).toEqual(expected)
+    expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(2)
+  })
+
+  it('culls the selected photos in one step, and clears the selection', () => {
+    const session = renderWithSelected(['a', 'b'])
+
+    fireEvent.click(screen.getByText('Cull the 2 selected (X)'))
+
+    expect(vi.mocked(session.cull).mock.calls).toEqual([[['a', 'b']]])
+    expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(0)
+  })
+
+  it('culls nothing and keeps the selection while photos move', () => {
+    const session = renderWithSelected(['a', 'b'], { isMoving: true })
+
+    fireEvent.click(screen.getByText('Cull the 2 selected (X)'))
+
+    expect(session.cull).not.toHaveBeenCalled()
     expect(document.querySelectorAll('[aria-selected="true"]')).toHaveLength(2)
   })
 

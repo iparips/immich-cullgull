@@ -29,7 +29,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Groups photos taken within seconds of each other, or photos you select by hand, and gives each group a colour.
 - Shows a whole group, or any photos you select, side by side at full size. Zooming or moving one photo does the same to all of them.
 - Marks each photo as a keeper or to be deleted, and archives photos at once. Immich favourites show a star and start out as keepers.
-- Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes deletes and archives back, one at a time. The other albums a photo is in show first.
+- Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes and archives back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
@@ -70,28 +70,29 @@ The page answers only on the computer it runs on. Other devices on your network 
 
 Press ? in any view of an album to list its shortcuts.
 
-| Key          | In the album grid                                                    | One photo                    | Side by side                  |
-| ------------ | -------------------------------------------------------------------- | ---------------------------- | ----------------------------- |
-| Arrows       | Move the focus                                                       | Previous or next photo       | Move the focus                |
-| P            | Pick or unpick                                                       | Pick or unpick               | Pick or unpick                |
-| X            | Cull the photo, or all when several are selected                     | Cull                         | Cull                          |
-| U            | Take the cull off, from one or all selected                          | Take the cull off            | Take out of the group or view |
-| F            | -                                                                    | Make a favourite, or undo it | Make a favourite, or undo it  |
-| Shift+A      | Archive the selected                                                 | Archive                      | Archive                       |
-| Shift+X      | -                                                                    | -                            | Bring back the culled         |
-| Shift+D      | -                                                                    | -                            | Delete the unpicked           |
-| Enter        | Open the selected photos, or else the selected group or the next one | Open its group               | -                             |
-| Space        | Select                                                               | -                            | -                             |
-| G            | Group the selected                                                   | -                            | -                             |
-| A            | Auto group by time                                                   | -                            | -                             |
-| R            | Show only the unpicked, or all                                       | -                            | -                             |
-| N            | -                                                                    | -                            | Next group                    |
-| +, -, 0      | -                                                                    | Zoom in, out, reset          | Zoom in, out, reset           |
-| Shift+arrows | -                                                                    | Move the zoomed area         | Move the zoomed area          |
-| Escape       | Clear the selection                                                  | Back to the grid             | Back to the grid              |
-| ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts   | Show or hide the shortcuts    |
+| Key          | In the album grid                                                    | One photo                             | Side by side                          |
+| ------------ | -------------------------------------------------------------------- | ------------------------------------- | ------------------------------------- |
+| Arrows       | Move the focus                                                       | Previous or next photo                | Move the focus                        |
+| P            | Pick or unpick                                                       | Pick or unpick                        | Pick or unpick                        |
+| X            | Cull the photo, or all when several are selected                     | Cull                                  | Cull                                  |
+| U            | Take the cull off, from one or all selected                          | Take the cull off                     | Take out of the group or view         |
+| F            | -                                                                    | Make a favourite, or undo it          | Make a favourite, or undo it          |
+| Shift+A      | Archive the selected                                                 | Archive                               | Archive                               |
+| Z            | Undo the last cull, delete or archive                                | Undo the last cull, delete or archive | Undo the last cull, delete or archive |
+| Shift+X      | Delete the culled                                                    | -                                     | Delete the culled                     |
+| Shift+D      | -                                                                    | -                                     | Delete the unpicked                   |
+| Enter        | Open the selected photos, or else the selected group or the next one | Open its group                        | -                                     |
+| Space        | Select                                                               | -                                     | -                                     |
+| G            | Group the selected                                                   | -                                     | -                                     |
+| A            | Auto group by time                                                   | -                                     | -                                     |
+| R            | Show only the unpicked, or all                                       | -                                     | -                                     |
+| N            | -                                                                    | -                                     | Next group                            |
+| +, -, 0      | -                                                                    | Zoom in, out, reset                   | Zoom in, out, reset                   |
+| Shift+arrows | -                                                                    | Move the zoomed area                  | Move the zoomed area                  |
+| Escape       | Clear the selection                                                  | Back to the grid                      | Back to the grid                      |
+| ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts            | Show or hide the shortcuts            |
 
-To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping them clears the selection, ready for the next group.
+To select several photos in the grid, click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping or culling them clears the selection, ready for the next photos.
 
 Enter opens what is selected. One photo opens across the window, even when it is in a group, and several open side by side. They need no group, and any groups they are in stay as they are. Double-clicking a photo opens it alone.
 
@@ -103,10 +104,10 @@ You can also zoom with the wheel or a pinch, and drag to move.
 
 - View filters, sorts and groups the photos in the grid. It changes no photo.
 - Plan marks photos as picked or culled, and changes favourites. Nothing leaves the album.
-- Act deletes the photos you marked, or archives those open or selected, at once.
-- Undo takes back the deletes and archives one at a time, the latest first.
+- Commit deletes the photos you marked, or archives those open or selected, at once.
+- Undo takes back the culls, deletes and archives one at a time, the latest first.
 
-In the album grid, a section named Album comes first. It counts the photos and groups, and opens them.
+In the album grid, two more sections come first. Metadata counts the photos and groups, and lists the shortcuts. Actions opens photos, or compares them.
 
 There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 
@@ -128,7 +129,7 @@ Earlier versions named this tag "cull". If you used one, rename the tag before y
 
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
 - In the grid, select several photos and press X to cull them all, or U to take their culls off. X never takes a cull off.
-- Side by side, a culled photo leaves the view. "Bring back the culled" undoes every cull among the photos you are comparing.
+- Side by side, a culled photo leaves the view. Undo brings it back, with the mark it had before. To take off a cull made before you opened the album, choose "Culled" in the grid, then press U.
 - Taking the cull off a favourite makes it picked again.
 - A photo culled in one album is culled in every album it is in.
 
@@ -172,7 +173,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - "Delete the culled" takes every culled photo, whatever the year.
 - Groups are numbered in the order the photos show.
 - "All", "Unpicked", "Picked" and "Culled" choose which photos show.
-- "Group by month" puts a heading above each month's photos, and is on to begin with. It changes no group.
+- "Group by month" puts a heading above each month's photos, and is on to begin with in the timeline, but off in an album. It changes no group.
 
 ## Deleting And Restoring
 
@@ -181,7 +182,7 @@ Choose a year beside the grid to see only its photos, and "Oldest first" or "New
 - "Delete the unpicked" side by side takes only the photos you are comparing.
 - A culled photo you restore in Immich keeps its cull. Take the cull off, or the next "Delete the culled" takes it again.
 - "Delete the unpicked" in the album grid takes every photo that is not picked, those you have not looked at included. To check them first, choose "Unpicked".
-- The undo button, in every view, takes back the latest delete or archive, then the one before it. It names what comes next. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
+- The undo button, in every view, takes back the latest cull, delete or archive, then the one before it. Photos culled together come back together. It names what comes next. The photos return with their marks. It has nothing to undo once you reload the page or open another album.
 - To get any other photo back, open Trash in Immich, select the photo and restore it. Immich empties its trash after a set number of days, 30 unless you changed it.
 
 ## Memory

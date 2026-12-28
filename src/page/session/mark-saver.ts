@@ -25,7 +25,11 @@ export class MarkSaver {
 
   toggle(photoId: string, toggled: ToggledMark): Promise<void> {
     const { album } = this.sessionRepository.get().state
-    const mark = album.getToggledMark(photoId, toggled)
+    return this.setMark(photoId, album.getToggledMark(photoId, toggled))
+  }
+
+  setMark(photoId: string, mark: PhotoMark): Promise<void> {
+    const { album } = this.sessionRepository.get().state
     const changed = { mark, isFavourite: album.isFavourite(photoId) }
     return this.change(photoId, changed, () => this.saveMark(photoId, mark))
   }

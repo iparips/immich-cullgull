@@ -2,7 +2,7 @@ import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 
 /** Each opens another view. The one that Enter would press says so. */
 export function OpenButtons({ grid }: { grid: AlbumGridState }) {
-  const { opener, pane } = grid
+  const { opener } = grid
   const selectedCount = grid.selection.selectedIds.size
   return (
     <div className="open-buttons">
@@ -14,7 +14,6 @@ export function OpenButtons({ grid }: { grid: AlbumGridState }) {
         Compare group{opener.groupIndex !== null && ` ${opener.groupIndex + 1}`}
         {opener.isEnterForGroup && ' (Enter)'}
       </button>
-      <button onClick={pane.toggle}>Shortcuts (?)</button>
     </div>
   )
 }

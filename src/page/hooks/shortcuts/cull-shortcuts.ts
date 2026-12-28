@@ -12,16 +12,16 @@ export class CullShortcuts {
     session: CullSession,
     photoIds: readonly string[],
     labels: CullLabels,
+    cullFn: () => void = () => void session.cull(photoIds),
   ): readonly Shortcut[] {
     const { culledIds } = session.state.album
-    const toggleCulls = (ids: readonly string[]) =>
-      ids.forEach((id) => void session.toggleMark(id, 'culled'))
     return [
-      new Shortcut(labels.cull, {
-        x: () => toggleCulls(photoIds.filter((id) => !culledIds.has(id))),
-      }),
+      new Shortcut(labels.cull, { x: cullFn }),
       new Shortcut(labels.takeOff, {
-        u: () => toggleCulls(photoIds.filter((id) => culledIds.has(id))),
+        u: () =>
+          photoIds
+            .filter((id) => culledIds.has(id))
+            .forEach((id) => void session.toggleMark(id, 'culled')),
       }),
     ]
   }

@@ -39,13 +39,6 @@ export class CompareActions {
     )
   }
 
-  /** Takes the cull off every photo here, so that they show again. */
-  bringBackCulled(): void {
-    const { culledIds } = this.session.state.album
-    const culledHere = this.comparison.photoIds.filter((id) => culledIds.has(id))
-    culledHere.forEach((id) => this.toggleMark(id, 'culled'))
-  }
-
   takeOut(photoId: string): void {
     this.comparison.takeOut(photoId)
   }
@@ -63,8 +56,9 @@ export class CompareActions {
     const nextGroup = new Shortcut('Next group', { n: () => this.openNext() })
     return [
       ...(focusedId === null ? [] : this.buildPhotoShortcuts(focusedId)),
-      new Shortcut('Bring back the culled', { 'Shift+X': () => this.bringBackCulled() }),
       new Shortcut('Delete the unpicked', { 'Shift+D': () => this.moveActions[0].run() }),
+      new Shortcut('Delete the culled', { 'Shift+X': () => this.moveActions[1].run() }),
+      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
       ...(this.comparison.isGroup ? [nextGroup] : []),
       ...ZoomShortcuts.build(this.controls),
       new Shortcut('Back to the grid', { Escape: () => this.close() }),

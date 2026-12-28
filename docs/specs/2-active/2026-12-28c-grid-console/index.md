@@ -22,7 +22,7 @@ Favourites were added after the requirements review, which does not cover them. 
 - [1-requirements.md](1-requirements/1-requirements.md) - why, and what changes in each view
 - [4-album-grid.md](1-requirements/4-album-grid.md) - the console, the month headings and what Enter opens
 - [5-viewing-photos.md](1-requirements/5-viewing-photos.md) - the top menu, changing favourites, deleting from a group, and leaving it
-- [decisions](1-requirements/decisions/1-index.md) - eight settled decisions, and the assumptions
+- [decisions](1-requirements/decisions/1-index.md) - nine settled decisions, and the assumptions
 - [3-acceptance-criteria.md](1-requirements/3-acceptance-criteria.md) - the checks to run by hand once it is built
 - [6-review.md](1-requirements/6-review.md) - what the requirements review found and how each finding was settled
 - [1-prompt.md](2-design/1-prompt.md) - started the design session, now spent

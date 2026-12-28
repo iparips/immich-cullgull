@@ -4,6 +4,8 @@ import { aPhoto } from '../../../testUtils/a-photo'
 import { TIMELINE_ID } from '../../../wire/models/timeline'
 import type { CullSession } from '../cull-session'
 import { CullSessionFactory } from '../cull-session-factory'
+import { PhotoMove } from '../moves/photo-move'
+import { UndoHistory } from '../moves/undo-history'
 
 describe('CullSessionFactory', () => {
   let fake: ReturnType<typeof aPageApi>
@@ -23,6 +25,8 @@ describe('CullSessionFactory', () => {
       session = changed
     })
   }
+
+  const findLastStep = () => session.history.findLast(session.state.album)
 
   beforeEach(() => {
     fake = aPageApi()
@@ -98,7 +102,7 @@ describe('CullSessionFactory', () => {
         toArchiveIds: [],
       })
       expect(session.state.album.photos.map(({ id }) => id)).toEqual(['a', 'b'])
-      expect(session).toMatchObject({ moves: [], isMoving: false })
+      expect(session).toMatchObject({ history: new UndoHistory(), isMoving: false })
       expect(session.message).toBe("1 photo restored from Immich's trash.")
     })
 
@@ -156,14 +160,7 @@ describe('CullSessionFactory', () => {
 
       await session.undo()
 
-      expect(session.moves).toEqual([
-        {
-          trashedIds: ['a'],
-          archivedIds: [],
-          culledIds: [],
-          toArchiveIds: [],
-        },
-      ])
+      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], [], []))
       expect(session.message).toBe('The photos could not all be put back. Immich said no')
     })
 
@@ -191,7 +188,7 @@ describe('CullSessionFactory', () => {
         [{ ...noIds, archivedIds: ['b'] }],
         [{ ...noIds, trashedIds: ['a'] }],
       ])
-      expect(session.moves).toEqual([])
+      expect(findLastStep()).toBeNull()
     })
 
     it('keeps the last undo when a later delete moves nothing', async () => {
@@ -206,14 +203,7 @@ describe('CullSessionFactory', () => {
 
       await session.trashCulled(['a', 'b'])
 
-      expect(session.moves).toEqual([
-        {
-          trashedIds: ['a'],
-          archivedIds: [],
-          culledIds: [],
-          toArchiveIds: [],
-        },
-      ])
+      expect(findLastStep()).toEqual(new PhotoMove(['a'], [], [], []))
     })
   })
 })

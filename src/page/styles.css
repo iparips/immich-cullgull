@@ -72,8 +72,21 @@ button[aria-pressed='true'] {
   color: var(--picked);
 }
 
-a {
+a,
+button.link {
   color: var(--accent);
+}
+
+button.link {
+  border-color: transparent;
+  padding-inline: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+/* The border would make it a button again. */
+button.link:not(:disabled):hover {
+  border-color: transparent;
 }
 
 [role='alert'] {
@@ -182,23 +195,22 @@ a {
   flex: 1 1 auto;
 }
 
-.console .control-section + .control-section {
-  margin-top: 28px;
+.console button.link {
+  flex: none;
 }
 
-.console .control-section[data-kind='Act'] {
-  border-top: 1px solid #454c55;
-  padding-top: 12px;
+.console .control-section + .control-section {
+  margin-top: 40px;
 }
 
 .console .control-section[data-kind='Plan'] button,
-.console .control-section[data-kind='Act'] button {
+.console .control-section[data-kind='Commit'] button {
   flex-basis: 100%;
 }
 
 .open-buttons,
 .mark-filter,
-.auto-group {
+.tolerance {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -206,7 +218,7 @@ a {
 }
 
 .mark-filter,
-.auto-group {
+.tolerance {
   flex-basis: 100%;
 }
 
@@ -219,8 +231,17 @@ a {
   padding-inline: 6px;
 }
 
-.auto-group input {
-  width: 60px;
+.tolerance {
+  flex-wrap: nowrap;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tolerance input {
+  width: 44px;
+  padding-inline: 6px;
 }
 
 /* At the foot of the window, however far the console is scrolled. */
@@ -228,8 +249,7 @@ a {
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  border-top: 1px solid #454c55;
-  padding: 16px 0 12px;
+  padding: 40px 0 12px;
   background: var(--background);
 }
 
@@ -425,13 +445,13 @@ a {
   padding-left: 12px;
 }
 
-.control-section[data-kind='Act'] button {
+.control-section[data-kind='Commit'] button {
   border-color: var(--accent);
   background: var(--accent);
   color: #16181b;
 }
 
-.control-section[data-kind='Act'] .delete {
+.control-section[data-kind='Commit'] .delete {
   border-color: var(--warning);
   background: var(--warning);
 }

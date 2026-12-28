@@ -44,7 +44,7 @@ describe('ViewSection', () => {
     const session = aCullSession({ state: aCullState({ photos }) })
     render(<AlbumGrid {...albumGridProps()} session={session} />)
 
-    const field = screen.getByLabelText('Most seconds between photos of a group')
+    const field = screen.getByLabelText('Auto group tolerance (sec)')
     fireEvent.change(field, { target: { value: '30' } })
     fireEvent.click(screen.getByText('Auto group (A)'))
 

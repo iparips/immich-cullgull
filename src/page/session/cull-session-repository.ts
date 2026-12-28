@@ -1,6 +1,7 @@
 import { CullAlbum, CullState, PhotoMarks, type PhotoOrder } from '../../culling'
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { SessionContents } from './cull-session'
+import { UndoHistory } from './moves/undo-history'
 
 const NOTHING_READ_YET: SessionContents = {
   state: new CullState(new CullAlbum([], PhotoMarks.build(), new Set()), [], null),
@@ -10,7 +11,7 @@ const NOTHING_READ_YET: SessionContents = {
   isMoving: false,
   fullSizePixelBudget: 0,
   message: null,
-  moves: [],
+  history: new UndoHistory(),
 }
 
 /** Holds the open album's session, and passes on a new copy of it after every change. */
