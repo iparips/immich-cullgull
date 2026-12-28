@@ -88,7 +88,6 @@ PicksMarkdown.build (new) returns the picks, then the quotes, with a blank line 
 
 ```markdown
 Example Book - A. Writer
-- The Example Times
 - a novel about a lighthouse
 
 Example Workshop - B. Teacher
@@ -99,7 +98,7 @@ Example Workshop - B. Teacher
 "A made-up sentence worth keeping." - A. Speaker (The Example Times)
 ```
 
-- The first bullet of a pick, and the brackets of a quote, hold the address, or else the source, or are left out. So is the dash after a quote when the screenshot names no speaker.
+- The first bullet of a pick is its address, where there is one. The brackets of a quote hold the address, or else the source, or are left out. So is the dash after a quote when the screenshot names no speaker.
 - A backslash goes before each of these in every text but the address: \ ` * _ [ ] < # $ ~ and before a = or % that another one follows. Without it, a # in a title would become a tag in Obsidian.
 - The server has already made each text a single line.
 

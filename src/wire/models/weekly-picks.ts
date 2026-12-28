@@ -2,10 +2,8 @@ import type { Photo } from './photo'
 
 export interface WeeklyPick {
   name: string
-  /** What is worth remembering about it, a few words each. */
+  /** What it is, in a point or two. */
   points: string[]
-  /** The publication or site. */
-  source: string | null
   /** A full web address. */
   address: string | null
   /** Every screenshot of this thing. */
@@ -15,6 +13,7 @@ export interface WeeklyPick {
 export interface Quote {
   text: string
   author: string | null
+  /** The publication, book or site. */
   source: string | null
   address: string | null
   photoIds: string[]

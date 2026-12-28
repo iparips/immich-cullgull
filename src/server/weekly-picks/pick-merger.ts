@@ -40,7 +40,6 @@ export class PickMerger {
     return {
       name,
       points,
-      source: entries.find(({ source }) => source)?.source ?? null,
       address: entries.find(({ address }) => address)?.address ?? null,
       photoIds: entries.flatMap(({ photoIds }) => photoIds),
     }

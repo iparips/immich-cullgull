@@ -13,8 +13,7 @@ In build order, all in the first commit.
 // src/wire/models/weekly-picks.ts, new
 export interface WeeklyPick {
   name: string
-  points: string[] // a few words each
-  source: string | null // the publication or site
+  points: string[] // what it is, in a point or two
   address: string | null // a full web address
   photoIds: string[] // every screenshot of this thing
 }

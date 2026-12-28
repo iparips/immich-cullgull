@@ -51,7 +51,7 @@ one pick
 several picks
   asks with their numbers, names and summaries, and no photo ID or address
   puts a merged pick in the first one's place, with every screenshot
-  takes the first address and the first source found among the merged
+  takes the first address found among the merged
   keeps a pick that the answer leaves out
   returns them unchanged and unmerged when the answer breaks a rule
 ```

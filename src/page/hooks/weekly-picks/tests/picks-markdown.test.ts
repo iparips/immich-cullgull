@@ -33,35 +33,33 @@ describe('PicksMarkdown', () => {
       expect(build({ quotes })).toBe('"Made-up words."')
     })
 
+    it('puts the address of a pick above its points', () => {
+      const picks = [aPick({ name: 'Book', points: ['a novel'], address: 'https://example.org/a' })]
+
+      expect(build({ picks })).toBe('Book\n- https://example.org/a\n- a novel')
+    })
+
     it.each([
       [
         'the address, though there is a source',
         'https://example.org/a',
-        'The Times',
-        'https://example.org/a',
+        ' (https://example.org/a)',
       ],
-      ['the source when there is no address', null, 'The Times', 'The Times'],
-      ['nothing when there is neither', null, null, null],
-    ])(
-      'puts above the points, and in the brackets of a quote, %s',
-      (_, address, source, expected) => {
-        const picks = [aPick({ name: 'Book', points: ['a novel'], address, source })]
-        const quotes = [aQuote({ text: 'Words.', author: null, address, source })]
+      ['the source when there is no address', null, ' (The Times)'],
+    ])('puts in the brackets of a quote %s', (_, address, expected) => {
+      const quotes = [aQuote({ text: 'Words.', author: null, address, source: 'The Times' })]
 
-        const bullet = expected === null ? '' : `- ${expected}\n`
-        const brackets = expected === null ? '' : ` (${expected})`
-        expect(build({ picks, quotes })).toBe(`Book\n${bullet}- a novel\n\n"Words."${brackets}`)
-      },
-    )
+      expect(build({ quotes })).toBe(`"Words."${expected}`)
+    })
 
     it('escapes each markdown character in every text', () => {
-      const picks = [aPick({ name: 'C# \\ `a`', points: ['*b* _c_ [d]'], source: '<e> $f$ ~g~' })]
+      const picks = [aPick({ name: 'C# \\ `a`', points: ['*b* _c_ [d]', '<e> $f$ ~g~'] })]
       const quotes = [aQuote({ text: '#h', author: '_i_', source: '*j*' })]
 
       expect(build({ picks, quotes }).split('\n')).toEqual([
         'C\\# \\\\ \\`a\\`',
-        '- \\<e> \\$f\\$ \\~g\\~',
         '- \\*b\\* \\_c\\_ \\[d\\]',
+        '- \\<e> \\$f\\$ \\~g\\~',
         '',
         '"\\#h" - \\_i\\_ (\\*j\\*)',
       ])

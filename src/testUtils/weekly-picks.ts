@@ -4,7 +4,6 @@ export function aPick(fields: Partial<WeeklyPick> = {}): WeeklyPick {
   return {
     name: 'Example Book',
     points: ['a made-up novel'],
-    source: null,
     address: null,
     photoIds: ['a'],
     ...fields,

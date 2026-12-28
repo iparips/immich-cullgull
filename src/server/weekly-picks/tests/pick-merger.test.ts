@@ -9,7 +9,6 @@ import { PickMerger } from '../pick-merger'
 const aPick = (name: string, fields: Partial<WeeklyPick> = {}): WeeklyPick => ({
   name,
   points: [`About ${name}.`],
-  source: null,
   address: null,
   photoIds: [`photo-of-${name}`],
   ...fields,
@@ -40,8 +39,8 @@ describe('PickMerger', () => {
         aPick('Film'),
         aPick('Book'),
         aPick('Lamp'),
-        aPick('The Book', { source: 'The Example Times', address: 'https://example.org/1' }),
-        aPick('Book again', { source: 'Example Post', address: 'https://example.org/2' }),
+        aPick('The Book', { address: 'https://example.org/1' }),
+        aPick('Book again', { address: 'https://example.org/2' }),
       ]
 
       it('asks with their numbers, names and points alone', async () => {
@@ -65,7 +64,7 @@ describe('PickMerger', () => {
         )
       })
 
-      it("puts a merged pick in the first one's place, with every screenshot and the first source and address, and keeps the rest", async () => {
+      it("puts a merged pick in the first one's place, with every screenshot and the first address, and keeps the rest", async () => {
         mistral.askForJson.mockResolvedValue({
           repeats: [{ numbers: [5, 2, 4], name: 'Book', points: ['A made-up novel.'] }],
         })
@@ -76,7 +75,6 @@ describe('PickMerger', () => {
             {
               name: 'Book',
               points: ['A made-up novel.'],
-              source: 'The Example Times',
               address: 'https://example.org/1',
               photoIds: ['photo-of-Book', 'photo-of-The Book', 'photo-of-Book again'],
             },
@@ -86,7 +84,7 @@ describe('PickMerger', () => {
         })
       })
 
-      it('gives a merged pick no source or address when none of its entries has one', async () => {
+      it('gives a merged pick no address when none of its entries has one', async () => {
         const repeat = { numbers: [1, 2], name: 'Film', points: ['A made-up film.'] }
         mistral.askForJson.mockResolvedValue({ repeats: [repeat] })
 
@@ -96,7 +94,6 @@ describe('PickMerger', () => {
           {
             name: 'Film',
             points: ['A made-up film.'],
-            source: null,
             address: null,
             photoIds: ['photo-of-Film', 'photo-of-Book'],
           },

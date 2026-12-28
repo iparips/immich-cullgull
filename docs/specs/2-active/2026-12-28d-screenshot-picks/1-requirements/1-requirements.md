@@ -27,7 +27,7 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 - It finds the most important thing the screenshot refers to, such as a book, a film, an author, a product, or a workshop and its facilitator.
 - A photo of a product gives a pick. Its name is the brand and model where they can be read, or else a plain description. The model does not guess a brand from the look of the thing.
 - When the point of the screenshot is the words themselves, it is a quote. The model copies them word for word, with who said them and where when the screenshot shows it.
-- For anything else, it returns the name of that thing and one to five short points about it. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
+- For anything else, it returns the name of that thing and one or two short points: what it is, and what helps to look it up later. Prices, contact details, slogans and history are left out. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
 - The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1017, so the page uses it unless .env names another.
 - The page shows that it is working, and the user can cancel.
 - When Mistral refuses or cannot be reached, the page says why. The selection stays, so the user can try again.
@@ -35,7 +35,7 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 ### The Weekly Picks Screen
 
 - It shows the picks as a markdown list, ready to paste into the week's note in Obsidian.
-- A pick is a line with the name, and its author, maker or host after a hyphen. Under it come bullets: the publication or site where the screenshot shows one, then the points. A full web address takes the place of the publication where there is one. A blank line parts one pick from the next. Nothing is tagged, since the user adds tags in Obsidian.
+- A pick is a line with the name, and its author, maker or host after a hyphen. Under it come bullets: the full web address where there is one, then the points. A blank line parts one pick from the next. Nothing is tagged, since the user adds tags in Obsidian.
 - Quotes come after the picks, each on a line of its own. The line is the words in quotation marks, then a dash and who said them, then the source in brackets.
 - Several screenshots of one thing give one pick, so there can be fewer picks than screenshots to delete.
 - The list cannot be edited on the page, per D2. The user edits it in Obsidian.

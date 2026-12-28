@@ -26,10 +26,9 @@ export class PicksMarkdown {
     return blocks.flatMap((block, index) => (index > 0 ? [BLANK_LINE, ...block] : block))
   }
 
-  /** The name, then its address or else its source, then its points. */
-  private static buildPickLines({ name, points, address, source, photoIds }: WeeklyPick) {
-    const origin = address ?? (source === null ? null : PicksMarkdown.escape(source))
-    const bullets = [...(origin === null ? [] : [origin]), ...points.map(PicksMarkdown.escape)]
+  /** The name, then its address when there is one, then its points. */
+  private static buildPickLines({ name, points, address, photoIds }: WeeklyPick) {
+    const bullets = [...(address === null ? [] : [address]), ...points.map(PicksMarkdown.escape)]
     const texts = [PicksMarkdown.escape(name), ...bullets.map((bullet) => `- ${bullet}`)]
     return texts.map((text) => ({ text, photoIds }))
   }

@@ -43,7 +43,7 @@ else a pick or a quote, its address from WebAddress.findFull
 
 ```text
 gives a pick holding the screenshot's ID, with white space trimmed and joined
-gives null for an empty source, and for an address that is not whole
+leaves the source out of a pick, and gives null for an address that is not whole
 gives a quote holding its words, its author and the screenshot's ID
 gives a quote a null author when it has no name
 gives nothing-found when the kind is nothing, and for a pick with no name

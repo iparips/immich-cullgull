@@ -14,7 +14,7 @@ export class MergeAnswer {
 
 numbers: the numbers of its entries.
 name: its name, taken from those entries.
-points: one to five of their points, the most useful first, with no two that say the same. Use only what those entries say.
+points: one point saying what the thing is, joined from theirs, in at most 15 words. Add a second only when it helps to look the thing up, such as the town of a place or the date of an event. Never say the same thing in both. Use only what those entries say.
 
 Entries are the same thing only when they are about the same book, film, person, event or product. A book and its author are two things, and so are a book and its film. When unsure, leave them apart. Return an empty list when nothing repeats.
 

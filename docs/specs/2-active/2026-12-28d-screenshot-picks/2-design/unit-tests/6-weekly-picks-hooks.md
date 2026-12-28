@@ -47,7 +47,7 @@ closing aborts the request, and an answer after that changes nothing
 Test file: src/page/hooks/weekly-picks/tests/picks-markdown.test.ts, new
 
 ```text
-for each pick: "name", "- address or source", then "- point" for each point
+for each pick: "name", "- address", then "- point" for each point
 for each quote: ""text" - author" and "(address or source)"
 a blank line between any two of them
 ```
@@ -57,7 +57,8 @@ writes each name over its points, with a blank line between picks
 writes the quotes each on a line of its own, after a blank line
 leaves out the part that is empty, and gives no lines when both are
 leaves the dash out of a quote with no author
-puts the address above the points, and in the brackets of a quote, when there is one, though there is a source
+puts the address of a pick above its points
+puts the address in the brackets of a quote when there is one, though there is a source
 puts the source there when there is no address
 leaves both out when there is neither
 escapes each markdown character in every text but the address

@@ -21,21 +21,19 @@ describe('ScreenshotAnswer', () => {
         pick: {
           name: 'Example Book',
           points: ['a made-up novel'],
-          source: 'The Example Times',
           address: 'https://example.org/book',
           photoIds: ['photo-1'],
         },
       })
     })
 
-    it('gives null for an empty source, and for an address that is not whole', () => {
-      const answer = anAnswer({ source: ' ', address: 'example.org/bo...' })
+    it('leaves the source out of a pick, and gives null for an address that is not whole', () => {
+      const answer = anAnswer({ address: 'example.org/bo...' })
 
       expect(ScreenshotAnswer.check(answer, 'photo-1')).toEqual({
         pick: {
           name: 'Example Book',
           points: ['a made-up novel'],
-          source: null,
           address: null,
           photoIds: ['photo-1'],
         },
