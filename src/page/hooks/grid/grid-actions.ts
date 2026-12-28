@@ -87,7 +87,7 @@ export class GridActions {
     const photoIds = this.getSelectedOrFocused(focusedId)
     const labels = {
       cull: 'Cull the photo, or all when several are selected',
-      takeOff: 'Take the cull off, from one or all selected',
+      takeOff: 'Take the pick or cull off, from one or all selected',
     }
     return [
       new Shortcut('Pick or unpick', {

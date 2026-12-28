@@ -3,10 +3,10 @@ import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { CullShortcuts } from '../cull-shortcuts'
 import { Shortcut } from '../shortcut'
 
-describe('CullShortcuts, with the second of three photos culled', () => {
+describe('CullShortcuts, with a photo picked, one culled and one unmarked', () => {
   const press = (key: string) => {
-    const session = aCullSession({ state: aCullState({ culledIds: ['b'] }) })
-    const labels = { cull: 'Cull', takeOff: 'Take the cull off' }
+    const session = aCullSession({ state: aCullState({ pickedIds: ['a'], culledIds: ['b'] }) })
+    const labels = { cull: 'Cull', takeOff: 'Take the mark off' }
     Shortcut.findAction(CullShortcuts.build(session, ['a', 'b', 'c'], labels), key)?.()
     return session
   }
@@ -15,7 +15,10 @@ describe('CullShortcuts, with the second of three photos culled', () => {
     expect(vi.mocked(press('x').cull).mock.calls).toEqual([[['a', 'b', 'c']]])
   })
 
-  it('takes the cull off that one alone with U', () => {
-    expect(vi.mocked(press('u').toggleMark).mock.calls).toEqual([['b', 'culled']])
+  it('takes the pick off the first and the cull off the second with U', () => {
+    expect(vi.mocked(press('u').toggleMark).mock.calls).toEqual([
+      ['a', 'picked'],
+      ['b', 'culled'],
+    ])
   })
 })

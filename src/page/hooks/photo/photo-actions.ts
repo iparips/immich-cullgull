@@ -91,7 +91,7 @@ export class PhotoActions {
       new Shortcut('Pick or unpick', { p: () => this.toggleMark('picked') }),
       ...CullShortcuts.build(this.session, [this.photoId], {
         cull: 'Cull',
-        takeOff: 'Take the cull off',
+        takeOff: 'Take the pick or cull off',
       }),
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
       new Shortcut('Archive', { 'Shift+A': () => this.archive.run() }),

@@ -84,7 +84,7 @@ Press ? in any view of an album to list its shortcuts.
 | Arrows       | Move the focus                                                       | Previous or next photo                         | Move the focus                                 |
 | P            | Pick or unpick                                                       | Pick or unpick                                 | Pick or unpick                                 |
 | X            | Cull the photo, or all when several are selected                     | Cull                                           | Cull                                           |
-| U            | Take the cull off, from one or all selected                          | Take the cull off                              | Take out of the group or view                  |
+| U            | Take the pick or cull off, from one or all selected                  | Take the pick or cull off                      | Take out of the group or view                  |
 | F            | Make a favourite, or undo it, for one or all selected                | Make a favourite, or undo it                   | Make a favourite, or undo it                   |
 | Shift+A      | Archive the selected                                                 | Archive                                        | Archive                                        |
 | Shift+S      | Summarise the selected with Mistral                                  | -                                              | -                                              |
@@ -139,7 +139,7 @@ Cull marks a photo for deletion, as the tag "to-be-deleted" in Immich. Nothing i
 Earlier versions named this tag "cull". If you used one, rename the tag before you cull anything here: in Immich, open Tags, choose "cull", press "Edit tag" and name it "to-be-deleted". If the sidebar has no Tags, switch on Tags and its Sidebar option under Account Settings, Features. Until then, photos you culled earlier show no mark, and "Delete the culled" leaves them alone.
 
 - Culling a picked photo unpicks it, and picking a culled one takes the cull off.
-- In the grid, select several photos and press X to cull them all, or U to take their culls off. X never takes a cull off.
+- In the grid, select several photos and press X to cull them all, or U to take their picks and culls off. X never takes a cull off.
 - Side by side, a culled photo leaves the view. Undo brings it back, with the mark it had before. To take off a cull made before you opened the album, choose "Culled" in the grid, then press U.
 - Taking the cull off a favourite makes it picked again.
 - A photo culled in one album is culled in every album it is in.
