@@ -55,7 +55,7 @@ describe('AlbumView, archiving the open photo', () => {
 
     press('A')
 
-    expect(await screen.findByText('0 photos, 0 picked')).toBeTruthy()
+    expect(await screen.findByText('Total: 0')).toBeTruthy()
   })
 
   it('stays at a photo moved to before Immich answers', async () => {

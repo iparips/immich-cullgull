@@ -1,4 +1,4 @@
-import type { CullAlbum, CullState, PhotoFilter } from '../../../../culling'
+import type { CullState, PhotoFilter } from '../../../../culling'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { MoveAction } from '../../../hooks/move-actions/move-action'
@@ -23,11 +23,11 @@ interface GridConsoleProps {
 /** Every control of the album grid, beside the photos. */
 export function GridConsole(props: GridConsoleProps) {
   const { session, arrangement, onArrange, grid } = props
-  const shownCount = arrangement.filter.passesAll() ? null : grid.listing.photos.length
   return (
     <aside className="console">
       <ControlSection kind="Metadata">
-        <p>{describePhotos(session.state.album, shownCount)}</p>
+        <p>Total: {session.state.album.photos.length}</p>
+        <p>Showing: {grid.listing.photos.length}</p>
         <p className="count">{describeGroups(session.state)}</p>
         <button className="link" onClick={grid.pane.toggle}>
           Shortcuts (?)
@@ -44,12 +44,6 @@ export function GridConsole(props: GridConsoleProps) {
       </div>
     </aside>
   )
-}
-
-/** The picked are of the whole album, whatever shows. The count shown is null with no filter. */
-function describePhotos({ photos, pickedIds }: CullAlbum, shownCount: number | null): string {
-  if (shownCount === null) return `${photos.length} photos, ${pickedIds.size} picked`
-  return `Showing ${shownCount} of ${photos.length} photos, ${pickedIds.size} picked in all`
 }
 
 function describeGroups({ groups, currentIndex }: CullState): string {

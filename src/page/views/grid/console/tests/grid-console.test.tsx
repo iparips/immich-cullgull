@@ -34,18 +34,15 @@ describe('GridConsole', () => {
     expect(kinds).toEqual(['Metadata', 'View', 'Plan', 'Commit', 'Undo'])
   })
 
-  it.each([
-    ['every photo with no filter', new PhotoFilter(), '3 photos, 1 picked'],
-    [
-      'those shown and every photo with a filter',
-      new PhotoFilter('unpicked', 2020),
-      'Showing 1 of 3 photos, 1 picked in all',
-    ],
-  ])('counts %s', (_, filter, expected) => {
-    const session = aCullSession({ state: aCullState({ photos, pickedIds: ['2020'] }) })
-    renderGrid(session, null, { arrangement: new GridArrangement(filter) })
+  it('counts every photo, those the filter shows, and the groups', () => {
+    renderGrid(aCullSession({ state: aCullState({ photos }) }), 2020)
 
-    expect(screen.getByLabelText('Metadata').querySelector('p')?.textContent).toBe(expected)
+    const lines = [...screen.getByLabelText('Metadata').querySelectorAll('p')]
+    expect(lines.map(({ textContent }) => textContent)).toEqual([
+      'Total: 3',
+      'Showing: 2',
+      'No groups yet',
+    ])
   })
 
   it('has every Commit and Undo button, disabled, when nothing is marked, selected or moved', () => {
