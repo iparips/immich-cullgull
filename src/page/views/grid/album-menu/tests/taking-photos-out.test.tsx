@@ -1,9 +1,9 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { aPageApi } from '../../../testUtils/a-page-api'
-import { aPhoto } from '../../../testUtils/a-photo'
-import { anAddableAlbum } from '../../../testUtils/an-addable-album'
-import { AlbumView } from '../album-view'
+import { aPageApi } from '../../../../../testUtils/a-page-api'
+import { aPhoto } from '../../../../../testUtils/a-photo'
+import { anAddableAlbum } from '../../../../../testUtils/an-addable-album'
+import { AlbumView } from '../../../album-view'
 
 const HOLIDAY = { id: 'album-1', name: 'Holiday' }
 
