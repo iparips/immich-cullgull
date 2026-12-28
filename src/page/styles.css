@@ -404,18 +404,21 @@ button.link:not(:disabled):hover {
   color: var(--warning);
 }
 
-.album:has(.compare) {
+.album:has(.compare),
+.album:has(.weekly-picks) {
   display: flex;
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
 }
 
-.album:has(.compare) header {
+.album:has(.compare) header,
+.album:has(.weekly-picks) header {
   padding-bottom: 4px;
 }
 
-.compare {
+.compare,
+.weekly-picks {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -606,4 +609,113 @@ dialog::backdrop {
 .cell.culled img,
 .tile.culled .stage {
   opacity: 0.35;
+}
+
+.weekly-picks-columns {
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 0;
+  padding: 8px 16px 0;
+}
+
+.weekly-picks-columns > * {
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+
+.weekly-picks-columns p {
+  margin: 0 0 8px;
+}
+
+/* What shows is what is copied, so a long line wraps without a break of its own. */
+.weekly-picks pre {
+  margin: 0 0 16px;
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 12px;
+  background: var(--surface);
+  font:
+    13px / 1.6 ui-monospace,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.weekly-picks mark {
+  background: #2f4a6b;
+  color: inherit;
+}
+
+.sent-screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  align-content: start;
+  gap: 16px;
+}
+
+.screenshot {
+  display: block;
+  width: 100%;
+  padding: 2px;
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+}
+
+.screenshot-caption {
+  margin-top: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.weekly-picks .screenshot-caption p {
+  margin: 0;
+}
+
+.stays {
+  color: var(--warning);
+}
+
+.large-screenshot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.large-screenshot .screenshot {
+  flex: 1;
+  min-height: 0;
+}
+
+.large-screenshot .screenshot img {
+  height: 100%;
+}
+
+.large-screenshot .screenshot-caption {
+  align-self: center;
+  max-width: 100%;
+  margin-top: 0;
+}
+
+@media (width < 900px) {
+  .weekly-picks-columns {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .weekly-picks-columns > * {
+    overflow-y: visible;
+  }
+
+  .large-screenshot {
+    height: 80vh;
+  }
 }

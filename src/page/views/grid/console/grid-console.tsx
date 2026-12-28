@@ -8,6 +8,7 @@ import { CommitSection } from '../../sections/commit-section'
 import { ControlSection } from '../../sections/control-section'
 import { UndoSection } from '../../sections/undo-section'
 import { PlanSelectedSection } from './plan-selected-section'
+import { SummariseButton } from './summarise-button'
 import { ViewSection } from './view-section'
 
 interface GridConsoleProps {
@@ -36,7 +37,9 @@ export function GridConsole(props: GridConsoleProps) {
       </ControlSection>
       <ViewSection {...{ session, arrangement, onArrange, grid }} />
       <PlanSelectedSection grid={grid} selected={grid.actions.selected} />
-      <CommitSection actions={buildMoveActions(props)} />
+      <CommitSection actions={buildMoveActions(props)}>
+        <SummariseButton {...{ session, grid }} />
+      </CommitSection>
       <div className="console-foot">
         <UndoSection session={session} />
         {session.message && <p role="alert">{session.message}</p>}

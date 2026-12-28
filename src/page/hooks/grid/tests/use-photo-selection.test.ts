@@ -3,8 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { usePhotoSelection } from '../use-photo-selection'
 
 describe('usePhotoSelection', () => {
-  const renderSelection = () =>
-    renderHook(() => usePhotoSelection(['a', 'b', 'c', 'd', 'e'])).result
+  const renderSelection = (startIds: string[] = []) =>
+    renderHook(() => usePhotoSelection(['a', 'b', 'c', 'd', 'e'], startIds)).result
+
+  it('starts with the photos given, without those no longer listed', () => {
+    const selection = renderSelection(['b', 'gone', 'd'])
+
+    expect(selection.current.selectedIds).toEqual(new Set(['b', 'd']))
+  })
 
   it.each([
     ['forwards', 'b', 'd'],

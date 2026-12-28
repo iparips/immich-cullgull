@@ -21,6 +21,7 @@ const contents: AlbumContents = {
   toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
+  hasMistralKey: true,
   fullSizePixelBudget: 9,
 }
 
@@ -64,6 +65,12 @@ describe('useCullSession', () => {
 
       await settle(() => names.resolve({ a: ['Photo Frame'] }))
       expect(getSession().otherAlbumNames).toEqual({ a: ['Photo Frame'] })
+    })
+
+    it.each([true, false])('says whether there is a Mistral key: %s', async (hasMistralKey) => {
+      await openAlbum({ hasMistralKey })
+
+      expect(getSession().hasMistralKey).toBe(hasMistralKey)
     })
 
     it('keeps the names null and says so when they cannot be read', async () => {

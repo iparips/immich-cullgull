@@ -60,6 +60,8 @@ Only archiving and changing favourites use asset.update. Without it, everything 
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
+To summarise screenshots, also make an API key in [Mistral's console](https://console.mistral.ai/api-keys) and set MISTRAL_API_KEY in .env. Then start the page again. Without it, everything else still works. Mistral charges for each screenshot read. This key too is read only by the page's own server.
+
 ## Starting And Stopping
 
 Run `bun start`, then open http://localhost:2285. Press Ctrl-C in the terminal to stop it.

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react'
+import type { Photo } from '../../wire/models/photo'
 import type { CullSession } from '../session/cull-session'
 import type { GridPlace } from './grid/drawing/grid-place'
 import type { Comparison } from './side-by-side/comparison'
@@ -8,12 +9,14 @@ import { SelectionComparison } from './side-by-side/selection-comparison'
 type PhotoIds = readonly string[]
 
 interface Place {
-  screen: 'grid' | 'compare' | 'photo'
+  screen: 'grid' | 'compare' | 'photo' | 'weekly-picks'
   /** Kept on going back, so that the grid starts at the photo last viewed. */
   viewedId: string | null
   /** Of a group, those it had when opened. */
   comparedIds: PhotoIds
   isGroup: boolean
+  /** Sent to be read, and selected again on going back. Empty after any other view. */
+  screenshots: readonly Photo[]
 }
 
 interface ComparisonPorts {
@@ -22,10 +25,19 @@ interface ComparisonPorts {
   onClose: () => void
 }
 
-const START: Place = { screen: 'grid', viewedId: null, comparedIds: [], isGroup: false }
+const START: Place = {
+  screen: 'grid',
+  viewedId: null,
+  comparedIds: [],
+  isGroup: false,
+  screenshots: [],
+}
 
 const leaveCompare = (place: Place): Place =>
   place.screen === 'compare' ? { ...place, screen: 'grid' } : place
+
+const leaveWeeklyPicks = (now: Place): Place =>
+  now.screen === 'weekly-picks' ? { ...now, screen: 'grid' } : now
 
 const leaveComparing =
   (comparedIds: PhotoIds) =>
@@ -51,10 +63,24 @@ export function useScreen(session: CullSession) {
   return {
     ...{ screen: place.screen, viewedId: place.viewedId, comparison, showGroup },
     ...useGridPlace(place),
-    showGrid: () => setPlace({ ...place, screen: 'grid' }),
-    showPhotos: (photoIds: PhotoIds) => setPlace(buildPlace(photoIds)),
+    ...buildPlaceChanges(session, place, setPlace),
+  }
+}
+
+function buildPlaceChanges(
+  session: CullSession,
+  place: Place,
+  setPlaceFn: Dispatch<SetStateAction<Place>>,
+) {
+  return {
+    showGrid: () => setPlaceFn({ ...place, screen: 'grid' }),
+    showPhotos: (photoIds: PhotoIds) => setPlaceFn(buildPlace(photoIds)),
     /** Does nothing once another photo or view shows. With no next photo, the grid shows. */
-    replaceViewed: (from: string, to: string | null) => setPlace(replaceViewed(from, to)),
+    replaceViewed: (from: string, to: string | null) => setPlaceFn(replaceViewed(from, to)),
+    screenshots: place.screenshots,
+    showWeeklyPicks: (photoIds: PhotoIds) => setPlaceFn(buildWeeklyPicksPlace(session, photoIds)),
+    /** Does nothing once another view shows, such as when a delete ends late. */
+    closeWeeklyPicks: () => setPlaceFn(leaveWeeklyPicks),
   }
 }
 
@@ -72,7 +98,7 @@ function useGridPlace({ viewedId, comparedIds }: Place) {
 /** One photo fills the window, and more show side by side. */
 function buildPlace(photoIds: PhotoIds): Place {
   if (photoIds.length > 1) return buildComparePlace(photoIds, false)
-  return { screen: 'photo', viewedId: photoIds[0], comparedIds: [], isGroup: false }
+  return { ...START, screen: 'photo', viewedId: photoIds[0] }
 }
 
 const replaceViewed =
@@ -83,7 +109,14 @@ const replaceViewed =
   }
 
 function buildComparePlace(comparedIds: PhotoIds, isGroup: boolean): Place {
-  return { screen: 'compare', viewedId: null, comparedIds, isGroup }
+  return { ...START, screen: 'compare', comparedIds, isGroup }
+}
+
+/** Holds the photos themselves, since one deleted leaves the album while its picture still shows. */
+function buildWeeklyPicksPlace({ state }: CullSession, photoIds: PhotoIds): Place {
+  const sentIds = new Set(photoIds)
+  const screenshots = state.album.photos.filter(({ id }) => sentIds.has(id))
+  return { ...START, screen: 'weekly-picks', comparedIds: photoIds, screenshots }
 }
 
 function buildComparison(

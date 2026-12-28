@@ -41,8 +41,9 @@ export class AlbumRoutes {
     ])
     const photoIds = photos.map((photo) => photo.id)
     const lookedAtIds = photoIds.filter((id) => allLookedAtIds.has(id))
-    const { fullSizePixelBudget } = this.services
-    const contents = { photos, ...marks, lookedAtIds, isTrashOn, fullSizePixelBudget }
+    const { fullSizePixelBudget, weeklyPicksReader } = this.services
+    const settings = { isTrashOn, hasMistralKey: weeklyPicksReader !== null, fullSizePixelBudget }
+    const contents = { photos, ...marks, lookedAtIds, ...settings }
     return Response.json(contents satisfies AlbumContents)
   }
 

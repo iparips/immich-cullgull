@@ -57,6 +57,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     otherAlbumNames: {},
     hasUnsavedMarks: false,
     isTrashOn: true,
+    hasMistralKey: true,
     isMoving: false,
     fullSizePixelBudget: 400_000_000,
     message: null,

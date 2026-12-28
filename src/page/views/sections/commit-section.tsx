@@ -1,8 +1,15 @@
+import type { ReactNode } from 'react'
 import { MoveAction } from '../../hooks/move-actions/move-action'
 import { ControlSection } from './control-section'
 
+interface CommitSectionProps {
+  actions: readonly MoveAction[]
+  /** What comes after the buttons that move photos. */
+  children?: ReactNode
+}
+
 /** The buttons that take photos out of the album, and why those with photos to move may not. */
-export function CommitSection({ actions }: { actions: readonly MoveAction[] }) {
+export function CommitSection({ actions, children }: CommitSectionProps) {
   const blocker = MoveAction.findBlockerToShow(actions)
   return (
     <ControlSection kind="Commit">
@@ -19,6 +26,7 @@ export function CommitSection({ actions }: { actions: readonly MoveAction[] }) {
         </button>
       ))}
       {blocker && <span className="blocker">{blocker}</span>}
+      {children}
     </ControlSection>
   )
 }

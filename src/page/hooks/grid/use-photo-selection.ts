@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+type PhotoIds = readonly string[]
+
 export interface PhotoSelection {
   selectedIds: ReadonlySet<string>
   toggle(photoId: string): void
@@ -9,8 +11,8 @@ export interface PhotoSelection {
 }
 
 /** The photos selected in the grid. One that leaves the grid is no longer selected. */
-export function usePhotoSelection(photoIds: readonly string[]): PhotoSelection {
-  const [chosenIds, setChosenIds] = useState<ReadonlySet<string>>(new Set())
+export function usePhotoSelection(photoIds: PhotoIds, startSelectedIds: PhotoIds): PhotoSelection {
+  const [chosenIds, setChosenIds] = useState<ReadonlySet<string>>(() => new Set(startSelectedIds))
   const [lastId, setLastId] = useState<string | null>(null)
   const selectedIds = useMemo(() => keepListed(chosenIds, photoIds), [chosenIds, photoIds])
   const toggle = (photoId: string) => {

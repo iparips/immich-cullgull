@@ -12,5 +12,7 @@ export function albumGridProps() {
     onLeave: vi.fn(),
     onCompare: vi.fn(),
     onView: vi.fn(),
+    startSelectedIds: [],
+    onSummarise: vi.fn(),
   }
 }

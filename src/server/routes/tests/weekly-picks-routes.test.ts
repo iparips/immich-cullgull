@@ -5,10 +5,7 @@ import { MoveUndoer } from '../../moves/move-undoer'
 import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoMover } from '../../moves/photo-mover'
 import { PhotoTrasher } from '../../moves/photo-trasher'
-import { aFakeImmich, aFakeMistral } from '../../tests/fakes'
-import { PickMerger } from '../../weekly-picks/pick-merger'
-import { ScreenshotReader } from '../../weekly-picks/screenshot-reader'
-import { WeeklyPicksReader } from '../../weekly-picks/weekly-picks-reader'
+import { aFakeImmich, aFakeWeeklyPicksReader } from '../../tests/fakes'
 import { ApiRoutes } from '../api-routes'
 
 const PHOTO = '22222222-2222-4222-8222-222222222222'
@@ -16,18 +13,16 @@ const OTHER = '33333333-3333-4333-8333-333333333333'
 
 function buildServices() {
   const immich = aFakeImmich()
-  const { sender } = aFakeMistral()
   const { markRepository, archiveRepository } = immich
   const trasher = new PhotoTrasher(immich.assetTrasher, immich.albumReader)
   const archiver = new PhotoArchiver(archiveRepository, markRepository)
-  const screenshotReader = new ScreenshotReader(immich.imageReader, sender)
   return {
     ...immich,
     lookedAtRepository: new PhotoIdRepository('/nowhere'),
     photoMover: new PhotoMover(trasher, markRepository, archiveRepository, archiver),
     moveUndoer: new MoveUndoer(trasher, markRepository, archiver),
     fullSizePixelBudget: 9,
-    weeklyPicksReader: new WeeklyPicksReader(screenshotReader, new PickMerger(sender)),
+    weeklyPicksReader: aFakeWeeklyPicksReader(immich.imageReader),
   }
 }
 
@@ -50,7 +45,7 @@ describe('WeeklyPicksRoutes', () => {
 
     beforeEach(() => {
       services = buildServices()
-      vi.spyOn(services.weeklyPicksReader, 'read').mockResolvedValue(weeklyPicks)
+      vi.mocked(services.weeklyPicksReader.read).mockResolvedValue(weeklyPicks)
     })
 
     it("returns what the reader read, given each ID, whether it is edited, and the request's signal", async () => {

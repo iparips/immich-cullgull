@@ -46,7 +46,13 @@ describe('closing a group', () => {
   const openAlbum = async (closeIds: string[], fields: Partial<AlbumContents> = {}, count = 8) => {
     fake.readAlbum.mockResolvedValue({
       ...{ photos: buildPhotos(count, closeIds), pickedIds: [], culledIds: [], toArchiveIds: [] },
-      ...{ lookedAtIds: [], isTrashOn: true, fullSizePixelBudget: 9, ...fields },
+      ...{
+        lookedAtIds: [],
+        isTrashOn: true,
+        hasMistralKey: true,
+        fullSizePixelBudget: 9,
+        ...fields,
+      },
     })
     render(<AlbumView api={fake.api} album={{ id: 'album-1', name: 'Any' }} />)
     await screen.findByAltText('0.jpg')

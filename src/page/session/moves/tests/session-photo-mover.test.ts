@@ -16,6 +16,7 @@ const contents: AlbumContents = {
   toArchiveIds: [],
   lookedAtIds: [],
   isTrashOn: true,
+  hasMistralKey: true,
   fullSizePixelBudget: 9,
 }
 const nothingMoved: MoveOutcome = { trashedIds: [], archivedIds: [], keptIds: [], failure: null }
