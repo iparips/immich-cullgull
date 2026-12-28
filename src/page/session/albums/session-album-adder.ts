@@ -37,6 +37,9 @@ export class SessionAlbumAdder {
       const outcome = await sendFn()
       const album = { id: outcome.albumId, name: albumName }
       this.sessionRepository.applyAlbumChange(new AlbumChange(album, outcome.inAlbumIds, true))
+      // A removal from it that they were in has nothing left to put back.
+      const { history } = this.sessionRepository.get()
+      this.sessionRepository.change({ history: history.dropRemoved(album.id, outcome.inAlbumIds) })
       this.sessionRepository.addToMessage(AlbumAddReport.describe(albumName, outcome))
     } catch (error) {
       this.sessionRepository.addToMessage(`${failureText} ${(error as Error).message}`)

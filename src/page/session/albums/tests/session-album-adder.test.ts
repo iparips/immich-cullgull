@@ -6,6 +6,8 @@ import type { MoveOutcome } from '../../../../wire/models/move-outcome'
 import type { OtherAlbumsByPhoto } from '../../../../wire/models/other-albums'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
+import { UndoHistory } from '../../undo/undo-history'
+import { AlbumRemoval } from '../album-removal'
 
 const BEACH = { id: 'album-2', name: 'Beach' }
 const PRINTS = { id: 'album-3', name: 'Prints' }
@@ -131,6 +133,18 @@ describe('SessionAlbumAdder', () => {
 
       expect(session.message).toBe(`1 photo moved to Immich's trash. 1 photo added to "Beach".`)
     })
+  })
+
+  it('takes the photos now in the album off an earlier removal, with addToAlbum', async () => {
+    await openAlbum()
+    const removed = { albumId: BEACH.id, unchangedIds: [], refusals: [], failure: null }
+    fake.removeFromAlbum.mockResolvedValue({ ...removed, changedIds: ['a', 'b'] })
+    await session.removeFromAlbum(['a', 'b'], BEACH)
+    fake.addToAlbum.mockResolvedValue(anOutcome(['a']))
+
+    await session.addToAlbum(['a'], BEACH)
+
+    expect(session.history).toEqual(new UndoHistory([new AlbumRemoval(BEACH, ['b'], false)]))
   })
 
   describe('addToAlbum, while an add to the same album is under way', () => {

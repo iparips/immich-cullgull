@@ -14,11 +14,12 @@ const addable = [HOLIDAY, BEACH, { id: 'prints', name: 'Prints' }].map(anAddable
 describe('TickedAlbums', () => {
   const onClose = vi.fn()
   const removeFromAlbum = vi.fn<CullSession['removeFromAlbum']>()
+  const putBackInAlbum = vi.fn<CullSession['putBackInAlbum']>()
   let fake: ReturnType<typeof aPageApi>
   let rerender: (ui: React.ReactNode) => void
 
   const buildMenu = (fields: Partial<CullSession>, photoIds: string[]) => {
-    const session = aCullSession({ removeFromAlbum, ...fields })
+    const session = aCullSession({ removeFromAlbum, putBackInAlbum, ...fields })
     const target = new AlbumMenuTarget(photoIds, 10, 20)
     return <AlbumMenu {...{ api: fake.api, session, onClose, target }} openAlbum={HOLIDAY} />
   }
@@ -92,6 +93,19 @@ describe('TickedAlbums', () => {
       expect(document.activeElement).toBe(box)
       expect(getOffered()).toEqual(['Prints'])
     })
+  })
+
+  it('puts back what both removals took out when Immich refused some of the first', async () => {
+    await show({ otherAlbums: { a: [BEACH], b: [BEACH] } })
+    removeFromAlbum.mockResolvedValueOnce(['a']).mockResolvedValueOnce(['b'])
+
+    await press('Beach')
+    await showAgain({ otherAlbums: { b: [BEACH] } })
+    await press('Beach, 1 of 2')
+    await showAgain({ otherAlbums: {} })
+    await press('Beach')
+
+    expect(putBackInAlbum.mock.calls).toEqual([[['a', 'b'], BEACH]])
   })
 
   it('stays open, with the open album unticked, once its photos have left the grid', async () => {

@@ -53,7 +53,11 @@ describe('AlbumTicks', () => {
       const ticks = build({ otherAlbums: { a: [BEACH] } }, takenOut)
 
       expect(getLabels(ticks)).toEqual(['Holiday', 'Prints', 'Beach, 1 of 2'])
-      expect(ticks.rows[1]).toMatchObject({ isTicked: false, takenOutIds: ['a', 'b'] })
+      expect(ticks.rows[1]).toMatchObject({
+        isTicked: false,
+        isWaiting: false,
+        takenOutIds: ['a', 'b'],
+      })
       expect(ticks.fullIds.has(PRINTS.id)).toBe(true)
     })
 

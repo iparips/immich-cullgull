@@ -50,6 +50,7 @@ function buildMockChanges() {
     addToAlbum: aMockChange(),
     addToNewAlbum: aMockChange(),
     removeFromAlbum: vi.fn(() => Promise.resolve<readonly string[]>([])),
+    putBackInAlbum: aMockChange(),
   }
 }
 

@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest'
+import { AlbumRemoval } from '../../albums/album-removal'
+import { CullStep } from '../../moves/cull-step'
+import { PhotoMove } from '../../moves/photo-move'
+import { UndoHistory } from '../undo-history'
+
+const BEACH = { id: 'album-2', name: 'Beach' }
+const PRINTS = { id: 'album-3', name: 'Prints' }
+
+const aCull = (photoId: string) => new CullStep([{ photoId, markBefore: 'none' }])
+const aDelete = (photoId: string) => new PhotoMove([photoId], [], [], [])
+
+describe('UndoHistory', () => {
+  describe('dropFrom', () => {
+    it('leaves out the move and the cull after it, and keeps a removal made since', () => {
+      const move = aDelete('b')
+      const before = [aDelete('a'), aCull('b')]
+      const removal = new AlbumRemoval(BEACH, ['c'], false)
+
+      const history = new UndoHistory([...before, move, aCull('c'), removal]).dropFrom(move)
+
+      expect(history).toEqual(new UndoHistory([...before, removal]))
+    })
+  })
+
+  describe('dropRemoved', () => {
+    const first = new AlbumRemoval(BEACH, ['a', 'b'], false)
+    const prints = new AlbumRemoval(PRINTS, ['a'], false)
+    const move = aDelete('x')
+    const second = new AlbumRemoval(BEACH, ['c', 'd'], false)
+    const history = new UndoHistory([first, prints, move, second])
+
+    it('drops a removal left with no photo, and keeps the other steps in order', () => {
+      expect(history.dropRemoved(BEACH.id, ['a', 'b'])).toEqual(
+        new UndoHistory([prints, move, second]),
+      )
+    })
+
+    it('takes the photos out of every removal from the album, and from no other', () => {
+      expect(history.dropRemoved(BEACH.id, ['a', 'c'])).toEqual(
+        new UndoHistory([
+          new AlbumRemoval(BEACH, ['b'], false),
+          prints,
+          move,
+          new AlbumRemoval(BEACH, ['d'], false),
+        ]),
+      )
+    })
+  })
+})

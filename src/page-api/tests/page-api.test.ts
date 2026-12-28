@@ -84,12 +84,15 @@ describe('PageApi', () => {
       expect(answer).toEqual(outcome)
     })
 
-    it('sends the photos and returns the outcome from removeFromAlbum', async () => {
+    it.each([
+      ['removeFromAlbum', 'remove-photos'],
+      ['putBackInAlbum', 'put-back-photos'],
+    ] as const)('sends the photos and returns the outcome from %s', async (method, path) => {
       fetchFn.mockResolvedValue(Response.json(outcome))
 
-      const answer = await api.removeFromAlbum('album-2', ['a', 'b'])
+      const answer = await api[method]('album-2', ['a', 'b'])
 
-      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-2/remove-photos', {
+      expect(fetchFn).toHaveBeenCalledWith(`/api/albums/album-2/${path}`, {
         method: 'POST',
         body: '{"photoIds":["a","b"]}',
       })

@@ -52,4 +52,20 @@ describe('AlbumView, taking its only photo out of the open album', () => {
   it('keeps the menu open, with the album unticked', () => {
     expect(getBox().checked).toBe(false)
   })
+
+  it('puts it back in the grid with Z, once the menu is closed', async () => {
+    fake.putBackInAlbum.mockResolvedValue({
+      albumId: HOLIDAY.id,
+      changedIds: ['a'],
+      unchangedIds: [],
+      refusals: [],
+      failure: null,
+    })
+    fireEvent.mouseDown(screen.getByRole('dialog'))
+
+    fireEvent.keyDown(document.body, { key: 'z' })
+
+    expect(await screen.findByAltText('a.jpg')).toBeTruthy()
+    expect(fake.putBackInAlbum.mock.calls).toEqual([[HOLIDAY.id, ['a']]])
+  })
 })

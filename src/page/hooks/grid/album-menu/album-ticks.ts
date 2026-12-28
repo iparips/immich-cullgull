@@ -70,8 +70,9 @@ export class AlbumTicks {
     const isTicked = change ? change === 'adding' : heldIds.length > 0
     const isOpen = album.id === this.openAlbum.id
     const isBlocked = AlbumChangeBlocker.isBlocked(this.session, album.id, isOpen)
+    const isWaiting = isBlocked || (!isTicked && takenOutIds.length === 0)
     const label = this.buildLabel(album.name, heldIds.length)
-    return { album, label, isTicked, isWaiting: isBlocked || !isTicked, heldIds, takenOutIds }
+    return { album, label, isTicked, isWaiting, heldIds, takenOutIds }
   }
 
   private findHeldIds(albumId: string): readonly string[] {

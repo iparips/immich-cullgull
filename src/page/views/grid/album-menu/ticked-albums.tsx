@@ -16,7 +16,7 @@ function describeRest(session: CullSession, { rows }: AlbumTicks): string | null
   return rows.length === 0 ? 'In no album' : null
 }
 
-/** The albums the photos are in. Unticking one takes them out. */
+/** The albums the photos are in. Unticking one takes them out, and ticking it again puts them back. */
 export function TickedAlbums({ session, ticks, getAccessFn, onToggle }: TickedAlbumsProps) {
   const rest = describeRest(session, ticks)
   return (

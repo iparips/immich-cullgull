@@ -39,4 +39,27 @@ describe('AlbumRemovalReport', () => {
       expect(AlbumRemovalReport.describeRemoval('Beach', anOutcome(fields), 3)).toBe(expected)
     })
   })
+
+  describe('describePutBack', () => {
+    it.each<[string, Partial<AlbumChangeOutcome>, string]>([
+      ['every photo went back', { changedIds: ['a', 'b', 'c'] }, '3 photos put back in "Beach".'],
+      [
+        'some were in it already',
+        { changedIds: ['a', 'b'], unchangedIds: ['c'] },
+        '2 photos put back in "Beach". 1 photo already in it.',
+      ],
+      [
+        'Immich refused one',
+        { refusals: [{ reason: 'no_permission', count: 1 }] },
+        'Nothing was put back in "Beach". Immich refused 1 photo, which is gone or not yours to share.',
+      ],
+      [
+        'Immich refused them all at once',
+        { failure: 'The API key lacks albumAsset.create.' },
+        'Immich refused to put 3 photos back in "Beach". The API key lacks albumAsset.create.',
+      ],
+    ])('says so when %s', (_, fields, expected) => {
+      expect(AlbumRemovalReport.describePutBack('Beach', anOutcome(fields), 3)).toBe(expected)
+    })
+  })
 })
