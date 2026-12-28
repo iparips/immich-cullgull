@@ -12,11 +12,11 @@ describe('MoveActionFactory', () => {
 
   it.each([
     [factory.buildTrashUnpicked(ids, vi.fn()), 'Delete the 1 unpicked', 1, true],
-    [factory.buildTrashCulled(ids), 'Delete the 1 culled', 1, true],
+    [factory.buildTrashCulled(ids), 'Delete the 1 culled (Shift+X)', 1, true],
     [factory.buildArchivePhoto('a', vi.fn()), 'Archive (Shift+A)', 1, false],
     [factory.buildArchivePhoto(null, vi.fn()), 'Archive (Shift+A)', 0, false],
     [factory.buildArchiveSelected(['a', 'b']), 'Archive the 2 selected (Shift+A)', 2, false],
-    [unmarked.buildTrashCulled(ids), 'Delete the culled', 0, true],
+    [unmarked.buildTrashCulled(ids), 'Delete the culled (Shift+X)', 0, true],
   ])('counts and labels %j as "%s"', ({ button }, label, count, isDelete) => {
     expect(button).toEqual({ label, count, isDelete })
   })

@@ -7,7 +7,8 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { stubResizeObserver } from '../../../../testUtils/fake-layout'
 import type { CullSession } from '../../../session/cull-session'
-import { PhotoMove } from '../../../session/moves/photo-move'
+import { CullStep } from '../../../session/moves/cull-step'
+import { UndoHistory } from '../../../session/moves/undo-history'
 import { GroupComparison } from '../../../hooks/side-by-side/group-comparison'
 import { CompareView } from '../compare-view'
 
@@ -90,20 +91,6 @@ describe('CompareView', () => {
       renderGroup(group, [], culledState(['b']))
 
       expect(getShownNames()).toEqual(['a.jpg', 'c.jpg'])
-    })
-
-    it.each([
-      ['Shift+X', () => press('X', true)],
-      ['its button', () => fireEvent.click(screen.getByText('Bring back the culled (Shift+X)'))],
-    ])("takes the cull off the group's photos alone with %s", (_, actFn) => {
-      const session = renderGroup(group, [], culledState(['a', 'c', 'i']))
-
-      actFn()
-
-      expect(vi.mocked(session.toggleMark).mock.calls).toEqual([
-        ['a', 'culled'],
-        ['c', 'culled'],
-      ])
     })
 
     it('has no photo to cull once all of them are', () => {
@@ -213,11 +200,14 @@ describe('CompareView', () => {
     expect(vi.mocked(session.toggleFavourite).mock.calls).toEqual([['a'], ['a'], ['b']])
   })
 
-  it('undoes the last delete from the Undo section', () => {
-    const moves = [new PhotoMove(['x'], [], [], [])]
-    const session = renderGroup(aGroup(), [], { moves })
+  it.each([
+    ['its button', () => fireEvent.click(screen.getByText('Undo cull of 1 (Z)'))],
+    ['Z', () => press('z')],
+  ])('undoes a cull with %s', (_, actFn) => {
+    const history = new UndoHistory([new CullStep([{ photoId: 'b', markBefore: 'none' }])])
+    const session = renderGroup(aGroup(), [], { history, state: aCullState({ culledIds: ['b'] }) })
 
-    fireEvent.click(screen.getByText('Undo delete (1)'))
+    actFn()
 
     expect(session.undo).toHaveBeenCalledOnce()
   })
@@ -241,10 +231,13 @@ describe('CompareView', () => {
       expect(session.trashGroupUnpicked).toHaveBeenCalledOnce()
     })
 
-    it('deletes the culled among its own photos', () => {
+    it.each([
+      ['its button', () => fireEvent.click(screen.getByText('Delete the 2 culled (Shift+X)'))],
+      ['Shift+X', () => press('X', true)],
+    ])('deletes the culled among its own photos with %s', (_, actFn) => {
       const session = renderMarked()
 
-      fireEvent.click(screen.getByText('Delete the 2 culled'))
+      actFn()
 
       expect(session.trashCulled).toHaveBeenCalledWith(['a', 'b', 'c', 'd'])
     })

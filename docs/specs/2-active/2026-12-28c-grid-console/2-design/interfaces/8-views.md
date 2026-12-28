@@ -13,7 +13,7 @@ A new folder, sections.
 
 ```typescript
 // sections/control-section.tsx
-type ControlKind = 'View' | 'Plan' | 'Act' | 'Undo'
+type ControlKind = 'Metadata' | 'Actions' | 'View' | 'Plan' | 'Commit' | 'Undo'
 export function ControlSection(props: { kind: ControlKind; children: ReactNode }): JSX.Element {} // new
 
 // sections/photo-plan-section.tsx
@@ -25,15 +25,14 @@ interface PhotoPlanSectionProps { // new
   children?: ReactNode
 }
 
-// sections/act-section.tsx
-export function ActSection(props: { actions: readonly MoveAction[] }): JSX.Element {} // new
+// sections/commit-section.tsx
+export function CommitSection(props: { actions: readonly MoveAction[] }): JSX.Element {} // new
 
 // sections/undo-section.tsx
-/** children come before the undo button. */
-export function UndoSection(props: { session: CullSession; children?: ReactNode }): JSX.Element {} // new
+export function UndoSection(props: { session: CullSession }): JSX.Element {} // new
 
 // sections/undo-button.tsx, moved from the folder above
-export function UndoButton(props: { session: CullSession }): JSX.Element {} // disabled as "Undo delete or archive" with nothing to undo, where it was missing
+export function UndoButton(props: { session: CullSession }): JSX.Element {} // disabled as "Undo (Z)" with nothing to undo, where it was missing
 ```
 
 ControlSection is a section element with an h2 and a data-kind, which styles.css reads.
@@ -90,7 +89,7 @@ interface GridConsoleProps { // new
 
 - AlbumGridState (new) is ReturnType of useAlbumGrid, exported from grid/use-album-grid.ts.
 - PhotoCells keeps its key of order and year.
-- These go: grid-toolbar.tsx, move-button.tsx, and the four files archive-marked-button.tsx, archive-selected-button.tsx, trash-culled-button.tsx and trash-unpicked-button.tsx. ActSection does their work.
+- These go: grid-toolbar.tsx, move-button.tsx, and the four files archive-marked-button.tsx, archive-selected-button.tsx, trash-culled-button.tsx and trash-unpicked-button.tsx. CommitSection does their work.
 
 ## The Other Two Views
 

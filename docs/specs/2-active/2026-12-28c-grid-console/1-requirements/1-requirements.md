@@ -16,7 +16,7 @@ Some controls are also hard to understand or find. The user could not tell what 
 The user asked for:
 
 - A console at the top right to filter by year and by picked, unpicked, culled or all, to sort, and to group by month under year and month headings.
-- Actions there to auto group by time, group the selected, delete the culled, unpick the selected and archive the selected.
+- Actions there to auto group by time, delete the culled, unpick the selected and archive the selected.
 - Top menus when viewing photos that keep planning, carrying out and undoing apart.
 - A way to make a photo a favourite, or no longer one, when viewing one photo or comparing several. While comparing, the user sometimes likes a photo better than the present favourite.
 - Shift and ? to show the shortcuts, and Enter rather than F to view or compare.
@@ -35,17 +35,17 @@ Every control that acts on photos belongs to one of four kinds, and each view ke
 
 - View: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
 - Plan: mark photos as picked or culled. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
-- Act: delete the culled or the unpicked, and archive the open or selected photos at once, per D9. Only these take photos out of the album view.
-- Undo: take back the deletes and archives one at a time, the latest first, per D10, or bring back the culled side by side.
+- Commit: delete the culled or the unpicked, and archive the open or selected photos at once, per D9. Only these take photos out of the album view.
+- Undo: take back the culls, deletes and archives one at a time, the latest first, per D10 and D11.
 
 The page itself makes the kinds clear, so that a user can tell what a button will do before pressing it:
 
-- Each kind is a section with its name showing: "View", "Plan", "Act" and "Undo". The user chose these names. In the grid, a section named "Album" comes before them, with the counts and the buttons that open photos.
+- Each kind is a section with its name showing: "View", "Plan", "Commit" and "Undo". The user chose these names. In the grid, two more come before them: "Metadata", with the counts and the shortcuts, and "Actions", with the buttons that open or compare photos.
 - The sections come in that order and look the same wherever they show.
-- Act buttons look different from Plan buttons, and the ones that delete stand out most.
-- Plan and Act read as two steps.
+- Commit buttons look different from Plan buttons, and the ones that delete stand out most.
+- Plan and Commit read as two steps.
 - There are two ways to plan, and both show: pick the keepers and delete the unpicked, or cull the rejects and delete the culled.
-- Act shows how many photos are marked and waiting, such as "Delete the 7 culled".
+- Commit shows how many photos are marked and waiting, such as "Delete the 7 culled".
 - A section that a view has stays in place when there is nothing to act on, with its buttons disabled. With one photo open, only Plan is there.
 
 ### Shortcuts And README

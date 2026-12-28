@@ -142,8 +142,8 @@ describe('AlbumView', () => {
   })
 
   it.each([
-    ['album-1', ['Delete the 1 culled', 'Delete the 1 unpicked']],
-    ['timeline', ['Delete the 1 culled']],
+    ['album-1', ['Delete the 1 culled (Shift+X)', 'Delete the 1 unpicked']],
+    ['timeline', ['Delete the 1 culled (Shift+X)']],
   ])('offers in the grid of %s to delete %j', async (id, expected) => {
     fake.readAlbum.mockResolvedValue({ ...contents, pickedIds: ['a'], culledIds: ['b'] })
     render(<AlbumView api={fake.api} album={{ id, name: 'Any' }} />)
@@ -152,6 +152,16 @@ describe('AlbumView', () => {
     const buttons = screen.queryAllByText(/^Delete the/)
 
     expect(buttons.map(({ textContent }) => textContent)).toEqual(expected)
+  })
+
+  it.each([
+    ['album-1', 'false'],
+    ['timeline', 'true'],
+  ])('opens %s with "Group by month" pressed: %s', async (id, expected) => {
+    render(<AlbumView api={fake.api} album={{ id, name: 'Any' }} />)
+    await screen.findByAltText('a.jpg')
+
+    expect(screen.getByText('Group by month').getAttribute('aria-pressed')).toBe(expected)
   })
 
   it('links to the other albums in the grid and for one photo, but not side by side', async () => {

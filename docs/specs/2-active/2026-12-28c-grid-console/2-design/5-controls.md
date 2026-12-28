@@ -25,29 +25,30 @@ The console starts beside the album's header, not below it. Below it, the consol
 
 From the top:
 
-1. Album: counts of photos, picks and groups, then "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2", then "Shortcuts (?)".
-2. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", the auto group line, "Group the 3 selected (G)".
-3. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
-4. Act: "Delete the 7 culled", "Archive the 3 selected (Shift+A)", "Delete the 280 unpicked".
-5. Undo: "Undo delete (5)", then the session's message. Both stick to the foot of the console, which scrolls behind them.
+1. Metadata: counts of photos, picks and groups, then "Shortcuts (?)". In every view it looks like a link, so that it draws less attention than the other controls.
+2. Actions: "Open (Enter)", or "Compare the 3 selected (Enter)", then "Compare group 2".
+3. View: year, order, "All", "Unpicked (R)", "Picked" and "Culled" in two rows of two, "Group by month", "Auto group (A)" with its tolerance.
+4. Plan: "Pick the 3 selected", "Cull the 3 selected (X)", "Unpick the 3 selected".
+5. Commit: "Delete the 7 culled (Shift+X)", "Archive the 3 selected (Shift+A)", "Delete the 280 unpicked".
+6. Undo: "Undo delete of 5 (Z)", then the session's message. Both stick to the foot of the console, which scrolls behind them.
 
 - The message sits there because the grid can now show far down the page, where one above the photos is out of sight.
 - The filter and the month switch are buttons, not a select and a checkbox. useShortcuts ignores every key while a field has the focus, so R or Enter would do nothing after a click on one.
 - "Open" is today's "View" button, and "Open group 2" the one-photo menu's "View group 2". The old names would clash with the View section.
 - With no groups, "Compare group" is there without a number, disabled.
 - "(X)" shows only with several selected, since with one X acts on the focused photo.
-- The auto group line reads "Auto group (A) photos taken within [10] seconds of each other". Only its first words are the button.
+- Under the button "Auto group (A)", one line reads "Auto group tolerance (sec)" with the field at its end. A tooltip says that it is the longest pause between one photo and the next.
 
 ## Each Kind Looks Like Itself
 
 ControlSection (new) draws every section in every view: a heading with the kind's name, then its buttons.
 
 - Plan: outlined buttons, as all are today.
-- Act: filled with the accent colour, and those that delete with the warning colour.
-- In a menu, a line comes before every section. In the console, space parts the sections, and a line above Act shows that it is the next step. Another tops the foot that holds Undo.
+- Commit: filled with the accent colour, and those that delete with the warning colour.
+- In a menu, a line comes before every section. In the console, space alone parts the sections.
 - A disabled button keeps its place. It drops the number from its label when that is zero: "Delete the culled".
 
-Each Act button has the reason it is disabled as its title. One line under the section shows the first reason among the delete buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Archiving only ever waits a moment, so its reasons would flicker. Today each button shows its own, which would repeat it four times.
+Each Commit button has the reason it is disabled as its title. One line under the section shows the first reason among the delete buttons that do have photos to move, such as "Saving marks" or "Pick a photo to keep first". Archiving only ever waits a moment, so its reasons would flicker. Today each button shows its own, which would repeat it four times.
 
 ## The Top Menu
 
@@ -55,15 +56,15 @@ Moving around comes first, then the sections, in one wrapping row.
 
 | View         | Moving around                                                | Sections              |
 |--------------|--------------------------------------------------------------|-----------------------|
-| One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan, Act, Undo       |
-| Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Act, Undo       |
+| One photo    | Back, Previous, Next, position, Open group, Shortcuts        | Plan, Commit, Undo    |
+| Side by side | Back, "6 photos, 2 culled", Next group, Shortcuts            | Plan, Commit, Undo    |
 
 - Plan is PhotoPlanSection (new) in both: Pick (P), Cull (X) and Favourite (F). Each shows pressed when it holds for the photo.
 - Side by side it also has "Ungroup (U)" or "Take out (U)". With no photo left in view, all are disabled.
 - In the view of one photo, PhotoTile no longer shows its own buttons, only the star of a favourite.
 - Side by side, each photo has a star button after Pick and Cull: ★ for a favourite, ☆ for any other. How it is saved is in [9-favourites.md](interfaces/9-favourites.md).
-- Archive (Shift+A) is in Act. It takes the open photo or the one with the focus, and each photo side by side has the button too.
-- Shift+D presses "Delete the 5 unpicked (Shift+D)".
+- Archive (Shift+A) is in Commit. It takes the open photo or the one with the focus, and each photo side by side has the button too.
+- Shift+D presses "Delete the 5 unpicked (Shift+D)", and Shift+X "Delete the 2 culled (Shift+X)". Shift+X does the same in the grid, for the whole album.
 
 ## What Enter Opens In The Grid
 
@@ -80,7 +81,7 @@ CullState.findGroupToOpen covers 2 and 3. "After" goes by the album's order, so 
 
 useShortcuts leaves Enter and Space to a button that has the focus. That stays, for people who move by Tab.
 
-A click with the mouse is different: the button keeps the focus, and the next Enter presses it again. With F gone, "Group the 3 selected" and then Enter would no longer open anything. So a button clicked with the mouse gives up the focus.
+A click with the mouse is different: the button keeps the focus, and the next Enter presses it again. With F gone, "Auto group (A)" and then Enter would no longer open anything. So a button clicked with the mouse gives up the focus.
 
 useBlurOnClick (new) listens for clicks on the window. A mouse click has a detail of 1 or more, and one made with a key has 0. happy-dom keeps that number, so it can be tested.
 

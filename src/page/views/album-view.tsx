@@ -38,7 +38,7 @@ interface AlbumScreenProps {
 function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreenProps) {
   const { screen, viewedId, comparison, returnPlace, ...screens } = useScreen(session)
   useBlurOnClick()
-  const [arrangement, setArrangement] = useState(new GridArrangement())
+  const [arrangement, setArrangement] = useState(() => GridArrangement.start(albumId))
   const { album, groups } = session.state
   const viewed = album.photos.find(({ id }) => id === viewedId)
   const message = session.message && <p role="alert">{session.message}</p>

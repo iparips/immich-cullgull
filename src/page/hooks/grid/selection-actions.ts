@@ -4,7 +4,7 @@ import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
 import type { PhotoSelection } from './use-photo-selection'
 
-/** What the console does to the selected photos. Marking them leaves them selected. */
+/** What the console does to the selected photos. Picking them leaves them selected. */
 export class SelectionActions {
   constructor(
     private readonly session: CullSession,
@@ -21,9 +21,12 @@ export class SelectionActions {
     this.toggle('picked', this.findUnmarked('picked'))
   }
 
-  /** Leaves alone a photo that is culled already. */
-  cull(): void {
-    this.toggle('culled', this.findUnmarked('culled'))
+  /** Clears the selection, ready for the next photos, unless one of it was not culled. */
+  cull(photoIds: readonly string[] = [...this.selection.selectedIds]): void {
+    if (this.session.isMoving) return
+    void this.session.cull(photoIds)
+    const culledIds = new Set(photoIds)
+    if ([...this.selection.selectedIds].every((id) => culledIds.has(id))) this.selection.clear()
   }
 
   unpick(): void {

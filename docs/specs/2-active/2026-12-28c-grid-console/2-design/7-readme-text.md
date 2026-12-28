@@ -23,7 +23,7 @@ The sections not named here stay as they are. The commits that change behaviour 
 
 The bullet that starts "Finishes a group with one button" becomes:
 
-> - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes deletes and archives back, one at a time. The other albums a photo is in show first.
+> - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes and archives back, one at a time. The other albums a photo is in show first.
 
 After the bullet on years, add:
 
@@ -37,26 +37,27 @@ The section opens with:
 
 Its table becomes the one below. The pane's labels are the words in each cell.
 
-| Key          | In the album grid                                                      | One photo                    | Side by side                  |
-|--------------|------------------------------------------------------------------------|------------------------------|-------------------------------|
-| Arrows       | Move the focus                                                         | Previous or next photo       | Move the focus                |
-| P            | Pick or unpick                                                         | Pick or unpick               | Pick or unpick                |
-| X            | Cull the photo, or all when several are selected                       | Cull                         | Cull                          |
-| U            | Take the cull off, from one or all selected                            | Take the cull off            | Take out of the group or view |
-| F            | -                                                                      | Make a favourite, or undo it | Make a favourite, or undo it  |
-| Shift+A      | Archive the selected                                                   | Archive                      | Archive                       |
-| Shift+X      | -                                                                      | -                            | Bring back the culled         |
-| Shift+D      | -                                                                      | -                            | Delete the unpicked           |
-| Enter        | Open the selected photos, or else the selected group or the next one   | Open its group               | -                             |
-| Space        | Select                                                                 | -                            | -                             |
-| G            | Group the selected                                                     | -                            | -                             |
-| A            | Auto group by time                                                     | -                            | -                             |
-| R            | Show only the unpicked, or all                                         | -                            | -                             |
-| N            | -                                                                      | -                            | Next group                    |
-| +, -, 0      | -                                                                      | Zoom in, out, reset          | Zoom in, out, reset           |
-| Shift+arrows | -                                                                      | Move the zoomed area         | Move the zoomed area          |
-| Escape       | Clear the selection                                                    | Back to the grid             | Back to the grid              |
-| ?            | Show or hide the shortcuts                                             | Show or hide the shortcuts   | Show or hide the shortcuts    |
+| Key          | In the album grid                                                    | One photo                             | Side by side                          |
+|--------------|----------------------------------------------------------------------|---------------------------------------|---------------------------------------|
+| Arrows       | Move the focus                                                       | Previous or next photo                | Move the focus                        |
+| P            | Pick or unpick                                                       | Pick or unpick                        | Pick or unpick                        |
+| X            | Cull the photo, or all when several are selected                     | Cull                                  | Cull                                  |
+| U            | Take the cull off, from one or all selected                          | Take the cull off                     | Take out of the group or view         |
+| F            | -                                                                    | Make a favourite, or undo it          | Make a favourite, or undo it          |
+| Shift+A      | Archive the selected                                                 | Archive                               | Archive                               |
+| Z            | Undo the last cull, delete or archive                                | Undo the last cull, delete or archive | Undo the last cull, delete or archive |
+| Shift+X      | Delete the culled                                                    | -                                     | Delete the culled                     |
+| Shift+D      | -                                                                    | -                                     | Delete the unpicked                   |
+| Enter        | Open the selected photos, or else the selected group or the next one | Open its group                        | -                                     |
+| Space        | Select                                                               | -                                     | -                                     |
+| G            | Group the selected                                                   | -                                     | -                                     |
+| A            | Auto group by time                                                   | -                                     | -                                     |
+| R            | Show only the unpicked, or all                                       | -                                     | -                                     |
+| N            | -                                                                    | -                                     | Next group                            |
+| +, -, 0      | -                                                                    | Zoom in, out, reset                   | Zoom in, out, reset                   |
+| Shift+arrows | -                                                                    | Move the zoomed area                  | Move the zoomed area                  |
+| Escape       | Clear the selection                                                  | Back to the grid                      | Back to the grid                      |
+| ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts            | Show or hide the shortcuts            |
 
 The two paragraphs that start "With one photo selected" and "A group is a shorthand" become:
 
@@ -70,10 +71,10 @@ A new section after Keyboard Shortcuts. The README's Table of Contents gains it 
 
 > - View filters, sorts and groups the photos in the grid. It changes no photo.
 > - Plan marks photos as picked or culled, and changes favourites. Nothing leaves the album.
-> - Act deletes the photos you marked, or archives those open or selected, at once.
-> - Undo takes back the deletes and archives one at a time, the latest first.
+> - Commit deletes the photos you marked, or archives those open or selected, at once.
+> - Undo takes back the culls, deletes and archives one at a time, the latest first.
 >
-> In the album grid, a section named Album comes first. It counts the photos and groups, and opens them.
+> In the album grid, two more sections come first. Metadata counts the photos and groups, and lists the shortcuts. Actions opens photos, or compares them.
 >
 > There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 
@@ -105,16 +106,15 @@ The whole section becomes:
 "Choose a year above the grid" becomes "Choose a year beside the grid", and ""Group by time"" becomes ""Auto group"". Add:
 
 > - "All", "Unpicked", "Picked" and "Culled" choose which photos show.
-> - "Group by month" puts a heading above each month's photos, and is on to begin with. It changes no group.
+> - "Group by month" puts a heading above each month's photos, and is on to begin with in the timeline, but off in an album. It changes no group.
 
 ## Deleting And Restoring
 
 - ""Delete the rest" takes a group's culled photos too, and the button says how many. Ungrouped photos are left alone" becomes ""Delete the unpicked" side by side takes only the photos you are comparing".
 - "To check them first, use "Show unpicked"" becomes "To check them first, choose "Unpicked"".
-- The sentence that starts "One undo button takes back" becomes "The undo button, in every view, takes back the latest delete or archive, then the one before it. It names what comes next". The later sentence "It goes when you reload the page or open another album" becomes "It has nothing to undo once you reload the page or open another album".
+- The sentence that starts "One undo button takes back" becomes "The undo button, in every view, takes back the latest cull, delete or archive, then the one before it. It names what comes next". The later sentence "It goes when you reload the page or open another album" becomes "It has nothing to undo once you reload the page or open another album".
 
 ## Setup, Picks And Starting Again
 
-- In Setup, "Only archiving uses asset.update" becomes "Only archiving and changing favourites use asset.update".
+- In Setup, "Only archiving uses asset.update" becomes "Only archiving and changing favourites use asset.update", and in Starting Again, "when it groups by time" becomes "when it auto groups".
 - In Picks, the paragraph on favourites gains at its end: "When viewing or comparing photos, F or the star makes one a favourite in Immich, or takes that off. A new favourite is picked too. One that stops being a favourite keeps its pick."
-- In Starting Again, "when it groups by time" becomes "when it auto groups".

@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Archiving And Undo
 
-Both were decided after the build review, which does not cover them.
+All three were decided after the build review, which does not cover them.
 
 ## D9: Is a photo marked to archive first, or archived at once? [resolved 2026-12-28]
 
@@ -76,6 +76,41 @@ Pros
 
 Cons
 - A move that cannot be undone blocks the ones before it.
+
+### Recommendation
+
+Option 2: it is what the user asked for.
+
+## D11: Does one undo cover culls too, or do they keep a button? [resolved 2026-12-28]
+
+### Decision
+
+Option 2. The user: a single undo that brings back the culled, as well as deletes or archives, would be simpler.
+
+### Problem
+
+Side by side, the Undo section has "Bring back the culled (Shift+X)" and "Undo delete or archive". The user culls a photo by mistake, sees two buttons under Undo, and must work out which one applies.
+
+### Option 1: Keep Both Buttons
+
+"Bring back the culled" takes every cull off the photos compared, whenever they were culled.
+
+Pros
+- One press brings back all of them.
+
+Cons
+- Two buttons undo, by different rules.
+
+### Option 2: One Undo For All Three
+
+The button reads "Undo cull of 1 (Z)". It gives the photo back the mark it had before, and photos culled together come back together.
+
+Pros
+- One button and one key in every view.
+
+Cons
+- Photos culled one by one come back one by one.
+- A cull made before the album was opened is taken off in the grid instead.
 
 ### Recommendation
 

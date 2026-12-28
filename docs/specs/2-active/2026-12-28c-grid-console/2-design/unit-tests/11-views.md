@@ -15,7 +15,7 @@ Plan only, in the menu. No buttons on the photo
 
 ```text
 one photo
-  has Plan, Act and Undo
+  has Plan, Commit and Undo
   marks the photo from each button, and shows its mark pressed
   has no Pick, Cull or Archive button under the photo
 archiving the open photo
@@ -48,7 +48,7 @@ Test file: src/page/views/sections/tests/undo-button.test.tsx, moved
 
 ```text
 nothing to undo
-  is disabled, and reads "Undo delete or archive"
+  is disabled, and reads "Undo (Z)"
 ```
 
 It replaces the case where the button is missing.

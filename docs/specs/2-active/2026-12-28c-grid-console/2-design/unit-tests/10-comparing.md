@@ -44,7 +44,7 @@ Escape and the back button: Comparison.leave, then onClose
 
 ```text
 a group with one pick, two culled and one unmarked
-  offers "Delete the 3 unpicked (Shift+D)" and "Delete the 2 culled"
+  offers "Delete the 3 unpicked (Shift+D)" and "Delete the 2 culled (Shift+X)"
   deletes the unpicked from the button and with Shift+D
   deletes the culled among its own photos
 a photo with the focus
@@ -59,7 +59,7 @@ something to undo
   undoes it from the Undo section
 ```
 
-The cases on culling, ungrouping, bringing back and leaving stay.
+The cases on culling, ungrouping and leaving stay.
 
 ## GroupComparison and SelectionComparison
 

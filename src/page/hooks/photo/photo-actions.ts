@@ -78,6 +78,7 @@ export class PhotoActions {
         ArrowRight: () => this.show(this.next),
       }),
       ...this.buildMarkShortcuts(),
+      new Shortcut('Undo the last cull, delete or archive', { z: () => void this.session.undo() }),
       ...(this.groupIndex === null ? [] : [openGroup]),
       ...ZoomShortcuts.build(this.controls),
       new Shortcut('Back to the grid', { Escape: () => this.close() }),

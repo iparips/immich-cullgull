@@ -1,7 +1,7 @@
 import type { CullState } from '../../culling'
 import type { OtherAlbumNames } from '../../wire/models/other-album-names'
 import type { ToggledMark } from '../../wire/models/photo-mark'
-import type { PhotoMove } from './moves/photo-move'
+import type { UndoHistory } from './moves/undo-history'
 
 export interface SessionContents {
   state: CullState
@@ -13,14 +13,15 @@ export interface SessionContents {
   isMoving: boolean
   fullSizePixelBudget: number
   message: string | null
-  /** What each press moved and is not undone yet, the latest last. */
-  moves: readonly PhotoMove[]
+  history: UndoHistory
 }
 
 /** One open album and every change the page can make to it. */
 export interface CullSession extends SessionContents {
   /** Adds the mark, or takes it off a photo that has it. */
   toggleMark(photoId: string, mark: ToggledMark): Promise<void>
+  /** Culls these photos, as one step to undo. */
+  cull(photoIds: readonly string[]): Promise<void>
   /** Picks a photo it makes a favourite. */
   toggleFavourite(photoId: string): Promise<void>
   update(changeFn: (state: CullState) => CullState): void
@@ -36,6 +37,6 @@ export interface CullSession extends SessionContents {
   trashCulled(photoIds: readonly string[]): Promise<void>
   /** Archives these photos, whatever their marks. True when all of them were. */
   archivePhotos(photoIds: readonly string[]): Promise<boolean>
-  /** Takes back the latest of the moves, marks included. */
+  /** Takes back the latest cull, delete or archive. Photos return with their marks. */
   undo(): Promise<void>
 }

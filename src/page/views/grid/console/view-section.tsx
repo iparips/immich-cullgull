@@ -14,7 +14,6 @@ interface ViewSectionProps {
 
 /** Filters, sorts and groups the photos. It marks and moves none. */
 export function ViewSection({ session, arrangement, onArrange, grid }: ViewSectionProps) {
-  const selectedCount = grid.selection.selectedIds.size
   return (
     <ControlSection kind="View">
       <ListControls
@@ -33,21 +32,16 @@ export function ViewSection({ session, arrangement, onArrange, grid }: ViewSecti
       >
         Group by month
       </button>
-      <div className="auto-group">
-        <button onClick={() => grid.actions.groupByTime()}>Auto group (A)</button>
-        <span>photos taken within</span>
+      <button onClick={() => grid.actions.groupByTime()}>Auto group (A)</button>
+      <label className="tolerance" title="The longest pause between one photo and the next">
+        Auto group tolerance (sec)
         <input
           type="number"
           min={1}
-          aria-label="Most seconds between photos of a group"
           value={grid.gapText}
           onChange={({ target }) => grid.setGapText(target.value)}
         />
-        <span>seconds of each other</span>
-      </div>
-      <button onClick={() => grid.actions.selected.group()} disabled={selectedCount < 2}>
-        Group the {selectedCount > 0 && `${selectedCount} `}selected (G)
-      </button>
+      </label>
     </ControlSection>
   )
 }

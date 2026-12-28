@@ -22,7 +22,7 @@ export class MoveActionFactory {
   buildTrashCulled(photoIds: readonly string[]): MoveAction {
     const { culledIds } = this.session.state.album
     const count = photoIds.filter((id) => culledIds.has(id)).length
-    const label = describe('Delete', count, 'culled')
+    const label = `${describe('Delete', count, 'culled')} (Shift+X)`
     return this.buildTrash({ label, count }, () => void this.session.trashCulled(photoIds))
   }
 

@@ -3,7 +3,7 @@ import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
 import type { Photo } from '../../../wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
 import { GroupColour } from '../group-colour'
-import { ActSection } from '../sections/act-section'
+import { CommitSection } from '../sections/commit-section'
 import { PhotoPlanSection } from '../sections/photo-plan-section'
 import { UndoSection } from '../sections/undo-section'
 
@@ -37,14 +37,16 @@ export function PhotoToolbar({ session, photo, actions, pane }: PhotoToolbarProp
           Open group {groupIndex + 1}, {state.groups[groupIndex].photoIds.length} photos (Enter)
         </button>
       )}
-      <button onClick={pane.toggle}>Shortcuts (?)</button>
+      <button className="link" onClick={pane.toggle}>
+        Shortcuts (?)
+      </button>
       <PhotoPlanSection
         mark={state.album.getMark(photo.id)}
         onToggle={(mark) => actions.toggleMark(mark)}
         isFavourite={photo.isFavourite}
         onToggleFavourite={() => actions.toggleFavourite()}
       />
-      <ActSection actions={[actions.archive]} />
+      <CommitSection actions={[actions.archive]} />
       <UndoSection session={session} />
     </div>
   )

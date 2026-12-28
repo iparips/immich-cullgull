@@ -12,14 +12,14 @@ All in src/page/views/grid/console/tests.
 Test file: plan-selected-section.test.tsx (new), through AlbumGrid
 
 ```text
-pick: those not picked. cull: those not culled. unpick: those picked. The selection stays
+pick: those not picked. cull: those not culled. unpick: those picked. The selection stays, except after cull
 ```
 
 ```text
 two photos selected, one of them picked
   "Pick the 2 selected" picks the other alone
   "Unpick the 2 selected" unpicks the picked one alone
-  "Cull the 2 selected (X)" culls both, and both stay selected
+  "Cull the 2 selected (X)" culls both, and clears the selection
 every selected photo is picked
   disables the pick button
 one photo selected
@@ -40,8 +40,8 @@ sections in order, each always there
 
 ```text
 nothing marked, selected or moved
-  has Album, View, Plan, Act and Undo, in that order
-  has every Act and Undo button, disabled
+  has Metadata, Actions, View, Plan, Commit and Undo, in that order
+  has every Commit and Undo button, disabled
 photos culled
   "Delete the 2 culled" passes every photo in the album, though a year is chosen
 a year is chosen
@@ -49,7 +49,7 @@ a year is chosen
 the timeline
   has no button to delete the unpicked
 a mark is being saved
-  says so once under Act
+  says so once under Commit
 the session has a message
   shows it as an alert
 ```

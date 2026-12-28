@@ -59,7 +59,7 @@ export class SessionPhotoMover {
       state.replaceAlbum(state.album.remove([...outcome.trashedIds, ...outcome.archivedIds])),
     )
     if (move) {
-      this.sessionRepository.change({ moves: [...this.sessionRepository.get().moves, move] })
+      this.sessionRepository.change({ history: this.sessionRepository.get().history.add(move) })
     }
     if (outcome.keptIds.length > 0) await this.albumReloader.reload()
     this.sessionRepository.addToMessage(report)

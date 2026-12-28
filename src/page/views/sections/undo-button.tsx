@@ -1,20 +1,16 @@
 import type { CullSession } from '../../session/cull-session'
-import type { PhotoMove } from '../../session/moves/photo-move'
+import { CullStep } from '../../session/moves/cull-step'
+import { UndoHistory } from '../../session/moves/undo-history'
 
-function describeMove({ trashedIds, archivedIds }: PhotoMove): string {
-  if (archivedIds.length === 0) return 'delete'
-  return trashedIds.length === 0 ? 'archive' : 'archive and delete'
-}
-
-/** Takes back the moves one press at a time, the latest first. */
+/** Takes back the culls, deletes and archives one press at a time, the latest first. */
 export function UndoButton({ session }: { session: CullSession }) {
-  const { moves, isMoving, hasUnsavedMarks } = session
-  const move = moves.at(-1)
-  if (!move) return <button disabled>Undo delete or archive</button>
-  const photoCount = move.trashedIds.length + move.archivedIds.length
+  const { history, state, isMoving, hasUnsavedMarks } = session
+  const step = history.findLast(state.album)
+  if (!step) return <button disabled>Undo (Z)</button>
+  const isWaiting = hasUnsavedMarks && !(step instanceof CullStep)
   return (
-    <button onClick={() => void session.undo()} disabled={isMoving || hasUnsavedMarks}>
-      Undo {describeMove(move)} ({photoCount})
+    <button onClick={() => void session.undo()} disabled={isMoving || isWaiting}>
+      Undo {UndoHistory.describe(step)} (Z)
     </button>
   )
 }

@@ -4,6 +4,7 @@ import { CullState } from '../culling/cull-state'
 import { PhotoMarks } from '../culling/photo-marks'
 import type { PhotoGroup } from '../culling/photo-group'
 import type { CullSession } from '../page/session/cull-session'
+import { UndoHistory } from '../page/session/moves/undo-history'
 import type { Photo } from '../wire/models/photo'
 import { aPhoto } from './a-photo'
 
@@ -37,6 +38,7 @@ const aMockChange = () => vi.fn(() => Promise.resolve())
 function buildMockChanges() {
   return {
     toggleMark: aMockChange(),
+    cull: aMockChange(),
     toggleFavourite: aMockChange(),
     update: vi.fn(),
     moveOn: aMockChange(),
@@ -58,7 +60,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     isMoving: false,
     fullSizePixelBudget: 400_000_000,
     message: null,
-    moves: [],
+    history: new UndoHistory(),
     ...buildMockChanges(),
     ...fields,
   }

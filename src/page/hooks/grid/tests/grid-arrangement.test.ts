@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
+import { TIMELINE_ID } from '../../../../wire/models/timeline'
 import { GridArrangement } from '../grid-arrangement'
 
 describe('GridArrangement', () => {
   const arrangement = new GridArrangement('picked', 2024, true)
 
-  it('groups every photo by month to begin with', () => {
-    expect(new GridArrangement()).toEqual(new GridArrangement('all', null, true))
+  it.each([
+    ['by month for the timeline', TIMELINE_ID, true],
+    ['without months for an album', 'album-1', false],
+  ])('starts with every photo, %s', (_, albumId, isByMonth) => {
+    expect(GridArrangement.start(albumId)).toEqual({ filter: 'all', year: null, isByMonth })
   })
 
   it('changes the filter alone with setFilter', () => {
