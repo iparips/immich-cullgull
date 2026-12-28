@@ -9,11 +9,11 @@ updated: 2026-12-28
 
 Active.
 
-| Stage        | Reviewed   | Findings   |
-|--------------|------------|------------|
-| Requirements | 2026-12-28 | 4: 4 fixed |
-| Design       | 2026-12-28 | 6: 6 fixed |
-| Build        | no         |            |
+| Stage        | Reviewed   | Findings               |
+|--------------|------------|------------------------|
+| Requirements | 2026-12-28 | 4: 4 fixed             |
+| Design       | 2026-12-28 | 6: 6 fixed             |
+| Build        | 2026-12-28 | 3: 2 fixed, 1 rejected |
 
 A slider at the bottom of the View section makes the album grid's thumbnails larger.
 
@@ -33,3 +33,5 @@ A slider at the bottom of the View section makes the album grid's thumbnails lar
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - the builder's handover: departures, and findings cleared
 - [4-pr-description.md](3-build/4-pr-description.md) - the text of the pull request
+- [5-review.md](3-build/5-review.md) - what the build review found and how each finding was settled
+- [6-review-test-coverage.md](3-build/6-review-test-coverage.md) - what the tests reach, by class

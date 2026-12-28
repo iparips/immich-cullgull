@@ -16,6 +16,12 @@ describe('SizeSlider', () => {
     expect(renderSlider().slider.value).toBe('320')
   })
 
+  it('runs from the smallest size to the largest, a step at a time', () => {
+    const { min, max, step } = renderSlider().slider
+
+    expect({ min, max, step }).toEqual({ min: '160', max: '480', step: '16' })
+  })
+
   it('passes on the size it is moved to', () => {
     const { slider, changeSize } = renderSlider()
 

@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
@@ -35,6 +35,7 @@ describe('AlbumGrid with a thumbnail size', () => {
   afterEach(() => {
     cleanup()
     removeLayout()
+    vi.unstubAllGlobals()
   })
 
   it('opens at the size stored, in the heights and width it gives the list', () => {
@@ -43,6 +44,15 @@ describe('AlbumGrid with a thumbnail size', () => {
     renderGrid()
 
     expect(getSizes()).toEqual(['464px', '320px', '380px'])
+  })
+
+  it('loads previews at a size whose thumbnails only a denser screen would stretch', () => {
+    vi.stubGlobal('devicePixelRatio', 2)
+    ThumbnailSizeRepository.save(new ThumbnailSize(176))
+
+    renderGrid()
+
+    expect(countPreviews()).toBe(screen.getAllByRole('listitem').length)
   })
 
   describe('with the slider moved to the largest', () => {
