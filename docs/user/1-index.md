@@ -1,6 +1,6 @@
 # Immich Keepers User Guide
 
-Installing and a first cull are in the [README](../../README.md#getting-started).
+[Installing](../../README.md#getting-started) and the [main ways to use it](../../README.md#ways-to-use-it) are in the README.
 
 - [2-culling-an-album.md](2-culling-an-album.md) - grouping similar photos, comparing them, marking keepers and rejects, and finishing a group
 - [3-finding-photos.md](3-finding-photos.md) - the list of albums, filters and order, the whole timeline, and bookmarking a view
