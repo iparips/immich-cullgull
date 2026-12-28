@@ -50,7 +50,7 @@ describe('TickedAlbums', () => {
     vi.clearAllMocks()
     removeFromAlbum.mockResolvedValue([])
     fake = aPageApi()
-    fake.listAddableAlbums.mockResolvedValue({ albums: addable, lastAlbumId: null })
+    fake.listAddableAlbums.mockResolvedValue({ albums: addable, recentAlbumIds: [] })
   })
 
   afterEach(cleanup)

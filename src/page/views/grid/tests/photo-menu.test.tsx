@@ -22,7 +22,7 @@ describe('AlbumGrid', () => {
     beforeEach(() => {
       vi.clearAllMocks()
       const { api, listAddableAlbums } = aPageApi()
-      listAddableAlbums.mockResolvedValue({ albums: [beach], lastAlbumId: null })
+      listAddableAlbums.mockResolvedValue({ albums: [beach], recentAlbumIds: [] })
       render(<AlbumGrid {...albumGridProps()} {...{ session, api }} />)
     })
 

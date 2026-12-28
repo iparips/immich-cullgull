@@ -24,7 +24,7 @@ describe('AlbumAdder', () => {
       const outcome = await addToAlbum()
 
       expect(fake.addPhotos.mock.calls).toEqual([['album-1', ['a', 'b', 'c', 'd']]])
-      expect(fake.writeLastAlbum.mock.calls).toEqual([['album-1']])
+      expect(fake.addRecentAlbum.mock.calls).toEqual([['album-1']])
       expect(outcome).toEqual({
         albumId: 'album-1',
         inAlbumIds: ['a', 'b'],
@@ -40,7 +40,7 @@ describe('AlbumAdder', () => {
 
       const outcome = await addToAlbum()
 
-      expect(fake.writeLastAlbum).not.toHaveBeenCalled()
+      expect(fake.addRecentAlbum).not.toHaveBeenCalled()
       expect(outcome.addedCount).toBe(0)
     })
 
@@ -55,12 +55,12 @@ describe('AlbumAdder', () => {
       fake.addPhotos.mockRejectedValue(error)
 
       await expect(addToAlbum()).rejects.toBe(error)
-      expect(fake.writeLastAlbum).not.toHaveBeenCalled()
+      expect(fake.addRecentAlbum).not.toHaveBeenCalled()
     })
 
     it('still returns the counts, with the cause, when the album cannot be remembered', async () => {
       fake.addPhotos.mockResolvedValue([{ id: 'a', success: true }])
-      fake.writeLastAlbum.mockRejectedValue(new Error('disk full'))
+      fake.addRecentAlbum.mockRejectedValue(new Error('disk full'))
 
       expect(await addToAlbum()).toEqual({
         albumId: 'album-1',
@@ -82,7 +82,7 @@ describe('AlbumAdder', () => {
       const outcome = await addToNewAlbum()
 
       expect(fake.createAlbum.mock.calls).toEqual([['Beach', ['a', 'b']]])
-      expect(fake.writeLastAlbum.mock.calls).toEqual([['new']])
+      expect(fake.addRecentAlbum.mock.calls).toEqual([['new']])
       expect(outcome).toEqual({
         albumId: 'new',
         inAlbumIds: ['a', 'b'],
@@ -107,7 +107,7 @@ describe('AlbumAdder', () => {
 
       await addToNewAlbum()
 
-      expect(fake.writeLastAlbum).not.toHaveBeenCalled()
+      expect(fake.addRecentAlbum).not.toHaveBeenCalled()
     })
 
     it('throws the same error and remembers nothing when the album is not made', async () => {
@@ -115,7 +115,7 @@ describe('AlbumAdder', () => {
       fake.createAlbum.mockRejectedValue(error)
 
       await expect(addToNewAlbum()).rejects.toBe(error)
-      expect(fake.writeLastAlbum).not.toHaveBeenCalled()
+      expect(fake.addRecentAlbum).not.toHaveBeenCalled()
     })
   })
 })

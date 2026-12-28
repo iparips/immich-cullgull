@@ -47,7 +47,7 @@ describe('AlbumMenu', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     fake = aPageApi()
-    fake.listAddableAlbums.mockResolvedValue({ albums, lastAlbumId: 'beach' })
+    fake.listAddableAlbums.mockResolvedValue({ albums, recentAlbumIds: ['beach', 'recipes'] })
   })
 
   afterEach(cleanup)
@@ -88,11 +88,11 @@ describe('AlbumMenu', () => {
     expect(getNewAlbumButton()).toBeTruthy()
   })
 
-  it('lists the top album, then the others', async () => {
+  it('lists the recent albums, then the others', async () => {
     await renderWithAlbums()
 
     expect(getAlbumNames()).toEqual(['Beach', 'Recipes', 'Prints'])
-    expect(document.querySelector('.top-album')?.textContent).toBe('Beach')
+    expect(document.querySelectorAll('.top-albums li')).toHaveLength(2)
   })
 
   it('narrows the albums to those holding the text typed', async () => {

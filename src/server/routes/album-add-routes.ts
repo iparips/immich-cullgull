@@ -22,11 +22,11 @@ export class AlbumAddRoutes {
   constructor(private readonly services: ApiServices) {}
 
   private async listAddable(): Promise<Response> {
-    const [albums, lastAlbumId] = await Promise.all([
+    const [albums, recentAlbumIds] = await Promise.all([
       this.services.albumReader.listAddable(),
-      this.services.lastAlbumRepository.read(),
+      this.services.recentAlbumRepository.read(),
     ])
-    return Response.json({ albums, lastAlbumId } satisfies AddableAlbums)
+    return Response.json({ albums, recentAlbumIds } satisfies AddableAlbums)
   }
 
   private async addToAlbum(request: Request, id: string): Promise<Response> {

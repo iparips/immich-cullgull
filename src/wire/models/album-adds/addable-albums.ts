@@ -6,6 +6,6 @@ export interface AddableAlbum extends AlbumSummary {
 
 export interface AddableAlbums {
   albums: AddableAlbum[]
-  /** The last album added to here. Null before the first add. It may not be among the albums. */
-  lastAlbumId: string | null
+  /** Those last added to here, the latest first. Some may not be among the albums. */
+  recentAlbumIds: string[]
 }

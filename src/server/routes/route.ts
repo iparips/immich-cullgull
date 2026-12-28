@@ -3,7 +3,7 @@ import type { PhotoIdRepository } from '../../photo-ids'
 import type { ImageSize } from '../../wire/models/image-size'
 import type { AlbumAdder } from '../album-adds/album-adder'
 import type { AlbumRemover } from '../album-adds/album-remover'
-import type { LastAlbumRepository } from '../album-adds/last-album-repository'
+import type { RecentAlbumRepository } from '../album-adds/recent-album-repository'
 import type { MarkRepository } from '../mark-repository'
 import type { MoveUndoer } from '../moves/move-undoer'
 import type { PhotoMover } from '../moves/photo-mover'
@@ -20,7 +20,7 @@ export interface ApiServices {
   fullSizePixelBudget: number
   favouriteRepository: FavouriteRepository
   albumAdder: AlbumAdder
-  lastAlbumRepository: LastAlbumRepository
+  recentAlbumRepository: RecentAlbumRepository
   albumRemover: AlbumRemover
   /** Null without a Mistral API key. */
   weeklyPicksReader: WeeklyPicksReader | null

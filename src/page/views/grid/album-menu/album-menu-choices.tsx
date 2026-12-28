@@ -41,7 +41,7 @@ export function AlbumMenuChoices(props: AlbumMenuChoicesProps) {
         {failure && <p role="alert">The albums could not be read. {failure}</p>}
         {!list && !failure && <p>Reading albums</p>}
         {list?.isEmpty() && <p>No albums to show</p>}
-        {list?.top && <ul className="top-album">{drawAlbum(list.top)}</ul>}
+        {list && list.top.length > 0 && <ul className="top-albums">{list.top.map(drawAlbum)}</ul>}
         <ul>{list?.others.map(drawAlbum)}</ul>
       </div>
       <button onClick={onNewAlbum}>New album</button>

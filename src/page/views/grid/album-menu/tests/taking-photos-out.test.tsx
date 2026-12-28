@@ -17,7 +17,7 @@ describe('AlbumView, taking its only photo out of the open album', () => {
     fake.readOtherAlbums.mockResolvedValue({})
     fake.listAddableAlbums.mockResolvedValue({
       albums: [anAddableAlbum(HOLIDAY)],
-      lastAlbumId: null,
+      recentAlbumIds: [],
     })
     fake.readAlbum.mockResolvedValue({
       photos: [aPhoto({ id: 'a', fileName: 'a.jpg' })],

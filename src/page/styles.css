@@ -623,7 +623,7 @@ dialog::backdrop {
   color: var(--text);
 }
 
-.top-album {
+.top-albums {
   margin-bottom: 8px;
   border-bottom: 1px solid #454c55;
   padding-bottom: 2px;

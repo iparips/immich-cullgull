@@ -234,7 +234,7 @@ describe('AlbumView', () => {
       anAddableAlbum({ id: 'album-1', name: 'Beach Holiday' }),
       anAddableAlbum({ id: 'album-2', name: 'Prints' }),
     ]
-    fake.listAddableAlbums.mockResolvedValue({ albums, lastAlbumId: null })
+    fake.listAddableAlbums.mockResolvedValue({ albums, recentAlbumIds: [] })
     render(<AlbumView api={fake.api} album={album} />)
 
     fireEvent.contextMenu(await screen.findByAltText('a.jpg'))

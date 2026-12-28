@@ -1,12 +1,12 @@
 import type { AlbumWriter } from '../../immich'
 import type { AlbumAddOutcome } from '../../wire/models/album-adds/album-add-outcome'
-import type { LastAlbumRepository } from './last-album-repository'
+import type { RecentAlbumRepository } from './recent-album-repository'
 import { PhotoAnswers } from './photo-answers'
 
 export class AlbumAdder {
   constructor(
     private readonly albumWriter: AlbumWriter,
-    private readonly lastAlbumRepository: LastAlbumRepository,
+    private readonly recentAlbumRepository: RecentAlbumRepository,
   ) {}
 
   async addToAlbum(albumId: string, photoIds: string[]): Promise<AlbumAddOutcome> {
@@ -40,7 +40,7 @@ export class AlbumAdder {
   /** Returns why it could not, since the photos are in the album either way. */
   private async rememberAlbum(albumId: string, addedCount: number): Promise<string | null> {
     if (addedCount === 0) return null
-    return this.lastAlbumRepository.write(albumId).then(
+    return this.recentAlbumRepository.add(albumId).then(
       () => null,
       (error: Error) => error.message,
     )

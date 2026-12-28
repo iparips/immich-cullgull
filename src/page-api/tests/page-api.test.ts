@@ -50,8 +50,8 @@ describe('PageApi', () => {
   describe('adding to an album', () => {
     const outcome = { albumId: 'album-2', addedCount: 2 }
 
-    it("returns the albums and the last album's ID from listAddableAlbums", async () => {
-      const addable = { albums: [], lastAlbumId: 'album-2' }
+    it('returns the albums and the IDs of the recent ones from listAddableAlbums', async () => {
+      const addable = { albums: [], recentAlbumIds: ['album-2'] }
       fetchFn.mockResolvedValue(Response.json(addable))
 
       const answer = await api.listAddableAlbums()

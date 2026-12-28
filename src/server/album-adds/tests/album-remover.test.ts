@@ -66,7 +66,7 @@ describe('AlbumRemover', () => {
       const outcome = await putBack()
 
       expect(fake.addPhotos.mock.calls).toEqual([['album-1', ['a', 'b']]])
-      expect(fake.writeLastAlbum).not.toHaveBeenCalled()
+      expect(fake.addRecentAlbum).not.toHaveBeenCalled()
       expect(outcome).toEqual({
         albumId: 'album-1',
         changedIds: ['a'],

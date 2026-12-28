@@ -16,7 +16,7 @@ import {
   AlbumRemover,
   ApiRoutes,
   FavouritePickRepository,
-  LastAlbumRepository,
+  RecentAlbumRepository,
   MarkRepository,
   MoveUndoer,
   PAGE_PORT,
@@ -75,10 +75,10 @@ function buildMoveServices(
 }
 
 function buildAlbumAddServices(albumWriter: AlbumWriter) {
-  const lastAlbumRepository = new LastAlbumRepository(`${REPO_ROOT}/state/last-album.txt`)
+  const recentAlbumRepository = new RecentAlbumRepository(`${REPO_ROOT}/state/last-album.txt`)
   return {
-    lastAlbumRepository,
-    albumAdder: new AlbumAdder(albumWriter, lastAlbumRepository),
+    recentAlbumRepository,
+    albumAdder: new AlbumAdder(albumWriter, recentAlbumRepository),
     albumRemover: new AlbumRemover(albumWriter),
   }
 }

@@ -35,14 +35,14 @@ describe('AlbumAddRoutes', () => {
     routes = new ApiRoutes({ ...immich, ...fake } as unknown as ApiServices)
   })
 
-  it("returns the albums that can be added to, and the last album's ID", async () => {
+  it('returns the albums that can be added to, and the IDs of the recent ones', async () => {
     const album = { id: ALBUM, name: 'Beach', photoCount: 3, ...DATES }
     immich.listAddable.mockResolvedValue([album])
-    fake.readLastAlbum.mockResolvedValue(ALBUM)
+    fake.readRecentAlbums.mockResolvedValue([ALBUM])
 
     const response = await send('GET', '/api/addable-albums')
 
-    expect(await response?.json()).toEqual({ albums: [album], lastAlbumId: ALBUM })
+    expect(await response?.json()).toEqual({ albums: [album], recentAlbumIds: [ALBUM] })
   })
 
   it('passes on the album and its photos, and returns the outcome', async () => {
