@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1242" viewBox="0 0 1280 1242" font-family="system-ui, sans-serif">
+<rect width="1280" height="1242" fill="#16181b"/>
+<text x="16" y="38" fill="#e8eaed" font-size="26" text-anchor="start" font-weight="700">Coast Trip</text>
+<text x="170" y="38" fill="#7db4ff" font-size="14" text-anchor="start" font-weight="400">Choose another album</text>
+<text x="16" y="82" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">March 2024</text>
+<rect x="16" y="100" width="486" height="464" rx="8" fill="#22262b" stroke="#7db4ff" stroke-width="2"/>
+<rect x="24" y="111" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M24 111l470 313M494 111l-470 313" stroke="#454c55"/>
+<text x="24" y="486" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0101.jpg</text>
+<rect x="24" y="435" width="62" height="22" rx="6" fill="#22262b" stroke="#5fd08a"/><text x="55.0" y="450" fill="#5fd08a" font-size="13" text-anchor="middle">Picked</text>
+<rect x="92" y="435" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="116.0" y="450" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<rect x="146" y="435" width="64" height="22" rx="6" fill="#22262b" stroke="#7db4ff"/><text x="178.0" y="450" fill="#7db4ff" font-size="13" text-anchor="middle">Group 1</text>
+<rect x="19" y="103" width="480" height="458" rx="6" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="226" y="452" fill="#ffd54a" font-size="18" text-anchor="middle">★</text>
+<rect x="116" y="472" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="127" y="486" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="24" y="508" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<rect x="512" y="100" width="486" height="464" rx="8" fill="#22262b" stroke="#22262b" stroke-width="2"/>
+<rect x="520" y="111" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M520 111l470 313M990 111l-470 313" stroke="#454c55"/>
+<text x="520" y="486" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0104.jpg</text>
+<rect x="520" y="435" width="62" height="22" rx="6" fill="#22262b" stroke="#5fd08a"/><text x="551.0" y="450" fill="#5fd08a" font-size="13" text-anchor="middle">Picked</text>
+<rect x="588" y="435" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="612.0" y="450" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<rect x="612" y="472" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="623" y="486" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="520" y="508" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<rect x="16" y="574" width="486" height="464" rx="8" fill="#22262b" stroke="#22262b" stroke-width="2"/>
+<rect x="24" y="585" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M24 585l470 313M494 585l-470 313" stroke="#454c55"/>
+<text x="24" y="960" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0107.jpg</text>
+<rect x="24" y="909" width="62" height="22" rx="6" fill="#22262b" stroke="#5fd08a"/><text x="55.0" y="924" fill="#5fd08a" font-size="13" text-anchor="middle">Picked</text>
+<rect x="92" y="909" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="116.0" y="924" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<text x="156" y="926" fill="#ffd54a" font-size="18" text-anchor="middle">★</text>
+<rect x="116" y="946" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="127" y="960" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="24" y="982" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<rect x="512" y="574" width="486" height="464" rx="8" fill="#22262b" stroke="#22262b" stroke-width="2"/>
+<rect x="520" y="585" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M520 585l470 313M990 585l-470 313" stroke="#454c55"/>
+<text x="520" y="960" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0112.jpg</text>
+<rect x="520" y="909" width="62" height="22" rx="6" fill="#22262b" stroke="#5fd08a"/><text x="551.0" y="924" fill="#5fd08a" font-size="13" text-anchor="middle">Picked</text>
+<rect x="588" y="909" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="612.0" y="924" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<rect x="612" y="946" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="623" y="960" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="520" y="982" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<rect x="16" y="1048" width="486" height="464" rx="8" fill="#22262b" stroke="#22262b" stroke-width="2"/>
+<rect x="24" y="1059" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M24 1059l470 313M494 1059l-470 313" stroke="#454c55"/>
+<text x="24" y="1434" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0115.jpg</text>
+<rect x="24" y="1383" width="62" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="55.0" y="1398" fill="#e8eaed" font-size="13" text-anchor="middle">Pick</text>
+<rect x="92" y="1383" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="116.0" y="1398" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<text x="156" y="1400" fill="#ffd54a" font-size="18" text-anchor="middle">★</text>
+<rect x="116" y="1420" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="127" y="1434" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="24" y="1456" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<rect x="512" y="1048" width="486" height="464" rx="8" fill="#22262b" stroke="#22262b" stroke-width="2"/>
+<rect x="520" y="1059" width="470" height="313" fill="#2c3138" stroke="#454c55"/>
+<path d="M520 1059l470 313M990 1059l-470 313" stroke="#454c55"/>
+<text x="520" y="1434" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">IMG_0118.jpg</text>
+<rect x="520" y="1383" width="62" height="22" rx="6" fill="#22262b" stroke="#5fd08a"/><text x="551.0" y="1398" fill="#5fd08a" font-size="13" text-anchor="middle">Picked</text>
+<rect x="588" y="1383" width="48" height="22" rx="6" fill="#22262b" stroke="#454c55"/><text x="612.0" y="1398" fill="#e8eaed" font-size="13" text-anchor="middle">Cull</text>
+<rect x="612" y="1420" width="22" height="19" rx="5" fill="#22262b" stroke="#454c55"/><text x="623" y="1434" fill="#e8eaed" font-size="12" text-anchor="middle">⧉</text>
+<text x="520" y="1456" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">4.20 MB</text>
+<path d="M1030 0v1242" stroke="#454c55"/>
+<text x="1043" y="30" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">Metadata</text>
+<text x="1043" y="54" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Total: 120</text>
+<text x="1043" y="76" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Showing: 8</text>
+<text x="1043" y="98" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">3 groups</text>
+<text x="1043" y="122" fill="#7db4ff" font-size="14" text-anchor="start" font-weight="400">Shortcuts (?)</text>
+<text x="1043" y="166" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">View</text>
+<rect x="1043" y="176" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1053" y="196" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">2024 (90)</text>
+<text x="1256" y="196" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">▾</text>
+<rect x="1043" y="214" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1053" y="234" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Starred or Picked</text>
+<text x="1256" y="234" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">▾</text>
+<rect x="1043" y="252" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1053" y="272" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Landscape</text>
+<text x="1256" y="272" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">▾</text>
+<rect x="1043" y="306" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1053" y="326" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Oldest first</text>
+<text x="1256" y="326" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">▾</text>
+<rect x="1043" y="360" width="225" height="30" rx="6" fill="#22262b" stroke="#5fd08a"/>
+<text x="1155.5" y="380" fill="#5fd08a" font-size="14" text-anchor="middle" font-weight="400">Group by month</text>
+<rect x="1043" y="398" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="418" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Auto group (A)</text>
+<text x="1043" y="455" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Auto group tolerance (sec)</text>
+<rect x="1224" y="436" width="44" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1234" y="456" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">5</text>
+<rect x="1043" y="474" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="494" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Delete group, keep photos</text>
+<text x="1043" y="610" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">Plan</text>
+<rect x="1043" y="620" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="640" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Open (Enter)</text>
+<rect x="1043" y="658" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="678" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Compare group 1</text>
+<rect x="1043" y="708" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="1155.5" y="728" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Pick the 1 selected</text>
+<rect x="1043" y="746" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="766" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Cull the 1 selected</text>
+<rect x="1043" y="784" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="804" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Unpick the 1 selected</text>
+<text x="1043" y="858" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">Commit</text>
+<rect x="1043" y="868" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="1155.5" y="888" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Delete the culled (Shift+X)</text>
+<rect x="1043" y="906" width="225" height="30" rx="6" fill="#7db4ff" stroke="#454c55"/>
+<text x="1155.5" y="926" fill="#16181b" font-size="14" text-anchor="middle" font-weight="400">Archive the 1 selected (Shift+A)</text>
+<rect x="1043" y="944" width="225" height="48" rx="6" fill="#8f3f3f" stroke="#8f3f3f"/>
+<text x="1155.5" y="964" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Delete the 50 unpicked of 2024</text>
+<text x="1155.5" y="982" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">(49 hidden)</text>
+<rect x="1043" y="1000" width="225" height="48" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1155.5" y="1020" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Summarise the 1 selected with</text>
+<text x="1155.5" y="1038" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Mistral (Shift+S)</text>
+<text x="1043" y="1086" fill="#a3abb5" font-size="16" text-anchor="start" font-weight="600">Undo</text>
+<rect x="1043" y="1096" width="225" height="30" rx="6" fill="#22262b" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="1155.5" y="1116" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Undo (Z)</text>
+<text x="1043" y="1156" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">That group is no longer here. It</text>
+<text x="1043" y="1175" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">was finished or deleted.</text>
+<text x="1043" y="542" fill="#e8eaed" font-size="13" text-anchor="start" font-weight="400">Thumbnail size</text>
+<path d="M1043 558h225" stroke="#454c55" stroke-width="4"/>
+<path d="M1043 558h112" stroke="#7db4ff" stroke-width="4"/>
+<circle cx="1155" cy="558" r="8" fill="#7db4ff"/>
+</svg>
