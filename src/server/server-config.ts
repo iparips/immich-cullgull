@@ -3,7 +3,7 @@ import { MistralSettings } from '../mistral'
 export const PAGE_PORT = 2285
 
 const DEFAULT_FULL_SIZE_MEMORY_GB = 1.6
-const DEFAULT_MISTRAL_MODEL = 'deepseek-v4-1-flash-1214'
+const DEFAULT_MISTRAL_MODEL = 'deepseek-v4-1-flash-1017'
 const BYTES_PER_GB = 1e9
 const BYTES_PER_PIXEL = 4
 

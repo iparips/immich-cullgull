@@ -31,7 +31,7 @@ export class ServerConfig {
     readonly mistral: MistralSettings | null, // new, null without a key
   ) {}
 }
-const DEFAULT_MISTRAL_MODEL = 'deepseek-v4-1-flash-1214'
+const DEFAULT_MISTRAL_MODEL = 'deepseek-v4-1-flash-1017'
 
 // src/server/page-server.ts
 export class PageServer {

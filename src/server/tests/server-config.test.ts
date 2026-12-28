@@ -54,7 +54,7 @@ describe('ServerConfig', () => {
 
       const config = ServerConfig.buildFromEnv({ ...env, ...mistralEnv })
 
-      expect(config.mistral).toEqual(new MistralSettings('mistral-key', 'deepseek-v4-1-flash-1214'))
+      expect(config.mistral).toEqual(new MistralSettings('mistral-key', 'deepseek-v4-1-flash-1017'))
     })
 
     it('gives the model that is set', () => {

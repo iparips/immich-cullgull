@@ -28,7 +28,7 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 - A photo of a product gives a pick. Its name is the brand and model where they can be read, or else a plain description. The model does not guess a brand from the look of the thing.
 - When the point of the screenshot is the words themselves, it is a quote. The model copies them word for word, with who said them and where when the screenshot shows it.
 - For anything else, it returns the name of that thing and a short summary. A web address is included only when the screenshot shows it in full, per D1 in [the decisions](decisions/1-index.md).
-- The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1214, so the page uses it unless .env names another.
+- The user leans towards a DeepSeek model. Mistral hosts one that takes images, DeepSeek V4.1 Flash 1017, so the page uses it unless .env names another.
 - The page shows that it is working, and the user can cancel.
 - When Mistral refuses or cannot be reached, the page says why. The selection stays, so the user can try again.
 
@@ -75,5 +75,5 @@ Some screenshots hold a quote instead: words worth keeping as they stand, which 
 
 ### Architecture
 
-- [DeepSeek V4.1 Flash 1214](https://docs.mistral.ai/resources/release-notes/2026-12-22-deepseek-v4-1-flash-1214-release.md) - open when writing the request to the model: Mistral's release note, with its API model ID, deepseek-v4-1-flash-1214, and its token limits. It replaces 1017, which is deprecated
+- [DeepSeek V4.1 Flash 1017](https://docs.mistral.ai/models/deepseek-v4-flash-1017) - open when writing the request to the model: its API model ID, deepseek-v4-1-flash-1017, and its token limits. Mistral announced 1214 as its replacement on 2026-12-22, but its API does not accept that ID for every key
 - [Mistral's known limitations](https://docs.mistral.ai/resources/known-limitations) - open when choosing the image size and how many go in one request. It allows 20 MB an image, and gives no number of images for a request

@@ -27,7 +27,7 @@ The page sends isEdited with each ID, as it does when it shows a photo. Without 
 - The body holds model, messages, temperature 0, and response_format of type json_schema with strict true.
 - The image is an image_url part holding a data URL, built from the content-type Immich gives.
 - The instructions sit in the system message, since a third-party model may ignore descriptions in the schema. The ResponseFormat entry in [Mistral's API definition](https://docs.mistral.ai/openapi.yaml) says so.
-- The default model is deepseek-v4-1-flash-1214. Its predecessor, 1017, was deprecated on 2026-12-22.
+- The default model is deepseek-v4-1-flash-1017. On 2026-12-28 the API answered 400, "Invalid model", to its replacement, 1214, and did not list it.
 
 ## Failures And Cancelling
 

@@ -180,7 +180,7 @@ A model lists what your screenshots are about, such as a book, a film, a worksho
 - If copying fails, nothing is deleted.
 - The list is not kept. Leaving the screen or reloading the page loses it.
 
-The model is DeepSeek V4.1 Flash 1214, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and start the page again.
+The model is DeepSeek V4.1 Flash 1017, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and start the page again.
 
 ## Finishing A Group
 
