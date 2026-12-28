@@ -13,6 +13,7 @@ import {
 import { MistralRequestSender, MistralSettings } from '../../mistral'
 import { PhotoIdRepository } from '../../photo-ids'
 import { AlbumAdder } from '../album-adds/album-adder'
+import { AlbumRemover } from '../album-adds/album-remover'
 import { LastAlbumRepository } from '../album-adds/last-album-repository'
 import { FavouritePickRepository } from '../favourite-pick-repository'
 import { MarkRepository } from '../mark-repository'
@@ -59,7 +60,7 @@ function mockMarks(markRepository: MarkRepository) {
   }
 }
 
-/** The services that add photos to an album, with every method a test may call mocked. */
+/** The services that add photos to an album and take them out, with every method a test may call mocked. */
 export function aFakeAlbumAdder() {
   const albumWriter = new AlbumWriter(new ImmichRequestSender('http://immich.test', 'key', vi.fn()))
   const lastAlbumRepository = new LastAlbumRepository('/nowhere')
@@ -67,7 +68,9 @@ export function aFakeAlbumAdder() {
   return {
     lastAlbumRepository,
     albumAdder,
+    albumRemover: new AlbumRemover(albumWriter),
     addPhotos: vi.spyOn(albumWriter, 'addPhotos').mockResolvedValue([]),
+    removePhotos: vi.spyOn(albumWriter, 'removePhotos').mockResolvedValue([]),
     createAlbum: vi.spyOn(albumWriter, 'createAlbum'),
     readLastAlbum: vi.spyOn(lastAlbumRepository, 'read').mockResolvedValue(null),
     writeLastAlbum: vi.spyOn(lastAlbumRepository, 'write').mockResolvedValue(),

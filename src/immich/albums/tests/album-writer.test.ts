@@ -5,6 +5,7 @@ import { aFakeSender } from '../../tests/fakes'
 import { AlbumWriter } from '../album-writer'
 
 const CLOSED = 'The album is gone from Immich, or you may no longer add to it.'
+const LOCKED = 'The album is gone from Immich, or you may no longer take photos out of it.'
 
 describe('AlbumWriter', () => {
   let sendJson: ReturnType<typeof aFakeSender>['sendJson']
@@ -59,6 +60,35 @@ describe('AlbumWriter', () => {
       const error = failWith(new Error('broken'))
 
       await expect(writer.addPhotos('album-1', ['a'])).rejects.toBe(error)
+    })
+  })
+
+  describe('removePhotos', () => {
+    it("returns Immich's answer for each photo", async () => {
+      const answers = [
+        { id: 'a', success: true },
+        { id: 'b', success: false, error: 'not_found' },
+      ]
+      sendJson.mockResolvedValue(answers)
+
+      const removals = await writer.removePhotos('album-1', ['a', 'b'])
+
+      expect(sendJson.mock.calls).toEqual([
+        ['DELETE', '/api/albums/album-1/assets', { ids: ['a', 'b'] }],
+      ])
+      expect(removals).toEqual(answers)
+    })
+
+    it.each([
+      [403, 'The API key lacks albumAsset.delete.'],
+      [400, LOCKED],
+      [404, LOCKED],
+    ])('explains the refusal and keeps the status when Immich answers %i', async (status, text) => {
+      failWith(new ImmichError('Immich said no', status))
+
+      await expect(writer.removePhotos('album-1', ['a'])).rejects.toEqual(
+        new ImmichError(text, status),
+      )
     })
   })
 
