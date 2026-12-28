@@ -7,6 +7,7 @@
   --accent: #7db4ff;
   --picked: #5fd08a;
   --warning: #ffb74d;
+  --delete: #8f3f3f;
   --star: #ffd54a;
   font-family: system-ui, sans-serif;
   font-size: 14px;
@@ -459,8 +460,9 @@ button.link:not(:disabled):hover {
 }
 
 .control-section[data-kind='Commit'] .delete {
-  border-color: var(--warning);
-  background: var(--warning);
+  border-color: var(--delete);
+  background: var(--delete);
+  color: var(--text);
 }
 
 dialog {

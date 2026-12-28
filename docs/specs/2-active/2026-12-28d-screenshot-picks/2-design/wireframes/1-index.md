@@ -9,7 +9,7 @@ The layout, labels and order of the controls, with made-up content. Where a pict
 
 - Outlined buttons open a view, move around, undo, or change the view or the plan. A green outline is one that is pressed.
 - Underlined blue text is a link, or a button that looks like one.
-- Blue buttons act without deleting, and orange ones delete.
+- Blue buttons act without deleting, and orange ones delete. The page now shows those that delete in a muted red.
 - A dashed outline is a disabled button. Around a photo, it marks one that is selected.
 - An orange caption is a screenshot that will not be deleted.
 - A band behind a line of the list marks the pick of the large screenshot.
