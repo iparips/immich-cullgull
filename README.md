@@ -73,20 +73,20 @@ For a quick tidy of the latest photos, or repeats taken too far apart to be grou
 
 To compare photos once without making a group, select them and press Enter.
 
-### Mark Rejects as You Browse
+### Turn Screenshots Into Notes
 
-For photos that need no comparing, such as blurry shots and accidents.
+For a pile of old screenshots of books, films, products and quotes. This is optional, and needs [a Mistral API key](docs/user/7-summarising-screenshots.md).
 
-1. Double-click a photo to open it, and step through with the arrows.
-2. Press X to cull a photo. That only marks it.
-3. Press Escape to return to the grid, then press "Delete the culled".
+1. Select the screenshots in the grid, then press Shift+S to send them to Mistral.
+2. Check the summary against the screenshots beside it, and edit the text if you like.
+3. Press "Copy and delete", then paste the summary into your notes. The screenshots go to Immich's trash.
 
 ### Other Jobs
 
+- Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
 - Sort photos into albums. See [Albums of a Photo](docs/user/6-albums-of-a-photo.md).
-- List the books, films and quotes in old screenshots, then delete them. This is optional, and uses a model at Mistral. See [Summarising Screenshots](docs/user/7-summarising-screenshots.md).
 
 ## Before You Delete
 
