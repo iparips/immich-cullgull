@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. [The grid console](../../3-archive/2026-12-28c-grid-console/index.md) has merged, and the build runs in a worktree beside [weekly picks](../2026-12-28d-screenshot-picks/index.md).
+Active. Built on the branch add-to-album-menu, in a worktree beside the build of [weekly picks](../2026-12-28d-screenshot-picks/index.md).
 
 | Stage        | Reviewed   | Findings                           |
 |--------------|------------|------------------------------------|
@@ -34,3 +34,4 @@ In the album grid, the user right-clicks a photo, or a selection of photos, and 
 - [8-review.md](2-design/8-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did differently, and what it leaves for later

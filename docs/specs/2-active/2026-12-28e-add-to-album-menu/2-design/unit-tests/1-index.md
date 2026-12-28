@@ -21,3 +21,4 @@ One entry for each production method that changes. No test calls a real Immich.
 - Album names are made up: "Beach", "Recipes" and "Prints".
 - anAddableAlbum, aPageApi and aCullSession are in src/testUtils.
 - aFakeSender in src/immich/tests/fakes.ts mocks ImmichRequestSender.sendJson.
+- aFakeAlbumAdder (new) in src/server/tests/fakes.ts builds AlbumAdder over a mocked AlbumWriter and LastAlbumRepository.

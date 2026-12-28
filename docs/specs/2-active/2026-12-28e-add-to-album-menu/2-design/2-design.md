@@ -5,7 +5,7 @@ updated: 2026-12-28
 
 # Album Menu Design
 
-Every class in these design files belongs to this repo's culling page or its server, unless said otherwise. Marked (new) means this change adds it. This change is built after the [grid console](../../../3-archive/2026-12-28c-grid-console/index.md), which is part-built on the branch grid-console. Line numbers are those of commit 2c16c43 on that branch.
+Every class in these design files belongs to this repo's culling page or its server, unless said otherwise. Marked (new) means this change adds it. This change is built after the [grid console](../../../3-archive/2026-12-28c-grid-console/index.md), which has merged. Paths and line numbers are those of commit af21e32, where this build started.
 
 ## Goal
 
@@ -93,17 +93,17 @@ Green: calls the change adds.
 - src/immich/album-reader.ts:12-33 - reads the list of albums, and drops the updated date
 - src/immich/asset-trasher.ts:11-18 and src/immich/immich-request-sender.ts:32-50 - the shape of a write to Immich, and its errors
 - src/photo-ids/photo-id-repository.ts:8-20 - reads and writes a file in the state folder
-- src/server/routes/route.ts:8-17, src/server/routes/api-routes.ts:10-12 and src/server/routes/request-ids.ts:7-27 - the services, the list of routes, and the checks on IDs
+- src/server/routes/route.ts:8-18, src/server/routes/api-routes.ts:10-12 and src/server/routes/request-ids.ts:7-27 - the services, the list of routes, and the checks on IDs
 - src/server/page-server.ts:8 and 32-50 - logs moves
-- src/main.ts:64-81 - builds the services
-- src/page-api/page-api.ts:15-41 and 56-64 - the page's requests
-- src/page/session/cull-session-repository.ts:17-49, src/page/session/session-opener.ts:23-31 and src/page/session/cull-session-factory.ts:12-52 - the session, the reading of names, and the wiring
+- src/main.ts:56-87 - builds the services
+- src/page-api/page-api.ts:15-50 and 61-69 - the page's requests
+- src/page/session/cull-session-repository.ts:18-51, src/page/session/session-opener.ts:23-31 and src/page/session/cull-session-factory.ts:13-83 - the session, the reading of names, and the wiring
 - src/page/session/moves/move-report.ts:7 - countPhotos
-- src/page/hooks/use-photo-list.ts:77-83 - finds the photo clicked
-- src/page/hooks/shortcuts/use-shortcuts.ts:22-39 - listens for keys on the window
+- src/page/hooks/use-photo-list.ts:92-98 - finds the photo clicked
+- src/page/hooks/shortcuts/use-shortcuts.ts:17-39 - listens for keys on the window
 - src/page/hooks/albums/album-sorter.ts:21-30 - sorts names Z to A
-- src/page/views/album-view.tsx:76-89, src/page/views/grid/album-grid.tsx:6-32 and src/page/views/grid/photo-cells.tsx:26-50 - the grid and its list
+- src/page/views/album-view.tsx:77-90, src/page/views/grid/album-grid.tsx:6-32 and src/page/views/grid/photo-cells.tsx:33-79 - the grid and its list
 - src/page/views/shortcuts-pane.tsx:5-26 - the page's other dialog
-- src/page/views/grid/console/grid-console.tsx:40 - shows the message
-- src/page/styles.css:212-217 and 399-409 - the message's place, and the style of every dialog
+- src/page/views/grid/console/grid-console.tsx:42 - shows the message
+- src/page/styles.css:252-262 and 463-473 - the message's place, and the style of every dialog
 - src/testUtils/album-grid-props.ts - the props every AlbumGrid test starts from

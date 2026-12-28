@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Before Starting
 
-Wait until the grid console is merged into main. Then check this design against its code, and correct what has moved. The design was written against commit 2c16c43 of its branch.
+The grid console has merged into main. This design was checked against commit af21e32, with month headings and favourites in place.
 
 ## The Commits
 
@@ -20,7 +20,7 @@ Each leaves the tests green, and brings its own callers, since fallow fails code
 
 ## Limits To Keep To
 
-- buildRoutes in src/main.ts has 18 of its 20 lines, and favourites will add about two. The new services come from a helper, buildAlbumAddServices, spread into ApiServices as buildMoveServices is. Building the ArchiveRepository inside buildMoveServices makes room for that line.
+- buildRoutes in src/main.ts has all of its 20 lines, favourites included. The new services come from a helper, buildAlbumAddServices, spread into ApiServices as buildMoveServices is. Building the ArchiveRepository inside buildMoveServices makes room for that line.
 - The menu is a whole of its own, as the console is. Its views go in src/page/views/grid/album-menu, and its hooks in src/page/hooks/grid/album-menu.
 - A test file holds 240 lines, not counting blank ones and comments. album-grid.test.tsx is close to it, so the new cases go in files of their own.
 - A hook is defined in a .ts file, never in a .tsx one.

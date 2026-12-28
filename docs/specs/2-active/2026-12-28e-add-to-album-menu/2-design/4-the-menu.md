@@ -69,6 +69,7 @@ The menu has one fixed size, whatever it lists, so it neither moves nor grows as
   left: max(8px, min(var(--pointer-x), 100vw - var(--menu-width) - 8px));
   width: var(--menu-width);
   height: var(--menu-height);
+  max-height: none;
   margin: 0;
   padding: 0;
 }
@@ -76,6 +77,7 @@ The menu has one fixed size, whatever it lists, so it neither moves nor grows as
 
 - The dialog's one child is a flex column that fills it and carries the padding. The list takes flex 1, min-height 0 and overflow-y auto.
 - styles.css gives every dialog a padding of its own and dims the page behind it. The menu overrides both, and its backdrop is transparent, so the photos stay visible.
+- Chrome holds a dialog to less than the window's height, which would cut the menu short in a low window. So the menu sets max-height to none.
 
 ## Where The Message Shows
 
@@ -85,11 +87,11 @@ GridConsole shows the page's message at the foot of the window, so it is in sigh
 
 ### The Grid Console
 
-Its last parts, month headings and favourites, were not built at commit 2c16c43. Its [interfaces](../../../3-archive/2026-12-28c-grid-console/2-design/interfaces/1-index.md) show what they change.
+It has merged, month headings and favourites included. Its [interfaces](../../../3-archive/2026-12-28c-grid-console/2-design/interfaces/1-index.md) show what they changed.
 
-- Month headings add a parameter to usePhotoList, and rows to the grid's list. A right-click on a heading is not on a photo, so the browser's menu shows.
-- Favourites add a service to ApiServices, a route and a line to buildRoutes in src/main.ts. This change adds its own beside them.
+- Month headings are rows in the grid's list. A right-click on a heading is not on a photo, so the browser's menu shows.
+- Favourites have a service in ApiServices, a route and a line in buildRoutes in src/main.ts. This change adds its own beside them.
 
 ### Weekly Picks
 
-[Weekly picks](../../2026-12-28d-screenshot-picks/2-design/2-design.md) also adds services, routes and a log line, and also waits for the grid console. Either can come first. The second one has to make room for a line more in buildRoutes in src/main.ts, which has a limit of 20.
+[Weekly picks](../../2026-12-28d-screenshot-picks/2-design/2-design.md) also adds services, routes and a log line, and is being built at the same time, on a branch of its own. Either can merge first. The second one has to make room for a line more in buildRoutes in src/main.ts, which has a limit of 20.

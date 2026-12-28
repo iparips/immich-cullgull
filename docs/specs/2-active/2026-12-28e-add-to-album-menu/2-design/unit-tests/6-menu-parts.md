@@ -20,8 +20,6 @@ the photo is one of several selected
   takes every selected photo
 the photo is not selected while others are
   takes that photo alone
-nothing is selected
-  takes that photo alone
 ```
 
 ## AlbumMenuList

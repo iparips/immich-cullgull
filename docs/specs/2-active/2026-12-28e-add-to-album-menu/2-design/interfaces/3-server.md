@@ -81,7 +81,7 @@ No log line holds an album's name.
 
 ## Who Constructs What
 
-- ApiServices: buildRoutes in src/main.ts, and the beforeEach of src/server/routes/tests/api-routes.test.ts. Both gain the two services. The new album-add-routes.test.ts builds one the same way.
+- ApiServices: buildRoutes in src/main.ts, and the beforeEach of src/server/routes/tests/api-routes.test.ts. Both gain the two services. The new album-add-routes.test.ts builds one from aFakeImmich and aFakeAlbumAdder alone, without the services for moving photos.
 - AlbumWriter, LastAlbumRepository and AlbumAdder: buildAlbumAddServices (new) in src/main.ts, which takes the sender. The file is `${REPO_ROOT}/state/last-album.txt`.
 - AlbumAddRoutes: the constructor of ApiRoutes, which adds its routes to the list.
 - buildMoveServices in src/main.ts takes sender and searcher in place of archiveRepository, and builds the ArchiveRepository itself. This keeps buildRoutes, its only caller, within 20 lines.

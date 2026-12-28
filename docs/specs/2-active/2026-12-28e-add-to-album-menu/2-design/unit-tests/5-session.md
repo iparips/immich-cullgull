@@ -54,8 +54,6 @@ names already read
 names still being read
   keeps them null after the add
   shows the album's name with the others once they arrive
-names arrive that already include the album
-  shows it once
 names that could not be read
   stay null after the add
 the server refuses
@@ -79,6 +77,8 @@ the server refuses
 ```
 
 ## What The Same Cases Cover
+
+AddedAlbums.mergeInto's own cases cover names that arrive with the album among them.
 
 These have no cases of their own. The outlines above reach each branch.
 
