@@ -7,7 +7,7 @@ updated: 2026-12-28
 
 ## Status
 
-Active. The build waits for [the grid console](../../3-archive/2026-12-28c-grid-console/index.md) to merge.
+Active. [The grid console](../../3-archive/2026-12-28c-grid-console/index.md) has merged, and the build runs in a worktree beside [weekly picks](../2026-12-28d-screenshot-picks/index.md).
 
 | Stage        | Reviewed   | Findings                           |
 |--------------|------------|------------------------------------|
