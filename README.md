@@ -1,5 +1,7 @@
 # Immich Cullgull
 
+![A scowling seagull in a cowboy hat and poncho, holding a smoking shotgun in a Wild West town](cullgull.jpeg)
+
 Your photo library is full. You could buy more storage, and give those 12 photos of the same sunset a roomier home. Or you could admit that the sun was not doing anything different in the other 11.
 
 Immich Cullgull lines up multiple photos side by side and zooms into them together, so you can see which one is best. One button then clears out the rest. The sun will not be told.
