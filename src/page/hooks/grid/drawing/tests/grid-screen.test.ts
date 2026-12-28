@@ -8,9 +8,10 @@ const CELL_HEIGHT = 304
 const listing = aGridListing(Array.from({ length: 100 }, (_, index) => `${index}`))
 
 /** The grid with the window's top that far below the top of its first row. */
-function measureAt(top: number): GridScreen {
+function measureAt(top: number, cellHeight?: number): GridScreen {
   const list = document.createElement('ul')
   list.className = 'grid'
+  if (cellHeight) list.style.setProperty('--cell-height', `${cellHeight}px`)
   document.body.replaceChildren(list)
   list.getBoundingClientRect = () => DOMRect.fromRect({ y: -top })
   return GridScreen.measure(list, listing)
@@ -69,6 +70,26 @@ describe('GridScreen', () => {
     ['true for a distance that brings it in', -768, 1, true],
   ])('says a photo is partly shown after a scroll: %s', (_, top, distance, isShown) => {
     expect(measureAt(top).isPartlyShownAfter(distance, 0)).toBe(isShown)
+  })
+
+  describe('with taller cells', () => {
+    const TALLER = 624
+
+    it('reads the cell height off the list', () => {
+      expect(measureAt(0, TALLER).rows.cellHeight).toBe(TALLER)
+    })
+
+    it('says a photo is cut off where a shorter one would fit', () => {
+      expect(measureAt(CELL_HEIGHT - 768, TALLER).isWhollyShown(0)).toBe(false)
+    })
+
+    it('says a photo is partly shown where a shorter one would have gone', () => {
+      expect(measureAt(CELL_HEIGHT, TALLER).isPartlyShownAfter(0, 0)).toBe(true)
+    })
+
+    it('scrolls down until the end of the taller cell shows', () => {
+      expect(measureAt(0, TALLER).getScrollTo(200)).toBe(200 + TALLER + 16 - 768)
+    })
   })
 
   describe('getScrollTo', () => {

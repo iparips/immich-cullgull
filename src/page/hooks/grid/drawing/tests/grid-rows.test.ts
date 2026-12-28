@@ -32,9 +32,22 @@ describe('GridRows', () => {
       ['true for the same numbers', new GridRows(10, 4), true],
       ['false for another number of photos', new GridRows(11, 4), false],
       ['false for another number of columns', new GridRows(10, 5), false],
+      ['false for another cell height', new GridRows(10, 4, [], 624), false],
       ['false for months', new GridRows(10, 4, [0, 6]), false],
     ])('is %s', (_, other, isEqual) => {
       expect(rows.equals(other)).toBe(isEqual)
+    })
+  })
+
+  describe('with taller cells', () => {
+    const taller = new GridRows(10, 4, [], 624)
+
+    it('puts the next row one cell and gap further down', () => {
+      expect([0, 4, 8].map((index) => taller.getCellTop(index))).toEqual([0, 634, 1268])
+    })
+
+    it('finds the row at a height by the taller cells', () => {
+      expect([633, 634].map((top) => taller.findRowStart(top))).toEqual([0, 4])
     })
   })
 

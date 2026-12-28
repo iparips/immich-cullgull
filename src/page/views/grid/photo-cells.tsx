@@ -5,6 +5,7 @@ import type { GridListing } from '../../hooks/grid/drawing/grid-listing'
 import type { GridPlace } from '../../hooks/grid/drawing/grid-place'
 import { GridRows } from '../../hooks/grid/drawing/grid-rows'
 import { useDrawnPhotos } from '../../hooks/grid/drawing/use-drawn-photos'
+import { ThumbnailSize } from '../../hooks/grid/thumbnails/thumbnail-size'
 import type { CullSession } from '../../session/cull-session'
 import { AlbumCell } from './album-cell'
 import { MonthHeading } from './month-heading'
@@ -21,7 +22,7 @@ function getMonthLabels({ months }: GridListing): Map<number, string> {
 function getListStyle({ heightAbove, heightBelow }: DrawnPhotos): CSSProperties {
   return {
     rowGap: GridRows.GAP,
-    '--cell-height': `${GridRows.CELL_HEIGHT}px`,
+    '--cell-height': `${ThumbnailSize.SMALLEST.cellHeight}px`,
     '--heading-height': `${GridRows.HEADING_HEIGHT}px`,
     '--height-above': `${heightAbove}px`,
     '--height-below': `${heightBelow}px`,
