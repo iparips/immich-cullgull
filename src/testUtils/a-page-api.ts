@@ -1,6 +1,15 @@
 import { vi } from 'vitest'
 import { PageApi } from '../page-api/page-api'
 
+function spyOnAlbumChanges(api: PageApi) {
+  return {
+    listAddableAlbums: vi.spyOn(api, 'listAddableAlbums'),
+    addToAlbum: vi.spyOn(api, 'addToAlbum'),
+    addToNewAlbum: vi.spyOn(api, 'addToNewAlbum'),
+    removeFromAlbum: vi.spyOn(api, 'removeFromAlbum'),
+  }
+}
+
 /** A PageApi whose every request a test has to answer. */
 export function aPageApi() {
   const api = new PageApi(() => Promise.reject(new Error('No request may leave a test')))
@@ -16,9 +25,7 @@ export function aPageApi() {
     archive: vi.spyOn(api, 'archive'),
     readWeeklyPicks: vi.spyOn(api, 'readWeeklyPicks'),
     undo: vi.spyOn(api, 'undo'),
-    listAddableAlbums: vi.spyOn(api, 'listAddableAlbums'),
-    addToAlbum: vi.spyOn(api, 'addToAlbum'),
-    addToNewAlbum: vi.spyOn(api, 'addToNewAlbum'),
+    ...spyOnAlbumChanges(api),
     downloadFullSize: vi.spyOn(api, 'downloadFullSize'),
   }
 }

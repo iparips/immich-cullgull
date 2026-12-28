@@ -510,7 +510,7 @@ dialog::backdrop {
 /* AlbumMenu sets --pointer-x and --pointer-y. Its size is fixed, so that it always fits the window. */
 .album-menu {
   --menu-width: 280px;
-  --menu-height: min(420px, 100vh - 16px);
+  --menu-height: min(560px, 100vh - 16px);
   position: fixed;
   inset: auto;
   top: max(8px, min(var(--pointer-y), 100vh - var(--menu-height) - 8px));
@@ -533,6 +533,8 @@ dialog::backdrop {
   gap: 10px;
   height: 100%;
   padding: 14px 16px;
+  /* Only in a window too low for both lists. */
+  overflow-y: auto;
 }
 
 .album-menu-content > * {
@@ -544,14 +546,55 @@ dialog::backdrop {
   font-size: 16px;
 }
 
-.album-menu input {
+.album-menu h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.album-menu [role='alert'] {
+  margin: 0;
+}
+
+.album-menu input[type='text'] {
   width: 100%;
   background: var(--background);
 }
 
+/* It scrolls by itself, so that many albums leave room for those to add to. */
+.ticked-albums {
+  max-height: calc(var(--menu-height) * 0.4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ticked-albums p {
+  margin: 0;
+}
+
+.ticked-albums label {
+  display: flex;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.ticked-albums input {
+  flex: none;
+}
+
+.ticked-albums span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticked-albums label:has(:disabled, [aria-disabled='true']),
+.album-menu button[aria-disabled='true'] {
+  opacity: 0.5;
+}
+
 .album-menu .album-menu-list {
   flex: 1;
-  min-height: 0;
+  min-height: 80px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -569,13 +612,13 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-.album-menu label {
+.album-menu form label {
   display: block;
   margin-bottom: 10px;
   color: var(--muted);
 }
 
-.album-menu label input {
+.album-menu form label input {
   margin-top: 6px;
   color: var(--text);
 }

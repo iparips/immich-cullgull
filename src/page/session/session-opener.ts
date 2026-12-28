@@ -24,6 +24,7 @@ export class SessionOpener {
     try {
       this.sessionRepository.setOtherAlbums(await this.api.readOtherAlbums(albumId))
     } catch (error) {
+      this.sessionRepository.change({ hasOtherAlbumsFailed: true })
       const message = 'Other albums could not be read, so nothing can be deleted. Reload the page.'
       this.sessionRepository.addToMessage(`${message} ${(error as Error).message}`)
     }

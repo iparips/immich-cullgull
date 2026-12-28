@@ -6,12 +6,18 @@ import type { UndoHistory } from './undo/undo-history'
 
 export interface SessionContents {
   state: CullState
-  /** Null while still being read. */
+  /** Null while still being read, or when it could not be. */
   otherAlbums: OtherAlbumsByPhoto | null
+  hasOtherAlbumsFailed: boolean
+  /** By album ID, each album with a request under way. Another change to it is ignored meanwhile. */
+  changingAlbums: ReadonlyMap<string, 'adding' | 'removing'>
   hasUnsavedMarks: boolean
   isTrashOn: boolean
   hasMistralKey: boolean
-  /** True while photos move, or move back. Every change but adding to an album is ignored meanwhile. */
+  /**
+   * True while photos move, or move back, those of the open album included. Every change is ignored
+   * meanwhile, but for those to other albums.
+   */
   isMoving: boolean
   fullSizePixelBudget: number
   message: string | null
@@ -42,6 +48,8 @@ export interface CullSession extends SessionContents {
   /** Takes back the latest cull, delete or archive. Photos return with their marks. */
   undo(): Promise<void>
   addToAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<void>
+  /** Returns the photos that came out, which are those to put back. */
+  removeFromAlbum(photoIds: readonly string[], album: NamedAlbum): Promise<readonly string[]>
   /** Makes the album with the photos in it. */
   addToNewAlbum(photoIds: readonly string[], name: string): Promise<void>
 }

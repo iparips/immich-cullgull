@@ -83,6 +83,18 @@ describe('PageApi', () => {
       })
       expect(answer).toEqual(outcome)
     })
+
+    it('sends the photos and returns the outcome from removeFromAlbum', async () => {
+      fetchFn.mockResolvedValue(Response.json(outcome))
+
+      const answer = await api.removeFromAlbum('album-2', ['a', 'b'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums/album-2/remove-photos', {
+        method: 'POST',
+        body: '{"photoIds":["a","b"]}',
+      })
+      expect(answer).toEqual(outcome)
+    })
   })
 
   describe('changing', () => {

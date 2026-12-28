@@ -16,7 +16,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 6. [Picks](#picks)
 7. [Culls](#culls)
 8. [Archiving](#archiving)
-9. [Adding To An Album](#adding-to-an-album)
+9. [Albums Of A Photo](#albums-of-a-photo)
 10. [Summarising Screenshots](#summarising-screenshots)
 11. [Finishing A Group](#finishing-a-group)
 12. [The Timeline](#the-timeline)
@@ -33,7 +33,7 @@ This is an unofficial project. It is not affiliated with Immich. It was written 
 - Marks each photo as a keeper or to be deleted, and archives photos at once. Immich favourites show a star and start out as keepers.
 - Deletes a group's unpicked photos, or only the culled ones, with one button each. Closing the group takes you back to its place in the album. Undo takes culls, deletes and archives back, one at a time. The other albums a photo is in show first.
 - Opens one album, or every photo in your Immich timeline, a year at a time if you like.
-- Lists the albums a photo is in on its card. Adds photos to another album, or to a new one, from a right-click menu.
+- Lists the albums a photo is in on its card. From a right-click menu, takes photos out of them, or adds photos to another album or a new one.
 - Shows an album under a heading for each month, if you like.
 - Finds an album by name, and sorts the list by age, name or number of photos.
 - Copies a photo's file name, from the symbol beside it, to search for in Immich.
@@ -48,11 +48,12 @@ You need [Bun](https://bun.sh) and a running Immich server.
 2. In Immich, create an API key under Account Settings, API Keys, with the permissions below.
 3. Copy .env.example to .env, then fill in your Immich address and the key.
 
-The key needs these eleven permissions:
+The key needs these twelve permissions:
 
 - album.read
 - album.create
 - albumAsset.create
+- albumAsset.delete
 - asset.read
 - asset.view
 - asset.download
@@ -62,7 +63,7 @@ The key needs these eleven permissions:
 - tag.create
 - tag.asset
 
-Only archiving and changing favourites use asset.update. Only adding photos to albums uses albumAsset.create, and only making a new album uses album.create. Without them, everything else still works.
+Only archiving and changing favourites use asset.update. Only adding photos to albums uses albumAsset.create, only taking them out uses albumAsset.delete, and only making a new album uses album.create. Without them, everything else still works.
 
 The key stays in .env, which git ignores. Only the page's own server reads it, and it never reaches the browser.
 
@@ -156,14 +157,24 @@ Archiving happens at once, and the undo button takes it back. It needs no mark, 
 - Archived photos stay in their albums in Immich, but this page never shows or deletes them. So an album can show fewer photos here than its count in the list.
 - To get a photo back later, open Archive in Immich, select the photo and unarchive it.
 
-## Adding To An Album
+## Albums Of A Photo
 
-Right-click a photo in the album grid to add it to another album. Right-click a selected photo to add every selected one. The menu says how many it will add.
+Each card in the album grid lists the other albums the photo is in. When they do not all fit, the card says how many more there are.
+
+Right-click a photo to see every album it is in, and to add it to another. Right-click a selected photo to do the same for every selected one. The menu says how many photos it is for.
+
+To take the photos out of an album, untick it. They leave it at once, and the menu stays open.
+
+- The photos stay in your library and in their other albums. Taken out of the album you are in, they leave the grid.
+- "Beach, 3 of 5" means that three of the five photos are in Beach. Unticking it takes out those three.
+- You cannot untick a shared album that you may only view.
+
+To add the photos to an album, choose it from the list below.
 
 - The last album you added to here is at the top, and the rest run from Z to A. Type in the search bar to find one by name.
 - "New album" asks for a name, and makes the album with the photos in it.
-- The photos stay in the album you are in, with their marks. To take one out of an album again, use Immich.
-- Shared albums that you may only view are not listed.
+- The photos stay in the album you are in, with their marks.
+- Albums that hold all the photos already are not listed, nor are shared albums that you may only view.
 - The page remembers the last album in state/last-album.txt. Until your first add, or after you delete that file, the album that Immich updated last is at the top.
 
 ## Summarising Screenshots

@@ -53,7 +53,7 @@ describe('AlbumGrid', () => {
 
       fireEvent.contextMenu(getPhoto('a'))
 
-      expect(screen.getByText('Add 2 photos')).toBeTruthy()
+      expect(screen.getByText('Albums of 2 photos')).toBeTruthy()
     })
 
     it('acts on a photo outside the selection alone, and moves neither it nor the focus', () => {
@@ -61,7 +61,7 @@ describe('AlbumGrid', () => {
 
       fireEvent.contextMenu(getPhoto('c'))
 
-      expect(screen.getByText('Add 1 photo')).toBeTruthy()
+      expect(screen.getByText('Albums of 1 photo')).toBeTruthy()
       expect(getSelectedIds()).toEqual(['a', 'b'])
       expect(getFocusedIds()).toEqual(['b'])
     })

@@ -81,7 +81,7 @@ describe('useCullSession', () => {
 
       await openAlbum()
 
-      expect(getSession().otherAlbums).toBeNull()
+      expect(getSession()).toMatchObject({ otherAlbums: null, hasOtherAlbumsFailed: true })
       expect(getSession().message).toBe(
         'Other albums could not be read, so nothing can be deleted. Reload the page. Immich said no',
       )

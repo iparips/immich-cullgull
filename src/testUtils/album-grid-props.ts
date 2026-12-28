@@ -14,7 +14,7 @@ export function albumGridProps() {
     onCompare: vi.fn(),
     onView: vi.fn(),
     api: aPageApi().api,
-    openAlbumId: 'album-1',
+    openAlbum: { id: 'album-1', name: 'Holiday' },
     startSelectedIds: [],
     onSummarise: vi.fn(),
   }

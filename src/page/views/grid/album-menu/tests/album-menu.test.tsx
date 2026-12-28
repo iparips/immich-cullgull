@@ -22,7 +22,7 @@ describe('AlbumMenu', () => {
     render(
       <AlbumMenu
         {...{ api: fake.api, session, onClose }}
-        openAlbumId="album-1"
+        openAlbum={{ id: 'album-1', name: 'Holiday' }}
         target={new AlbumMenuTarget(['a', 'b'], 10, 20)}
       />,
     )
@@ -52,13 +52,19 @@ describe('AlbumMenu', () => {
 
   afterEach(cleanup)
 
-  it('opens at the pointer, and says how many photos it adds', async () => {
+  it('opens at the pointer, and says how many photos it is for', async () => {
     await renderWithAlbums()
 
     expect(getDialog().open).toBe(true)
-    expect(screen.getByText('Add 2 photos')).toBeTruthy()
+    expect(screen.getByText('Albums of 2 photos')).toBeTruthy()
     expect(getDialog().style.getPropertyValue('--pointer-x')).toBe('10px')
     expect(getDialog().style.getPropertyValue('--pointer-y')).toBe('20px')
+  })
+
+  it('puts the focus in the search bar when it opens', async () => {
+    await renderWithAlbums()
+
+    expect(document.activeElement).toBe(screen.getByLabelText('Find an album'))
   })
 
   it('says that the albums are being read, and offers a new one', () => {
@@ -160,7 +166,7 @@ describe('AlbumMenu', () => {
   it('stays open when the press is inside its content', async () => {
     await renderWithAlbums()
 
-    fireEvent.mouseDown(screen.getByText('Add 2 photos'))
+    fireEvent.mouseDown(screen.getByText('Albums of 2 photos'))
 
     expect(onClose).not.toHaveBeenCalled()
   })

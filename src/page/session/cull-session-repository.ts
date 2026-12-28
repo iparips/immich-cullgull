@@ -8,6 +8,8 @@ import { UndoHistory } from './undo/undo-history'
 const NOTHING_READ_YET: SessionContents = {
   state: new CullState(new CullAlbum([], PhotoMarks.build(), new Set()), [], null),
   otherAlbums: null,
+  hasOtherAlbumsFailed: false,
+  changingAlbums: new Map(),
   hasUnsavedMarks: false,
   isTrashOn: false,
   hasMistralKey: false,
@@ -60,6 +62,16 @@ export class CullSessionRepository {
     const { otherAlbums } = this.contents
     if (otherAlbums) this.change({ otherAlbums: change.applyTo(otherAlbums) })
     else this.changesBeforeRead = [...this.changesBeforeRead, change]
+  }
+
+  startAlbum(albumId: string, kind: 'adding' | 'removing'): void {
+    const changingAlbums = new Map([...this.contents.changingAlbums, [albumId, kind]])
+    this.change({ changingAlbums, message: null })
+  }
+
+  finishAlbum(albumId: string): void {
+    const others = [...this.contents.changingAlbums].filter(([id]) => id !== albumId)
+    this.change({ changingAlbums: new Map(others) })
   }
 
   addToMessage(text: string): void {
