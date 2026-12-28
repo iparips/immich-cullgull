@@ -1,0 +1,32 @@
+# Settings and Saved Data
+
+## Settings
+
+Settings live in .env. Start the page again after changing one.
+
+| Setting             | Needed   | What it is                                                                                                                |
+|---------------------|----------|---------------------------------------------------------------------------------------------------------------------------|
+| IMMICH_SERVER_URL   | Yes      | The address of your Immich server, without /api                                                                           |
+| IMMICH_API_KEY      | Yes      | An Immich API key with the permissions in the [README](../../README.md#api-key-permissions)                               |
+| FULL_SIZE_MEMORY_GB | Optional | Gigabytes full-size photos may use, 1.6 by default. [When to lower it](9-troubleshooting.md#a-slow-page-or-a-crashed-tab) |
+| MISTRAL_API_KEY     | Optional | Turns on [summarising screenshots](7-summarising-screenshots.md)                                                          |
+| MISTRAL_MODEL       | Optional | The API model ID of another Mistral-hosted model that takes images                                                        |
+
+Git ignores .env. Only the page's own server reads the keys, and they never reach the browser.
+
+## Kept in Immich
+
+- A pick is the tag "pick", and a cull is the tag "to-be-deleted". You can see and search for both in Immich.
+- Immich also writes the tags to the photo's .xmp file.
+
+## Kept in the Browser
+
+Groups are kept for each album, in the browser you made them in. Clearing the browser's data for localhost also clears the groups. With one album open in two tabs, the last change to the groups wins.
+
+## Kept on Disk
+
+| File                          | Remembers                        | If you delete it                                       |
+|-------------------------------|----------------------------------|--------------------------------------------------------|
+| state/looked-at.txt           | Photos you have looked at        | "Auto group" offers them again                         |
+| state/unpicked-favourites.txt | Favourites you unpicked          | They are picked again                                  |
+| state/last-album.txt          | The last ten albums you added to | The add list starts with the album Immich updated last |
