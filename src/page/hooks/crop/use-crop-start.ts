@@ -11,12 +11,12 @@ export interface ReadCropStart {
 const NOT_READ: ReadCropStart = { start: null, failure: null }
 
 export function useCropStart(api: PageApi, photoId: string): ReadCropStart {
-  const [read, setRead] = useState(NOT_READ)
+  const [read, setRead] = useState({ ...NOT_READ, photoId })
 
   useEffect(() => {
     const closing = new AbortController()
     const show = (shown: ReadCropStart) => {
-      if (!closing.signal.aborted) setRead(shown)
+      if (!closing.signal.aborted) setRead({ ...shown, photoId })
     }
     api.readCropStart(photoId, closing.signal).then(
       (start) => show({ start, failure: null }),
@@ -29,5 +29,6 @@ export function useCropStart(api: PageApi, photoId: string): ReadCropStart {
     return () => closing.abort()
   }, [api, photoId])
 
-  return read
+  // Nothing of the photo asked for before.
+  return read.photoId === photoId ? read : NOT_READ
 }

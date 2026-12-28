@@ -39,8 +39,8 @@ describe('AlbumView, cropping the open photo', () => {
 
   it('closes the tool, and shows the picture under its new version', async () => {
     renderAlbum(fake, album, '/photo/a')
-    await screen.findByText('Crop (C)')
-    press('c')
+    await screen.findByText('Crop (R)')
+    press('r')
     fireEvent.click(await screen.findByText('3:2'))
 
     press('Enter')
@@ -60,8 +60,8 @@ describe('AlbumView, cropping the open photo', () => {
       fake.saveCrop.mockResolvedValue({ photo: newPhoto, undo, failure: null })
       fake.undoCrop.mockResolvedValue({ photo, failure: null })
       renderAlbum(fake, album, '/photo/a')
-      await screen.findByText('Crop (C)')
-      press('c')
+      await screen.findByText('Crop (R)')
+      press('r')
       await screen.findByRole('slider')
       press('ArrowRight')
       press('Enter')
@@ -131,7 +131,7 @@ describe('AlbumView, cropping the open photo', () => {
     it('opens the tool on the original, with the frame of the crop, to change it', async () => {
       await saveTilted()
       stubElementSize(1000, 1000)
-      press('c')
+      press('r')
 
       await screen.findByText('0.1°')
       const cropped = await screen.findByAltText('a-cropped.jpg')
@@ -143,6 +143,31 @@ describe('AlbumView, cropping the open photo', () => {
       const [photoId, { frame }] = fake.saveCrop.mock.calls[1]
       expect(photoId).toBe('a')
       expect(frame.tilt).toBe(0.2)
+    })
+
+    it('opens the original again after a reload', async () => {
+      await saveTilted()
+      cleanup()
+      const contents = await fake.api.readAlbum('album-1')
+      fake.readAlbum.mockResolvedValue({ ...contents, photos: [newPhoto] })
+      renderAlbum(fake, album, '/photo/z')
+      await screen.findByText('Crop (R)')
+
+      press('r')
+
+      await screen.findByText('0.1°')
+      expect(fake.readCropStart.mock.lastCall?.[0]).toBe('a')
+    })
+
+    it('opens the new photo itself when the original cannot be read', async () => {
+      await saveTilted()
+      fake.readCropStart.mockRejectedValueOnce(new Error('It is gone.'))
+
+      press('r')
+
+      await screen.findByText('0.0°')
+      expect(fake.readCropStart.mock.lastCall?.[0]).toBe('z')
+      expect(screen.queryByText(/It is gone/)).toBeNull()
     })
 
     it('shows the next photo in an album one may only view', async () => {

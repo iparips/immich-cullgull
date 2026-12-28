@@ -19,6 +19,7 @@ type ReadAsset = Omit<FoundAsset, 'exifInfo'> & {
   livePhotoVideoId?: string | null
   ownerId: string
   isArchived: boolean
+  isTrashed: boolean
   localDateTime: string
   tags?: { value: string }[]
   exifInfo: NonNullable<FoundAsset['exifInfo']> & ReadExif
@@ -35,6 +36,7 @@ export class AssetReader {
       updatedAt: asset.updatedAt,
       isLivePhoto: Boolean(asset.livePhotoVideoId),
       isArchived: asset.isArchived,
+      isTrashed: asset.isTrashed,
       // Immich reads the details first, and draws the pictures last.
       isReady: asset.thumbhash !== null,
       ownerId: asset.ownerId,

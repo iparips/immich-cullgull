@@ -3,8 +3,11 @@ import { aPageApi } from '../../../../testUtils/a-page-api'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import type { AlbumContents } from '../../../../wire/models/album-contents'
 import type { CropOutcome } from '../../../../wire/models/crops/crop-requests'
+import type { Photo } from '../../../../wire/models/photo'
+import { TIMELINE_ID } from '../../../../wire/models/timeline'
 import type { CullSession } from '../../cull-session'
 import { CullSessionFactory } from '../../cull-session-factory'
+import { EarlierCrop } from '../earlier-crop'
 
 const FIRST = { centreX: 500, centreY: 400, width: 300, height: 200, tilt: 2 }
 const SECOND = { ...FIRST, tilt: 3 }
@@ -19,25 +22,29 @@ const ALBUM: AlbumContents = {
   ...{ isTrashOn: true, hasMistralKey: true, fullSizePixelBudget: 9 },
 }
 
+const aNewPhoto = (id: string) => ({ ...A, id, fileName: `${id}.jpg` })
 const anOutcome = (id: string): CropOutcome => {
   const albums = [OPEN, TREES]
   const original = { photoId: 'a', albums, isFavourite: false, mark: 'none' as const }
-  const photo = { ...A, id, fileName: `${id}.jpg` }
-  return { photo, undo: { kind: 'replacement', original }, failure: null }
+  return { photo: aNewPhoto(id), undo: { kind: 'replacement', original }, failure: null }
 }
 
 describe('SessionRecropper', () => {
   let fake: ReturnType<typeof aPageApi>
   let session: CullSession
-  const openAndCrop = async (album = ALBUM) => {
+  const open = async (album: AlbumContents, albumId = OPEN.id) => {
     fake.readAlbum.mockResolvedValue(album)
     const keepSession = (changed: CullSession) => {
       session = changed
     }
     const { signal } = new AbortController()
-    await CullSessionFactory.open(fake.api, OPEN.id, keepSession, signal)
+    await CullSessionFactory.open(fake.api, albumId, keepSession, signal)
+  }
+  const openAndCrop = async (album = ALBUM) => {
+    await open(album)
     await session.saveCrop('a', FIRST)
   }
+  const reopenIn = (albumId: string, photo: Photo) => open({ ...ALBUM, photos: [photo] }, albumId)
   const getIds = () => session.state.album.photos.map(({ id }) => id).toSorted()
 
   beforeEach(() => {
@@ -126,6 +133,52 @@ describe('SessionRecropper', () => {
     expect(fake.readAlbum).toHaveBeenCalledOnce()
     expect(fake.saveCrop).toHaveBeenCalledOnce()
     expect(session.isMoving).toBe(false)
+  })
+
+  it('goes on after a reload, with the photo in an album it joined since', async () => {
+    await openAndCrop()
+    fake.readOtherAlbums.mockResolvedValue({ y: [OPEN] })
+    await reopenIn(PRINTS.id, aNewPhoto('y'))
+
+    await session.saveCrop('y', SECOND)
+
+    const albums = [{ id: PRINTS.id, name: 'the open album' }, OPEN]
+    expect(fake.undoCrop.mock.calls[0][1]).toMatchObject({ original: { photoId: 'a', albums } })
+    expect(fake.saveCrop.mock.calls[1][0]).toBe('a')
+  })
+
+  it('names no open album in the timeline', async () => {
+    await openAndCrop()
+    fake.readOtherAlbums.mockResolvedValue({})
+    await reopenIn(TIMELINE_ID, aNewPhoto('y'))
+
+    await session.saveCrop('y', SECOND)
+
+    expect(fake.undoCrop.mock.calls[0][1]).toMatchObject({ original: { albums: [] } })
+  })
+
+  it('keeps the albums of the first crop while the others cannot be read', async () => {
+    await openAndCrop()
+    fake.readOtherAlbums.mockRejectedValue(new Error('No answer'))
+    await reopenIn(OPEN.id, aNewPhoto('y'))
+
+    await session.saveCrop('y', SECOND)
+
+    expect(fake.undoCrop.mock.calls[0][1]).toMatchObject({ original: { albums: [OPEN, TREES] } })
+  })
+
+  it('crops the new photo itself once it was edited, or its crop was undone', async () => {
+    await openAndCrop()
+    await reopenIn(OPEN.id, { ...aNewPhoto('y'), isEdited: true })
+    expect(EarlierCrop.find(session, 'y')).toBeNull()
+
+    await reopenIn(OPEN.id, aNewPhoto('y'))
+    expect(EarlierCrop.find(session, 'y')).not.toBeNull()
+
+    await session.saveCrop('y', SECOND)
+    await session.undo()
+    await reopenIn(OPEN.id, aNewPhoto('z'))
+    expect(EarlierCrop.find(session, 'z')).toBeNull()
   })
 
   it("crops the new photo itself while Immich's trash is off", async () => {

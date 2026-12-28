@@ -2,6 +2,7 @@ import { CullAlbum, CullState, PhotoMarks, type PhotoOrder } from '../../culling
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { AlbumChange } from './albums/album-change'
+import { CropRepository } from './crops/crop-repository'
 import { ReplacedPhotos } from './crops/replaced-photos'
 import type { SessionContents } from './cull-session'
 import type { GroupRepository } from './group-repository'
@@ -21,6 +22,7 @@ const NOTHING_READ_YET: SessionContents = {
   message: null,
   history: new UndoHistory(),
   replacedPhotos: new ReplacedPhotos(),
+  earlierCrops: new Map(),
 }
 
 const GROUPS_NOT_KEPT = 'The groups could not be kept in this browser, so a reload will lose them.'
@@ -52,13 +54,14 @@ export class CullSessionRepository {
     this.change({ state: changeFn(this.contents.state) })
   }
 
-  /** Shows an album just read, with the groups kept in the browser. */
+  /** Shows an album just read, with the groups and crops kept in the browser. */
   openAlbum(contents: AlbumContents, order: PhotoOrder): void {
     const { album, settings } = CullSessionRepository.splitContents(contents)
     const kept = new CullState(album, this.groupRepository.read(), null)
     // Drops the photos that have gone since from the groups.
     const state = kept.replaceAlbum(album).sortPhotos(order)
-    this.change({ ...settings, isAlbumRead: true, state })
+    const earlierCrops = new CropRepository().read()
+    this.change({ ...settings, isAlbumRead: true, state, earlierCrops })
   }
 
   /** Keeps the order the photos are in. */

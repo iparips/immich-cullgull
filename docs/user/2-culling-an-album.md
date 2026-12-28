@@ -60,7 +60,7 @@ A cull marks a photo for deletion.
 
 ## Cropping and Straightening
 
-With one photo open, press "Crop" or C. Enter saves, R resets and Escape cancels.
+With one photo open, press "Crop" or R. Enter saves, R resets and Escape cancels.
 
 - Drag a corner of the frame to make the crop smaller or larger. It keeps its shape, and the frame fills the view again once you let go.
 - Choose landscape or portrait and a shape, or keep the photo's own with "Original".
@@ -75,7 +75,8 @@ What saving does depends on the tilt:
 - The original then goes to Immich's archive, out of its albums and without its favourite, pick or cull.
 - A live photo always becomes a new photo, without its motion.
 - A shared album you may only view keeps the original, and the new photo does not join it.
-- Until you reload the page, opening the crop tool on such a new photo shows the original with your frame on it, so that you can change it. Saving replaces the new photo, which goes to Immich's trash. This needs Immich's trash switched on.
+- Opening the crop tool on such a new photo shows the original, from Immich's archive, with your frame on it, so that you can change it. Saving replaces the new photo, which goes to Immich's trash.
+- That works in the browser you cropped in, for your last 500 crops. The tool opens the new photo itself when the original is gone, when you edited the new photo in Immich, or while Immich's trash is off.
 - Undo takes a crop back. A new photo goes to Immich's trash, and the original returns to where it was, even after you changed the crop.
 - Faces you tagged by hand have to be tagged again on a new photo.
 

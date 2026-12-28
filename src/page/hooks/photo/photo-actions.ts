@@ -101,7 +101,7 @@ export class PhotoActions {
       }),
       new Shortcut('Make a favourite, or undo it', { f: () => this.toggleFavourite() }),
       new Shortcut('Archive', { 'Shift+A': () => this.archive.run() }),
-      ...(this.canCrop ? [new Shortcut('Crop', { c: () => this.crop() })] : []),
+      ...(this.canCrop ? [new Shortcut('Crop', { r: () => this.crop() })] : []),
     ]
   }
 }

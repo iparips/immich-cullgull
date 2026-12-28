@@ -12,7 +12,7 @@ import { SessionUndoer, type StepUndoers } from './undo/session-undoer'
 /** Undo is among them, since it can take back a cull, and so are crops, which it takes back too. */
 export type MarkChanges = Pick<
   CullSession,
-  'toggleMark' | 'cull' | 'toggleFavourite' | 'undo' | 'saveCrop'
+  'toggleMark' | 'cull' | 'toggleFavourite' | 'undo' | 'saveCrop' | 'forgetEarlierCrop'
 >
 
 export class MarkChangesFactory {
@@ -33,7 +33,16 @@ export class MarkChangesFactory {
       cull: (photoIds) => culler.cull(photoIds),
       toggleFavourite: (photoId) => markSaver.toggleFavourite(photoId),
       undo: () => undoer.undo(),
+      ...MarkChangesFactory.buildCropChanges(cropper),
+    }
+  }
+
+  private static buildCropChanges(
+    cropper: SessionCropper,
+  ): Pick<CullSession, 'saveCrop' | 'forgetEarlierCrop'> {
+    return {
       saveCrop: (photoId, frame) => cropper.save(photoId, frame),
+      forgetEarlierCrop: (photoId) => cropper.forget(photoId),
     }
   }
 

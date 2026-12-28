@@ -25,6 +25,7 @@ export interface AssetDetails {
   updatedAt: string
   isLivePhoto: boolean
   isArchived: boolean
+  isTrashed: boolean
   /** False until Immich has read the file and drawn its pictures. */
   isReady: boolean
   ownerId: string
