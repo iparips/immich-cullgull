@@ -3,22 +3,32 @@ import type { useAlbumMenuList } from '../../../hooks/grid/album-menu/use-album-
 
 interface AlbumMenuChoicesProps {
   menuList: ReturnType<typeof useAlbumMenuList>
+  /** Whether a change to the album is under way, when a press on it is ignored. */
+  isChanging: (albumId: string) => boolean
   onChoose: (album: AddableAlbum) => void
   onNewAlbum: () => void
 }
 
 /** The albums the photos can go into, narrowed by name, and the way to a new one. */
-export function AlbumMenuChoices({ menuList, onChoose, onNewAlbum }: AlbumMenuChoicesProps) {
+export function AlbumMenuChoices(props: AlbumMenuChoicesProps) {
+  const { menuList, isChanging, onChoose, onNewAlbum } = props
   const { list, failure, nameText, setNameText } = menuList
   const drawAlbum = (album: AddableAlbum) => (
     <li key={album.id}>
-      <button title={album.name} onClick={() => onChoose(album)}>
+      <button
+        title={album.name}
+        aria-disabled={isChanging(album.id)}
+        onClick={() => {
+          if (!isChanging(album.id)) onChoose(album)
+        }}
+      >
         {album.name}
       </button>
     </li>
   )
   return (
     <>
+      <h3>Add to an album</h3>
       <input
         // Not a search field, where Chrome would clear the text on the first Escape.
         type="text"

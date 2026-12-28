@@ -8,9 +8,12 @@ export class AlbumMenuList {
     readonly others: readonly AddableAlbum[],
   ) {}
 
-  /** At the top is the last album added to here, or else the one Immich updated last. */
-  static build({ albums, lastAlbumId }: AddableAlbums, openAlbumId: string): AlbumMenuList {
-    const offered = albums.filter(({ id }) => id !== openAlbumId)
+  /** Leaves out those in fullIds, which adding would not change. At the top is the last album added to here, or else the one Immich updated last. */
+  static build(
+    { albums, lastAlbumId }: AddableAlbums,
+    fullIds: ReadonlySet<string>,
+  ): AlbumMenuList {
+    const offered = albums.filter(({ id }) => !fullIds.has(id))
     const top =
       offered.find(({ id }) => id === lastAlbumId) ?? AlbumMenuList.findLastUpdated(offered)
     const others = offered.filter((album) => album !== top)

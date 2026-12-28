@@ -3,6 +3,7 @@ import type { AlbumAddOutcome } from '../../../wire/models/album-adds/album-add-
 import type { NamedAlbum } from '../../../wire/models/album-summary'
 import { AlbumAddReport } from './album-add-report'
 import { AlbumChange } from './album-change'
+import { AlbumChangeBlocker } from './album-change-blocker'
 import type { CullSessionRepository } from '../cull-session-repository'
 
 /** Adds while photos move too, since the two change nothing of each other's. */
@@ -13,8 +14,12 @@ export class SessionAlbumAdder {
   ) {}
 
   async addToAlbum(photoIds: readonly string[], { id, name }: NamedAlbum): Promise<void> {
+    // The open album is never offered to add to.
+    if (AlbumChangeBlocker.isBlocked(this.sessionRepository.get(), id, false)) return
+    this.sessionRepository.startAlbum(id, 'adding')
     const failureText = `The photos were not added to "${name}".`
     await this.send(name, failureText, () => this.api.addToAlbum(id, photoIds))
+    this.sessionRepository.finishAlbum(id)
   }
 
   async addToNewAlbum(photoIds: readonly string[], name: string): Promise<void> {

@@ -1,29 +1,33 @@
 import { type CSSProperties, type MouseEvent, useState } from 'react'
 import type { PageApi } from '../../../../page-api'
 import type { AddableAlbum } from '../../../../wire/models/album-adds/addable-albums'
+import type { NamedAlbum } from '../../../../wire/models/album-summary'
 import type { AlbumMenuTarget } from '../../../hooks/grid/album-menu/album-menu-target'
 import { useAlbumMenuList } from '../../../hooks/grid/album-menu/use-album-menu-list'
+import { useAlbumTicks } from '../../../hooks/grid/album-menu/use-album-ticks'
 import { useModal } from '../../../hooks/grid/album-menu/use-modal'
 import type { CullSession } from '../../../session/cull-session'
 import { countPhotos } from '../../../session/moves/move-report'
 import { AlbumMenuChoices } from './album-menu-choices'
 import { NewAlbumForm } from './new-album-form'
+import { TickedAlbums } from './ticked-albums'
 
 interface AlbumMenuProps {
   api: PageApi
   session: CullSession
-  openAlbumId: string
+  openAlbum: NamedAlbum
   target: AlbumMenuTarget
   onClose: () => void
 }
 
-/** Adds the photos right-clicked to the album chosen, or to a new one. */
-export function AlbumMenu({ api, session, openAlbumId, target, onClose }: AlbumMenuProps) {
+/** The albums of the photos right-clicked: those to take them out of, and those to add them to. */
+export function AlbumMenu({ api, session, openAlbum, target, onClose }: AlbumMenuProps) {
   const dialogRef = useModal()
-  const menuList = useAlbumMenuList(api, openAlbumId)
   const [isNamingAlbum, setIsNamingAlbum] = useState(false)
   const { photoIds, x, y } = target
-  const heading = `Add ${countPhotos(photoIds.length)}`
+  const { ticks, toggle, hasChanged } = useAlbumTicks(session, openAlbum, photoIds)
+  const menuList = useAlbumMenuList(api, ticks.fullIds)
+  const heading = `Albums of ${countPhotos(photoIds.length)}`
   // Its content fills the dialog, so only a press outside has the dialog itself as its target.
   const closeOnPressOutside = (event: MouseEvent) => {
     if (event.target === event.currentTarget) onClose()
@@ -50,12 +54,21 @@ export function AlbumMenu({ api, session, openAlbumId, target, onClose }: AlbumM
         {isNamingAlbum ? (
           <NewAlbumForm initialName={menuList.nameText} onCreate={addToNewAlbum} />
         ) : (
-          <AlbumMenuChoices
-            menuList={menuList}
-            onChoose={addToAlbum}
-            onNewAlbum={() => setIsNamingAlbum(true)}
-          />
+          <>
+            <TickedAlbums
+              {...{ session, ticks }}
+              getAccessFn={menuList.getAccess}
+              onToggle={(row) => void toggle(row)}
+            />
+            <AlbumMenuChoices
+              menuList={menuList}
+              isChanging={(albumId) => session.changingAlbums.has(albumId)}
+              onChoose={addToAlbum}
+              onNewAlbum={() => setIsNamingAlbum(true)}
+            />
+          </>
         )}
+        {hasChanged && session.message && <p role="alert">{session.message}</p>}
       </div>
     </dialog>
   )

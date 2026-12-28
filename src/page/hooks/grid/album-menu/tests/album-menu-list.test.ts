@@ -14,11 +14,12 @@ const recipes = anAddableAlbum({
   updatedAt: '2026-02-01T00:00:00.000Z',
 })
 const albums = [beach, prints, recipes]
+const OPEN = new Set(['open'])
 
 describe('AlbumMenuList', () => {
   describe('build', () => {
     it('puts the last album at the top, though another was updated later', () => {
-      const list = AlbumMenuList.build({ albums, lastAlbumId: 'beach' }, 'open')
+      const list = AlbumMenuList.build({ albums, lastAlbumId: 'beach' }, OPEN)
 
       expect(list).toEqual({ top: beach, others: [recipes, prints] })
     })
@@ -27,13 +28,16 @@ describe('AlbumMenuList', () => {
       ['is not listed', 'gone'],
       ['was never written', null],
     ])('puts the album updated last at the top when the last album %s', (_, lastAlbumId) => {
-      const list = AlbumMenuList.build({ albums, lastAlbumId }, 'open')
+      const list = AlbumMenuList.build({ albums, lastAlbumId }, OPEN)
 
       expect(list.top).toBe(prints)
     })
 
-    it('leaves out the open album, though it is the last one and was updated last', () => {
-      const list = AlbumMenuList.build({ albums, lastAlbumId: 'prints' }, 'prints')
+    it('leaves out the full albums, though one is the last and was updated last', () => {
+      const list = AlbumMenuList.build(
+        { albums, lastAlbumId: 'prints' },
+        new Set(['open', 'prints']),
+      )
 
       expect(list).toEqual({ top: recipes, others: [beach] })
     })
@@ -43,13 +47,13 @@ describe('AlbumMenuList', () => {
         anAddableAlbum({ id: name, name }),
       )
 
-      const list = AlbumMenuList.build({ albums: [...trips, beach], lastAlbumId: 'beach' }, 'open')
+      const list = AlbumMenuList.build({ albums: [...trips, beach], lastAlbumId: 'beach' }, OPEN)
 
       expect(list.others.map(({ name }) => name)).toEqual(['Trip 10', 'Trip 9', 'Trip 2'])
     })
 
     it('has no top and no others when there are no albums', () => {
-      const list = AlbumMenuList.build({ albums: [], lastAlbumId: null }, 'open')
+      const list = AlbumMenuList.build({ albums: [], lastAlbumId: null }, OPEN)
 
       expect(list).toEqual({ top: null, others: [] })
     })

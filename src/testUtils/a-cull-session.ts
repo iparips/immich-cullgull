@@ -49,6 +49,7 @@ function buildMockChanges() {
     undo: aMockChange(),
     addToAlbum: aMockChange(),
     addToNewAlbum: aMockChange(),
+    removeFromAlbum: vi.fn(() => Promise.resolve<readonly string[]>([])),
   }
 }
 
@@ -57,6 +58,8 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
   return {
     state: aCullState(),
     otherAlbums: {},
+    hasOtherAlbumsFailed: false,
+    changingAlbums: new Map(),
     hasUnsavedMarks: false,
     isTrashOn: true,
     hasMistralKey: true,

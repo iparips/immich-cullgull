@@ -1,5 +1,6 @@
 import type { AddableAlbums } from '../wire/models/album-adds/addable-albums'
 import type { AlbumAddOutcome } from '../wire/models/album-adds/album-add-outcome'
+import type { AlbumChangeOutcome } from '../wire/models/album-adds/album-change-outcome'
 import type { AlbumContents } from '../wire/models/album-contents'
 import type { AlbumSummary } from '../wire/models/album-summary'
 import type { FetchFn } from '../wire/models/fetch-fn'
@@ -67,6 +68,10 @@ export class PageApi {
 
   addToNewAlbum(name: string, photoIds: readonly string[]): Promise<AlbumAddOutcome> {
     return this.postJson('/api/albums', { name, photoIds })
+  }
+
+  removeFromAlbum(albumId: string, photoIds: readonly string[]): Promise<AlbumChangeOutcome> {
+    return this.postJson(`/api/albums/${albumId}/remove-photos`, { photoIds })
   }
 
   async downloadFullSize(photo: Photo, signal: AbortSignal): Promise<Blob> {

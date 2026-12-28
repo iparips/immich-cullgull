@@ -133,6 +133,26 @@ describe('SessionAlbumAdder', () => {
     })
   })
 
+  describe('addToAlbum, while an add to the same album is under way', () => {
+    it.each([
+      ['an answer', () => Promise.resolve(anOutcome(['a']))],
+      ['an error', () => Promise.reject(new Error('Immich said no'))],
+    ])('sends nothing more, and frees the album after %s', async (_, answerFn) => {
+      await openAlbum()
+      const adding = Promise.withResolvers<AlbumAddOutcome>()
+      fake.addToAlbum.mockReturnValue(adding.promise)
+
+      const added = session.addToAlbum(['a'], BEACH)
+      expect(session.changingAlbums).toEqual(new Map([[BEACH.id, 'adding']]))
+      await session.addToAlbum(['b'], BEACH)
+      adding.resolve(answerFn())
+      await added
+
+      expect(fake.addToAlbum).toHaveBeenCalledOnce()
+      expect(session.changingAlbums).toEqual(new Map())
+    })
+  })
+
   describe('when a move that began before the add ends after it', () => {
     const TRASHED_B = { trashedIds: ['b'], archivedIds: [], keptIds: [], failure: null }
 
