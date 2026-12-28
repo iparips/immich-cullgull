@@ -12,6 +12,7 @@ import {
 } from '../../immich'
 import { MistralRequestSender, MistralSettings } from '../../mistral'
 import { PhotoIdRepository } from '../../photo-ids'
+import { CropServiceFactory } from '../../wiring'
 import { AlbumAdder } from '../album-adds/album-adder'
 import { AlbumRemover } from '../album-adds/album-remover'
 import { RecentAlbumRepository } from '../album-adds/recent-album-repository'
@@ -93,6 +94,19 @@ export function aFakeImmich() {
     restore: vi.spyOn(assetTrasher, 'restore').mockResolvedValue(),
     setFavourite: vi.spyOn(favouriteRepository, 'setFavourite').mockResolvedValue(),
     readImage: vi.spyOn(imageReader, 'readImage'),
+  }
+}
+
+/** A service whose every method is replaced by a mock. */
+export function aFakeCropService() {
+  const cropService = CropServiceFactory.build(
+    new ImmichRequestSender('http://immich.test', 'key', vi.fn()),
+  )
+  return {
+    cropService,
+    readCropStart: vi.spyOn(cropService, 'readStart'),
+    saveCrop: vi.spyOn(cropService, 'save'),
+    undoCrop: vi.spyOn(cropService, 'undo'),
   }
 }
 

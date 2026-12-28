@@ -188,6 +188,10 @@ describe('PageApi', () => {
   })
 
   describe('images', () => {
+    it('leaves out the edit in getWholePreviewUrl', () => {
+      expect(PageApi.getWholePreviewUrl('photo-1')).toBe('/api/photos/photo-1/preview')
+    })
+
     const { signal } = new AbortController()
 
     it('returns the file from downloadFullSize', async () => {

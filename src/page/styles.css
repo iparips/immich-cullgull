@@ -453,6 +453,18 @@ button.link:not(:disabled):hover {
   min-height: 0;
 }
 
+.crop > .blocker {
+  padding: 0 16px;
+}
+
+/* react-easy-crop fills it. */
+.crop-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .control-section {
   display: flex;
   flex-wrap: wrap;

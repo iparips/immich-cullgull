@@ -21,7 +21,7 @@ It is a local web page for culling the photos in your own [Immich](https://immic
 ## Why You Might Like It
 
 - It is quick. Arrows, P to pick, X to cull, N for the next group: your hands stay on the keyboard.
-- It is forgiving. Undo steps back through culls, deletes and archives, and deleted photos wait in Immich's trash.
+- It is forgiving. Undo steps back through culls, deletes, archives and crops, and deleted photos wait in Immich's trash.
 - It knows your favourites. Photos you starred in Immich count as picked from the start.
 - You can stop halfway. Your marks are ordinary Immich tags, and your groups are still there when you come back.
 
@@ -42,9 +42,9 @@ You need [Bun](https://bun.sh) and a running Immich server. This was written aga
 | Marking picks and culls                           | tag.create, tag.asset                                        |
 | Deleting and restoring                            | asset.delete                                                 |
 | Archiving and changing favourites (optional)      | asset.update                                                 |
-| Adding photos to albums, or back again (optional) | albumAsset.create                                            |
+| Adding photos to albums, or back again (optional) | albumAsset.create, and album.create for a new album          |
 | Taking photos out of albums (optional)            | albumAsset.delete                                            |
-| Making a new album (optional)                     | album.create                                                 |
+| Cropping (optional)                               | asset.edit.get, asset.edit.create, asset.edit.delete         |
 
 Without an optional permission, everything else still works.
 
@@ -86,6 +86,7 @@ For a pile of old screenshots of books, films, products and quotes. This is opti
 - Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
+- Crop a photo to a set shape. See [Cropping](docs/user/2-culling-an-album.md#cropping).
 
 ## Before You Delete
 

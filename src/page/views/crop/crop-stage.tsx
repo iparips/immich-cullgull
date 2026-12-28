@@ -1,0 +1,35 @@
+import Cropper from 'react-easy-crop'
+import { PageApi } from '../../../page-api'
+import type { Photo } from '../../../wire/models/photo'
+import { type CropStagePorts, useCropStage } from '../../hooks/crop/use-crop-stage'
+
+interface CropStageProps extends CropStagePorts {
+  photo: Photo
+}
+
+/** The photo behind the frame. */
+export function CropStage({ photo, ...ports }: CropStageProps) {
+  const { areaRef, frameSize, isLoaded, setMedia, placed, gestures } = useCropStage(ports)
+  const { width, height } = frameSize
+  return (
+    <div className="crop-stage" ref={areaRef}>
+      {width > 0 && (
+        <Cropper
+          // The library misses a new size that comes with a new zoom.
+          key={`${width} ${height}`}
+          image={PageApi.getWholePreviewUrl(photo.id)}
+          mediaProps={{ alt: photo.fileName, decoding: 'sync' }}
+          style={{ mediaStyle: isLoaded ? {} : { visibility: 'hidden' } }}
+          cropSize={frameSize}
+          setMediaSize={setMedia}
+          restrictPosition={false}
+          // Its own keys would move the photo, where the tool has others.
+          cropperProps={{ tabIndex: -1, onKeyDown: () => {} }}
+          disableAutomaticStylesInjection
+          {...placed}
+          {...gestures}
+        />
+      )}
+    </div>
+  )
+}

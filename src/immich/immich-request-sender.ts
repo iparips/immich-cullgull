@@ -40,7 +40,17 @@ export class ImmichRequestSender {
     throw new ImmichError(
       this.describeStatus(response.status, `${init.method} ${path}`),
       response.status,
+      await ImmichRequestSender.readReason(response),
     )
+  }
+
+  /** Null when the answer does not say. */
+  private static async readReason(response: Response): Promise<string | null> {
+    const answer = (await response.json().catch(() => null)) as {
+      message?: string | string[]
+    } | null
+    const texts = [answer?.message ?? []].flat()
+    return texts.length === 0 ? null : texts.join(', ')
   }
 
   private describeStatus(status: number, call: string): string {

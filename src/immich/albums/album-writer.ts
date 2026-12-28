@@ -23,7 +23,7 @@ export class AlbumWriter {
     return this.sender
       .sendJson<PhotoAnswer[]>('PUT', `/api/albums/${albumId}/assets`, { ids: photoIds })
       .catch((error: unknown) =>
-        AlbumWriter.throwExplained(error, {
+        ImmichError.throwExplained(error, {
           400: ALBUM_IS_CLOSED,
           403: 'The API key lacks albumAsset.create.',
           404: ALBUM_IS_CLOSED,
@@ -35,7 +35,7 @@ export class AlbumWriter {
     return this.sender
       .sendJson<PhotoAnswer[]>('DELETE', `/api/albums/${albumId}/assets`, { ids: photoIds })
       .catch((error: unknown) =>
-        AlbumWriter.throwExplained(error, {
+        ImmichError.throwExplained(error, {
           400: ALBUM_IS_LOCKED,
           403: 'The API key lacks albumAsset.delete.',
           404: ALBUM_IS_LOCKED,
@@ -50,15 +50,8 @@ export class AlbumWriter {
         assetIds: photoIds,
       })
       .catch((error: unknown) =>
-        AlbumWriter.throwExplained(error, { 403: 'The API key lacks album.create.' }),
+        ImmichError.throwExplained(error, { 403: 'The API key lacks album.create.' }),
       )
     return { id: album.id, photoCount: album.assetCount }
-  }
-
-  /** Keeps the status, and passes on an error that has no message here. */
-  private static throwExplained(error: unknown, messages: Record<number, string>): never {
-    const status = error instanceof ImmichError ? error.status : null
-    const message = status === null ? undefined : messages[status]
-    throw message === undefined ? error : new ImmichError(message, status)
   }
 }

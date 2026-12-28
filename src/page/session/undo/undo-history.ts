@@ -1,18 +1,20 @@
 import type { CullAlbum } from '../../../culling'
 import { AlbumRemoval } from '../albums/album-removal'
+import { CropStep } from '../crops/crop-step'
 import { CullStep } from '../moves/cull-step'
 import type { PhotoMove } from '../moves/photo-move'
 
-export type UndoStep = PhotoMove | CullStep | AlbumRemoval
+export type UndoStep = PhotoMove | CullStep | AlbumRemoval | CropStep
 
-/** The culls, deletes, archives and removals since the album was opened, the latest last. */
+/** The culls, deletes, archives, removals and crops since the album was opened, the latest last. */
 export class UndoHistory {
   constructor(private readonly steps: readonly UndoStep[] = []) {}
 
-  /** One press culls, archives, deletes or takes out of an album, and never two of them. */
+  /** One press does one kind of thing, and never two of them. */
   static describe(step: UndoStep): string {
     if (step instanceof CullStep) return `cull of ${step.photos.length}`
     if (step instanceof AlbumRemoval) return `removal of ${step.photoIds.length}`
+    if (step instanceof CropStep) return 'crop'
     const { archivedIds, trashedIds } = step
     return archivedIds.length > 0
       ? `archive of ${archivedIds.length}`
@@ -31,9 +33,9 @@ export class UndoHistory {
     return left.filter((step) => step !== null).at(-1) ?? null
   }
 
-  /** Leaves out the move and the culls after it. A removal made since stays. */
-  dropFrom(move: PhotoMove): UndoHistory {
-    const index = this.steps.indexOf(move)
+  /** Leaves out the step and the culls after it. A removal made since stays. */
+  dropFrom(undone: PhotoMove | CropStep): UndoHistory {
+    const index = this.steps.indexOf(undone)
     const removalsSince = this.steps.slice(index).filter((step) => step instanceof AlbumRemoval)
     return new UndoHistory([...this.steps.slice(0, index), ...removalsSince])
   }

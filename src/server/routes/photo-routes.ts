@@ -3,9 +3,9 @@ import type { UndoRequest } from '../../wire/models/move-requests'
 import type { PhotoMark } from '../../wire/models/photo-mark'
 import { BadRequest } from './bad-request'
 import { RequestIds } from './request-ids'
+import { RequestMarks } from './request-marks'
 import type { ApiServices, Route } from './route'
 
-const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'none']
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
 /** Marking photos, changing favourites, undoing a move, and reading images. */
@@ -39,9 +39,7 @@ export class PhotoRoutes {
   private async setMark(request: Request, id: string): Promise<Response> {
     const photoId = RequestIds.check(id)
     const { mark } = await RequestIds.readBody<{ mark: PhotoMark }>(request)
-    const known = MARKS.find((candidate) => candidate === mark)
-    if (!known) throw new BadRequest('The mark in the request is not valid.')
-    await this.services.markRepository.setMark(photoId, known)
+    await this.services.markRepository.setMark(photoId, RequestMarks.check(mark))
     return new Response(null, { status: 204 })
   }
 

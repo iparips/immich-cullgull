@@ -58,10 +58,18 @@ A cull marks a photo for deletion.
 - Taking the cull off a photo leaves it unpicked, a favourite included. Press P to pick it again.
 - A photo culled in one album is culled in every album it is in.
 
+## Cropping
+
+With one photo open, press "Crop" or C. Choose landscape or portrait and a shape, then drag and zoom the photo behind the frame. Enter saves, R resets and Escape cancels.
+
+- The crop is an edit in Immich. The original file is unchanged, and you can change or remove the crop here or in Immich.
+- Undo takes a crop back.
+- Immich refuses to edit a live photo, and the page says so.
+
 ## The Sections of Buttons
 
 - Metadata, in the grid only, counts the photos and groups, and lists the shortcuts.
 - View filters, sorts and groups the photos in the grid. It changes no photo.
 - Plan opens or compares photos, marks them as picked or culled, and changes favourites. Nothing leaves the album.
-- Commit deletes the photos you marked, or archives those open or selected, at once. In the grid it also sends selected screenshots to be summarised.
-- Undo takes back the culls, deletes, archives and removals from an album one at a time, the latest first.
+- Commit deletes the photos you marked, or archives those open or selected, at once. In the grid it also sends selected screenshots to be summarised, and with one photo open it holds the crop tool.
+- Undo takes back the culls, deletes, archives, crops and removals from an album one at a time, the latest first.

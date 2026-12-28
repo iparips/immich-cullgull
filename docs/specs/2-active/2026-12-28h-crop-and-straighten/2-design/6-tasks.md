@@ -41,17 +41,17 @@ In step 4 the bullet on packages gains src/levelling:
 
 Step 3 leaves out what only step 4 makes true.
 
-README.md, a row in the table under What It Does, after sorting photos into albums:
+README.md, a bullet in Other Jobs under Ways to Use It, after sorting photos into albums:
 
-> | Fix a loose or crooked photo | Crops it to a set shape, and levels its horizon against a grid |
+> - Crop a photo to a set shape, and level its horizon. See [Cropping and Straightening](docs/user/2-culling-an-album.md#cropping-and-straightening).
 
 README.md, a row in the table of API key permissions:
 
 > | Cropping and straightening (optional) | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update |
 
-README.md, in the bullet on forgiving: "Undo steps back through culls, deletes, archives and crops, and deleted photos wait in Immich's trash."
+README.md stays within 120 lines, so the detail goes in docs/user, and the table's row on making a new album joins the one on adding photos to albums. In its bullet on forgiving: "Undo steps back through culls, deletes, archives and crops, and deleted photos wait in Immich's trash."
 
-README.md and docs/user/1-index.md, where they describe the page on culling an album: "and finishing a group" becomes "finishing a group, and cropping a photo".
+docs/user/1-index.md, where it describes the page on culling an album: "and finishing a group" becomes "finishing a group, and cropping a photo".
 
 docs/user/4-keyboard-shortcuts.md: a row "C" with "Crop" under One photo. Each cell of Z becomes "Undo the last cull, delete, archive, removal or crop". Under the table: "The crop tool has keys of its own. Press ? there to list them."
 

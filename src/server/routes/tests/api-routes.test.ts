@@ -7,7 +7,12 @@ import { MoveUndoer } from '../../moves/move-undoer'
 import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoTrasher } from '../../moves/photo-trasher'
 import { PhotoMover } from '../../moves/photo-mover'
-import { aFakeAlbumAdder, aFakeImmich, aFakeWeeklyPicksReader } from '../../tests/fakes'
+import {
+  aFakeAlbumAdder,
+  aFakeCropService,
+  aFakeImmich,
+  aFakeWeeklyPicksReader,
+} from '../../tests/fakes'
 import type { WeeklyPicksReader } from '../../weekly-picks/weekly-picks-reader'
 
 const ALBUM = '11111111-1111-4111-8111-111111111111'
@@ -36,6 +41,7 @@ describe('ApiRoutes', () => {
     new ApiRoutes({
       ...{ ...immich, lookedAtRepository, photoMover, moveUndoer, weeklyPicksReader },
       ...aFakeAlbumAdder(),
+      ...aFakeCropService(),
       fullSizePixelBudget: 9,
     })
   const send = (method: string, path: string, body?: unknown) =>

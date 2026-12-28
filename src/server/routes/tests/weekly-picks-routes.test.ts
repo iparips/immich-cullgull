@@ -5,7 +5,12 @@ import { MoveUndoer } from '../../moves/move-undoer'
 import { PhotoArchiver } from '../../moves/photo-archiver'
 import { PhotoMover } from '../../moves/photo-mover'
 import { PhotoTrasher } from '../../moves/photo-trasher'
-import { aFakeAlbumAdder, aFakeImmich, aFakeWeeklyPicksReader } from '../../tests/fakes'
+import {
+  aFakeAlbumAdder,
+  aFakeCropService,
+  aFakeImmich,
+  aFakeWeeklyPicksReader,
+} from '../../tests/fakes'
 import { ApiRoutes } from '../api-routes'
 
 const PHOTO = '22222222-2222-4222-8222-222222222222'
@@ -23,6 +28,7 @@ function buildServices() {
     moveUndoer: new MoveUndoer(trasher, markRepository, archiver),
     fullSizePixelBudget: 9,
     ...aFakeAlbumAdder(),
+    ...aFakeCropService(),
     weeklyPicksReader: aFakeWeeklyPicksReader(immich.imageReader),
   }
 }

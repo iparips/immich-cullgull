@@ -41,6 +41,7 @@ function buildMockChanges() {
     trashCulled: aMockChange(),
     archivePhotos: vi.fn(() => Promise.resolve(true)),
     undo: aMockChange(),
+    saveCrop: aMockChange(),
     addToAlbum: aMockChange(),
     addToNewAlbum: aMockChange(),
     removeFromAlbum: vi.fn(() => Promise.resolve<readonly string[]>([])),

@@ -1,0 +1,25 @@
+import { type CropToolPorts, useCropTool } from '../../hooks/crop/use-crop-tool'
+import { ShortcutsPane } from '../shortcuts-pane'
+import { CropStage } from './crop-stage'
+import { CropToolbar } from './crop-toolbar'
+
+/** The crop tool on one photo, filling the window. */
+export function CropView(props: CropToolPorts) {
+  const tool = useCropTool(props)
+  const { start, draft, failure, actions } = tool
+  return (
+    <section className="compare crop">
+      <CropToolbar tool={tool} />
+      <ShortcutsPane {...tool.pane} />
+      {start && draft ? (
+        <CropStage
+          photo={props.photo}
+          {...{ start, draft }}
+          onChange={(changeDraftFn) => actions.change(changeDraftFn)}
+        />
+      ) : (
+        <p className="blocker">{failure ?? 'Opening the photo'}</p>
+      )}
+    </section>
+  )
+}
