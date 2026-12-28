@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
-import { aPhoto } from '../../testUtils/a-photo'
+import { aPhoto } from '../../../testUtils/a-photo'
 import { AlbumReader } from '../album-reader'
-import { aFakeSearcher, aFakeSender } from './fakes'
+import { aFakeSearcher, aFakeSender } from '../../tests/fakes'
 
 const anAlbum = (id: string, assetCount = 5) => ({ id, albumName: `Name of ${id}`, assetCount })
 

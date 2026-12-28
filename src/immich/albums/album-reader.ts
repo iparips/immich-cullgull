@@ -1,11 +1,11 @@
-import { ConcurrencyLimiter } from '../concurrency'
-import type { AlbumSummary } from '../wire/models/album-summary'
-import { TIMELINE_ID } from '../wire/models/timeline'
-import type { OtherAlbumNames } from '../wire/models/other-album-names'
-import type { Photo } from '../wire/models/photo'
-import type { AssetFilter, AssetSearcher } from './asset-searcher'
-import type { ImmichRequestSender } from './immich-request-sender'
-import { ScopeFilter } from './scope-filter'
+import { ConcurrencyLimiter } from '../../concurrency'
+import type { AlbumSummary } from '../../wire/models/album-summary'
+import { TIMELINE_ID } from '../../wire/models/timeline'
+import type { OtherAlbumNames } from '../../wire/models/other-album-names'
+import type { Photo } from '../../wire/models/photo'
+import type { AssetFilter, AssetSearcher } from '../asset-searcher'
+import type { ImmichRequestSender } from '../immich-request-sender'
+import { ScopeFilter } from '../scope-filter'
 
 const ALBUM_SEARCHES_AT_ONCE = 8
 
