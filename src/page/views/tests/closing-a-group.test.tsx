@@ -76,17 +76,15 @@ describe('closing a group', () => {
   })
 
   describe('with two groups, and the first open', () => {
-    it('shows the grid after deleting the unpicked, with the second selected', async () => {
+    it('opens the second after deleting the unpicked', async () => {
       await openAlbum(['1', '5'])
       answerMove({ trashedIds: ['1'] })
       press('Enter')
       press('p')
 
       await clickOnceReady('Delete the 1 unpicked (Shift+D)')
-      await waitFor(() => expect(isGridShown()).toBe(true))
 
-      expect(getDrawnIds()).toEqual(['0', '2', '3', '4', '5', '6', '7'])
-      expect(screen.getByText('Group 1 of 1 selected, 2 photos')).toBeTruthy()
+      await waitFor(() => expect(getComparedIds()).toEqual(['4', '5']))
     })
 
     it('stays on the group after deleting the culled, while a photo is left', async () => {
@@ -101,7 +99,7 @@ describe('closing a group', () => {
       expect(getComparedIds()).toEqual(['1'])
     })
 
-    it('shows the grid after deleting the culled, once no photo is left', async () => {
+    it('opens the second after deleting the culled, once no photo is left', async () => {
       await openAlbum(['1', '5'])
       answerMove({ trashedIds: ['0', '1'] })
       press('Enter')
@@ -109,9 +107,8 @@ describe('closing a group', () => {
       press('x')
 
       await clickOnceReady('Delete the 2 culled (Shift+X)')
-      await waitFor(() => expect(isGridShown()).toBe(true))
 
-      expect(getDrawnIds()).toEqual(['2', '3', '4', '5', '6', '7'])
+      await waitFor(() => expect(getComparedIds()).toEqual(['4', '5']))
     })
 
     it('opens the second with "Next group", and shows the grid after the last', async () => {
@@ -125,7 +122,7 @@ describe('closing a group', () => {
       expect(isGridShown()).toBe(true)
     })
 
-    it('shows the grid once the last photo is ungrouped', async () => {
+    it('opens the second once the last photo is ungrouped', async () => {
       await openAlbum(['1', '5'])
       press('Enter')
 
@@ -133,7 +130,7 @@ describe('closing a group', () => {
       expect(getComparedIds()).toEqual(['1'])
 
       press('u')
-      expect(isGridShown()).toBe(true)
+      expect(getComparedIds()).toEqual(['4', '5'])
     })
 
     it('stays on the grid when its pick is grouped again and that group selected', async () => {
@@ -149,6 +146,18 @@ describe('closing a group', () => {
       expect(screen.getByText('Group 1 of 2 selected, 2 photos')).toBeTruthy()
       expect(isGridShown()).toBe(true)
     })
+  })
+
+  it('shows the grid after deleting the unpicked of the last group', async () => {
+    await openAlbum(['1'])
+    answerMove({ trashedIds: ['1'] })
+    press('Enter')
+    press('p')
+
+    await clickOnceReady('Delete the 1 unpicked (Shift+D)')
+    await waitFor(() => expect(isGridShown()).toBe(true))
+
+    expect(getDrawnIds()).toEqual(['0', '2', '3', '4', '5', '6', '7'])
   })
 
   describe('far down a long album', () => {

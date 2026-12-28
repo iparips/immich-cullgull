@@ -26,10 +26,12 @@ Photos need no group to be compared, and any groups they are in stay as they are
 
 ## Finishing a Group
 
-- "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. With no pick, it deletes the whole group. Either way it closes the group.
+- "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. With no pick, it deletes the whole group. Either way it finishes the group.
 - "Delete the culled" deletes only those. The group stays open while photos are left in it.
 - "Next group" finishes this group and opens the next one, deleting nothing.
-- "Back to the grid" finishes the group and returns to its place in the album, deleting nothing.
+- "Back to the grid" or Escape finishes the group and returns to its place in the album, deleting nothing.
+
+The next group opens once you delete the unpicked, or once the last photo is deleted, archived or taken out. After the last group, the grid shows. Photos you selected and compared without a group always return to the grid.
 
 The browser's back button only leaves a group, without finishing it. A group goes once you finish it, or take out its last photo.
 

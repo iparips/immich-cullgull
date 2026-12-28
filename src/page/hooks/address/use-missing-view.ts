@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { CullAlbum } from '../../../culling'
+import type { CullAlbum, CullState } from '../../../culling'
 import type { AlbumAddress } from '../../address/album-address'
 import type { AddressedView } from '../../address/view-finder'
 import type { AlbumNavigation } from './use-page-address'
@@ -17,15 +17,15 @@ interface ShownView {
 export function useMissingView(
   view: AddressedView,
   navigation: AlbumNavigation,
-  album: CullAlbum,
+  state: CullState,
 ): void {
   const shownRef = useRef<ShownView | null>(null)
   useLayoutEffect(() => {
     const { address, step, push, replace } = navigation
     if (view.kind !== 'missing') {
-      shownRef.current = { step, nearbyIds: findNearbyIds(view, address, album) }
+      shownRef.current = { step, nearbyIds: findNearbyIds(view, address, state.album) }
     } else if (shownRef.current?.step === step) {
-      push(findNextAddress(shownRef.current, address, album))
+      push(findNextAddress(shownRef.current, address, state))
     } else {
       replace(address.moveToGrid(), view.reason)
     }
@@ -47,9 +47,16 @@ function findNearbyIds(
 function findNextAddress(
   { nearbyIds }: ShownView,
   address: AlbumAddress,
-  { photos }: CullAlbum,
+  state: CullState,
 ): AlbumAddress {
-  const albumIds = new Set(photos.map(({ id }) => id))
+  if (address.kind === 'group') return findNextGroupAddress(address, state)
+  const albumIds = new Set(state.album.photos.map(({ id }) => id))
   const nextId = nearbyIds.find((id) => albumIds.has(id))
   return nextId === undefined ? address.moveToGrid() : address.moveToPhoto(nextId)
+}
+
+/** Finishing a group selects the one after it, and none after the last. */
+function findNextGroupAddress(address: AlbumAddress, state: CullState): AlbumAddress {
+  const next = state.getCurrentGroup()
+  return next ? address.moveToGroup(next.id) : address.moveToGrid()
 }

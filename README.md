@@ -55,8 +55,8 @@ Use a small album, so you can see what each button takes before trusting it with
 2. Press Enter to open the first group side by side.
 3. Zoom with the wheel or a pinch, and drag to move. Every photo follows.
 4. Move between photos with the arrows, and press P on each one to keep.
-5. Press "Delete the unpicked". The rest go to Immich's trash, and you return to the grid.
-6. Press Z to bring them back, or Enter to open the next group.
+5. Press "Delete the unpicked". The rest go to Immich's trash, and the next group opens.
+6. Press Z to bring them back, or carry on. After the last group, you return to the grid.
 
 Press ? in any view of an album to list its shortcuts.
 

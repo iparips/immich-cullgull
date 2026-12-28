@@ -34,14 +34,16 @@ AlbumScreen renders nothing while the view is missing, and useMissingView (new) 
 | What went missing                                   | Move                                                              |
 |-----------------------------------------------------|-------------------------------------------------------------------|
 | The photo on screen at this step                    | push the next photo listed, else the one before it, else the grid |
-| The group or compared photos on screen at this step | push the grid                                                     |
+| The group on screen at this step                    | push the next group, else the grid                                |
+| The compared photos on screen at this step          | push the grid                                                     |
 | Anything else                                       | replace with the grid, and show the reason                        |
 
-The first two rows need no reason, since the photos went while the user watched. The hook knows them by remembering the step of the last view that had something to show.
+The first three rows need no reason, since the photos went while the user watched. The hook knows them by remembering the step of the last view that had something to show.
 
 - The first row is archiving the open photo. The session drops the photo before it answers, so the view cannot wait to be told which comes next.
 - For that row the hook remembers the photos listed around the open one. This replaces PhotoScreens.onArchived.
-- The second row is deleting or ungrouping the last photos, and finishing the last group.
+- The second row is deleting the unpicked of a group, deleting, archiving or ungrouping its last photos, and "Next group" on the last group.
+- The third row is deleting or archiving the last photos compared.
 - "Next group" pushes the next group's address in the same key press that finishes the group, so React renders both at once and nothing is missing.
 - "Back to the grid" likewise pushes the grid as it finishes the group.
 - A delete can finish after the user has left. The photos are then not those on screen, and nothing moves.

@@ -121,13 +121,13 @@ describe('moving between the groups of an album', () => {
   })
 
   describe('"Delete the unpicked"', () => {
-    it('shows the grid one step on, with no reason, when it ends while the group shows', async () => {
+    it('shows the next group one step on, with no reason, when it ends while the group shows', async () => {
       await openFirstGroup()
       const [endTrashing, stepCount] = [await startTrashing(), countSteps()]
 
       await endTrashing()
 
-      expect(getPath()).toBe(GRID_PATH)
+      expect(getOpenIds()).toEqual(['c', 'd'])
       expect(countSteps()).toBe(stepCount + 1)
       expect(getReason()).toBe("1 photo moved to Immich's trash.")
     })

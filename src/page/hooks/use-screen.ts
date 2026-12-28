@@ -33,7 +33,7 @@ export function useScreen(session: CullSession, navigation: AlbumNavigation): Al
   const navigator = new AlbumNavigator(navigation)
   const lastView = dropGoneViewed(useLastView(view, step), state.album)
   useShownGroup(session, view)
-  useMissingView(view, navigation, state.album)
+  useMissingView(view, navigation, state)
 
   return {
     ...{ view, navigator, viewedId: lastView.viewedId },
