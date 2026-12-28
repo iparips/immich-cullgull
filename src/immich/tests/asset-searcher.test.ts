@@ -20,6 +20,7 @@ const expectedPhoto = {
   takenAt: '2026-05-01T10:00:00.000Z',
   width: 4000,
   height: 3000,
+  fileSizeBytes: null,
   isVideo: false,
   isEdited: false,
   isFavourite: true,
@@ -39,10 +40,21 @@ describe('AssetSearcher', () => {
 
       expect(sendJson).toHaveBeenCalledWith('POST', '/api/search/metadata', {
         filter: { albumIds: { any: ['album-1'] }, trashedAt: { eq: null } },
+        withExif: false,
         size: 1000,
         cursor: undefined,
       })
       expect(photos).toEqual([expectedPhoto])
+    })
+
+    it('asks for file sizes, and returns them, when they are wanted', async () => {
+      const { sender, sendJson } = aFakeSender()
+      sendJson.mockResolvedValue(aPage([anAsset({ exifInfo: { fileSizeInByte: 4_213_554 } })]))
+
+      const photos = await new AssetSearcher(sender).findPhotos(filter, true)
+
+      expect(sendJson.mock.calls[0][2]).toMatchObject({ withExif: true })
+      expect(photos).toEqual([{ ...expectedPhoto, fileSizeBytes: 4_213_554 }])
     })
 
     it("sends each cursor on and returns every page's photos in order when there are several", async () => {

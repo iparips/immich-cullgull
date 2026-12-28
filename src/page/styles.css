@@ -400,6 +400,12 @@ button.link:not(:disabled):hover {
   padding: 0 5px;
 }
 
+.file-size {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .other-albums {
   color: var(--warning);
 }

@@ -130,19 +130,25 @@ describe('AlbumReader', () => {
 
       const photos = await reader.readPhotos('album-1')
 
-      expect(findPhotos).toHaveBeenCalledWith({
-        albumIds: { any: ['album-1'] },
-        visibility: { eq: 'timeline' },
-      })
+      expect(findPhotos).toHaveBeenCalledWith(
+        {
+          albumIds: { any: ['album-1'] },
+          visibility: { eq: 'timeline' },
+        },
+        true,
+      )
       expect(photos).toEqual([earlier, later])
     })
 
     it('asks for every photo in the timeline when given that instead of an album', async () => {
       await reader.readPhotos('timeline')
 
-      expect(findPhotos).toHaveBeenCalledWith({
-        visibility: { eq: 'timeline' },
-      })
+      expect(findPhotos).toHaveBeenCalledWith(
+        {
+          visibility: { eq: 'timeline' },
+        },
+        true,
+      )
     })
 
     it('orders photos by ID when they were taken at the same moment', async () => {

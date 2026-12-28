@@ -58,9 +58,9 @@ export class AlbumReader {
     }))
   }
 
-  /** Oldest first. */
+  /** Oldest first, with their file sizes. */
   async readPhotos(albumId: string): Promise<Photo[]> {
-    const photos = await this.searcher.findPhotos(ScopeFilter.build(albumId))
+    const photos = await this.searcher.findPhotos(ScopeFilter.build(albumId), true)
     return photos.sort(
       (a, b) => Date.parse(a.takenAt) - Date.parse(b.takenAt) || a.id.localeCompare(b.id),
     )

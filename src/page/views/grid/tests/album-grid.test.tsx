@@ -29,6 +29,16 @@ describe('AlbumGrid', () => {
     vi.clearAllMocks()
   })
 
+  it('shows the file size of each photo that has one', () => {
+    const photos = [aPhoto({ id: 'a', fileSizeBytes: 4_213_554 }), aPhoto({ id: 'b' })]
+    renderGrid(aCullSession({ state: aCullState({ photos }) }))
+
+    const sizes = [...document.querySelectorAll('.file-size')]
+    expect(sizes.map((size) => [size.closest('li')?.dataset.photoId, size.textContent])).toEqual([
+      ['a', '4.21 MB'],
+    ])
+  })
+
   describe('marking', () => {
     it('picks the focused photo with P, and others from their buttons', () => {
       const session = aCullSession()

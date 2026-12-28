@@ -19,6 +19,8 @@ interface FoundAsset {
   type: string
   isEdited: boolean
   isFavorite: boolean
+  /** Left out unless withExif asks for it. */
+  exifInfo?: { fileSizeInByte: number | null }
 }
 
 interface SearchPage {
@@ -28,19 +30,20 @@ interface SearchPage {
 export class AssetSearcher {
   constructor(private readonly sender: ImmichRequestSender) {}
 
-  /** Never returns trashed photos. */
-  async findPhotos(filter: AssetFilter): Promise<Photo[]> {
-    return (await this.readPagesFrom(filter)).map((asset) => AssetSearcher.buildPhoto(asset))
+  /** Never returns trashed photos. File sizes make a longer answer, so they come only when asked for. */
+  async findPhotos(filter: AssetFilter, withFileSizes = false): Promise<Photo[]> {
+    const query = { filter: { ...filter, trashedAt: { eq: null } }, withExif: withFileSizes }
+    return (await this.readPagesFrom(query)).map((asset) => AssetSearcher.buildPhoto(asset))
   }
 
-  private async readPagesFrom(filter: AssetFilter, cursor?: string): Promise<FoundAsset[]> {
+  private async readPagesFrom(query: object, cursor?: string): Promise<FoundAsset[]> {
     const { assets } = await this.sender.sendJson<SearchPage>('POST', '/api/search/metadata', {
-      filter: { ...filter, trashedAt: { eq: null } },
+      ...query,
       size: SEARCH_PAGE_SIZE,
       cursor,
     })
     if (!assets.nextCursor) return assets.items
-    return [...assets.items, ...(await this.readPagesFrom(filter, assets.nextCursor))]
+    return [...assets.items, ...(await this.readPagesFrom(query, assets.nextCursor))]
   }
 
   private static buildPhoto(asset: FoundAsset): Photo {
@@ -51,6 +54,7 @@ export class AssetSearcher {
       // Immich has no size for a file it could not read. A square keeps the layout sums finite.
       width: asset.width ?? 1,
       height: asset.height ?? 1,
+      fileSizeBytes: asset.exifInfo?.fileSizeInByte ?? null,
       isVideo: asset.type === 'VIDEO',
       isEdited: asset.isEdited,
       isFavourite: asset.isFavorite,
