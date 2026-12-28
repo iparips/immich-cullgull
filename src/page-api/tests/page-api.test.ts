@@ -207,10 +207,16 @@ describe('PageApi', () => {
     })
 
     it.each([
-      [false, '/api/photos/photo-1/preview'],
-      [true, '/api/photos/photo-1/preview?edited=1'],
-    ])('flags an edited photo in getImageUrl: %s', (isEdited, url) => {
-      expect(PageApi.getImageUrl(aPhoto({ id: 'photo-1', isEdited }), 'preview')).toBe(url)
+      ['no version for an unedited photo', null, '/api/photos/photo-1/preview'],
+      [
+        'the version of an edited photo',
+        '2026-05-02T10:00:00.000Z',
+        '/api/photos/photo-1/preview?edited=1&v=2026-05-02T10%3A00%3A00.000Z',
+      ],
+    ])('has %s in getImageUrl', (_, pictureVersion, url) => {
+      const photo = aPhoto({ id: 'photo-1', isEdited: pictureVersion !== null, pictureVersion })
+
+      expect(PageApi.getImageUrl(photo, 'preview')).toBe(url)
     })
   })
 })

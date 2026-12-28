@@ -7,6 +7,7 @@ const anAsset = (fields: object = {}) => ({
   id: 'photo-1',
   originalFileName: 'IMG_0001.jpg',
   fileCreatedAt: '2026-05-01T10:00:00.000Z',
+  updatedAt: '2026-05-02T10:00:00.000Z',
   width: 4000,
   height: 3000,
   type: 'IMAGE',
@@ -27,6 +28,7 @@ const expectedPhoto = {
   isVideo: false,
   isEdited: false,
   isFavourite: true,
+  pictureVersion: null,
 }
 const aPage = (items: object[], nextCursor: string | null = null) => ({
   assets: { items, nextCursor },
@@ -97,6 +99,15 @@ describe('AssetSearcher', () => {
         [true, false],
         [false, true],
       ])
+    })
+
+    it("gives an edited photo the time of its last change as its picture's version", async () => {
+      const { sender, sendJson } = aFakeSender()
+      sendJson.mockResolvedValue(aPage([anAsset({ isEdited: true })]))
+
+      const [photo] = await new AssetSearcher(sender).findPhotos(filter)
+
+      expect(photo.pictureVersion).toBe('2026-05-02T10:00:00.000Z')
     })
 
     it('gives a square shape to a photo whose size Immich does not know', async () => {

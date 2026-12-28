@@ -68,7 +68,8 @@ function ShownView({ api, session, navigation, name, onPhotoMenu }: ShownViewPro
     return (
       <FramedView {...framed} hasAlbumsLink>
         <PhotoView
-          key={photo.id}
+          // An edit draws the photo anew, so the view starts again with its new picture.
+          key={`${photo.id} ${photo.pictureVersion}`}
           {...{ api, session, photo, onPhotoMenu }}
           listed={session.state.album.getListedPhotos(arrangement.filter, photo.id)}
           onShow={(photoId) => navigator.showPhotos([photoId])}
