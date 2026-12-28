@@ -40,15 +40,6 @@ Then  Immich shows the photo in "Holiday" again
 And   it is back in the grid, still culled
 ```
 
-### Several albums can be sorted in one visit to the menu
-
-```gherkin
-Given a photo in "Beach", "Prints" and "Recipes"
-When  the user unticks "Prints" and "Recipes", then ticks "Recipes" again
-Then  the menu stays open throughout
-And   Immich shows the photo in "Beach" and "Recipes", and not in "Prints"
-```
-
 ### A missing permission is explained
 
 ```gherkin
