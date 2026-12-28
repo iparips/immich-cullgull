@@ -18,4 +18,14 @@ describe('AlbumSorter', () => {
   ] as const)('sorts by %s', (order, expected) => {
     expect(AlbumSorter.sort(albums, order).map(({ id }) => id)).toEqual(expected)
   })
+
+  it('sorts by name from Z to A, comparing numbers as numbers, with sortByName', () => {
+    const named = ['trip 9', 'Beach', 'Trip 10'].map((name) => ({ id: name, name }))
+
+    expect(AlbumSorter.sortByName(named).map(({ name }) => name)).toEqual([
+      'Trip 10',
+      'trip 9',
+      'Beach',
+    ])
+  })
 })

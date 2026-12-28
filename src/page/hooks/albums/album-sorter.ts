@@ -1,8 +1,8 @@
-import type { AlbumSummary } from '../../../wire/models/album-summary'
+import type { AlbumSummary, NamedAlbum } from '../../../wire/models/album-summary'
 
 type CompareFn = (a: AlbumSummary, b: AlbumSummary) => number
 
-const compareNames: CompareFn = (a, b) =>
+const compareNames = (a: NamedAlbum, b: NamedAlbum) =>
   a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
 const compareAges: CompareFn = (a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)
 const compareSizes: CompareFn = (a, b) => a.photoCount - b.photoCount
@@ -26,5 +26,10 @@ export class AlbumSorter {
 
   static sort<T extends AlbumSummary>(albums: readonly T[], order: AlbumOrder): T[] {
     return albums.toSorted(ORDERS[order].compareFn)
+  }
+
+  /** From Z to A. */
+  static sortByName<T extends NamedAlbum>(albums: readonly T[]): T[] {
+    return albums.toSorted((a, b) => compareNames(b, a))
   }
 }

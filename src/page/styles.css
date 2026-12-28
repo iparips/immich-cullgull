@@ -288,11 +288,17 @@ button.link:not(:disabled):hover {
 }
 
 .cell {
+  display: flex;
+  flex-direction: column;
   height: var(--cell-height);
   border: 2px solid transparent;
   border-radius: 8px;
   padding: 6px;
   background: var(--surface);
+}
+
+.cell > * {
+  flex: none;
 }
 
 .cell img {
@@ -403,6 +409,30 @@ button.link:not(:disabled):hover {
 
 .other-albums {
   color: var(--warning);
+}
+
+/* Takes the height left over, so that its size never depends on its text. */
+.cell > .card-albums {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--warning);
+}
+
+.card-albums p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* CardAlbums sets how many lines it may take. */
+.card-albums .only-album {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .album:has(.compare),
