@@ -33,14 +33,17 @@ describe('ViewSection', () => {
     ])
   })
 
-  it('sorts the photos in the order chosen', () => {
-    const session = aCullSession()
+  it('shows the current order, and sorts the photos in the one chosen', () => {
+    const session = aCullSession({ state: aCullState().sortPhotos('newest') })
     render(<AlbumGrid {...albumGridProps()} session={session} />)
 
-    fireEvent.change(screen.getByLabelText('Sort photos'), { target: { value: 'newest' } })
+    const select = screen.getByLabelText<HTMLSelectElement>('Sort photos')
+    expect(select.selectedOptions[0].text).toBe('Newest first')
+
+    fireEvent.change(select, { target: { value: 'oldest' } })
 
     const { album } = vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
-    expect(album.order).toBe('newest')
+    expect(album.order).toBe('oldest')
   })
 
   it('shows "Group by month" pressed while on, and passes on the change', () => {
@@ -67,5 +70,19 @@ describe('ViewSection', () => {
 
     const { groups } = vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
     expect(groups.map(({ photoIds }) => photoIds)).toEqual([['00', '20']])
+  })
+
+  it('groups the photos of the year chosen alone', () => {
+    const photos = [2024, 2024, 2025, 2025].map((year, index) =>
+      aPhoto({ id: `${year}-${index}`, takenAt: `${year}-05-01T10:00:00.000Z` }),
+    )
+    const session = aCullSession({ state: aCullState({ photos }) })
+    const arrangement = new GridArrangement(new PhotoFilter('all', 2025))
+    render(<AlbumGrid {...albumGridProps()} {...{ session, arrangement }} />)
+
+    fireEvent.click(screen.getByText('Auto group (A)'))
+
+    const { groups } = vi.mocked(session.update).mock.lastCall?.[0](session.state) as CullState
+    expect(groups.map(({ photoIds }) => photoIds)).toEqual([['2025-2', '2025-3']])
   })
 })

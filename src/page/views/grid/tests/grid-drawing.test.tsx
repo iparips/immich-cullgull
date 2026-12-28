@@ -1,13 +1,14 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { CullState } from '../../../../culling'
+import { type CullState, PhotoFilter } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
 import { stubGridLayout } from '../../../../testUtils/fake-layout'
 import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
+import { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import { AlbumGrid } from '../album-grid'
 
 const getDrawnIds = () => screen.getAllByRole('listitem').map((cell) => cell.dataset.photoId)
@@ -38,6 +39,7 @@ interface TestGridProps {
   initial: CullState
   viewedId?: string
   returnPlace?: GridPlace
+  arrangement?: GridArrangement
 }
 
 /** Keeps the changed state, as the session does. */
@@ -91,6 +93,17 @@ describe('AlbumGrid with more photos than fit near the screen', () => {
 
     expect(getFocusedId()).toBe(lastId)
     expect(getDrawnIds()[0]).toBe(lastId)
+  })
+
+  it('draws the photo with the focus when a year is chosen, though scrolled away', () => {
+    const initial = aCullState({ photos })
+    const { rerender } = render(<TestGrid initial={initial} />)
+    scrollTo(30_000)
+
+    const arrangement = new GridArrangement(new PhotoFilter('all', 2026))
+    rerender(<TestGrid {...{ initial, arrangement }} />)
+
+    expect(getFocusedId()).toBe('0')
   })
 
   it('draws the next photo with the focus on an arrow key, though scrolled away', () => {

@@ -86,6 +86,19 @@ describe('AlbumView', () => {
     expect(screen.getByAltText('a.jpg')).toBeTruthy()
   })
 
+  it('keeps the open photo listed once it no longer passes the filter', async () => {
+    fake.setMark.mockResolvedValue()
+    render(<AlbumView api={fake.api} album={album} />)
+    await screen.findByAltText('a.jpg')
+    fireEvent.change(screen.getByLabelText('Photos to show'), { target: { value: 'unpicked' } })
+    fireEvent.keyDown(document.body, { key: 'Enter' })
+
+    fireEvent.keyDown(document.body, { key: 'p' })
+
+    expect(screen.getByText('Pick (P)').getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByText('1 of 2')).toBeTruthy()
+  })
+
   it('compares selected photos without a group, until the last is taken out', async () => {
     render(<AlbumView api={fake.api} album={album} />)
 

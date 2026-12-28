@@ -4,21 +4,22 @@ import { PhotoFilter } from '../photo-filter'
 import { PhotoMarks } from '../photo-marks'
 
 describe('PhotoFilter', () => {
-  const marks = PhotoMarks.build({ pickedIds: ['picked'], culledIds: ['culled'] })
+  const marks = PhotoMarks.build({ pickedIds: ['picked', 'starred-picked'], culledIds: ['culled'] })
   const photos = [
     ...['plain', 'picked', 'culled'].map((id) => aPhoto({ id })),
-    aPhoto({ id: 'starred', isFavourite: true }),
+    aPhoto({ id: 'starred-picked', isFavourite: true }),
+    aPhoto({ id: 'starred-unpicked', isFavourite: true }),
   ]
   const getPassing = (filter: PhotoFilter, all = photos) =>
     all.filter((photo) => filter.passes(photo, marks)).map(({ id }) => id)
 
   it.each([
-    ['all', ['plain', 'picked', 'culled', 'starred']],
-    ['unpicked', ['plain', 'culled', 'starred']],
+    ['all', ['plain', 'picked', 'culled', 'starred-picked', 'starred-unpicked']],
+    ['unpicked', ['plain', 'culled', 'starred-unpicked']],
     ['culled', ['culled']],
-    ['picked', ['picked']],
-    ['starred', ['starred']],
-    ['starred-or-picked', ['picked', 'starred']],
+    ['picked', ['picked', 'starred-picked']],
+    ['starred', ['starred-picked', 'starred-unpicked']],
+    ['starred-or-picked', ['picked', 'starred-picked', 'starred-unpicked']],
   ] as const)('passes the photos of the mark %s', (mark, expected) => {
     expect(getPassing(new PhotoFilter(mark))).toEqual(expected)
   })

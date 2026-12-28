@@ -13,7 +13,7 @@ Active.
 |--------------|------------|------------|
 | Requirements | 2026-12-28 | 9: 9 fixed |
 | Design       | 2026-12-28 | 9: 9 fixed |
-| Build        | no         |            |
+| Build        | 2026-12-28 | 3: 3 fixed |
 
 The album grid can show only starred photos, those starred or picked, or those of one orientation, and its View controls fall into three spaced blocks: filter, sort and group.
 
@@ -30,3 +30,5 @@ The album grid can show only starred photos, those starred or picked, or those o
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
 - [1-handoff-to-review.md](3-build/1-handoff-to-review.md) - what the build did differently, and the gate finding it cleared
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-review.md](3-build/3-review.md) - what the build review found and how each finding was settled
+- [4-review-test-coverage.md](3-build/4-review-test-coverage.md) - which branches the tests reach, by production class

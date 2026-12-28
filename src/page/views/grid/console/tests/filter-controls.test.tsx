@@ -61,6 +61,22 @@ describe('FilterControls', () => {
     expect(onFilter.mock.calls).toEqual([[new PhotoFilter('culled', 2019)]])
   })
 
+  it('shows the year, mark and orientation chosen', () => {
+    renderControls(new PhotoFilter('starred', 2019, 'landscape'))
+
+    const shown = screen
+      .getAllByRole<HTMLSelectElement>('combobox')
+      .map(({ selectedOptions }) => selectedOptions[0].text)
+
+    expect(shown).toEqual(['2019 (1)', 'Starred', 'Landscape'])
+  })
+
+  it('offers each orientation', () => {
+    renderControls(new PhotoFilter())
+
+    expect(getOptions('Orientation')).toEqual(['All orientations', 'Landscape', 'Portrait'])
+  })
+
   it.each([
     ['portrait', 'portrait'],
     ['', null],
