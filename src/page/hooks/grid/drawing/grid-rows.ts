@@ -1,3 +1,5 @@
+import { ThumbnailSize } from '../thumbnails/thumbnail-size'
+
 /** Photos under one heading, or all of them when there are no headings. */
 interface Section {
   start: number
@@ -9,11 +11,9 @@ interface Section {
 
 /** Where each photo and month heading sits, in pixels from the top of the grid's first row. */
 export class GridRows {
-  /** Fits three lines of labels, the most a photo has in the narrowest cell. */
-  static readonly CELL_HEIGHT = 304
   static readonly HEADING_HEIGHT = 48
   static readonly GAP = 10
-  private static readonly ROW_HEIGHT = GridRows.CELL_HEIGHT + GridRows.GAP
+  private readonly rowHeight: number
   private readonly headingSpace: number
   private readonly sections: readonly Section[]
 
@@ -22,14 +22,16 @@ export class GridRows {
     readonly columnCount: number,
     /** Empty when the photos are not grouped by month. */
     readonly monthStarts: readonly number[] = [],
+    readonly cellHeight: number = ThumbnailSize.SMALLEST.cellHeight,
   ) {
+    this.rowHeight = cellHeight + GridRows.GAP
     this.headingSpace = monthStarts.length === 0 ? 0 : GridRows.HEADING_HEIGHT + GridRows.GAP
     this.sections = this.buildSections(monthStarts.length === 0 ? [0] : monthStarts)
   }
 
   getCellTop(index: number): number {
     const section = this.findSection(index)
-    return section.top + this.headingSpace + this.getRow(section, index) * GridRows.ROW_HEIGHT
+    return section.top + this.headingSpace + this.getRow(section, index) * this.rowHeight
   }
 
   /** The top of the photo's row, or of the heading above it when it is the first of a month. */
@@ -46,7 +48,7 @@ export class GridRows {
   findRowStart(top: number): number {
     const section = this.sections.findLast((other) => other.top <= top) ?? this.sections[0]
     const lastRow = Math.max(0, this.countRows(section) - 1)
-    const row = Math.floor((top - section.top - this.headingSpace) / GridRows.ROW_HEIGHT)
+    const row = Math.floor((top - section.top - this.headingSpace) / this.rowHeight)
     return section.start + Math.min(Math.max(row, 0), lastRow) * this.columnCount
   }
 
@@ -68,6 +70,7 @@ export class GridRows {
     return (
       this.photoCount === other.photoCount &&
       this.columnCount === other.columnCount &&
+      this.cellHeight === other.cellHeight &&
       this.monthStarts.length === other.monthStarts.length &&
       this.monthStarts.every((start, index) => start === other.monthStarts[index])
     )
@@ -77,7 +80,7 @@ export class GridRows {
     let top = 0
     return starts.map((start, index) => {
       const section = { start, end: starts[index + 1] ?? this.photoCount, top }
-      top += this.headingSpace + this.countRows(section) * GridRows.ROW_HEIGHT
+      top += this.headingSpace + this.countRows(section) * this.rowHeight
       return section
     })
   }

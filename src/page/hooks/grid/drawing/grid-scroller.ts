@@ -10,6 +10,7 @@ export class GridScroller {
   private heldOffset = 0
   private scrollY = 0
   private windowHeight = 0
+  private cellHeight = 0
 
   /** Null when the grid has no place to return to. It is used once, by the first settle. */
   constructor(private returnPlace: GridPlace | null = null) {}
@@ -35,6 +36,7 @@ export class GridScroller {
     this.heldOffset = screen.getOffset(heldIndex)
     this.scrollY = window.scrollY
     this.windowHeight = screen.height
+    this.cellHeight = screen.rows.cellHeight
     return screen.findDrawn()
   }
 
@@ -81,10 +83,20 @@ export class GridScroller {
     const offset = screen.getOffset(index)
     // A scroll whose event is still to come changes the offset, but not the place on the page.
     const moved = offset + window.scrollY - this.heldOffset - this.scrollY
-    if (Math.abs(moved) < 1 && screen.height === this.windowHeight) return 0
+    if (Math.abs(moved) < 1 && this.isSameSize(screen)) return 0
     // At the very top, a header that grows would otherwise be scrolled away.
-    const distance = window.scrollY === 0 ? 0 : offset - this.heldOffset
+    const distance = window.scrollY === 0 ? 0 : offset - this.getNewHeldOffset(screen)
     if (this.heldId !== this.focusedId) return distance
     return distance + screen.getScrollTo(offset - distance)
+  }
+
+  private isSameSize({ height, rows }: GridScreen): boolean {
+    return height === this.windowHeight && rows.cellHeight === this.cellHeight
+  }
+
+  /** Keeps the same share of a cut off cell in sight, since a shorter cell could be scrolled away. */
+  private getNewHeldOffset({ rows }: GridScreen): number {
+    if (this.heldOffset >= 0) return this.heldOffset
+    return (this.heldOffset * rows.cellHeight) / this.cellHeight
   }
 }

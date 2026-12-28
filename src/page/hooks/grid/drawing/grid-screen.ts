@@ -15,10 +15,12 @@ export class GridScreen {
   ) {}
 
   static measure(list: HTMLElement, listing: GridListing): GridScreen {
+    const style = getComputedStyle(list)
     // Lists the width of every column the browser fitted, filled or not.
-    const columnCount = getComputedStyle(list).gridTemplateColumns.split(' ').length
+    const columnCount = style.gridTemplateColumns.split(' ').length
+    const cellHeight = parseFloat(style.getPropertyValue('--cell-height'))
     return new GridScreen(
-      new GridRows(listing.photoIds.length, columnCount, listing.monthStarts),
+      new GridRows(listing.photoIds.length, columnCount, listing.monthStarts, cellHeight),
       -list.getBoundingClientRect().top,
       window.innerHeight,
     )
@@ -40,13 +42,13 @@ export class GridScreen {
 
   isWhollyShown(index: number): boolean {
     const offset = this.getOffset(index)
-    return offset >= 0 && offset + GridRows.CELL_HEIGHT <= this.height
+    return offset >= 0 && offset + this.rows.cellHeight <= this.height
   }
 
   /** Whether any of the photo's cell would be in the window once scrolled that far. */
   isPartlyShownAfter(distance: number, index: number): boolean {
     const offset = this.getOffset(index) - distance
-    return offset + GridRows.CELL_HEIGHT > 0 && offset < this.height
+    return offset + this.rows.cellHeight > 0 && offset < this.height
   }
 
   /**
@@ -55,7 +57,7 @@ export class GridScreen {
    */
   getScrollTo(offset: number, headingHeight = 0): number {
     const pastTop = offset - headingHeight - SPACE_ABOVE
-    const pastBottom = offset + GridRows.CELL_HEIGHT + SPACE_BELOW - this.height
+    const pastBottom = offset + this.rows.cellHeight + SPACE_BELOW - this.height
     return Math.min(pastTop, Math.max(pastBottom, 0))
   }
 }

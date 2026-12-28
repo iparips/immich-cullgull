@@ -20,6 +20,8 @@ describe('GridScroller', () => {
     removeLayout = stubGridLayout(columnCount)
     window.scrollTo(0, scrollY)
   }
+  const changeCellHeight = (height: number) =>
+    list.style.setProperty('--cell-height', `${height}px`)
   const userScrollsTo = (top: number, focusedId: string) => {
     window.scrollTo(0, top)
     return scroller.follow(list, listing, focusedId)
@@ -151,6 +153,36 @@ describe('GridScroller', () => {
 
         expect(window.scrollY).toBe(GRID_TOP + 10 * ROW_HEIGHT - 20)
       })
+    })
+
+    describe('when cells shrink, with the focused photo out of sight', () => {
+      beforeEach(() => {
+        changeCellHeight(624)
+        scroller.settle(list, listing, '80')
+      })
+
+      it.each([
+        ['keeps the first photo in sight partly shown, by the same share of its cell', 10],
+        ['does so in the first row too, whose top has not moved', 0],
+      ])('%s', (_, row) => {
+        userScrollsTo(GRID_TOP + row * 634 + 468, '80')
+        changeCellHeight(304)
+
+        scroller.settle(list, listing, '80')
+
+        // Three quarters of the cell stay above the window.
+        expect(window.scrollY).toBe(GRID_TOP + row * ROW_HEIGHT + 228)
+      })
+    })
+
+    it('keeps the focused photo wholly in view when cells grow', () => {
+      scroller.settle(list, listing, '40')
+      userScrollsTo(GRID_TOP + 10 * ROW_HEIGHT - 400, '40')
+      changeCellHeight(624)
+
+      scroller.settle(list, listing, '40')
+
+      expect(window.scrollY).toBe(GRID_TOP + 10 * 634 + 624 + 16 - 768)
     })
 
     describe('when the page is at the very top', () => {
