@@ -13,7 +13,7 @@ Active.
 |--------------|------------|--------------------------------|
 | Requirements | 2026-12-27 | 10: 8 fixed, 2 parked (D7, D8) |
 | Design       | 2026-12-28 | 16 in two rounds: 16 fixed     |
-| Build        | no         |                                |
+| Build        | 2026-12-28 | 2: 2 fixed                     |
 
 The browser's back button works in the culling page, and each view has an address that can be reloaded or bookmarked.
 
@@ -36,3 +36,5 @@ The browser's back button works in the culling page, and each view has an addres
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - where the build departs from the design, and the findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - what the tests cover, and what they leave out

@@ -95,6 +95,26 @@ describe('moving between the views of an album', () => {
     })
   })
 
+  it('keeps its place in the grid on going back to a photo deleted there', async () => {
+    fake.applyMarks.mockResolvedValue({
+      ...{ trashedIds: ['d'], archivedIds: [], keptIds: [], failure: null },
+    })
+    await openAlbum()
+    const photo = screen.getByAltText('d.jpg')
+    // A double click in a browser is two clicks first, which give the photo the focus.
+    fireEvent.click(photo)
+    fireEvent.click(photo)
+    fireEvent.doubleClick(photo)
+    press('Escape')
+    press('X', true)
+    await waitFor(() => expect(getGridIds()).toEqual(['a', 'b', 'c']))
+
+    await moveInHistory(-1)
+
+    expect(getPath()).toBe('/album/album-1')
+    expect(getIds('.cell[aria-current="true"]')).toEqual(['c'])
+  })
+
   describe('with the filters', () => {
     it.each([
       ['a mark', () => choose('Photos to show', 'picked'), '?show=picked'],
@@ -163,6 +183,17 @@ describe('moving between the views of an album', () => {
       expect(getPath()).toBe('/album/album-1')
       expect(getGridIds()).toHaveLength(4)
       expect(screen.queryByRole('alert')).toBeNull()
+    })
+
+    it('shows the last photo taken out again on going back', async () => {
+      await openAlbum()
+      compare('a', 'c')
+      press('u')
+      press('u')
+
+      await moveInHistory(-1)
+
+      expect(getOpenIds()).toEqual(['c'])
     })
 
     it("shows the grid, at the grid's address, when the browser kept no photos", async () => {

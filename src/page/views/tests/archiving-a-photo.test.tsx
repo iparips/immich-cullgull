@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen } from '@testing-library/react'
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPageApi } from '../../../testUtils/a-page-api'
 import { aPhoto } from '../../../testUtils/a-photo'
@@ -15,7 +15,7 @@ describe('AlbumView, archiving the open photo', () => {
   const press = (key: string) => fireEvent.keyDown(document.body, { key, shiftKey: key === 'A' })
   const getShownNames = () =>
     [...document.querySelectorAll<HTMLImageElement>('.tile img')].map(({ alt }) => alt)
-  const openFirst = async (ids: string[]) => {
+  const openFirst = async (ids: string[], view = '') => {
     const photos = ids.map((id) => aPhoto({ id, fileName: `${id}.jpg` }))
     const marks = { pickedIds: [], culledIds: [], lookedAtIds: [] }
     fake.readAlbum.mockResolvedValue({
@@ -25,7 +25,7 @@ describe('AlbumView, archiving the open photo', () => {
       hasMistralKey: true,
       fullSizePixelBudget: 9,
     })
-    renderAlbum(fake, album)
+    renderAlbum(fake, album, view)
     fireEvent.doubleClick(await screen.findByAltText('a.jpg'))
   }
 
@@ -48,6 +48,41 @@ describe('AlbumView, archiving the open photo', () => {
     press('A')
 
     await expect.poll(getShownNames).toEqual(['b.jpg'])
+  })
+
+  it('skips a photo that went at the same time', async () => {
+    fake.archive.mockResolvedValue({ ...archivedA, archivedIds: ['a', 'b'] })
+    await openFirst(['a', 'b', 'c'])
+
+    press('A')
+
+    await expect.poll(getShownNames).toEqual(['c.jpg'])
+  })
+
+  it('shows the photo before it when it was the last', async () => {
+    fake.archive.mockResolvedValue({ ...archivedA, archivedIds: ['c'] })
+    await openFirst(['a', 'b', 'c'])
+    press('ArrowRight')
+    press('ArrowRight')
+
+    press('A')
+
+    await expect.poll(getShownNames).toEqual(['b.jpg'])
+  })
+
+  it('shows the photo after it when the filter hides it by now', async () => {
+    fake.setMark.mockResolvedValue()
+    fake.archive.mockResolvedValue({ ...archivedA, archivedIds: ['b'] })
+    await openFirst(['a', 'b', 'c'], '?show=unpicked')
+    press('ArrowRight')
+    fireEvent.keyDown(document.body, { key: 'p' })
+    await waitFor(() =>
+      expect(screen.getByText<HTMLButtonElement>('Archive (Shift+A)').disabled).toBe(false),
+    )
+
+    press('A')
+
+    await expect.poll(getShownNames).toEqual(['c.jpg'])
   })
 
   it('shows the grid when no photo is left', async () => {

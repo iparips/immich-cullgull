@@ -125,9 +125,9 @@ describe('CullState', () => {
     })
 
     it('keeps another group selected', () => {
-      const state = aState([first, second], 1).moveOn(first.id)
+      const state = aState([first, second], 0).moveOn(second.id)
 
-      expect(state.getCurrentGroup()).toBe(second)
+      expect(state.getCurrentGroup()).toBe(first)
     })
 
     it('selects the one after it when none is selected', () => {

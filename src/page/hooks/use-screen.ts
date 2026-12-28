@@ -1,3 +1,4 @@
+import type { CullAlbum } from '../../culling'
 import { AlbumNavigator } from '../address/album-navigator'
 import { type AddressedView, ViewFinder } from '../address/view-finder'
 import type { CullSession } from '../session/cull-session'
@@ -9,7 +10,7 @@ import { useShownGroup } from './address/use-shown-group'
 import type { Comparison } from './side-by-side/comparison'
 import { GroupComparison } from './side-by-side/group-comparison'
 import { SelectionComparison } from './side-by-side/selection-comparison'
-import { useGridPlace } from './use-grid-place'
+import { type LastView, useGridPlace } from './use-grid-place'
 
 interface AlbumScreenState extends ReturnType<typeof useGridPlace> {
   view: AddressedView
@@ -30,7 +31,7 @@ export function useScreen(session: CullSession, navigation: AlbumNavigation): Al
   const { screenshots, send } = useSentScreenshots(address.kind, state.album)
   const view = ViewFinder.find(address, state, screenshots)
   const navigator = new AlbumNavigator(navigation)
-  const lastView = useLastView(view, step)
+  const lastView = dropGoneViewed(useLastView(view, step), state.album)
   useShownGroup(session, view)
   useMissingView(view, navigation, state.album)
 
@@ -44,6 +45,12 @@ export function useScreen(session: CullSession, navigation: AlbumNavigation): Al
     },
     ...useGridPlace(lastView),
   }
+}
+
+/** The grid cannot start at a photo that has gone, so it starts where it was left. */
+function dropGoneViewed(lastView: LastView, { photos }: CullAlbum): LastView {
+  const isInAlbum = photos.some(({ id }) => id === lastView.viewedId)
+  return isInAlbum ? lastView : { ...lastView, viewedId: null }
 }
 
 function buildComparison(
