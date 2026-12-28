@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AssetReader, ImmichRequestSender } from '../../../immich'
 import { aPhoto } from '../../../testUtils/a-photo'
 import { RedrawWaiter } from '../redraw-waiter'
-import { aCropDetails } from './crop-details'
+import { aCropDetails } from '../../../testUtils/a-crop-details'
 
 const [BEFORE, STORED, REDRAWN] = [0, 1, 2].map((second) => `2026-05-01T10:00:0${second}.000Z`)
 

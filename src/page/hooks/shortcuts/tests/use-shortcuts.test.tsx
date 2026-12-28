@@ -124,6 +124,19 @@ describe('useShortcuts', () => {
     })
   })
 
+  it('acts on a key pressed in a slider, and keeps it from the slider', () => {
+    const tilt = vi.fn()
+    renderHook(() => useShortcuts([new Shortcut('Tilt', { ArrowLeft: tilt })]))
+    const slider = document.body.appendChild(document.createElement('input'))
+    slider.type = 'range'
+
+    const isLeftToSlider = fireEvent.keyDown(slider, { key: 'ArrowLeft' })
+
+    expect(tilt).toHaveBeenCalledOnce()
+    expect(isLeftToSlider).toBe(false)
+    slider.remove()
+  })
+
   describe('undo', () => {
     const undo = vi.fn()
 

@@ -7,7 +7,11 @@ import { RequestGuard } from '../request-guard'
 import type { ApiRoutes } from '../routes/api-routes'
 import { StaticFiles } from '../static-files'
 
-const SAVED = { photo: aPhoto({ id: 'photo-1' }), failure: null }
+const SAVED = {
+  photo: aPhoto({ id: 'photo-1' }),
+  undo: { kind: 'edit', edits: [] },
+  failure: null,
+}
 
 describe('PageServer', () => {
   describe('handle, for crops', () => {
@@ -56,6 +60,19 @@ describe('PageServer', () => {
       ]
       expect(lines).toEqual([line])
       expect(await response.json()).toEqual({ ...SAVED, failure })
+    })
+
+    it('logs an error for a crop that is only half saved', async () => {
+      const photo = aPhoto({ id: 'photo-2' })
+      const undo = { kind: 'replacement', original: {} }
+      routes.handle.mockResolvedValue(Response.json({ photo, undo, failure: 'No tags.' }))
+
+      await send('POST', '/api/crops/photo-1')
+
+      expect(logger.error.mock.calls).toEqual([
+        ['Crop half saved: photo photo-1, now photo-2, cause: No tags.'],
+      ])
+      expect(logger.warn).not.toHaveBeenCalled()
     })
 
     it('logs nothing for reading how a crop starts', async () => {

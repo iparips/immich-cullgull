@@ -2,6 +2,7 @@ import { CullAlbum, CullState, PhotoMarks, type PhotoOrder } from '../../culling
 import type { AlbumContents } from '../../wire/models/album-contents'
 import type { OtherAlbumsByPhoto } from '../../wire/models/other-albums'
 import type { AlbumChange } from './albums/album-change'
+import { ReplacedPhotos } from './crops/replaced-photos'
 import type { SessionContents } from './cull-session'
 import type { GroupRepository } from './group-repository'
 import { UndoHistory } from './undo/undo-history'
@@ -19,6 +20,7 @@ const NOTHING_READ_YET: SessionContents = {
   fullSizePixelBudget: 0,
   message: null,
   history: new UndoHistory(),
+  replacedPhotos: new ReplacedPhotos(),
 }
 
 const GROUPS_NOT_KEPT = 'The groups could not be kept in this browser, so a reload will lose them.'

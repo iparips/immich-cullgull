@@ -36,15 +36,15 @@ You need [Bun](https://bun.sh) and a running Immich server. This was written aga
 
 ### API Key Permissions
 
-| Used for                                          | Permissions                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------ |
-| Showing albums and photos                         | album.read, asset.read, asset.view, asset.download, tag.read |
-| Marking picks and culls                           | tag.create, tag.asset                                        |
-| Deleting and restoring                            | asset.delete                                                 |
-| Archiving and changing favourites (optional)      | asset.update                                                 |
-| Adding photos to albums, or back again (optional) | albumAsset.create, and album.create for a new album          |
-| Taking photos out of albums (optional)            | albumAsset.delete                                            |
-| Cropping (optional)                               | asset.edit.get, asset.edit.create, asset.edit.delete         |
+| Used for                                          | Permissions                                                                      |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Showing albums and photos                         | album.read, asset.read, asset.view, asset.download, tag.read                     |
+| Marking picks and culls                           | tag.create, tag.asset                                                            |
+| Deleting and restoring                            | asset.delete                                                                     |
+| Archiving and changing favourites (optional)      | asset.update                                                                     |
+| Adding photos to albums, or back again (optional) | albumAsset.create, and album.create for a new album                              |
+| Taking photos out of albums (optional)            | albumAsset.delete                                                                |
+| Cropping and straightening (optional)             | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update |
 
 Without an optional permission, everything else still works.
 
@@ -86,7 +86,7 @@ For a pile of old screenshots of books, films, products and quotes. This is opti
 - Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
-- Crop a photo to a set shape. See [Cropping](docs/user/2-culling-an-album.md#cropping).
+- Crop a photo to a set shape, and level its horizon. See [Cropping and Straightening](docs/user/2-culling-an-album.md#cropping-and-straightening).
 
 ## Before You Delete
 

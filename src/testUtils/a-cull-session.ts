@@ -4,6 +4,7 @@ import { CullState } from '../culling/cull-state'
 import { PhotoMarks } from '../culling/photo-marks'
 import type { PhotoGroup } from '../culling/photo-group'
 import type { CullSession } from '../page/session/cull-session'
+import { ReplacedPhotos } from '../page/session/crops/replaced-photos'
 import { UndoHistory } from '../page/session/undo/undo-history'
 import type { Photo } from '../wire/models/photo'
 import { aPhoto } from './a-photo'
@@ -64,6 +65,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     fullSizePixelBudget: 400_000_000,
     message: null,
     history: new UndoHistory(),
+    replacedPhotos: new ReplacedPhotos(),
     ...buildMockChanges(),
     ...fields,
   }

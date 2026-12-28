@@ -60,6 +60,13 @@ export class AlbumAddress {
     return new AlbumAddress(this.albumId, arrangement, this.kind, this.ids)
   }
 
+  /** The same address when no ID in it changes. Only for the photo and comparison views. */
+  replacePhotos(findIdFn: (photoId: string) => string): AlbumAddress {
+    if (this.kind !== 'photo' && this.kind !== 'compare') return this
+    const ids = this.ids.map((id) => findIdFn(id))
+    return ids.every((id, index) => id === this.ids[index]) ? this : this.moveTo(this.kind, ids)
+  }
+
   /** With the filters. */
   getPath(): string {
     const views: Record<AddressedKind, string> = {

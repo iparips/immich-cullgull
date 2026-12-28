@@ -52,7 +52,7 @@ function isMeantForAnother(event: KeyboardEvent, name: string): boolean {
     (name === 'Enter' || name === ' ') && target.closest('button, a') !== null
   // A held key must not act twice, above all on deleting.
   const isUnwantedRepeat = event.repeat && !REPEATING_KEY.test(name)
-  const isTyping = target.closest('input, textarea, select') !== null
+  const isTyping = target.closest('input:not([type="range"]), textarea, select') !== null
   return isPressingButton || isUnwantedRepeat || isTyping || hasForeignModifier(event, name)
 }
 

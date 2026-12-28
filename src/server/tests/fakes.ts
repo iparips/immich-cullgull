@@ -99,8 +99,11 @@ export function aFakeImmich() {
 
 /** A service whose every method is replaced by a mock. */
 export function aFakeCropService() {
+  const { albumReader, markRepository } = buildServices()
+  const lookedAtRepository = new PhotoIdRepository('/nowhere')
   const cropService = CropServiceFactory.build(
     new ImmichRequestSender('http://immich.test', 'key', vi.fn()),
+    { albumReader, markRepository, lookedAtRepository },
   )
   return {
     cropService,

@@ -33,7 +33,7 @@ export class CropRoutes {
 
   private async undo(request: Request, id: string): Promise<Response> {
     const photoId = RequestIds.check(id)
-    const body = await RequestIds.readBody<Record<'kind' | 'edits', unknown>>(request)
+    const body = await RequestIds.readBody<Record<'kind' | 'edits' | 'original', unknown>>(request)
     const undone = await this.services.cropService.undo(photoId, CropBodies.checkUndo(body))
     return Response.json(undone)
   }

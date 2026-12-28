@@ -2,6 +2,7 @@ import { CropFrame, CropShape, type FrameOrientation, type ShapeName } from '../
 import type { CropStart } from '../../../wire/models/crops/crop-start'
 
 const LEAST_PIXELS = 100
+export const MOST_TILT = 45
 
 /** The frame asked for, and the one shown, which has no blank corner. */
 export class CropDraft {
@@ -9,7 +10,7 @@ export class CropDraft {
 
   constructor(
     private readonly start: CropStart,
-    wanted: CropFrame,
+    private readonly wanted: CropFrame,
   ) {
     this.frame = wanted.fitInside(start.size)
   }
@@ -36,6 +37,11 @@ export class CropDraft {
     return !this.frame.isSameAs(this.reset().frame)
   }
 
+  /** Whether saving makes a new photo. */
+  get makesNewPhoto(): boolean {
+    return this.start.isLivePhoto || this.frame.tilt !== 0
+  }
+
   /** The least width, in the photo's pixels, that zooming in may reach. */
   get smallestWidth(): number {
     const { width, height } = this.start.size
@@ -58,6 +64,16 @@ export class CropDraft {
   setFrame(frame: CropFrame): CropDraft {
     const changed = new CropDraft(this.start, frame)
     return changed.frame.isSameAs(this.frame) ? this : changed
+  }
+
+  /** Held within 45 degrees either way, and rounded to a tenth. */
+  setTilt(tilt: number): CropDraft {
+    const held = Math.min(Math.max(tilt, -MOST_TILT), MOST_TILT)
+    return new CropDraft(this.start, this.wanted.setTilt(Math.round(held * 10) / 10))
+  }
+
+  tiltBy(degrees: number): CropDraft {
+    return this.setTilt(this.frame.tilt + degrees)
   }
 
   chooseShape(name: ShapeName): CropDraft {

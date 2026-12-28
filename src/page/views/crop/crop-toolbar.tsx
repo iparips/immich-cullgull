@@ -1,8 +1,14 @@
 import type { CropTool } from '../../hooks/crop/use-crop-tool'
 import { ControlSection } from '../sections/control-section'
 import { ShapeButtons } from './shape-buttons'
+import { TiltSlider } from './tilt-slider'
 
-export function CropToolbar({ tool }: { tool: CropTool }) {
+interface CropToolbarProps {
+  tool: CropTool
+  isLivePhoto: boolean
+}
+
+export function CropToolbar({ tool, isLivePhoto }: CropToolbarProps) {
   const { draft, actions, pane, blocker, isSaving } = tool
   return (
     <div className="toolbar">
@@ -22,6 +28,13 @@ export function CropToolbar({ tool }: { tool: CropTool }) {
           onChoose={(changeDraftFn) => actions.change(changeDraftFn)}
         />
       )}
+      {draft && (
+        <TiltSlider
+          tilt={draft.frame.tilt}
+          isDisabled={isSaving}
+          onTilt={(tilt) => actions.change((shown) => shown.setTilt(tilt))}
+        />
+      )}
       <ControlSection kind="Commit">
         <button
           title={blocker ?? undefined}
@@ -31,6 +44,12 @@ export function CropToolbar({ tool }: { tool: CropTool }) {
           {isSaving ? 'Saving' : 'Save (Enter)'}
         </button>
       </ControlSection>
+      <p className="blocker">{draft?.makesNewPhoto && describeNewPhoto(isLivePhoto)}</p>
     </div>
   )
+}
+
+function describeNewPhoto(isLivePhoto: boolean): string {
+  const result = isLivePhoto ? 'a new photo without the motion' : 'a new photo'
+  return `Saves ${result}, and archives the original.`
 }

@@ -1,13 +1,13 @@
 import type { PictureSize } from '../../wire/models/crops/crop-start'
 import type { ImmichRequestSender } from '../immich-request-sender'
-import type { AssetDetails } from '../models/asset-details'
+import type { AssetDetails, AssetExif } from '../models/asset-details'
 import { type FoundAsset, PhotoBuilder } from './photo-builder'
 
 const UNCROPPABLE_TYPES = ['image/gif', 'image/svg+xml']
 /** Those that lie on their side. Immich writes the last two for some files. */
 const SIDEWAYS_ORIENTATIONS = ['5', '6', '7', '8', '90', '-90']
 
-interface ReadExif {
+interface ReadExif extends AssetExif {
   exifImageWidth: number | null
   exifImageHeight: number | null
   orientation: string | null
@@ -17,6 +17,10 @@ interface ReadExif {
 type ReadAsset = Omit<FoundAsset, 'exifInfo'> & {
   originalMimeType?: string
   livePhotoVideoId?: string | null
+  ownerId: string
+  isArchived: boolean
+  localDateTime: string
+  tags?: { value: string }[]
   exifInfo: NonNullable<FoundAsset['exifInfo']> & ReadExif
 }
 
@@ -30,7 +34,23 @@ export class AssetReader {
       wholeSize: AssetReader.readWholeSize(asset.exifInfo),
       updatedAt: asset.updatedAt,
       isLivePhoto: Boolean(asset.livePhotoVideoId),
+      isArchived: asset.isArchived,
+      // Immich reads the details first, and draws the pictures last.
+      isReady: asset.thumbhash !== null,
+      ownerId: asset.ownerId,
       isUncroppable: AssetReader.isUncroppable(asset),
+      localTakenAt: asset.localDateTime,
+      exif: AssetReader.pickExif(asset.exifInfo),
+      tags: (asset.tags ?? []).map(({ value }) => value),
+    }
+  }
+
+  private static pickExif(exif: ReadExif): AssetExif {
+    const { make, model, lensModel, fNumber, focalLength, iso, exposureTime } = exif
+    const { latitude, longitude, description, rating, timeZone } = exif
+    return {
+      ...{ make, model, lensModel, fNumber, focalLength, iso, exposureTime },
+      ...{ latitude, longitude, description, rating, timeZone },
     }
   }
 

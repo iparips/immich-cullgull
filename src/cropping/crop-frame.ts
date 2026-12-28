@@ -40,6 +40,10 @@ export class CropFrame implements CropFrameValues {
     return new CropFrame(centreX, centreY, this, this.tilt)
   }
 
+  setTilt(tilt: number): CropFrame {
+    return new CropFrame(this.centreX, this.centreY, this, tilt)
+  }
+
   /** Keeps the centre and the shape. */
   setWidth(width: number): CropFrame {
     return this.resize({ width, height: width / this.aspect })
@@ -49,6 +53,12 @@ export class CropFrame implements CropFrameValues {
   reshape(aspect: number, photo: PictureSize): CropFrame {
     const width = Math.min(photo.width, photo.height * aspect)
     return this.resize({ width, height: width / aspect })
+  }
+
+  /** For a picture of another size than Immich gives. */
+  scale(factor: number): CropFrame {
+    const size = { width: this.width * factor, height: this.height * factor }
+    return new CropFrame(this.centreX * factor, this.centreY * factor, size, this.tilt)
   }
 
   /** Shrinks and moves it until no corner lies outside the photo. */

@@ -28,6 +28,7 @@ describe('CropView', () => {
   const photo = aPhoto({ id: 'a', fileName: 'a.jpg', isEdited: true, pictureVersion: 'v2' })
   const getCropper = () => library.props as CropperProps
   const getButton = (label: string) => screen.getByText<HTMLButtonElement>(label)
+  const getSlider = () => screen.getByRole<HTMLInputElement>('slider')
   const getPressed = () =>
     [...document.querySelectorAll('[aria-pressed="true"]')].map(({ textContent }) => textContent)
 
@@ -97,6 +98,25 @@ describe('CropView', () => {
     expect(getButton('Portrait').disabled).toBe(true)
   })
 
+  it('tilts the photo with the slider, and shows its degrees and a finer grid', async () => {
+    await openTool()
+    expect(screen.queryByText(/^Saves a new photo/)).toBeNull()
+
+    fireEvent.change(getSlider(), { target: { value: '2.3' } })
+
+    expect(getCropper().transform).toContain('rotate(2.3deg)')
+    expect(screen.getByText('2.3°')).toBeTruthy()
+    expect(getCropper().classes).toEqual({ cropAreaClassName: 'tilting' })
+    expect(screen.getByText('Saves a new photo, and archives the original.')).toBeTruthy()
+  })
+
+  it('warns that a live photo loses its motion', async () => {
+    await openTool(aCropStart({ isLivePhoto: true }))
+
+    const warning = 'Saves a new photo without the motion, and archives the original.'
+    expect(screen.getByText(warning)).toBeTruthy()
+  })
+
   it("moves the frame with a drag, and never past the photo's edge", async () => {
     await openTool()
     fireEvent.click(getButton('1:1'))
@@ -147,6 +167,7 @@ describe('CropView', () => {
 
     const enabled = screen.getAllByRole<HTMLButtonElement>('button').filter((b) => !b.disabled)
     expect(enabled).toEqual([])
+    expect(getSlider().disabled).toBe(true)
     expect(getButton('Saving').title).toBe('Saving')
   })
 })

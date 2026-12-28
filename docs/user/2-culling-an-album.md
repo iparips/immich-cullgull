@@ -58,13 +58,17 @@ A cull marks a photo for deletion.
 - Taking the cull off a photo leaves it unpicked, a favourite included. Press P to pick it again.
 - A photo culled in one album is culled in every album it is in.
 
-## Cropping
+## Cropping and Straightening
 
-With one photo open, press "Crop" or C. Choose landscape or portrait and a shape, then drag and zoom the photo behind the frame. Enter saves, R resets and Escape cancels.
+With one photo open, press "Crop" or C. Choose landscape or portrait and a shape, then drag and zoom the photo behind the frame. The slider, or the left and right arrow keys, tilts the photo by 0.1 degrees, and by 1 degree with Shift. Enter saves, R resets and Escape cancels.
 
-- The crop is an edit in Immich. The original file is unchanged, and you can change or remove the crop here or in Immich.
-- Undo takes a crop back.
-- Immich refuses to edit a live photo, and the page says so.
+- Without a tilt, the crop is an edit in Immich. The original file is unchanged, and you can change or remove the crop here or in Immich.
+- With a tilt, the page uploads a new photo named after the original, such as IMG_0001-cropped.jpg. It has the original's date, place, camera, description, rating, tags, pick, favourite and albums.
+- The original then goes to Immich's archive, out of its albums and without its favourite, pick or cull.
+- A live photo always becomes a new photo, without its motion.
+- A shared album you may only view keeps the original, and the new photo does not join it.
+- Undo takes a crop back. A new photo goes to Immich's trash, and the original returns to where it was.
+- Faces you tagged by hand have to be tagged again on a new photo.
 
 ## The Sections of Buttons
 

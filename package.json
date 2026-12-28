@@ -25,7 +25,8 @@
   "dependencies": {
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-easy-crop": "^6.3.0"
+    "react-easy-crop": "^6.3.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.0.0",

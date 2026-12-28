@@ -61,6 +61,18 @@ describe('CropActions', () => {
       expect(changeDraftFn(changed).frame.width).toBeCloseTo(4000 / zoom)
     })
 
+    it.each([
+      ['ArrowLeft', -0.1],
+      ['ArrowRight', 0.1],
+      ['Shift+ArrowLeft', -1],
+      ['Shift+ArrowRight', 1],
+    ])('tilts with %s', (key, tilt) => {
+      press(aCullSession(), key)
+
+      const [[changeDraftFn]] = change.mock.calls
+      expect(changeDraftFn(changed).frame.tilt).toBe(tilt)
+    })
+
     it('saves with Enter, and cancels with Escape', () => {
       const session = aCullSession()
 
@@ -71,7 +83,7 @@ describe('CropActions', () => {
       expect(onClose).toHaveBeenCalledOnce()
     })
 
-    it.each(['+', '=', '-', 'r', 'Enter', 'Escape'])(
+    it.each(['+', '=', '-', 'r', 'ArrowLeft', 'Shift+ArrowRight', 'Enter', 'Escape'])(
       'does nothing with %s while a crop is saved',
       (key) => {
         const session = aCullSession({ isMoving: true })

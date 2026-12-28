@@ -52,6 +52,29 @@ describe('AlbumReader', () => {
     ])
   })
 
+  describe('listAddableOf', () => {
+    it("returns the user's albums and those they may edit, and no other", async () => {
+      const own = anAlbumWith('own', [['me', 'owner']])
+      const editable = anAlbumWith('editable', [
+        ['ann', 'owner'],
+        ['me', 'editor'],
+      ])
+      const viewable = anAlbumWith('viewable', [
+        ['ann', 'owner'],
+        ['me', 'viewer'],
+      ])
+      sendJson.mockResolvedValue([own, editable, viewable])
+
+      const albums = await reader.listAddableOf('photo-1', 'me')
+
+      expect(sendJson.mock.calls).toEqual([['GET', '/api/albums?assetId=photo-1']])
+      expect(albums).toEqual([
+        { id: 'own', name: 'Name of own' },
+        { id: 'editable', name: 'Name of editable' },
+      ])
+    })
+  })
+
   describe('listAddable', () => {
     const OWNED = anAlbumWith('owned', [['me', 'owner']])
 

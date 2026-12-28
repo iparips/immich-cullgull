@@ -37,6 +37,16 @@ describe('CellImage', () => {
       expect(preview.classList.contains('loading')).toBe(false)
     })
 
+    it('hides the preview again until that of a new edit loads', () => {
+      const { preview, rerender } = renderWithPreview()
+      fireEvent.load(preview)
+
+      const edited = { ...photo, isEdited: true, pictureVersion: 'v2' }
+      rerender(<CellImage photo={edited} imageSize="preview" />)
+
+      expect(findPreview()?.classList.contains('loading')).toBe(true)
+    })
+
     it('stops loading the preview when it is taken away', () => {
       const { preview, rerender } = renderWithPreview()
 

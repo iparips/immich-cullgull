@@ -65,6 +65,14 @@ describe('CropFrame', () => {
     })
   })
 
+  describe('scale', () => {
+    it('scales the centre and the size, and leaves the tilt', () => {
+      const frame = new CropFrame(100, 50, { width: 30, height: 20 }, 5)
+
+      expect(frame.scale(2)).toEqual(new CropFrame(200, 100, { width: 60, height: 40 }, 5))
+    })
+  })
+
   describe('fromArea', () => {
     it('gives a frame whose toArea is the same area', () => {
       const area = { x: 101, y: 57, width: 333, height: 222 }

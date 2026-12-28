@@ -9,7 +9,7 @@ export function CropView(props: CropToolPorts) {
   const { start, draft, failure, actions } = tool
   return (
     <section className="compare crop">
-      <CropToolbar tool={tool} />
+      <CropToolbar tool={tool} isLivePhoto={start?.isLivePhoto ?? false} />
       <ShortcutsPane {...tool.pane} />
       {start && draft ? (
         <CropStage

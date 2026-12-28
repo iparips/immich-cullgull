@@ -3,8 +3,22 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { aFakeSender } from '../../tests/fakes'
 import { AssetReader } from '../asset-reader'
 
+const SHOWN_EXIF = {
+  make: 'Acme',
+  model: 'One',
+  lensModel: 'Wide 24mm',
+  fNumber: 1.8,
+  focalLength: 24,
+  iso: 100,
+  exposureTime: '1/250',
+  latitude: -33.5,
+  longitude: 151.25,
+  description: 'A beach',
+  rating: 4,
+  timeZone: 'UTC+10',
+}
 const EXIF = {
-  dateTimeOriginal: '2026-05-01T10:00:00.000Z',
+  ...SHOWN_EXIF,
   exifImageWidth: 4000,
   exifImageHeight: 3000,
   orientation: '1',
@@ -15,7 +29,12 @@ const ASSET = {
   originalFileName: 'IMG_0001.jpg',
   originalMimeType: 'image/jpeg',
   type: 'IMAGE',
-  localDateTime: '2026-05-01T10:00:00.000Z',
+  fileCreatedAt: '2026-05-01T10:00:00.000Z',
+  localDateTime: '2026-05-01T20:00:00.000Z',
+  thumbhash: 'hash',
+  ownerId: 'user-1',
+  isArchived: true,
+  tags: [{ value: 'places/coast' }],
   updatedAt: '2026-05-02T10:00:00.000Z',
   width: 2000,
   height: 1000,
@@ -46,7 +65,13 @@ describe('AssetReader', () => {
         wholeSize: { width: 4000, height: 3000 },
         updatedAt: ASSET.updatedAt,
         isLivePhoto: false,
+        isArchived: true,
+        isReady: true,
+        ownerId: 'user-1',
         isUncroppable: false,
+        localTakenAt: '2026-05-01T20:00:00.000Z',
+        exif: SHOWN_EXIF,
+        tags: ['places/coast'],
       })
     })
 
@@ -69,6 +94,13 @@ describe('AssetReader', () => {
       ['a 360 degree file', { originalFileName: 'IMG_1.INSP' }, {}],
     ])('takes %s as uncroppable', async (_, changes, exif) => {
       expect((await read(changes, exif)).isUncroppable).toBe(true)
+    })
+
+    it('is not ready without a thumbhash, and has no tags when Immich gives none', async () => {
+      const { isReady, tags } = await read({ thumbhash: null, tags: undefined })
+
+      expect(isReady).toBe(false)
+      expect(tags).toEqual([])
     })
 
     it('takes a photo with a video as a live photo', async () => {

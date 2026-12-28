@@ -58,6 +58,15 @@ export class AlbumReader {
     }))
   }
 
+  /** The albums a photo is in that this user may add to. */
+  async listAddableOf(photoId: string, userId: string): Promise<NamedAlbum[]> {
+    const path = `/api/albums?assetId=${photoId}`
+    const albums = await this.sender.sendJson<FoundAlbum[]>('GET', path)
+    return albums
+      .filter((album) => AlbumReader.mayAddTo(album, userId))
+      .map(({ id, albumName }) => ({ id, name: albumName }))
+  }
+
   /** Oldest first, with their file sizes and whether a camera is named. */
   async readPhotos(albumId: string): Promise<Photo[]> {
     const photos = await this.searcher.findPhotos(ScopeFilter.build(albumId), true)

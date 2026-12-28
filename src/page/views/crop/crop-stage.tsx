@@ -9,7 +9,8 @@ interface CropStageProps extends CropStagePorts {
 
 /** The photo behind the frame. */
 export function CropStage({ photo, ...ports }: CropStageProps) {
-  const { areaRef, frameSize, isLoaded, setMedia, placed, gestures } = useCropStage(ports)
+  const { areaRef, frameSize, isLoaded, setMedia, placed, gestures, isTilting } =
+    useCropStage(ports)
   const { width, height } = frameSize
   return (
     <div className="crop-stage" ref={areaRef}>
@@ -21,6 +22,7 @@ export function CropStage({ photo, ...ports }: CropStageProps) {
           mediaProps={{ alt: photo.fileName, decoding: 'sync' }}
           style={{ mediaStyle: isLoaded ? {} : { visibility: 'hidden' } }}
           cropSize={frameSize}
+          classes={{ cropAreaClassName: isTilting ? 'tilting' : '' }}
           setMediaSize={setMedia}
           restrictPosition={false}
           // Its own keys would move the photo, where the tool has others.
