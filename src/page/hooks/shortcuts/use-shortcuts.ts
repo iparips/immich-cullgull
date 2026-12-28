@@ -11,8 +11,8 @@ export interface ShortcutsPaneState {
 const REPEATING_KEY = /^(Shift\+)?Arrow|^[+=-]$/
 
 /**
- * Ignores keys typed into a field, and keys held with Cmd, Ctrl or Alt. Adds ?, which opens the
- * pane that lists them all.
+ * Ignores keys typed into a field, and keys held with Cmd, Ctrl or Alt, but for Cmd+Z and Ctrl+Z,
+ * which do what Z does. Adds ?, which opens the pane that lists them all.
  */
 export function useShortcuts(viewShortcuts: readonly Shortcut[]): ShortcutsPaneState {
   const [isOpen, setIsOpen] = useState(false)
@@ -53,6 +53,10 @@ function isMeantForAnother(event: KeyboardEvent, name: string): boolean {
   // A held key must not act twice, above all on deleting.
   const isUnwantedRepeat = event.repeat && !REPEATING_KEY.test(name)
   const isTyping = target.closest('input, textarea, select') !== null
-  const hasModifier = event.metaKey || event.ctrlKey || event.altKey
-  return isPressingButton || isUnwantedRepeat || isTyping || hasModifier
+  return isPressingButton || isUnwantedRepeat || isTyping || hasForeignModifier(event, name)
+}
+
+/** Cmd+Z on a Mac, and Ctrl+Z on Windows, are the usual keys to undo, so they count as Z. */
+function hasForeignModifier({ metaKey, ctrlKey, altKey }: KeyboardEvent, name: string): boolean {
+  return altKey || ((metaKey || ctrlKey) && name !== 'z')
 }

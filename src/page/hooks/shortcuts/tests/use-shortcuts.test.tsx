@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render } from '@testing-library/react'
+import { cleanup, fireEvent, render, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Shortcut } from '../shortcut'
 import { type ShortcutsPaneState, useShortcuts } from '../use-shortcuts'
@@ -121,6 +121,43 @@ describe('useShortcuts', () => {
 
     it('leaves a key held with Cmd to the browser', () => {
       expect(fireEvent.keyDown(document.body, { key: 'h', metaKey: true })).toBe(true)
+    })
+  })
+
+  describe('undo', () => {
+    const undo = vi.fn()
+
+    beforeEach(() => {
+      undo.mockClear()
+      renderHook(() => useShortcuts([new Shortcut('Undo', { z: undo })]))
+    })
+
+    it.each([
+      ['Cmd', { metaKey: true }],
+      ['Ctrl', { ctrlKey: true }],
+    ])('is called with %s+Z, in place of what the browser does', (_, init) => {
+      const isLeftToBrowser = fireEvent.keyDown(document.body, { key: 'z', ...init })
+
+      expect(undo).toHaveBeenCalledOnce()
+      expect(isLeftToBrowser).toBe(false)
+    })
+
+    it.each([
+      ['Alt', { altKey: true }],
+      ['Shift+Cmd', { metaKey: true, shiftKey: true }],
+    ])('is not called with %s+Z', (_, init) => {
+      fireEvent.keyDown(document.body, { key: 'z', ...init })
+
+      expect(undo).not.toHaveBeenCalled()
+    })
+
+    it('leaves Cmd+Z in a field to the field', () => {
+      const input = document.body.appendChild(document.createElement('input'))
+
+      expect(fireEvent.keyDown(input, { key: 'z', metaKey: true })).toBe(true)
+
+      expect(undo).not.toHaveBeenCalled()
+      input.remove()
     })
   })
 })
