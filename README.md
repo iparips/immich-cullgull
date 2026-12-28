@@ -1,8 +1,8 @@
 # Immich Keepers
 
-Your photo library keeps growing. You could buy more storage, or you could tidy it up with ease using Immich Keepers.
+Your photo library is full. You could buy more storage, and give all 12 photos of the same sunset a roomier home. Or you could admit that the sun was not doing anything different in the other 11.
 
-Say you took twelve shots of the same sunset, and you want one. Immich Keepers puts all twelve side by side, zooms into them together so you can see which is sharp, and clears out the rest with one button.
+Immich Keepers lines up all 12 side by side and zooms into them together, so you can see which one is sharp. One button then clears out the rest. The sun will not be told.
 
 It is a local web page for culling the photos in your own [Immich](https://immich.app) library, an album at a time or the whole timeline. It is unofficial, and not affiliated with Immich.
 
