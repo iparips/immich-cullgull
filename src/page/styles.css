@@ -305,11 +305,26 @@ button.link:not(:disabled):hover {
   flex: none;
 }
 
-.cell img {
+.cell-image {
+  position: relative;
+  height: var(--image-height);
+}
+
+.cell-image img {
   display: block;
   width: 100%;
-  height: var(--image-height);
+  height: 100%;
   object-fit: contain;
+}
+
+.cell-image .preview {
+  position: absolute;
+  inset: 0;
+}
+
+/* Not display: none, which would keep a lazy picture from loading. */
+.cell-image .preview.loading {
+  visibility: hidden;
 }
 
 /* One pastel per group, repeating. GroupColour gives out the names. */
@@ -757,7 +772,7 @@ dialog::backdrop {
   color: var(--warning);
 }
 
-.cell.culled img,
+.cell.culled .cell-image,
 .tile.culled .stage {
   opacity: 0.35;
 }
