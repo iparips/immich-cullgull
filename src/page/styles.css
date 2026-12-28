@@ -665,6 +665,7 @@ dialog::backdrop {
 .alone .tile.starred {
   --surface: #ffffff;
   --text: #16181b;
+  --muted: #4a525c;
   --picked: #12703a;
   --warning: #8a4b00;
   --accent: #1f5fb8;
@@ -731,6 +732,13 @@ dialog::backdrop {
   flex: none;
   padding: 0 6px;
   font-size: 11px;
+}
+
+.albums .file-size,
+.date-taken {
+  flex: none;
+  margin: 0;
+  color: var(--muted);
 }
 
 .caption .status {

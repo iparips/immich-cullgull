@@ -5,7 +5,9 @@ import type { Photo } from '../../../wire/models/photo'
 import { useCanvasLayers } from '../../hooks/use-canvas-layers'
 import { usePreviewReload } from '../../hooks/use-preview-reload'
 import { CopyNameButton } from '../copy-name-button'
+import { DateTaken } from '../date-taken'
 import { FavouriteStar } from '../favourite-star'
+import { FileSize } from '../file-size'
 import { MarkButtons } from '../mark-buttons'
 import { OtherAlbums } from '../other-albums'
 import { FavouriteButton } from './favourite-button'
@@ -82,6 +84,8 @@ export function PhotoTile(props: PhotoTileProps) {
         {status === 'failed' && <button onClick={retry}>Try again</button>}
       </div>
       <div className="albums">
+        <DateTaken photo={photo} />
+        {photo.fileSizeBytes !== null && <FileSize bytes={photo.fileSizeBytes} />}
         <OtherAlbums albums={otherAlbums} />
       </div>
     </li>

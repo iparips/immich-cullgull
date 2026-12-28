@@ -3,9 +3,9 @@ import { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
+import { FileSize } from '../file-size'
 import { GroupColour } from '../group-colour'
 import { MarkButtons } from '../mark-buttons'
-import { FileSize } from './file-size'
 
 export interface AlbumCellProps {
   photo: Photo

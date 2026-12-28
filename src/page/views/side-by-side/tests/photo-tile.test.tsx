@@ -62,6 +62,23 @@ describe('PhotoTile', () => {
     expect(tile?.className).toBe(expected)
   })
 
+  it.each([
+    ['the size of the file', 4_210_000, '4.21 MB'],
+    ['no size when Immich does not know it', null, undefined],
+  ])('shows %s', (_, fileSizeBytes, expected) => {
+    const tile = renderTile('ready', null, { photo: aPhoto({ id: 'a', fileSizeBytes }) })
+
+    expect(tile.querySelector('.file-size')?.textContent).toBe(expected)
+  })
+
+  it('shows when the photo was taken', () => {
+    const takenAt = '2026-02-28T04:52:05.000Z'
+
+    const tile = renderTile('ready', null, { photo: aPhoto({ id: 'a', takenAt }) })
+
+    expect(tile.querySelector('time')?.dateTime).toBe(takenAt)
+  })
+
   it('adds the canvases once the photo is opened', () => {
     const [full, half] = [document.createElement('canvas'), document.createElement('canvas')]
 

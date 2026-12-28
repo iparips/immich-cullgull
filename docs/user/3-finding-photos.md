@@ -18,7 +18,9 @@ The controls beside the grid work in every album.
 
 "Auto group" keeps to the year chosen, but not to the other filters. How deletes treat them is in [Deleting and Restoring](5-deleting-and-restoring.md#what-each-delete-takes).
 
-Each card shows the size of the original file, to tell apart files of the same name. The symbol beside a file name copies it, to search for in Immich.
+Each photo shows the size of its original file, in the grid and once opened, to tell apart files of the same name. An opened photo also shows when it was taken, in your computer's time zone. A (?) after the date means the file names no camera, so the date may be when the file was saved.
+
+The symbol beside a file name copies it, to search for in Immich.
 
 ## The Timeline
 
