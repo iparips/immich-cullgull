@@ -8,7 +8,7 @@ updated: 2026-12-28
 Starts the design in a fresh session.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-28f-albums-in-menu. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/3-archive/2026-12-28f-albums-in-menu. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, then in 1-requirements: 1-requirements.md, the decisions folder, 2-acceptance-criteria.md and 3-review.md. D1 to D6 are settled: implement them, do not reopen them.
 

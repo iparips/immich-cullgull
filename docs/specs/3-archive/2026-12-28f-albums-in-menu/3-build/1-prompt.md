@@ -8,7 +8,7 @@ updated: 2026-12-28
 Starts the build in a fresh session.
 
 ```text
-Build the spec in docs/specs/2-active/2026-12-28f-albums-in-menu: the album grid's cards list each photo's other albums, and the right-click menu takes photos out of albums and puts them back.
+Build the spec in docs/specs/3-archive/2026-12-28f-albums-in-menu: the album grid's cards list each photo's other albums, and the right-click menu takes photos out of albums and puts them back.
 
 Read first: index.md, everything in 1-requirements, then in 2-design: 2-design.md, 5-overlapping-changes.md, 6-tasks.md and 8-decisions.md. Read the rest just before the commit that needs it: 3-the-card.md for the card, 4-the-menu.md for the menu, the wireframes for both, 7-readme-text.md for commits 4, 6 and 7, and with each commit its files in interfaces and unit-tests.
 
