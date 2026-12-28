@@ -58,7 +58,7 @@ function describeGroups({ groups, currentIndex }: CullState): string {
 /** The culled go whatever the year, and the unpicked only from the year chosen. */
 function buildMoveActions(props: GridConsoleProps): MoveAction[] {
   const { session, canDeleteUnpicked, grid } = props
-  const { year } = props.arrangement
+  const { year } = props.arrangement.filter
   const { album } = session.state
   const yearIds = album.getPhotosOf(year).map(({ id }) => id)
   const factory = new MoveActionFactory(session)

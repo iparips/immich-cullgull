@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { PhotoFilter } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
@@ -20,7 +21,7 @@ describe('AlbumGrid grouped by month', () => {
   const photos = ['03-14', '03-15', '04-14', '04-15'].map((id) =>
     aPhoto({ id, fileName: `${id}.jpg`, takenAt: `2024-${id}T10:00:00.000Z` }),
   )
-  const byMonth = new GridArrangement('all', null, true)
+  const byMonth = new GridArrangement(new PhotoFilter(), true)
   let removeLayout: () => void
 
   const renderGrid = (state = aCullState({ photos }), arrangement = byMonth) =>
@@ -45,7 +46,7 @@ describe('AlbumGrid grouped by month', () => {
 
   it('has no heading for a month the filter empties', () => {
     const state = aCullState({ photos, pickedIds: ['04-14'] })
-    renderGrid(state, byMonth.setFilter('picked'))
+    renderGrid(state, byMonth.setFilter(new PhotoFilter('picked')))
 
     expect(getItems()).toEqual(['April 2024', '04-14'])
   })

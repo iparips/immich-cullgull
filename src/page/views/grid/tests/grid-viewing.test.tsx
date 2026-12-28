@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { ComponentProps } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { PhotoFilter } from '../../../../culling'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../testUtils/a-photo'
@@ -178,12 +179,12 @@ describe('AlbumGrid', () => {
 
   describe('showing the unpicked', () => {
     it('lists the unpicked alone, and goes back to all with R', () => {
-      render(buildGrid({ arrangement: new GridArrangement('unpicked') }))
+      render(buildGrid({ arrangement: new GridArrangement(new PhotoFilter('unpicked')) }))
 
       press('r')
 
       expect(getShownNames()).toEqual(['a.jpg', 'c.jpg'])
-      expect(onArrange.mock.calls).toEqual([[new GridArrangement('all')]])
+      expect(onArrange.mock.calls).toEqual([[new GridArrangement(new PhotoFilter())]])
     })
 
     it('no longer has a photo selected once it is not listed', () => {
@@ -191,14 +192,16 @@ describe('AlbumGrid', () => {
       select('a')
       select('b')
 
-      rerender(buildGrid({ arrangement: new GridArrangement('unpicked') }))
+      rerender(buildGrid({ arrangement: new GridArrangement(new PhotoFilter('unpicked')) }))
       press('Enter')
 
       expect(onView.mock.calls).toEqual([[['a']]])
     })
 
     it('starts at the next unpicked photo when the one last viewed was picked', () => {
-      render(buildGrid({ arrangement: new GridArrangement('unpicked'), viewedId: 'b' }))
+      render(
+        buildGrid({ arrangement: new GridArrangement(new PhotoFilter('unpicked')), viewedId: 'b' }),
+      )
 
       const focused = document.querySelector<HTMLElement>('[aria-current="true"]')
       expect(focused?.dataset.photoId).toBe('c')

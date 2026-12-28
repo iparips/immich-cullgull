@@ -1,4 +1,5 @@
 import { vi } from 'vitest'
+import { PhotoFilter } from '../culling'
 import { GridArrangement } from '../page/hooks/grid/grid-arrangement'
 import { aPageApi } from './a-page-api'
 
@@ -7,7 +8,7 @@ export function albumGridProps() {
   return {
     viewedId: null,
     returnPlace: null,
-    arrangement: new GridArrangement('all', null, false),
+    arrangement: new GridArrangement(new PhotoFilter(), false),
     canDeleteUnpicked: true,
     onArrange: vi.fn(),
     onLeave: vi.fn(),

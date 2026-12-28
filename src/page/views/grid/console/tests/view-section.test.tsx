@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { CullState } from '../../../../../culling'
+import { type CullState, PhotoFilter } from '../../../../../culling'
 import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../../testUtils/album-grid-props'
@@ -11,7 +11,10 @@ describe('ViewSection', () => {
   afterEach(cleanup)
 
   it('shows the current filter pressed, and passes on the one clicked', () => {
-    const props = { ...albumGridProps(), arrangement: new GridArrangement('unpicked', 2024) }
+    const props = {
+      ...albumGridProps(),
+      arrangement: new GridArrangement(new PhotoFilter('unpicked', 2024)),
+    }
     render(<AlbumGrid {...props} session={aCullSession()} />)
 
     fireEvent.click(screen.getByText('Culled'))
@@ -23,18 +26,20 @@ describe('ViewSection', () => {
       'false',
       'false',
     ])
-    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('culled', 2024)]])
+    expect(props.onArrange.mock.calls).toEqual([
+      [new GridArrangement(new PhotoFilter('culled', 2024))],
+    ])
   })
 
   it('shows "Group by month" pressed while on, and passes on the change', () => {
-    const props = { ...albumGridProps(), arrangement: new GridArrangement('all', null, true) }
+    const props = { ...albumGridProps(), arrangement: new GridArrangement(new PhotoFilter(), true) }
     render(<AlbumGrid {...props} session={aCullSession()} />)
     const button = screen.getByText('Group by month')
 
     fireEvent.click(button)
 
     expect(button.getAttribute('aria-pressed')).toBe('true')
-    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement('all', null, false)]])
+    expect(props.onArrange.mock.calls).toEqual([[new GridArrangement(new PhotoFilter(), false)]])
   })
 
   it('groups by the seconds typed, from "Auto group (A)"', () => {

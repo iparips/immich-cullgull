@@ -1,9 +1,8 @@
 import type { Photo } from '../wire/models/photo'
 import type { PhotoMark, ToggledMark } from '../wire/models/photo-mark'
+import type { PhotoFilter } from './photo-filter'
 import type { PhotoMarks } from './photo-marks'
 import { type PhotoOrder, PhotoSorter } from './photo-sorter'
-
-export type MarkFilter = 'all' | 'unpicked' | 'picked' | 'culled'
 
 export class CullAlbum {
   constructor(
@@ -67,20 +66,10 @@ export class CullAlbum {
     return this.photos.some((photo) => photo.id === photoId && photo.isFavourite)
   }
 
-  /** The year's photos that pass the filter, with shownId among them whatever its mark. */
-  getListedPhotos(
-    filter: MarkFilter,
-    shownId: string | null,
-    year: number | null = null,
-  ): readonly Photo[] {
-    const photos = this.getPhotosOf(year)
-    if (filter === 'all') return photos
-    const passFns = {
-      unpicked: (id: string) => !this.pickedIds.has(id),
-      picked: (id: string) => this.pickedIds.has(id),
-      culled: (id: string) => this.culledIds.has(id),
-    }
-    return photos.filter(({ id }) => id === shownId || passFns[filter](id))
+  /** The photos that pass the filter, with shownId among them whatever it passes. */
+  getListedPhotos(filter: PhotoFilter, shownId: string | null): readonly Photo[] {
+    if (filter.passesAll()) return this.photos
+    return this.photos.filter((photo) => photo.id === shownId || filter.passes(photo, this.marks))
   }
 
   setMark(photoId: string, mark: PhotoMark): CullAlbum {

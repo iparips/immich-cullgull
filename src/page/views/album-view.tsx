@@ -66,7 +66,7 @@ function AlbumScreen({ api, session, album: { id: albumId, name } }: AlbumScreen
           key={viewed.id}
           {...{ api, session }}
           photo={viewed}
-          listed={album.getListedPhotos(arrangement.filter, viewed.id, arrangement.year)}
+          listed={album.getListedPhotos(arrangement.filter, viewed.id)}
           onShow={(photoId) => screens.showPhotos([photoId])}
           onCompare={screens.showGroup}
           onClose={screens.showGrid}

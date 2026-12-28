@@ -23,7 +23,7 @@ export function AlbumGrid(props: AlbumGridProps) {
     <div className="grid-layout">
       <PhotoCells
         // Made afresh in a new order or year, so that it scrolls to the focused photo.
-        key={`${session.state.album.order} ${arrangement.year}`}
+        key={`${session.state.album.order} ${arrangement.filter.year}`}
         listRef={grid.list.listRef}
         session={session}
         listing={grid.listing}

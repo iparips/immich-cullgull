@@ -61,7 +61,7 @@ function buildRowPorts(listing: GridListing) {
 
 function buildArranging({ arrangement, onArrange }: AlbumGridPorts, gapText: string) {
   const onToggleUnpicked = () => onArrange(arrangement.toggleUnpicked())
-  return { gapText, year: arrangement.year, onToggleUnpicked }
+  return { gapText, year: arrangement.filter.year, onToggleUnpicked }
 }
 
 function buildClickHandlers(
@@ -107,8 +107,8 @@ function buildSortHandler(
   }
 }
 
-function useListing(album: CullAlbum, { filter, year, isByMonth }: GridArrangement): GridListing {
-  const photos = useMemo(() => album.getListedPhotos(filter, null, year), [album, filter, year])
+function useListing(album: CullAlbum, { filter, isByMonth }: GridArrangement): GridListing {
+  const photos = useMemo(() => album.getListedPhotos(filter, null), [album, filter])
   return useMemo(() => GridListing.build(photos, isByMonth), [photos, isByMonth])
 }
 

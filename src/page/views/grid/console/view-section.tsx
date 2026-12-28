@@ -18,13 +18,13 @@ export function ViewSection({ session, arrangement, onArrange, grid }: ViewSecti
     <ControlSection kind="View">
       <ListControls
         session={session}
-        year={arrangement.year}
-        onYearChange={(year) => onArrange(arrangement.setYear(year))}
+        year={arrangement.filter.year}
+        onYearChange={(year) => onArrange(arrangement.setFilter(arrangement.filter.setYear(year)))}
         onSort={grid.sortPhotos}
       />
       <MarkFilterButtons
-        current={arrangement.filter}
-        onChoose={(filter) => onArrange(arrangement.setFilter(filter))}
+        current={arrangement.filter.mark}
+        onChoose={(mark) => onArrange(arrangement.setFilter(arrangement.filter.setMark(mark)))}
       />
       <button
         aria-pressed={arrangement.isByMonth}

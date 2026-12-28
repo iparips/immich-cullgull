@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { PhotoFilter } from '../../../../../culling'
 import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../../testUtils/a-photo'
 import { albumGridProps } from '../../../../../testUtils/album-grid-props'
@@ -14,7 +15,7 @@ describe('GridConsole', () => {
   )
 
   const renderGrid = (session: CullSession, year: number | null = null, fields = {}) => {
-    const arrangement = new GridArrangement('all', year)
+    const arrangement = new GridArrangement(new PhotoFilter('all', year))
     return render(<AlbumGrid {...albumGridProps()} {...{ session, arrangement, ...fields }} />)
   }
 

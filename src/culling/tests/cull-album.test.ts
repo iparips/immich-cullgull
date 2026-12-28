@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { aPhoto } from '../../testUtils/a-photo'
-import { CullAlbum, type MarkFilter } from '../cull-album'
+import { CullAlbum } from '../cull-album'
+import { PhotoFilter } from '../photo-filter'
 import { PhotoMarks } from '../photo-marks'
 
 describe('CullAlbum', () => {
@@ -33,32 +34,21 @@ describe('CullAlbum', () => {
   })
 
   describe('getListedPhotos', () => {
-    const getIds = (filter: MarkFilter, shownId: string | null) =>
-      album.getListedPhotos(filter, shownId).map(({ id }) => id)
+    const getIds = (shownId: string | null) =>
+      album.getListedPhotos(new PhotoFilter('unpicked'), shownId).map(({ id }) => id)
 
-    it.each([
-      ['all', photos.map(({ id }) => id)],
-      ['unpicked', ['plain', 'looked-at', 'video', 'culled']],
-      ['picked', ['picked']],
-      ['culled', ['culled']],
-    ] as const)('lists the photos of the filter %s', (filter, expected) => {
-      expect(getIds(filter, null)).toEqual(expected)
+    it('lists the photos that pass the filter, in order', () => {
+      expect(getIds(null)).toEqual(['plain', 'looked-at', 'video', 'culled'])
     })
 
     it('lists the photo shown among the others, though it fails the filter', () => {
-      expect(getIds('unpicked', 'picked')).toEqual([
-        'plain',
-        'picked',
-        'looked-at',
-        'video',
-        'culled',
-      ])
+      expect(getIds('picked')).toEqual(['plain', 'picked', 'looked-at', 'video', 'culled'])
     })
 
     it('gives the same array for all after a mark, so that the grid is not listed again', () => {
       const marked = album.setMark('plain', 'culled')
 
-      expect(marked.getListedPhotos('all', null)).toBe(album.getListedPhotos('all', null))
+      expect(marked.getListedPhotos(new PhotoFilter(), null)).toBe(photos)
     })
   })
 
@@ -67,8 +57,7 @@ describe('CullAlbum', () => {
     const late = aPhoto({ id: 'late', takenAt: '2021-06-01T10:00:00.000Z' })
     const twoYears = new CullAlbum([early, late], PhotoMarks.build(), new Set())
 
-    it('keeps to the year given, for listing and for grouping', () => {
-      expect(twoYears.getListedPhotos('unpicked', null, 2019)).toEqual([early])
+    it('keeps to the year given in getPhotosToGroup', () => {
       expect(twoYears.getPhotosToGroup(2021)).toEqual([late])
     })
 
