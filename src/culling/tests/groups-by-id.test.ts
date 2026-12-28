@@ -48,9 +48,10 @@ describe('CullState, by group ID', () => {
 
   describe('replaceGroup', () => {
     it('changes only the one with that id', () => {
-      const changed = second.remove(['d'])
+      const wide = aGroup({ photoIds: ['c', 'd', 'x'] })
+      const changed = wide.remove(['d'])
 
-      const state = aState(0).replaceGroup(changed)
+      const state = aCullState({ groups: [first, wide], currentIndex: 0 }).replaceGroup(changed)
 
       expect(state).toEqual(aCullState({ groups: [first, changed], currentIndex: 0 }))
     })
@@ -59,11 +60,11 @@ describe('CullState, by group ID', () => {
       ['selects the next', first, [second], 0],
       ['selects none after the last', second, [first], null],
     ])(
-      'drops one whose last photo was taken out, marks nothing looked at and %s',
+      'drops one left with one photo, marks nothing looked at and %s',
       (_, group, groups, currentIndex) => {
         const selected = aState(null).selectGroup(group.id)
 
-        const state = selected.replaceGroup(group.remove(group.photoIds))
+        const state = selected.replaceGroup(group.remove(group.photoIds.slice(1)))
 
         expect(state).toEqual(aCullState({ groups, currentIndex }))
       },

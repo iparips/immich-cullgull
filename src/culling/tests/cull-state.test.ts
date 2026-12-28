@@ -55,6 +55,14 @@ describe('CullState', () => {
       expect(getGroupedIds(ungrouped.groupByTime(10))[0]).toEqual(['a', 'b', 'c'])
     })
 
+    it('makes no group whose photos are all picked, but keeps one with a photo left to choose', () => {
+      const favourites = photos.map((photo) => ({ ...photo, isFavourite: photo.id !== 'c' }))
+      const marks = PhotoMarks.build({ pickedIds: ['a', 'b', 'x', 'y'] })
+      const state = new CullState(new CullAlbum(favourites, marks, new Set()), [], null)
+
+      expect(getGroupedIds(state.groupByTime(10))).toEqual([['a', 'b', 'c']])
+    })
+
     it('has no groups and selects none when no photos are close together', () => {
       expect(aState([aGroup()], 0).groupByTime(0.5)).toEqual(new CullState(album, [], null))
     })
@@ -156,15 +164,16 @@ describe('CullState', () => {
     const second = aGroup({ photoIds: ['x', 'y'] })
 
     it('drops a photo that has gone from the album from its group', () => {
+      const wide = aGroup({ photoIds: ['a', 'b', 'c'] })
       const smaller = album.remove(['b'])
 
-      expect(aState([first, second]).replaceAlbum(smaller)).toEqual(
-        new CullState(smaller, [new PhotoGroup(['a'], false, first.id), second], null),
+      expect(aState([wide, second]).replaceAlbum(smaller)).toEqual(
+        new CullState(smaller, [new PhotoGroup(['a', 'c'], false, wide.id), second], null),
       )
     })
 
-    it('drops a group that has gone whole, and keeps the same group selected', () => {
-      const smaller = album.remove(['a', 'b'])
+    it('drops a group left with one photo, and keeps the same group selected', () => {
+      const smaller = album.remove(['b'])
 
       expect(aState([first, second], 1).replaceAlbum(smaller)).toEqual(
         new CullState(smaller, [second], 0),

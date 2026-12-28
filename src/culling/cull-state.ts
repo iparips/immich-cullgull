@@ -17,7 +17,8 @@ export class CullState {
     const madeByHand = this.groups.filter(({ isMadeByHand }) => isMadeByHand)
     const takenIds = new Set(madeByHand.flatMap(({ photoIds }) => photoIds))
     const free = this.album.getPhotosToGroup(year).filter(({ id }) => !takenIds.has(id))
-    const groups = this.sortByFirstPhoto([...madeByHand, ...TimeGrouper.group(free, gapSeconds)])
+    const timed = TimeGrouper.group(free, gapSeconds).filter((group) => this.hasUnpicked(group))
+    const groups = this.sortByFirstPhoto([...madeByHand, ...timed])
     return this.buildSelecting(groups, 0)
   }
 
@@ -56,11 +57,11 @@ export class CullState {
     return new CullState(album, this.groups, this.currentIndex).dropGroup(group)
   }
 
-  /** Replaces the group with the same ID, or drops that one when this is empty. */
+  /** Replaces the group with the same ID, or drops that one when this has too few to compare. */
   replaceGroup(group: PhotoGroup): CullState {
     const replaced = this.findGroup(group.id)
     if (!replaced) return this
-    if (group.photoIds.length === 0) return this.dropGroup(replaced)
+    if (group.photoIds.length < SMALLEST_GROUP) return this.dropGroup(replaced)
     const groups = this.groups.map((other) => (other === replaced ? group : other))
     return new CullState(this.album, groups, this.currentIndex)
   }
@@ -74,13 +75,13 @@ export class CullState {
     return new CullState(this.album, groups, isKept ? groups.indexOf(current) : null)
   }
 
-  /** Drops photos no longer in the album from every group. */
+  /** Drops photos no longer in the album from every group, and groups left with too few to compare. */
   replaceAlbum(album: CullAlbum): CullState {
     const albumIds = new Set(album.photos.map(({ id }) => id))
     const groups = this.groups.map((group) =>
       group.remove(group.photoIds.filter((id) => !albumIds.has(id))),
     )
-    const isKept = ({ photoIds }: PhotoGroup) => photoIds.length > 0
+    const isKept = ({ photoIds }: PhotoGroup) => photoIds.length >= SMALLEST_GROUP
     const next = new CullState(album, groups.filter(isKept), null)
     if (this.currentIndex === null) return next
     return next.buildSelecting(
@@ -125,6 +126,11 @@ export class CullState {
       others,
       isOtherSelected ? others.indexOf(current) : this.groups.indexOf(group),
     )
+  }
+
+  /** With every photo picked, there is nothing left to choose. */
+  private hasUnpicked({ photoIds }: PhotoGroup): boolean {
+    return photoIds.some((id) => !this.album.pickedIds.has(id))
   }
 
   private findGroupStartingAfter(photoId: string): number | null {

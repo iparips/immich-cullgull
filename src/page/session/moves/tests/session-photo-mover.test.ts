@@ -129,12 +129,13 @@ describe('SessionPhotoMover', () => {
     })
 
     describe('when the group also has a cull', () => {
-      const marks = { pickedIds: ['b', 'c'], culledIds: ['a'] }
+      const withLast = [...photos, aPhoto({ id: 'z' })]
+      const marks = { photos: withLast, pickedIds: ['b', 'c'], culledIds: ['a'] }
       const grouped = ['a', 'b', 'c', 'x']
 
       beforeEach(async () => {
         await openAlbum(marks)
-        const groups = [aGroup({ photoIds: grouped }), aGroup({ photoIds: ['y'] })]
+        const groups = [aGroup({ photoIds: grouped }), aGroup({ photoIds: ['y', 'z'] })]
         session.update((state) => new CullState(state.album, groups, 0))
         fake.applyMarks.mockResolvedValue({ ...nothingMoved, trashedIds: ['a', 'x'] })
       })
@@ -152,7 +153,7 @@ describe('SessionPhotoMover', () => {
       it('selects the next group, and marks the whole group looked at', async () => {
         await trashFirstGroup()
 
-        expect(session.state.getCurrentGroup()?.photoIds).toEqual(['y'])
+        expect(session.state.getCurrentGroup()?.photoIds).toEqual(['y', 'z'])
         expect(fake.markLookedAt).toHaveBeenCalledWith(grouped)
       })
 
@@ -162,7 +163,7 @@ describe('SessionPhotoMover', () => {
         void trashFirstGroup()
         await expect.poll(() => fake.markLookedAt.mock.calls.length).toBe(1)
 
-        expect(getAlbumIds()).toEqual(['b', 'c', 'y'])
+        expect(getAlbumIds()).toEqual(['b', 'c', 'y', 'z'])
         expect(session.message).toBe("2 photos moved to Immich's trash.")
       })
 

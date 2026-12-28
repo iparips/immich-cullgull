@@ -227,7 +227,7 @@ describe('moving between the groups of an album', () => {
       })
       await moveInHistory(-1)
 
-      expect(screen.getByText('Group 1 of 3 selected, 2 photos')).toBeTruthy()
+      expect(screen.getByText('Group 1 of 2 selected, 2 photos')).toBeTruthy()
     })
   })
 })

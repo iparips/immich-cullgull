@@ -87,26 +87,13 @@ describe('closing a group', () => {
       await waitFor(() => expect(getComparedIds()).toEqual(['4', '5']))
     })
 
-    it('stays on the group after deleting the culled, while a photo is left', async () => {
+    it('opens the second after deleting the culled, once one photo is left', async () => {
       await openAlbum(['1', '5'])
       answerMove({ trashedIds: ['0'] })
       press('Enter')
       press('x')
 
       await clickOnceReady('Delete the 1 culled (Shift+X)')
-      await screen.findByText("1 photo moved to Immich's trash.")
-
-      expect(getComparedIds()).toEqual(['1'])
-    })
-
-    it('opens the second after deleting the culled, once no photo is left', async () => {
-      await openAlbum(['1', '5'])
-      answerMove({ trashedIds: ['0', '1'] })
-      press('Enter')
-      press('x')
-      press('x')
-
-      await clickOnceReady('Delete the 2 culled (Shift+X)')
 
       await waitFor(() => expect(getComparedIds()).toEqual(['4', '5']))
     })
@@ -122,14 +109,12 @@ describe('closing a group', () => {
       expect(isGridShown()).toBe(true)
     })
 
-    it('opens the second once the last photo is ungrouped', async () => {
+    it('opens the second once one photo is left by ungrouping', async () => {
       await openAlbum(['1', '5'])
       press('Enter')
 
       press('u')
-      expect(getComparedIds()).toEqual(['1'])
 
-      press('u')
       expect(getComparedIds()).toEqual(['4', '5'])
     })
 
@@ -146,6 +131,20 @@ describe('closing a group', () => {
       expect(screen.getByText('Group 1 of 2 selected, 2 photos')).toBeTruthy()
       expect(isGridShown()).toBe(true)
     })
+  })
+
+  it('stays on the group after deleting the culled, while two photos are left', async () => {
+    await openAlbum([])
+    answerMove({ trashedIds: ['0'] })
+    ;['0', '1', '2'].forEach((id) => fireEvent.click(screen.getByAltText(`${id}.jpg`)))
+    press('g')
+    press('Enter')
+    press('x')
+
+    await clickOnceReady('Delete the 1 culled (Shift+X)')
+    await screen.findByText("1 photo moved to Immich's trash.")
+
+    expect(getComparedIds()).toEqual(['1', '2'])
   })
 
   it('shows the grid after deleting the unpicked of the last group', async () => {

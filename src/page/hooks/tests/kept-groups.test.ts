@@ -100,12 +100,12 @@ describe('the groups of an open album', () => {
     })
 
     it('leaves out a photo that has gone from the album, in the stored groups too', async () => {
-      store(aGroup({ photoIds: ['a', 'gone'], id: 'group-1' }))
+      store(aGroup({ photoIds: ['a', 'b', 'gone'], id: 'group-1' }))
 
       await openAlbum()
 
-      expect(getGroupedIds()).toEqual([['a']])
-      expect(readStored()).toEqual([aGroup({ photoIds: ['a'], id: 'group-1' })])
+      expect(getGroupedIds()).toEqual([['a', 'b']])
+      expect(readStored()).toEqual([aGroup({ photoIds: ['a', 'b'], id: 'group-1' })])
     })
 
     it('has them oldest first, though they were stored newest first', async () => {

@@ -15,6 +15,7 @@ A group is a set of photos to compare. Each has its own colour in the grid.
 - Some photos have no camera details, such as those saved from WhatsApp. Their time is often when the file was saved, so "Auto group" also needs them to look much alike. It misses some repeats this way, and can still join photos that only look alike. Group those it misses by hand.
 - To group photos by hand, select them and press G. "Auto group" keeps the groups you made by hand.
 - "Auto group" skips photos you have already looked at. To have them offered again, see [Starting Again](9-troubleshooting.md#starting-again).
+- "Auto group" makes no group in which every photo is picked, favourites included, since there is nothing left to choose.
 - Videos cannot be grouped.
 
 To drop a group you do not want, select one of its photos in the grid and press "Delete group, keep photos". The photos stay in the album, and can be grouped again.
@@ -28,13 +29,13 @@ Photos need no group to be compared, and any groups they are in stay as they are
 ## Finishing a Group
 
 - "Delete the unpicked" keeps the picks, and deletes the rest, culled ones included. With no pick, it deletes the whole group. Either way it finishes the group.
-- "Delete the culled" deletes only those. The group stays open while photos are left in it.
+- "Delete the culled" deletes only those. The group stays open while two or more photos are left in it.
 - "Next group" finishes this group and opens the next one, deleting nothing.
 - "Back to the grid" or Escape finishes the group and returns to its place in the album, deleting nothing.
 
-The next group opens once you delete the unpicked, or once the last photo is deleted, archived or taken out. After the last group, the grid shows. Photos you selected and compared without a group always return to the grid.
+The next group opens once you delete the unpicked, or once fewer than two photos are left in the group, since there is nothing more to compare. A photo left over stays in the album. After the last group, the grid shows. Photos you selected and compared without a group always return to the grid.
 
-The browser's back button only leaves a group, without finishing it. A group goes once you finish it, or take out its last photo.
+The browser's back button only leaves a group, without finishing it. A group goes once you finish it, or once fewer than two of its photos are left.
 
 ## Picks
 

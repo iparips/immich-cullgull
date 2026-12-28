@@ -42,7 +42,7 @@ The first three rows need no reason, since the photos went while the user watche
 
 - The first row is archiving the open photo. The session drops the photo before it answers, so the view cannot wait to be told which comes next.
 - For that row the hook remembers the photos listed around the open one. This replaces PhotoScreens.onArchived.
-- The second row is deleting the unpicked of a group, deleting, archiving or ungrouping its last photos, and "Next group" on the last group.
+- The second row is deleting the unpicked of a group, deleting, archiving or ungrouping all but one of its photos, and "Next group" on the last group.
 - The third row is deleting or archiving the last photos compared.
 - "Next group" pushes the next group's address in the same key press that finishes the group, so React renders both at once and nothing is missing.
 - "Back to the grid" likewise pushes the grid as it finishes the group.
