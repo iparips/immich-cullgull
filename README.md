@@ -61,17 +61,14 @@ For an album full of bursts and near-identical shots.
 5. Press "Delete the unpicked". The rest go to Immich's trash, and the next group opens.
 6. Press Z to bring them back, or carry on. After the last group, you return to the grid.
 
-### Group Recent Photos Yourself
+### Compare Recent Photos
 
-For a quick tidy of the latest photos, or repeats taken too far apart to be grouped by time.
+For a quick tidy of the latest photos, with no groups to set up.
 
 1. Open "All photos in the timeline", which shows the newest first. In an album, choose "Newest first".
 2. Click the first photo of a set, then hold Shift and click the last.
-3. Press G to group them, and repeat for each set.
-4. Move to a photo in the first group with the arrows, and press Enter to open the group.
-5. Compare, pick and delete as in [steps 3 to 5 above](#let-it-find-the-repeats).
-
-To compare photos once without making a group, select them and press Enter.
+3. Press Enter to compare them side by side.
+4. Press P on each one to keep, then press "Delete the unpicked". You return to the grid, ready for the next set.
 
 ### Turn Screenshots Into Notes
 
