@@ -118,7 +118,7 @@ You can also zoom with the wheel or a pinch, and drag to move.
 - Commit deletes the photos you marked, or archives those open or selected, at once. In the grid it also sends selected screenshots to be summarised.
 - Undo takes back the culls, deletes, archives and removals from an album one at a time, the latest first.
 
-In the album grid, one more section comes first: Metadata counts the photos and groups, and lists the shortcuts. Plan there also opens photos, or compares them.
+In the album grid, one more section comes first: Metadata counts the photos and groups, and lists the shortcuts. With a filter chosen, it also counts the photos shown. Plan there also opens photos, or compares them.
 
 There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 
