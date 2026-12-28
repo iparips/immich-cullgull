@@ -13,7 +13,7 @@ Active. Built on the branch screenshot-picks, with its review owed. No design re
 |--------------|------------|------------|
 | Requirements | 2026-12-28 | 7: 7 fixed |
 | Design       | 2026-12-28 | 9: 9 fixed |
-| Build        | no         |            |
+| Build        | 2026-12-28 | 3: 3 fixed |
 
 The user selects screenshots in the grid, a model hosted by Mistral reads them, and the page shows a markdown list to paste into Obsidian. A quote is copied word for word. One button copies the list and moves the screenshots to Immich's trash.
 
@@ -36,3 +36,5 @@ The user selects screenshots in the grid, a model hosted by Mistral reads them, 
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - where the build departed from the design, and the findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [review-test-coverage](3-build/review-test-coverage/1-index.md) - which branches the tests reach, class by class

@@ -14,7 +14,7 @@ export class WeeklyPicksReader {
 
   /** Stops every request under way at the first that fails. */
   async read(screenshots: readonly SentScreenshot[], signal: AbortSignal): Promise<WeeklyPicks> {
-    return this.sort(screenshots, await this.readEach(screenshots, signal), signal)
+    return this.mergeAndSort(screenshots, await this.readEach(screenshots, signal), signal)
   }
 
   private readEach(
@@ -44,7 +44,7 @@ export class WeeklyPicksReader {
     return this.screenshotReader.read(screenshot, signal)
   }
 
-  private async sort(
+  private async mergeAndSort(
     screenshots: readonly SentScreenshot[],
     outcomes: ScreenshotOutcome[],
     signal: AbortSignal,

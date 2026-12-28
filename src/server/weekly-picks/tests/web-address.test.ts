@@ -27,6 +27,8 @@ describe('WebAddress', () => {
       ['a scheme of another kind', 'ftp://example.org/books'],
       ['a scheme with no slashes', 'mailto:someone@example.org'],
       ['a host with no dot', 'https://localhost/books'],
+      ['a host cut short after a dot', 'https://books.example.'],
+      ['an email address', 'someone@example.org'],
     ])('returns null for %s', (_, text) => {
       expect(WebAddress.findFull(text)).toBeNull()
     })

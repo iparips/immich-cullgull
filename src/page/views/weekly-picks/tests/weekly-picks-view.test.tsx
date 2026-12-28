@@ -197,6 +197,17 @@ describe('WeeklyPicksView', () => {
       expect(onClose).not.toHaveBeenCalled()
     })
 
+    it('scrolls to the one that was large once the others are back', () => {
+      const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView')
+      pressPhoto('d')
+
+      press('Escape')
+
+      const item = document.querySelector('[data-photo-id="d"]')
+      expect(scrollIntoView.mock.contexts).toEqual([item])
+      scrollIntoView.mockRestore()
+    })
+
     it('names Escape on the button it presses, and closes on the second one', () => {
       pressPhoto('b')
       const toolbar = document.querySelector<HTMLElement>('.toolbar') as HTMLElement
