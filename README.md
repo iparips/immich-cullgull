@@ -83,10 +83,10 @@ For a pile of old screenshots of books, films, products and quotes. This is opti
 
 ### Other Jobs
 
+- Move photos between albums: right-click one photo, or several selected, then untick the album to leave and choose the one to join. See [Albums of a Photo](docs/user/6-albums-of-a-photo.md).
 - Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
-- Sort photos into albums. See [Albums of a Photo](docs/user/6-albums-of-a-photo.md).
 
 ## Before You Delete
 
