@@ -34,13 +34,13 @@ Three parts, each with its own file or section:
 Every control that acts on photos belongs to one of four kinds, and each view keeps the kinds visibly apart:
 
 - View: filter, sort and group the photos in the grid. It marks, archives and deletes nothing.
-- Plan: mark photos as picked or culled. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
+- Plan: mark photos as picked or culled. In the grid, it also opens or compares them, since that is how the user decides. With photos open, it also changes favourites. Side by side, it takes a photo out of the comparison too. It archives and deletes nothing.
 - Commit: delete the culled or the unpicked, and archive the open or selected photos at once, per D9. Only these take photos out of the album view.
 - Undo: take back the culls, deletes and archives one at a time, the latest first, per D10 and D11.
 
 The page itself makes the kinds clear, so that a user can tell what a button will do before pressing it:
 
-- Each kind is a section with its name showing: "View", "Plan", "Commit" and "Undo". The user chose these names. In the grid, two more come before them: "Metadata", with the counts and the shortcuts, and "Actions", with the buttons that open or compare photos.
+- Each kind is a section with its name showing: "View", "Plan", "Commit" and "Undo". The user chose these names. In the grid, "Metadata" comes before them, with the counts and the shortcuts.
 - The sections come in that order and look the same wherever they show.
 - Commit buttons look different from Plan buttons, and the ones that delete stand out most.
 - Plan and Commit read as two steps.

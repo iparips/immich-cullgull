@@ -74,7 +74,7 @@ A new section after Keyboard Shortcuts. The README's Table of Contents gains it 
 > - Commit deletes the photos you marked, or archives those open or selected, at once.
 > - Undo takes back the culls, deletes and archives one at a time, the latest first.
 >
-> In the album grid, two more sections come first. Metadata counts the photos and groups, and lists the shortcuts. Actions opens photos, or compares them.
+> In the album grid, one more section comes first: Metadata counts the photos and groups, and lists the shortcuts. Plan there also opens photos, or compares them.
 >
 > There are two ways to plan. Pick the keepers, then press "Delete the unpicked". Or cull the rejects, then press "Delete the culled".
 

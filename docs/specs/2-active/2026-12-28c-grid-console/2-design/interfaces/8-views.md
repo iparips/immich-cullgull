@@ -13,7 +13,7 @@ A new folder, sections.
 
 ```typescript
 // sections/control-section.tsx
-type ControlKind = 'Metadata' | 'Actions' | 'View' | 'Plan' | 'Commit' | 'Undo'
+type ControlKind = 'Metadata' | 'View' | 'Plan' | 'Commit' | 'Undo'
 export function ControlSection(props: { kind: ControlKind; children: ReactNode }): JSX.Element {} // new
 
 // sections/photo-plan-section.tsx
