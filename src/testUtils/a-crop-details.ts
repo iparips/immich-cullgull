@@ -28,6 +28,7 @@ export function aCropDetails(fields: Partial<AssetDetails> = {}): AssetDetails {
     updatedAt: '2026-05-01T10:00:00.000Z',
     isLivePhoto: false,
     isArchived: false,
+    isTrashed: false,
     isReady: true,
     ownerId: 'user-1',
     isUncroppable: false,

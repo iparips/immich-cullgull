@@ -43,6 +43,7 @@ function buildMockChanges() {
     archivePhotos: vi.fn(() => Promise.resolve(true)),
     undo: aMockChange(),
     saveCrop: aMockChange(),
+    forgetEarlierCrop: vi.fn(),
     addToAlbum: aMockChange(),
     addToNewAlbum: aMockChange(),
     removeFromAlbum: vi.fn(() => Promise.resolve<readonly string[]>([])),
@@ -66,6 +67,7 @@ export function aCullSession(fields: Partial<CullSession> = {}): CullSession {
     message: null,
     history: new UndoHistory(),
     replacedPhotos: new ReplacedPhotos(),
+    earlierCrops: new Map(),
     ...buildMockChanges(),
     ...fields,
   }

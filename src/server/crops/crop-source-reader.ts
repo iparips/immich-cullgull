@@ -22,7 +22,8 @@ export class CropSourceReader {
   /** Throws CropRefusal for a photo that cannot be cropped. */
   async read(photoId: string): Promise<CropSource> {
     const details = await this.assetReader.read(photoId)
-    const { wholeSize, isUncroppable, photo } = details
+    const { wholeSize, isUncroppable, isTrashed, photo } = details
+    if (isTrashed) throw new CropRefusal("This photo is in Immich's trash.")
     if (isUncroppable) {
       throw new CropRefusal('This page cannot crop an animation or a 360 degree photo.')
     }

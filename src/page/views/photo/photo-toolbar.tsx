@@ -47,7 +47,7 @@ export function PhotoToolbar({ session, photo, actions, pane }: PhotoToolbarProp
         onToggleFavourite={() => actions.toggleFavourite()}
       />
       <CommitSection actions={[actions.archive]}>
-        {actions.canCrop && <button onClick={() => actions.crop()}>Crop (C)</button>}
+        {actions.canCrop && <button onClick={() => actions.crop()}>Crop (R)</button>}
       </CommitSection>
       <UndoSection session={session} />
     </div>

@@ -49,6 +49,7 @@ describe('CropSourceReader', () => {
     })
 
     it.each([
+      [{ isTrashed: true }, "This photo is in Immich's trash."],
       [{ isUncroppable: true }, 'This page cannot crop an animation or a 360 degree photo.'],
       [{ wholeSize: null }, "Immich does not know this photo's size, so it cannot be cropped."],
     ])('refuses a photo with %j', async (fields, message) => {

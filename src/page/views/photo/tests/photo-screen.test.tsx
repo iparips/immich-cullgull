@@ -27,13 +27,13 @@ describe('PhotoScreen', () => {
   })
 
   it('shows the crop tool in place of the photo, and the photo again on Escape', () => {
-    press('c')
+    press('r')
     expect(screen.getByText('Opening the photo')).toBeTruthy()
-    expect(screen.queryByText('Crop (C)')).toBeNull()
+    expect(screen.queryByText('Crop (R)')).toBeNull()
 
     press('Escape')
 
-    expect(screen.getByText('Crop (C)')).toBeTruthy()
+    expect(screen.getByText('Crop (R)')).toBeTruthy()
     expect(onClose).not.toHaveBeenCalled()
   })
 })

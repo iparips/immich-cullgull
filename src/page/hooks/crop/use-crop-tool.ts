@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
@@ -18,7 +18,7 @@ export interface CropToolPorts {
 
 export type CropTool = ReturnType<typeof useCropTool>
 
-/** A photo that a crop made opens as its original, with that crop's frame on it. */
+/** A photo that a crop made opens as its original, with that crop's frame, while it can be read. */
 function useOpenedDraft({ api, session, photo }: CropToolPorts) {
   const earlier = EarlierCrop.find(session, photo.id)
   const pictureId = earlier?.originalId ?? photo.id
@@ -28,7 +28,11 @@ function useOpenedDraft({ api, session, photo }: CropToolPorts) {
     () => start && CropDraft.open({ ...start, savedFrame: frame ?? start.savedFrame }),
     [start, frame],
   )
-  return { pictureId, start, failure, opened }
+  const hasLostOriginal = failure !== null && pictureId !== photo.id
+  useEffect(() => {
+    if (hasLostOriginal) session.forgetEarlierCrop(photo.id)
+  }, [hasLostOriginal, session, photo.id])
+  return { pictureId, start, failure: hasLostOriginal ? null : failure, opened }
 }
 
 /** All that the crop tool shows, and does with keys. */

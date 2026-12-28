@@ -43,6 +43,13 @@ export class SessionCropper {
     this.sessionRepository.change({ isMoving: false })
   }
 
+  /** For now. The original may only be out of reach. */
+  forget(photoId: string): void {
+    const earlierCrops = new Map(this.sessionRepository.get().earlierCrops)
+    earlierCrops.delete(photoId)
+    this.sessionRepository.change({ earlierCrops })
+  }
+
   /** Only for a step that UndoBlocker lets through. */
   async undo(step: CropStep): Promise<void> {
     this.sessionRepository.change({ isMoving: true, message: null })

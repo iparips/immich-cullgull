@@ -10,7 +10,7 @@ Press ? in any view of an album to list its shortcuts.
 | U            | Take the pick or cull off, from one or all selected                  | Take the pick or cull off                            | Take out of the group or view                        |
 | F            | Make a favourite, or undo it, for one or all selected                | Make a favourite, or undo it                         | Make a favourite, or undo it                         |
 | Shift+A      | Archive the selected                                                 | Archive                                              | Archive                                              |
-| C            | -                                                                    | Crop                                                 | -                                                    |
+| R            | -                                                                    | Crop                                                 | -                                                    |
 | Shift+S      | Summarise the selected with Mistral                                  | -                                                    | -                                                    |
 | Z            | Undo the last cull, delete, archive, removal or crop                 | Undo the last cull, delete, archive, removal or crop | Undo the last cull, delete, archive, removal or crop |
 | Shift+X      | Delete the culled                                                    | -                                                    | Delete the culled                                    |

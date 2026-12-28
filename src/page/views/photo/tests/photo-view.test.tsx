@@ -80,8 +80,8 @@ describe('PhotoView', () => {
 
   describe('cropping', () => {
     it.each([
-      ['C', () => press('c')],
-      ['its button', () => fireEvent.click(screen.getByText('Crop (C)'))],
+      ['R', () => press('r')],
+      ['its button', () => fireEvent.click(screen.getByText('Crop (R)'))],
     ])('opens the crop tool with %s', (_, actFn) => {
       renderPhoto(0)
 
@@ -93,9 +93,9 @@ describe('PhotoView', () => {
     it('has no button for a video, and C does nothing', () => {
       renderPhoto(2)
 
-      press('c')
+      press('r')
 
-      expect(screen.queryByText('Crop (C)')).toBeNull()
+      expect(screen.queryByText('Crop (R)')).toBeNull()
       expect(onCrop).not.toHaveBeenCalled()
     })
   })
