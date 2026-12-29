@@ -13,7 +13,7 @@ Active.
 |--------------|------------|------------|
 | Requirements | 2026-12-29 | 7: 7 fixed |
 | Design       | 2026-12-29 | 7: 7 fixed |
-| Build        | no         |            |
+| Build        | 2026-12-29 | None       |
 
 The source splits into a culling side and a shared side, ready for a posting side, and the build refuses imports that cross the wrong way.
 
@@ -33,3 +33,5 @@ The source splits into a culling side and a shared side, ready for a posting sid
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the builder hands to the review session
+- [4-review.md](3-build/4-review.md) - what the build review checked, with no findings
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, class by class
