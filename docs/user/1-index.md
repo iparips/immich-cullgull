@@ -10,3 +10,4 @@
 - [7-summarising-screenshots.md](7-summarising-screenshots.md) - turning screenshots into notes with a model at Mistral, and what is sent
 - [8-settings-and-saved-data.md](8-settings-and-saved-data.md) - the .env settings, and what is kept in Immich, in the browser and on disk
 - [9-troubleshooting.md](9-troubleshooting.md) - slow pages, missing permissions, photos that seem missing, and starting again
+- [posting/index.md](posting/index.md) - posting to Pixelfed from a page of its own
