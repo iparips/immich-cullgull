@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { RequestGuard } from '../request-guard'
 
 const own = 'localhost:2285'
-const guard = new RequestGuard(2285)
+const guard = new RequestGuard([own, '127.0.0.1:2285'], 'the culling page')
 const findReason = (method: string, headers: Record<string, string>) =>
   guard.findRefusalReason(new Request(`http://${own}/`, { method, headers }))
 
@@ -27,7 +27,7 @@ describe('RequestGuard', () => {
     })
 
     it('allows a change when Host and Origin both name an extra host with no port', () => {
-      const guardWithExtraHost = new RequestGuard(2285, ['cullgull.localhost'])
+      const guardWithExtraHost = new RequestGuard(['cullgull.localhost'], 'the culling page')
       const headers = { host: 'cullgull.localhost', origin: 'http://cullgull.localhost' }
       const request = new Request('http://cullgull.localhost/', { method: 'PUT', headers })
 
@@ -42,5 +42,22 @@ describe('RequestGuard', () => {
         )
       },
     )
+
+    it('names the page it was built for in both refusals', () => {
+      const guardOfAnotherPage = new RequestGuard([own], 'the Posts page')
+      const readFromElsewhere = new Request(`http://${own}/`, { headers: { host: 'evil.test' } })
+      const changeFromElsewhere = new Request(`http://${own}/`, {
+        method: 'POST',
+        headers: { host: own, origin: 'http://evil.test' },
+      })
+
+      expect([
+        guardOfAnotherPage.findRefusalReason(readFromElsewhere),
+        guardOfAnotherPage.findRefusalReason(changeFromElsewhere),
+      ]).toEqual([
+        'This address is not the Posts page.',
+        'Only the Posts page itself may make changes.',
+      ])
+    })
   })
 })

@@ -1,7 +1,7 @@
 import type { ImageSize } from '../../../shared/wire/models/image-size'
 import type { UndoRequest } from '../../wire/models/move-requests'
 import type { PhotoMark } from '../../wire/models/photo-mark'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 import { RequestIds } from './request-ids'
 import { RequestMarks } from './request-marks'
 import type { ApiServices, Route } from './route'

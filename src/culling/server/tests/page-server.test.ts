@@ -4,9 +4,8 @@ import { ImmichError } from '../../../shared/immich'
 import { MistralError } from '../../../shared/mistral'
 import type { ApiRoutes } from '../routes/api-routes'
 import { PageServer } from '../page-server'
-import { RequestGuard } from '../request-guard'
 import { PageFileReader } from '../page-file-reader'
-import { StaticFiles } from '../../../shared/server'
+import { RequestGuard, StaticFiles } from '../../../shared/server'
 import { MoveRefusal } from '../moves/move-refusal'
 
 describe('PageServer', () => {
@@ -15,7 +14,7 @@ describe('PageServer', () => {
     const files = new StaticFiles('/nowhere')
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PageServer(
-      new RequestGuard(2285),
+      new RequestGuard(['localhost:2285'], 'the culling page'),
       routes as unknown as ApiRoutes,
       new PageFileReader(files),
       logger,

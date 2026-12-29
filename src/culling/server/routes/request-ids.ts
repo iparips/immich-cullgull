@@ -1,5 +1,5 @@
 import { TIMELINE_ID } from '../../../shared/wire/models/timeline'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 

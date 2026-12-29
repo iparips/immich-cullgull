@@ -1,10 +1,9 @@
 import { ImmichError } from '../../shared/immich'
 import { MistralError } from '../../shared/mistral'
 import type { ApiRoutes } from './routes/api-routes'
-import type { RequestGuard } from './request-guard'
 import type { PageFileReader } from './page-file-reader'
 import { AnswerLogger } from './answer-logger'
-import type { Logger } from '../../shared/server'
+import type { Logger, RequestGuard } from '../../shared/server'
 import { CropRefusal } from './crops/crop-refusal'
 import { MoveRefusal } from './moves/move-refusal'
 

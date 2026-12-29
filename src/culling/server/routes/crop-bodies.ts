@@ -6,7 +6,7 @@ import type {
 } from '../../wire/models/crops/crop-requests'
 import type { CropFrameValues, PixelArea } from '../../wire/models/crops/crop-start'
 import type { PhotoEdit } from '../../wire/models/crops/photo-edit'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 import { RequestIds } from './request-ids'
 import { RequestMarks } from './request-marks'
 
