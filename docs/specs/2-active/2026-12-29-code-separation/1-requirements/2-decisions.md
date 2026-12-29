@@ -76,9 +76,3 @@ Cons
 ### Recommendation
 
 Option 1: the summaries start from the grid's selection and delete through its undo.
-
-## Assumptions
-
-- Fallow's boundary rules can express the three sides, and run within `bun run build`. Its schema offers zones with allowed imports, but no rule has been tried here. If they fall short, ESLint's import rule has to carry them.
-- A rule can name src/posting before the folder exists. If Fallow objects, the posting rule waits for the first posting code.
-- Bundling the page from a new folder still writes index.html at the top of dist. If not, the bundle command needs another option.
