@@ -1,0 +1,83 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { aPostsApi } from '../../../testUtils/a-posts-api'
+import type { AccountState } from '../../../wire/models/connection-view'
+import { App } from '../app'
+
+const anAccount = (state: AccountState) => ({
+  username: 'coastal_walks',
+  server: 'pixelfed.example',
+  expiresAt: '2027-01-12T10:00:00.000Z',
+  state,
+})
+
+describe('App', () => {
+  const renderApp = (fake: ReturnType<typeof aPostsApi>) =>
+    render(<App api={fake.api} onApprove={vi.fn()} />)
+  const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  const type = (value: string) =>
+    fireEvent.change(screen.getByLabelText('Server'), { target: { value } })
+
+  afterEach(cleanup)
+
+  it('connects to the server typed when there is no account', async () => {
+    const fake = aPostsApi()
+    fake.startSignIn.mockReturnValue(new Promise(() => {}))
+    renderApp(fake)
+    await screen.findByText("Type your server's address, then approve access there.")
+
+    type('photos.example')
+    click('Connect')
+
+    expect(fake.startSignIn).toHaveBeenCalledWith('photos.example')
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Connecting' }).disabled).toBe(
+      true,
+    )
+    expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
+  })
+
+  it.each<[AccountState, string, string]>([
+    ['connected', 'Access expires on 12 January 2027', 'Connect another account'],
+    ['expiring', 'Access expires on 12 January 2027. Connect again before then.', 'Connect again'],
+    ['expired', 'Access expired on 12 January 2027.', 'Connect again'],
+    ['unreadable', 'Cullgull can no longer read its access to this account.', 'Connect again'],
+  ])('shows the account, its line and its button when it is %s', async (state, line, button) => {
+    renderApp(aPostsApi({ account: anAccount(state) }))
+
+    await screen.findByText('coastal_walks on pixelfed.example')
+
+    expect(screen.getByText(line)).toBeDefined()
+    expect(screen.getAllByRole('button').map(({ textContent }) => textContent)).toEqual([button])
+  })
+
+  it.each([null, anAccount('connected')])(
+    'shows why the last sign-in failed: %j',
+    async (account) => {
+      renderApp(aPostsApi({ account, signInFailure: 'You did not approve access.' }))
+
+      expect((await screen.findByRole('alert')).textContent).toBe('You did not approve access.')
+    },
+  )
+
+  it('starts a sign-in on the stored server from "Connect again"', async () => {
+    const fake = aPostsApi({ account: anAccount('expired') })
+    renderApp(fake)
+    await screen.findByText('coastal_walks on pixelfed.example')
+
+    click('Connect again')
+
+    expect(fake.startSignIn).toHaveBeenCalledWith('pixelfed.example')
+    await screen.findByRole('button', { name: 'Connect again' })
+  })
+
+  it('opens the address box from "Connect another account", and closes it from "Cancel"', async () => {
+    renderApp(aPostsApi({ account: anAccount('connected') }))
+    await screen.findByText('coastal_walks on pixelfed.example')
+
+    click('Connect another account')
+    expect(screen.getByLabelText('Server')).toBeDefined()
+    click('Cancel')
+
+    expect(screen.queryByLabelText('Server')).toBeNull()
+  })
+})

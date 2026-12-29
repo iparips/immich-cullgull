@@ -20,6 +20,11 @@ export class Hosting {
     return new Hosting('127.0.0.1', [], null)
   }
 
+  /** The Host header a browser sends for this name: bare in a container, where Docker publishes port 80. */
+  buildHost(name: string, port: number): string {
+    return this.computerName === null ? `${name}:${port}` : name
+  }
+
   /** In a container, an address naming the computer as localhost comes back under the name that reaches it. */
   getReachableUrl(url: string): string {
     if (this.computerName === null) return url
