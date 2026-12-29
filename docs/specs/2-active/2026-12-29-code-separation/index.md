@@ -32,3 +32,4 @@ The source splits into a culling side and a shared side, ready for a posting sid
 - [unit-tests/1-index.md](2-design/unit-tests/1-index.md) - where each test case goes
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the builder hands to the review session
