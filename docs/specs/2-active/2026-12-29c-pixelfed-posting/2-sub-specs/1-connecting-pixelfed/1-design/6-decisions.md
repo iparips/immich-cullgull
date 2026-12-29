@@ -5,11 +5,13 @@ updated: 2026-12-29
 
 # Decisions: The Posts Page and Its Account
 
-D3 is open, and the build cannot ship without it. D1, in the [requirements](../../../1-requirements/2-decisions.md), holds here: the page answers on this computer only, with no login.
+No decision is open. D1, in the [requirements](../../../1-requirements/2-decisions.md), holds here: the page answers on this computer only, with no login.
 
-## D3: When a server holds Cullgull for review, should pressing "Connect" again keep waiting, or register again? [open, blocking]
+## D3: When a server holds Cullgull for review, should pressing "Connect" again keep waiting, or register again? [resolved 2026-12-29]
 
-Blocks shipping this build, since either answer changes what a user on such a server sees.
+### Decision
+
+Option 1. The user: "go with recommendation". The app table gains was_accepted, in migration 1, since that is not released. Where the sequence in [3-sign-in.md](3-sign-in.md) and the interfaces differ, this decision holds.
 
 ### Problem
 

@@ -28,7 +28,7 @@ describe('AppRegistrar', () => {
         path: '/api/v1/apps',
         body: { client_name: 'Cullgull', redirect_uris: callbackUrl, scopes: 'read write' },
       })
-      expect(app).toEqual({ server, clientId: '7', secret: 'a-secret' })
+      expect(app).toEqual({ server, clientId: '7', secret: 'a-secret', wasAccepted: false })
     })
 
     it.each([{ client_id: '7' }, { client_secret: 'a-secret' }, null])(

@@ -12,7 +12,7 @@ Active.
 | Stage  | Reviewed   | Findings                              |
 |--------|------------|---------------------------------------|
 | Design | 2026-12-29 | 14: 14 fixed                          |
-| Build  | 2026-12-29 | 6: 4 fixed, 1 rejected, 1 parked (D3) |
+| Build  | 2026-12-29 | 6: 5 fixed, 1 rejected                |
 
 The Posts page opens at its own address and connects one Pixelfed account. It leaves a page that shows the account and when its access expires. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
 
@@ -24,7 +24,7 @@ The Posts page opens at its own address and connects one Pixelfed account. It le
 - [wireframes/1-index.md](1-design/wireframes/1-index.md) - the page before connecting, and in each state of the account
 - [4-container-and-docs.md](1-design/4-container-and-docs.md) - the key file, the build files and the text of the docs
 - [5-tasks.md](1-design/5-tasks.md) - the commits, and how to try the container safely
-- [6-decisions.md](1-design/6-decisions.md) - one open decision, on an app held for review, and three assumptions
+- [6-decisions.md](1-design/6-decisions.md) - one settled decision, on an app held for review, and three assumptions
 - [7-review.md](1-design/7-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](2-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](2-build/2-review-prompt.md) - starts the build's review session
