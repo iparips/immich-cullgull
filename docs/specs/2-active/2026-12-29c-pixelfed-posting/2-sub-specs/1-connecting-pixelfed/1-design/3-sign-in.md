@@ -90,6 +90,7 @@ AccountRepository.save (Posting, new) is the last step. Until it runs, the accou
 | Unknown, spent or old state                 | That sign-in was not started here, or took more than 10 minutes. Connect again.                                                                |
 | Token, account or limits refused            | {host} did not finish the sign-in. It said: {server's message}                                                                                 |
 | Key file missing                            | secrets/posting.key is missing. Run make start, then connect again.                                                                            |
+| Key file is not 32 bytes                    | secrets/posting.key is damaged. Delete it, run make start, then connect again.                                                                 |
 
 - A server's message is cut at 200 characters. React shows it as text, never as HTML.
 - Failures of POST /api/sign-in come back in its answer. Failures of the callback are kept by SignInRepository (Posting, new) and shown on the page it redirects to, until the next sign-in starts.

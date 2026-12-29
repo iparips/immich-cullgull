@@ -37,6 +37,7 @@ secrets/posting.key:
 - package.json, bundle: `NODE_ENV=production bun build src/culling/page/index.html --outdir dist/culling --minify --public-path=/ && NODE_ENV=production bun build src/posting/page/index.html --outdir dist/posting --minify --public-path=/`
 - CullingServerFactory (Culling, new) reads `${repoRoot}/dist/culling`, and PostingServerFactory (Posting, new) `${repoRoot}/dist/posting`.
 - .fallowrc.jsonc: src/posting/page/main.tsx joins entry. The comment "posting has a rule before it has a folder." comes out.
+- eslint.config.mjs: models joins testUtils among the folders that are not packages. Without it, the new src/posting/models makes every import of a models folder fail.
 - vite.config.mts: src/posting/page/main.tsx joins coverage's exclude, and the comment says three entry points.
 - .github/workflows/build.yml: the build and report jobs gain actions/setup-node@v5 with node-version 22, before Bun. The tests use node:sqlite, which needs Node 22.13 or later.
 
