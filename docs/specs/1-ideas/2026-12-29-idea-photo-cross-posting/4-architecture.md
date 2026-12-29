@@ -55,7 +55,7 @@ Three top-level folders under src replace the flat list of packages:
 - Screenshot summaries stay in culling, since they start from its grid.
 - Fallow's boundary rules enforce the imports, so a breach fails the build.
 
-The refactor comes first, as [its own spec](../../2-active/2026-12-29-code-separation/index.md). It only moves and splits files: behaviour, addresses, saved state and settings stay the same, and the existing tests pass with only their imports changed. ESLint's package rule assumes packages sit directly under src, so it changes too.
+The refactor comes first, as [its own spec](../../3-archive/2026-12-29-code-separation/index.md). It only moves and splits files: behaviour, addresses, saved state and settings stay the same, and the existing tests pass with only their imports changed. ESLint's package rule assumes packages sit directly under src, so it changes too.
 
 ## 7. Data Model
 
