@@ -42,7 +42,7 @@ Cons
 
 Option 1: it needs no extra setting.
 
-Neither option hides Cullgull from other containers. On Docker Desktop, any container can reach a port published on 127.0.0.1, and a program can forge the headers the website check reads. `bun start` has the same exposure.
+Neither option hides Cullgull from other containers. On Docker Desktop, any container can reach a port published on 127.0.0.1, and a program can forge the headers the website check reads. `bun run dev` has the same exposure.
 
 ## D2: Does the page get a name of its own, cullgull.localhost? [resolved 2026-12-29]
 
@@ -85,5 +85,5 @@ Option 1: marks are Immich tags and show at both addresses, so only unfinished g
 
 - The computer is a Mac running Docker Desktop. On Linux, host.docker.internal needs an extra line in the Compose file, and files in state may end up owned by root.
 - Docker Desktop is set to start at login. If it is not, Cullgull stays off after a restart until Docker is opened.
-- Nothing else on the computer uses port 80. If something does, the container does not start, and Docker does not try again. The user stops that program or takes the port out of the Compose file, then runs `docker compose up -d` again.
-- `bun start` and the container never run together, since both need port 2285 and the second fails to start. If both could run, they would write to the same state files at once.
+- Nothing else on the computer uses port 80. If something does, the container does not start, and Docker does not try again. The user stops that program or takes the port out of the Compose file, then runs `make start` again.
+- `bun run dev` and the container never run together, since both need port 2285 and the second fails to start. If both could run, they would write to the same state files at once.

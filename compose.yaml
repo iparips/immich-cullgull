@@ -7,7 +7,7 @@ services:
       - '127.0.0.1:80:2285'
       - '127.0.0.1:2285:2285'
     volumes:
-      # Mounted rather than passed as env_file, so that Bun reads it as it does under bun start.
+      # Mounted rather than passed as env_file, so that Bun reads it as it does under bun run dev.
       - type: bind
         source: .env
         target: /app/.env

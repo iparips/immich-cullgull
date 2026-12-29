@@ -15,10 +15,12 @@ It is also to gain a second job, posting photos on a schedule, which needs a pro
 
 ### Running it
 
-- `docker compose up -d`, in the repo's folder, builds the image and starts the page in the background. The computer needs Docker, but not Bun.
+- `make start`, in the repo's folder, builds the image and starts the page in the background. The computer needs Docker, but not Bun.
 - The container restarts after a crash, and starts whenever Docker starts.
-- After pulling new code, `docker compose up -d --build` replaces the running version.
-- `docker compose logs` shows what the terminal shows with `bun start`, including the message naming a missing setting.
+- After pulling new code, `make start` replaces the running version.
+- `make stop` stops it for good, `make restart` applies an edited .env, and `make logs` follows the log.
+- The container is the only way to run Cullgull, per [D3](../2-design/7-decisions.md). `bun start` is gone.
+- `make logs` shows what the terminal shows with `bun run dev`, including the message naming a missing setting.
 - With a setting missing, the container keeps restarting and logging that message until .env is fixed. With no .env at all, Docker Compose itself says so and starts nothing.
 
 ### Reaching the page
@@ -26,12 +28,12 @@ It is also to gain a second job, posting photos on a schedule, which needs a pro
 - The container's page opens at http://cullgull.localhost, with no port number, per [D2](2-decisions.md). Everything works there, changes to photos included.
 - http://localhost:2285 and http://127.0.0.1:2285 keep working. The browser ties saved groups, crops and the thumbnail size to the address, so those saved before stay there and do not show at the new one.
 - Only the computer it runs on can open the page. Docker publishes ports 80 and 2285 on 127.0.0.1 alone.
-- Inside the container, the server must listen beyond 127.0.0.1, or Docker cannot pass requests to it. With `bun start` it still listens on 127.0.0.1 only.
+- Inside the container, the server must listen beyond 127.0.0.1, or Docker cannot pass requests to it. With `bun run dev` it still listens on 127.0.0.1 only.
 - The check that refuses requests from other websites accepts the new address, and is otherwise as strict as before.
 
 ### Settings and saved data
 
-- The container reads the same .env as `bun start`, and that file needs no edit to switch between them.
+- The container reads the same .env as `bun run dev`, and that file needs no edit to switch between them.
 - An Immich address naming localhost, 127.0.0.1 or [::1] means the computer, not the container. The container reaches Immich through the port open there, per [D1](2-decisions.md).
 - Any other Immich address is used as written.
 - Logs and error messages name the Immich address the container used, so they may say host.docker.internal where .env says localhost.
@@ -41,11 +43,11 @@ It is also to gain a second job, posting photos on a schedule, which needs a pro
 ### What stays the same
 
 - Everything on the page, and every request to Immich and Mistral.
-- `bun start` and its addresses, which developing the page still needs.
+- What `bun start` did, now named `bun run dev`, which developing the page still needs.
 
 ### Docs
 
-- README.md: how to start, update and stop the container, beside the steps for `bun start`. It gives the new address, and says that Linux is untested.
+- README.md: how to start, update and stop the container, with `bun run dev` under Contributing. It gives the new address, and says that Linux is untested.
 - docs/user/8-settings-and-saved-data.md: how to apply a changed setting to the container, and that groups belong to the address they were made at.
 
 ## Out of Scope

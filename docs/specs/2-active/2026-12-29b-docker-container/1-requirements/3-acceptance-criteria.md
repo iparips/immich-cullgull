@@ -9,10 +9,10 @@ updated: 2026-12-29
 
 - Docker Desktop, set to start at login
 - A real Immich server on the same computer, with a small album of photos that can be deleted
-- A .env that works with `bun start`, naming Immich as localhost
-- Groups and a thumbnail size saved at http://localhost:2285 with `bun start`
-- One group of unpicked photos finished with "Next group" under `bun start`
-- `bun start` stopped, then `docker compose up -d` run with .env unchanged
+- A .env that works with `bun run dev`, naming Immich as localhost
+- Groups and a thumbnail size saved at http://localhost:2285 with `bun run dev`
+- One group of unpicked photos finished with "Next group" under `bun run dev`
+- `bun run dev` stopped, then `make start` run with .env unchanged
 
 ### Saved groups carry over at the old address
 
@@ -45,8 +45,8 @@ Then  the page opens at http://cullgull.localhost with no command typed
 ### Looked-at photos outlast the container
 
 ```gherkin
-Given the group finished with "Next group" under bun start
-When  the user runs docker compose down, then docker compose up -d, then presses A in that album
+Given the group finished with "Next group" under bun run dev
+When  the user runs make stop, then make start, then presses A in that album
 Then  "Auto group" does not offer those photos again
 ```
 

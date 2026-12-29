@@ -84,4 +84,4 @@ built with cullgull.localhost as an extra host
   allows a PUT whose Host and Origin both name it with no port
 ```
 
-The case sits under the existing RequestGuard.findRefusalReason (Server) heading, since that is where the new name shows. It builds its own guard, because the file's shared one stands for `bun start`. A PUT checks both the Host and the Origin.
+The case sits under the existing RequestGuard.findRefusalReason (Server) heading, since that is where the new name shows. It builds its own guard, because the file's shared one stands for `bun run dev`. A PUT checks both the Host and the Origin.

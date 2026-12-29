@@ -8,7 +8,7 @@
   "type": "module",
   "packageManager": "bun@1.3.13",
   "scripts": {
-    "start": "bun run bundle && bun src/main.ts",
+    "dev": "bun run bundle && bun src/main.ts",
     "build": "bun run verify && bun run bundle && bun run report",
     "bundle": "NODE_ENV=production bun build src/culling/page/index.html --outdir dist --minify --public-path=/",
     "verify": "bun run typecheck && bun run test:coverage && bun run lint && bun run lint:fallow && bun run format",

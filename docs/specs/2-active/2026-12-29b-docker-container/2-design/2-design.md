@@ -16,13 +16,13 @@ updated: 2026-12-29
 
 ## Goal
 
-`docker compose up -d` runs Cullgull in the background, restarts it with Docker, and also serves it at http://cullgull.localhost. `bun start` behaves as it does today.
+`make start` runs Cullgull in the background, restarts it with Docker, and also serves it at http://cullgull.localhost. It becomes the only way to run it. What `bun start` did is now `bun run dev`, for working on the page.
 
 - [3-interfaces.md](3-interfaces.md) - the one new class, and the lines that change in three files
 - [4-container-files.md](4-container-files.md) - the Dockerfile, .dockerignore and compose.yaml, and why each line is there
 - [5-docs-text.md](5-docs-text.md) - the new text for the README and the user guide
 - [6-unit-tests.md](6-unit-tests.md) - the tests, none of which needs Docker
-- [7-decisions.md](7-decisions.md) - nothing is open, and four assumptions
+- [7-decisions.md](7-decisions.md) - D3, which leaves one way to run it, and four assumptions
 - [8-tasks.md](8-tasks.md) - the commits, in order, and how to try the container safely
 
 The whole change was built in a throwaway copy of commit e09179c. It passed `bun run verify`, and ran in Docker Desktop on a Mac under its own names and ports. Results in these files come from that copy.
@@ -31,7 +31,7 @@ The whole change was built in a throwaway copy of commit e09179c. It passed `bun
 
 The Dockerfile sets the environment variable CULLGULL_IN_CONTAINER to 1. Only Hosting (Server, new) reads it, and three answers follow:
 
-| Answer                                    | Under bun start | In the container     |
+| Answer                                    | Under bun run dev | In the container     |
 |-------------------------------------------|-----------------|----------------------|
 | Address the server listens on             | 127.0.0.1       | 0.0.0.0              |
 | Extra name the page answers to            | None            | cullgull.localhost   |
@@ -69,7 +69,7 @@ sequenceDiagram
         Main->>Config: buildFromEnv
         Config-->>Main: Immich address as written
         Note over Main: listens on 127.0.0.1
-        Note over Main,Hosting: under bun start, Hosting will give these same answers
+        Note over Main,Hosting: under bun run dev, Hosting will give these same answers
         Browser->>Main: GET localhost:2285
         Main->>Guard: findRefusalReason
         Guard-->>Main: null
@@ -108,7 +108,7 @@ Green: calls the change adds.
 
 ## Out Of Scope
 
-A health check, building the image in CI, and finishing requests before stopping. Ctrl-C under `bun start` cuts requests off too.
+A health check, building the image in CI, and finishing requests before stopping. Ctrl-C under `bun run dev` cuts requests off too.
 
 ## References
 

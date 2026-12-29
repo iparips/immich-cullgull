@@ -5,7 +5,7 @@ updated: 2026-12-29
 
 # Container Files
 
-All three are new, and sit at the repo root.
+All four are new, and sit at the repo root.
 
 ## Dockerfile
 
@@ -52,7 +52,7 @@ services:
       - '127.0.0.1:80:2285'
       - '127.0.0.1:2285:2285'
     volumes:
-      # Mounted rather than passed as env_file, so that Bun reads it as it does under bun start.
+      # Mounted rather than passed as env_file, so that Bun reads it as it does under bun run dev.
       - type: bind
         source: .env
         target: /app/.env
@@ -64,10 +64,10 @@ services:
 
 ### .env Is Mounted, Not Passed As env_file
 
-- Bun and Docker Compose read the same line differently. For a key written as `ab$cd#e`, Bun gives `ab` and Compose gives `ab#e`. Mounted, the file gives the server exactly what `bun start` gets. Compose still reads .env for itself, which [7-decisions.md](7-decisions.md) covers.
+- Bun and Docker Compose read the same line differently. For a key written as `ab$cd#e`, Bun gives `ab` and Compose gives `ab#e`. Mounted, the file gives the server exactly what `bun run dev` gets. Compose still reads .env for itself, which [7-decisions.md](7-decisions.md) covers.
 - A fixed .env is read at the container's next restart, so the restart loop over a missing setting ends by itself. With env_file it would go on until `docker compose up -d`.
 - `create_host_path: false` makes Compose stop with "bind source path does not exist" when there is no .env. Without it, Docker may create a folder of that name.
-- `docker compose up -d` does not notice an edited .env. `docker compose restart` applies it, and the user guide says so.
+- `docker compose up -d` does not notice an edited .env. `make restart` applies it, and the user guide says so.
 
 ### init Makes It Stop Promptly
 
@@ -75,4 +75,26 @@ Linux ignores a stop signal sent to a container's first process unless that proc
 
 ### restart: always Outlasts docker compose stop
 
-A container stopped with `docker compose stop` starts again with Docker. `docker compose down` removes it, so the README gives that command for stopping.
+A container stopped with `docker compose stop` starts again with Docker. `docker compose down` removes it, so `make stop` runs that.
+
+## Makefile
+
+```make
+.PHONY: start stop restart logs
+
+# Also builds, so it is how to update after pulling new code.
+start:
+	docker compose up -d --build
+
+stop:
+	docker compose down
+
+# Applies an edited .env, but not new code.
+restart:
+	docker compose restart
+
+logs:
+	docker compose logs -f
+```
+
+On a Mac, make comes with Apple's command line tools, as git does, so it asks for nothing new. Bun scripts would need Bun, which the container spares the user.

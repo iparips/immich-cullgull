@@ -2,9 +2,9 @@
 
 ## Settings
 
-Settings live in .env. After changing one, start the page again: press Ctrl-C and run `bun start`, or run `docker compose restart` if you use Docker.
+Settings live in .env. After changing one, run `make restart`.
 
-With Docker, an Immich address naming localhost still means your computer. Messages then show it as host.docker.internal.
+An Immich address naming localhost means your computer. Messages show it as host.docker.internal, the name Docker gives it.
 
 | Setting             | Needed   | What it is                                                                                                                |
 |---------------------|----------|---------------------------------------------------------------------------------------------------------------------------|

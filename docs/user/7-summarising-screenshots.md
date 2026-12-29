@@ -2,7 +2,7 @@
 
 A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead. This has nothing to do with picking photos to keep.
 
-This is optional, and needs a Mistral API key. Make one in [Mistral's console](https://console.mistral.ai/api-keys), set MISTRAL_API_KEY in .env, and start the page again. Mistral charges for each screenshot read.
+This is optional, and needs a Mistral API key. Make one in [Mistral's console](https://console.mistral.ai/api-keys), set MISTRAL_API_KEY in .env, and run `make restart`. Mistral charges for each screenshot read.
 
 ## Making a List
 
@@ -31,4 +31,4 @@ Only the selected images go to Mistral, and only when you press that button or i
 
 ## Choosing a Model
 
-The model is DeepSeek V4.1 Flash 1017, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and start the page again.
+The model is DeepSeek V4.1 Flash 1017, hosted by Mistral. To use another that takes images, set MISTRAL_MODEL in .env to its API model ID and run `make restart`.

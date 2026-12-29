@@ -12,10 +12,11 @@ Each passes `bun run build` on its own.
 1. Let the server run in a container: Hosting (Server, new) with its tests, then ServerConfig, RequestGuard (Server) and src/main.ts. It is one commit, since the class does nothing until all three use it.
 2. Add the Dockerfile, .dockerignore and compose.yaml, then run the checks below. No test covers src/main.ts or these three files.
 3. Update README.md and docs/user/8-settings-and-saved-data.md.
+4. Add the Makefile, rename the start script to dev, and update the README and pages 7, 8 and 9 of the user guide, per D3.
 
 ## Trying It Without Touching The User's Page
 
-The user may have `bun start` or the container running on port 2285. Work in a copy outside the repo:
+The user may have `bun run dev` or the container running on port 2285. Work in a copy outside the repo:
 
 1. Copy the committed files with `git archive`, and write a .env naming a fake Immich on a spare port of the computer. Never copy the real .env.
 2. In the copy's compose.yaml, change the ports on the computer's side to spare ones.
