@@ -2,6 +2,23 @@
   "$schema": "./node_modules/fallow/schema.json",
   // fallow does not follow the script tag in index.html.
   "entry": ["src/culling/page/main.tsx"],
+  // The three sides of src. Shared serves the others, which never see each other, and only main.ts
+  // sees them all. posting has a rule before it has a folder. A file under src in no side is a finding.
+  "boundaries": {
+    "zones": [
+      { "name": "main", "patterns": ["src/main.ts"] },
+      { "name": "culling", "patterns": ["src/culling/**"] },
+      { "name": "posting", "patterns": ["src/posting/**"] },
+      { "name": "shared", "patterns": ["src/shared/**"] },
+    ],
+    "rules": [
+      { "from": "main", "allow": ["culling", "posting", "shared"] },
+      { "from": "culling", "allow": ["shared"] },
+      { "from": "posting", "allow": ["shared"] },
+      { "from": "shared", "allow": [] },
+    ],
+    "coverage": { "requireAllFiles": true, "allowUnmatched": ["*.mjs", "*.mts"] },
+  },
   // Build scripts run outside the app and no config fallow loads reads them, so leave them out.
   "ignorePatterns": ["scripts/**"],
   // The root configs feed the module graph, so they are analysed but report nothing.
