@@ -50,12 +50,12 @@ Three top-level folders under src replace the flat list of packages:
 
 - Culling and posting never import each other, and shared imports neither. src/main.ts alone starts both.
 - Immich code that trashes, archives, uploads or crops photos sits in culling, so posting cannot import it. Saving a description is new code in posting.
-- Code moves to shared once posting needs it, not in advance.
+- After the refactor, code moves to shared only once posting needs it.
 - Each side has its own page bundle, routes, settings and Immich key.
 - Screenshot summaries stay in culling, since they start from its grid.
 - Fallow's boundary rules enforce the imports, so a breach fails the build.
 
-The refactor comes first, as its own spec. It only moves and splits files: behaviour, addresses, saved state and settings stay the same, and the existing tests pass with only their imports changed. ESLint's package rule assumes packages sit directly under src, so it changes too.
+The refactor comes first, as [its own spec](../../2-active/2026-12-29-code-separation/index.md). It only moves and splits files: behaviour, addresses, saved state and settings stay the same, and the existing tests pass with only their imports changed. ESLint's package rule assumes packages sit directly under src, so it changes too.
 
 ## 7. Data Model
 
