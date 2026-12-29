@@ -1,0 +1,17 @@
+services:
+  cullgull:
+    build: .
+    init: true
+    restart: always
+    ports:
+      - '127.0.0.1:80:2285'
+      - '127.0.0.1:2285:2285'
+    volumes:
+      # Mounted rather than passed as env_file, so that Bun reads it as it does under bun start.
+      - type: bind
+        source: .env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./state:/app/state

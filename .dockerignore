@@ -1,0 +1,7 @@
+# Leaves out everything but what the Dockerfile copies, so no key or saved data can get in.
+*
+!package.json
+!bun.lock
+!bunfig.toml
+!tsconfig.json
+!src
