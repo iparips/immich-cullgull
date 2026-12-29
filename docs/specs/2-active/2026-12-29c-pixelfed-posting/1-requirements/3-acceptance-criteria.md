@@ -10,6 +10,7 @@ updated: 2026-12-29
 - A Pixelfed account on which test posts can be made and deleted
 - An Immich album holding four photos tagged post/test-one, taken at a known place with a camera, one of them cropped in Immich
 - POSTING_IMMICH_API_KEY in .env, for a key with only the four permissions the requirements list
+- Sub-spec 1 built for the first and last checks, sub-spec 2 for the two on the photos, and sub-spec 3 for the rest
 - Cullgull started with `make start`, and that album chosen on the Posts page
 
 ### Connecting an account
@@ -53,7 +54,7 @@ The copy on Pixelfed proves less, since the server makes its own.
 Given a second tagged group with a caption
 When  the user presses "Publish", then runs make restart before it finishes
 Then  the post shows as published, unknown or ready to publish again
-And   after publishing it again if asked, Pixelfed holds exactly one copy
+And   once it is settled, which can take ten minutes, and published again if asked, Pixelfed holds exactly one copy
 ```
 
 ### Culling is unchanged without the new key
