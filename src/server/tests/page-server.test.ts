@@ -5,6 +5,7 @@ import { MistralError } from '../../mistral'
 import type { ApiRoutes } from '../routes/api-routes'
 import { PageServer } from '../page-server'
 import { RequestGuard } from '../request-guard'
+import { PageFileReader } from '../page-file-reader'
 import { StaticFiles } from '../static-files'
 import { MoveRefusal } from '../moves/move-refusal'
 
@@ -16,7 +17,7 @@ describe('PageServer', () => {
     const server = new PageServer(
       new RequestGuard(2285),
       routes as unknown as ApiRoutes,
-      files,
+      new PageFileReader(files),
       logger,
     )
     const send = (path: string, init: RequestInit = {}, host = 'localhost:2285') =>

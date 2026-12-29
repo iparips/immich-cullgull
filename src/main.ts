@@ -18,6 +18,7 @@ import {
   type MarkRepository,
   MoveUndoer,
   PAGE_PORT,
+  PageFileReader,
   PageServer,
   PhotoArchiver,
   PhotoTrasher,
@@ -108,7 +109,7 @@ const config = readConfig()
 const server = new PageServer(
   new RequestGuard(PAGE_PORT),
   buildRoutes(config),
-  new StaticFiles(`${REPO_ROOT}/dist`),
+  new PageFileReader(new StaticFiles(`${REPO_ROOT}/dist`)),
   console,
 )
 Bun.serve({
