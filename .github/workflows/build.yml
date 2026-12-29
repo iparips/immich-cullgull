@@ -23,6 +23,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      # The tests open SQLite with node:sqlite, which needs Node 22.13 or later.
+      - name: Install Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
       # Pinned in package.json's packageManager, so every run bundles with the same Bun.
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
@@ -65,6 +71,12 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+
+      # The tests open SQLite with node:sqlite, which needs Node 22.13 or later.
+      - name: Install Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
