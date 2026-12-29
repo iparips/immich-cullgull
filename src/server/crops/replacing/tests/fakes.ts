@@ -1,6 +1,12 @@
 import { vi } from 'vitest'
 import { CropFrame, PhotoTurn } from '../../../../cropping'
-import { AlbumWriter, AssetReader, AssetUploader, ImmichRequestSender } from '../../../../immich'
+import {
+  AlbumWriter,
+  AssetReader,
+  AssetUploader,
+  ImmichRequestSender,
+  WholePictureReader,
+} from '../../../../immich'
 import type { AssetDetails } from '../../../../immich/models/asset-details'
 import { PhotoIdRepository } from '../../../../photo-ids'
 import { aCropDetails } from '../../../../testUtils/a-crop-details'
@@ -25,15 +31,17 @@ export function aCropSource(fields: Partial<AssetDetails> = {}): CropSource {
 export function aFakeReplacingImmich() {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const immich = aFakeImmich()
+  const wholePictureReader = new WholePictureReader(immich.imageReader)
   return {
     ...immich,
     ...mockAssets(sender),
     ...mockAlbums(sender),
     ...mockLookedAt(),
+    wholePictureReader,
     retire: vi.spyOn(immich.archiveRepository, 'retire').mockResolvedValue(),
     reinstate: vi.spyOn(immich.archiveRepository, 'reinstate').mockResolvedValue(),
     listAddableOf: vi.spyOn(immich.albumReader, 'listAddableOf').mockResolvedValue([]),
-    readWholePicture: vi.spyOn(immich.imageReader, 'readWholePicture'),
+    readWholePicture: vi.spyOn(wholePictureReader, 'readWholePicture'),
   }
 }
 
@@ -69,9 +77,9 @@ function mockLookedAt() {
 /** Every part of a PhotoReplacer, on those services. */
 export function buildReplacerParts(fake: ReturnType<typeof aFakeReplacingImmich>) {
   const { albumReader, albumWriter, markRepository, lookedAtRepository, assetReader } = fake
-  const { imageReader, assetUploader, assetTrasher, archiveRepository } = fake
+  const { wholePictureReader, assetUploader, assetTrasher, archiveRepository } = fake
   return {
-    maker: new LevelledPhotoMaker(imageReader),
+    maker: new LevelledPhotoMaker(wholePictureReader),
     newPhotos: new NewPhotoRepository(assetUploader, assetReader, assetTrasher),
     copier: new DetailsCopier(albumReader, albumWriter, markRepository, lookedAtRepository),
     retirer: new OriginalRetirer(archiveRepository, markRepository, albumWriter, assetReader),

@@ -9,6 +9,7 @@ import {
   EditRepository,
   ImageReader,
   type ImmichRequestSender,
+  WholePictureReader,
 } from '../immich'
 import type { PhotoIdRepository } from '../photo-ids'
 import {
@@ -49,7 +50,7 @@ export class CropServiceFactory {
     const albumWriter = new AlbumWriter(sender)
     const archiveRepository = new ArchiveRepository(sender, new AssetSearcher(sender))
     return new PhotoReplacer(
-      new LevelledPhotoMaker(new ImageReader(sender)),
+      new LevelledPhotoMaker(new WholePictureReader(new ImageReader(sender))),
       new NewPhotoRepository(new AssetUploader(sender), assetReader, new AssetTrasher(sender)),
       new DetailsCopier(albumReader, albumWriter, markRepository, lookedAtRepository),
       new OriginalRetirer(archiveRepository, markRepository, albumWriter, assetReader),

@@ -11,7 +11,7 @@ describe('LevelledPhotoMaker', () => {
     const makeFile = vi.spyOn(LevelledFile, 'make')
     const source = aCropSource({ photo: aPhoto({ id: 'photo-1', isEdited: true }) })
     let fake: ReturnType<typeof aFakeReplacingImmich>
-    const make = () => new LevelledPhotoMaker(fake.imageReader).make(source, A_FRAME)
+    const make = () => new LevelledPhotoMaker(fake.wholePictureReader).make(source, A_FRAME)
 
     beforeEach(() => {
       makeFile.mockReset()
