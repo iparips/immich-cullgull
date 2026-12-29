@@ -32,6 +32,7 @@ export class AccountRepository { // account-repository.ts
   /** Replaces the account stored before. */
   save(account: PixelfedAccount, token: string): Promise<void> {}
 }
+export class SignInMessages {} // sign-in-messages.ts, the sentences of 3-sign-in.md, not exported from the package
 /** In memory, so a restart ends every sign-in under way. */
 export class SignInRepository { // sign-in-repository.ts
   constructor(private readonly nowFn: () => number) {}

@@ -33,10 +33,19 @@ export class PixelfedError extends Error { // pixelfed-error.ts
     /** error_description, or else message, or else an error field that is a sentence. Cut at 200 characters. */
     readonly serverMessage: string | null,
   ) {}
+  static unreachable(server: string): PixelfedError {}
+  static notPixelfed(server: string, status = 200): PixelfedError {}
+  static redirected(server: string, otherHost: string, status: number): PixelfedError {}
+}
+/** The server understood the request and said no, in JSON. Any other failure is a plain PixelfedError. */
+export class PixelfedRefusal extends PixelfedError { // pixelfed-refusal.ts
+  static build(server: string, status: number, answer: RefusalAnswer): PixelfedRefusal {}
 }
 export class ServerAddress { // server-address.ts
   /** The https origin of a typed host or address. Null for http, a username, a path or no dot. */
   static parse(text: string): string | null {}
+  /** What the page and its messages call a server, such as pixelfed.example. */
+  static getHost(server: string): string {}
 }
 export class ServerLimits { // models/server-limits.ts
   constructor(
@@ -74,6 +83,8 @@ export class AccountReader {
   readProfile(session: PixelfedSession): Promise<PixelfedProfile> {}
 }
 ```
+
+AccountConnector (Posting, new) quotes only a PixelfedRefusal (Posting, new) in its own sentence. A server that is unreachable, redirects or is not Pixelfed's has a message that already says so.
 
 Pixelfed words a refusal in one of three fields. Its sign-in answers use error_description, a closed registration puts a sentence in error, and most others use message.
 
