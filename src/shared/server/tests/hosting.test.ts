@@ -20,6 +20,18 @@ describe('Hosting', () => {
     })
   })
 
+  describe('buildHost', () => {
+    it('gives the name alone when in a container', () => {
+      const hosting = Hosting.buildFromEnv({ CULLGULL_IN_CONTAINER: '1' })
+
+      expect(hosting.buildHost('posts.test', 2285)).toBe('posts.test')
+    })
+
+    it('gives the name and the port when outside a container', () => {
+      expect(Hosting.buildFromEnv({}).buildHost('posts.test', 2285)).toBe('posts.test:2285')
+    })
+  })
+
   describe('getReachableUrl', () => {
     describe('when outside a container', () => {
       it('gives an address naming localhost back as written', () => {

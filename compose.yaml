@@ -17,3 +17,5 @@ services:
         bind:
           create_host_path: false
       - ./state:/app/state
+      # The folder, not the file, so that a lost key cannot stop the container.
+      - ./secrets:/app/secrets:ro

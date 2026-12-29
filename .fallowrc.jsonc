@@ -1,9 +1,9 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   // fallow does not follow the script tag in index.html.
-  "entry": ["src/culling/page/main.tsx"],
+  "entry": ["src/culling/page/main.tsx", "src/posting/page/main.tsx"],
   // The three sides of src. Shared serves the others, which never see each other, and only main.ts
-  // sees them all. posting has a rule before it has a folder. A file under src in no side is a finding.
+  // sees them all. A file under src in no side is a finding.
   "boundaries": {
     "zones": [
       { "name": "main", "patterns": ["src/main.ts"] },

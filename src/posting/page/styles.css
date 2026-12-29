@@ -1,0 +1,78 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 74px;
+  border-bottom: 1px solid #454c55;
+  padding: 12px 24px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+[role='alert'] {
+  max-width: 760px;
+  border-left: 3px solid var(--warning);
+  padding: 8px 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+header + [role='alert'] {
+  margin: 24px;
+}
+
+button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: right;
+}
+
+.access {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.account:not([data-state='connected']) .access {
+  color: var(--warning);
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+}
+
+form > p:not([role]),
+label {
+  color: var(--muted);
+}
+
+.address {
+  display: flex;
+  gap: 12px;
+}
+
+.address input {
+  width: 360px;
+}

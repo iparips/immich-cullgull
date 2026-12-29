@@ -1,5 +1,6 @@
 .env
 state/
+secrets/
 dist/
 node_modules/
 coverage/

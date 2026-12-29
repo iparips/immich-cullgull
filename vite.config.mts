@@ -15,8 +15,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      // The two entry points only wire things together.
-      exclude: [...TEST_FILES, '**/*.d.ts', 'src/main.ts', 'src/culling/page/main.tsx'],
+      // The three entry points only wire things together.
+      exclude: [
+        ...TEST_FILES,
+        '**/*.d.ts',
+        'src/main.ts',
+        'src/culling/page/main.tsx',
+        'src/posting/page/main.tsx',
+      ],
       reporter: ['json', 'lcov', 'html', 'text-summary'],
     },
   },
