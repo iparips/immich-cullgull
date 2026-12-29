@@ -45,15 +45,16 @@ The page runs in the background, and starts whenever Docker does.
 
 ### API Key Permissions
 
-| Used for                                          | Permissions                                                                      |
-| ------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Showing albums and photos                         | album.read, asset.read, asset.view, asset.download, tag.read                     |
-| Marking picks and culls                           | tag.create, tag.asset                                                            |
-| Deleting and restoring                            | asset.delete                                                                     |
-| Archiving and changing favourites (optional)      | asset.update                                                                     |
-| Adding photos to albums, or back again (optional) | albumAsset.create, and album.create for a new album                              |
-| Taking photos out of albums (optional)            | albumAsset.delete                                                                |
-| Cropping and straightening (optional)             | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update |
+| Used for                                                    | Permissions                                                                      |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Showing albums and photos                                   | album.read, asset.read, asset.view, asset.download, tag.read                     |
+| Marking picks and culls                                     | tag.create, tag.asset                                                            |
+| Deleting and restoring                                      | asset.delete                                                                     |
+| Archiving and changing favourites (optional)                | asset.update                                                                     |
+| Adding photos to albums, or back again (optional)           | albumAsset.create, and album.create for a new album                              |
+| Taking photos out of albums (optional)                      | albumAsset.delete                                                                |
+| Cropping and straightening (optional)                       | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update |
+| Posting to Pixelfed (optional), in a second key made for it | album.read, asset.read, asset.view, tag.read                                     |
 
 Without an optional permission, everything else still works.
 
@@ -125,7 +126,7 @@ More in [Deleting and Restoring](docs/user/5-deleting-and-restoring.md).
 
 ## What Leaves Your Computer
 
-The page talks only to your Immich server, unless you set up summarising screenshots. Your API keys stay in .env and never reach the browser. Summarising sends the screenshots you selected to Mistral, and only when you press its button or key. More in [Summarising Screenshots](docs/user/7-summarising-screenshots.md#what-is-sent).
+The page talks only to your Immich server, unless you set up summarising screenshots or posting to Pixelfed. Your API keys stay in .env and never reach the browser. Summarising sends the screenshots you selected to Mistral, and only when you press its button or key. More in [Summarising Screenshots](docs/user/7-summarising-screenshots.md#what-is-sent). Connecting a [Pixelfed account](docs/user/posting/index.md) sends your server the name Cullgull and the address of the Posts page.
 
 ## User Guide
 
@@ -133,7 +134,7 @@ The [user guide](docs/user/1-index.md) covers every feature, with the full list 
 
 ## Contributing
 
-To work on the page, install [Bun](https://bun.sh) and run `bun install`. Run `make stop`, then `bun run dev`, which serves the page at http://localhost:2285 without Docker. Press Ctrl-C to stop it.
+To work on the page, install [Bun](https://bun.sh) and run `bun install`. Run `make stop`, then `bun run dev`, which serves the page at http://localhost:2285 without Docker. Press Ctrl-C to stop it. The tests also need Node 22.13 or later. To work on the Posts page, run `make secrets/posting.key` once, then open http://posts.cullgull.localhost:2285.
 
 Run `bun run build` before raising a change: it runs the type check, tests, lint and formatting, bundles the page, then writes the code health page to `reports/index.html`. Why each feature behaves as it does is in [docs/specs](docs/specs).
 
