@@ -85,5 +85,5 @@ Option 1: marks are Immich tags and show at both addresses, so only unfinished g
 
 - The computer is a Mac running Docker Desktop. On Linux, host.docker.internal needs an extra line in the Compose file, and files in state may end up owned by root.
 - Docker Desktop is set to start at login. If it is not, Cullgull stays off after a restart until Docker is opened.
-- Nothing else on the computer uses port 80. If something does, the container fails to start until that program stops or the port is taken out of the Compose file.
+- Nothing else on the computer uses port 80. If something does, the container does not start, and Docker does not try again. The user stops that program or takes the port out of the Compose file, then runs `docker compose up -d` again.
 - `bun start` and the container never run together, since both need port 2285 and the second fails to start. If both could run, they would write to the same state files at once.
