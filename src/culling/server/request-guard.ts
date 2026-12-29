@@ -2,8 +2,8 @@
 export class RequestGuard {
   private readonly ownHosts: readonly string[]
 
-  constructor(port: number) {
-    this.ownHosts = [`localhost:${port}`, `127.0.0.1:${port}`]
+  constructor(port: number, extraHosts: readonly string[] = []) {
+    this.ownHosts = [`localhost:${port}`, `127.0.0.1:${port}`, ...extraHosts]
   }
 
   /** Null means allowed. */

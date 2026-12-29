@@ -6,6 +6,7 @@ import {
   AlbumAdder,
   AlbumRemover,
   ApiRoutes,
+  Hosting,
   RecentAlbumRepository,
   type MarkRepository,
   MoveUndoer,
@@ -103,14 +104,15 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
 }
 
 const config = readConfig()
+const hosting = Hosting.buildFromEnv(process.env)
 const server = new PageServer(
-  new RequestGuard(PAGE_PORT),
+  new RequestGuard(PAGE_PORT, hosting.extraHosts),
   buildRoutes(config),
   new PageFileReader(new StaticFiles(`${REPO_ROOT}/dist`)),
   console,
 )
 Bun.serve({
-  hostname: '127.0.0.1',
+  hostname: hosting.listenAddress,
   port: PAGE_PORT,
   idleTimeout: IDLE_TIMEOUT_SECONDS,
   fetch: (request, bunServer) => {

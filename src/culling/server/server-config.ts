@@ -1,4 +1,5 @@
 import { MistralSettings } from '../../shared/mistral'
+import { type Env, Hosting } from './hosting'
 
 export const PAGE_PORT = 2285
 
@@ -6,8 +7,6 @@ const DEFAULT_FULL_SIZE_MEMORY_GB = 1.6
 const DEFAULT_MISTRAL_MODEL = 'deepseek-v4-1-flash-1017'
 const BYTES_PER_GB = 1e9
 const BYTES_PER_PIXEL = 4
-
-type Env = Record<string, string | undefined>
 
 export class ServerConfig {
   constructor(
@@ -20,7 +19,9 @@ export class ServerConfig {
 
   static buildFromEnv(env: Env): ServerConfig {
     return new ServerConfig(
-      ServerConfig.readRequired(env, 'IMMICH_SERVER_URL'),
+      Hosting.buildFromEnv(env).getReachableUrl(
+        ServerConfig.readRequired(env, 'IMMICH_SERVER_URL'),
+      ),
       ServerConfig.readRequired(env, 'IMMICH_API_KEY'),
       ServerConfig.readPixelBudget(env),
       ServerConfig.readMistral(env),

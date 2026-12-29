@@ -26,6 +26,14 @@ describe('RequestGuard', () => {
       expect(findReason('PUT', { host: own, origin: `http://${own}` })).toBeNull()
     })
 
+    it('allows a change when Host and Origin both name an extra host with no port', () => {
+      const guardWithExtraHost = new RequestGuard(2285, ['cullgull.localhost'])
+      const headers = { host: 'cullgull.localhost', origin: 'http://cullgull.localhost' }
+      const request = new Request('http://cullgull.localhost/', { method: 'PUT', headers })
+
+      expect(guardWithExtraHost.findRefusalReason(request)).toBeNull()
+    })
+
     it.each<Record<string, string>>([{ origin: 'http://evil.test' }, {}])(
       'refuses a change whose Origin is another or absent: %j',
       (headers) => {

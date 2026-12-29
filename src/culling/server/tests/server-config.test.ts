@@ -13,6 +13,17 @@ describe('ServerConfig', () => {
       expect([config.immichUrl, config.apiKey]).toEqual(['http://immich.test', 'key'])
     })
 
+    it('gives an address the container can reach when it names localhost in a container', () => {
+      const containerEnv = {
+        CULLGULL_IN_CONTAINER: '1',
+        IMMICH_SERVER_URL: 'http://localhost:2283',
+      }
+
+      const config = ServerConfig.buildFromEnv({ ...env, ...containerEnv })
+
+      expect(config.immichUrl).toBe('http://host.docker.internal:2283')
+    })
+
     it.each([
       ['IMMICH_SERVER_URL', undefined],
       ['IMMICH_API_KEY', '  '],
