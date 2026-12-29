@@ -39,5 +39,17 @@ describe('SqlTransaction', () => {
       expect(change).toThrow(error)
       expect(readNames()).toEqual([])
     })
+
+    it('throws the error of the change when SQLite has already undone it', () => {
+      database.exec(
+        "CREATE UNIQUE INDEX one_name ON thing (name); INSERT INTO thing VALUES ('tram')",
+      )
+      const change = () =>
+        SqlTransaction.run(database, () =>
+          database.exec("INSERT OR ROLLBACK INTO thing VALUES ('tram')"),
+        )
+
+      expect(change).toThrow('UNIQUE constraint failed')
+    })
   })
 })

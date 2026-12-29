@@ -9,8 +9,17 @@ export class SqlTransaction {
       database.exec('COMMIT')
       return value
     } catch (error) {
-      database.exec('ROLLBACK')
+      SqlTransaction.undo(database)
       throw error
+    }
+  }
+
+  /** SQLite undoes some failures itself, such as a full disk, and then refuses a ROLLBACK. */
+  private static undo(database: SqlDatabase): void {
+    try {
+      database.exec('ROLLBACK')
+    } catch {
+      // The error that undid the change is the one to report.
     }
   }
 }
