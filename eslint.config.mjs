@@ -6,8 +6,9 @@ import { TEST_FILES } from './test-files.mjs'
 // The ESLint config tyto-code-health recommends. Its docs/eslint-config.md explains each block.
 
 // src holds one folder per side, and every folder in a side is a package, entered through its
-// index.ts. testUtils is the exception: it has no index, and tests import it by path. src is read
-// where ESLint runs, the repo root, so --assess-settings can load this file from the package.
+// index.ts. testUtils and models are the exceptions: they have no index, and are imported by path.
+// src is read where ESLint runs, the repo root, so --assess-settings can load this file from the
+// package.
 const listFolders = (path) =>
   (existsSync(path) ? readdirSync(path, { withFileTypes: true }) : [])
     .filter((entry) => entry.isDirectory())
@@ -15,7 +16,7 @@ const listFolders = (path) =>
 
 const SIDES = listFolders('src')
 const PACKAGES = SIDES.flatMap((side) => listFolders(`src/${side}`)).filter(
-  (name) => name !== 'testUtils',
+  (name) => !['testUtils', 'models'].includes(name),
 )
 
 const LOOPS = [
