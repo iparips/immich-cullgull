@@ -27,7 +27,12 @@ describe('AppRepository', () => {
     beforeEach(() => repository.save(new PixelfedApp(server, '7', 'a-secret')))
 
     it('finds it by its server', async () => {
-      expect(await repository.find(server)).toEqual({ server, clientId: '7', secret: 'a-secret' })
+      expect(await repository.find(server)).toEqual({
+        server,
+        clientId: '7',
+        secret: 'a-secret',
+        wasAccepted: false,
+      })
     })
 
     it('finds nothing by another server', async () => {
@@ -35,12 +40,13 @@ describe('AppRepository', () => {
     })
 
     it('replaces it when another is saved for that server', async () => {
-      await repository.save(new PixelfedApp(server, '8', 'another-secret'))
+      await repository.save(new PixelfedApp(server, '8', 'another-secret', true))
 
       expect(await repository.find(server)).toEqual({
         server,
         clientId: '8',
         secret: 'another-secret',
+        wasAccepted: true,
       })
     })
 

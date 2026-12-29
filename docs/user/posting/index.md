@@ -15,7 +15,7 @@ Type your server's address, such as pixelfed.example, and press "Connect". Appro
 
 - From 14 days before that day, the page asks you to connect again.
 - Connecting another account replaces the first.
-- Some servers review new apps first. The page says so, and an administrator there has to approve Cullgull before you can connect.
+- Some servers review new apps first. The page says so, and an administrator there has to approve Cullgull before you can connect. Press "Connect" again at any time to check. If the administrator deleted Cullgull instead, delete state/posting/posting.sqlite and run `make restart` to register again.
 
 Anyone using this computer can open the page, since it has no login.
 

@@ -2,7 +2,8 @@ import type { SqlDatabase } from './sql-database'
 import { SqlTransaction } from './sql-transaction'
 
 const CREATE_APP = `CREATE TABLE app (
-  server TEXT PRIMARY KEY, client_id TEXT NOT NULL, sealed_secret TEXT NOT NULL
+  server TEXT PRIMARY KEY, client_id TEXT NOT NULL, sealed_secret TEXT NOT NULL,
+  was_accepted INTEGER NOT NULL
 )`
 
 const CREATE_ACCOUNT = `CREATE TABLE account (

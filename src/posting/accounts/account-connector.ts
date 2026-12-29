@@ -36,7 +36,7 @@ export class AccountConnector {
     const server = ServerAddress.parse(typedServer)
     if (server === null) throw new PostingRefusal(SignInMessages.unusableAddress)
     await this.apps.requireKey()
-    const app = (await this.findKnownApp(server)) ?? (await this.registerApp(server))
+    const app = await this.prepareApp(server)
     const state = this.signIns.begin(server)
     this.signIns.saveApprovalUrl(this.clients.signIn.buildAuthorizeUrl(app, state))
   }
@@ -54,11 +54,13 @@ export class AccountConnector {
     }
   }
 
-  /** Null when no app is stored, or its server refuses it. */
-  private async findKnownApp(server: string): Promise<PixelfedApp | null> {
+  /** Registers again only when the server accepted the stored app before, and so has dropped it since. */
+  private async prepareApp(server: string): Promise<PixelfedApp> {
     const app = await this.apps.find(server)
-    if (app === null) return null
-    return (await this.clients.registrar.findRefusal(app)) === null ? app : null
+    if (app === null) return this.acceptApp(await this.registerApp(server))
+    if (!app.wasAccepted) return this.acceptApp(app)
+    const refusal = await this.clients.registrar.findRefusal(app)
+    return refusal === null ? app : this.acceptApp(await this.registerApp(server))
   }
 
   /** Saved before it is tested, so that an app held for review is there once it is approved. */
@@ -68,9 +70,18 @@ export class AccountConnector {
       throw new PostingRefusal(SignInMessages.describeRefusedApp(server, error))
     })
     await this.apps.save(app)
+    return app
+  }
+
+  /** A server refuses a held app and a deleted one alike, so one never accepted counts as held. */
+  private async acceptApp(app: PixelfedApp): Promise<PixelfedApp> {
     const refusal = await this.clients.registrar.findRefusal(app)
-    if (refusal === null) return app
-    throw new PostingRefusal(SignInMessages.describeHeldApp(server, refusal))
+    if (refusal !== null) {
+      throw new PostingRefusal(SignInMessages.describeHeldApp(app.server, refusal))
+    }
+    const accepted = app.asAccepted()
+    await this.apps.save(accepted)
+    return accepted
   }
 
   /** Saves the account last, so that a sign-in that fails leaves the one before in place. */

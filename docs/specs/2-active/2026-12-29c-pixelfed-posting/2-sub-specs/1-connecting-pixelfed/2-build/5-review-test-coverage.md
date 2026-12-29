@@ -92,7 +92,7 @@ Gaps: both [n] lines end in "did not answer as a Pixelfed server does", which ot
 ### AccountConnector, the repositories and AccountStatusReader
 
 ```text
-[y] start: bad address, missing key, app known, absent or refused, new app refused
+[y] start: bad address, missing key, app known, absent or dropped, and one held, then approved
 [y] finish: unknown state, denied, accepted, refused, unreachable, key gone, app gone
 [n] finish: no state in the query at all
 [y] save, find, replace, a replaced key, all four states, and no account
@@ -101,7 +101,7 @@ Gaps: both [n] lines end in "did not answer as a Pixelfed server does", which ot
 
 - the six test files in src/posting/accounts/tests
 
-Gaps: an absent state is read as an empty one, which no sign-in has. No test presses "Connect" twice on a held app, which waits for D3.
+Gaps: an absent state is read as an empty one, which no sign-in has.
 
 ## Server And Page
 

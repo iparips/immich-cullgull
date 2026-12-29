@@ -5,7 +5,7 @@ import { PixelfedError, PixelfedRefusal } from '../../pixelfed'
 import { PixelfedApp } from '../../pixelfed/models/pixelfed-app'
 import { aConnector, APP_ANSWER, KNOWN_APP, SERVER, UNKNOWN_APP } from './a-connector'
 
-const storedApp = new PixelfedApp(SERVER, '6', 'an-older-secret')
+const storedApp = new PixelfedApp(SERVER, '6', 'an-older-secret', true)
 
 describe('AccountConnector', () => {
   describe('start', () => {
@@ -38,13 +38,18 @@ describe('AccountConnector', () => {
 
       await connector.start('pixelfed.example')
 
-      expect(await apps.find(SERVER)).toEqual({ server: SERVER, clientId: '7', secret: 'a-secret' })
+      expect(await apps.find(SERVER)).toEqual({
+        server: SERVER,
+        clientId: '7',
+        secret: 'a-secret',
+        wasAccepted: true,
+      })
       expect(signIns.getApprovalUrl()).toMatch(
         /^https:\/\/pixelfed\.example\/oauth\/authorize\?client_id=7&/,
       )
     })
 
-    it('registers a new app when the server refuses the stored one', async () => {
+    it('registers a new app when the server refuses one it accepted before', async () => {
       const { connector, apps, signIns } = await aConnector({
         '/api/v1/apps': APP_ANSWER,
         '/oauth/token': [UNKNOWN_APP, KNOWN_APP],
@@ -75,6 +80,20 @@ describe('AccountConnector', () => {
         await connector.start('pixelfed.example').catch(() => null)
 
         expect((await apps.find(SERVER))?.clientId).toBe('7')
+      })
+
+      it('keeps waiting for it, and signs in with it once it is approved', async () => {
+        const { connector, signIns, listPaths } = await aConnector({
+          '/api/v1/apps': APP_ANSWER,
+          '/oauth/token': [UNKNOWN_APP, UNKNOWN_APP, KNOWN_APP],
+        })
+        await connector.start('pixelfed.example').catch(() => null)
+
+        await expect(connector.start('pixelfed.example')).rejects.toThrow('may have to approve it')
+        await connector.start('pixelfed.example')
+
+        expect(listPaths().filter((path) => path === '/api/v1/apps')).toEqual(['/api/v1/apps'])
+        expect(signIns.getApprovalUrl()).toContain('client_id=7&')
       })
     })
 

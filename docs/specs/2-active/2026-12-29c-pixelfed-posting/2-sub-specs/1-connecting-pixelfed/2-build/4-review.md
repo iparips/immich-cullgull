@@ -7,15 +7,15 @@ updated: 2026-12-29
 
 ## Build Review
 
-2026-12-29. Not ready. Six findings: four fixed, one rejected and one parked. The build waits for the user to settle D3 in [6-decisions.md](../1-design/6-decisions.md).
+2026-12-29. Not ready as built. Six findings: five fixed and one rejected, so the build is now ready.
 
-### Build-1: Pressing "Connect" while an app is held loses the held app [parked]
+### Build-1: Pressing "Connect" while an app is held loses the held app [fixed]
 
 AccountConnector.findKnownApp (Posting, new) in src/posting/accounts/account-connector.ts:58 returns null when the server refuses the stored app, so AccountConnector.start registers another and saves it over the first. A trial that pressed "Connect" twice on a server holding apps sent two registrations. [2-design.md](../1-design/2-design.md#signing-in) says that "Connect" works once an administrator approves the held app. It does not when the user pressed it in between, since the approved app is gone.
 
 The handoff names this weakness, but gives no reason to keep it. The sequence in 3-sign-in.md asks for it, so the code follows one part of the design against another.
 
-Parked: D3 in [6-decisions.md](../1-design/6-decisions.md).
+Fixed: the user settled D3 in [6-decisions.md](../1-design/6-decisions.md). PixelfedApp.wasAccepted (Posting, new) records that a server has recognised the app. AccountConnector.prepareApp registers again only for an app accepted before. A test presses "Connect" three times on a server that approves the app before the third.
 
 ### Build-2: A failed rollback hid the error that caused it [fixed]
 
@@ -59,7 +59,7 @@ Rejected: no caller casts a row, which is what the sentence protects. Every colu
 | Repo rules        | Not applicable: the repo names no repo_review_rules                                                                |
 | Suppressions      | Not applicable: the repo names no repo_review_rules. The diff adds no lint, type, coverage or fallow ignores       |
 | Line moves        | Pass, with a note on the open redirect below                                                                       |
-| Gate              | Pass: bun run build before the fixes. After them, each of its steps passed, some run side by side, with 2075 tests |
+| Gate              | Pass: bun run build before the fixes. After them, each of its steps passed, some run side by side, with 2076 tests |
 
 ### The Open Redirect Finding Was Silenced By A Name
 
