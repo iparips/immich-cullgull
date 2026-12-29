@@ -1,14 +1,7 @@
-import {
-  AlbumWriter,
-  ArchiveRepository,
-  AssetSearcher,
-  AssetTrasher,
-  FavouriteRepository,
-  ImageReader,
-  ImmichRequestSender,
-} from './immich'
-import type { MistralSettings } from './mistral'
-import { PhotoIdRepository } from './photo-ids'
+import { AlbumWriter, ArchiveRepository, AssetTrasher, FavouriteRepository } from './culling/immich'
+import { AssetSearcher, ImageReader, ImmichRequestSender } from './shared/immich'
+import type { MistralSettings } from './shared/mistral'
+import { PhotoIdRepository } from './culling/photo-ids'
 import {
   AlbumAdder,
   AlbumRemover,
@@ -24,15 +17,15 @@ import {
   RequestGuard,
   PhotoMover,
   ServerConfig,
-  StaticFiles,
   WEEKLY_PICKS_PATH,
-} from './server'
+} from './culling/server'
+import { StaticFiles } from './shared/server'
 import {
   AlbumReadersFactory,
   CropServiceFactory,
   MarkRepositoryFactory,
   WeeklyPicksReaderFactory,
-} from './wiring'
+} from './culling/wiring'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
 // Bun's longest. Trashing a large album can outlast its default of 10 seconds.

@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     environment: 'happy-dom',
-    setupFiles: ['src/testUtils/reset-browser.ts'],
+    setupFiles: ['src/shared/testUtils/reset-browser.ts'],
     testTimeout: 10000,
     hookTimeout: 10000,
     teardownTimeout: 5000,
@@ -16,7 +16,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       // The two entry points only wire things together.
-      exclude: [...TEST_FILES, '**/*.d.ts', 'src/main.ts', 'src/page/main.tsx'],
+      exclude: [...TEST_FILES, '**/*.d.ts', 'src/main.ts', 'src/culling/page/main.tsx'],
       reporter: ['json', 'lcov', 'html', 'text-summary'],
     },
   },

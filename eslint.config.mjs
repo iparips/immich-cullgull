@@ -5,13 +5,18 @@ import { TEST_FILES } from './test-files.mjs'
 
 // The ESLint config tyto-code-health recommends. Its docs/eslint-config.md explains each block.
 
-// Every folder under src is a package, entered through its index.ts. testUtils is the exception:
-// it has no index, and tests import it by path. src is read where ESLint runs, the repo root, so
-// --assess-settings can load this file from the package.
-const PACKAGES = (existsSync('src') ? readdirSync('src', { withFileTypes: true }) : [])
-  .filter((entry) => entry.isDirectory() && entry.name !== 'testUtils')
-  .map((entry) => entry.name)
-  .join('|')
+// src holds one folder per side, and every folder in a side is a package, entered through its
+// index.ts. testUtils is the exception: it has no index, and tests import it by path. src is read
+// where ESLint runs, the repo root, so --assess-settings can load this file from the package.
+const listFolders = (path) =>
+  (existsSync(path) ? readdirSync(path, { withFileTypes: true }) : [])
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+
+const SIDES = listFolders('src')
+const PACKAGES = SIDES.flatMap((side) => listFolders(`src/${side}`)).filter(
+  (name) => name !== 'testUtils',
+)
 
 const LOOPS = [
   'ForStatement',
@@ -68,14 +73,14 @@ export default [
     // Code outside a package enters it through its index, which lists what it offers. Models are
     // imported by path, and views through views/index.ts.
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/testUtils/**'],
+    ignores: ['src/culling/testUtils/**'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
           patterns: [
             {
-              regex: `^(\\.{1,2}/)+(${PACKAGES})/(?!([^/]+/)*models/)(?!views$)`,
+              regex: `^(\\.{1,2}/)+((${SIDES.join('|')})/)?(${PACKAGES.join('|')})/(?!([^/]+/)*models/)(?!views$)`,
               message: "Import from the package's index, a models file or the views index.",
             },
             {
