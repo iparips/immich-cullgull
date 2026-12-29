@@ -9,10 +9,10 @@ updated: 2026-12-29
 
 1. Refactor: split the code into shared, culling and posting folders, with the import rules enforced and nothing changed for the user.
 2. Container: run Cullgull as it is now from Docker Compose.
-3. Pixelfed by hand: connect, read tagged photos, prepare images, and publish from a button with typed text. Includes Tailscale access, encryption and history.
+3. Pixelfed by hand: connect, read tagged photos, prepare images, and publish from a button with typed text. The Posts page answers only on the computer, with no login yet. Includes encryption and history.
 4. Inbox and drafting: grouping, descriptions, Mistral captions and alt text, with preview and editing.
 5. Schedule: slots, the 1-hour wait, retries and phone alerts.
-6. Instagram: temporary image addresses, containers, carousels and token refresh.
+6. Instagram: Tailscale and the login it gives the Posts page, temporary image addresses, containers, carousels and token refresh.
 7. The link from the culling page, then the Facebook sharing test.
 
 Each milestone leaves a working tool. Before milestone 6, prove that Meta can fetch an image through Funnel.

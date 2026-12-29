@@ -35,6 +35,7 @@ updated: 2026-12-29
 ### Access
 
 - This tool adds no public route to Immich and never uses a public Immich address. The key never reaches a browser or a log.
+- Until the Instagram milestone brings Tailscale, the Posts page answers only on the computer and has no login. The next two points hold from then on.
 - The Posts page is reachable only over Tailscale. The publisher also checks the [identity header](https://tailscale.com/kb/1312/serve) Serve adds, and accepts only your account.
 - The Posts and image ports listen on 127.0.0.1 inside the container, so only Tailscale reaches them and nothing can forge that header.
 - Changes require a same-origin request, and OAuth uses a state value.
@@ -63,6 +64,6 @@ updated: 2026-12-29
 | Embedded thumbnails                                            | Remove                                 |
 | Orientation                                                    | Apply to the pixels, then remove       |
 | Colour profile                                                 | Convert to sRGB, and keep that profile |
-| Copyright notice                                               | Keep                                   |
+| Copyright notice                                               | Not sent, as Immich does not report it |
 
 Mistral receives the same stripped images, along with the descriptions.

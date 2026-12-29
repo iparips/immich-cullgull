@@ -27,7 +27,7 @@ Recommendation: option A. It gives one place to cull and queue, and most of the 
 ### Parts
 
 - Culling port: the page as it is now, plus a link to the Posts page. It already adds photos to albums. It is published on 127.0.0.1 only, and never through Tailscale.
-- Tailscale runs inside the container, with its own machine name.
+- Tailscale runs inside the container, with its own machine name, from the Instagram milestone on.
 - Posts port: the inbox, previews, history, settings and OAuth callbacks, through Tailscale Serve. Only your own Tailscale devices reach it.
 - Image port: prepared images at temporary addresses and nothing else, through Tailscale Funnel.
 - The posting album is the only link between culling and posting. The publisher changes nothing in Immich but post/ tags and descriptions.

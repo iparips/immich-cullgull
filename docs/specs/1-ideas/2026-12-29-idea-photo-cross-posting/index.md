@@ -33,14 +33,14 @@ Classification - Triage
 - Lives in the immich-cullgull repo, which already culls Immich photos and calls Mistral. Both run in one always-on Docker container.
 - A post is a set of photos sharing an Immich tag under post/, such as post/lisbon-trams.
 - Posts go out on schedule without approval. Previewing and editing are available, never required.
-- Works from a desktop browser and an Android phone. Culling stays desktop-only.
+- Works from a browser on the user's own computer. Only failure alerts reach the phone.
 
 ## 2. Out of Scope
 
 - Facebook: no API posts to a personal timeline. A manual test checks whether Instagram's own sharing covers it.
 - Facebook Pages, video, reels, stories, comments, likes and analytics.
 - Editing or deleting published posts. Do that on the platform.
-- Culling from the phone.
+- Culling or posting from the phone.
 
 ## 3. User Flow
 

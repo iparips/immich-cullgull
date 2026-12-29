@@ -64,7 +64,7 @@ Checked on 29 December 2026.
 2. Create a separate Immich API key with album.read, asset.read, asset.view, asset.download, asset.update, tag.read, tag.create and tag.asset. Leave out asset.delete.
 3. Check the Mistral plan's training setting.
 4. Create a Tailscale auth key for the publisher, and allow its machine to use Funnel.
-5. Install Tailscale on the desktop and the phone, to reach the Posts page.
+5. Install Tailscale on the computer, to reach the Posts page.
 
 ### Manual Test: Facebook Sharing
 
