@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PageServer } from '../page-server'
 import { RequestGuard } from '../request-guard'
 import type { ApiRoutes } from '../routes/api-routes'
+import { PageFileReader } from '../page-file-reader'
 import { StaticFiles } from '../static-files'
 
 const OUTCOME = {
@@ -23,7 +24,7 @@ describe('PageServer', () => {
     const server = new PageServer(
       new RequestGuard(2285),
       routes as unknown as ApiRoutes,
-      new StaticFiles('/nowhere'),
+      new PageFileReader(new StaticFiles('/nowhere')),
       logger,
     )
     const send = (path: string, answer: Response) => {

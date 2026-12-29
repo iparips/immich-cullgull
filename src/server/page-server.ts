@@ -2,7 +2,7 @@ import { ImmichError } from '../immich'
 import { MistralError } from '../mistral'
 import type { ApiRoutes } from './routes/api-routes'
 import type { RequestGuard } from './request-guard'
-import type { StaticFiles } from './static-files'
+import type { PageFileReader } from './page-file-reader'
 import { AnswerLogger } from './answer-logger'
 import type { Logger } from './logger'
 import { CropRefusal } from './crops/crop-refusal'
@@ -17,7 +17,7 @@ export class PageServer {
   constructor(
     private readonly guard: RequestGuard,
     private readonly routes: ApiRoutes,
-    private readonly files: StaticFiles,
+    private readonly files: PageFileReader,
     private readonly logger: Logger,
   ) {
     this.answerLogger = new AnswerLogger(logger)
