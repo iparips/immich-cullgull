@@ -32,7 +32,7 @@ Recommendation: option A. It gives one place to cull and queue, and most of the 
 - Image port: prepared images at temporary addresses and nothing else, through Tailscale Funnel.
 - The posting album is the only link between culling and posting. The publisher changes nothing in Immich but post/ tags and descriptions.
 
-The Compose file sets restart always, keeps settings in .env and keeps data in mounted folders. The container joins the Immich network and calls Immich directly, never through a public address.
+The Compose file sets restart always, keeps settings in .env and keeps data in mounted folders. The container has its own network. It calls Immich through the port Immich opens on the computer, never through a public address, as [its own spec](../../2-active/2026-12-29b-docker-container/index.md) settles.
 
 Moving Cullgull into Docker needs the culling port to listen beyond 127.0.0.1 inside the container, and its state folder mounted.
 
