@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
   // fallow does not follow the script tag in index.html.
-  "entry": ["src/page/main.tsx"],
+  "entry": ["src/culling/page/main.tsx"],
   // Build scripts run outside the app and no config fallow loads reads them, so leave them out.
   "ignorePatterns": ["scripts/**"],
   // The root configs feed the module graph, so they are analysed but report nothing.
