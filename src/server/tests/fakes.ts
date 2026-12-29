@@ -1,5 +1,6 @@
 import { vi } from 'vitest'
 import {
+  AddableAlbumReader,
   AlbumReader,
   AlbumWriter,
   ArchiveRepository,
@@ -8,6 +9,7 @@ import {
   FavouriteRepository,
   ImageReader,
   ImmichRequestSender,
+  OtherAlbumsReader,
   TagRepository,
 } from '../../immich'
 import { MistralRequestSender, MistralSettings } from '../../mistral'
@@ -26,6 +28,7 @@ function buildServices() {
   const sender = new ImmichRequestSender('http://immich.test', 'key', vi.fn())
   const searcher = new AssetSearcher(sender)
   const favouriteRepository = new FavouriteRepository(sender, searcher)
+  const albumReader = new AlbumReader(sender, searcher)
   return {
     markRepository: new MarkRepository(
       new TagRepository(sender, searcher, 'pick'),
@@ -33,19 +36,22 @@ function buildServices() {
       new FavouritePickRepository(favouriteRepository, new PhotoIdRepository('/nowhere')),
     ),
     archiveRepository: new ArchiveRepository(sender, searcher),
-    albumReader: new AlbumReader(sender, searcher),
+    albumReader,
+    addableAlbumReader: new AddableAlbumReader(sender),
+    otherAlbumsReader: new OtherAlbumsReader(albumReader, searcher),
     assetTrasher: new AssetTrasher(sender),
     imageReader: new ImageReader(sender),
     favouriteRepository,
   }
 }
 
-function mockAlbums(albumReader: AlbumReader) {
+function mockAlbums(services: ReturnType<typeof buildServices>) {
+  const { albumReader, addableAlbumReader, otherAlbumsReader } = services
   return {
     listAlbums: vi.spyOn(albumReader, 'listAlbums').mockResolvedValue([]),
-    listAddable: vi.spyOn(albumReader, 'listAddable').mockResolvedValue([]),
+    listAddable: vi.spyOn(addableAlbumReader, 'listAddable').mockResolvedValue([]),
     readPhotos: vi.spyOn(albumReader, 'readPhotos').mockResolvedValue([]),
-    readOtherAlbums: vi.spyOn(albumReader, 'readOtherAlbums').mockResolvedValue({}),
+    readOtherAlbums: vi.spyOn(otherAlbumsReader, 'readOtherAlbums').mockResolvedValue({}),
   }
 }
 
@@ -80,11 +86,11 @@ export function aFakeAlbumAdder() {
 /** The Immich services with every method a test may call replaced by a mock. */
 export function aFakeImmich() {
   const services = buildServices()
-  const { albumReader, markRepository, archiveRepository, assetTrasher, imageReader } = services
+  const { markRepository, archiveRepository, assetTrasher, imageReader } = services
   const { favouriteRepository } = services
   return {
     ...services,
-    ...mockAlbums(albumReader),
+    ...mockAlbums(services),
     ...mockMarks(markRepository),
     readArchivedIds: vi.spyOn(archiveRepository, 'readArchivedIds').mockResolvedValue([]),
     archive: vi.spyOn(archiveRepository, 'archive').mockResolvedValue(),
@@ -99,11 +105,11 @@ export function aFakeImmich() {
 
 /** A service whose every method is replaced by a mock. */
 export function aFakeCropService() {
-  const { albumReader, markRepository } = buildServices()
+  const { addableAlbumReader, markRepository } = buildServices()
   const lookedAtRepository = new PhotoIdRepository('/nowhere')
   const cropService = CropServiceFactory.build(
     new ImmichRequestSender('http://immich.test', 'key', vi.fn()),
-    { albumReader, markRepository, lookedAtRepository },
+    { addableAlbumReader, markRepository, lookedAtRepository },
   )
   return {
     cropService,

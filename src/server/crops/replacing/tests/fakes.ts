@@ -40,7 +40,7 @@ export function aFakeReplacingImmich() {
     wholePictureReader,
     retire: vi.spyOn(immich.archiveRepository, 'retire').mockResolvedValue(),
     reinstate: vi.spyOn(immich.archiveRepository, 'reinstate').mockResolvedValue(),
-    listAddableOf: vi.spyOn(immich.albumReader, 'listAddableOf').mockResolvedValue([]),
+    listAddableOf: vi.spyOn(immich.addableAlbumReader, 'listAddableOf').mockResolvedValue([]),
     readWholePicture: vi.spyOn(wholePictureReader, 'readWholePicture'),
   }
 }
@@ -76,12 +76,12 @@ function mockLookedAt() {
 
 /** Every part of a PhotoReplacer, on those services. */
 export function buildReplacerParts(fake: ReturnType<typeof aFakeReplacingImmich>) {
-  const { albumReader, albumWriter, markRepository, lookedAtRepository, assetReader } = fake
+  const { addableAlbumReader, albumWriter, markRepository, lookedAtRepository, assetReader } = fake
   const { wholePictureReader, assetUploader, assetTrasher, archiveRepository } = fake
   return {
     maker: new LevelledPhotoMaker(wholePictureReader),
     newPhotos: new NewPhotoRepository(assetUploader, assetReader, assetTrasher),
-    copier: new DetailsCopier(albumReader, albumWriter, markRepository, lookedAtRepository),
+    copier: new DetailsCopier(addableAlbumReader, albumWriter, markRepository, lookedAtRepository),
     retirer: new OriginalRetirer(archiveRepository, markRepository, albumWriter, assetReader),
   }
 }

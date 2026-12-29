@@ -48,7 +48,9 @@ export class AlbumRoutes {
   }
 
   private async readOtherAlbums(id: string): Promise<Response> {
-    return Response.json(await this.services.albumReader.readOtherAlbums(RequestIds.checkAlbum(id)))
+    return Response.json(
+      await this.services.otherAlbumsReader.readOtherAlbums(RequestIds.checkAlbum(id)),
+    )
   }
 
   private async applyMarks(request: Request, id: string): Promise<Response> {

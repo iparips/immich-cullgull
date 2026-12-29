@@ -1,5 +1,4 @@
 import {
-  AlbumReader,
   AlbumWriter,
   ArchiveRepository,
   AssetSearcher,
@@ -28,7 +27,12 @@ import {
   StaticFiles,
   WEEKLY_PICKS_PATH,
 } from './server'
-import { CropServiceFactory, MarkRepositoryFactory, WeeklyPicksReaderFactory } from './wiring'
+import {
+  AlbumReadersFactory,
+  CropServiceFactory,
+  MarkRepositoryFactory,
+  WeeklyPicksReaderFactory,
+} from './wiring'
 
 const REPO_ROOT = `${import.meta.dirname}/..`
 // Bun's longest. Trashing a large album can outlast its default of 10 seconds.
@@ -87,12 +91,12 @@ function buildImageServices(sender: ImmichRequestSender, mistral: MistralSetting
 function buildRoutes(config: ServerConfig): ApiRoutes {
   const sender = new ImmichRequestSender(config.immichUrl, config.apiKey, fetch)
   const searcher = new AssetSearcher(sender)
-  const albumReader = new AlbumReader(sender, searcher)
+  const albumReaders = AlbumReadersFactory.build(sender, searcher)
   const { favouriteRepository, markRepository } = buildMarkServices(sender, searcher)
   const assetTrasher = new AssetTrasher(sender)
-  const photoTrasher = new PhotoTrasher(assetTrasher, albumReader)
+  const photoTrasher = new PhotoTrasher(assetTrasher, albumReaders.albumReader)
   const lookedAtRepository = new PhotoIdRepository(`${REPO_ROOT}/state/looked-at.txt`)
-  const shared = { albumReader, markRepository, lookedAtRepository }
+  const shared = { ...albumReaders, markRepository, lookedAtRepository }
   return new ApiRoutes({
     ...shared,
     favouriteRepository,

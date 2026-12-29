@@ -1,4 +1,4 @@
-import { type AlbumReader, type AlbumWriter, ImmichError } from '../../../immich'
+import { type AddableAlbumReader, type AlbumWriter, ImmichError } from '../../../immich'
 import type { AssetDetails } from '../../../immich/models/asset-details'
 import type { PhotoIdRepository } from '../../../photo-ids'
 import type { NamedAlbum } from '../../../wire/models/album-summary'
@@ -12,7 +12,7 @@ const GONE_STATUSES: readonly (number | null)[] = [400, 404]
 /** Gives a new photo what the original has beside its file. */
 export class DetailsCopier {
   constructor(
-    private readonly albumReader: AlbumReader,
+    private readonly addableAlbumReader: AddableAlbumReader,
     private readonly albumWriter: AlbumWriter,
     private readonly markRepository: MarkRepository,
     private readonly lookedAtRepository: PhotoIdRepository,
@@ -21,7 +21,7 @@ export class DetailsCopier {
   /** Returns the albums joined. Throws CropRefusal when one refuses the photo. */
   async copy(original: AssetDetails, newId: string, mark: PhotoMark): Promise<NamedAlbum[]> {
     const { photo, ownerId } = original
-    const albums = await this.albumReader.listAddableOf(photo.id, ownerId)
+    const albums = await this.addableAlbumReader.listAddableOf(photo.id, ownerId)
     await Promise.all(albums.map((album) => this.join(album, newId)))
     // A cull is not copied, since the user is keeping this photo.
     await this.markRepository.setMark(newId, mark === 'picked' ? 'picked' : 'none')
