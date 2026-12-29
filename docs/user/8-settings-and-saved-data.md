@@ -2,7 +2,9 @@
 
 ## Settings
 
-Settings live in .env. Start the page again after changing one.
+Settings live in .env. After changing one, start the page again: press Ctrl-C and run `bun start`, or run `docker compose restart` if you use Docker.
+
+With Docker, an Immich address naming localhost still means your computer. Messages then show it as host.docker.internal.
 
 | Setting             | Needed   | What it is                                                                                                                |
 |---------------------|----------|---------------------------------------------------------------------------------------------------------------------------|
@@ -21,7 +23,7 @@ Git ignores .env. Only the page's own server reads the keys, and they never reac
 
 ## Kept in the Browser
 
-Groups are kept for each album, in the browser you made them in. Clearing the browser's data for localhost also clears the groups. With one album open in two tabs, the last change to the groups wins.
+Groups are kept for each album, in the browser you made them in and at the address you made them at. Groups made at http://localhost:2285 do not show at http://cullgull.localhost, and crops and the thumbnail size are kept apart in the same way. Clearing the browser's data for an address also clears its groups. With one album open in two tabs, the last change to the groups wins.
 
 For your last 500 crops that made a new photo, the browser keeps the frame and which photo was the original, so that [you can change the crop later](2-culling-an-album.md#cropping-and-straightening). The photos themselves are only in Immich.
 
