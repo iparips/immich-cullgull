@@ -1,5 +1,5 @@
 import type { AddableAlbums } from '../../wire/models/album-adds/addable-albums'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 

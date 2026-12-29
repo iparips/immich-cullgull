@@ -1,5 +1,5 @@
 import { MistralSettings } from '../../shared/mistral'
-import { type Env, Hosting } from './hosting'
+import { type Env, Hosting } from '../../shared/server'
 
 export const PAGE_PORT = 2285
 

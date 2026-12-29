@@ -3,10 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { CropRefusal } from '../crops/crop-refusal'
 import { PageServer } from '../page-server'
-import { RequestGuard } from '../request-guard'
 import type { ApiRoutes } from '../routes/api-routes'
 import { PageFileReader } from '../page-file-reader'
-import { StaticFiles } from '../../../shared/server'
+import { RequestGuard, StaticFiles } from '../../../shared/server'
 
 const SAVED = {
   photo: aPhoto({ id: 'photo-1' }),
@@ -19,7 +18,7 @@ describe('PageServer', () => {
     const routes = { handle: vi.fn<ApiRoutes['handle']>() }
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PageServer(
-      new RequestGuard(2285),
+      new RequestGuard(['localhost:2285'], 'the culling page'),
       routes as unknown as ApiRoutes,
       new PageFileReader(new StaticFiles('/nowhere')),
       logger,

@@ -1,5 +1,5 @@
 import type { SentScreenshot, WeeklyPicksRequest } from '../../wire/models/weekly-picks'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 

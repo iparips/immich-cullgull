@@ -1,5 +1,5 @@
 import type { PhotoMark } from '../../wire/models/photo-mark'
-import { BadRequest } from './bad-request'
+import { BadRequest } from '../../../shared/server'
 
 const MARKS: readonly PhotoMark[] = ['picked', 'culled', 'none']
 

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { BadRequest } from '../bad-request'
+import { BadRequest } from '../../../../shared/server'
 import { CropBodies } from '../crop-bodies'
 
 const ORIGINAL = {

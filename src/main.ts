@@ -6,7 +6,6 @@ import {
   AlbumAdder,
   AlbumRemover,
   ApiRoutes,
-  Hosting,
   RecentAlbumRepository,
   type MarkRepository,
   MoveUndoer,
@@ -15,12 +14,11 @@ import {
   PageServer,
   PhotoArchiver,
   PhotoTrasher,
-  RequestGuard,
   PhotoMover,
   ServerConfig,
   WEEKLY_PICKS_PATH,
 } from './culling/server'
-import { StaticFiles } from './shared/server'
+import { Hosting, RequestGuard, StaticFiles } from './shared/server'
 import {
   AlbumReadersFactory,
   CropServiceFactory,
@@ -106,7 +104,10 @@ function buildRoutes(config: ServerConfig): ApiRoutes {
 const config = readConfig()
 const hosting = Hosting.buildFromEnv(process.env)
 const server = new PageServer(
-  new RequestGuard(PAGE_PORT, hosting.extraHosts),
+  new RequestGuard(
+    [`localhost:${PAGE_PORT}`, `127.0.0.1:${PAGE_PORT}`, ...hosting.extraHosts],
+    'the culling page',
+  ),
   buildRoutes(config),
   new PageFileReader(new StaticFiles(`${REPO_ROOT}/dist`)),
   console,
