@@ -109,7 +109,7 @@ const server = new PageServer(
     'the culling page',
   ),
   buildRoutes(config),
-  new PageFileReader(new StaticFiles(`${REPO_ROOT}/dist`)),
+  new PageFileReader(new StaticFiles(`${REPO_ROOT}/dist/culling`)),
   console,
 )
 Bun.serve({

@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --background: #16181b;
+  --surface: #22262b;
+  --text: #e8eaed;
+  --muted: #a3abb5;
+  --accent: #7db4ff;
+  --picked: #5fd08a;
+  --warning: #ffb74d;
+  --delete: #8f3f3f;
+  --star: #ffd54a;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select {
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button[aria-pressed='true'] {
+  border-color: var(--picked);
+  color: var(--picked);
+}
+
+a,
+button.link {
+  color: var(--accent);
+}
+
+button.link {
+  border-color: transparent;
+  padding-inline: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+/* The border would make it a button again. */
+button.link:not(:disabled):hover {
+  border-color: transparent;
+}
