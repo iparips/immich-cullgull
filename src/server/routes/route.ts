@@ -1,4 +1,11 @@
-import type { AlbumReader, AssetTrasher, FavouriteRepository, ImageReader } from '../../immich'
+import type {
+  AddableAlbumReader,
+  AlbumReader,
+  AssetTrasher,
+  FavouriteRepository,
+  ImageReader,
+  OtherAlbumsReader,
+} from '../../immich'
 import type { PhotoIdRepository } from '../../photo-ids'
 import type { ImageSize } from '../../wire/models/image-size'
 import type { AlbumAdder } from '../album-adds/album-adder'
@@ -12,6 +19,8 @@ import type { WeeklyPicksReader } from '../weekly-picks/weekly-picks-reader'
 
 export interface ApiServices {
   albumReader: AlbumReader
+  addableAlbumReader: AddableAlbumReader
+  otherAlbumsReader: OtherAlbumsReader
   markRepository: MarkRepository
   assetTrasher: AssetTrasher
   imageReader: ImageReader

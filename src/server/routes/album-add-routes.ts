@@ -23,7 +23,7 @@ export class AlbumAddRoutes {
 
   private async listAddable(): Promise<Response> {
     const [albums, recentAlbumIds] = await Promise.all([
-      this.services.albumReader.listAddable(),
+      this.services.addableAlbumReader.listAddable(),
       this.services.recentAlbumRepository.read(),
     ])
     return Response.json({ albums, recentAlbumIds } satisfies AddableAlbums)

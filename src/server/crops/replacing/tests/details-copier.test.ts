@@ -19,8 +19,13 @@ describe('DetailsCopier', () => {
     let fake: ReturnType<typeof aFakeReplacingImmich>
     const original = aCropDetails({ photo: aPhoto({ id: 'photo-1' }), ownerId: 'user-1' })
     const copy = (mark: PhotoMark = 'none') => {
-      const { albumReader, albumWriter, markRepository, lookedAtRepository } = fake
-      const copier = new DetailsCopier(albumReader, albumWriter, markRepository, lookedAtRepository)
+      const { addableAlbumReader, albumWriter, markRepository, lookedAtRepository } = fake
+      const copier = new DetailsCopier(
+        addableAlbumReader,
+        albumWriter,
+        markRepository,
+        lookedAtRepository,
+      )
       return copier.copy(original, 'photo-2', mark)
     }
 

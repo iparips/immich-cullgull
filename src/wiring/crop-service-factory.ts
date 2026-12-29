@@ -1,5 +1,5 @@
 import {
-  type AlbumReader,
+  type AddableAlbumReader,
   AlbumWriter,
   ArchiveRepository,
   AssetReader,
@@ -26,7 +26,7 @@ import {
 } from '../server'
 
 export interface CropServices {
-  albumReader: AlbumReader
+  addableAlbumReader: AddableAlbumReader
   markRepository: MarkRepository
   lookedAtRepository: PhotoIdRepository
 }
@@ -45,14 +45,14 @@ export class CropServiceFactory {
   private static buildReplacer(
     sender: ImmichRequestSender,
     assetReader: AssetReader,
-    { albumReader, markRepository, lookedAtRepository }: CropServices,
+    { addableAlbumReader, markRepository, lookedAtRepository }: CropServices,
   ): PhotoReplacer {
     const albumWriter = new AlbumWriter(sender)
     const archiveRepository = new ArchiveRepository(sender, new AssetSearcher(sender))
     return new PhotoReplacer(
       new LevelledPhotoMaker(new WholePictureReader(new ImageReader(sender))),
       new NewPhotoRepository(new AssetUploader(sender), assetReader, new AssetTrasher(sender)),
-      new DetailsCopier(albumReader, albumWriter, markRepository, lookedAtRepository),
+      new DetailsCopier(addableAlbumReader, albumWriter, markRepository, lookedAtRepository),
       new OriginalRetirer(archiveRepository, markRepository, albumWriter, assetReader),
     )
   }

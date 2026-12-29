@@ -1,5 +1,7 @@
+export { AddableAlbumReader } from './albums/addable-album-reader'
 export { AlbumReader } from './albums/album-reader'
 export { AlbumWriter, type PhotoAnswer } from './albums/album-writer'
+export { OtherAlbumsReader } from './albums/other-albums-reader'
 export { AssetReader } from './assets/asset-reader'
 export { AssetUploader } from './assets/asset-uploader'
 export { EditRepository } from './assets/edit-repository'
