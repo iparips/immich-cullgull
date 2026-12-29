@@ -46,6 +46,8 @@ It lists what may enter, not what may not, so a private file added later stays o
 services:
   cullgull:
     build: .
+    image: cullgull:local
+    container_name: cullgull
     init: true
     restart: always
     ports:
@@ -61,6 +63,10 @@ services:
           create_host_path: false
       - ./state:/app/state
 ```
+
+### The Names Keep docker ps Clear
+
+Without them, Compose names both after the folder and the service, as immich-cullgull-cullgull. A fixed container name allows only one container of that name at a time.
 
 ### .env Is Mounted, Not Passed As env_file
 

@@ -1,6 +1,8 @@
 services:
   cullgull:
     build: .
+    image: cullgull:local
+    container_name: cullgull
     init: true
     restart: always
     ports:

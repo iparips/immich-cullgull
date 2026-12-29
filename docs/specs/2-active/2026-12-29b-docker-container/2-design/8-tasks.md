@@ -19,7 +19,7 @@ Each passes `bun run build` on its own.
 The user may have `bun run dev` or the container running on port 2285. Work in a copy outside the repo:
 
 1. Copy the committed files with `git archive`, and write a .env naming a fake Immich on a spare port of the computer. Never copy the real .env.
-2. In the copy's compose.yaml, change the ports on the computer's side to spare ones.
+2. In the copy's compose.yaml, change the ports on the computer's side to spare ones, and give the image and the container other names.
 3. Run Docker Compose with `-p` and a project name of its own.
 4. Send requests with curl, setting the Host header to cullgull.localhost or localhost:2285, since RequestGuard (Server) refuses the spare ports.
 5. Remove the container, its network and its image.
