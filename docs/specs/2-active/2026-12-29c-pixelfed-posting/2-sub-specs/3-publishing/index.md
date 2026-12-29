@@ -1,0 +1,28 @@
+---
+created: 2026-12-29
+updated: 2026-12-29
+---
+
+# Publish a group to Pixelfed, once
+
+## Status
+
+Active.
+
+| Stage  | Reviewed   | Findings     |
+|--------|------------|--------------|
+| Design | 2026-12-29 | 15: 15 fixed |
+| Build  | no         |              |
+
+"Publish" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
+
+- [1-design.md](1-design/1-design.md) - from the button to the post, and what the page shows
+- [2-double-posts.md](1-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash
+- [interfaces/1-index.md](1-design/interfaces/1-index.md) - every class, type and changed signature
+- [unit-tests/1-index.md](1-design/unit-tests/1-index.md) - the test plan
+- [wireframes/1-index.md](1-design/wireframes/1-index.md) - confirming, publishing, unknown, failed and the history
+- [3-tasks-and-docs.md](1-design/3-tasks-and-docs.md) - the commits and the text of the docs
+- [4-decisions.md](1-design/4-decisions.md) - three assumptions
+- [5-review.md](1-design/5-review.md) - what the design review found and how each finding was settled
+- [1-prompt.md](2-build/1-prompt.md) - starts the build session
+- [2-review-prompt.md](2-build/2-review-prompt.md) - starts the build's review session
