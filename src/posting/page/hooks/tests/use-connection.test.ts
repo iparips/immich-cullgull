@@ -29,6 +29,24 @@ describe('useConnection', () => {
     expect(onApprove).toHaveBeenCalledOnce()
   })
 
+  it('stops connecting once the sign-in has started, since Back can bring the page back', async () => {
+    const { result } = await renderConnection(aPostsApi())
+
+    act(() => result.current.connect('pixelfed.example'))
+    expect(result.current.isConnecting).toBe(true)
+
+    await waitFor(() => expect(result.current.isConnecting).toBe(false))
+  })
+
+  it("shows the server's message when the connection cannot be read", async () => {
+    const fake = aPostsApi()
+    fake.readConnection.mockRejectedValue(new Error('Something went wrong.'))
+
+    const { result } = renderHook(() => useConnection(fake.api, vi.fn()))
+
+    await waitFor(() => expect(result.current.failure).toBe('Something went wrong.'))
+  })
+
   it("shows the server's message and stops connecting when the sign-in cannot start", async () => {
     const fake = aPostsApi()
     fake.startSignIn.mockRejectedValue(new Error('Could not reach pixelfed.example.'))

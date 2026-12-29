@@ -37,6 +37,15 @@ describe('SignInRepository', () => {
       expect([repository.take(state), repository.take(state)]).toEqual([server, null])
     })
 
+    it('forgets a failure recorded while the sign-in was under way', () => {
+      const state = repository.begin(server)
+      repository.recordFailure('No answer.')
+
+      repository.take(state)
+
+      expect(repository.getFailure()).toBeNull()
+    })
+
     it('returns null after 10 minutes', () => {
       const state = repository.begin(server)
       now += TEN_MINUTES_MS

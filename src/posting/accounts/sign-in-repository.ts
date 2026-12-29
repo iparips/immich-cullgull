@@ -1,14 +1,8 @@
 import { randomBytes } from 'node:crypto'
+import { SignIn } from './sign-in'
 
 const LIFETIME_MS = 10 * 60 * 1000
 const STATE_BYTES = 32
-
-interface SignIn {
-  state: string
-  server: string
-  begunAt: number
-  approvalUrl: string | null
-}
 
 /** The sign-in begun last. In memory, so a restart ends it. */
 export class SignInRepository {
@@ -21,12 +15,12 @@ export class SignInRepository {
   begin(server: string): string {
     const state = randomBytes(STATE_BYTES).toString('base64url')
     this.failure = null
-    this.signIn = { state, server, begunAt: this.nowFn(), approvalUrl: null }
+    this.signIn = new SignIn(state, server, this.nowFn())
     return state
   }
 
   saveApprovalUrl(url: string): void {
-    if (this.signIn) this.signIn = { ...this.signIn, approvalUrl: url }
+    this.signIn = this.signIn?.withApprovalUrl(url) ?? null
   }
 
   /** Where the sign-in begun last is approved. Null once it is spent or 10 minutes old. */
@@ -34,11 +28,12 @@ export class SignInRepository {
     return this.findCurrent()?.approvalUrl ?? null
   }
 
-  /** The server it was begun for, once and within 10 minutes. Null otherwise. */
+  /** The server it was begun for, once and within 10 minutes, forgetting the last failure. Null otherwise. */
   take(state: string): string | null {
     const signIn = this.findCurrent()
     if (signIn?.state !== state) return null
     this.signIn = null
+    this.failure = null
     return signIn.server
   }
 
