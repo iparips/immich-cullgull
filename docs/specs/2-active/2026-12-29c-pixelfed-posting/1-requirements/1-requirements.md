@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Post tagged photos to Pixelfed by hand
@@ -18,8 +18,9 @@ Pixelfed comes first because it takes uploads directly, while Instagram needs ea
 - It opens at http://posts.cullgull.localhost, on the computer Cullgull runs on and nowhere else. It is laid out for a desktop browser, and has no login, per [D1](2-decisions.md).
 - It has its own address, so neither page can read what the other saved in the browser. Neither address serves the other's page or requests.
 - It refuses changes asked for by other websites, as the culling page does. The return from Pixelfed's sign-in connects an account only when the user started that sign-in here.
-- It is off until .env holds POSTING_IMMICH_API_KEY, an Immich key made for posting. Without it, Cullgull runs as it does today.
-- That key needs only album.read, asset.read, asset.view and tag.read. It cannot delete or change a photo.
+- It has five pages: Inbox, Ungrouped, Groups, History and Settings. [pages](pages/1-index.md) says what each does before publishing.
+- It opens on Settings until it is set up. Culling works the same whether it is or not.
+- The user saves an Immich key made for posting in Settings. It needs album.read, asset.read, asset.view, tag.read, tag.create and tag.asset. It can tag photos, but not delete or edit them.
 
 ### Connecting Pixelfed
 
@@ -31,14 +32,18 @@ Pixelfed comes first because it takes uploads directly, while Instagram needs ea
 ### Choosing what to post
 
 - The user picks one Immich album as the source. Photos outside it are never posted, even when tagged.
-- Each Immich tag under post/, such as post/lisbon-trams, is one group. Its photos in the album show in the order they were taken.
-- "Refresh" reads the album again. The user tags photos in Immich or Lightroom.
-- A tag makes one post, ever. Once published, its group moves to the history.
-- A group cannot be published while it holds a video, or a photo that also has another post/ tag. The page names the photo and the reason.
+- One tag in Immich makes one group. The user sets the whole shape of that tag in Settings, such as cullgull/{year}-{month}/{title}, per [D4](2-decisions.md). A group's photos in the album show in the order they were taken.
+- Ungrouped shows the photos in no group. The user selects several and makes a group of them, which tags them. They can also be tagged in Immich or Lightroom.
+- The Inbox lists what the user must act on before photos can be published.
+- "Refresh" reads the album again.
+- A tag makes one post, ever. Once published, its group moves to the history. Photos given that tag later are not posted, and the Inbox says so.
+- A group cannot be published while it holds a photo that is in another group too. The page names the photo and the reason.
+- Videos are left out for now. A tagged one does not stop its group, and the page says it was left out.
 
 ### Writing and publishing
 
-- The user types a caption, which is required, and alt text for each photo, which is optional unless the account's own Pixelfed settings require it. Both are saved as typed, and survive a reload.
+- Making a group also has Mistral suggest its caption, hashtags and alt text, once the user has turned that on in Settings. The user reviews and corrects them, and nothing suggested is published before "Approve text", per [D5](2-decisions.md).
+- A caption is required. Alt text for each photo is optional unless the account's own Pixelfed settings require it. Both can be typed or edited, are saved as typed, and survive a reload.
 - The page reads the server's own limits, and shows how many characters are left. It will not publish text over a limit.
 - When a group holds more photos than the server takes, the page marks which will go, the first in order, before the user publishes.
 - The page shows each photo as it will be sent. Saving a picture from the page gives the exact file.
@@ -64,8 +69,8 @@ Each post keeps its status, time, caption, link and last error. It outlasts rebu
 
 ### Keeping tokens safe
 
-- The access token and the app's secret are encrypted on disk. The encryption key is a separate file outside the state folder, which `make start` creates when it is missing. Git ignores both.
-- If the key file is lost, the page asks the user to connect again, and keeps the history.
+- The access token, the app's secret and the Immich key are encrypted on disk. The encryption key is a separate file outside the state folder, which `make start` creates when it is missing. Git ignores both.
+- If the key file is lost, the page asks the user to connect again and to save the Immich key again, and keeps the history.
 - Logs hold IDs, statuses and error codes only. A server's own message shows on the page, and is not logged.
 
 ### Code and docs
@@ -78,9 +83,9 @@ Each post keeps its status, time, caption, link and last error. It outlasts rebu
 These belong to later milestones of the [posting idea](../../../1-ideas/2026-12-29-idea-photo-cross-posting/6-milestones-and-risks.md):
 
 - Tailscale, and the login it brings
-- The inbox, tagging or describing photos on the Posts page, and captions written by Mistral
 - The schedule, automatic retries, phone alerts and renewing access without the user
 - Instagram, and a link from the culling page
+- Posting videos
 
 ## References
 
@@ -88,7 +93,7 @@ These belong to later milestones of the [posting idea](../../../1-ideas/2026-12-
 
 - [Milestones of the posting idea](../../../1-ideas/2026-12-29-idea-photo-cross-posting/6-milestones-and-risks.md) - open first: this is the third
 - src/main.ts - open for how the only server starts, and what posting must be added to
-- src/shared/immich/index.ts - open for what posting can already read. TagRepository (Immich) knows one tag by its full name, so finding every tag under post/ is new
+- src/shared/immich/index.ts - open for what posting can already read. TagRepository (Immich) knows one tag by its full name, so finding every tag that matches the pattern is new
 - src/culling/server/request-guard.ts - open when guarding the new address. It is on the culling side, so posting cannot import it where it is
 - compose.yaml and Makefile - open when adding the key file and the address. Port 80 on the computer already leads to port 2285 in the container, so both names arrive at one port
 

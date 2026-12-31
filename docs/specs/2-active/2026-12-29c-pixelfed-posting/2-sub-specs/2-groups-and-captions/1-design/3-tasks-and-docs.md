@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Tasks and Docs
@@ -28,11 +28,14 @@ The first paragraph gains: "It shows your photos in groups, ready to post." Befo
 ## Choosing What to Post
 
 1. Choose an album on the Posts page. Photos outside it are never shown there, whatever their tags.
-2. In Immich or Lightroom, tag the photos of one post with the same tag under post/, such as post/lisbon-trams.
+2. In Immich or Lightroom, give the photos of one post the same tag, made of cullgull, a month and a title: cullgull/2026-12/lisbon-trams.
 3. Press "Refresh" on the Posts page. Each tag is one group, with its photos in the order they were taken.
 
+- The month keeps titles apart, so you can post the same subject again in another one. Cullgull does not read it as a date, so publishing in a later month is fine.
+- The title is a label for you, and is not sent. Rename the tag before publishing if you like. The caption stays.
+- Tags outside cullgull/ are ignored, so keep other tags out from under it.
 - Archived photos are left out.
-- A group cannot be published while it holds a video, or a photo with a second post/ tag. The page names the photo.
+- A group cannot be published while it holds a video, or a photo with two titles. The page names the photo.
 - When a group holds more photos than your server takes, the page marks the ones that will not be sent.
 
 ## Writing the Caption

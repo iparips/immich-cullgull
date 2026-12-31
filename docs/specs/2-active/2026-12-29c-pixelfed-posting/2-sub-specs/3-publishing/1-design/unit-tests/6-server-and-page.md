@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Unit Tests: Server and Page
@@ -63,4 +63,5 @@ App
   failed: shows the error, and "Publish"
   unknown: shows the reason, the time in the browser's zone, and "Check again", with "Publish" disabled
   published: moves to the history, with its link
+  photos tagged after publishing: says how many will not be posted
 ```

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Wireframes
@@ -8,6 +8,7 @@ updated: 2026-12-29
 The layout, labels and order of the controls, with made-up names. Where a picture and the text differ, the text wins. Sizes, spacing and exact colours are the builder's, within the shared styles.
 
 - Blue buttons are the main action of the view. Outlined buttons do the rest.
+- Groups are drawn with the title alone. The page shows the month too, as in 2026-12/lisbon-trams.
 - A blue outline is the group shown.
 - A dashed outline is a disabled button.
 - Orange marks what needs the user.

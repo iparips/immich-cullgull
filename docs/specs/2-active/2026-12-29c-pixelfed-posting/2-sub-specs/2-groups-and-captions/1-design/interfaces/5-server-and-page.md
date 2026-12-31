@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Interfaces: Wire, Server and Page
@@ -21,7 +21,7 @@ export interface GroupPhotoView {
 }
 export interface GroupView {
   postId: number
-  /** The tag without post/. */
+  /** The tag without cullgull/, such as 2026-12/lisbon-trams. */
   name: string
   caption: string
   photos: readonly GroupPhotoView[]
@@ -32,6 +32,7 @@ export interface PostsView {
   /** Null until an account has been connected. */
   limits: ServerLimits | null
   groups: readonly GroupView[]
+  strayTags: readonly { tagName: string; photoCount: number }[]
   /** Set by a refresh that could not read the server's limits. */
   limitsWarning: string | null
 }
@@ -75,7 +76,7 @@ export class PhotoRoutes { constructor(services: PostServices) {} readonly route
 
 ```typescript
 export class PhotoFileName { // routes/photo-file-name.ts
-  /** Such as lisbon-trams-1.jpg. Each character but a-z, A-Z, 0-9, - and _ becomes a hyphen. */
+  /** Such as 2026-12-lisbon-trams-1.jpg. Each character but a-z, A-Z, 0-9, - and _ becomes a hyphen. */
   static build(groupName: string, position: number): string {}
 }
 ```

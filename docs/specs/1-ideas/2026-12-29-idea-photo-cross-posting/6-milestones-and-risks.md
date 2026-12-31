@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Milestones and Risks
@@ -9,8 +9,8 @@ updated: 2026-12-29
 
 1. Refactor: split the code into shared, culling and posting folders, with the import rules enforced and nothing changed for the user.
 2. Container: run Cullgull as it is now from Docker Compose.
-3. Pixelfed by hand: connect, read tagged photos, prepare images, and publish from a button with typed text. The Posts page answers only on the computer, with no login yet. Includes encryption and history.
-4. Inbox and drafting: grouping, descriptions, Mistral captions and alt text, with preview and editing.
+3. Pixelfed by hand: connect, set it up in Settings, group photos, review the captions and alt text Mistral suggests, prepare images, and publish from a button. The Posts page answers only on the computer, with no login yet. Includes encryption and history.
+4. Photo descriptions, used for the text Mistral writes. The rest of the inbox and drafting moved into 3.
 5. Schedule: slots, the 1-hour wait, retries and phone alerts.
 6. Instagram: Tailscale and the login it gives the Posts page, temporary image addresses, containers, carousels and token refresh.
 7. The link from the culling page, then the Facebook sharing test.

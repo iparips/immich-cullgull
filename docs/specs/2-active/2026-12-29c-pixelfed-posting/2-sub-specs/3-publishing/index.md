@@ -1,18 +1,25 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Publish a group to Pixelfed, once
 
 ## Status
 
-Active.
+Active. The design has to be revised, as below.
 
 | Stage  | Reviewed   | Findings     |
 |--------|------------|--------------|
 | Design | 2026-12-29 | 15: 15 fixed |
 | Build  | no         |              |
+
+The requirements changed on 2026-12-31, after this design was written and reviewed. It has to be revised before it is built:
+
+- "Publish" stays off until the text is approved.
+- The History is a page of its own.
+- Photos given a published tag show in the Inbox, not in the History.
+- Settings and Ungrouped are built before it, as well as Groups and captions.
 
 "Publish" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
 

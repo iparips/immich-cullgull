@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Tasks and Docs
@@ -29,7 +29,7 @@ The first paragraph becomes: "The Posts page publishes groups of your photos to 
 
 Press "Publish", check the account and the number of photos, then press "Publish now". You can close the page while it works. Every post is public. To take one back, delete it on Pixelfed.
 
-A tag makes one post, ever. Once published, the group moves to the history, which keeps its caption and a link. Photos you tag with it later are not posted.
+A tag makes one post, ever. Once published, the group moves to the history, which keeps its caption and a link. Photos you tag with it later are not posted, and the history says how many there are. Give them a new title, such as lisbon-trams-2, or a new month.
 
 ## When Publishing Goes Wrong
 

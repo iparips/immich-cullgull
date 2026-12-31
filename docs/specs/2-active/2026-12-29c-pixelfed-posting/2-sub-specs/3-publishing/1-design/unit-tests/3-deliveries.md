@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Unit Tests: Deliveries and Groups
@@ -81,7 +81,7 @@ Test file: src/posting/groups/tests/post-repository-save-found.test.ts. The exis
 
 ```text
 locked post whose photos changed in Immich
-  keeps its photos, order and text
+  keeps its photos, order and text, and counts the photos added
 locked post whose tag was renamed
   takes the new name, so that the tag starts no second post
 ```
