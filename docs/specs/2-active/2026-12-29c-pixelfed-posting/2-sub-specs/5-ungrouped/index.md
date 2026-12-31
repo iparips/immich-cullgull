@@ -14,7 +14,7 @@ Active.
 | Design | no       |          |
 | Build  | no       |          |
 
-Ungrouped shows the photos of the album that are in no group. The user selects several and names a group, which tags them in Immich. It leaves groups ready for text. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows. Nothing is designed yet.
+Ungrouped shows the photos of the album that are in no group. The user selects several and names a group, which tags them in Immich. It leaves groups ready for text. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. Nothing is designed yet.
 
 - [Its requirements](../../1-requirements/pages/1-index.md#ungrouped) - what it does
 - [Its user flow](../../1-requirements/pages/3-user-flows.md#ungrouped) - the wireframes, step by step

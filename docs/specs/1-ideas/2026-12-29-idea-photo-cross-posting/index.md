@@ -32,7 +32,7 @@ Classification - Triage
 - Single user, posting to their own Pixelfed and Instagram accounts.
 - Lives in the immich-cullgull repo, which already culls Immich photos and calls Mistral. Both run in one always-on Docker container.
 - A post is a set of photos sharing an Immich post tag, whose shape is set in Settings, such as cullgull/2026-12/lisbon-trams.
-- Posts go out on schedule without approval. Previewing and editing are available, never required.
+- Posts are reviewed and approved in bulk ahead of time, then go out on a schedule over weeks or months. "Publish now" is an equal alternative.
 - Works from a browser on the user's own computer. Only failure alerts reach the phone.
 
 ## 2. Out of Scope
@@ -48,7 +48,7 @@ Classification - Triage
 2. Photos missing a post tag or a description appear in the Posts page's inbox. Groups already complete skip to step 4.
 3. In the inbox, select the photos for one post, group them, and describe at least one.
 4. Mistral drafts a caption, hashtags and alt text.
-5. Optionally, open the Posts page, preview each platform's version and edit the text.
-6. After an hour without a change to its photos, the post is ready.
-7. At the next slot, the oldest ready post goes to both platforms.
+5. Open the group, preview each platform's version and correct the text.
+6. Approve it for publication, which puts it in the queue, or publish it now.
+7. At each slot, the first post in the queue goes to both platforms.
 8. The Posts page shows the status and link for each platform. A phone alert reports failures.

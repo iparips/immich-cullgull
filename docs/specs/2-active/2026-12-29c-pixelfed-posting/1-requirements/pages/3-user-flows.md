@@ -13,7 +13,18 @@ Each picture is one feature, and each arrow is what the user does next. They sho
 - A box with a cross is a photo.
 - A blue outline around text marks a suggestion nobody has checked.
 
-The layout is new: Inbox, Ungrouped, Groups, History and Settings are separate pages. The wireframes in each sub-spec show the earlier layout, with everything on one page. The schedule and Instagram are later milestones, and are not drawn.
+The layout is new: Inbox, Ungrouped, Groups, Queue, History and Settings are separate pages. The wireframes in each sub-spec show the earlier layout, with everything on one page. Instagram is a later milestone, and is not drawn.
+
+The wireframes leave the time zone out of dates and times. The page always shows it, per [Dates and times](../1-requirements.md#dates-and-times).
+
+## Table of Contents
+
+1. [Setting It Up](#setting-it-up)
+2. [Changing Settings Later](#changing-settings-later)
+3. [Inbox](#inbox)
+4. [Ungrouped](#ungrouped)
+5. [Reviewing Groups](#reviewing-groups)
+6. [Publishing](#publishing)
 
 ## Setting It Up
 
@@ -21,9 +32,9 @@ The layout is new: Inbox, Ungrouped, Groups, History and Settings are separate p
 
 ## Changing Settings Later
 
-Three separate cases: a new tag pattern, one that cannot work, and access that is about to expire.
+Four separate cases: a new tag pattern, one that cannot work, access that is about to expire, and the posting times.
 
-![A new tag pattern with its warning, a pattern without a title, and access about to expire](5-settings-changes.svg)
+![A new tag pattern with its warning, a pattern without a title, access about to expire, and the posting times](5-settings-changes.svg)
 
 ## Inbox
 
@@ -35,10 +46,12 @@ Selecting works as on the culling page.
 
 ![Selecting loose photos, naming their group, and carrying on](7-ungrouped.svg)
 
-## Reviewing a Group
+## Reviewing Groups
 
-![Suggested text reviewed, corrected and approved, then two things that can go wrong](8-groups.svg)
+![Suggested text reviewed and corrected, then approved for publication or published now](8-groups.svg)
 
 ## Publishing
 
-![Confirming and sending, then published, failed or unknown](9-publishing.svg)
+The first two rows are the Queue, which publishes on schedule. The last two are "Publish now".
+
+![The Queue, its order and what can go wrong, then publishing at once](9-publishing.svg)
