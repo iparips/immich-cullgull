@@ -11,7 +11,8 @@ describe('CropActions', () => {
   const changed = opened.zoomBy(2)
   const change = vi.fn<(changeDraftFn: ChangeDraftFn) => void>()
   const onClose = vi.fn()
-  const build = (session: CullSession) => new CropActions(session, 'a', change, onClose)
+  const undo = vi.fn()
+  const build = (session: CullSession) => new CropActions(session, 'a', { change, undo }, onClose)
   const press = (session: CullSession, key: string) =>
     Shortcut.findAction(build(session).buildShortcuts(changed), key)?.()
 
@@ -73,6 +74,12 @@ describe('CropActions', () => {
       expect(changeDraftFn(changed).frame.tilt).toBe(tilt)
     })
 
+    it('undoes with Z', () => {
+      press(aCullSession(), 'z')
+
+      expect(undo).toHaveBeenCalledOnce()
+    })
+
     it('saves with Enter, and cancels with Escape', () => {
       const session = aCullSession()
 
@@ -83,7 +90,7 @@ describe('CropActions', () => {
       expect(onClose).toHaveBeenCalledOnce()
     })
 
-    it.each(['+', '=', '-', 'r', 'ArrowLeft', 'Shift+ArrowRight', 'Enter', 'Escape'])(
+    it.each(['+', '=', '-', 'r', 'z', 'ArrowLeft', 'Shift+ArrowRight', 'Enter', 'Escape'])(
       'does nothing with %s while a crop is saved',
       (key) => {
         const session = aCullSession({ isMoving: true })
@@ -91,6 +98,7 @@ describe('CropActions', () => {
         press(session, key)
 
         expect(change).not.toHaveBeenCalled()
+        expect(undo).not.toHaveBeenCalled()
         expect(session.saveCrop).not.toHaveBeenCalled()
         expect(onClose).not.toHaveBeenCalled()
       },

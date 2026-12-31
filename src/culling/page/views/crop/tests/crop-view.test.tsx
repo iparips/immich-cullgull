@@ -129,6 +129,28 @@ describe('CropView', () => {
     expect(frame).toEqual({ centreX: 1500, centreY: 1500, width: 3000, height: 3000, tilt: 0 })
   })
 
+  it('takes a whole drag back with Cmd+Z, then the shape chosen before it', async () => {
+    await openTool()
+    const choose = (label: string) => {
+      fireEvent.pointerDown(getButton(label))
+      fireEvent.click(getButton(label))
+    }
+    const undo = () => fireEvent.keyDown(document.body, { key: 'z', metaKey: true })
+    choose('1:1')
+    const { crop } = getCropper()
+
+    fireEvent.pointerDown(screen.getByAltText('a.jpg'))
+    act(() => getCropper().onCropChange({ x: 50, y: 0 }))
+    act(() => getCropper().onCropChange({ x: 100, y: 0 }))
+    expect(getCropper().crop.x).toBeCloseTo(100)
+
+    undo()
+    expect(getCropper().crop).toEqual(crop)
+    expect(getPressed()).toEqual(['1:1'])
+    undo()
+    expect(getPressed()).toEqual(['Landscape', 'Original'])
+  })
+
   it('zooms at the pointer, though the crop reported first lies outside the old frame', async () => {
     await openTool()
     const { onCropChange, onZoomChange, zoom } = getCropper()

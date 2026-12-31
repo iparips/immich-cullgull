@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { PageApi } from '../../../page-api'
 import type { Photo } from '../../../../shared/wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
@@ -6,6 +6,7 @@ import { EarlierCrop } from '../../session/crops/earlier-crop'
 import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { CropActions } from './crop-actions'
 import { CropDraft } from './crop-draft'
+import { useDraftHistory } from './history/use-draft-history'
 import { useCropStart } from './use-crop-start'
 import { useLightsOut } from './use-lights-out'
 
@@ -39,14 +40,8 @@ function useOpenedDraft({ api, session, photo }: CropToolPorts) {
 export function useCropTool(ports: CropToolPorts) {
   const { session, photo, onClose } = ports
   const { opened, ...source } = useOpenedDraft(ports)
-  const [changed, setChanged] = useState<CropDraft | null>(null)
-  const draft = changed ?? opened
-  const actions = new CropActions(
-    session,
-    photo.id,
-    (changeDraftFn) => setChanged((last) => opened && changeDraftFn(last ?? opened)),
-    onClose,
-  )
+  const { draft, ...changes } = useDraftHistory(opened)
+  const actions = new CropActions(session, photo.id, changes, onClose)
   const lights = useLightsOut()
   const pane = useShortcuts([...actions.buildShortcuts(draft), lights.shortcut])
   const blocker = actions.findBlocker(draft)
