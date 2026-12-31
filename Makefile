@@ -1,8 +1,8 @@
 .PHONY: start stop restart logs
 
-# Also builds, so it is how to update after pulling new code.
-start: secrets/posting.key
-	docker compose up -d --build
+# Both pick up new code and an edited .env. Compose alone does not notice an edited .env.
+start restart: secrets/posting.key
+	docker compose up -d --build --force-recreate
 
 # Encrypts what the Posts page keeps. A new one means connecting Pixelfed again.
 secrets/posting.key:
@@ -12,10 +12,6 @@ secrets/posting.key:
 
 stop:
 	docker compose down
-
-# Applies an edited .env, but not new code.
-restart:
-	docker compose restart
 
 logs:
 	docker compose logs -f
