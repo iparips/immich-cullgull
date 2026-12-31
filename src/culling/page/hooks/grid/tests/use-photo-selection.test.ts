@@ -82,4 +82,49 @@ describe('usePhotoSelection', () => {
 
     expect(result.current.selectedIds).toEqual(new Set(['a', 'b', 'c']))
   })
+
+  describe('moveRangeEnd', () => {
+    it('starts a range at the photo moved from when no range ended there', () => {
+      const selection = renderSelection()
+
+      act(() => selection.current.toggle('a'))
+      act(() => selection.current.moveRangeEnd('c', 'd'))
+
+      expect(selection.current.selectedIds).toEqual(new Set(['a', 'c', 'd']))
+    })
+
+    it('shrinks the last range when its end moves back', () => {
+      const selection = renderSelection()
+
+      act(() => selection.current.toggle('a'))
+      act(() => selection.current.selectTo('d'))
+      act(() => selection.current.moveRangeEnd('d', 'b'))
+
+      expect(selection.current.selectedIds).toEqual(new Set(['a', 'b']))
+    })
+
+    it('turns the range around when its end moves past its start', () => {
+      const selection = renderSelection()
+
+      act(() => selection.current.toggle('c'))
+      act(() => selection.current.moveRangeEnd('c', 'd'))
+      act(() => selection.current.moveRangeEnd('d', 'a'))
+
+      expect(selection.current.selectedIds).toEqual(new Set(['a', 'b', 'c']))
+    })
+
+    it('starts afresh when the start of the last range is no longer listed', () => {
+      const { result, rerender } = renderHook(
+        ({ ids }) => usePhotoSelection(ids, { startSelectedIds: [], session }),
+        { initialProps: { ids: ['a', 'b', 'c', 'd'] } },
+      )
+
+      act(() => result.current.toggle('a'))
+      act(() => result.current.selectTo('c'))
+      rerender({ ids: ['b', 'c', 'd'] })
+      act(() => result.current.moveRangeEnd('c', 'd'))
+
+      expect(result.current.selectedIds).toEqual(new Set(['b', 'c', 'd']))
+    })
+  })
 })

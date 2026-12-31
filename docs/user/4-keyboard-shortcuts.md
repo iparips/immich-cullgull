@@ -21,7 +21,7 @@ Press ? in any view of an album to list its shortcuts.
 | A            | Auto group by time                                                   | -                                                    | -                                                    |
 | N            | -                                                                    | -                                                    | Next group                                           |
 | +, -, 0      | -                                                                    | Zoom in, out, reset                                  | Zoom in, out, reset                                  |
-| Shift+arrows | -                                                                    | Move the zoomed area                                 | Move the zoomed area                                 |
+| Shift+arrows | Expand or reduce the selection                                       | Move the zoomed area                                 | Move the zoomed area                                 |
 | Escape       | Clear the selection                                                  | Back to the grid                                     | Back to the grid                                     |
 | ?            | Show or hide the shortcuts                                           | Show or hide the shortcuts                           | Show or hide the shortcuts                           |
 
@@ -32,6 +32,8 @@ The crop tool has keys of its own. Press ? there to list them.
 ## Selecting Several Photos
 
 Click one, then hold Shift and click another. Every photo between them is selected, in either direction. Grouping or culling them clears the selection, ready for the next photos.
+
+With the keyboard, hold Shift and press the arrows. The selection starts at the photo with the focus. Left and right change it by one photo, and up and down by a row. Moving back towards the start reduces it.
 
 ## What Enter Opens
 

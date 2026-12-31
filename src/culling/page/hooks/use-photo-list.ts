@@ -1,7 +1,10 @@
-import { type MouseEvent, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, type RefObject, useEffect, useRef, useState } from 'react'
 import { Shortcut } from './shortcuts/shortcut'
 
 type PhotoClickHandler = (photoId: string, action: string | undefined, isShifted: boolean) => void
+
+/** The same photo twice when there is none that way. */
+type PhotoMoveHandler = (fromId: string, toId: string) => void
 
 type Direction = -1 | 1
 
@@ -20,14 +23,16 @@ export function usePhotoList(photoIds: readonly string[], ports: PhotoListPorts)
   const listRef = useRef<HTMLUListElement>(null)
   const { focusedId, focus, move } = useFocus(photoIds, initialId)
   useFocusOnChange(startId, focus)
+  const findInNextRow = buildRowFinder(listRef, findInNextRowFn)
 
   return {
     listRef,
     focusedId,
     focus,
-    arrowShortcuts: buildArrowShortcuts(move, (index, direction) =>
-      listRef.current ? findInNextRowFn(listRef.current, index, direction) : index,
-    ),
+    arrowShortcuts: buildArrowShortcuts(move, findInNextRow),
+    /** Moves the focus as the arrows do, and passes on where from and to. */
+    buildShiftArrowShortcut: (label: string, onMove: PhotoMoveHandler) =>
+      buildShiftArrowShortcut(label, (nextFn) => move(nextFn, onMove), findInNextRow),
     buildClickHandler: (onPhotoClick: PhotoClickHandler) => (event: MouseEvent) =>
       readClick(event, (photoId, action, isShifted) => {
         focus(photoId)
@@ -60,13 +65,32 @@ function useFocus(photoIds: readonly string[], initialId: string | null) {
   return {
     focusedId: photoIds[index] ?? null,
     focus: (photoId: string) => focusAt(Math.max(0, photoIds.indexOf(photoId))),
-    move: (findNextFn: FindNext) => {
-      if (index >= 0) focusAt(findNextFn(index))
-    },
+    move: buildMove(photoIds, index, focusAt),
   }
 }
 
 type FindNext = (index: number) => number
+
+function buildMove(
+  photoIds: readonly string[],
+  index: number,
+  focusAtFn: (newIndex: number) => void,
+) {
+  return (findNextFn: FindNext, onMove?: PhotoMoveHandler) => {
+    if (index < 0) return
+    const newIndex = findNextFn(index)
+    focusAtFn(newIndex)
+    onMove?.(photoIds[index], photoIds[newIndex] ?? photoIds[index])
+  }
+}
+
+function buildRowFinder(
+  listRef: RefObject<HTMLElement | null>,
+  findInNextRowFn: NonNullable<PhotoListPorts['findInNextRowFn']>,
+) {
+  return (index: number, direction: Direction) =>
+    listRef.current ? findInNextRowFn(listRef.current, index, direction) : index
+}
 
 function buildArrowShortcuts(
   moveFn: (findNextFn: FindNext) => void,
@@ -80,6 +104,17 @@ function buildArrowShortcuts(
       ArrowDown: () => moveFn((index) => findInNextRowFn(index, 1)),
     }),
   ]
+}
+
+function buildShiftArrowShortcut(
+  label: string,
+  ...ports: Parameters<typeof buildArrowShortcuts>
+): Shortcut {
+  const arrows = buildArrowShortcuts(...ports).flatMap(({ actions }) => Object.entries(actions))
+  return new Shortcut(
+    label,
+    Object.fromEntries(arrows.map(([key, actFn]) => [`Shift+${key}`, actFn])),
+  )
 }
 
 /** The browser chooses how many cells fit in a row, so the first row is counted. */

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { type CullAlbum, DEFAULT_GAP_SECONDS, type PhotoOrder } from '../../../rules'
 import type { CullSession } from '../../session/cull-session'
 import { usePhotoList } from '../use-photo-list'
+import type { Shortcut } from '../shortcuts/shortcut'
 import { useShortcuts } from '../shortcuts/use-shortcuts'
 import { GridListing } from './drawing/grid-listing'
 import type { GridPlace } from './drawing/grid-place'
@@ -10,7 +11,7 @@ import { GridActions } from './grid-actions'
 import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'
 import { buildScreens } from './leaving-screens'
-import { usePhotoSelection } from './use-photo-selection'
+import { type PhotoSelection, usePhotoSelection } from './use-photo-selection'
 import { useSelectedGroupStart } from './use-selected-group-start'
 
 export interface AlbumGridPorts extends ScreenOpeners {
@@ -41,13 +42,27 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const screens = buildScreens(ports, listing, list, selection.selectedIds)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
   const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))
-  const pane = useShortcuts([...list.arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
+  const pane = useShortcuts(buildGridShortcuts(list, selection, actions))
   return {
     ...{ listing, list, gapText, setGapText, selection, opener, actions, pane },
     returnPlace: useReturnPlace(ports.returnPlace),
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
     ...buildClickHandlers(list, actions),
   }
+}
+
+function buildGridShortcuts(
+  list: ReturnType<typeof usePhotoList>,
+  selection: PhotoSelection,
+  actions: GridActions,
+): readonly Shortcut[] {
+  return [
+    ...list.arrowShortcuts,
+    list.buildShiftArrowShortcut('Expand or reduce the selection', (fromId, toId) =>
+      selection.moveRangeEnd(fromId, toId),
+    ),
+    ...actions.buildShortcuts(list.focusedId),
+  ]
 }
 
 /** The next row comes from GridRows, since it may not be drawn. */
