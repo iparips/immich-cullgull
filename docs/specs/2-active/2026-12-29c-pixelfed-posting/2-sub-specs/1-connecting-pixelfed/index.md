@@ -14,7 +14,7 @@ Active.
 | Design | 2026-12-29 | 14: 14 fixed                          |
 | Build  | 2026-12-29 | 6: 5 fixed, 1 rejected                |
 
-The Posts page opens at its own address and connects one Pixelfed account. It leaves a page that shows the account and when its access expires. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
+The Posts page opens at its own address and connects one Pixelfed account. It leaves a page that shows the account and when its access expires. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
 - [1-prompt.md](1-design/1-prompt.md) - started the design session for all three sub-specs; spent
 - [2-design.md](1-design/2-design.md) - one port with two names, where things are kept, and what shared gains

@@ -14,7 +14,8 @@ flowchart LR
         SettingsPage["Settings [Posting, new]<br/>Immich key, album, tag pattern, accounts"]
         InboxPage["Inbox [Posting, new]<br/>what needs you"]
         UngroupedPage["Ungrouped [Posting, new]<br/>a grid of loose photos, to select and group"]
-        GroupsPage["Groups And History [Posting]<br/>review the text, Publish"]
+        GroupsPage["Groups And History [Posting]<br/>review the text, approve or publish now"]
+        QueuePage["Queue [Posting, new]<br/>what goes out when, and in which order"]
     end
 
     subgraph Container["Cullgull Container"]
@@ -22,7 +23,7 @@ flowchart LR
         Settings["Settings And Accounts [Posting]<br/>Responsibility: keeps keys, album, tag pattern and sign-ins"]
         Groups["Inbox And Groups [Posting]<br/>Responsibility: reads and writes the tags that group photos, and finds what is missing"]
         Drafting["Drafting [Posting]<br/>Responsibility: suggests captions, hashtags and alt text to edit"]
-        Schedule["Schedule [Posting]<br/>Responsibility: publishes at set times, and alerts"]
+        Schedule["Schedule [Posting]<br/>Responsibility: keeps the Queue in order, and publishes from it at set times"]
         Publisher["Publisher [Posting]<br/>Responsibility: prepares photos, and posts each group once"]
         ImagePort["Image Port [Posting]<br/>Responsibility: serves photos at temporary addresses"]
         Store[("Database And Prepared Photos [Posting]<br/>encrypted keys, captions, history")]
@@ -43,8 +44,11 @@ flowchart LR
     GroupsPage --> Drafting
     Groups --> Immich
     Drafting --> Mistral
+    GroupsPage --> Schedule
+    QueuePage --> Schedule
     Schedule --> Publisher
-    Schedule --> Ntfy
+    Schedule --> Store
+    Schedule -->|"later"| Ntfy
     Publisher --> Immich
     Settings --> Pixelfed
     Settings --> Instagram
@@ -60,8 +64,8 @@ flowchart LR
     classDef outside fill:#424242,stroke:#bdbdbd,color:#ffffff
     class CullingPage,CullingServer,Store built
     class GroupsPage,Publisher current
-    class SettingsPage,InboxPage,UngroupedPage,Settings,Groups,Drafting proposed
-    class Schedule,ImagePort later
+    class SettingsPage,InboxPage,UngroupedPage,QueuePage,Settings,Groups,Drafting,Schedule proposed
+    class ImagePort later
     class Immich,Mistral,Ntfy,Pixelfed,Instagram outside
 ```
 
@@ -76,5 +80,5 @@ Arrows: uses-relationship (client to supplier).
 | Grey   | Outside services                                                                             |
 
 - Culling and posting share a container, but use different Immich keys. The posting album is the only link between them.
-- The button and the later schedule both publish through the Publisher, so the protection against double posts covers both.
+- "Publish now" and the schedule both publish through the Publisher, so the protection against double posts covers both.
 - Only the image port will face the internet. Instagram fetches photos from an address, while Pixelfed takes uploads.

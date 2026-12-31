@@ -49,6 +49,7 @@ A refusal words its reason in one of three fields. The sign-in requests use erro
 
 ## New In v0.16.0-beta1
 
-- Registering an app can fail, or succeed on hold. The server's administrator can close registration, block an app, or require a review first. The answer does not say that an app is on hold. Such an app cannot sign anyone in yet: its approval page answers 403, and POST /oauth/token answers invalid_client. The defaults are open, with no review.
+- Registering an app can fail, or succeed on hold. The server's administrator can close registration, block an app, or require a review first. The defaults are open, with no review.
+- The answer does not say that an app is on hold. Such an app cannot sign anyone in yet: its approval page answers 403, and POST /oauth/token answers invalid_client.
 - An account can require alt text, a choice in its own media settings. Creating a post with a photo that has none then answers 422 with a message saying so.
 - The server shows camera, lens and exposure on a post, read from the uploaded file. It would also show the capture time, which the metadata policy removes.

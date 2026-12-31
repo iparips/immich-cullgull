@@ -14,7 +14,7 @@ updated: 2026-12-31
 | F1 | Connect accounts  | OAuth connects one Pixelfed and one Instagram account, and the page shows each username and expiry date           |
 | F2 | Keep tokens alive | Tokens refresh automatically. If one has under 14 days left, the page shows a warning and one phone alert is sent |
 | F3 | Choose the source | One Immich album is the source. Photos outside it are never posted, even when tagged                              |
-| F4 | Set the schedule  | Daily or weekly, with a day, time and time zone. At most one post goes out per slot                               |
+| F4 | Set the schedule  | One or more days of the week, a time and a time zone. At most one post goes out per slot                          |
 | F5 | Pause             | While paused, no slot publishes anything                                                                          |
 
 ## Queueing and Drafting
@@ -23,7 +23,7 @@ updated: 2026-12-31
 |-----|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
 | F6  | Show an inbox          | A photo added to the album appears within 15 minutes if it has no post tag, or if no photo in its group has a description. It leaves once both are fixed |
 | F7  | Group by tag           | Each tag that matches the pattern set in Settings makes one post, in capture order. A photo with two post tags holds both posts with an error            |
-| F8  | Wait for changes       | Adding, removing or redescribing a photo restarts a 1-hour wait, so a half-tagged post never goes out. "Skip the wait" ends it                           |
+| F8  | Approve first          | A post goes out only once approved, into the queue or with "Publish now". A change to its photos takes the approval back                                 |
 | F9  | Draft text             | Mistral combines the photo descriptions into one caption with hashtags, and writes alt text per photo                                                    |
 | F10 | Add no facts           | The prompt forbids places, names and dates that are not in the descriptions                                                                              |
 | F11 | Preview and edit       | The page shows each platform's images, caption and alt text. An edit can apply to both platforms or one                                                  |
@@ -36,13 +36,13 @@ updated: 2026-12-31
 
 ### Stages of a Post
 
-| Stage    | Means                                                | Moves on when                               |
-|----------|------------------------------------------------------|---------------------------------------------|
-| Inbox    | A group tag or description is missing                | Both are present                            |
-| Drafting | Mistral is writing the caption and alt text          | The text is written and passes the checks   |
-| Waiting  | Drafted, and open to preview and edits               | An hour passes with no change to its photos |
-| Ready    | In line for a slot, oldest first, and still editable | Its slot arrives                            |
-| Done     | Every platform has published or finally failed       | -                                           |
+| Stage    | Means                                                                    | Moves on when                             |
+|----------|--------------------------------------------------------------------------|-------------------------------------------|
+| Inbox    | A group tag or description is missing                                    | Both are present                          |
+| Drafting | Mistral is writing the caption and alt text                              | The text is written and passes the checks |
+| Waiting  | Drafted, and open to review and edits                                    | The user approves it                      |
+| Ready    | In the queue for a slot, in the order the user chose, and still editable | Its slot arrives                          |
+| Done     | Every platform has published or finally failed                           | -                                         |
 
 ## Images
 

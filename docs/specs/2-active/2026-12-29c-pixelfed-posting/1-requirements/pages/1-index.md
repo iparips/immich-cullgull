@@ -3,7 +3,7 @@ created: 2026-12-31
 updated: 2026-12-31
 ---
 
-# The Pages Before Publishing
+# The Pages Before Approval
 
 Part of the [requirements](../1-requirements.md): what Settings, the Inbox, Ungrouped and a group's text do.
 
@@ -17,10 +17,11 @@ A page that holds what posting needs:
 | Setting        | What changes                                                                                                |
 |----------------|-------------------------------------------------------------------------------------------------------------|
 | Immich key     | Moves from POSTING_IMMICH_API_KEY in .env to the page. It is checked, stored encrypted, and not shown again |
-| Album          | Moves here from the top of the Posts page                                                                   |
+| Album          | New. The one album to post from                                                                             |
 | Tag pattern    | New. The whole shape of a post tag, such as cullgull/{year}-{month}/{title}                                 |
 | Pixelfed       | The sign-in, moved here as it is                                                                            |
 | Suggested text | New. Whether Mistral writes text for each new group                                                         |
+| Schedule       | New. The days, time and time zone to post in, per [the Queue](../6-queue-and-schedule.md#schedule)          |
 
 - The Posts page opens without a key, so that one can be entered. POSTING_IMMICH_API_KEY in .env, which turned the page on before, is no longer read.
 - Only the posting key is set here. Culling keeps its own key in .env.
@@ -58,8 +59,9 @@ A page of its own for turning loose photos into groups. Hundreds of photos may b
 
 - It shows every photo of the album that is in no group, in a dense grid under a heading per month, with "Thumbnail size". Videos are left out, as under [Videos](#videos).
 - Click selects a photo, Shift and click selects every photo between, and Escape clears the selection.
-- G, the "Group" button, or "New group" in the right-click menu makes a group of the selected photos. The menu can also add them to a group not yet published.
+- G, the "Group" button, or "New group" in the right-click menu makes a group of the selected photos. The menu can also add them to a group not yet published. A queued one then has to be approved again.
 - Enter or a double-click shows a photo large, and the arrow keys go to the next one.
+- A photo given the tag of a published post later is here too. Grouping it takes the old tag off, so that it is not in two groups.
 - Grouped photos leave the grid, which keeps its place. "Undo" takes the tag off again.
 
 The album should hold only photos meant for posting, since every other one stays here.
@@ -68,12 +70,15 @@ Posting cannot import the culling grid. The parts both use, such as the grid, th
 
 ### Naming a Group
 
-Naming a group tags its photos in Immich. The dialog has one box for each placeholder in the tag pattern. The year and month are filled in from the newest photo selected.
+Naming a group tags its photos in Immich. The dialog has two fields, whatever the tag pattern: Title and Slug.
 
-- The title is plain text, such as "Night market". Cullgull makes the tag's part from it, night-market, and shows the whole tag before anything is saved.
-- Letters become lower case and lose their accents. Each run of spaces, slashes and punctuation becomes one hyphen, with none at the ends. Letters of other scripts stay as they are.
-- A title that leaves nothing, such as "!!!", is refused.
-- When the tag is already in use, the dialog says so. It offers to add the photos to that group, or asks for another title if that group was published.
+- The title is plain text, such as "Night market".
+- The slug is the part of the tag after the pattern's fixed start, in one field. Cullgull fills it in from the pattern: 2026-12/night-market for cullgull/{year}-{month}/{title}, or night-market for cullgull/{title}. Any year and month come from the newest photo selected.
+- The slug follows the title until the user edits it. The whole tag shows under it before anything is saved.
+- A slug that does not fit the pattern is refused, with an example of one that does, since its tag would not be read as a post.
+- In the title's part of the slug, letters become lower case and lose their accents. Each run of spaces, slashes and punctuation becomes one hyphen, with none at the ends. Letters of other scripts stay as they are.
+- A title that leaves nothing, such as "!!!", is refused until the user types a slug.
+- When the tag is already in use, the dialog says so. It offers to add the photos to that group, or asks for another slug if that group was published.
 - Cullgull keeps the plain title in its database. It is not sent to Pixelfed.
 
 The posting key then also needs tag.create and tag.asset. Without them, the page says so, and photos are tagged in Immich or Lightroom.
@@ -85,13 +90,14 @@ Making a group also has Mistral write its caption with hashtags, and alt text fo
 1. Mistral starts once a group is made under Ungrouped, and works in the background. A group tagged in Immich or Lightroom gets its text when it is first opened, since its photos may still be being tagged.
 2. The group shows in the Inbox with "Review the suggested text".
 3. On the group's page, text nobody has checked is marked. The user edits what is wrong, and it is saved while typing.
-4. "Approve text" clears the marks. "Publish" stays off until then, so no text goes out unread.
+4. The user presses "Approve for publication" or "Publish now", which clears the marks. [Two ways forward](../6-queue-and-schedule.md#two-ways-forward) says what each does.
 
 - Text the user typed is never replaced by itself. "Suggest another" replaces the caption and any unedited alt text, and "Undo suggestion" then brings back what was there before.
 - A photo added later gets alt text too, and the group has to be approved again.
 - The hashtags are the last line of the caption. They have nothing to do with the Immich tags that make groups.
 - The text is asked to fit the server's limits, which are checked before it can be published, as for typed text.
-- If Mistral fails, the Inbox and the group say why. The user asks again or types the text, which needs no approval.
+- Mistral is told to add no place, name or date that is not in the group's title.
+- If Mistral fails, the Inbox and the group say why. The user asks again or types the text.
 
 ### What Mistral Gets
 

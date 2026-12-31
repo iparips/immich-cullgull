@@ -16,12 +16,14 @@ Active. The design has to be revised, as below.
 
 The requirements changed on 2026-12-31, after this design was written and reviewed. It has to be revised before it is built:
 
-- "Publish" stays off until the text is approved.
+- "Publish" is now "Publish now". Pressing it approves the text, so there is no separate approval.
+- The schedule publishes too, so sending a group must not depend on the page or its confirmation.
 - The History is a page of its own.
+- Every time names its zone and shows in the one saved in Settings, per [Dates and times](../../1-requirements/1-requirements.md#dates-and-times). The design shows it in the browser's zone, unnamed.
 - Photos given a published tag show in the Inbox, not in the History.
 - Settings and Ungrouped are built before it, as well as Groups and captions.
 
-"Publish" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
+"Publish now" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
 - [1-design.md](1-design/1-design.md) - from the button to the post, and what the page shows
 - [2-double-posts.md](1-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash

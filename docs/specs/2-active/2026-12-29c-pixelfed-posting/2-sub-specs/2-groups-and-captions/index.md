@@ -18,11 +18,13 @@ The requirements changed on 2026-12-31, after this design was written and review
 
 - Settings and Ungrouped are built first. Choosing the album moves to Settings, and finding the groups moves to Ungrouped.
 - The user sets the tag pattern, so cullgull/month/title is no longer fixed.
-- Mistral suggests the caption, hashtags and alt text, and the user approves them.
+- Mistral suggests the caption, hashtags and alt text, and the user reviews them group after group.
 - The Inbox is new, and Groups is a page of its own.
 - A video is left out, and does not stop its group.
+- "Read from Immich at {time}" has to name its zone, per [Dates and times](../../1-requirements/1-requirements.md#dates-and-times).
+- "Publish now" and "Approve for publication" come with later sub-specs. Until then, a group's page has neither, and suggested text stays marked as not checked.
 
-The Posts page shows each tagged group of one album, with every photo as it will be sent, and saves the caption and alt text. It leaves pictures and text ready to post by hand. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
+The Posts page shows each tagged group of one album, with every photo as it will be sent, and saves the caption and alt text. It leaves pictures and text ready to post by hand. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
 - [1-design.md](1-design/1-design.md) - how groups are found and kept
 - [2-photos-and-text.md](1-design/2-photos-and-text.md) - the prepared file, saving text, and what stops a group
