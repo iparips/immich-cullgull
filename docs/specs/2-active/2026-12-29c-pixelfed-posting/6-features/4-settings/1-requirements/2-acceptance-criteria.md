@@ -15,6 +15,6 @@ updated: 2026-12-31
 ```gherkin
 Given a Posts page that was never set up
 When  the user saves the Immich key, chooses the album and connects Pixelfed
-Then  the Inbox, Ungrouped, Groups, Queue and History open
+Then  every other page built so far opens
 And   the key is not shown again after a reload
 ```

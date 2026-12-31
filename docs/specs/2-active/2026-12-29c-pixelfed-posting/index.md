@@ -9,12 +9,12 @@ updated: 2026-12-31
 
 Active.
 
-| Section       | Cold review | Agreed | State                  |
-|---------------|-------------|--------|------------------------|
-| Requirements  | no          | no     | P1 open                |
-| Wireframes    | -           | no     | Drawn before the split |
-| Architecture  | no          | no     | Drawn before the split |
-| Work sequence | no          | no     | Not written            |
+| Section       | Cold review | Agreed | State                                         |
+|---------------|-------------|--------|-----------------------------------------------|
+| Requirements  | 2026-12-31  | no     | 13 findings: 12 fixed, 1 parked (P2). P1 open |
+| Wireframes    | -           | no     | Drawn before the split                        |
+| Architecture  | no          | no     | Drawn before the split                        |
+| Work sequence | no          | no     | Not written                                   |
 
 | Feature                                                                       | Requirements | Design     | Build      | State                |
 |-------------------------------------------------------------------------------|--------------|------------|------------|----------------------|
@@ -34,7 +34,8 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 - [1-requirements.md](2-requirements/1-requirements.md) - the rules every feature follows, and what is out of scope
 - [2-feature-map.md](2-requirements/2-feature-map.md) - the seven features, and where each stops
 - [3-acceptance-criteria.md](2-requirements/3-acceptance-criteria.md) - the checks that cross features
-- [4-decisions.md](2-requirements/4-decisions.md) - one open decision, five settled ones, and an assumption
+- [4-decisions.md](2-requirements/4-decisions.md) - two open decisions, five settled ones, and an assumption
+- [5-review.md](2-requirements/5-review.md) - what the review of this section found, and how each finding was settled
 - [6-first-review.md](2-requirements/6-first-review.md) and [7-second-review.md](2-requirements/7-second-review.md) - the reviews from before the split
 - [Wireframes](3-wireframes/1-index.md) - each page, step by step
 - [1-architecture.md](4-architecture/1-architecture.md) - the parts, and which exist

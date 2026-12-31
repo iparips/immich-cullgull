@@ -8,12 +8,13 @@ updated: 2026-12-31
 ## Table of Contents
 
 1. [P1: Into which features is the work split?](#p1-into-which-features-is-the-work-split-open-blocking)
-2. [D1: Does the Posts page start on this computer only, or open from the phone from the first version?](#d1-does-the-posts-page-start-on-this-computer-only-or-open-from-the-phone-from-the-first-version-resolved-2026-12-29)
-3. [D5: May suggested text be published without a separate approval?](#d5-may-suggested-text-be-published-without-a-separate-approval-resolved-2026-12-31)
-4. [D6: In which order are the parts built?](#d6-in-which-order-are-the-parts-built-resolved-2026-12-31)
-5. [D7: What does the review of a group end in?](#d7-what-does-the-review-of-a-group-end-in-resolved-2026-12-31)
-6. [D8: When does the Posts page name the time zone?](#d8-when-does-the-posts-page-name-the-time-zone-resolved-2026-12-31)
-7. [Assumptions](#assumptions)
+2. [P2: May a photo that was already published go out again in another group?](#p2-may-a-photo-that-was-already-published-go-out-again-in-another-group-open-blocking)
+3. [D1: Does the Posts page start on this computer only, or open from the phone from the first version?](#d1-does-the-posts-page-start-on-this-computer-only-or-open-from-the-phone-from-the-first-version-resolved-2026-12-29)
+4. [D5: May suggested text be published without a separate approval?](#d5-may-suggested-text-be-published-without-a-separate-approval-resolved-2026-12-31)
+5. [D6: In which order are the parts built?](#d6-in-which-order-are-the-parts-built-resolved-2026-12-31)
+6. [D7: What does the review of a group end in?](#d7-what-does-the-review-of-a-group-end-in-resolved-2026-12-31)
+7. [D8: When does the Posts page name the time zone?](#d8-when-does-the-posts-page-name-the-time-zone-resolved-2026-12-31)
+8. [Assumptions](#assumptions)
 
 D4 is now with [Settings](../6-features/4-settings/1-requirements/3-decisions.md), and D9 with [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
 
@@ -21,7 +22,7 @@ D4 is now with [Settings](../6-features/4-settings/1-requirements/3-decisions.md
 
 ### Problem
 
-Replaces D10, which asked the same before the order changed. The user asked for the whole flow to Pixelfed as soon as possible, with the rest as enhancements. The earlier split put Settings and Ungrouped before the first post, and held Mistral's suggestions and the Inbox inside "Groups and captions".
+The user asked for the whole flow to Pixelfed as soon as possible, with the rest as enhancements. The earlier split put Settings and Ungrouped before the first post, and held Mistral's suggestions and the Inbox inside "Groups and captions".
 
 Scenario: the user wants to publish one real group before the Queue, the Inbox or Mistral exist.
 
@@ -48,6 +49,38 @@ Cons
 ### Recommendation
 
 Option 1: it is the shortest way to a real post.
+
+## P2: May a photo that was already published go out again in another group? [open, blocking]
+
+### Problem
+
+A photo in two groups stops both. Nothing says whether a published group still counts, since it has moved to the History.
+
+Scenario: a photo of a tram went out in Lisbon trams. Months later the user tags it for Best of the year too.
+
+### Option 1: Yes, After A Warning
+
+The group's page marks the photo "Already published on" with the date, and the group can still go out.
+
+Pros
+- A photo can be shown again on purpose, and never by accident without a sign of it.
+
+Cons
+- A user who misses the mark posts it twice.
+
+### Option 2: No
+
+The group is stopped until the photo is taken out of it.
+
+Pros
+- No photo is ever on Pixelfed twice.
+
+Cons
+- A collection of earlier photos can never be posted.
+
+### Recommendation
+
+Option 1: the user reviews every group, so the mark is seen before anything goes out.
 
 ## D1: Does the Posts page start on this computer only, or open from the phone from the first version? [resolved 2026-12-29]
 

@@ -17,5 +17,5 @@ updated: 2026-12-31
 Given the group just made
 When  the user opens it from the Inbox, and corrects one alt text
 Then  the caption, hashtags and every alt text were there to review
-And   "Approve for publication" and "Publish now" are both on
+And   "Publish now" is on, and so is "Approve for publication" if the Queue is built
 ```

@@ -24,7 +24,7 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 
 ### History
 
-- A page of its own. Each post keeps its status, time, caption, link and last error. It outlasts rebuilding the container.
+- A page of its own. Each published post keeps its time, caption and link. A failed or unknown one keeps its status and last error, and stays in Groups. It outlasts rebuilding the container.
 - Photos given a published tag later are not posted, and the History says how many there are, until [the Inbox](../../7-suggested-text-and-inbox/index.md) lists them.
 
 ## Assumptions
