@@ -9,14 +9,16 @@ updated: 2026-12-31
 
 Active.
 
-| Stage  | Reviewed | Findings |
-|--------|----------|----------|
-| Design | no       |          |
-| Build  | no       |          |
+| Stage        | Reviewed | Findings                    |
+|--------------|----------|-----------------------------|
+| Requirements | no       | Drafted from the whole spec |
+| Design       | no       |                             |
+| Build        | no       |                             |
 
-"Approve for publication" puts a group in the Queue, and one group goes out at each posting time. It comes last, since it publishes through what [Publishing](../3-publishing/index.md) builds. Until then, "Publish now" is the only button. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. Nothing is designed yet.
+"Approve for publication" puts a group in the Queue, and one group goes out at each posting time. It publishes through what [Publishing](../3-publishing/index.md) builds. Until then, "Publish now" is the only button. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. Nothing is designed yet.
 
-- [Its requirements](1-requirements/1-requirements.md) - what it does
+- [1-requirements.md](1-requirements/1-requirements.md) - what it does
+- [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [Its user flow](../../3-wireframes/1-index.md#publishing) - the wireframes, step by step
 
 ## For The Design

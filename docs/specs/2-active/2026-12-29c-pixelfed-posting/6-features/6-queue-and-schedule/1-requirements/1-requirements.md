@@ -25,6 +25,7 @@ A group's page ends in two buttons of equal weight:
 
 Settings holds the posting times: one or more days of the week, one time of day, and a time zone. One group goes out at each posting time.
 
+- This feature adds them to the Settings page, whether or not the [Settings](../../4-settings/index.md) feature is built.
 - No days are chosen at first. Groups can be approved before then, and the Queue asks for a schedule.
 
 ### Time Zone

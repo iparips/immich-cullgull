@@ -7,83 +7,47 @@ updated: 2026-12-31
 
 ## Table of Contents
 
-1. [D9: How does the user take one photo out of a group?](#d9-how-does-the-user-take-one-photo-out-of-a-group-open-blocking)
-2. [D10: Into which parts is the rest of the work split?](#d10-into-which-parts-is-the-rest-of-the-work-split-open-blocking)
-3. [D1: Does the Posts page start on this computer only, or open from the phone from the first version?](#d1-does-the-posts-page-start-on-this-computer-only-or-open-from-the-phone-from-the-first-version-resolved-2026-12-29)
-4. [D4: What does the tag of a group look like?](#d4-what-does-the-tag-of-a-group-look-like-resolved-2026-12-31)
-5. [D5: May suggested text be published without a separate approval?](#d5-may-suggested-text-be-published-without-a-separate-approval-resolved-2026-12-31)
-6. [D6: In which order are the parts built?](#d6-in-which-order-are-the-parts-built-resolved-2026-12-31)
-7. [D7: What does the review of a group end in?](#d7-what-does-the-review-of-a-group-end-in-resolved-2026-12-31)
-8. [D8: When does the Posts page name the time zone?](#d8-when-does-the-posts-page-name-the-time-zone-resolved-2026-12-31)
-9. [Assumptions](#assumptions)
+1. [P1: Into which features is the work split?](#p1-into-which-features-is-the-work-split-open-blocking)
+2. [D1: Does the Posts page start on this computer only, or open from the phone from the first version?](#d1-does-the-posts-page-start-on-this-computer-only-or-open-from-the-phone-from-the-first-version-resolved-2026-12-29)
+3. [D5: May suggested text be published without a separate approval?](#d5-may-suggested-text-be-published-without-a-separate-approval-resolved-2026-12-31)
+4. [D6: In which order are the parts built?](#d6-in-which-order-are-the-parts-built-resolved-2026-12-31)
+5. [D7: What does the review of a group end in?](#d7-what-does-the-review-of-a-group-end-in-resolved-2026-12-31)
+6. [D8: When does the Posts page name the time zone?](#d8-when-does-the-posts-page-name-the-time-zone-resolved-2026-12-31)
+7. [Assumptions](#assumptions)
 
-## D9: How does the user take one photo out of a group? [open, blocking]
+D4 is now with [Settings](../6-features/4-settings/1-requirements/3-decisions.md), and D9 with [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
 
-Blocks the design of Ungrouped and of the Groups page.
+## P1: Into which features is the work split? [open, blocking]
 
 ### Problem
 
-The Posts page can make a group, and add photos to one. Nothing says how a photo leaves. "Undo" takes back only the latest grouping.
+Replaces D10, which asked the same before the order changed. The user asked for the whole flow to Pixelfed as soon as possible, with the rest as enhancements. The earlier split put Settings and Ungrouped before the first post, and held Mistral's suggestions and the Inbox inside "Groups and captions".
 
-Scenario: the user grouped five photos as Night market yesterday. Today, reading the caption, they see that one of the five is from another evening.
+Scenario: the user wants to publish one real group before the Queue, the Inbox or Mistral exist.
 
-### Option 1: A Button On The Group's Page
+### Option 1: Seven Features
 
-Each photo of a group not yet published has "Take out of the group". It takes the tag off in Immich, and the photo is back under Ungrouped. A queued group then has to be approved again.
-
-Pros
-- The mistake is put right where it is seen.
-
-Cons
-- One more button, and one more way a queued group can change.
-
-### Option 2: In Immich Only
-
-The user opens the photo in Immich, removes its tag, returns to the Posts page and presses "Refresh".
+The [feature map](2-feature-map.md). Suggested text and the Inbox become a feature of their own, and the first three features give the whole flow.
 
 Pros
-- Nothing to build.
+- Two features, Groups and captions and Publishing, stand between now and the first post. Both have a design to revise rather than start.
 
 Cons
-- The user has to know which tag to remove, among all the photo's tags.
+- Until Ungrouped is built, the user tags each group by hand in Immich, and until Settings is, the key stays in .env.
+
+### Option 2: Six Features
+
+Suggested text and the Inbox stay inside Groups and captions.
+
+Pros
+- One review and one build fewer.
+
+Cons
+- The first post waits for Mistral and the Inbox, which it does not need.
 
 ### Recommendation
 
-Option 1: the page puts the tag on, so it should be able to take it off. The posting idea asks for this too.
-
-## D10: Into which parts is the rest of the work split? [open, blocking]
-
-Blocks every design but that of Settings.
-
-### Problem
-
-"Groups and captions" was one part of three. Since the requirements grew, it holds the prepared photos, typed text, Mistral's suggestions, the Groups page and the Inbox. "Ungrouped" also holds moving the culling grid to shared code.
-
-Scenario: the user wants to try each part once it is built, before the next one starts.
-
-### Option 1: Eight Parts
-
-Connecting Pixelfed (built), Settings, Shared grid, Ungrouped, Groups and captions, Suggested text and Inbox, Publishing, Queue and schedule. The time zone moves from the last part to Settings, since the History needs it first. The user can try typed captions before Mistral is added, and check that culling still works before Ungrouped is built on its grid.
-
-Pros
-- Each part is small enough to design, build and review in one go.
-
-Cons
-- Two more designs, builds and reviews. The user sees nothing new after Shared grid.
-
-### Option 2: The Six Parts As They Are
-
-The user first sees captions, suggestions and the Inbox together, in one large part.
-
-Pros
-- Fewer handovers.
-
-Cons
-- The largest part is also the one whose old design changes most, so faults in it are harder to find.
-
-### Recommendation
-
-Option 1. It keeps the order settled on 2026-12-31: Settings, Ungrouped, groups with suggested text and the Inbox, publishing, then the Queue.
+Option 1: it is the shortest way to a real post.
 
 ## D1: Does the Posts page start on this computer only, or open from the phone from the first version? [resolved 2026-12-29]
 
@@ -122,12 +86,6 @@ Cons
 
 Option 1: nothing publishes without a button press yet. (Since [D7](#d7-what-does-the-review-of-a-group-end-in-resolved-2026-12-31) a schedule does, but only groups the user approved on this computer.) Tailscale must arrive before Instagram, whose sign-in needs an HTTPS address.
 
-## D4: What does the tag of a group look like? [resolved 2026-12-31]
-
-### Decision
-
-The user sets the whole tag in Settings, as a pattern with placeholders. The user: "tag prefix should be fully specified in settings without any hardcoding." The page suggests cullgull/{year}-{month}/{title}. This replaces the fixed shape settled as D2 in [groups and captions](../6-features/2-groups-and-captions/2-design/4-decisions.md). The other rules of D2 stand.
-
 ## D5: May suggested text be published without a separate approval? [resolved 2026-12-31]
 
 ### Decision
@@ -139,6 +97,8 @@ No. The user: "keep approve text". "Publish" stays off until the user has presse
 ### Decision
 
 Settings, Ungrouped, groups with suggested text and the Inbox, then publishing. Hundreds of photos are too many to tag by hand in Immich, so grouping comes before the first post. The Queue and its schedule follow publishing, which they use.
+
+On 2026-12-31 the user then asked for "a features breakdown that would give us pixelfed and to end flow asap adding the rest as enhancements". That sets aside the order above. The work sequence will settle the new one.
 
 ## D7: What does the review of a group end in? [resolved 2026-12-31]
 
@@ -156,8 +116,4 @@ Always. The user: "always surface tz to the user, so there is no doubt about wha
 
 ## Assumptions
 
-- Every post is public. The user has an account to share photos from, and deletes a post on Pixelfed if it is wrong. If test posts should stay hidden, the page needs a choice of who can see each one.
 - The user's server runs Pixelfed v0.15.2 or v0.16.0-beta1, whose source these requirements were checked against. On an older one, the check for a lost answer still works, but the server may not recognise a repeated request.
-- Pixelfed accepts a return address starting with http:// and ending in .localhost. Neither version's source refuses one. If a server refuses, the sign-in needs a code the user copies across by hand.
-- Immich's preview keeps its default size, at least 1440 pixels on the short side unless the photo is smaller. That covers what Pixelfed shows. If the setting was lowered in Immich, posts look softer.
-- Immich's record names the camera of an edited photo as well as an unedited one. If it does not, that photo is posted without camera details.
