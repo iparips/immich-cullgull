@@ -9,22 +9,23 @@ updated: 2026-12-31
 
 Active. The design has to be revised, as below.
 
-| Stage  | Reviewed   | Findings     |
-|--------|------------|--------------|
-| Design | 2026-12-29 | 15: 15 fixed |
-| Build  | no         |              |
+| Stage        | Reviewed   | Findings                    |
+|--------------|------------|-----------------------------|
+| Requirements | no         | Drafted from the whole spec |
+| Design       | 2026-12-29 | 15: 15 fixed                |
+| Build        | no         |                             |
 
 The requirements changed on 2026-12-31, after this design was written and reviewed. It has to be revised before it is built:
 
 - "Publish" is now "Publish now". Pressing it approves the text, so there is no separate approval.
 - The schedule publishes too, so sending a group must not depend on the page or its confirmation.
 - The History is a page of its own.
-- Every time names its zone and shows in the one saved in Settings, per [Dates and times](../../2-requirements/1-requirements.md#dates-and-times). The design shows it in the browser's zone, unnamed.
-- Photos given a published tag show in the Inbox, not in the History.
-- Settings and Ungrouped are built before it, as well as Groups and captions.
+- Every time names its zone and shows in the browser's until one is saved, per [Dates and times](../../2-requirements/1-requirements.md#dates-and-times). The design shows it in the browser's zone, unnamed.
 
 "Publish now" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
+- [1-requirements.md](1-requirements/1-requirements.md) - what it does
+- [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [1-design.md](2-design/1-design.md) - from the button to the post, and what the page shows
 - [2-double-posts.md](2-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash
 - [interfaces/1-index.md](2-design/interfaces/1-index.md) - every class, type and changed signature

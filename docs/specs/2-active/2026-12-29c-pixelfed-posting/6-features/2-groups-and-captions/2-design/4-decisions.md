@@ -17,7 +17,7 @@ Neither option: the tags get a fixed shape instead, cullgull/month/title, such a
 - The month is only a namespace. Cullgull never reads it as a date, and the history holds the day of publishing.
 - Whether a post was published stays in Cullgull's database, not in tags. A tag taken off by mistake could otherwise lead to a second post.
 
-The user has since asked for the shape to be set in Settings, which [D4](../../../2-requirements/4-decisions.md) records. It replaces the fixed shape, and the month and title below cullgull are only its suggested value.
+The user has since asked for the shape to be set in Settings, which [D4](../../4-settings/1-requirements/3-decisions.md) records. It replaces the fixed shape, and the month and title below cullgull are only its suggested value.
 
 The problem and options below use the post/ prefix the specs had before.
 

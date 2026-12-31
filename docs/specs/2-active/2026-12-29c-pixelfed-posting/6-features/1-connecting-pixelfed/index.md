@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Connect a Pixelfed account on the Posts page
@@ -9,13 +9,16 @@ updated: 2026-12-29
 
 Active.
 
-| Stage  | Reviewed   | Findings                              |
-|--------|------------|---------------------------------------|
-| Design | 2026-12-29 | 14: 14 fixed                          |
-| Build  | 2026-12-29 | 6: 5 fixed, 1 rejected                |
+| Stage        | Reviewed   | Findings                     |
+|--------------|------------|------------------------------|
+| Requirements | 2026-12-29 | Reviewed with the whole spec |
+| Design       | 2026-12-29 | 14: 14 fixed                 |
+| Build        | 2026-12-29 | 6: 5 fixed, 1 rejected       |
 
 The Posts page opens at its own address and connects one Pixelfed account. It leaves a page that shows the account and when its access expires. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
+- [1-requirements.md](1-requirements/1-requirements.md) - what it does
+- [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [1-prompt.md](2-design/1-prompt.md) - started the design session for all three sub-specs; spent
 - [2-design.md](2-design/2-design.md) - one port with two names, where things are kept, and what shared gains
 - [3-sign-in.md](2-design/3-sign-in.md) - the sign-in, step by step, and what each failure says

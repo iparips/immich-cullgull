@@ -21,7 +21,7 @@ Verify before trusting:
 - That every save commits before the next request leaves, by the tests in 4-publishing.md.
 - The upsert of DeliveryRepository.begin, in Bun as well as in Node.
 
-After commit 7, stop and restart the page while a made-up Pixelfed holds back its answer, as 3-tasks-and-docs.md describes, and count the posts it holds. The checks in 2-requirements/3-acceptance-criteria.md belong to the user.
+After commit 7, stop and restart the page while a made-up Pixelfed holds back its answer, as 3-tasks-and-docs.md describes, and count the posts it holds. The checks in 1-requirements/2-acceptance-criteria.md belong to the user.
 
 bun run build reformats src and rebuilds dist. Say so before the first run. Leave the user's running containers alone, and call no real Immich or Pixelfed.
 

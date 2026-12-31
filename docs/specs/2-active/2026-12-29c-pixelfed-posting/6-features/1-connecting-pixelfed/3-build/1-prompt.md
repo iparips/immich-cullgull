@@ -19,7 +19,7 @@ Verify before trusting:
 - The construction sites of RequestGuard, by typecheck.
 - That bun:sqlite and node:sqlite both satisfy SqlDatabase, by typecheck.
 
-After commit 8, run the container as 5-tasks.md describes, in a copy outside the repo with names and ports of its own. The checks in 2-requirements/3-acceptance-criteria.md belong to the user.
+After commit 8, run the container as 5-tasks.md describes, in a copy outside the repo with names and ports of its own. The checks in 1-requirements/2-acceptance-criteria.md belong to the user.
 
 bun run build reformats src and rebuilds dist. Say so before the first run. Leave the user's running containers alone, and call no real Immich or Pixelfed.
 
