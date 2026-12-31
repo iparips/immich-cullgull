@@ -1,13 +1,25 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Decisions: Groups, Captions and Prepared Photos
 
-## D2: Can a photo tagged both post/2026 and post/2026/lisbon be published? [open, blocking]
+## D2: Can a photo tagged both post/2026 and post/2026/lisbon be published? [resolved 2026-12-31]
 
-Blocks this sub-spec's build. It changes how the groups are read from Immich. The first sub-spec does not depend on it.
+### Decision
+
+Neither option: the tags get a fixed shape instead, cullgull/month/title, such as cullgull/2026-12/lisbon-trams. The user chose the cullgull/ prefix, one tag per publication group, and the year and month to keep titles apart.
+
+- A post is always two levels below cullgull. The month alone, as in cullgull/2026-12, is never a post, so a parent keyword exported by Lightroom does no harm.
+- A photo with a second title, or with a tag deeper than the title, stops its group.
+- A photo with a month and no title belongs to no group, and the page says so.
+- The month is only a namespace. Cullgull never reads it as a date, and the history holds the day of publishing.
+- Whether a post was published stays in Cullgull's database, not in tags. A tag taken off by mistake could otherwise lead to a second post.
+
+The user has since asked for the shape to be set in Settings, which [D4](../../../1-requirements/2-decisions.md) records. It replaces the fixed shape, and the month and title below cullgull are only its suggested value.
+
+The problem and options below use the post/ prefix the specs had before.
 
 ### Problem
 
@@ -39,7 +51,7 @@ Cons
 
 ### Recommendation
 
-Option 1: the inner tag says which post the photo is for, and no photo can go out twice. The design is written this way.
+Option 1: the inner tag says which post the photo is for, and no photo can go out twice.
 
 ## Assumptions
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Unit Tests: Immich and Groups
@@ -18,8 +18,8 @@ returns each asset as Immich gave it, exifInfo whole
 Test file: src/posting/immich/tests/post-tag-reader.test.ts
 
 ```text
-tags post/one, post, postcards and post/
-  returns post/one only
+tags cullgull, cullgull/a, cullgull/a/one, cullgulls and pick
+  returns the first three
 ```
 
 ## GroupReader.readGroups
@@ -28,7 +28,8 @@ Test file: src/posting/immich/tests/group-reader.test.ts
 
 ```text
 tags = PostTagReader.readTags; search each in the album, timeline only
-drop from a tag the photos its child tags hold
+a tag two levels below cullgull is a group
+a photo in no group is a stray of the deepest tag holding it
 note each photo's other tags; order by time taken, then ID
 ```
 
@@ -37,10 +38,14 @@ two tags with photos
   returns both by name, their photos in the order taken
 photos taken at the same moment
   orders them by ID
-photo with two post/ tags
+photo with two titles
   names the other tag on it, in both groups
-photo tagged post/2026/lisbon, where post/2026 is a tag too
-  is in the child's group only, with no other tag
+photo with a title, tagged with its month too
+  is in its group, with no other tag, and is no stray
+photo tagged a level below a title
+  is in the title's group, with the deeper tag named on it
+photos tagged with a month alone, or cullgull alone
+  are in no group, and are counted under that tag
 tag with no photo in the album
   has no group
 photo Immich has no thumbhash for

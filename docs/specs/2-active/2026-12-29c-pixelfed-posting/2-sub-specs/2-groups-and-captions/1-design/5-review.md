@@ -1,13 +1,13 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Design Review Notes
 
 ## Design Review
 
-2026-12-29. Verdict: not ready, with 13 findings. Twelve are fixed. The stage waits for the user to settle D2.
+2026-12-29. Verdict: not ready, with 13 findings. All are fixed, the last on 2026-12-31 when the user settled D2. The changes D2 brought have had no review of their own.
 
 ### Des-1: Two models broke the lint rule on parameters [fixed]
 
@@ -81,8 +81,8 @@ The first mention in several files had none.
 
 Fixed: the first mention in each file carries it.
 
-### Des-13: A photo with a tag and its parent tag departs from the requirements [parked]
+### Des-13: A photo with a tag and its parent tag departs from the requirements [fixed]
 
 The requirements stop any photo with two post/ tags. The design lets this one go out under the inner tag.
 
-Parked: D2 in 4-decisions.md.
+Fixed: D2 in 4-decisions.md gives tags a fixed shape, and the requirements now say the same.

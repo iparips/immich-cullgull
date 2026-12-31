@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Prepared Photos, Captions and Alt Text
@@ -37,13 +37,13 @@ Other refusals say:
 
 PostChecker (Posting, new) holds the rules for what may be published. The page runs it on each keystroke, and the server will run it again before publishing:
 
-| Problem                       | Message                                                                         |
-|-------------------------------|---------------------------------------------------------------------------------|
-| No caption, or only spaces    | Write a caption.                                                                |
-| Caption over the limit        | The caption is {n} characters over the server's limit.                          |
-| Alt text over the limit       | The alt text of {file name} is {n} characters over the server's limit.          |
-| The group holds a video       | {file name} is a video. Take the tag off it, then press "Refresh".              |
-| A photo has another post/ tag | {file name} is also tagged {tag}. Leave it one post/ tag, then press "Refresh". |
+| Problem                                 | Message                                                                                       |
+|-----------------------------------------|-----------------------------------------------------------------------------------------------|
+| No caption, or only spaces              | Write a caption.                                                                              |
+| Caption over the limit                  | The caption is {n} characters over the server's limit.                                        |
+| Alt text over the limit                 | The alt text of {file name} is {n} characters over the server's limit.                        |
+| The group holds a video                 | {file name} is a video. Take the tag off it, then press "Refresh".                            |
+| A photo has another tag under cullgull/ | {file name} is also tagged {tag}. Tag it {the tag of this group} alone, then press "Refresh". |
 
 Every problem of the group shown is listed above its photos. In the list of groups, the line under a name gives the number of photos, and turns orange when a photo stops the group: "{n} photos, one is a video" or "{n} photos, one has two tags". For more than one it says "{m} are videos" or "{m} have two tags". Both kinds are joined by "and". A missing caption does not colour it.
 

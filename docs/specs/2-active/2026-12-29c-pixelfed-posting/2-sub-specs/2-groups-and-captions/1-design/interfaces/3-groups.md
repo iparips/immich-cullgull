@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Interfaces: Groups
@@ -10,7 +10,8 @@ src/posting/groups/. Migration 2 joins PostingSchema (Posting):
 ```sql
 CREATE TABLE album_choice (
   id INTEGER PRIMARY KEY CHECK (id = 1),
-  album_id TEXT NOT NULL, album_name TEXT NOT NULL, read_at TEXT
+  album_id TEXT NOT NULL, album_name TEXT NOT NULL, read_at TEXT,
+  stray_tags TEXT NOT NULL
 );
 CREATE TABLE post (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,7 +26,7 @@ CREATE TABLE photo (
 );
 ```
 
-camera and other_tags hold JSON. When a found tag's name matches one post and its ID another, the first takes the ID and the second's becomes NULL. A photo that leaves a group keeps its row, so its alt text is there if it returns.
+camera, other_tags and stray_tags hold JSON. When a found tag's name matches one post and its ID another, the first takes the ID and the second's becomes NULL. A photo that leaves a group keeps its row, so its alt text is there if it returns.
 
 ```typescript
 export class PostPhoto { // models/post-photo.ts
@@ -40,7 +41,12 @@ export class Post { // models/post.ts
   ) {}
 }
 export class AlbumChoice { // models/album-choice.ts
-  constructor(readonly albumId: string, readonly albumName: string, readonly readAt: string | null) {}
+  constructor(
+    readonly albumId: string,
+    readonly albumName: string,
+    readonly readAt: string | null,
+    readonly strayTags: readonly StrayTag[],
+  ) {}
 }
 export class AlbumChoiceRepository { // album-choice-repository.ts
   constructor(private readonly database: SqlDatabase) {}

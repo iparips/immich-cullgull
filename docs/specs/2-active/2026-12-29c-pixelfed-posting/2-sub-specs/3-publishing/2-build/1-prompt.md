@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Build Prompt
@@ -8,6 +8,8 @@ updated: 2026-12-29
 Paste the block into a fresh session at the repo root to build the design.
 
 ```text
+Do not build yet: the sub-spec's index.md lists what its design has to change first. If that list is still there, stop and say so.
+
 Build the sub-spec in docs/specs/2-active/2026-12-29c-pixelfed-posting/2-sub-specs/3-publishing. "Publish" sends a group to Pixelfed as one post, and never as two.
 
 Read in order: docs/specs/2-active/2026-12-29c-pixelfed-posting/index.md, its 1-requirements/1-requirements.md and 4-pixelfed-facts.md, then the sub-spec's index.md, 1-design/2-double-posts.md, 1-design.md, 3-tasks-and-docs.md and 4-decisions.md. Before each commit, read the files in interfaces and unit-tests that cover it. Before commit 7, read wireframes/1-index.md.

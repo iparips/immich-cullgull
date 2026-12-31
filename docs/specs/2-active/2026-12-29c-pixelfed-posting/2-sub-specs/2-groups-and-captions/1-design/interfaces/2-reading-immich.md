@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Interfaces: Reading From Immich
@@ -35,21 +35,29 @@ export interface FoundPhoto { // models/found-photo.ts
   /** Starts with "none" while Immich has no thumbhash. */
   readonly pictureVersion: string
   readonly camera: CameraDetails
-  /** Full names of its other tags under post/. */
+  /** Full names of its other tags two or more levels below cullgull. */
   readonly otherTags: readonly string[]
 }
 export class FoundGroup { // models/found-group.ts
   constructor(readonly tagId: string, readonly tagName: string, readonly photos: readonly FoundPhoto[]) {}
 }
+/** A tag with no title, and how many of the album's photos have nothing better. */
+export interface StrayTag { // models/stray-tag.ts
+  readonly tagName: string
+  readonly photoCount: number
+}
+export class AlbumGroups { // models/album-groups.ts
+  constructor(readonly groups: readonly FoundGroup[], readonly strayTags: readonly StrayTag[]) {}
+}
 export class PostTagReader { // post-tag-reader.ts
   constructor(private readonly sender: ImmichRequestSender) {}
-  /** Tags whose full name is post/ and something more. */
+  /** The tag cullgull, and every tag under it. */
   readTags(): Promise<PostTag[]> {} // PostTag is { id: string; name: string }
 }
 export class GroupReader { // group-reader.ts
   constructor(tagReader: PostTagReader, searcher: AssetSearcher) {}
-  /** Groups with photos in the album, by tag name. */
-  readGroups(albumId: string): Promise<FoundGroup[]> {}
+  /** Groups with photos in the album, and the stray tags, each by tag name. */
+  readGroups(albumId: string): Promise<AlbumGroups> {}
 }
 ```
 

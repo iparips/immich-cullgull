@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Platforms
@@ -34,14 +34,14 @@ Checked on 29 December 2026.
 
 ### Facebook, Immich, Mistral and Tailscale
 
-| Claim                                      | Finding                                                                                | Source                                  |
-|--------------------------------------------|----------------------------------------------------------------------------------------|-----------------------------------------|
-| No API posts to a personal timeline        | Confirmed: Meta withdrew the publish_actions permission and points to the Share dialog | [Announcement][fb-perm]                 |
-| Accounts Center shares API posts           | Unverified: no Meta source found either way. See the manual test below                 | [Sharing help][ig-share]                |
-| Lightroom keywords become Immich tags      | Confirmed in v4.0.1 source: keyword lisbon-trams under post becomes post/lisbon-trams  | [Source][im-source], [sidecars][im-xmp] |
-| Mistral reads images without a public URL  | Confirmed: images can be sent inside the request                                       | [Vision][mi-vision]                     |
-| Mistral does not train on API data         | Depends on the plan: Scale is opted out by default, Experiment needs a manual opt-out  | [Opt-out][mi-optout]                    |
-| The images can be made public on their own | Confirmed: Tailscale Funnel can publish one port, on 443, 8443 or 10000                | [Funnel][ts-funnel]                     |
+| Claim                                      | Finding                                                                                                                  | Source                                  |
+|--------------------------------------------|--------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| No API posts to a personal timeline        | Confirmed: Meta withdrew the publish_actions permission and points to the Share dialog                                   | [Announcement][fb-perm]                 |
+| Accounts Center shares API posts           | Unverified: no Meta source found either way. See the manual test below                                                   | [Sharing help][ig-share]                |
+| Lightroom keywords become Immich tags      | Confirmed in v4.0.1 source: keyword lisbon-trams under cullgull becomes cullgull/lisbon-trams, and so on for deeper ones | [Source][im-source], [sidecars][im-xmp] |
+| Mistral reads images without a public URL  | Confirmed: images can be sent inside the request                                                                         | [Vision][mi-vision]                     |
+| Mistral does not train on API data         | Depends on the plan: Scale is opted out by default, Experiment needs a manual opt-out                                    | [Opt-out][mi-optout]                    |
+| The images can be made public on their own | Confirmed: Tailscale Funnel can publish one port, on 443, 8443 or 10000                                                  | [Funnel][ts-funnel]                     |
 
 ## 10. Account and App Setup
 

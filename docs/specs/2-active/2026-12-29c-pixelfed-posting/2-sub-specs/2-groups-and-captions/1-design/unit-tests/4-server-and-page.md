@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Unit Tests: Server and Page
@@ -22,7 +22,7 @@ Test file: src/posting/groups/tests/album-choice-repository.test.ts
 
 ```text
 nothing saved: find returns null
-second album saved: replaces the first
+second album saved: replaces the first, stray tags included
 ```
 
 ## LimitsRefresher.refresh and AccountRepository.saveLimits
@@ -41,7 +41,7 @@ Test file: src/posting/posts-view/tests/posts-view-reader.test.ts
 
 ```text
 no account: limits are null, with no groups
-account and album: gives each group without post/ in its name, and a key per photo
+account and album: gives each group without cullgull/ in its name, a key per photo, and the stray tags
 video: has a null key
 listKeys: holds the key of every photo and no video
 ```
@@ -67,8 +67,8 @@ GET /api/photos/{key}
 Test file: src/posting/server/routes/tests/photo-file-name.test.ts
 
 ```text
-lisbon-trams, 1: gives lisbon-trams-1.jpg
-a nested tag, or one in Japanese: gives a name of plain characters
+2026-12/lisbon-trams, 1: gives 2026-12-lisbon-trams-1.jpg
+a title in Japanese: gives a name of plain characters
 ```
 
 ## PostingServerFactory.build
@@ -109,6 +109,7 @@ App
   no album chosen: "Refresh" is disabled
   album list fails: shows why, with the saved groups
   album chosen: shows its groups, and the photos of the one clicked
+  photos with a month and no title: says how many, and how to tag them
   caption typed: counts its characters, and shows each problem as it appears
   more photos than the server takes: marks each that will not be sent
   prepared picture fails to load: shows why

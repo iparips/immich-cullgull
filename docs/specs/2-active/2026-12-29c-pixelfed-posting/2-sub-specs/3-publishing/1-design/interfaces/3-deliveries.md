@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Interfaces: Deliveries
@@ -8,6 +8,7 @@ updated: 2026-12-29
 New in src/posting/deliveries/. A delivery is one post on one platform. Migration 3 joins PostingSchema (Posting):
 
 ```sql
+ALTER TABLE post ADD COLUMN late_photos INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE delivery (
   post_id INTEGER NOT NULL REFERENCES post(id), platform TEXT NOT NULL,
   state TEXT NOT NULL CHECK (state IN ('publishing', 'published', 'failed', 'unknown')),
@@ -103,7 +104,7 @@ DeliveryRepository would pass 120 lines with its row reading, so that goes to De
 
 ```typescript
 export class PostRepository {
-  /** Leaves the photos and text of the posts in lockedPostIds. Their tag's name and ID still follow Immich. */
+  /** Leaves the photos and text of the posts in lockedPostIds. Their tag's name and ID still follow Immich, and late_photos counts the photos they lack. */
   saveFound(groups: readonly FoundGroup[], lockedPostIds: ReadonlySet<number>): void {} // gains lockedPostIds
 }
 export interface GroupStores {

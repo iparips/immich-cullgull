@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Photo Cross-Posting From Immich
@@ -31,7 +31,7 @@ Classification - Triage
 
 - Single user, posting to their own Pixelfed and Instagram accounts.
 - Lives in the immich-cullgull repo, which already culls Immich photos and calls Mistral. Both run in one always-on Docker container.
-- A post is a set of photos sharing an Immich tag under post/, such as post/lisbon-trams.
+- A post is a set of photos sharing an Immich post tag, whose shape is set in Settings, such as cullgull/2026-12/lisbon-trams.
 - Posts go out on schedule without approval. Previewing and editing are available, never required.
 - Works from a browser on the user's own computer. Only failure alerts reach the phone.
 
@@ -45,7 +45,7 @@ Classification - Triage
 ## 3. User Flow
 
 1. Cull in Immich Cullgull, and add the keepers to the posting album. Adding them in Immich works too.
-2. Photos missing a post/ tag or a description appear in the Posts page's inbox. Groups already complete skip to step 4.
+2. Photos missing a post tag or a description appear in the Posts page's inbox. Groups already complete skip to step 4.
 3. In the inbox, select the photos for one post, group them, and describe at least one.
 4. Mistral drafts a caption, hashtags and alt text.
 5. Optionally, open the Posts page, preview each platform's version and edit the text.

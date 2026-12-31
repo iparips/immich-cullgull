@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Architecture and Data
@@ -30,7 +30,7 @@ Recommendation: option A. It gives one place to cull and queue, and most of the 
 - Tailscale runs inside the container, with its own machine name, from the Instagram milestone on.
 - Posts port: the inbox, previews, history, settings and OAuth callbacks, through Tailscale Serve. Only your own Tailscale devices reach it.
 - Image port: prepared images at temporary addresses and nothing else, through Tailscale Funnel.
-- The posting album is the only link between culling and posting. The publisher changes nothing in Immich but post/ tags and descriptions.
+- The posting album is the only link between culling and posting. The publisher changes nothing in Immich but post tags and descriptions.
 
 The Compose file sets restart always, keeps settings in .env and keeps data in mounted folders. The container has its own network. It calls Immich through the port Immich opens on the computer, never through a public address, as [its own spec](../../2-active/2026-12-29b-docker-container/index.md) settles.
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # 4. Functional Requirements
@@ -19,20 +19,20 @@ updated: 2026-12-29
 
 ## Queueing and Drafting
 
-| ID  | Requirement            | Accepted when                                                                                                                                             |
-|-----|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| F6  | Show an inbox          | A photo added to the album appears within 15 minutes if it has no post/ tag, or if no photo in its group has a description. It leaves once both are fixed |
-| F7  | Group by tag           | Each post/ tag makes one post, in capture order. A photo with two post/ tags holds both posts with an error                                               |
-| F8  | Wait for changes       | Adding, removing or redescribing a photo restarts a 1-hour wait, so a half-tagged post never goes out. "Skip the wait" ends it                            |
-| F9  | Draft text             | Mistral combines the photo descriptions into one caption with hashtags, and writes alt text per photo                                                     |
-| F10 | Add no facts           | The prompt forbids places, names and dates that are not in the descriptions                                                                               |
-| F11 | Preview and edit       | The page shows each platform's images, caption and alt text. An edit can apply to both platforms or one                                                   |
-| F12 | Keep edits             | A later redraft never overwrites edited text                                                                                                              |
-| F22 | Group in the inbox     | Grouping 3 selected photos gives them one post/ tag in Immich. A photo can join an unpublished group, leave one, or be a post alone                       |
-| F23 | Describe in the inbox  | A description typed beside a photo is saved to Immich, and is there after a reload                                                                        |
-| F24 | Hold incomplete posts  | A group with no description is never published                                                                                                            |
-| F25 | Alert on an empty slot | If a slot arrives with nothing ready but photos in the inbox, one phone alert is sent                                                                     |
-| F26 | Move on automatically  | A group with a post/ tag and a description moves from inbox to drafting with no click, wherever the details were added. Losing either moves it back       |
+| ID  | Requirement            | Accepted when                                                                                                                                            |
+|-----|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| F6  | Show an inbox          | A photo added to the album appears within 15 minutes if it has no post tag, or if no photo in its group has a description. It leaves once both are fixed |
+| F7  | Group by tag           | Each tag that matches the pattern set in Settings makes one post, in capture order. A photo with two post tags holds both posts with an error            |
+| F8  | Wait for changes       | Adding, removing or redescribing a photo restarts a 1-hour wait, so a half-tagged post never goes out. "Skip the wait" ends it                           |
+| F9  | Draft text             | Mistral combines the photo descriptions into one caption with hashtags, and writes alt text per photo                                                    |
+| F10 | Add no facts           | The prompt forbids places, names and dates that are not in the descriptions                                                                              |
+| F11 | Preview and edit       | The page shows each platform's images, caption and alt text. An edit can apply to both platforms or one                                                  |
+| F12 | Keep edits             | A later redraft never overwrites edited text                                                                                                             |
+| F22 | Group in the inbox     | Grouping 3 selected photos gives them one post tag in Immich. A photo can join an unpublished group, leave one, or be a post alone                       |
+| F23 | Describe in the inbox  | A description typed beside a photo is saved to Immich, and is there after a reload                                                                       |
+| F24 | Hold incomplete posts  | A group with no description is never published                                                                                                           |
+| F25 | Alert on an empty slot | If a slot arrives with nothing ready but photos in the inbox, one phone alert is sent                                                                    |
+| F26 | Move on automatically  | A group with a post tag and a description moves from inbox to drafting with no click, wherever the details were added. Losing either moves it back       |
 
 ### Stages of a Post
 

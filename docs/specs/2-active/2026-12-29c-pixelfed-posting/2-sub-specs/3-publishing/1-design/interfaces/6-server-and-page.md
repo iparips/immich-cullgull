@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Interfaces: Wire, Server and Page
@@ -27,6 +27,8 @@ export interface PublishedPostView {
   username: string
   link: string
   publishedAt: string
+  /** Photos tagged since, which are not posted. */
+  latePhotoCount: number
   /** From an attempt that failed first. */
   lastFailure: string | null
 }

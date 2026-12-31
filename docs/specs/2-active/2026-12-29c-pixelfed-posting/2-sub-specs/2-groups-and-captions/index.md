@@ -1,18 +1,26 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Show tagged groups with captions, as they will be sent
 
 ## Status
 
-Active.
+Active. The design has to be revised, as below.
 
-| Stage  | Reviewed   | Findings               |
-|--------|------------|------------------------|
-| Design | 2026-12-29 | 13: 12 fixed, 1 parked |
-| Build  | no         |                        |
+| Stage  | Reviewed   | Findings     |
+|--------|------------|--------------|
+| Design | 2026-12-29 | 13: 13 fixed |
+| Build  | no         |              |
+
+The requirements changed on 2026-12-31, after this design was written and reviewed. It has to be revised before it is built:
+
+- Settings and Ungrouped are built first. Choosing the album moves to Settings, and finding the groups moves to Ungrouped.
+- The user sets the tag pattern, so cullgull/month/title is no longer fixed.
+- Mistral suggests the caption, hashtags and alt text, and the user approves them.
+- The Inbox is new, and Groups is a page of its own.
+- A video is left out, and does not stop its group.
 
 The Posts page shows each tagged group of one album, with every photo as it will be sent, and saves the caption and alt text. It leaves pictures and text ready to post by hand. Part of [posting to Pixelfed by hand](../../index.md), whose requirements it follows.
 
@@ -22,7 +30,7 @@ The Posts page shows each tagged group of one album, with every photo as it will
 - [unit-tests/1-index.md](1-design/unit-tests/1-index.md) - the test plan
 - [wireframes/1-index.md](1-design/wireframes/1-index.md) - the album box, a group, and a group with problems
 - [3-tasks-and-docs.md](1-design/3-tasks-and-docs.md) - the commits and the text of the docs
-- [4-decisions.md](1-design/4-decisions.md) - one decision for the user, and the assumptions
+- [4-decisions.md](1-design/4-decisions.md) - one settled decision, on the shape of the tags, and the assumptions
 - [5-review.md](1-design/5-review.md) - what the design review found and how each finding was settled
 - [1-prompt.md](2-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](2-build/2-review-prompt.md) - starts the build's review session

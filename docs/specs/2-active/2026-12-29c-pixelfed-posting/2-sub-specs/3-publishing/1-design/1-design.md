@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Design: Publishing and the History
@@ -33,6 +33,8 @@ It builds on [sub-spec 2](../../2-groups-and-captions/index.md).
 | unknown    | Unknown                                  | Cullgull does not know whether Pixelfed made this post. It cannot be published until that is settled. Then the reason, "Check again after {time}." when there is one, and "Check again" |
 
 A post chosen in the history shows "Published on {day} at {time} to @{username}, {n} photos", "Open on Pixelfed", its caption, and "An earlier try failed: {reason}" when one did.
+
+When photos were given its tag after it was published, it also shows "{n} more photos have this tag, and will not be posted. Give them a new title." Refresh counts them. For one photo it says "1 more photo has this tag" and "Give it".
 
 A row of the history reads "{n} photos, {day}" under the group's name.
 

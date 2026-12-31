@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Acceptance Criteria: Posting to Pixelfed by Hand
@@ -8,10 +8,12 @@ updated: 2026-12-29
 ## Setup
 
 - A Pixelfed account on which test posts can be made and deleted
-- An Immich album holding four photos tagged post/test-one, taken at a known place with a camera, one of them cropped in Immich
-- POSTING_IMMICH_API_KEY in .env, for a key with only the four permissions the requirements list
-- Sub-spec 1 built for the first and last checks, sub-spec 2 for the two on the photos, and sub-spec 3 for the rest
-- Cullgull started with `make start`, and that album chosen on the Posts page
+- An Immich album holding four photos tagged cullgull/2026-12/test-one, taken at a known place with a camera, one of them cropped in Immich
+- An Immich key with only the six permissions the requirements list, and the tag pattern cullgull/{year}-{month}/{title}
+- MISTRAL_API_KEY in .env, and "Suggest text for new groups with Mistral" ticked in Settings
+- That album also holding five photos with no tag
+- Connecting Pixelfed built for the first check, Settings for the second and the last, Ungrouped for the third, Groups and captions for the fourth and the two on the photos, and Publishing for the rest
+- Cullgull started with `make start`, and that album chosen in Settings
 
 ### Connecting an account
 
@@ -21,10 +23,36 @@ When  the user enters their server's address and approves access there
 Then  the Posts page shows their username, the server and an expiry date
 ```
 
+### Setting up
+
+```gherkin
+Given a Posts page that was never set up
+When  the user saves the Immich key, chooses the album and connects Pixelfed
+Then  the Inbox, Ungrouped, Groups and History open
+And   the key is not shown again after a reload
+```
+
+### Grouping photos
+
+```gherkin
+Given five photos under Ungrouped
+When  the user selects three, presses G and types the title Night Market
+Then  the three leave the grid, and carry a tag ending in night-market in Immich
+```
+
+### Reviewing suggested text
+
+```gherkin
+Given the group just made
+When  the user opens it from the Inbox, corrects one alt text and presses "Approve text"
+Then  the caption, hashtags and every alt text were there to review
+And   "Publish" was off before, and is on after
+```
+
 ### Publishing a group
 
 ```gherkin
-Given a caption with a hashtag, and alt text on the first photo
+Given approved text with a hashtag, and alt text on the first photo
 When  the user presses "Publish" and confirms
 Then  one post on Pixelfed holds the four photos in the order taken, with that caption and alt text
 And   the history links to it
@@ -57,10 +85,10 @@ Then  the post shows as published, unknown or ready to publish again
 And   once it is settled, which can take ten minutes, and published again if asked, Pixelfed holds exactly one copy
 ```
 
-### Culling is unchanged without the new key
+### Culling is unchanged by the Posts page
 
 ```gherkin
-Given POSTING_IMMICH_API_KEY taken out of .env
-When  the user runs make restart
-Then  http://cullgull.localhost works as before, and the Posts page does not open
+Given a Posts page that was never set up
+When  the user opens http://cullgull.localhost
+Then  it works as before
 ```

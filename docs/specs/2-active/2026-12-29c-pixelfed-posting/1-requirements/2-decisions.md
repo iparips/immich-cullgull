@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Decisions: Posting to Pixelfed by Hand
@@ -41,6 +41,24 @@ Cons
 ### Recommendation
 
 Option 1: nothing publishes without a button press yet. Tailscale must arrive before Instagram, whose sign-in needs an HTTPS address.
+
+## D4: What does the tag of a group look like? [resolved 2026-12-31]
+
+### Decision
+
+The user sets the whole tag in Settings, as a pattern with placeholders. The user: "tag prefix should be fully specified in settings without any hardcoding." The page suggests cullgull/{year}-{month}/{title}. This replaces the fixed shape settled as D2 in [groups and captions](../2-sub-specs/2-groups-and-captions/1-design/4-decisions.md). The other rules of D2 stand.
+
+## D5: May suggested text be published without a separate approval? [resolved 2026-12-31]
+
+### Decision
+
+No. The user: "keep approve text". "Publish" stays off until the user has pressed "Approve text", so no text goes out unread, and several groups can be reviewed now and published later. The other choice was to let "Publish" count as approval.
+
+## D6: In which order are the parts built? [resolved 2026-12-31]
+
+### Decision
+
+Settings, Ungrouped, groups with suggested text and the Inbox, then publishing. Hundreds of photos are too many to tag by hand in Immich, so grouping comes before the first post.
 
 ## Assumptions
 
