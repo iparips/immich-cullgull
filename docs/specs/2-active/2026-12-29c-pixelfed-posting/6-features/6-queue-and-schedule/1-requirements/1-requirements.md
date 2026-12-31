@@ -47,12 +47,12 @@ A page of its own, listing the approved groups in the order they go out, each wi
 - When a queued group's photos change, in Cullgull or in Immich, it leaves the Queue and has to be approved again.
 - The page warns when dates fall after the day Pixelfed access expires.
 
-Groups lists the groups not yet approved, the Queue the approved ones, and the History the published ones.
+Until [the Inbox](../../7-suggested-text-and-inbox/index.md) is built, what the rules below send there shows in Groups, and what concerns the whole Queue shows on the Queue page.
 
 ## At a Posting Time
 
 1. Cullgull reads the album again, and takes the first group in the Queue.
-2. A group that can no longer be published moves to the Inbox with the reason, and the next one is tried.
+2. A group that can no longer be published goes back to Groups and the Inbox with the reason, and the next one is tried.
 3. The group is published as "Publish now" would, with the same protection against double posts, and moves to the History.
 
 The page need not be open, but the computer must be awake and Cullgull running.
@@ -61,7 +61,7 @@ The page need not be open, but the computer must be awake and Cullgull running.
 
 - The computer was off or asleep: when Cullgull next runs, one group goes out at once, however many posting times passed. The others move back.
 - Pixelfed or Immich cannot be reached, and nothing was posted: Cullgull tries again after 5 minutes, 30 minutes and 2 hours. Then the group is marked failed.
-- The server refuses the post, or its result is unknown: the group moves to the Inbox. The others keep their times.
+- The server refuses the post, or its result is unknown: the group goes back to Groups and the Inbox. The others keep their times.
 - Pixelfed access has expired: the Queue pauses itself in order, and the Inbox asks the user to connect again.
 
 The Inbox also says when the Queue is empty and a schedule is set. Alerts on the phone come later, so until then a failure shows only on the Posts page.

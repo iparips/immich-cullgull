@@ -7,7 +7,7 @@ updated: 2026-12-31
 
 ## Requirements Review (round 2)
 
-2026-12-31. Verdict: not ready, with eleven findings. The spec has since become a project. D9 moved to [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md), and P1 in [4-decisions.md](4-decisions.md) replaces D10.
+2026-12-31. Verdict: not ready, with eleven findings. The spec has since become a project, where each feature holds its own checks. D9 moved to [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md), and P1 in [4-decisions.md](4-decisions.md) replaces D10.
 
 ### Req-10: The References pointed at code that has moved or is built [fixed]
 

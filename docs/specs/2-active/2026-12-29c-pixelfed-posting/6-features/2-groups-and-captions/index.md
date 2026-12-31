@@ -17,7 +17,8 @@ Active. The design has to be revised, as below.
 
 The requirements changed on 2026-12-31, after this design was written and reviewed. It has to be revised before it is built:
 
-- Groups is a page of its own.
+- Groups is a page of its own, and a bar leads to each page.
+- The day access expires has to name its zone. src/posting/page/views/account-summary.tsx shows it without.
 - [Settings](../4-settings/index.md) will let the user change the tag pattern later, so the design keeps cullgull/year-month/title in one place.
 - A video is left out, and does not stop its group.
 - "Read from Immich at {time}" has to name its zone, per [Dates and times](../../2-requirements/1-requirements.md#dates-and-times).

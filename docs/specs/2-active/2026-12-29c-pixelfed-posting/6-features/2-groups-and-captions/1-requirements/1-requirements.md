@@ -15,7 +15,8 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 - Photos are grouped by giving them the same tag in Immich or Lightroom. Until [Settings](../../4-settings/index.md) is built, its shape is cullgull/year-month/title, the pattern Settings will suggest.
 - To take a photo out of a group, the user removes its tag in Immich.
 - "Refresh" reads the album again.
-- Groups is a page of its own, listing the groups not yet published. Each group's photos show in the order they were taken.
+- Groups is a page of its own, listing the groups not yet published. A bar at the top leads to each page there is.
+- Each group's photos show in the order they were taken.
 - A photo under the pattern's fixed start whose tag does not match is in no group, and the page says so.
 - The posting key in .env needs album.read, asset.read, asset.view and tag.read.
 
@@ -26,6 +27,10 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 - When a group holds more photos than the server takes, the page marks which will go, the first in order, before the user publishes.
 - The page shows each photo as it will be sent. Saving a picture from the page gives the exact file.
 - Text the user typed is never replaced by itself.
+
+### Times
+
+Every time names its zone, per [Dates and times](../../../2-requirements/1-requirements.md#dates-and-times). The day access expires, which is already shown, is corrected to do so.
 
 ### Preparing the photos
 
