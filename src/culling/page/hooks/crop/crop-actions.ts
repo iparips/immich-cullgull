@@ -5,6 +5,11 @@ import type { CropDraft } from './crop-draft'
 
 export type ChangeDraftFn = (draft: CropDraft) => CropDraft
 
+interface DraftChanges {
+  change: (changeDraftFn: ChangeDraftFn) => void
+  undo: () => void
+}
+
 const ZOOM_STEP = 1.2
 const TILT_STEP = 0.1
 const LARGE_TILT_STEP = 1
@@ -14,7 +19,7 @@ export class CropActions {
   constructor(
     private readonly session: CullSession,
     private readonly photoId: string,
-    private readonly changeFn: (changeDraftFn: ChangeDraftFn) => void,
+    private readonly changes: DraftChanges,
     private readonly onClose: () => void,
   ) {}
 
@@ -27,7 +32,7 @@ export class CropActions {
   }
 
   change(changeDraftFn: ChangeDraftFn): void {
-    if (!this.session.isMoving) this.changeFn(changeDraftFn)
+    if (!this.session.isMoving) this.changes.change(changeDraftFn)
   }
 
   save(draft: CropDraft | null): void {
@@ -38,6 +43,10 @@ export class CropActions {
 
   reset(): void {
     this.change((draft) => draft.reset())
+  }
+
+  undo(): void {
+    if (!this.session.isMoving) this.changes.undo()
   }
 
   close(): void {
@@ -54,6 +63,7 @@ export class CropActions {
         '-': () => zoomBy(1 / ZOOM_STEP),
       }),
       new Shortcut('Reset the frame and the tilt', { r: () => this.reset() }),
+      new Shortcut('Undo the last change to the frame or the tilt', { z: () => this.undo() }),
       new Shortcut('Save', { Enter: () => this.save(draft) }),
       new Shortcut('Cancel', { Escape: () => this.close() }),
     ]
