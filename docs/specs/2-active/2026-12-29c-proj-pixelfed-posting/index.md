@@ -20,7 +20,7 @@ Active.
 |---------------------------------------------------------------------------------|--------------|------------|------------|-----------------------|
 | 1. [Connecting Pixelfed](6-work-items/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                 |
 | 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | no           | 2026-12-29 | no         | Design to be revised  |
-| 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | no         | no         | Enabling. Not started |
+| 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | 2027-01-01 | no         | Enabling. Designed    |
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted  |
 | 3. [Publishing](6-work-items/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised  |
 | 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted  |
