@@ -140,4 +140,4 @@ Run `bun run build` before raising a change: it runs the type check, tests, lint
 
 ## Licence
 
-[MIT](LICENSE). If you build on this, a link back is appreciated.
+Copyright (C) 2026 Ilya Paripsa. Licensed under the [GNU Affero General Public License, version 3 only](LICENSE). If you build on this, a link back is appreciated.
