@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession } from '../../../../../testUtils/a-cull-session'
 import { aPageApi } from '../../../../../testUtils/a-page-api'
 import { anAddableAlbum } from '../../../../../testUtils/an-addable-album'
-import { AlbumMenuTarget } from '../../../../../../shared/photo-grid'
+import { PhotoMenuTarget } from '../../../../../../shared/photo-grid'
 import { AlbumMenu } from '../album-menu'
 
 const beach = anAddableAlbum({ id: 'beach', name: 'Beach' })
@@ -23,7 +23,7 @@ describe('AlbumMenu', () => {
       <AlbumMenu
         {...{ api: fake.api, session, onClose }}
         openAlbum={{ id: 'album-1', name: 'Holiday' }}
-        target={new AlbumMenuTarget(['a', 'b'], 10, 20)}
+        target={new PhotoMenuTarget(['a', 'b'], 10, 20)}
       />,
     )
   const renderWithAlbums = async () => {

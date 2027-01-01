@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { PageApi } from '../../../../page-api'
 import type { AddableAlbum } from '../../../../wire/models/album-adds/addable-albums'
 import type { NamedAlbum } from '../../../../../shared/wire/models/album-summary'
-import { type AlbumMenuTarget, PhotoMenu } from '../../../../../shared/photo-grid'
+import { PhotoMenu, type PhotoMenuTarget } from '../../../../../shared/photo-grid'
 import { useAlbumMenuList } from '../../../hooks/grid/album-menu/use-album-menu-list'
 import { useAlbumTicks } from '../../../hooks/grid/album-menu/use-album-ticks'
 import type { CullSession } from '../../../session/cull-session'
@@ -15,7 +15,7 @@ interface AlbumMenuProps {
   api: PageApi
   session: CullSession
   openAlbum: NamedAlbum
-  target: AlbumMenuTarget
+  target: PhotoMenuTarget
   onClose: () => void
 }
 

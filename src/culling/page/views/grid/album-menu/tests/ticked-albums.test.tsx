@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../../testUtils/a-cull-session'
 import { aPageApi } from '../../../../../testUtils/a-page-api'
 import { anAddableAlbum } from '../../../../../testUtils/an-addable-album'
-import { AlbumMenuTarget } from '../../../../../../shared/photo-grid'
+import { PhotoMenuTarget } from '../../../../../../shared/photo-grid'
 import type { CullSession } from '../../../../session/cull-session'
 import { AlbumMenu } from '../album-menu'
 
@@ -20,7 +20,7 @@ describe('TickedAlbums', () => {
 
   const buildMenu = (fields: Partial<CullSession>, photoIds: string[]) => {
     const session = aCullSession({ removeFromAlbum, putBackInAlbum, ...fields })
-    const target = new AlbumMenuTarget(photoIds, 10, 20)
+    const target = new PhotoMenuTarget(photoIds, 10, 20)
     return <AlbumMenu {...{ api: fake.api, session, onClose, target }} openAlbum={HOLIDAY} />
   }
   const target = ['a', 'b']
