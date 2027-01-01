@@ -8,7 +8,7 @@ updated: 2026-12-29
 Paste the block into a fresh session at the repo root once the build is done.
 
 ```text
-Review the build of the spec in docs/specs/2-active/2026-12-29c-pixelfed-posting/6-features/3-publishing. You did not write this code: read it cold, against the spec.
+Review the build of the spec in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-features/2-groups-and-captions. You did not write this code: read it cold, against the spec.
 
 Load the sdd skill and run its Review Build workflow. The build reviewer the skill resolves owns the checks; Review Build owns verifying, fixing and recording what they find.
 

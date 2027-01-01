@@ -8,9 +8,9 @@ updated: 2026-12-29
 Paste the block into a fresh session at the repo root to build the design.
 
 ```text
-Build the sub-spec in docs/specs/2-active/2026-12-29c-pixelfed-posting/6-features/1-connecting-pixelfed. The Posts page opens at http://posts.cullgull.localhost and connects a Pixelfed account.
+Build the sub-spec in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-features/1-connecting-pixelfed. The Posts page opens at http://posts.cullgull.localhost and connects a Pixelfed account.
 
-Read in order: docs/specs/2-active/2026-12-29c-pixelfed-posting/index.md, its 2-requirements/1-requirements.md and 4-architecture/2-pixelfed-facts.md, then the sub-spec's index.md, 2-design/2-design.md, 3-sign-in.md, 5-tasks.md and 6-decisions.md. Before each commit, read the files in interfaces and unit-tests that cover it. Before commit 8, read wireframes/1-index.md and 4-container-and-docs.md.
+Read in order: docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/index.md, its 2-requirements/1-requirements.md and 4-architecture/2-pixelfed-facts.md, then the sub-spec's index.md, 2-design/2-design.md, 3-sign-in.md, 5-tasks.md and 6-decisions.md. Before each commit, read the files in interfaces and unit-tests that cover it. Before commit 8, read wireframes/1-index.md and 4-container-and-docs.md.
 
 Repo conventions are in AGENTS.md. Stay on the branch pixelfed-posting. The repo is public, so write in no detail of a real setup.
 

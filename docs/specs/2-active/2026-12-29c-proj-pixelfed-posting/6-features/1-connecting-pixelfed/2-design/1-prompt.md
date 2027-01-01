@@ -8,7 +8,7 @@ updated: 2026-12-29
 Paste the block into a fresh session at the repo root to write the design.
 
 ```text
-Write the design for the spec in docs/specs/2-active/2026-12-29c-pixelfed-posting. This is design only: write no production code and change nothing outside the spec folder.
+Write the design for the spec in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting. This is design only: write no production code and change nothing outside the spec folder.
 
 Read in order: index.md, then every file in 1-requirements by number. D1 is settled: implement it, do not reopen it.
 

@@ -50,4 +50,4 @@ The first table row under "What Is Kept" becomes "The account, with its access e
 
 ## AGENTS.md
 
-In the Bun bullet, "groups, photos and posts-view in src/posting" becomes "groups, photos, posts-view, deliveries and publishing in src/posting". A new bullet: "Before changing src/posting/publishing or src/posting/deliveries, read [how double posts are prevented](docs/specs/2-active/2026-12-29c-pixelfed-posting/6-features/3-publishing/2-design/2-double-posts.md)." Fix that link when the spec is archived.
+In the Bun bullet, "groups, photos and posts-view in src/posting" becomes "groups, photos, posts-view, deliveries and publishing in src/posting". A new bullet: "Before changing src/posting/publishing or src/posting/deliveries, read [how double posts are prevented](docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-features/3-publishing/2-design/2-double-posts.md)." Fix that link when the spec is archived.
