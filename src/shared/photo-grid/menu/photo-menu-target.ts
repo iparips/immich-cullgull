@@ -1,5 +1,5 @@
 /** The photos a right-click acts on, and where it was. */
-export class AlbumMenuTarget {
+export class PhotoMenuTarget {
   constructor(
     readonly photoIds: readonly string[],
     readonly x: number,
@@ -11,7 +11,7 @@ export class AlbumMenuTarget {
     photoId: string,
     selectedIds: ReadonlySet<string>,
     { x, y }: { x: number; y: number },
-  ): AlbumMenuTarget {
-    return new AlbumMenuTarget(selectedIds.has(photoId) ? [...selectedIds] : [photoId], x, y)
+  ): PhotoMenuTarget {
+    return new PhotoMenuTarget(selectedIds.has(photoId) ? [...selectedIds] : [photoId], x, y)
   }
 }

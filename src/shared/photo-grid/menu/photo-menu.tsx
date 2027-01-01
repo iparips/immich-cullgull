@@ -1,11 +1,11 @@
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import type { AlbumMenuTarget } from './album-menu-target'
+import type { PhotoMenuTarget } from './photo-menu-target'
 import { useModal } from './use-modal'
 
 interface PhotoMenuProps {
   /** Names the photos it acts on, as its heading and for screen readers. */
   heading: string
-  target: AlbumMenuTarget
+  target: PhotoMenuTarget
   onClose: () => void
   /** What the page offers to do with the photos. */
   children: ReactNode

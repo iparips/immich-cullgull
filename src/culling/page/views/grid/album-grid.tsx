@@ -1,6 +1,6 @@
 import type { PageApi } from '../../../page-api'
 import type { NamedAlbum } from '../../../../shared/wire/models/album-summary'
-import { useAlbumMenu, useThumbnailSize } from '../../../../shared/photo-grid'
+import { usePhotoMenu, useThumbnailSize } from '../../../../shared/photo-grid'
 import type { GridArrangement } from '../../hooks/grid/grid-arrangement'
 import { type AlbumGridPorts, useAlbumGrid } from '../../hooks/grid/use-album-grid'
 import { ShortcutsPane } from '../../../../shared/keyboard'
@@ -23,7 +23,7 @@ export function AlbumGrid(props: AlbumGridProps) {
   const { session, arrangement, onArrange, canDeleteUnpicked, notice, api, openAlbum } = props
   const grid = useAlbumGrid(props)
   const thumbnails = useThumbnailSize()
-  const { target, handleContextMenu, close } = useAlbumMenu(grid.selection.selectedIds)
+  const { target, handleContextMenu, close } = usePhotoMenu(grid.selection.selectedIds)
   return (
     <div className="grid-layout">
       <PhotoCells

@@ -3,7 +3,7 @@ import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../../shared/wire/models/timeline'
 import type { AlbumNavigation } from '../hooks/address/use-page-address'
 import { useReplacedAddress } from '../hooks/address/use-replaced-address'
-import { useAlbumMenu } from '../../../shared/photo-grid'
+import { usePhotoMenu } from '../../../shared/photo-grid'
 import { useBlurOnClick } from '../../../shared/keyboard'
 import { useScreen } from '../hooks/use-screen'
 import type { CullSession } from '../session/cull-session'
@@ -30,7 +30,7 @@ interface AlbumScreenProps {
  */
 export function AlbumScreen(props: AlbumScreenProps) {
   const { api, session, navigation, name } = props
-  const { target, handleContextMenu, close } = useAlbumMenu(NONE_SELECTED)
+  const { target, handleContextMenu, close } = usePhotoMenu(NONE_SELECTED)
   const openAlbum = { id: navigation.address.albumId, name }
   return (
     <>
