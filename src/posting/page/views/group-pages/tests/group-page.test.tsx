@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aServerLimits } from '../../../../testUtils/a-pixelfed-account'
 import { aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
@@ -77,6 +77,22 @@ describe('GroupPage', () => {
     expect(fake.saveAltText).toHaveBeenCalledWith(12, 'b', 'A tram')
   })
 
+  it('saves to the group shown when the address leads from one group to another', async () => {
+    const groups = [12, 13].map((postId) => aGroupView({ postId, name: `group ${postId}`, photos }))
+    const fake = renderPosts(anAlbumView({ limits, groups }), '#/groups/12')
+    await screen.findByRole('heading', { name: 'group 12' })
+
+    act(() => {
+      window.history.replaceState(null, '', '/#/groups/13')
+      window.dispatchEvent(new Event('hashchange'))
+    })
+    type('Caption', 'Trams')
+    fireEvent.blur(screen.getByLabelText('Caption'))
+
+    await screen.findByText('Saved')
+    expect(fake.saveCaption.mock.calls).toEqual([[13, 'Trams']])
+  })
+
   it('says why a text was not saved', async () => {
     const fake = await renderGroup()
     fake.saveCaption.mockRejectedValue(new Error('Something went wrong.'))
@@ -104,6 +120,16 @@ describe('GroupPage', () => {
 
     await screen.findByText('Immich has no preview of a.jpg yet.')
     expect(screen.queryByRole('img', { name: 'a.jpg' })).toBeNull()
+  })
+
+  it('cannot be refreshed again while Immich is read', async () => {
+    const fake = await renderGroup()
+    fake.refresh.mockReturnValue(new Promise(() => {}))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
+
+    const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Refreshing' })
+    expect(button.disabled).toBe(true)
   })
 
   it('leads to all groups when a refresh no longer finds the group', async () => {

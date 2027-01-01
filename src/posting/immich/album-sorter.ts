@@ -83,8 +83,8 @@ export class AlbumSorter {
     return this.tagNames.get(assetId) ?? []
   }
 
-  private static orderByTimeTaken(photos: AlbumAsset[]): AlbumAsset[] {
-    return photos.sort(
+  private static orderByTimeTaken(photos: readonly AlbumAsset[]): AlbumAsset[] {
+    return photos.toSorted(
       (a, b) =>
         Date.parse(a.fileCreatedAt) - Date.parse(b.fileCreatedAt) || a.id.localeCompare(b.id),
     )

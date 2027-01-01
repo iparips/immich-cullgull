@@ -82,6 +82,20 @@ describe('GroupReader', () => {
       })
     })
 
+    it('searches four tags at a time', async () => {
+      const { sender, sendJson } = aFakeSender()
+      const tags = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, value: `cullgull/${id}` }))
+      sendJson.mockResolvedValueOnce(tags).mockReturnValue(new Promise(() => {}))
+      const pattern = new TagPattern()
+      const tagReader = new PostTagReader(sender, pattern)
+
+      void new GroupReader(tagReader, new AssetSearcher(sender), pattern).readGroups('album-1')
+      await new Promise((resolveFn) => setTimeout(resolveFn))
+
+      const searches = sendJson.mock.calls.filter(([, path]) => path === '/api/search/metadata')
+      expect(searches).toHaveLength(4)
+    })
+
     it('returns groups by name, with their photos in the order taken', async () => {
       const groups = await readIds([
         anAsset('late', [TRAMS], { fileCreatedAt: '2026-05-01T12:00:00.000Z' }),

@@ -15,7 +15,8 @@ export class LimitsRefresher {
       .readLimits(account.server)
       .catch(LimitsRefresher.returnPixelfedError)
     if (limits instanceof PixelfedError) return limits
-    this.accounts.saveLimits(limits)
+    // Another account may have been connected while the server was answering.
+    if (this.accounts.find()?.server === account.server) this.accounts.saveLimits(limits)
     return null
   }
 
