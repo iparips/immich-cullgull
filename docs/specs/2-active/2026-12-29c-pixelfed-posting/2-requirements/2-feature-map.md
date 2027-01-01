@@ -1,11 +1,11 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Feature Map
 
-How the [requirements](1-requirements.md) split into features. The numbers are the order they were first planned in. The work sequence will say what is built when.
+How the [requirements](1-requirements.md) split into features. The numbers are the order they were first planned in. The work sequence will say what is built when, starting with the first release below.
 
 | Feature                                                                          | What the user can do once it is built                                                   | Size |
 |----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|------|
@@ -17,7 +17,7 @@ How the [requirements](1-requirements.md) split into features. The numbers are t
 | 6. [Queue and schedule](../6-features/6-queue-and-schedule/index.md)             | Approve many groups ahead, and have one go out at each posting time                     | L    |
 | 7. [Suggested text and Inbox](../6-features/7-suggested-text-and-inbox/index.md) | Review text Mistral wrote instead of typing it, and see in one list what needs them     | M    |
 
-Features 1 to 3 give the whole flow: tag photos in Immich, write the text, publish. Each of the others improves it, and is worth having without the rest.
+The first release is built in this order, per [P1](4-decisions.md#p1-into-which-features-is-the-work-split-resolved-2027-01-01): Connecting Pixelfed, Groups and captions, Ungrouped, Publishing. It gives the whole flow: group photos in Cullgull, write the text, publish. Each of the others improves it, and is worth having without the rest.
 
 ## Where One Stops and the Next Starts
 
