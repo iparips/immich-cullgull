@@ -5,6 +5,7 @@ import {
   AccountRepository,
   AccountStatusReader,
   AppRepository,
+  type PixelfedClients,
   SignInRepository,
 } from '../accounts'
 import {
@@ -15,45 +16,55 @@ import {
   SignInClient,
 } from '../pixelfed'
 import { TokenCipher } from '../secrets'
-import { ConnectionRoutes, type PostingConfig, PostingRoutes, PostingServer } from '../server'
-import { PostingSchema, type SqlDatabase } from '../store'
+import {
+  ConnectionRoutes,
+  PhotoRoutes,
+  type PostingConfig,
+  PostingRoutes,
+  PostingServer,
+  PostRoutes,
+} from '../server'
+import { PostingSchema } from '../store'
+import { PostServicesFactory } from './post-services-factory'
+import type { PostingParts } from './posting-parts'
 
-export interface PostingParts {
-  config: PostingConfig
-  database: SqlDatabase
-  repoRoot: string
-  fetchFn: FetchFn
-  logger: Logger
+interface ConnectorParts {
+  clients: PixelfedClients
+  apps: AppRepository
+  accounts: AccountRepository
 }
 
 export class PostingServerFactory {
   /** Runs PostingSchema.migrate first. */
   static build(parts: PostingParts): PostingServer {
-    PostingSchema.migrate(parts.database)
-    return new PostingServer(
-      new RequestGuard([parts.config.host], 'the Posts page'),
-      new PostingRoutes(PostingServerFactory.buildConnectionRoutes(parts).routes),
-      new StaticFiles(`${parts.repoRoot}/dist/posting`),
-      parts.logger,
-    )
-  }
-
-  private static buildConnectionRoutes(parts: PostingParts): ConnectionRoutes {
     const { config, database, repoRoot, fetchFn, logger } = parts
+    PostingSchema.migrate(database)
     const cipher = new TokenCipher(`${repoRoot}/secrets/posting.key`)
     const accounts = new AccountRepository(database, cipher)
+    const clients = PostingServerFactory.buildClients(config, fetchFn)
+    const connector = { clients, apps: new AppRepository(database, cipher), accounts }
+    const services = PostServicesFactory.build(parts, accounts, clients.limits)
+    const routes = [
+      ...PostingServerFactory.buildConnectionRoutes(connector, logger).routes,
+      ...new PostRoutes(services).routes,
+      ...new PhotoRoutes(services).routes,
+    ]
+    const guard = new RequestGuard([config.host], 'the Posts page')
+    const files = new StaticFiles(`${repoRoot}/dist/posting`)
+    return new PostingServer(guard, new PostingRoutes(routes), files, logger)
+  }
+
+  private static buildConnectionRoutes(
+    { clients, apps, accounts }: ConnectorParts,
+    logger: Logger,
+  ): ConnectionRoutes {
     const signIns = new SignInRepository(Date.now)
-    const connector = new AccountConnector(
-      PostingServerFactory.buildClients(config, fetchFn),
-      new AppRepository(database, cipher),
-      accounts,
-      signIns,
-    )
+    const connector = new AccountConnector(clients, apps, accounts, signIns)
     const statusReader = new AccountStatusReader(accounts, signIns, Date.now)
     return new ConnectionRoutes(connector, statusReader, signIns, logger)
   }
 
-  private static buildClients(config: PostingConfig, fetchFn: FetchFn) {
+  private static buildClients(config: PostingConfig, fetchFn: FetchFn): PixelfedClients {
     const sender = new PixelfedRequestSender(fetchFn)
     const callbackUrl = `http://${config.host}/pixelfed/callback`
     return {

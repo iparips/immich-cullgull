@@ -1,4 +1,4 @@
-export { AccountConnector } from './account-connector'
+export { AccountConnector, type PixelfedClients } from './account-connector'
 export { AccountRepository } from './account-repository'
 export { AccountStatusReader } from './account-status-reader'
 export { AppRepository } from './app-repository'

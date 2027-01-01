@@ -1,4 +1,7 @@
 export { ConnectionRoutes } from './routes/connection-routes'
+export { PhotoRoutes } from './routes/photo-routes'
+export { PostRoutes } from './routes/post-routes'
+export type { PostServices } from './routes/post-services'
 export { PostingConfig } from './posting-config'
 export { PostingRoutes } from './routes/posting-routes'
 export { PostingServer } from './posting-server'

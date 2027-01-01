@@ -1,4 +1,4 @@
-import type { GroupPhotoView, GroupView } from '../wire/models/posts-view'
+import type { GroupPhotoView, GroupView, PostsView } from '../wire/models/posts-view'
 
 export function aPhotoView(fields: Partial<GroupPhotoView> = {}): GroupPhotoView {
   return {
@@ -20,6 +20,23 @@ export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
     caption: 'Trams at night',
     photos: [aPhotoView()],
     videoCount: 0,
+    ...fields,
+  }
+}
+
+/** No account yet, unless a test gives it limits. */
+export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
+  return {
+    album: null,
+    readAt: null,
+    limits: null,
+    groups: [],
+    strayTags: [],
+    tagPattern: {
+      shape: 'cullgull/{year}-{month}/{title}',
+      example: 'cullgull/2026-12/lisbon-trams',
+    },
+    limitsWarning: null,
     ...fields,
   }
 }
