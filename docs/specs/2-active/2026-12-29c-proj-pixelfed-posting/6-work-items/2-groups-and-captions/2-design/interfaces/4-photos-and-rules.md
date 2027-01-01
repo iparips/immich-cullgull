@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 # Interfaces: Photos and Rules
@@ -41,20 +41,21 @@ sharp's EXIF groups are IFD0 for Make and Model, and IFD2 for LensModel, FNumber
 
 ## Rules
 
-src/posting/rules/, which the page imports too, so it stays free of Bun.
+src/posting/rules/, which the page imports too, so it stays free of Bun. TagPattern (Posting, new), in [2-reading-immich.md](2-reading-immich.md#the-shape-of-a-tag), is here as well.
 
 ```typescript
 export class CharacterCount { // character-count.ts
   static count(text: string): number {}
 }
-export class PostProblem { // models/post-problem.ts
-  constructor(readonly message: string, /** Null for the caption. */ readonly assetId: string | null) {}
-}
 export class PostChecker { // post-checker.ts
   constructor(private readonly limits: ServerLimits) {}
-  /** Problems in the order of the table in 2-photos-and-text.md. Empty when the group may go. */
-  findProblems(group: GroupView): PostProblem[] {}
+  /** Messages, in the order of the table in 2-photos-and-text.md. Empty when the group may go. */
+  findProblems(group: GroupView): string[] {}
+  /** The first photos in order, as many as the server takes. */
+  listSentPhotos(group: GroupView): readonly GroupPhotoView[] {}
   /** Whether Pixelfed would strip part of the caption as an HTML tag. */
   static looksLikeHtml(caption: string): boolean {}
 }
 ```
+
+The wording of each message goes to PostProblems in post-problems.ts, private to the package, as SignInMessages (Posting) does for a sign-in.

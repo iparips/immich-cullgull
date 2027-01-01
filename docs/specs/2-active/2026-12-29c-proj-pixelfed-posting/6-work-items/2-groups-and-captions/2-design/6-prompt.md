@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Design Prompt
 
-Paste the block into a fresh session at the root of a worktree on the branch groups-and-captions. The design was written on 29 December 2026, and this brings it up to date.
+Paste the block into a fresh session at the root of a worktree on the branch groups-and-captions. The design was written on 29 December 2026, and this brought it up to date. Spent on 1 January 2027.
 
 ```text
 Review the requirements, then revise the design, of the work item in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-work-items/2-groups-and-captions. Write no production code, and change nothing under src.

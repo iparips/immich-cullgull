@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Decisions: Groups, Captions and Prepared Photos
@@ -17,7 +17,7 @@ Neither option: the tags get a fixed shape instead, cullgull/month/title, such a
 - The month is only a namespace. Cullgull never reads it as a date, and the history holds the day of publishing.
 - Whether a post was published stays in Cullgull's database, not in tags. A tag taken off by mistake could otherwise lead to a second post.
 
-The user has since asked for the shape to be set in Settings, which [D4](../../4-settings/1-requirements/3-decisions.md) records. It replaces the fixed shape, and the month and title below cullgull are only its suggested value.
+The user has since asked for the shape to be set in Settings, which [D4](../../4-settings/1-requirements/3-decisions.md) records. It makes the shape a pattern, cullgull/{year}-{month}/{title}, whose year is four digits and month 01 to 12. Until Settings is built, that pattern is fixed, and a tag that does not fit it is no group. The other rules above stand.
 
 The problem and options below use the post/ prefix the specs had before.
 
