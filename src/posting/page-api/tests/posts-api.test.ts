@@ -91,8 +91,18 @@ describe('PostsApi', () => {
       })
     })
 
-    it("gives the picture's path from getPhotoUrl", () => {
-      expect(PostsApi.getPhotoUrl('key-1')).toBe('/api/photos/key-1')
+    it('puts the IDs in order from saveOrder, and returns the view', async () => {
+      const answer = await api.saveOrder(12, ['b', 'a'])
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts/12/order', {
+        method: 'PUT',
+        body: '{"assetIds":["b","a"]}',
+      })
+      expect(answer).toEqual(view)
+    })
+
+    it("gives the picture's path, with its position, from getPhotoUrl", () => {
+      expect(PostsApi.getPhotoUrl('key-1', 2)).toBe('/api/photos/key-1?position=2')
     })
 
     it("gives the server's message from readPhotoFailure when it refuses the picture", async () => {

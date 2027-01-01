@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Acceptance Criteria: Publishing
@@ -16,7 +16,7 @@ updated: 2026-12-31
 ```gherkin
 Given a caption with a hashtag, and alt text on the first photo
 When  the user presses "Publish now" and confirms
-Then  one post on Pixelfed holds the four photos in the order taken, with that caption and alt text
+Then  one post on Pixelfed holds the four photos in the order the group's page shows, with that caption and alt text
 And   the history links to it
 ```
 

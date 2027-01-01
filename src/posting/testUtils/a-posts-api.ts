@@ -27,6 +27,7 @@ function mockPosts(api: PostsApi, postsView: PostsView) {
     refresh: vi.spyOn(api, 'refresh').mockResolvedValue(postsView),
     saveCaption: vi.spyOn(api, 'saveCaption').mockResolvedValue(),
     saveAltText: vi.spyOn(api, 'saveAltText').mockResolvedValue(),
+    saveOrder: vi.spyOn(api, 'saveOrder').mockResolvedValue(postsView),
     readPhotoFailure: vi.spyOn(api, 'readPhotoFailure').mockResolvedValue(null),
   }
 }

@@ -26,6 +26,7 @@ export function aFakePostServices() {
     posts: {
       saveCaption: vi.fn<PostRepository['saveCaption']>(),
       saveAltText: vi.fn<PostRepository['saveAltText']>(),
+      saveOrder: vi.fn<PostRepository['saveOrder']>(),
     },
     preparedRepository: { deleteAllBut: vi.fn<PreparedPhotoRepository['deleteAllBut']>() },
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },

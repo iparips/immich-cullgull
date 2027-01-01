@@ -6,7 +6,7 @@ import type { GroupView } from '../../../wire/models/posts-view'
 import { GroupContents } from '../../group-contents'
 import type { Posts } from '../../hooks/use-posts'
 import { CaptionBox } from './caption-box'
-import { PhotoCard } from './photo-card'
+import { GroupPhotos } from './group-photos'
 import { RefreshButton } from './refresh-button'
 
 interface GroupPageProps {
@@ -27,9 +27,7 @@ export function GroupPage({ api, posts, group, limits }: GroupPageProps): ReactN
       </>
     )
   }
-  const checker = new PostChecker(limits)
-  const problems = checker.findProblems(group)
-  const sentPhotos = checker.listSentPhotos(group)
+  const problems = new PostChecker(limits).findProblems(group)
   return (
     <>
       <div className="group-heading">
@@ -46,20 +44,7 @@ export function GroupPage({ api, posts, group, limits }: GroupPageProps): ReactN
           ))}
         </ul>
       )}
-      <ol className="photos">
-        {group.photos.map((photo, index) => (
-          <PhotoCard
-            key={photo.assetId}
-            api={api}
-            posts={posts}
-            postId={group.postId}
-            photo={photo}
-            position={index + 1}
-            limits={limits}
-            isSent={sentPhotos.includes(photo)}
-          />
-        ))}
-      </ol>
+      <GroupPhotos api={api} posts={posts} group={group} limits={limits} />
       <CaptionBox api={api} posts={posts} group={group} limits={limits} />
     </>
   )

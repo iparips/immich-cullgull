@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Publish a group to Pixelfed, once
@@ -21,7 +21,7 @@ The requirements changed on 2026-12-31, after this design was written and review
 - The schedule publishes too, so sending a group must not depend on the page or its confirmation.
 - The History is a page of its own.
 - A photo published before is marked, with links to its earlier posts, and a published group no longer counts as a second group. So the design has to find earlier posts by photo.
-- It merges after [Ungrouped](../5-ungrouped/index.md), per the [delivery plan](../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two). It builds what needs both, and its migration takes the number after Ungrouped's, no longer 3.
+- It merges after [Ungrouped](../5-ungrouped/index.md), per the [delivery plan](../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two). It builds what needs both, and its migration takes the number after Ungrouped's, no longer 3, which [reordering](../2-groups-and-captions/1-requirements/1-requirements.md#choosing-the-photos) took.
 - It adds an empty Settings page last, so that [Suggested text](../7-suggested-text-and-inbox/index.md) and [the Queue](../6-queue-and-schedule/index.md) can be built at the same time.
 - Every time names its zone and shows in the browser's until one is saved, per [Dates and times](../../2-requirements/1-requirements.md#dates-and-times). The design shows it in the browser's zone, unnamed.
 

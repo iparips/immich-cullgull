@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Requirements: Posting to Pixelfed
@@ -24,7 +24,7 @@ From an album in Immich to posts on one Pixelfed account: grouping photos, writi
 
 - One Immich album is the source. Photos outside it are never posted, even when tagged.
 - One tag in Immich makes one group, and one post. The tag's shape is a pattern, cullgull/{year}-{month}/{title} until the user can change it.
-- A group's photos in the album go out in the order they were taken.
+- A group's photos in the album go out in the order they were taken, or in the order the user saved with "Reorder" on the group's page. Photos that join after that go last.
 - A tag makes one post, ever. Once published, its group moves to the History, and photos given that tag later are not posted.
 - Groups lists every group that is neither queued nor published. One that failed, or whose result is unknown, stays there with its reason. The Queue lists the approved ones, and the History the published ones.
 - A group cannot be published while it holds a photo that is in another unpublished group too. The page names the photo and the reason.

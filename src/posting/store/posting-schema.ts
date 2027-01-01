@@ -33,10 +33,14 @@ const CREATE_PHOTO = `CREATE TABLE photo (
   alt_text TEXT NOT NULL DEFAULT '', PRIMARY KEY (post_id, asset_id)
 )`
 
+// Null until the user saves an order. A photo that joins the group later has none, and goes last.
+const ADD_CHOSEN_POSITION = 'ALTER TABLE photo ADD COLUMN chosen_position INTEGER'
+
 /** A released migration never changes: a later one alters what it made. */
 const MIGRATIONS: readonly (readonly string[])[] = [
   [CREATE_APP, CREATE_ACCOUNT],
   [CREATE_ALBUM_CHOICE, CREATE_POST, CREATE_PHOTO],
+  [ADD_CHOSEN_POSITION],
 ]
 
 export class PostingSchema {

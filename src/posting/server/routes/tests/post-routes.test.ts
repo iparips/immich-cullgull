@@ -106,4 +106,20 @@ describe('PostRoutes', () => {
       },
     )
   })
+
+  describe('PUT /api/posts/{id}/order', () => {
+    it('saves the order and returns the view', async () => {
+      const response = await send('PUT', '/api/posts/12/order', '{"assetIds":["b","a"]}')
+
+      expect(fake.posts.saveOrder).toHaveBeenCalledWith(12, ['b', 'a'])
+      expect(await response.json()).toEqual(view)
+    })
+
+    it.each(['{"assetIds":"b"}', '{"assetIds":["b",1]}', 'null', 'not JSON'])(
+      'throws BadRequest when the body is %s',
+      async (body) => {
+        await expect(send('PUT', '/api/posts/12/order', body)).rejects.toThrow(BadRequest)
+      },
+    )
+  })
 })

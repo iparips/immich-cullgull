@@ -41,13 +41,20 @@ export class PostsApi {
     return this.saveText(`/api/posts/${postId}/photos/${assetId}/alt-text`, { altText })
   }
 
-  static getPhotoUrl(preparedKey: string): string {
-    return `/api/photos/${preparedKey}`
+  async saveOrder(postId: number, assetIds: readonly string[]): Promise<PostsView> {
+    const body = JSON.stringify({ assetIds })
+    const response = await this.client.send(`/api/posts/${postId}/order`, { method: 'PUT', body })
+    return (await response.json()) as PostsView
+  }
+
+  /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */
+  static getPhotoUrl(preparedKey: string, position: number): string {
+    return `/api/photos/${preparedKey}?position=${position}`
   }
 
   /** Asks for the picture again, and gives the server's message. Null when it now answers. */
   readPhotoFailure(preparedKey: string): Promise<string | null> {
-    return this.client.send(PostsApi.getPhotoUrl(preparedKey), {}).then(
+    return this.client.send(`/api/photos/${preparedKey}`, {}).then(
       () => null,
       (error: Error) => error.message,
     )

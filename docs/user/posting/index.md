@@ -33,6 +33,15 @@ Anyone using this computer can open the page, since it has no login.
 - A group cannot be published while one of its photos is in another group too, or has a tag below the title. The page names the photo.
 - When a group holds more photos than your server takes, the page marks the ones that will not be sent.
 
+## Changing the Order
+
+1. On a group's page, press "Reorder". A handle appears on each photo.
+2. Drag the photos by their handles into the order you want. The arrow keys also move the photo whose handle is selected.
+3. Press "Save order". Leaving the page before that keeps the old order.
+
+- "Refresh" keeps your order. Photos that join the group later go last.
+- When a group holds more photos than your server takes, the last ones are left out, so the order decides which ones go.
+
 ## Writing the Caption
 
 Type a caption, and alt text for each photo. Both are saved as you type. The page counts characters against your own server's limits, which it reads on "Refresh", and lists what would stop the group from being published.

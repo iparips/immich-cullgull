@@ -245,6 +245,39 @@ ul.notice {
   text-align: center;
 }
 
+.reorder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Else dragging over a caption or a number selects it. */
+.photos[data-reordering='true'] {
+  user-select: none;
+}
+
+.photos li[data-dragged='true'] .picture {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.handle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 10px;
+  background: var(--background);
+  font-size: 20px;
+  line-height: 1.2;
+  cursor: grab;
+  touch-action: none;
+}
+
+.photos:has([data-dragged='true']),
+.photos:has([data-dragged='true']) .handle {
+  cursor: grabbing;
+}
+
 .under-text {
   display: flex;
   justify-content: space-between;

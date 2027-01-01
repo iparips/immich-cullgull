@@ -31,9 +31,9 @@ describe('GroupPage', () => {
 
     expect(screen.getByText('3 photos, 1 video left out')).toBeDefined()
     expect(screen.getAllByRole('img').map((image) => image.getAttribute('src'))).toEqual([
-      '/api/photos/key-a',
-      '/api/photos/key-b',
-      '/api/photos/key-c',
+      '/api/photos/key-a?position=1',
+      '/api/photos/key-b?position=2',
+      '/api/photos/key-c?position=3',
     ])
     expect(screen.queryByRole('list', { name: 'Problems' })).toBeNull()
   })

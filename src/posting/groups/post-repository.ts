@@ -1,7 +1,7 @@
 import type { CameraDetails } from '../immich/models/camera-details'
 import type { FoundGroup } from '../immich/models/found-group'
 import { PostingRefusal } from '../models/posting-refusal'
-import type { SqlDatabase } from '../store'
+import { type SqlDatabase, SqlTransaction } from '../store'
 import { FoundGroupWriter } from './found-group-writer'
 import type { Post } from './models/post'
 import { PostPhoto } from './models/post-photo'
@@ -9,7 +9,7 @@ import { PostPhoto } from './models/post-photo'
 const LIST_IN_ALBUM = `SELECT * FROM post WHERE video_count > 0
   OR id IN (SELECT post_id FROM photo WHERE position IS NOT NULL)`
 const LIST_PHOTOS = `SELECT * FROM photo WHERE post_id = ? AND position IS NOT NULL
-  ORDER BY position`
+  ORDER BY chosen_position IS NULL, chosen_position, position`
 
 interface PostRow {
   id: number
@@ -63,6 +63,19 @@ export class PostRepository {
     if (!this.database.prepare(sql).get(altText, postId, assetId)) {
       throw PostingRefusal.notHere()
     }
+  }
+
+  /** All or none. Throws PostingRefusal when the post lacks one of the photos. */
+  saveOrder(postId: number, assetIds: readonly string[]): void {
+    const sql = `UPDATE photo SET chosen_position = ? WHERE post_id = ? AND asset_id = ?
+      RETURNING asset_id`
+    SqlTransaction.run(this.database, () =>
+      assetIds.forEach((assetId, index) => {
+        if (!this.database.prepare(sql).get(index + 1, postId, assetId)) {
+          throw PostingRefusal.notHere()
+        }
+      }),
+    )
   }
 
   private buildPost({ id, tag_name, caption, video_count }: PostRow): Post {

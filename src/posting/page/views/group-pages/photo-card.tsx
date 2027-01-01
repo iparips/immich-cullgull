@@ -13,8 +13,13 @@ interface PhotoCardProps {
   postId: number
   photo: GroupPhotoView
   position: number
+  /** What the server names the picture's file after. */
+  savedPosition: number
   limits: ServerLimits
   isSent: boolean
+  isDragged: boolean
+  /** What to move it by, over the picture. */
+  handle: ReactNode
 }
 
 /** A photo as it will be sent, with its number and its alt text. */
@@ -24,14 +29,19 @@ export function PhotoCard(props: PhotoCardProps): ReactNode {
   const { failure, reportError } = usePhotoFailure(api, preparedKey)
   const boxId = `alt-text-${assetId}`
   return (
-    <li data-sent={isSent}>
+    <li data-asset-id={assetId} data-sent={isSent} data-dragged={props.isDragged}>
       <div className="picture">
         {failure === null ? (
-          <img src={PostsApi.getPhotoUrl(preparedKey)} alt={fileName} onError={reportError} />
+          <img
+            src={PostsApi.getPhotoUrl(preparedKey, props.savedPosition)}
+            alt={fileName}
+            onError={reportError}
+          />
         ) : (
           <p>{failure}</p>
         )}
         <span className="position">{position}</span>
+        {props.handle}
       </div>
       <label htmlFor={boxId} className="unseen">{`Alt text of photo ${position}`}</label>
       <SavedTextBox

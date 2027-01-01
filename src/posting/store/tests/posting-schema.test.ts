@@ -47,7 +47,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(['account', 'album_choice', 'app', 'photo', 'post'])
-      expect(readVersion(database)).toBe(2)
+      expect(readVersion(database)).toBe(3)
     })
 
     it('keeps the account when the database was migrated before', () => {
@@ -69,7 +69,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(['account', 'album_choice', 'app', 'photo', 'post'])
-      expect(readVersion(database)).toBe(2)
+      expect(readVersion(database)).toBe(3)
       const row = database.prepare('SELECT username FROM account').get() as { username: string }
       expect(row.username).toBe('ada')
     })

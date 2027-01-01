@@ -23,6 +23,11 @@ export class PostRoutes {
       path: /^\/api\/posts\/(\d+)\/photos\/([^/]+)\/alt-text$/,
       answerFn: (request, [postId, assetId]) => this.saveAltText(request, Number(postId), assetId),
     },
+    {
+      method: 'PUT',
+      path: /^\/api\/posts\/(\d+)\/order$/,
+      answerFn: (request, [postId]) => this.saveOrder(request, Number(postId)),
+    },
   ]
 
   constructor(private readonly services: PostServices) {}
@@ -63,5 +68,10 @@ export class PostRoutes {
     const { altText } = await RequestTexts.read(request, 'altText')
     this.services.posts.saveAltText(postId, assetId, altText)
     return new Response(null, { status: NO_CONTENT })
+  }
+
+  private async saveOrder(request: Request, postId: number): Promise<Response> {
+    this.services.posts.saveOrder(postId, await RequestTexts.readList(request, 'assetIds'))
+    return this.readPosts()
   }
 }

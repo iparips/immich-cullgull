@@ -10,6 +10,7 @@ export interface ReadPostsView {
   isReading: boolean
   /** Shows the view once it answers. Until then, and when it fails, the one before stays. */
   replaceView: (answer: Promise<PostsView>) => void
+  showView: (view: PostsView) => void
 }
 
 export function usePostsView(api: PostsApi): ReadPostsView {
@@ -23,5 +24,5 @@ export function usePostsView(api: PostsApi): ReadPostsView {
     setIsReading(true)
     void answer.then(setView, showError).finally(() => setIsReading(false))
   }
-  return { view, failure, isReading, replaceView }
+  return { view, failure, isReading, replaceView, showView: setView }
 }

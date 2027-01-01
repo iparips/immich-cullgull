@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Requirements: Groups and Captions
@@ -26,7 +26,7 @@ A group is only worth publishing once its photos and words are right. Today the 
 - Photos are grouped by giving them the same tag in Immich or Lightroom, of the shape cullgull/{year}-{month}/{title}. The year is four digits, the month 01 to 12, and the title any text without a slash. [Settings](../../4-settings/index.md) will let the user change the shape.
 - To take a photo out of a group, the user removes its tag in Immich, until [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md#taking-a-photo-out-of-a-group) adds a button for it.
 - "Refresh" reads the album again. The page says when it was last read.
-- Each group's photos show in the order they were taken.
+- Each group's photos show in the order they were taken, until the user changes it with "Reorder", which was added on 2027-01-02, after the build.
 - A photo with a tag under cullgull, but none that fits the shape, is in no group. The page says how many there are and what tag they have.
 - A photo in two groups stops both. Each group's page names the photo and its other tag.
 - A tag below a title, such as cullgull/2026-12/lisbon-trams/night, puts its photo in the title's group and stops that group, per [D2](../2-design/4-decisions.md).
