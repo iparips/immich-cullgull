@@ -7,7 +7,7 @@ updated: 2027-01-01
 
 ## The Shape Of A Tag
 
-src/posting/rules/tag-pattern.ts. The page may import this package, so it stays free of Bun. PostingServerFactory (Posting) makes the one instance, and everything else is given it, so Settings changes one place.
+src/posting/rules/tag-pattern.ts. The page may import this package, so it stays free of Bun. PostServicesFactory (Posting, new) makes the one instance, and everything else is given it, so Settings changes one place.
 
 ```typescript
 export class TagPattern {

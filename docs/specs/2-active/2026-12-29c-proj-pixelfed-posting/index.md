@@ -19,7 +19,7 @@ Active.
 | Work item                                                                       | Requirements | Design     | Build      | State                 |
 |---------------------------------------------------------------------------------|--------------|------------|------------|-----------------------|
 | 1. [Connecting Pixelfed](6-work-items/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                 |
-| 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | 2027-01-01   | 2027-01-01 | no         | Ready to build        |
+| 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | 2027-01-01   | 2027-01-01 | no         | Built, not reviewed   |
 | 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | 2027-01-01 | 2027-01-01 | Enabling. Built       |
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted  |
 | 3. [Publishing](6-work-items/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised  |

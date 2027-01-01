@@ -104,6 +104,8 @@ export class PostServicesFactory { // src/posting/wiring/post-services-factory.t
 }
 ```
 
+It also makes the one TagPattern (Posting, new), and gives it to all that need it.
+
 | Argument                              | Comes from                                                                                                                  |
 |---------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
 | accounts                              | The AccountRepository that buildConnectionRoutes makes today. PostingServerFactory.build makes it now, and gives it to both |
