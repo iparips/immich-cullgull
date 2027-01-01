@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # User Flows
@@ -32,9 +32,9 @@ The wireframes leave the time zone out of dates and times. The page always shows
 
 ## Changing Settings Later
 
-Four separate cases: a new tag pattern, one that cannot work, access that is about to expire, and the posting times.
+Five separate cases: a new tag pattern, one that cannot work, access that is about to expire, the posting times, and a group's page while suggestions are off.
 
-![A new tag pattern with its warning, a pattern without a title, access about to expire, and the posting times](3-settings-changes.svg)
+![A new tag pattern with its warning, a pattern without a title, access about to expire, the posting times, and a group with no suggested text](3-settings-changes.svg)
 
 ## Inbox
 
