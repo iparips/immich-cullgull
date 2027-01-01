@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Interfaces
 
-Only what is new or changed. Every other class and hook moves with its signature as it is, to the path [6-tasks.md](6-tasks.md) gives. [4-interfaces-grid-and-menu.md](4-interfaces-grid-and-menu.md) has the grid, the menu and culling's side.
+Only what is new or changed. Every other class and hook moves with its signature as it is, to the path [5-tasks.md](5-tasks.md) gives. [4-interfaces-grid-and-menu.md](4-interfaces-grid-and-menu.md) has the grid, the menu and culling's side.
 
 ## keyboard
 

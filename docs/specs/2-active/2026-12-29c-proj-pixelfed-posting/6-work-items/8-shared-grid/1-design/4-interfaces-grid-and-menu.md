@@ -67,7 +67,7 @@ The return type is inferred in the code, and written out here for the reader.
 
 ## PhotoMenu
 
-src/shared/photo-grid/menu/photo-menu.tsx is the dialog of AlbumMenu (Culling), with useModal and the press outside that closes it:
+src/shared/photo-grid/menu/photo-menu.tsx is the dialog of AlbumMenu (Culling), with useModal (Shared) and the press outside that closes it:
 
 ```typescript
 interface PhotoMenuProps {
@@ -87,11 +87,21 @@ Its classes are photo-menu and photo-menu-content, where AlbumMenu (Culling) has
 
 ## What Changes In Culling
 
+Every name here is Culling's, but for usePhotoGrid, PhotoGrid, PhotoCell, PhotoMenu and usePhotoMenu (Shared, new).
+
 No component that another culling file uses changes its props, but for the renamed type of AlbumMenu's target.
 
 - useAlbumGrid calls usePhotoGrid in place of usePhotoList and usePhotoSelection. It passes startSelectedIds and returnPlace from its ports, initialId and startId as it finds them now, and session.replacedPhotos. It gives useShortcuts the arrowShortcuts, then those of GridActions.buildShortcuts. What it returns stays the same.
 - PhotoCells keeps getGroupIndexes, and draws a PhotoGrid whose renderCellFn returns an AlbumCell. Its props become Omit<PhotoGridProps, 'labelsHeight' | 'renderCellFn'> with the session.
 - AlbumCell draws a PhotoCell around its marks, name and size. It passes PageApi.getImageUrl, which is static, so the function is the same one each time. AlbumCellProps extends PhotoCellState, and is no longer exported.
 - AlbumMenu draws a PhotoMenu around what it offers.
+- AlbumScreen, which opens AlbumMenu over an opened photo, changes its imports, then the hook's name. It still selects no photo.
 
-The construction sites of what changed are one each: CellImage in AlbumCell, usePhotoSelection in useAlbumGrid, and ThumbnailSize.cellHeight in PhotoCells' getListStyle. All three move behind shared code.
+The sites that use what changed:
+
+| What changes                                   | Used today in                                                     | After                                                                                     |
+|------------------------------------------------|-------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| CellImage gains getImageUrlFn                  | AlbumCell (Culling)                                               | PhotoCell (Shared, new), which AlbumCell gives it                                         |
+| usePhotoSelection takes replacedPhotos         | useAlbumGrid (Culling)                                            | usePhotoGrid (Shared, new), which useAlbumGrid gives session.replacedPhotos               |
+| ThumbnailSize.cellHeight becomes getCellHeight | getListStyle of PhotoCells (Culling), and the default in GridRows | getListStyle of PhotoGrid (Shared, new), given labelsHeight. GridRows has its own default |
+| useAlbumMenu becomes usePhotoMenu              | AlbumGrid and AlbumScreen (Culling)                               | The same two, with the same arguments                                                     |

@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Decisions: Shared Grid
 
-No decision is open. The user can still change the two choices that reach past this work item: the names in shared code, and the six tests that change more than an import. [2-design.md](2-design.md#choices-worth-knowing) and [5-unit-tests.md](5-unit-tests.md#tests-that-change-more-than-an-import) give the reasons.
+No decision is open. The user can still change the two choices that reach past this work item: the names in shared code, and the six tests that change more than an import. [2-design.md](2-design.md#choices-worth-knowing) and [unit-tests/1-index.md](unit-tests/1-index.md#tests-that-change-more-than-an-import) give the reasons.
 
 ## Assumptions
 
