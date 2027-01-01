@@ -9,11 +9,11 @@ updated: 2027-01-02
 
 Active.
 
-| Stage        | Reviewed   | Findings            |
-|--------------|------------|---------------------|
-| Requirements | 2027-01-02 | 9: 9 fixed          |
-| Design       | no         |                     |
-| Build        | no         |                     |
+| Stage        | Reviewed   | Findings   |
+|--------------|------------|------------|
+| Requirements | 2027-01-02 | 9: 9 fixed |
+| Design       | no         |            |
+| Build        | no         |            |
 
 Ungrouped shows the photos of the album that are in no group. The user selects several and names a group, which tags them in Immich. It leaves groups ready for text. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
@@ -21,5 +21,13 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [3-decisions.md](1-requirements/3-decisions.md) - three settled decisions: what becomes of the text of an old tag, where a published photo is picked to post again, and how a photo leaves a group
 - [4-review.md](1-requirements/4-review.md) - what the review of the requirements found
-- [1-prompt.md](2-design/1-prompt.md) - starts the session that reviews the requirements and writes the design
+- [1-prompt.md](2-design/1-prompt.md) - spent: it started the session that reviewed the requirements and wrote the design
+- [2-design.md](2-design/2-design.md) - the design, with what changes and the order of the calls
+- [3-tagging.md](2-design/3-tagging.md) - what is written to Immich, failures half-way, and "Undo"
+- [4-pages.md](2-design/4-pages.md) - what each page shows and says
+- [5-tasks-and-docs.md](2-design/5-tasks-and-docs.md) - the commits, and the text of the docs
+- [6-decisions.md](2-design/6-decisions.md) - the assumptions of the design
+- [interfaces](2-design/interfaces/1-index.md) - every class, type and changed signature
+- [unit-tests](2-design/unit-tests/1-index.md) - the test plan
+- [wireframes](2-design/wireframes/1-index.md) - every view it adds or changes
 - [Its user flow](../../3-wireframes/1-index.md#ungrouped) - the wireframes, step by step

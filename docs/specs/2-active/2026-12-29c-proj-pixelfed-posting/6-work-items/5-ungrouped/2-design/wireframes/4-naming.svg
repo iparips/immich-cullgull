@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+<rect width="1280" height="800" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="236" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Ungrouped 212</text>
+<text x="350" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<rect x="236" y="71" width="90" height="3" fill="#7db4ff"/>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1156.0" y="43.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="168" fill="#e8eaed" font-size="22" text-anchor="start" font-weight="700">December 2026</text>
+<rect x="24" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M24 182L220 332M220 182L24 332" stroke="#454c55"/>
+<rect x="230" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M230 182L426 332M426 182L230 332" stroke="#454c55"/>
+<rect x="233" y="185" width="190" height="144" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="436" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M436 182L632 332M632 182L436 332" stroke="#454c55"/>
+<rect x="439" y="185" width="190" height="144" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="642" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M642 182L838 332M838 182L642 332" stroke="#454c55"/>
+<rect x="645" y="185" width="190" height="144" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="848" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M848 182L1044 332M1044 182L848 332" stroke="#454c55"/>
+<rect x="1054" y="182" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M1054 182L1250 332M1250 182L1054 332" stroke="#454c55"/>
+<rect x="24" y="342" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M24 342L220 492M220 342L24 492" stroke="#454c55"/>
+<rect x="230" y="342" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M230 342L426 492M426 342L230 492" stroke="#454c55"/>
+<rect x="233" y="345" width="190" height="144" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="436" y="342" width="196" height="150" fill="#2d3238" stroke="#7db4ff" stroke-width="2"/>
+<path d="M436 342L632 492M632 342L436 492" stroke="#454c55"/>
+<rect x="439" y="345" width="190" height="144" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="642" y="342" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M642 342L838 492M838 342L642 492" stroke="#454c55"/>
+<text x="24" y="536" fill="#e8eaed" font-size="22" text-anchor="start" font-weight="700">January 2027</text>
+<rect x="24" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M24 550L220 700M220 550L24 700" stroke="#454c55"/>
+<rect x="230" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M230 550L426 700M426 550L230 700" stroke="#454c55"/>
+<rect x="436" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M436 550L632 700M632 550L436 700" stroke="#454c55"/>
+<rect x="642" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M642 550L838 700M838 550L642 700" stroke="#454c55"/>
+<rect x="848" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M848 550L1044 700M1044 550L848 700" stroke="#454c55"/>
+<rect x="1054" y="550" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M1054 550L1250 700M1250 550L1054 700" stroke="#454c55"/>
+<rect x="24" y="710" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M24 710L220 860M220 710L24 860" stroke="#454c55"/>
+<rect x="230" y="710" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M230 710L426 860M426 710L230 860" stroke="#454c55"/>
+<rect x="436" y="710" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M436 710L632 860M632 710L436 860" stroke="#454c55"/>
+<rect x="642" y="710" width="196" height="150" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M642 710L838 860M838 710L642 860" stroke="#454c55"/>
+<rect x="0" y="76" width="1280" height="56" fill="#16181b"/>
+<rect x="24" y="90" width="180" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="114.0" y="111.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Group 5 photos  G</text>
+<text x="220" y="111" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">5 selected</text>
+<text x="900" y="111" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">Thumbnail size</text>
+<path d="M1000 106H1140" stroke="#454c55" stroke-width="4"/>
+<circle cx="1004" cy="106" r="7" fill="#7db4ff"/>
+<rect x="1166" y="90" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1211.0" y="111.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect width="1280" height="800" fill="#000" opacity="0.6"/>
+<rect x="390" y="230" width="500" height="300" rx="10" fill="#22262b" stroke="#454c55"/>
+<text x="410" y="266" fill="#e8eaed" font-size="18" text-anchor="start" font-weight="700">Group 5 photos</text>
+<text x="410" y="300" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Title</text>
+<rect x="410" y="310" width="460" height="34" rx="6" fill="#16181b" stroke="#7db4ff"/>
+<text x="422" y="332" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Night market</text>
+<text x="410" y="372" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Slug</text>
+<rect x="410" y="382" width="460" height="34" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="422" y="404" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">2026-12/night-market</text>
+<text x="410" y="444" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">Tags them cullgull/2026-12/night-market in Immich</text>
+<rect x="680" y="478" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="725.0" y="499.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Cancel</text>
+<rect x="780" y="478" width="90" height="32" rx="6" fill="#7db4ff" stroke="#7db4ff"/>
+<text x="825.0" y="499.0" fill="#16181b" font-size="14" text-anchor="middle" font-weight="600">Group</text>
+</svg>
