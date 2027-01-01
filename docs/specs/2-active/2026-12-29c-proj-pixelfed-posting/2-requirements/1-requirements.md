@@ -37,7 +37,7 @@ Nothing is published before the user approves its text, by pressing "Publish now
 
 ### Privacy of the photos
 
-No photo file leaves Cullgull with its place, capture time, serial numbers or people's names in it, whether it goes to Pixelfed or to Mistral. Mistral also gets the descriptions the user gave the photos in Immich, which may name a place or a person. Pixelfed gets only the text the user approved. [Groups and captions](../6-features/2-groups-and-captions/1-requirements/1-requirements.md#preparing-the-photos) says how each is prepared.
+No photo file leaves Cullgull with its place, capture time, serial numbers or people's names in it, whether it goes to Pixelfed or to Mistral. Mistral also gets the descriptions the user gave the photos in Immich, which may name a place or a person. Pixelfed gets only the text the user approved. [Groups and captions](../6-work-items/2-groups-and-captions/1-requirements/1-requirements.md#preparing-the-photos) says how each is prepared.
 
 ### Dates and times
 

@@ -9,22 +9,23 @@ updated: 2027-01-01
 
 Active.
 
-| Section       | Cold review | Agreed | State                                         |
-|---------------|-------------|--------|-----------------------------------------------|
-| Requirements  | 2026-12-31  | no     | 13 findings: 13 fixed                         |
-| Wireframes    | -           | no     | Drawn before the split                        |
-| Architecture  | no          | no     | Redrawn 2027-01-01 as three C4 diagrams       |
-| Work sequence | no          | no     | Written 2027-01-01                            |
+| Section       | Cold review | Agreed | State                            |
+|---------------|-------------|--------|----------------------------------|
+| Requirements  | 2026-12-31  | no     | 13 findings: 13 fixed            |
+| Wireframes    | -           | no     | Brought up to date 2027-01-01    |
+| Architecture  | 2027-01-01  | no     | 10 findings: 9 fixed, 1 rejected |
+| Delivery plan | 2027-01-01  | no     | 10 findings: 10 fixed            |
 
-| Feature                                                                       | Requirements | Design     | Build      | State                |
-|-------------------------------------------------------------------------------|--------------|------------|------------|----------------------|
-| 1. [Connecting Pixelfed](6-features/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                |
-| 2. [Groups and captions](6-features/2-groups-and-captions/index.md)           | no           | 2026-12-29 | no         | Design to be revised |
-| 5. [Ungrouped](6-features/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted |
-| 3. [Publishing](6-features/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised |
-| 7. [Suggested text and Inbox](6-features/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted |
-| 6. [Queue and schedule](6-features/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted |
-| 4. [Settings](6-features/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted |
+| Work item                                                                       | Requirements | Design     | Build      | State                 |
+|---------------------------------------------------------------------------------|--------------|------------|------------|-----------------------|
+| 1. [Connecting Pixelfed](6-work-items/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                 |
+| 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | no           | 2026-12-29 | no         | Design to be revised  |
+| 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | no         | no         | Enabling. Not started |
+| 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted  |
+| 3. [Publishing](6-work-items/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised  |
+| 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted  |
+| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted  |
+| 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".
 
@@ -47,6 +48,9 @@ None are open.
 - [1-architecture.md](4-architecture/1-architecture.md) - Cullgull and the systems it talks to, with their technologies
 - [3-containers.md](4-architecture/3-containers.md) - what runs and what is stored inside Cullgull
 - [4-components.md](4-architecture/4-components.md) - the key packages inside the server, and which exist
+- [5-shared-data.md](4-architecture/5-shared-data.md) - what the features share, and which package keeps it
+- [6-review.md](4-architecture/6-review.md) - what the review of the architecture found
 - [2-pixelfed-facts.md](4-architecture/2-pixelfed-facts.md) - how Pixelfed signs in, takes uploads and handles a repeated post
-- [1-work-sequence.md](5-work-sequence/1-work-sequence.md) - what is built when, the map of what needs what with its key, and which build sessions can run in parallel
-- [2-decisions.md](5-work-sequence/2-decisions.md) - two settled decisions: Mistral's text comes after the first release, and before the schedule
+- [1-delivery-plan.md](5-delivery-plan/1-delivery-plan.md) - what is built when, the map of what needs what with its key, and which build sessions can run in parallel
+- [2-decisions.md](5-delivery-plan/2-decisions.md) - two settled decisions: Mistral's text comes after the first release, and before the schedule
+- [3-review.md](5-delivery-plan/3-review.md) - what the review of the delivery plan found

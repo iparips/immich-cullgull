@@ -11,6 +11,8 @@ This covers the whole [posting idea](../../../1-ideas/2026-12-29-idea-photo-cros
 2. [3-containers.md](3-containers.md) - what runs and what is stored inside Cullgull
 3. [4-components.md](4-components.md) - the key packages inside the server
 
+[5-shared-data.md](5-shared-data.md) then says which package keeps what the features share.
+
 ## Systems
 
 ```mermaid
@@ -25,7 +27,7 @@ flowchart LR
 
     User -->|"uses, in a desktop browser<br/>HTTP, this computer only"| Cullgull
     User -->|"uploads and describes photos<br/>browser or app"| Immich
-    Cullgull -->|"reads photos, writes tags<br/>JSON over HTTP, API key"| Immich
+    Cullgull -->|"reads and tags photos, and for culling<br/>also edits, archives and trashes them<br/>JSON over HTTP, API key"| Immich
     Cullgull -->|"sends photos and descriptions<br/>JSON over HTTPS, API key"| Mistral
     Cullgull -->|"signs in, uploads, posts<br/>JSON and form data over HTTPS, OAuth 2"| Pixelfed
     Cullgull -->|"signs in, posts<br/>JSON over HTTPS, OAuth 2"| Instagram

@@ -42,13 +42,15 @@ Five separate cases: a new tag pattern, one that cannot work, access that is abo
 
 ## Ungrouped
 
-Selecting works as on the culling page.
+Selecting works as on the culling page. The last two are cases of their own: posting a published photo again, and looking closer.
 
 ![Selecting loose photos, naming their group, and carrying on](5-ungrouped.svg)
 
 ## Reviewing Groups
 
-![Suggested text reviewed and corrected, then approved for publication or published now](6-groups.svg)
+The last four are cases of their own: a photo taken out, one that was already published, the confirmation that says so, and Mistral failing.
+
+![Suggested text reviewed and corrected, then approved for publication or published now, a photo taken out, and a photo already published](6-groups.svg)
 
 ## Publishing
 

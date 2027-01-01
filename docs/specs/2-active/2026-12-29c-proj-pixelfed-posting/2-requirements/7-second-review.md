@@ -7,7 +7,7 @@ updated: 2027-01-01
 
 ## Requirements Review (round 2)
 
-2026-12-31. Verdict: not ready, with eleven findings. The spec has since become a project, where each feature holds its own checks. D9 moved to [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md), and P1 in [4-decisions.md](4-decisions.md) replaces D10.
+2026-12-31. Verdict: not ready, with eleven findings. The spec has since become a project, where each feature holds its own checks. D9 moved to [Ungrouped](../6-work-items/5-ungrouped/1-requirements/3-decisions.md), and P1 in [4-decisions.md](4-decisions.md) replaces D10.
 
 ### Req-10: The References pointed at code that has moved or is built [fixed]
 
@@ -25,7 +25,7 @@ Fixed: a table assigns every check, both of these to Queue and schedule. The gro
 
 The idea's F22 lets a photo leave one. The requirements neither ask for it nor rule it out.
 
-Parked as D9, then settled on 2027-01-01 in [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
+Parked as D9, then settled on 2027-01-01 in [Ungrouped](../6-work-items/5-ungrouped/1-requirements/3-decisions.md).
 
 ### Req-13: Photo descriptions, and the ban on invented facts, were missing [fixed]
 
