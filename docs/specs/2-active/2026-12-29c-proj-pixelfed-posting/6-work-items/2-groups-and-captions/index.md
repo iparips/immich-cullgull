@@ -34,3 +34,4 @@ The Posts page shows each tagged group of one album, with every photo as it will
 - [6-prompt.md](2-design/6-prompt.md) - started the session that brought the design up to date; spent
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did otherwise than the design, and the findings it cleared

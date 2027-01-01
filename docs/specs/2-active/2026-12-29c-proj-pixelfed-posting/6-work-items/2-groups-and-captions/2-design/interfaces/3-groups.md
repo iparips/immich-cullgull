@@ -28,6 +28,7 @@ CREATE TABLE photo (
 ```
 
 - camera, other_tags and stray_tags hold JSON.
+- Groups whose name is known are written first, so a renamed tag never takes a post from a tag that now has its name.
 - When a found tag's name matches one post and its ID another, the first takes the ID and the second's becomes NULL.
 - A photo that leaves a group keeps its row, so its alt text is there if it returns.
 - No post is ever deleted, so no ID is used twice.
