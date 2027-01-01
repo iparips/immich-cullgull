@@ -45,4 +45,37 @@ describe('TagPattern', () => {
     expect(pattern.shape).toBe('cullgull/{year}-{month}/{title}')
     expect(pattern.findGroupTag(pattern.example)).toBe(pattern.example)
   })
+
+  describe('buildSlug', () => {
+    const inMarch = new Date(2026, 2, 31)
+
+    it('puts the year and the month before the slug of the title', () => {
+      expect(pattern.buildSlug('Night market', inMarch)).toBe('2026-03/night-market')
+    })
+
+    it('is empty when the title leaves nothing', () => {
+      expect(pattern.buildSlug('!!!', inMarch)).toBe('')
+    })
+  })
+
+  it('puts cullgull/ before the slug in buildTagName', () => {
+    expect(pattern.buildTagName('2026-12/night-market')).toBe('cullgull/2026-12/night-market')
+  })
+
+  describe('fits', () => {
+    it.each([
+      ['cullgull/2026-12/trams', true],
+      ['cullgull/2026-12/trams/night', false],
+      ['cullgull/2026-13/trams', false],
+      ['cullgull/2026-12/', false],
+      ['cullgull/', false],
+    ])('answers for %s with %s', (tagName, expected) => {
+      expect(pattern.fits(tagName)).toBe(expected)
+    })
+  })
+
+  it('gives an example of a slug that fits', () => {
+    expect(pattern.exampleSlug).toBe('2026-12/lisbon-trams')
+    expect(pattern.fits(pattern.buildTagName(pattern.exampleSlug))).toBe(true)
+  })
 })
