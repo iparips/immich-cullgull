@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "A local web page for culling an Immich album by picking keepers. Unofficial, not affiliated with Immich.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "author": "Ilya Paripsa",
   "type": "module",
   "packageManager": "bun@1.3.13",
