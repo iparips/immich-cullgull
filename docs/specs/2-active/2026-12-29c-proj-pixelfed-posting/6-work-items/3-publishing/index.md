@@ -11,7 +11,7 @@ Active. The design has to be revised, as below.
 
 | Stage        | Reviewed   | Findings                    |
 |--------------|------------|-----------------------------|
-| Requirements | no         | Drafted from the whole spec |
+| Requirements | 2027-01-02 | 12: 12 fixed                |
 | Design       | 2026-12-29 | 15: 15 fixed                |
 | Build        | no         |                             |
 
@@ -29,6 +29,8 @@ The requirements changed on 2026-12-31, after this design was written and review
 
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
+- [3-decisions.md](1-requirements/3-decisions.md) - two assumptions
+- [4-review.md](1-requirements/4-review.md) - what the requirements review found and how each finding was settled
 - [1-design.md](2-design/1-design.md) - from the button to the post, and what the page shows
 - [2-double-posts.md](2-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash
 - [interfaces/1-index.md](2-design/interfaces/1-index.md) - every class, type and changed signature

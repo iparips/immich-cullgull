@@ -8,32 +8,34 @@ updated: 2027-01-02
 ## Setup
 
 - A Pixelfed account on which test posts can be made and deleted
-- An Immich album holding four photos tagged cullgull/2026-12/test-one, taken at a known place with a camera, one of them cropped in Immich, and a second tagged group with a caption
+- An Immich album holding four photos tagged cullgull/2026-12/test-one
+- In the same album, four other photos tagged cullgull/2026-12/test-two
 - Cullgull started with `make start`, connected to Pixelfed, and that album chosen
 
-### Publishing a group
+### A group becomes one post, as its page shows it
 
 ```gherkin
-Given a caption with a hashtag, and alt text on the first photo
+Given the group test-one, with a caption holding a hashtag, and alt text on the first photo
 When  the user presses "Publish now" and confirms
-Then  one post on Pixelfed holds the four photos in the order the group's page shows, with that caption and alt text
-And   the history links to it
+Then  one post on Pixelfed holds the four photos in the order of the group's page, with that caption and alt text
+And   the History opens with that post, and its link leads there
 ```
 
-### A lost answer never makes two posts
+### A restart midway never makes two posts
 
 ```gherkin
-Given a second tagged group with a caption
-When  the user presses "Publish now", then runs docker restart cullgull before it finishes
-Then  the post shows as published, unknown or ready to publish again
-And   once it is settled, which can take ten minutes, and published again if asked, Pixelfed holds exactly one copy
+Given the group test-two, with a caption
+When  the user confirms, runs docker restart cullgull as soon as the page says "Making the post", and settles what the page then asks for
+Then  Pixelfed holds exactly one copy
 ```
 
-### A photo that went out before
+Settling can mean "Check again" after ten minutes, and "Publish now" if the page then offers it. The moment is short, so the restart may also land before or after it. One copy is right in each case.
+
+### A photo that went out before says so, and can go again
 
 ```gherkin
-Given a published group, and a new group with a caption that holds one of its photos
+Given the published group test-one, and a new group with a caption that holds one of its photos
 When  the user opens the new group
 Then  that photo says when it was published, with a link that opens the earlier post
-And   "Publish now" can still be pressed
+And   "Publish now" can be pressed
 ```
