@@ -11,7 +11,7 @@ The third C4 diagram: the key packages inside the Cullgull Server, from [3-conta
 flowchart LR
     PostsPage["Posts Page [Posting]<br/>React 19"]
     CullingPage["Culling Page [Culling]<br/>React 19"]
-    Grid["photo-grid and keyboard [Shared, new]<br/>React 19, in the browser<br/>Responsibility: shows many photos, selects among them,<br/>and runs the keys of a page"]
+    Grid["photo-grid and keyboard [Shared]<br/>React 19, in the browser<br/>Responsibility: shows many photos, selects among them,<br/>and runs the keys of a page"]
 
     subgraph Server["Cullgull Server [Bun 1.3]"]
         Culling["Culling [Culling]<br/>src/culling<br/>Responsibility: culls albums, with its own key<br/>and its own immich package for changing photos"]
@@ -54,8 +54,8 @@ flowchart LR
     classDef designed fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef proposed fill:#8a3b00,stroke:#ffb74d,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
-    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient built
-    class Groups,Photos,Publishing,Grid designed
+    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid built
+    class Groups,Photos,Publishing designed
     class Settings,Drafting,Schedule proposed
     class Images,InstagramClient,Alerts later
 ```
