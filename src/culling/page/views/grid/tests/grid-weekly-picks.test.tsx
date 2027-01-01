@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
-import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
+import { GridPlace } from '../../../../../shared/photo-grid'
 import { AlbumGrid } from '../album-grid'
 
 describe('AlbumGrid', () => {

@@ -1,6 +1,4 @@
-import type { usePhotoList } from '../use-photo-list'
-import type { GridListing } from './drawing/grid-listing'
-import { GridPlace } from './drawing/grid-place'
+import { type GridListing, GridPlace, type usePhotoList } from '../../../../shared/photo-grid'
 import type { ScreenOpeners } from './grid-opener'
 
 interface LeavingPorts extends ScreenOpeners {

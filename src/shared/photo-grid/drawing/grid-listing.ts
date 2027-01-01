@@ -1,4 +1,4 @@
-import type { Photo } from '../../../../../shared/wire/models/photo'
+import type { Photo } from '../../wire/models/photo'
 import { PhotoMonth } from './photo-month'
 
 /** The photos the grid lists, in order, and the months they are shown under. */

@@ -1,6 +1,6 @@
 import type { CullState, PhotoFilter } from '../../../../rules'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
-import type { ThumbnailSizeState } from '../../../hooks/grid/thumbnails/use-thumbnail-size'
+import type { ThumbnailSizeState } from '../../../../../shared/photo-grid'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { MoveAction } from '../../../hooks/move-actions/move-action'
 import { MoveActionFactory } from '../../../hooks/move-actions/move-action-factory'

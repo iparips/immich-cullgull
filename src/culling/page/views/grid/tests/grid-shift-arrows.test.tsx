@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
-import { stubGridLayout } from '../../../../testUtils/fake-layout'
+import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
 import { AlbumGrid } from '../album-grid'
 
 describe('AlbumGrid, selecting with Shift and the arrows', () => {

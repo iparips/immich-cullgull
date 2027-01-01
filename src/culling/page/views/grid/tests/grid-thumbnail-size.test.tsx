@@ -3,9 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
-import { stubGridLayout } from '../../../../testUtils/fake-layout'
-import { ThumbnailSize } from '../../../hooks/grid/thumbnails/thumbnail-size'
-import { ThumbnailSizeRepository } from '../../../hooks/grid/thumbnails/thumbnail-size-repository'
+import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
+import { ThumbnailSize, ThumbnailSizeRepository } from '../../../../../shared/photo-grid'
 import { AlbumGrid } from '../album-grid'
 
 const GRID_TOP = 100

@@ -1,5 +1,5 @@
 import { type MouseEvent, useState } from 'react'
-import { findPhotoId } from '../../use-photo-list'
+import { findPhotoId } from '../../../../../shared/photo-grid'
 import { AlbumMenuTarget } from './album-menu-target'
 
 /** Neither the selection nor the focus moves, so that closing the menu leaves the grid as it was. */

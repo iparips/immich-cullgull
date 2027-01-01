@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { aGridListing } from '../../../../../testUtils/a-grid-listing'
-import { stubGridLayout } from '../../../../../testUtils/fake-layout'
+import { aGridListing } from '../../../testUtils/a-grid-listing'
+import { stubGridLayout } from '../../../testUtils/fake-grid-layout'
 import { GridScreen } from '../grid-screen'
 
 const CELL_HEIGHT = 304

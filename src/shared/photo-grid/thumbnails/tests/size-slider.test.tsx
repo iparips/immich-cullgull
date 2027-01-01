@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ThumbnailSize } from '../../../../hooks/grid/thumbnails/thumbnail-size'
+import { ThumbnailSize } from '../thumbnail-size'
 import { SizeSlider } from '../size-slider'
 
 const renderSlider = () => {
