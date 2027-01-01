@@ -1,0 +1,139 @@
+import { cleanup, fireEvent, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import { aPostsApi } from '../../../../testUtils/a-posts-api'
+import { aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
+import { anAlbumView, renderPosts } from './render-posts'
+import type { GroupView } from '../../../../wire/models/posts-view'
+
+const anAlbum = (id: string, name: string) => ({ id, name, photoCount: 1, createdAt: '2026-05-01' })
+const tagged = (assetId: string) => aPhotoView({ assetId, otherTags: ['cullgull/2026-12/boats'] })
+
+describe('GroupsPage', () => {
+  const findRefresh = () => screen.findByRole<HTMLButtonElement>('button', { name: 'Refresh' })
+  const findAlbumBox = () => screen.findByLabelText<HTMLSelectElement>('Album')
+
+  afterEach(cleanup)
+
+  it('has a bar that links to Groups, as the current page', async () => {
+    renderPosts(anAlbumView())
+
+    const link = await within(await screen.findByRole('navigation')).findByRole('link')
+
+    expect([
+      link.textContent,
+      link.getAttribute('href'),
+      link.getAttribute('aria-current'),
+    ]).toEqual(['Groups', '#/groups', 'page'])
+  })
+
+  it('asks for an album, and disables "Refresh", when none is chosen', async () => {
+    renderPosts(anAlbumView({ album: null, readAt: null }))
+
+    await screen.findByText(
+      'Choose the album to post from. Photos outside it are never shown here.',
+    )
+
+    expect((await findRefresh()).disabled).toBe(true)
+    expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Choose an album')
+    expect(screen.queryByText(/No group in this album/)).toBeNull()
+  })
+
+  describe('when an album is picked', () => {
+    const pickPorto = async () => {
+      const view = anAlbumView({ album: null, readAt: null })
+      const fake = aPostsApi({}, view)
+      fake.listAlbums.mockResolvedValue([anAlbum('album-1', 'Lisbon'), anAlbum('album-2', 'Porto')])
+      const { promise, resolve } = Promise.withResolvers<typeof view>()
+      fake.chooseAlbum.mockReturnValue(promise)
+      renderPosts(view, '', fake)
+      await screen.findByRole('option', { name: 'Porto' })
+      fireEvent.change(await findAlbumBox(), { target: { value: 'album-2' } })
+      return { fake, resolve }
+    }
+
+    it('keeps its name in the box while Immich is read', async () => {
+      await pickPorto()
+
+      expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Porto')
+      expect(screen.getByRole('button', { name: 'Refreshing' })).toBeDefined()
+    })
+
+    it('shows its groups and when they were read, with the zone', async () => {
+      const { fake, resolve } = await pickPorto()
+
+      resolve(anAlbumView({ groups: [aGroupView({ name: '2026-12/trams' })] }))
+
+      await screen.findByText('2026-12/trams')
+      expect(fake.chooseAlbum).toHaveBeenCalledWith(anAlbum('album-2', 'Porto'))
+      expect(
+        screen.getByText('Read from Immich on Fri 1 January 2027, 10:42 Europe/Paris (UTC+1)'),
+      ).toBeDefined()
+    })
+  })
+
+  it('reads the album again from "Refresh"', async () => {
+    const fake = renderPosts(anAlbumView())
+    fake.refresh.mockResolvedValue(anAlbumView({ groups: [aGroupView({ name: '2026-12/boats' })] }))
+
+    fireEvent.click(await findRefresh())
+
+    await screen.findByText('2026-12/boats')
+  })
+
+  it('shows why the albums could not be listed, with the saved groups and album', async () => {
+    const view = anAlbumView({ groups: [aGroupView({ name: '2026-12/trams' })] })
+    const fake = aPostsApi({}, view)
+    fake.listAlbums.mockRejectedValue(new Error('Could not reach Immich.'))
+    renderPosts(view, '', fake)
+
+    expect((await screen.findByRole('alert')).textContent).toBe('Could not reach Immich.')
+    expect(screen.getByText('2026-12/trams')).toBeDefined()
+    expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Lisbon')
+  })
+
+  it('says how to tag photos when the album has no group', async () => {
+    renderPosts(anAlbumView())
+
+    await screen.findByText(
+      'No group in this album yet. Tag its photos like cullgull/2026-12/lisbon-trams, then press "Refresh".',
+    )
+  })
+
+  it.each([
+    [3, '3 photos are tagged cullgull/trams', 'Tag them like'],
+    [1, '1 photo is tagged cullgull/trams', 'Tag it like'],
+  ])('says what to do with %i photos whose tag does not fit', async (photoCount, start, advice) => {
+    renderPosts(anAlbumView({ strayTags: [{ tagName: 'cullgull/trams', photoCount }] }))
+
+    await screen.findByText(
+      `${start}, which does not fit cullgull/{year}-{month}/{title}. ${advice} cullgull/2026-12/lisbon-trams, then press "Refresh".`,
+    )
+  })
+
+  it('says so when the limits could not be read', async () => {
+    renderPosts(anAlbumView({ limitsWarning: 'Could not read the limits of pixelfed.example.' }))
+
+    await screen.findByText('Could not read the limits of pixelfed.example.')
+  })
+
+  it.each<[string, Partial<GroupView>, string]>([
+    ['2 photos', { photos: [aPhotoView(), aPhotoView({ assetId: 'b' })] }, 'false'],
+    [
+      '1 photo, one has two tags, 1 video left out',
+      { photos: [tagged('a')], videoCount: 1 },
+      'true',
+    ],
+    [
+      '3 photos, 2 have two tags, 2 videos left out',
+      { photos: [tagged('a'), tagged('b'), aPhotoView({ assetId: 'c' })], videoCount: 2 },
+      'true',
+    ],
+  ])('has a row saying "%s", which leads to its group', async (line, fields, warns) => {
+    renderPosts(anAlbumView({ groups: [aGroupView({ postId: 12, ...fields })] }))
+
+    const text = await screen.findByText(line)
+
+    expect(text.dataset.warns).toBe(warns)
+    expect(text.closest('a')?.getAttribute('href')).toBe('#/groups/12')
+  })
+})

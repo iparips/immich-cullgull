@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { JsonClient } from '../../../shared/page-client'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
+import { aPostsView } from '../../testUtils/a-posts-view'
 import { PostsApi } from '../posts-api'
 
 describe('PostsApi', () => {
@@ -22,6 +23,88 @@ describe('PostsApi', () => {
     expect(fetchFn).toHaveBeenCalledWith('/api/sign-in', {
       method: 'POST',
       body: '{"server":"pixelfed.example"}',
+    })
+  })
+
+  describe('the methods for groups', () => {
+    const view = aPostsView()
+    const fetchFn = vi.fn<FetchFn>()
+    const api = new PostsApi(new JsonClient(fetchFn))
+
+    beforeEach(() => {
+      fetchFn.mockReset()
+      fetchFn.mockImplementation(() => Promise.resolve(Response.json(view)))
+    })
+
+    it('reads the albums from listAlbums', async () => {
+      await api.listAlbums()
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/albums', {})
+    })
+
+    it('returns the view from readPosts', async () => {
+      const answer = await api.readPosts()
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts', {})
+      expect(answer).toEqual(view)
+    })
+
+    it('puts the ID and the name alone from chooseAlbum, and returns the view', async () => {
+      const album = { id: 'album-1', name: 'Lisbon', photoCount: 3, createdAt: '2026-05-01' }
+
+      const answer = await api.chooseAlbum(album)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/album', {
+        method: 'PUT',
+        body: '{"id":"album-1","name":"Lisbon"}',
+      })
+      expect(answer).toEqual(view)
+    })
+
+    it('posts from refresh, and returns the view', async () => {
+      const answer = await api.refresh()
+
+      expect(fetchFn).toHaveBeenCalledWith(
+        '/api/refresh',
+        expect.objectContaining({ method: 'POST' }),
+      )
+      expect(answer).toEqual(view)
+    })
+
+    it('puts the caption from saveCaption, and keeps going as the page closes', async () => {
+      await api.saveCaption(12, 'Trams')
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts/12/caption', {
+        method: 'PUT',
+        body: '{"caption":"Trams"}',
+        keepalive: true,
+      })
+    })
+
+    it('puts the alt text from saveAltText, and keeps going as the page closes', async () => {
+      await api.saveAltText(12, 'photo-1', 'A tram')
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts/12/photos/photo-1/alt-text', {
+        method: 'PUT',
+        body: '{"altText":"A tram"}',
+        keepalive: true,
+      })
+    })
+
+    it("gives the picture's path from getPhotoUrl", () => {
+      expect(PostsApi.getPhotoUrl('key-1')).toBe('/api/photos/key-1')
+    })
+
+    it("gives the server's message from readPhotoFailure when it refuses the picture", async () => {
+      const message = 'Immich has no preview of tram.jpg yet.'
+      fetchFn.mockResolvedValue(Response.json({ message }, { status: 502 }))
+
+      expect(await api.readPhotoFailure('key-1')).toBe(message)
+      expect(fetchFn).toHaveBeenCalledWith('/api/photos/key-1', {})
+    })
+
+    it('gives null from readPhotoFailure when the picture answers', async () => {
+      expect(await api.readPhotoFailure('key-1')).toBeNull()
     })
   })
 })
