@@ -16,6 +16,7 @@ post with two media attachments: gives its ID, link, time and their IDs as text
 empty list, null, or a post with no ID: null
 link that is not http or https: gives the server's address
 time that cannot be read: gives null
+no list of photos, or a photo with no ID: gives null for their IDs
 ```
 
 ## MediaUploader.upload
@@ -65,7 +66,8 @@ Test file: recent-post-reader.test.ts
 no beforeId: asks for the newest 40 of that account
 beforeId given: asks for those before it
 answer is no list: throws PixelfedError
-post in the list without an ID: is left out
+post in the list without an ID, or with a photo that has none: throws PixelfedError
+post in the list with no photo: is kept
 ```
 
 ## UploadChecker.isUnused

@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Interfaces: Pixelfed Client
 
-New in src/posting/pixelfed/posts/, over PixelfedRequestSender (Posting). The folder above holds nine classes, and a package holds ten. Its index exports the four services. Models are imported by path.
+New in src/posting/pixelfed/posts/, over PixelfedRequestSender (Posting). The folder above holds nine classes, and a package holds ten. Its index exports the four services, and src/posting/pixelfed/index.ts exports them on, since the lint rule lets no other package import a folder inside one. Models are imported by path.
 
 ```typescript
 export class RemotePost { // models/remote-post.ts
@@ -15,7 +15,8 @@ export class RemotePost { // models/remote-post.ts
     readonly url: string,
     /** An ISO time. Null when the JSON has none that can be read. */
     readonly createdAt: string | null,
-    readonly mediaIds: readonly string[],
+    /** Null when the JSON has no list of photos that all have an ID. */
+    readonly mediaIds: readonly string[] | null,
   ) {}
   /** Null when the JSON has no ID. */
   static read(json: unknown, server: string): RemotePost | null {}
@@ -56,7 +57,7 @@ export class PostCreator { // post-creator.ts
 }
 export class RecentPostReader { // recent-post-reader.ts
   constructor(private readonly sender: PixelfedRequestSender) {}
-  /** Up to 40, newest first, older than beforeId when given. Throws PixelfedError when the answer is no list. */
+  /** Up to 40, newest first, older than beforeId when given. Throws PixelfedError when the answer is no list, or a post in it has no ID or null for its mediaIds. */
   readPage(session: PixelfedSession, accountId: string, beforeId: string | null): Promise<RemotePost[]> {}
 }
 export class UploadChecker { // upload-checker.ts

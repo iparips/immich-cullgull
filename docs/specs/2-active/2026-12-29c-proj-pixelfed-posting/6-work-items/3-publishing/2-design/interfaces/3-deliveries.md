@@ -85,7 +85,7 @@ export class DeliveryRepository { // delivery-repository.ts
   saveUpload(attemptId: number, upload: NewUpload): void {}
   /** Throws unless the post is publishing and this is its last attempt. */
   markCreateSent(postId: number, attemptId: number): void {}
-  /** The attempt whose media the post holds is saved as the one that made it, or else attemptId. */
+  /** The attempt whose media the post holds is saved as the one that made it, or else attemptId, as when its mediaIds are null. */
   markPublished(postId: number, attemptId: number, post: RemotePost): void {}
   markFailed(postId: number, attemptId: number, failure: string): void {}
   markUnknown(postId: number, attemptId: number, doubt: Doubt): void {}

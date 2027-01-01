@@ -16,6 +16,8 @@ every request succeeds
   uploads in order, then makes one post, and is published with its link
   has saved each media ID before the next request goes out
   has saved create_sent_at before the final request goes out
+picture cannot be made, since Immich does not answer
+  fails with its message, and asks Pixelfed for nothing
 token belongs to another account, or is refused
   fails before any upload
 second upload refused
@@ -23,11 +25,11 @@ second upload refused
 final request refused
   fails with the server's message
 final request lost
-  is unknown
+  is unknown, saying the server did not say
 saving create_sent_at fails
   fails, and never sends the final request
 saving the published state fails
-  is unknown
+  is unknown, saying the answer could not be saved
 Pixelfed answers with a post an earlier attempt made
   is published under that attempt
 ```
@@ -39,6 +41,7 @@ Test file: failure-messages.test.ts
 ```text
 server gave its words: names the host and quotes them
 server gave none, or did not answer: gives the error's own message
+PostingRefusal or ImmichError: gives its own message
 another kind of error: says the server log names it
 ```
 

@@ -23,10 +23,12 @@ other key, or another order: has not the same photos
 
 Test file: publish-guard.test.ts
 
-### readContent
+### refuseOtherPhotos
 
 ```text
-group never sent, or failed: gives its content
+photos and account as confirmed, with another text: passes
+other photos than the server's, or another order: throws, saying the photos have changed
+another account connected, or none: throws, saying another one is connected
 ID of no group, or of a published post: throws PostingRefusal.notHere
 group publishing or unknown: throws, saying it can no longer be changed here
 ```
@@ -34,18 +36,10 @@ group publishing or unknown: throws, saying it can no longer be changed here
 ### check
 
 ```text
-group in order, with access that expires soon: gives the plan
+group in order, with access that expires soon, and nobody at the page: gives the account, the caption and the photos that go
 group with a problem: throws its message
-no account, access expired, or a token that cannot be read: throws, asking to connect again
-group changed while the token was being opened: the plan holds it as it was before
-```
-
-### refuseChanged
-
-```text
-nothing changed: passes
-caption, alt text, photo or order changed: throws, saying the group changed
-another account connected, or none: throws the same
+no account, no session, or access expired: throws, asking to connect again
+caption or alt text is not the one confirmed: throws, saying the group changed
 ```
 
 ## PreparedFileReader.readFiles
@@ -54,7 +48,6 @@ Test file: prepared-file-reader.test.ts
 
 ```text
 two photos: gives their bytes in order, named photo-1.jpg and photo-2.jpg, with their alt text
-photo no longer in view: throws PostingRefusal
 ```
 
 ## PostPublisher.publish
@@ -62,17 +55,19 @@ photo no longer in view: throws PostingRefusal
 Test file: post-publisher.test.ts, against aPublishingSide
 
 ```text
-plan = guard.check, files = readFiles, guard.refuseChanged, begin
+session = openSession, then with no await: plan = guard.check, begin
 then in the background: runner.run, and checker.check if it ended unknown
 ```
 
 ```text
 group in the database, with no page involved
   resolves before the first request, and ends published
-prepared file cannot be made
+group with a problem
   throws, with no state saved and nothing sent
-caption changed while the files were being read
+caption saved by another tab while the session was being opened
   throws, with no state saved and nothing sent
+refresh that changes the photos while they are being prepared
+  sends the ones it began with
 answer to the final request lost
   looks for the post, once
 two publishes of one group at once

@@ -7,22 +7,31 @@ updated: 2027-01-02
 
 What each page shows and says. The [wireframes](wireframes/1-index.md) draw them. ZonedTimes (Posting) writes every time: {moment} is ZonedTimes.writeMoment, such as Fri 1 January 2027, 18:00 Europe/Paris (UTC+1), and {day} is ZonedTimes.writeDay, such as 1 January 2027 Europe/Paris.
 
+## Table of Contents
+
+1. [Addresses And The Bar](#addresses-and-the-bar)
+2. [The End Of A Group's Page](#the-end-of-a-groups-page)
+3. [The Confirmation](#the-confirmation)
+4. [A Photo That Went Out Before](#a-photo-that-went-out-before)
+5. [The History](#the-history)
+6. [Settings](#settings)
+
 ## Addresses And The Bar
 
 - #/history is the History with its newest post open, and #/history/12 opens the post whose ID is 12. #/settings is Settings.
 - PageBar (Posting) gains History and Settings, and marks the page shown.
-- #/groups/12 turns into #/history/12 once that post is published. Back then leads to the page before it, not to a group that is gone.
+- #/groups/12 turns into #/history/12 once that post is published, with window.location.replace. history.replaceState would not do: a browser then fires no hashchange, which the page follows, though happy-dom does. Back then leads to the page before it, not to a group that is gone.
 
 ## The End Of A Group's Page
 
 A row of its own after the caption, which [Queue and schedule](../../6-queue-and-schedule/index.md) adds "Approve for publication" to.
 
-| State      | In Groups, after the count                 | In the row                                                                                                          |
-|------------|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| None       | Nothing                                    | "Publish now"                                                                                                       |
-| publishing | Sending photo 2 of 4, or Making the post   | "Publish now", disabled, and the same words beside it                                                               |
-| failed     | Failed, in orange                          | In orange: Not published. {reason} Then "Publish now"                                                               |
-| unknown    | Unknown, in orange                         | In orange: Cullgull does not know whether Pixelfed made this post. Then the reason, and "Check again" in place of "Publish now" |
+| State      | In Groups, after the count               | In the row                                                                                                                                                                 |
+|------------|------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| None       | Nothing                                  | "Publish now"                                                                                                                                                              |
+| publishing | Sending photo 2 of 4, or Making the post | "Publish now", disabled, and the same words beside it                                                                                                                      |
+| failed     | Failed, in orange                        | In orange: Not published. {reason} Then "Publish now"                                                                                                                      |
+| unknown    | Unknown, in orange                       | In orange: Cullgull does not know whether Pixelfed made this post. Then the reason, the time to check again when there is one, and "Check again" in place of "Publish now" |
 
 - "Publish now" is disabled while a problem is listed, the access has expired or is unreadable, or the account is not read yet.
 - While the photos are being reordered it is disabled too, and beside it stands "Save the order first."
@@ -30,7 +39,7 @@ A row of its own after the caption, which [Queue and schedule](../../6-queue-and
 - What the server refuses shows above the button. It goes when the button is pressed again.
 - While a post is publishing or unknown, the boxes are read-only, "Reorder" and "Refresh" are disabled, and no problem is listed.
 
-While a group is publishing, the page reads GET /api/posts a second after each answer. A read that fails is tried again, since Cullgull may be restarting.
+While a group is publishing, the page reads GET /api/posts a second after each answer. While one is unknown, it does so after five seconds, since Cullgull may be looking for it, and may find it. A read that fails is tried again, since Cullgull may be restarting.
 
 ## The Confirmation
 
