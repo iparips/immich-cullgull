@@ -1,22 +1,24 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # Interfaces: Pixelfed Client
 
-New in src/posting/pixelfed/, over PixelfedRequestSender (Posting).
+New in src/posting/pixelfed/posts/, over PixelfedRequestSender (Posting). The folder above holds nine classes, and a package holds ten. Its index exports the four services. Models are imported by path.
 
 ```typescript
 export class RemotePost { // models/remote-post.ts
   constructor(
     readonly id: string,
+    /** The server's own address when the JSON has no http or https link. */
     readonly url: string,
-    readonly createdAt: string,
+    /** An ISO time. Null when the JSON has none that can be read. */
+    readonly createdAt: string | null,
     readonly mediaIds: readonly string[],
   ) {}
   /** Null when the JSON has no ID. */
-  static read(json: unknown): RemotePost | null {}
+  static read(json: unknown, server: string): RemotePost | null {}
 }
 export class MediaUploader { // media-uploader.ts
   constructor(private readonly sender: PixelfedRequestSender) {}

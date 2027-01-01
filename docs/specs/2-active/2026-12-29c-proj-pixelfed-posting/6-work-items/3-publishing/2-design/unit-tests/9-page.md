@@ -1,0 +1,96 @@
+---
+created: 2027-01-02
+updated: 2027-01-02
+---
+
+# Unit Tests: Page
+
+## PostsApi.publish and checkAgain
+
+Test file: src/posting/page-api/tests/posts-api.test.ts
+
+```text
+publish: posts the account, the caption, the alt texts and the keys
+checkAgain: posts to the group's check route
+```
+
+## Hooks
+
+Test files are in src/posting/page/hooks/tests and src/posting/page/hooks/sending/tests.
+
+### useAddress
+
+Test file: use-address.test.ts
+
+```text
+#/history, #/history/12 and #/settings: read as their pages
+```
+
+### usePosts and usePublishingPoll
+
+Test file: use-publishing-poll.test.ts
+
+```text
+group publishing: reads the view a second after each answer, and stops once none is
+read fails: reads again a second later
+none publishing: reads nothing
+```
+
+### useMoveToHistory
+
+Test file: use-move-to-history.test.ts
+
+```text
+address of a group that is in the history: becomes that of its post there
+address of a group that is not: stays
+```
+
+### usePublishing
+
+Covered by the page's tests below, since it holds only what they show.
+
+## Page
+
+### GroupPage, GroupPhotos, PublishRow and PublishDialog
+
+Test files: src/posting/page/views/sending/tests/publish-row.test.tsx and publish-dialog.test.tsx, through renderPosts
+
+```text
+"Publish now" is disabled while there is a problem, an order is not saved, or the access has expired
+"Publish now" opens a dialog naming the group, the account and the photos that go, with "Cancel" focused
+dialog over the server's limit: says how many will not be sent
+dialog with photos that went out before: says how many of those that go
+"Cancel": sends nothing
+confirmed: sends the text on the screen, typed a moment ago included, and the photos that go
+refused: shows the server's reason, and the button works again
+publishing: shows the progress, with the boxes read-only, and "Refresh" and "Reorder" disabled
+failed: shows the reason, and "Publish now"
+unknown: shows the reason and the moment with its zone, "Check again" in place of "Publish now", and no problem
+"Check again": asks the server, and shows what it answers
+photo that went out twice: links to both posts, each with its day and zone
+```
+
+### GroupList and DeliveryLine.describe
+
+Test file: src/posting/page/views/group-pages/tests/groups-page.test.tsx
+
+```text
+group publishing: its row says which photo is being sent, or that the post is being made
+group failed or unknown: its row says so, in the colour of a warning
+```
+
+### App, PageBar, HistoryPage, HistoryPost and SettingsPage
+
+Test files: src/posting/page/views/tests/app.test.tsx and src/posting/page/views/history/tests/history-page.test.tsx
+
+```text
+bar: leads to each page, and marks the one shown
+group published while its page is open: shows its post in the history
+history with no post in the address: opens the newest, with the others under "Earlier"
+history of an older post: opens it, with the others under "Other posts"
+open post: shows the moment with its zone, the account, the pictures with their alt text, the caption and the link
+photos with its tag that were not posted: says how many
+nothing published, or a post that is not there: says so
+picture whose file is gone: says so in its place
+settings: says there is nothing to set yet
+```

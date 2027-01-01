@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="system-ui, sans-serif">
+<rect width="1280" height="640" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="236" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<rect x="236" y="71" width="46" height="3" fill="#7db4ff"/>
+<text x="306" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">History</text>
+<text x="380" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Settings</text>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1156.0" y="43" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="118" fill="#e8eaed" font-size="20" text-anchor="start" font-weight="700">2026-12/lisbon-trams</text>
+<text x="24" y="140" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">5 photos</text>
+<rect x="1166" y="96" width="90" height="32" rx="6" fill="none" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="1211.0" y="117" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect x="24" y="156" width="90" height="32" rx="6" fill="none" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="69.0" y="177" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Reorder</text>
+<g opacity="1"><rect x="24" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M24 204L248 354M248 204L24 354" stroke="#454c55"/></g>
+<rect x="30" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="42" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<rect x="24" y="362" width="224" height="36" rx="6" fill="none" stroke="#454c55"/>
+<text x="34" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">A yellow tram</text>
+<text x="248" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">13 of 1,000</text>
+<g opacity="1"><rect x="270" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M270 204L494 354M494 204L270 354" stroke="#454c55"/></g>
+<rect x="276" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="288" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">2</text>
+<rect x="270" y="362" width="224" height="36" rx="6" fill="none" stroke="#454c55"/>
+<text x="280" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">Tram on a hill</text>
+<text x="494" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">14 of 1,000</text>
+<g opacity="1"><rect x="516" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M516 204L740 354M740 204L516 354" stroke="#454c55"/></g>
+<rect x="522" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="534" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">3</text>
+<rect x="516" y="362" width="224" height="36" rx="6" fill="none" stroke="#454c55"/>
+<text x="526" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">Two trams passing</text>
+<text x="740" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">17 of 1,000</text>
+<g opacity="1"><rect x="762" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M762 204L986 354M986 204L762 354" stroke="#454c55"/></g>
+<rect x="768" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="780" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">4</text>
+<rect x="762" y="362" width="224" height="36" rx="6" fill="none" stroke="#454c55"/>
+<text x="772" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">A driver waving</text>
+<text x="986" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">15 of 1,000</text>
+<g opacity="0.45"><rect x="1008" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M1008 204L1232 354M1232 204L1008 354" stroke="#454c55"/></g>
+<rect x="1014" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="1026" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">5</text>
+<rect x="1008" y="362" width="224" height="36" rx="6" fill="none" stroke="#454c55"/>
+<text x="1018" y="385" fill="#a3abb5" font-size="12" text-anchor="start" font-weight="400">Alt text</text>
+<text x="1232" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<text x="1008" y="434" fill="#ffb74d" font-size="12" text-anchor="start" font-weight="400">Will not be sent: the server takes</text>
+<text x="1008" y="450" fill="#ffb74d" font-size="12" text-anchor="start" font-weight="400">4 photos.</text>
+<text x="24" y="452" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Caption</text>
+<rect x="24" y="462" width="1232" height="66" rx="6" fill="none" stroke="#454c55"/>
+<text x="36" y="486" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Four trams, one hill and a lot of patience.</text>
+<text x="36" y="508" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">#lisbon #trams</text>
+<text x="1256" y="546" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">58 of 500 characters</text>
+<rect x="24" y="570" width="120" height="32" rx="6" fill="none" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="84.0" y="591" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Publish now</text>
+<text x="160" y="591" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Sending photo 2 of 4</text>
+</svg>

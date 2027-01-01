@@ -1,11 +1,11 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # Unit Tests: Pixelfed Client
 
-All test files are in src/posting/pixelfed/tests.
+All test files are in src/posting/pixelfed/posts/tests.
 
 ## RemotePost.read
 
@@ -14,6 +14,8 @@ Test file: remote-post.test.ts
 ```text
 post with two media attachments: gives its ID, link, time and their IDs as text
 empty list, null, or a post with no ID: null
+link that is not http or https: gives the server's address
+time that cannot be read: gives null
 ```
 
 ## MediaUploader.upload

@@ -1,97 +1,103 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Design: Publishing and the History
 
+## Table of Contents
+
+1. [Goal](#goal)
+2. [From The Button To The Post](#from-the-button-to-the-post)
+3. [Behaviour Change](#behaviour-change)
+4. [Behaviour Sequence](#behaviour-sequence)
+5. [What Waits For Ungrouped](#what-waits-for-ungrouped)
+6. [Out Of Scope](#out-of-scope)
+
 ## Goal
 
-"Publish" sends a group to Pixelfed as one public post, and never as two. The history keeps what was posted, with its link.
+"Publish now" sends a group to Pixelfed as one public post, and never as two. The History keeps what was posted, with its link.
 
 - [2-double-posts.md](2-double-posts.md) - what is saved around each request, what each state means after a crash, and how a lost post is looked for. Read this first
+- [8-groups-and-history.md](8-groups-and-history.md) - which posts are groups, which are the History, and what of each is kept
+- [7-pages.md](7-pages.md) - what each page shows and says
 - [interfaces](interfaces/1-index.md) - every class, type and changed signature, and the log lines
 - [unit-tests](unit-tests/1-index.md) - the test plan
 - [3-tasks-and-docs.md](3-tasks-and-docs.md) - the commits, the source lines, and the text of the docs
 - [4-decisions.md](4-decisions.md) - assumptions only
-- [wireframes](wireframes/1-index.md) - the confirmation, a post whose fate is unknown, and the history
+- [wireframes](wireframes/1-index.md) - each state of a group's page, the History and Settings
 
-It builds on [sub-spec 2](../../2-groups-and-captions/index.md).
+It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md) and [Groups and captions](../../2-groups-and-captions/index.md).
 
 ## From The Button To The Post
 
-1. "Publish" opens a dialog: "Publish {group} to @{username} on {host}?", then "{n} photos, public". "Publish now" sends the caption, the alt texts and the picture keys on the screen.
-2. The server refuses with 409, before sending anything, in three cases. The keys are not the ones it holds, PostChecker (Posting) finds a problem, or the account's access has expired or cannot be read.
-3. It saves the texts, marks the post as publishing and answers. The work goes on without the page, so closing the tab does not stop it.
-4. While a group is publishing, the page reads GET /api/posts every second. It shows "Sending photo 2 of 4", then "Making the post".
-5. The group ends as published, failed or unknown.
+1. The page sends what it showed: the account, the caption, and each photo that goes with its alt text and picture key.
+2. ConfirmedPostPublisher (Posting, new) refuses with 409 when the account or those photos are no longer the ones the server holds. Otherwise it saves the texts, and hands over the group's ID alone.
+3. PostPublisher (Posting, new) publishes the group as the database holds it. PublishGuard (Posting, new) refuses when PostChecker (Posting) finds a problem, or the access has expired or cannot be read.
+4. It reads every prepared file into memory. That can take a while, so PublishGuard then checks that the group and the account are still the same.
+5. It saves the post as publishing, and the server answers 202. The rest goes on without the page.
+6. AttemptRunner (Posting, new) reads the account, uploads each photo, then makes the post.
+7. The post ends as published, failed or unknown. When it is unknown, UnknownPostChecker (Posting, new) looks for it at once.
 
-| State      | In the list of groups                    | Under the caption                                                                                                                                                                       |
-|------------|------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| publishing | Sending photo 2 of 4, or Making the post | The same, beside the disabled "Publish"                                                                                                                                                 |
-| failed     | Failed                                   | Not published. {host} said: {server's message}. For any other failure, "Not published." and the reason                                                                                  |
-| unknown    | Unknown                                  | Cullgull does not know whether Pixelfed made this post. It cannot be published until that is settled. Then the reason, "Check again after {time}." when there is one, and "Check again" |
-
-A post chosen in the history shows "Published on {day} at {time} to @{username}, {n} photos", "Open on Pixelfed", its caption, and "An earlier try failed: {reason}" when one did.
-
-When photos were given its tag after it was published, it also shows "{n} more photos have this tag, and will not be posted. Give them a new title." Refresh counts them. For one photo it says "1 more photo has this tag" and "Give it".
-
-A row of the history reads "{n} photos, {day}" under the group's name.
-
-"Publish" is disabled while a group has a problem, is publishing, or is unknown. A published group moves to the history and leaves the list.
+Steps 1 and 2 are the page's own. Steps 3 to 7 need no page and no confirmation, and [the schedule will use them](2-double-posts.md#what-the-schedule-will-use).
 
 ## Behaviour Change
 
-| Concern              | After sub-spec 2           | New                                                                   |
-|----------------------|----------------------------|-----------------------------------------------------------------------|
-| Outcome for a group  | Shown only                 | Published, failed or unknown                                          |
-| Requests to Pixelfed | Connecting, and the limits | Also uploads, the post, and reads of the account's posts and uploads  |
-| Refresh              | Updates every group        | Leaves the photos and text of a publishing, unknown or published post |
-| Editing text         | Always                     | Refused while a post is publishing or unknown                         |
-| At start             | Opens the database         | Also marks interrupted posts unknown, then looks for each             |
+| Concern              | After Groups and captions    | New                                                                     |
+|----------------------|------------------------------|-------------------------------------------------------------------------|
+| Outcome for a group  | Shown only                   | Published, failed or unknown                                            |
+| Requests to Pixelfed | Connecting, and the limits   | Also uploads, the post, and reads of the account's posts and uploads    |
+| Groups               | Every group in the album     | Without the published ones, and with every publishing or unknown one    |
+| A second group's tag | Always stops a group         | Only when that group is not published                                   |
+| Text and order       | Can always be changed        | Refused while a post is publishing or unknown                           |
+| Prepared files       | Kept while a group uses them | Also kept for what was sent, unless it failed                           |
+| The bar              | Groups                       | Groups, History, Settings                                               |
+| At start             | Opens the database           | Also marks interrupted posts unknown, then looks for each               |
 
 ## Behaviour Sequence
 
 ```mermaid
 sequenceDiagram
     participant Page as Posts page [Posting]
+    participant Confirmed as ConfirmedPostPublisher [Posting, new]
     participant Publisher as PostPublisher [Posting, new]
     participant Store as DeliveryRepository [Posting, new]
-    participant Finder as LostPostFinder [Posting, new]
+    participant Runner as AttemptRunner [Posting, new]
+    participant Checker as UnknownPostChecker [Posting, new]
     participant Pixelfed as Pixelfed server [Pixelfed]
 
     alt Today
-        Note over Page: shows the group, and has no Publish button
+        Note over Page: shows the group, and has no button to publish it
     else New
         rect rgba(46, 160, 67, 0.35)
-            Page->>Publisher: publish
+            Page->>Confirmed: publish
+            Note over Confirmed: saves the texts that were confirmed
+            Confirmed->>Publisher: publish
             Note over Publisher: reads every prepared file first
             Publisher->>Store: begin
             Publisher-->>Page: 202
-            Publisher->>Pixelfed: GET /api/v1/accounts/verify_credentials
+            Publisher->>Runner: run
+            Runner->>Pixelfed: GET /api/v1/accounts/verify_credentials
             loop "each photo"
-                Publisher->>Pixelfed: POST /api/v2/media
-                Pixelfed-->>Publisher: media ID
-                Publisher->>Store: saveUpload
+                Runner->>Pixelfed: POST /api/v2/media
+                Runner->>Store: saveUpload
             end
-            Publisher->>Store: markCreateSent
-            Publisher->>Pixelfed: POST /api/v1/statuses
+            Runner->>Store: markCreateSent
+            Runner->>Pixelfed: POST /api/v1/statuses
         end
         alt Post made
             rect rgba(46, 160, 67, 0.35)
-                Pixelfed-->>Publisher: post
-                Publisher->>Store: markPublished
+                Runner->>Store: markPublished
             end
         else Refused
             rect rgba(46, 160, 67, 0.35)
-                Pixelfed-->>Publisher: 4xx
-                Publisher->>Store: markFailed
+                Runner->>Store: markFailed
             end
         else Answer lost
             rect rgba(46, 160, 67, 0.35)
-                Publisher->>Store: markUnknown
-                Publisher->>Finder: find
-                Finder->>Pixelfed: GET /api/v1/accounts/ID/statuses
+                Runner->>Store: markUnknown
+                Publisher->>Checker: check
+                Checker->>Pixelfed: GET /api/v1/accounts/ID/statuses
             end
         end
     end
@@ -99,8 +105,13 @@ sequenceDiagram
 
 Green: calls the change adds.
 
+## What Waits For Ungrouped
+
+[Ungrouped](../../5-ungrouped/index.md) merges first, and is not designed yet. What needs both is therefore not designed here either. The delivery plan [lists it](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two): "Show published", grouping a photo that has a published tag, and refusing changes to a published group.
+
+It will stand on two things in [8-groups-and-history.md](8-groups-and-history.md): which photos were published and when, and which photos have a published tag and were not. Group names follow too, since Ungrouped gives a group a plain title.
+
 ## Out Of Scope
 
-- Retrying without the user, and checking an unknown post again without them, past the one look when it becomes unknown and one at each start.
-- Deleting or editing a post on Pixelfed.
+- Checking an unknown post again without the user, past the one look when it becomes unknown and one at each start.
 - Stopping a publish under way.
