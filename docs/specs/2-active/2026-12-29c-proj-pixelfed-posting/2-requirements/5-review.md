@@ -7,7 +7,7 @@ updated: 2026-12-31
 
 ## Project Review
 
-2026-12-31. Verdict: not ready, with 13 findings. 12 are fixed, and the section waits for the user on P1 and P2 in [4-decisions.md](4-decisions.md).
+2026-12-31. Verdict: not ready, with 13 findings. All are fixed, the last two once the user settled P1 and P2 in [4-decisions.md](4-decisions.md).
 
 ### Proj-1: No early feature built the way between pages [fixed]
 
@@ -39,11 +39,11 @@ It stays in .env until Settings is built.
 
 Fixed: the rule says from when it holds.
 
-### Proj-6: Whether a published group counts as another group was unclear [parked]
+### Proj-6: Whether a published group counts as another group was unclear [fixed]
 
 One reading blocks a photo from a second post, and the other lets it through unseen.
 
-Parked: P2 in [4-decisions.md](4-decisions.md).
+Parked as P2, then settled on 2027-01-01 in [4-decisions.md](4-decisions.md): it does not count.
 
 ### Proj-7: No page held a failed or unknown group [fixed]
 

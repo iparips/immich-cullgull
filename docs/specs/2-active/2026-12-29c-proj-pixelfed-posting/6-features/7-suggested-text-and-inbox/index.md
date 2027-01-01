@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Suggest text with Mistral, and list what needs the user
@@ -23,5 +23,5 @@ Mistral writes a caption, hashtags and alt text for each group, and the user rev
 
 ## For The Requirements
 
-- "Approve for publication" comes with the Queue. If this is built first, "Publish now" alone ends a review.
-- Mistral is first needed here, so this feature makes the Settings page if the Queue has not.
+- "Approve for publication" comes with the Queue, which may be built at the same time. Until it is there, "Publish now" alone ends a review.
+- [Publishing](../3-publishing/index.md) adds an empty Settings page. This adds Mistral's tick to it.

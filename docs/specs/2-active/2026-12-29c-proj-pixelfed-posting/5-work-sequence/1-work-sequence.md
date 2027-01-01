@@ -13,13 +13,13 @@ The order the features are built in, and why. [The feature map](../2-requirement
 |-------|-------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------|
 | 1     | [Connecting Pixelfed](../6-features/1-connecting-pixelfed/index.md)           | Connect their account                               | Built                   |
 | 2     | [Groups and captions](../6-features/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Revise the design       |
-| 3     | [Ungrouped](../6-features/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Settle D9, then design  |
+| 3     | [Ungrouped](../6-features/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Review the requirements |
 | 4     | [Publishing](../6-features/3-publishing/index.md)                             | Post a group. The first release is complete         | Revise the design       |
-| 5     | [Queue and schedule](../6-features/6-queue-and-schedule/index.md)             | Approve many groups, and let them go out over weeks | Review the requirements |
-| 6     | [Suggested text and Inbox](../6-features/7-suggested-text-and-inbox/index.md) | Review text instead of writing it                   | Review the requirements |
+| 5     | [Suggested text and Inbox](../6-features/7-suggested-text-and-inbox/index.md) | Review text instead of writing it                   | Review the requirements |
+| 6     | [Queue and schedule](../6-features/6-queue-and-schedule/index.md)             | Approve many groups, and let them go out over weeks | Review the requirements |
 | 7     | [Settings](../6-features/4-settings/index.md)                                 | Change the key and the tag pattern on the page      | Review the requirements |
 
-The first four are the first release, in the order [P1](../2-requirements/4-decisions.md#p1-into-which-features-is-the-work-split-resolved-2027-01-01) settled. The order of the last three is proposed in [P3](2-decisions.md).
+The first four are the first release: the first version in which the user can take photos from Immich to Pixelfed without leaving Cullgull, one post at a time. Built one at a time, they follow the order [P1](../2-requirements/4-decisions.md#p1-into-which-features-is-the-work-split-resolved-2027-01-01) settled. [P3](2-decisions.md) settled the order of the last three.
 
 ## What Needs What
 
@@ -60,34 +60,36 @@ Colours: Green: built. Blue: the rest of the first release. Orange: after the fi
 | 2. Groups and Captions      | - Immich album with group tags                     | - Groups page: all groups<br>- Group page: photos, caption, alt text                                        |
 | 5. Ungrouped                | - Immich album                                     | - Ungrouped page: loose photos<br>- Making a group from selected photos                                     |
 | 3. Publishing               | - Group with a caption<br>- Connected account      | - "Publish now" button<br>- Post on Pixelfed<br>- History page                                              |
-| 6. Queue and Schedule       | - Groups with captions<br>- Posting days and time  | - "Approve for publication" button<br>- Queue page: what goes out when<br>- Posts that go out by themselves |
 | 7. Suggested Text and Inbox | - New groups                                       | - Caption, hashtags and alt text written by Mistral<br>- Inbox page: what needs the user                    |
+| 6. Queue and Schedule       | - Groups with captions<br>- Posting days and time  | - "Approve for publication" button<br>- Queue page: what goes out when<br>- Posts that go out by themselves |
 | 4. Settings                 | - Immich key, album, tag pattern, Pixelfed account | - Settings page: all of them in one place                                                                   |
 
-## Chains
+## Parallel Sessions
 
-1. Connecting Pixelfed, Groups and captions, Ungrouped, Publishing, Queue and schedule
-2. Connecting Pixelfed, Groups and captions, Ungrouped, Publishing, Suggested text and Inbox
-3. Connecting Pixelfed, Groups and captions, Settings
+Two build sessions at a time is the plan. Time runs from left to right, and each row is one session working in a checkout of its own.
 
-Four features are left in each of the two longest chains, so no amount of parallel work makes the project shorter than that.
+| Session                         | Round 1                                                     | Round 2                                          | Round 3                                             | Round 4                                      |
+|---------------------------------|-------------------------------------------------------------|--------------------------------------------------|-----------------------------------------------------|----------------------------------------------|
+| A                               | Groups and captions                                         | Publishing                                       | Suggested text and Inbox                            | Settings                                     |
+| B                               | Ungrouped: design, and move the culling grid to shared code | Ungrouped: the rest                              | Queue and schedule                                  | -                                            |
+| What the user can do by the end | See groups, and write their text                            | Group photos and publish them: the first release | Have Mistral write the text, and post on a schedule | Change the key and the tag pattern on a page |
 
-## Streams
+- A round ends when both sessions are reviewed and merged. The next one starts from the merged code.
+- Each cell is a feature's design, build and review, one after the other. The requirements and design of a later feature can be written earlier.
+- Round 1: Ungrouped cannot go further until Groups and captions can find the groups in the album. No culling work should be under way while the grid moves.
+- Round 2: Publishing uses Ungrouped only once both are in use. To build and test it, a group tagged by hand in Immich is enough.
+- Round 2 ends with Publishing adding an empty Settings page, so that both sessions of round 3 can add to it.
+- Rounds 2 and 3: both sessions add to the database and the pages of groups, so the second to finish merges those.
 
-One stream is the plan. The first release has to be built in order. After it, two streams can run:
+### Why Not One Or Three
 
-| Stream | Features in order                  | Waits for                                                       |
-|--------|------------------------------------|-----------------------------------------------------------------|
-| A      | Queue and schedule                 | Publishing                                                      |
-| B      | Suggested text and Inbox, Settings | Publishing, and the Settings page that Queue and schedule makes |
-
-- Each stream needs a checkout of its own.
-- Queue and schedule makes the Settings page first, for the posting times. Stream B starts once that is merged.
-- Both streams add to the group's page and the database, so the second to finish merges those.
-- Ungrouped moves the culling grid to shared code. No culling work should be under way then.
+- One session takes six rounds instead of four, in the order of the [releases](#releases).
+- Three would save one more round, by building Settings in round 3. But it moves the sign-in and the album, and changes the page the other two are adding to. The user would also have three features to review at once.
+- More than three gains nothing. Groups and captions, Publishing, then Suggested text or the Queue have to follow each other, so three rounds is the least.
 
 ## Left For A Later Feature
 
 - Publishing adds to Ungrouped what it cannot know before: that a tag was already published, so the dialog asks for another slug.
-- Queue and schedule adds "Approve for publication" to the group's page, and takes an approval back when a group's photos change.
+- "Show published" under Ungrouped needs to know what was published, so it is added once both Ungrouped and Publishing are merged, at the end of round 2.
+- Until Queue and schedule is built, a review of Mistral's text ends in "Publish now" alone. It adds "Approve for publication" to the group's page, and takes an approval back when a group's photos change.
 - Settings replaces the fixed shape cullgull/year-month/title with the user's pattern, in both Groups and captions and Ungrouped.

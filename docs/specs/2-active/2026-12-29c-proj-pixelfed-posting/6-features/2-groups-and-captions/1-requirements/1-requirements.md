@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Requirements: Groups and Captions
@@ -13,7 +13,7 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 
 - The user picks the album on the Posts page.
 - Photos are grouped by giving them the same tag in Immich or Lightroom. Until [Settings](../../4-settings/index.md) is built, its shape is cullgull/year-month/title, the pattern Settings will suggest.
-- To take a photo out of a group, the user removes its tag in Immich.
+- To take a photo out of a group, the user removes its tag in Immich, until [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md#taking-a-photo-out-of-a-group) adds a button for it.
 - "Refresh" reads the album again.
 - Groups is a page of its own, listing the groups not yet published. A bar at the top leads to each page there is.
 - Each group's photos show in the order they were taken.

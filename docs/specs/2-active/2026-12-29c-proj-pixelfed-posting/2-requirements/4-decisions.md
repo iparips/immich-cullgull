@@ -7,7 +7,7 @@ updated: 2027-01-01
 
 ## Table of Contents
 
-1. [P2: May a photo that was already published go out again in another group?](#p2-may-a-photo-that-was-already-published-go-out-again-in-another-group-open-blocking)
+1. [P2: May a photo that was already published go out again in another group?](#p2-may-a-photo-that-was-already-published-go-out-again-in-another-group-resolved-2027-01-01)
 2. [P1: Into which features is the work split?](#p1-into-which-features-is-the-work-split-resolved-2027-01-01)
 3. [D1: Does the Posts page start on this computer only, or open from the phone from the first version?](#d1-does-the-posts-page-start-on-this-computer-only-or-open-from-the-phone-from-the-first-version-resolved-2026-12-29)
 4. [D5: May suggested text be published without a separate approval?](#d5-may-suggested-text-be-published-without-a-separate-approval-resolved-2026-12-31)
@@ -18,7 +18,11 @@ updated: 2027-01-01
 
 D4 is now with [Settings](../6-features/4-settings/1-requirements/3-decisions.md), and D9 with [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
 
-## P2: May a photo that was already published go out again in another group? [open, blocking]
+## P2: May a photo that was already published go out again in another group? [resolved 2027-01-01]
+
+### Decision
+
+Option 1, with a link to each earlier post. The user: "yes, but it's good to tell the user when it's gone out before - perhaps linking to the relevant posts".
 
 ### Problem
 

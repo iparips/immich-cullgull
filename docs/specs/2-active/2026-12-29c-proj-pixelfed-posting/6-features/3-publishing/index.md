@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Publish a group to Pixelfed, once
@@ -20,6 +20,8 @@ The requirements changed on 2026-12-31, after this design was written and review
 - "Publish" is now "Publish now". Pressing it approves the text, so there is no separate approval.
 - The schedule publishes too, so sending a group must not depend on the page or its confirmation.
 - The History is a page of its own.
+- A photo published before is marked, with links to its earlier posts, and a published group no longer counts as a second group. So the design has to find earlier posts by photo.
+- It adds an empty Settings page last, so that [Suggested text](../7-suggested-text-and-inbox/index.md) and [the Queue](../6-queue-and-schedule/index.md) can be built at the same time.
 - Every time names its zone and shows in the browser's until one is saved, per [Dates and times](../../2-requirements/1-requirements.md#dates-and-times). The design shows it in the browser's zone, unnamed.
 
 "Publish now" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Group loose photos on a page of their own
@@ -19,11 +19,12 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
-- [3-decisions.md](1-requirements/3-decisions.md) - D9, still open: how a photo leaves a group
+- [3-decisions.md](1-requirements/3-decisions.md) - two settled decisions: where a published photo is picked to post again, and how a photo leaves a group
 - [Its user flow](../../3-wireframes/1-index.md#ungrouped) - the wireframes, step by step
 
 ## For The Design
 
+- Taking out the last photo leaves a group with none. The design says what becomes of its text.
 - The culling grid, its selection and its right-click menu are in src/culling, which posting cannot import. What both use moves to src/shared first, in commits of its own.
 - Finding the groups in the album is designed in [Groups and captions](../2-groups-and-captions/2-design/1-design.md#reading-the-groups), which is built first. This feature uses it.
 - Starting Mistral once a group is made belongs to [Suggested text and Inbox](../7-suggested-text-and-inbox/index.md).

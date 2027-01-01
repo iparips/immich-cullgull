@@ -12,7 +12,8 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 ### Publish now
 
 - "Publish now" on a group's page asks once for confirmation, naming the account, then shows progress. Pressing it approves the text.
-- It is off while something stops the group: no caption, text over a limit, or a photo in two groups.
+- It is off while something stops the group: no caption, text over a limit, or a photo in two unpublished groups.
+- A photo that went out before is marked "Already published on", with the date of each earlier post, which links to it on Pixelfed. The confirmation says how many such photos the group holds. Neither stops it.
 - The page can be closed while it works.
 
 ### Failures and double posts
