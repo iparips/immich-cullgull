@@ -12,6 +12,17 @@ The layout, labels and order of the controls, with made-up names. Where a pictur
 - A box with a cross is a photo. A dashed white frame means it is selected, and a blue edge that the keyboard is on it.
 - Orange marks what needs the user.
 
+## Table of Contents
+
+1. [Ungrouped](#ungrouped)
+2. [The Menu](#the-menu)
+3. [Naming A Group](#naming-a-group)
+4. [A Tag In Use](#a-tag-in-use)
+5. [Some Photos Refused](#some-photos-refused)
+6. [One Photo Large](#one-photo-large)
+7. [Taking A Photo Out](#taking-a-photo-out)
+8. [Groups](#groups)
+
 ## Ungrouped
 
 Every loose photo by month, with none selected, so "Group" is disabled.

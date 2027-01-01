@@ -5,6 +5,15 @@ updated: 2027-01-02
 
 # Unit Tests: Shared, and Rules
 
+## Table of Contents
+
+1. [PhotoTagger](#phototagger)
+2. [TagChange.merge](#tagchangemerge)
+3. [TagRepository.tag and untag](#tagrepositorytag-and-untag)
+4. [PhotoMenuTarget.build](#photomenutargetbuild)
+5. [TitleSlug.build](#titleslugbuild)
+6. [TagPattern](#tagpattern)
+
 ## PhotoTagger
 
 Test file: src/shared/immich/tests/photo-tagger.test.ts

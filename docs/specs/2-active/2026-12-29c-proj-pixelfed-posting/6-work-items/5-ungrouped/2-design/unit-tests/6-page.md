@@ -7,6 +7,17 @@ updated: 2027-01-02
 
 Views are tested through App (Posting), with renderPosts of render-posts.tsx, which a test of Ungrouped gives #/ungrouped.
 
+## Table of Contents
+
+1. [PostsApi](#postsapi)
+2. [useAddress and PageBar](#useaddress-and-pagebar)
+3. [GroupContents](#groupcontents)
+4. [usePosts](#useposts)
+5. [GroupingNotice and App](#groupingnotice-and-app)
+6. [GroupingNoticeText](#groupingnoticetext)
+7. [useGrouping](#usegrouping)
+8. [useGroupName](#usegroupname)
+
 ## PostsApi
 
 Test file: src/posting/page-api/tests/posts-api.test.ts
@@ -36,13 +47,33 @@ getTitle: gives the title, or else the name
 describe and describeWithTags: start with the name when there is a title, and not otherwise
 ```
 
+## usePosts
+
+Test file: src/posting/page/hooks/tests/use-posts.test.ts
+
+```text
+showView: shows the view given, with what was typed laid over it
+```
+
+## GroupingNotice and App
+
+Test file: src/posting/page/views/tests/grouping-notice.test.tsx
+
+```text
+"Undo" pressed: undoes, and the notice says so
+"Close" pressed: the notice goes, and Z does nothing
+group opened from Groups: the notice stays
+Z on a group's page: undoes
+problem: is an alert, after the line on what changed
+```
+
 ## GroupingNoticeText
 
 Test file: src/posting/page/hooks/grouping/tests/grouping-notice-text.test.ts
 
 ```text
 describeMade: names the group and the number
-describeMade, with a caption or an alt text: adds that its earlier text is back
+describeMade, with old text: adds that its earlier text is back
 describeAdded, describeTakenOut, describeUndone: each its line
 ```
 
@@ -51,15 +82,17 @@ describeAdded, describeTakenOut, describeUndone: each its line
 Test file: src/posting/page/hooks/grouping/tests/use-grouping.test.ts
 
 ```text
-group made: shows the new view, and undo is there
+group made: shows the new view, and undoFn is there
   undo: sends the changed IDs alone, and is then gone
-  second group made: undo is of the second
-  photos taken out: undo is gone
-  notice closed: undo is gone
+  second group made: undoFn is for the second
+  photos taken out: undoFn is null
+  notice closed: undoFn is null
+group made with a tag used before: the text says its earlier text is back
+group made, and not in the view: is named by its title, or by its slug without one
 answer with no changed ID: gives the problem, and no undo
 makeGroup refused: throws, and leaves the notice and the undo as they were
 takeOut or undo refused: gives the message as the problem
-change running: isChanging is true, and undo is null
+change running: isChanging is true, and undoFn is null
 ```
 
 ## useGroupName
@@ -71,26 +104,4 @@ title typed: the slug follows
 slug typed, then the title: the slug stays
 slug with spaces around it: the tag's name has none
 slug that does not fit: tagName is null
-```
-
-## GroupPage, GroupEditor, GroupPhotos, PhotoCard and useGroupPhotos
-
-Test files: group-page.test.tsx and group-photos.test.tsx in src/posting/page/views/group-pages/tests
-
-```text
-photo clicked, then U: takes it out
-Shift and a click: selects the range
-U while typing a caption: types it
-reordering: no photo can be selected, and the selection is gone
-last photo taken out: says its text is kept
-group with a title: is headed by it, with the tag below
-```
-
-## GroupList and GroupsPage
-
-Test file: groups-page.test.tsx in the same folder
-
-```text
-group with a title: the row shows it, then the tag
-no group: the text leads to Ungrouped
 ```

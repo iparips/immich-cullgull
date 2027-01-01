@@ -5,6 +5,16 @@ updated: 2027-01-02
 
 # Unit Tests: Reading and Keeping the Album
 
+## Table of Contents
+
+1. [GroupReader.readGroups and AlbumSorter.sort](#groupreaderreadgroups-and-albumsortersort)
+2. [GroupTagger](#grouptagger)
+3. [AlbumPhotoRepository](#albumphotorepository)
+4. [LoosePhotoReader.listPhotos](#loosephotoreaderlistphotos)
+5. [PostRepository.savePost](#postrepositorysavepost)
+6. [AlbumImporter](#albumimporter)
+7. [GroupRefresher.choose and refresh](#grouprefresherchoose-and-refresh)
+
 ## GroupReader.readGroups and AlbumSorter.sort
 
 Test file: src/posting/immich/tests/group-reader.test.ts
