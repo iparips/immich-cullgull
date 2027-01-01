@@ -9,12 +9,12 @@ updated: 2027-01-01
 
 Active.
 
-| Section       | Cold review | Agreed | State                            |
-|---------------|-------------|--------|----------------------------------|
-| Requirements  | 2026-12-31  | no     | 13 findings: 13 fixed            |
-| Wireframes    | -           | no     | Brought up to date 2027-01-01    |
-| Architecture  | 2027-01-01  | no     | 10 findings: 9 fixed, 1 rejected |
-| Delivery plan | 2027-01-01  | no     | 10 findings: 10 fixed            |
+| Section       | Cold review | Agreed     | State                            |
+|---------------|-------------|------------|----------------------------------|
+| Requirements  | 2026-12-31  | 2027-01-01 | 13 findings: 13 fixed            |
+| Wireframes    | -           | 2027-01-01 | Brought up to date 2027-01-01    |
+| Architecture  | 2027-01-01  | 2027-01-01 | 10 findings: 9 fixed, 1 rejected |
+| Delivery plan | 2027-01-01  | 2027-01-01 | 10 findings: 10 fixed            |
 
 | Work item                                                                       | Requirements | Design     | Build      | State                 |
 |---------------------------------------------------------------------------------|--------------|------------|------------|-----------------------|
