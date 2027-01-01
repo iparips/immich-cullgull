@@ -1,6 +1,6 @@
 ---
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Components
@@ -66,7 +66,7 @@ Colours: Green: built, at least in part. Blue: designed, not built. Orange: requ
 
 - Only key packages are drawn. The names of the orange and purple ones are suggestions, which their features' designs settle.
 - "photo-grid and keyboard" are two packages. photo-grid draws the grid, its selection and its right-click menu, and keyboard runs a page's shortcuts. [Shared grid](../6-work-items/8-shared-grid/1-design/2-design.md) designs both.
-- "groups" stands for groups, rules, posts-view and posting's own immich package, and "publishing" for publishing and deliveries, as the designs name them.
+- "groups" stands for groups, rules, posts-view and posting's own immich package, and "publishing" for publishing and deliveries, as the designs name them. posts-view also reads deliveries, to tell the groups from the History, which the diagram leaves out.
 - Grouping from the Ungrouped page adds writing tags to groups. That part is not designed.
 - The Inbox has no package of its own. It lists what groups, drafting, schedule, publishing and accounts report.
 - "Publish now" and the schedule both go through publishing, so the protection against double posts covers both.

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # User Flows
@@ -13,7 +13,7 @@ Each picture is one feature, and each arrow is what the user does next. They sho
 - A box with a cross is a photo.
 - A blue outline around text marks a suggestion nobody has checked.
 
-The layout is new: Inbox, Ungrouped, Groups, Queue, History and Settings are separate pages. The wireframes of Connecting Pixelfed and Publishing show the earlier layout, with everything on one page. Instagram is a later milestone, and is not drawn.
+The layout is new: Inbox, Ungrouped, Groups, Queue, History and Settings are separate pages. The wireframes of Connecting Pixelfed show the earlier layout, with everything on one page. Instagram is a later milestone, and is not drawn.
 
 The wireframes leave the time zone out of dates and times. The page always shows it, per [Dates and times](../2-requirements/1-requirements.md#dates-and-times).
 
