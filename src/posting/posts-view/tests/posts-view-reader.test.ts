@@ -1,12 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AccountRepository } from '../../accounts'
-import {
-  AlbumChoiceRepository,
-  AlbumPhotoRepository,
-  type GroupStores,
-  PostRepository,
-} from '../../groups'
+import type { GroupStores } from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
 import { PhotoRecipe } from '../../photos'
 import { TagPattern } from '../../rules'
@@ -15,6 +10,7 @@ import type { SqlDatabase } from '../../store'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
+import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
 import { PostsViewReader } from '../posts-view-reader'
 
@@ -49,11 +45,7 @@ describe('PostsViewReader', () => {
   beforeEach(async () => {
     database = openTestDatabase()
     accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
-    stores = {
-      posts: new PostRepository(database),
-      choices: new AlbumChoiceRepository(database),
-      albumPhotos: new AlbumPhotoRepository(database),
-    }
+    stores = buildGroupStores(database)
     reader = new PostsViewReader(accounts, stores, new TagPattern())
   })
 

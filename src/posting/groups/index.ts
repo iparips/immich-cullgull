@@ -1,4 +1,5 @@
 export { AlbumChoiceRepository } from './album-choice-repository'
+export { AlbumImporter } from './album-importer'
 export { AlbumPhotoRepository } from './album-photo-repository'
 export { GroupRefresher } from './group-refresher'
 export type { GroupStores } from './models/group-stores'
