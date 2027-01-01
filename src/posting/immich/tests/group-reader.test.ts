@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { AssetSearcher } from '../../../shared/immich'
+import { AlbumReader, AssetSearcher } from '../../../shared/immich'
 import { aFakeSender } from '../../../shared/testUtils/fake-immich'
 import { TagPattern } from '../../rules'
 import { GroupReader } from '../group-reader'
@@ -27,7 +27,20 @@ type TestAsset = ReturnType<typeof anAsset>
 const listWithParents = (tag: string) =>
   tag.split('/').map((_, index, parts) => parts.slice(0, index + 1).join('/'))
 
-/** Answers as Immich does: a search for a tag finds the photos of the tags under it too. */
+interface SearchBody {
+  filter: { tagIds?: { any: string[] } }
+}
+
+/** As Immich does: a search for a tag finds the photos of the tags under it too. */
+const findAssets = (assets: TestAsset[], { filter: { tagIds } }: SearchBody) =>
+  assets
+    .filter(
+      ({ tags }) =>
+        tagIds === undefined ||
+        tags.flatMap(listWithParents).some((tag) => tagIds.any.includes(`id of ${tag}`)),
+    )
+    .map(({ asset }) => asset)
+
 const readGroups = async (assets: TestAsset[], emptyTags: string[] = []) => {
   const { sender, sendJson } = aFakeSender()
   const names = [...assets.flatMap(({ tags }) => tags), ...emptyTags].flatMap(listWithParents)
@@ -35,15 +48,13 @@ const readGroups = async (assets: TestAsset[], emptyTags: string[] = []) => {
     if (path === '/api/tags') {
       return Promise.resolve([...new Set(names)].map((value) => ({ id: `id of ${value}`, value })))
     }
-    const [tagId] = (body as { filter: { tagIds: { any: string[] } } }).filter.tagIds.any
-    const items = assets
-      .filter(({ tags }) => tags.flatMap(listWithParents).some((tag) => `id of ${tag}` === tagId))
-      .map(({ asset }) => asset)
+    const items = findAssets(assets, body as SearchBody)
     return Promise.resolve({ assets: { items, nextCursor: null } })
   })
   const pattern = new TagPattern()
   const tagReader = new PostTagReader(sender, pattern)
-  const reader = new GroupReader(tagReader, new AssetSearcher(sender), pattern)
+  const searcher = new AssetSearcher(sender)
+  const reader = new GroupReader(tagReader, searcher, pattern, new AlbumReader(sender, searcher))
   return { sendJson, found: await reader.readGroups('album-1') }
 }
 
@@ -89,7 +100,10 @@ describe('GroupReader', () => {
       const pattern = new TagPattern()
       const tagReader = new PostTagReader(sender, pattern)
 
-      void new GroupReader(tagReader, new AssetSearcher(sender), pattern).readGroups('album-1')
+      const searcher = new AssetSearcher(sender)
+      const albums = new AlbumReader(sender, searcher)
+
+      void new GroupReader(tagReader, searcher, pattern, albums).readGroups('album-1')
       await new Promise((resolveFn) => setTimeout(resolveFn))
 
       const searches = sendJson.mock.calls.filter(([, path]) => path === '/api/search/metadata')
@@ -163,6 +177,7 @@ describe('GroupReader', () => {
           { tagName: 'cullgull/2026-12', photoCount: 2 },
           { tagName: 'cullgull/trams', photoCount: 1 },
         ],
+        photos: ['a', 'b', 'c', 'd'].map((id) => expect.objectContaining({ id })),
       })
     })
 
@@ -187,7 +202,24 @@ describe('GroupReader', () => {
     })
 
     it('gives no group for a tag with nothing in the album', async () => {
-      expect((await readGroups([], [TRAMS])).found).toEqual({ groups: [], strayTags: [] })
+      expect((await readGroups([], [TRAMS])).found).toEqual({
+        groups: [],
+        strayTags: [],
+        photos: [],
+      })
+    })
+
+    it('returns every photo of the album, oldest first, whether or not it is tagged', async () => {
+      const { found } = await readGroups([
+        anAsset('late', [], { fileCreatedAt: '2026-05-01T12:00:00.000Z' }),
+        anAsset('early', [TRAMS]),
+      ])
+
+      expect(found.photos.map(({ id }) => id)).toEqual(['early', 'late'])
+    })
+
+    it('leaves a video out of the photos of the album', async () => {
+      expect((await readGroups([anAsset('film', [], { type: 'VIDEO' })])).found.photos).toEqual([])
     })
 
     it('returns what Immich knows of a photo and its camera', async () => {

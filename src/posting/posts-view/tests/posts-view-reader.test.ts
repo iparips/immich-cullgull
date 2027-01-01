@@ -1,7 +1,12 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AccountRepository } from '../../accounts'
-import { AlbumChoiceRepository, type GroupStores, PostRepository } from '../../groups'
+import {
+  AlbumChoiceRepository,
+  AlbumPhotoRepository,
+  type GroupStores,
+  PostRepository,
+} from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
 import { PhotoRecipe } from '../../photos'
 import { TagPattern } from '../../rules'
@@ -47,6 +52,7 @@ describe('PostsViewReader', () => {
     stores = {
       posts: new PostRepository(database),
       choices: new AlbumChoiceRepository(database),
+      albumPhotos: new AlbumPhotoRepository(database),
     }
     reader = new PostsViewReader(accounts, stores, new TagPattern())
   })

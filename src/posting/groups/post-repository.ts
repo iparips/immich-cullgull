@@ -10,10 +10,13 @@ const LIST_IN_ALBUM = `SELECT * FROM post WHERE video_count > 0
   OR id IN (SELECT post_id FROM photo WHERE position IS NOT NULL)`
 const LIST_PHOTOS = `SELECT * FROM photo WHERE post_id = ? AND position IS NOT NULL
   ORDER BY chosen_position IS NULL, chosen_position, position`
+const SAVE_POST = `INSERT INTO post (tag_name, title) VALUES (?, ?)
+  ON CONFLICT (tag_name) DO UPDATE SET title = excluded.title RETURNING id`
 
 interface PostRow {
   id: number
   tag_name: string
+  title: string | null
   caption: string
   video_count: number
 }
@@ -43,6 +46,11 @@ export class PostRepository {
     const statement = this.database.prepare('SELECT * FROM post WHERE id = ?')
     const row = statement.get(postId) as PostRow | null | undefined
     return row ? this.buildPost(row) : null
+  }
+
+  /** Keeps the post that had the tag before, and its text. Returns the post's ID. */
+  savePost(tagName: string, title: string | null): number {
+    return (this.database.prepare(SAVE_POST).get(tagName, title) as { id: number }).id
   }
 
   /** All in one transaction. Text the user typed stays. */
@@ -78,10 +86,10 @@ export class PostRepository {
     )
   }
 
-  private buildPost({ id, tag_name, caption, video_count }: PostRow): Post {
+  private buildPost({ id, tag_name, title, caption, video_count }: PostRow): Post {
     const rows = this.database.prepare(LIST_PHOTOS).all(id) as PhotoRow[]
     const photos = rows.map((row) => PostRepository.buildPhoto(row))
-    return { id, tagName: tag_name, caption, photos, videoCount: video_count }
+    return { id, tagName: tag_name, title, caption, photos, videoCount: video_count }
   }
 
   private static buildPhoto(row: PhotoRow): PostPhoto {

@@ -36,11 +36,21 @@ const CREATE_PHOTO = `CREATE TABLE photo (
 // Null until the user saves an order. A photo that joins the group later has none, and goes last.
 const ADD_CHOSEN_POSITION = 'ALTER TABLE photo ADD COLUMN chosen_position INTEGER'
 
+// Null for a group made in Immich, or with no title typed.
+const ADD_TITLE = 'ALTER TABLE post ADD COLUMN title TEXT'
+
+const CREATE_ALBUM_PHOTO = `CREATE TABLE album_photo (
+  asset_id TEXT PRIMARY KEY,
+  position INTEGER NOT NULL, -- from 1, oldest first
+  photo TEXT NOT NULL -- Photo, as JSON
+)`
+
 /** A released migration never changes: a later one alters what it made. */
 const MIGRATIONS: readonly (readonly string[])[] = [
   [CREATE_APP, CREATE_ACCOUNT],
   [CREATE_ALBUM_CHOICE, CREATE_POST, CREATE_PHOTO],
   [ADD_CHOSEN_POSITION],
+  [ADD_TITLE, CREATE_ALBUM_PHOTO],
 ]
 
 export class PostingSchema {
