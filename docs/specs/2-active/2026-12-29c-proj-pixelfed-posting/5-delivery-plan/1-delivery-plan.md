@@ -1,6 +1,6 @@
 ---
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Delivery Plan
@@ -12,7 +12,7 @@ The order the work is built in, and why. A work item is a feature, or enabling w
 | Order | Work item                                                                       | What the user can do after it                       | First step                                      |
 |-------|---------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------|
 | 1     | [Connecting Pixelfed](../6-work-items/1-connecting-pixelfed/index.md)           | Connect their account                               | Built                                           |
-| 2     | [Groups and captions](../6-work-items/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Review the build                                |
+| 2     | [Groups and captions](../6-work-items/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Built                                           |
 | 3     | [Shared grid](../6-work-items/8-shared-grid/index.md)                           | Nothing new. It makes Ungrouped possible            | Built                                           |
 | 4     | [Ungrouped](../6-work-items/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Review the requirements                         |
 | 5     | [Publishing](../6-work-items/3-publishing/index.md)                             | Post a group. The first release is complete         | Review the requirements, then revise the design |
