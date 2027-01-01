@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Post tagged photos to Pixelfed on a schedule
@@ -13,7 +13,7 @@ Active.
 |---------------|-------------|--------|-----------------------------------------------|
 | Requirements  | 2026-12-31  | no     | 13 findings: 12 fixed, 1 parked (P2). P1 open |
 | Wireframes    | -           | no     | Drawn before the split                        |
-| Architecture  | no          | no     | Drawn before the split                        |
+| Architecture  | no          | no     | Redrawn 2027-01-01 as three C4 diagrams       |
 | Work sequence | no          | no     | Not written                                   |
 
 | Feature                                                                       | Requirements | Design     | Build      | State                |
@@ -38,5 +38,7 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 - [5-review.md](2-requirements/5-review.md) - what the review of this section found, and how each finding was settled
 - [6-first-review.md](2-requirements/6-first-review.md) and [7-second-review.md](2-requirements/7-second-review.md) - the reviews from before the split
 - [Wireframes](3-wireframes/1-index.md) - each page, step by step
-- [1-architecture.md](4-architecture/1-architecture.md) - the parts, and which exist
+- [1-architecture.md](4-architecture/1-architecture.md) - Cullgull and the systems it talks to, with their technologies
+- [3-containers.md](4-architecture/3-containers.md) - what runs and what is stored inside Cullgull
+- [4-components.md](4-architecture/4-components.md) - the key packages inside the server, and which exist
 - [2-pixelfed-facts.md](4-architecture/2-pixelfed-facts.md) - how Pixelfed signs in, takes uploads and handles a repeated post
