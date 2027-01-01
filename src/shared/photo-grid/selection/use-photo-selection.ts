@@ -1,6 +1,4 @@
 import { useMemo, useState } from 'react'
-import type { ReplacedPhotos } from '../../session/crops/replaced-photos'
-import type { SessionContents } from '../../session/cull-session'
 import { ChosenPhotos } from './chosen-photos'
 
 type PhotoIds = readonly string[]
@@ -15,16 +13,22 @@ export interface PhotoSelection {
   clear(): void
 }
 
+/** Leads from a photo that another took the place of to the one shown for it. */
+export interface PhotoReplacements {
+  /** The ID itself when nothing replaced it. */
+  find(photoId: string): string
+}
+
 interface SelectionPorts {
   startSelectedIds: PhotoIds
-  /** A photo that took a selected one's place is selected too. */
-  session: Pick<SessionContents, 'replacedPhotos'>
+  /** A photo that took a selected one's place is selected too. Left out where none is replaced. */
+  replacedPhotos?: PhotoReplacements
 }
 
 /** The photos selected in the grid. One that leaves the grid is no longer selected. */
 export function usePhotoSelection(photoIds: PhotoIds, ports: SelectionPorts): PhotoSelection {
   const [chosen, setChosen] = useState(() => new ChosenPhotos(new Set(ports.startSelectedIds)))
-  const selectedIds = useSelectedIds(chosen.ids, photoIds, ports.session.replacedPhotos)
+  const selectedIds = useSelectedIds(chosen.ids, photoIds, ports.replacedPhotos)
   const selected = new ChosenPhotos(selectedIds, chosen.lastRange)
   return {
     selectedIds,
@@ -38,10 +42,10 @@ export function usePhotoSelection(photoIds: PhotoIds, ports: SelectionPorts): Ph
 function useSelectedIds(
   chosenIds: Iterable<string>,
   photoIds: PhotoIds,
-  replacedPhotos: ReplacedPhotos,
+  replacedPhotos?: PhotoReplacements,
 ): ReadonlySet<string> {
   return useMemo(() => {
-    const shownIds = [...chosenIds].map((id) => replacedPhotos.find(id))
+    const shownIds = [...chosenIds].map((id) => replacedPhotos?.find(id) ?? id)
     return keepListed(new Set(shownIds), photoIds)
   }, [chosenIds, photoIds, replacedPhotos])
 }

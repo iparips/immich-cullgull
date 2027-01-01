@@ -1,14 +1,11 @@
 import { act, renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { ReplacedPhotos } from '../../../session/crops/replaced-photos'
 import { usePhotoSelection } from '../use-photo-selection'
 
 describe('usePhotoSelection', () => {
-  const session = { replacedPhotos: new ReplacedPhotos() }
   const renderSelection = (startIds: string[] = []) =>
-    renderHook(() =>
-      usePhotoSelection(['a', 'b', 'c', 'd', 'e'], { startSelectedIds: startIds, session }),
-    ).result
+    renderHook(() => usePhotoSelection(['a', 'b', 'c', 'd', 'e'], { startSelectedIds: startIds }))
+      .result
 
   it('starts with the photos given, without those no longer listed', () => {
     const selection = renderSelection(['b', 'gone', 'd'])
@@ -70,7 +67,7 @@ describe('usePhotoSelection', () => {
 
   it('selects from the nearest selected photo when the last one clicked is no longer listed', () => {
     const { result, rerender } = renderHook(
-      ({ ids }) => usePhotoSelection(ids, { startSelectedIds: ['a'], session }),
+      ({ ids }) => usePhotoSelection(ids, { startSelectedIds: ['a'] }),
       {
         initialProps: { ids: ['a', 'b', 'c', 'd'] },
       },
@@ -115,7 +112,7 @@ describe('usePhotoSelection', () => {
 
     it('starts afresh when the start of the last range is no longer listed', () => {
       const { result, rerender } = renderHook(
-        ({ ids }) => usePhotoSelection(ids, { startSelectedIds: [], session }),
+        ({ ids }) => usePhotoSelection(ids, { startSelectedIds: [] }),
         { initialProps: { ids: ['a', 'b', 'c', 'd'] } },
       )
 

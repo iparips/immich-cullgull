@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { PageApi } from '../../../page-api'
-import type { Photo } from '../../../../shared/wire/models/photo'
-import type { GridImageSize } from '../../../../shared/photo-grid'
+import type { Photo } from '../../wire/models/photo'
+import type { GridImageSize } from '../thumbnails/thumbnail-size'
+
+/** Each page's server has its own addresses for pictures. */
+export type GetImageUrl = (photo: Photo, size: GridImageSize) => string
 
 interface CellImageProps {
   photo: Photo
   imageSize: GridImageSize
+  getImageUrlFn: GetImageUrl
 }
 
 /** The browser would go on loading it, holding up the thumbnails now on screen. */
@@ -14,12 +17,12 @@ function cancelLoadOnRemoval(image: HTMLImageElement) {
 }
 
 /** The thumbnail, with the preview over it once that has loaded. */
-export function CellImage({ photo, imageSize }: CellImageProps) {
+export function CellImage({ photo, imageSize, getImageUrlFn }: CellImageProps) {
   return (
     <div className="cell-image">
       <img
         ref={cancelLoadOnRemoval}
-        src={PageApi.getImageUrl(photo, 'thumbnail')}
+        src={getImageUrlFn(photo, 'thumbnail')}
         alt={photo.fileName}
         loading="lazy"
         // A press that moves slightly would start a drag, and the click would be lost.
@@ -27,19 +30,19 @@ export function CellImage({ photo, imageSize }: CellImageProps) {
       />
       {imageSize === 'preview' && (
         // An edited photo starts again, so that its thumbnail shows until the new preview loads.
-        <PreviewImage key={photo.pictureVersion} photo={photo} />
+        <PreviewImage key={photo.pictureVersion} photo={photo} getImageUrlFn={getImageUrlFn} />
       )}
     </div>
   )
 }
 
-function PreviewImage({ photo }: { photo: Photo }) {
+function PreviewImage({ photo, getImageUrlFn }: Omit<CellImageProps, 'imageSize'>) {
   const [isLoaded, setIsLoaded] = useState(false)
   return (
     <img
       ref={cancelLoadOnRemoval}
       className={isLoaded ? 'preview' : 'preview loading'}
-      src={PageApi.getImageUrl(photo, 'preview')}
+      src={getImageUrlFn(photo, 'preview')}
       // The thumbnail names the photo.
       alt=""
       loading="lazy"

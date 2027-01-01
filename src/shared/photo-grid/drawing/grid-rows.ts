@@ -1,4 +1,5 @@
-import { ThumbnailSize } from '../thumbnails/thumbnail-size'
+/** Until the grid is measured. */
+const UNMEASURED_CELL_HEIGHT = 304
 
 /** Photos under one heading, or all of them when there are no headings. */
 interface Section {
@@ -22,7 +23,7 @@ export class GridRows {
     readonly columnCount: number,
     /** Empty when the photos are not grouped by month. */
     readonly monthStarts: readonly number[] = [],
-    readonly cellHeight: number = ThumbnailSize.SMALLEST.cellHeight,
+    readonly cellHeight: number = UNMEASURED_CELL_HEIGHT,
   ) {
     this.rowHeight = cellHeight + GridRows.GAP
     this.headingSpace = monthStarts.length === 0 ? 0 : GridRows.HEADING_HEIGHT + GridRows.GAP

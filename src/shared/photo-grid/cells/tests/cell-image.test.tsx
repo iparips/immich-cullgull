@@ -1,12 +1,15 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { aPhoto } from '../../../../../shared/testUtils/a-photo'
-import { CellImage } from '../cell-image'
+import { aPhoto } from '../../../testUtils/a-photo'
+import { CellImage, type GetImageUrl } from '../cell-image'
 
 const photo = aPhoto({ fileName: 'beach.jpg' })
+const getImageUrl: GetImageUrl = ({ id }, size) => `/pictures/${id}/${size}`
 const findPreview = () => document.querySelector<HTMLImageElement>('img[src*="preview"]')
 const renderWithPreview = () => {
-  const { rerender } = render(<CellImage photo={photo} imageSize="preview" />)
+  const { rerender } = render(
+    <CellImage photo={photo} imageSize="preview" getImageUrlFn={getImageUrl} />,
+  )
   const preview = findPreview() as HTMLImageElement
   return { preview, rerender }
 }
@@ -15,7 +18,7 @@ describe('CellImage', () => {
   afterEach(cleanup)
 
   it('shows the thumbnail alone when asked for thumbnails', () => {
-    render(<CellImage photo={photo} imageSize="thumbnail" />)
+    render(<CellImage photo={photo} imageSize="thumbnail" getImageUrlFn={getImageUrl} />)
 
     expect(screen.getByAltText('beach.jpg').getAttribute('src')).toContain('thumbnail')
     expect(findPreview()).toBeNull()
@@ -42,7 +45,7 @@ describe('CellImage', () => {
       fireEvent.load(preview)
 
       const edited = { ...photo, isEdited: true, pictureVersion: 'v2' }
-      rerender(<CellImage photo={edited} imageSize="preview" />)
+      rerender(<CellImage photo={edited} imageSize="preview" getImageUrlFn={getImageUrl} />)
 
       expect(findPreview()?.classList.contains('loading')).toBe(true)
     })
@@ -50,7 +53,7 @@ describe('CellImage', () => {
     it('stops loading the preview when it is taken away', () => {
       const { preview, rerender } = renderWithPreview()
 
-      rerender(<CellImage photo={photo} imageSize="thumbnail" />)
+      rerender(<CellImage photo={photo} imageSize="thumbnail" getImageUrlFn={getImageUrl} />)
 
       expect(preview.hasAttribute('src')).toBe(false)
     })

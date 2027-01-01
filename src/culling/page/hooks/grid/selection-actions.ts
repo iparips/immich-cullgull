@@ -2,7 +2,7 @@ import type { ToggledMark } from '../../../wire/models/photo-mark'
 import type { CullSession } from '../../session/cull-session'
 import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
-import type { PhotoSelection } from './use-photo-selection'
+import type { PhotoSelection } from '../../../../shared/photo-grid'
 
 /** What the console does to the selected photos. Picking them leaves them selected. */
 export class SelectionActions {
