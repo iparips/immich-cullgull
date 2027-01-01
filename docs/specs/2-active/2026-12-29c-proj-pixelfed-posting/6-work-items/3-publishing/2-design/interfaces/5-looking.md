@@ -47,7 +47,7 @@ export class PublishingLogger { // publishing-logger.ts
   logUnknown(postId: number, cause: string): void {}
   logLook(postId: number, outcome: LookOutcome): void {}
 }
-export type PublishStep = 'verify' | 'upload' | 'create'
+export type PublishStep = 'prepare' | 'verify' | 'upload' | 'create'
 ```
 
 - UnknownPostChecker.check (Posting, new) opens the session first. It then compares the stored account's server and ID, and the session's server, with the last attempt's, before it asks LostPostFinder.find (Posting, new). An account replaced meanwhile could otherwise make a post look absent.
@@ -57,12 +57,12 @@ export type PublishStep = 'verify' | 'upload' | 'create'
 
 ## Logging
 
-| Priority | Point                       | Level | Message shape                                                     |
-|----------|-----------------------------|-------|-------------------------------------------------------------------|
-| 1        | PublishingLogger, unknown   | ERROR | Post unknown: post {id}, {cause}                                  |
-| 1        | PublishingLogger, failed    | ERROR | Publish failed: post {id}, at {verify, upload or create}, {cause} |
-| 1        | PublishingLogger, look      | WARN  | Looked for post {id}: {found, absent or not sure}, {cause}        |
-| 2        | PublishingLogger, published | INFO  | Published: post {id}, Pixelfed post {remote ID}                   |
-| 3        | PublishingLogger, begun     | INFO  | Publishing: post {id}, attempt {attempt ID}, {n} photos           |
+| Priority | Point                       | Level | Message shape                                                              |
+|----------|-----------------------------|-------|----------------------------------------------------------------------------|
+| 1        | PublishingLogger, unknown   | ERROR | Post unknown: post {id}, {cause}                                           |
+| 1        | PublishingLogger, failed    | ERROR | Publish failed: post {id}, at {prepare, verify, upload or create}, {cause} |
+| 1        | PublishingLogger, look      | WARN  | Looked for post {id}: {found, absent or not sure}, {cause}                 |
+| 2        | PublishingLogger, published | INFO  | Published: post {id}, Pixelfed post {remote ID}                            |
+| 3        | PublishingLogger, begun     | INFO  | Publishing: post {id}, attempt {attempt ID}, {n} photos                    |
 
-PostingServer (Posting) still logs each refusal and each failed call to Immich, as it does for every route. Post IDs are the database's own. A cause is a status, "no answer", or the name of an unexpected error, such as a full disk's.
+PostingServer (Posting) still logs each refusal, as it does for every route. Post IDs are the database's own. A cause is a status, "no answer", or the name of an unexpected error, such as a full disk's.

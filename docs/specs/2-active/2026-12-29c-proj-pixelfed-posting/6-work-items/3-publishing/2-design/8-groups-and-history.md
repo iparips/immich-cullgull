@@ -7,11 +7,11 @@ updated: 2027-01-02
 
 PostSorter (Posting, new) decides, from the posts and their deliveries. A delivery is one post on one platform.
 
-| Saved state           | Where the post shows                                      |
-|-----------------------|-----------------------------------------------------------|
-| None, or failed       | Groups, while the album holds a photo or a video of it    |
-| publishing or unknown | Groups, even when the album holds nothing of it           |
-| published             | The History, even when the album holds nothing of it      |
+| Saved state           | Where the post shows                                   |
+|-----------------------|--------------------------------------------------------|
+| None, or failed       | Groups, while the album holds a photo or a video of it |
+| publishing or unknown | Groups, even when the album holds nothing of it        |
+| published             | The History, even when the album holds nothing of it   |
 
 - A refresh changes the photos of every post as before, whatever its state. What was sent is kept apart, with the attempt that sent it.
 - A photo was published when the attempt that made a post uploaded it. So one left behind by the server's limit never was.

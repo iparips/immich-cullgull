@@ -98,3 +98,9 @@ Fixed: both name DeliveryRepository.
 1-design.md had six headings and no table of contents, and classes lacked their system.
 
 Fixed: the log table moved to interfaces/5-looking.md, and the first mention in each file carries the system.
+
+## Design Review (round 2)
+
+2027-01-02, after the revision. Verdict: not ready, with 14 findings. All are fixed. The design is ready for commits 1 to 9. Commit 10 waits for Ungrouped's design, and is reviewed once it is written.
+
+See [10-second-review.md](10-second-review.md).

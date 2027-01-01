@@ -9,7 +9,7 @@ All test files are in src/posting/publishing/tests.
 
 ## LostPostFinder.find
 
-Test file: lost-post-finder.test.ts
+Test file: lost-post-finder.test.ts, against aFakePixelfedServer
 
 ```text
 any page holds a media ID of any attempt: found
@@ -24,6 +24,7 @@ post holds media of the first of two attempts: found
 post is on the second page: found
 oldest post read is a day older than the first attempt: reads no further
 25 pages read without an end: unsure
+page holds a post that cannot be read: unsure, and never absent
 final request sent 9 minutes ago: unsure, with the whole minute after which to check again
 upload is unused: absent
 upload is taken: unsure

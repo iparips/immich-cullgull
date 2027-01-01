@@ -19,6 +19,9 @@
 <g opacity="1"><rect x="24" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M24 204L248 354M248 204L24 354" stroke="#454c55"/></g>
 <rect x="30" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
 <text x="42" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<rect x="32" y="294" width="208" height="54" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="136" y="314" fill="#e8eaed" font-size="12" text-anchor="middle" font-weight="400">Already published on</text>
+<text x="136" y="334" fill="#7db4ff" font-size="12" text-anchor="middle" font-weight="400">12 March 2026 Europe/Paris</text>
 <rect x="24" y="362" width="224" height="36" rx="6" fill="#22262b" stroke="#454c55"/>
 <text x="34" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">A yellow tram</text>
 <text x="248" y="414" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">13 of 1,000</text>

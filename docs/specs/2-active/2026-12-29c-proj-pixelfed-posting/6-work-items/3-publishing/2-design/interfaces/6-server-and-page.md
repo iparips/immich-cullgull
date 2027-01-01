@@ -42,23 +42,24 @@ export class PostServicesFactory {
 
 PostingServerFactory.build (Posting) makes the one PixelfedRequestSender (Posting), and hands it to PostingServerFactory.buildClients and to PostServicesFactory.build. The latter makes its own LimitsReader (Posting) from it.
 
-| Construction site                                              | What it gains                                                     |
-|----------------------------------------------------------------|-------------------------------------------------------------------|
-| src/posting/wiring/post-services-factory.ts:14-35              | deliveries in the stores of PostsViewReader, and PublishingFactory |
-| src/posting/wiring/posting-server-factory.ts:39-55 and 67-77   | PublishRoutes, PostingSide and the shared sender                  |
-| src/main.ts:23-36, 42 and 49                                   | Reads server and checker from the answer                          |
-| src/posting/wiring/tests/posting-server-factory.test.ts:13-22  | Reads server from the answer                                      |
-| src/posting/posts-view/tests/posts-view-reader.test.ts:47-51   | A DeliveryRepository in its stores                                |
-| aFakePostServices in src/posting/testUtils/fake-post-services.ts | deliveries.isLocked, publisher.publish and checker.check, as mocks |
-| aPhotoView, aGroupView and aPostsView in a-posts-view.ts       | earlierPosts: [], delivery: null and history: []                  |
-| aPostsApi in a-posts-api.ts                                    | publish and checkAgain, answering with the same view              |
-| src/posting/page/views/group-pages/tests/render-posts.tsx      | An account in the connection it gives, unless a test says otherwise |
+| Construction site                                                | What it gains                                                                                                           |
+|------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| src/posting/wiring/post-services-factory.ts:14-35                | deliveries in the stores of PostsViewReader, and PublishingFactory                                                      |
+| src/posting/wiring/posting-server-factory.ts:39-55 and 67-77     | PublishRoutes, PostingSide and the shared sender                                                                        |
+| src/main.ts:23-36, 42 and 49                                     | Reads server and checker from the answer                                                                                |
+| src/posting/wiring/tests/posting-server-factory.test.ts:13-22    | Reads server from the answer                                                                                            |
+| src/posting/posts-view/tests/posts-view-reader.test.ts:47-51     | A DeliveryRepository in its stores. Its cases that compare a whole view or group gain the new fields                    |
+| aFakePostServices in src/posting/testUtils/fake-post-services.ts | deliveries.isLocked, publisher.publish, checker.check, viewReader.findSentPicture and preparedRepository.read, as mocks |
+| aPhotoView, aGroupView and aPostsView in a-posts-view.ts         | earlierPosts: [], delivery: null and history: []                                                                        |
+| aPostsApi in a-posts-api.ts                                      | publish and checkAgain, answering with the same view                                                                    |
+| src/posting/page/views/group-pages/tests/render-posts.tsx        | An account in the connection it gives, unless a test says otherwise                                                     |
+| groups-page.test.tsx beside it, the case on the bar's link       | Looks for Groups by name, since the bar has three links                                                                 |
 
-| Route                        | Body           | Answer                                                    |
-|------------------------------|----------------|-----------------------------------------------------------|
-| POST /api/posts/{id}/publish | PublishRequest | 202 with PostsView, once the attempt is saved             |
-| POST /api/posts/{id}/check   | None           | PostsView, after UnknownPostChecker.check (Posting, new)  |
-| GET /api/photos/{key}        | -              | Also the file of a published post's picture, or 404       |
+| Route                        | Body           | Answer                                                   |
+|------------------------------|----------------|----------------------------------------------------------|
+| POST /api/posts/{id}/publish | PublishRequest | 202 with PostsView, once the attempt is saved            |
+| POST /api/posts/{id}/check   | None           | PostsView, after UnknownPostChecker.check (Posting, new) |
+| GET /api/photos/{key}        | -              | Also the file of a published post's picture, or 404      |
 
 - PostRoutes (Posting) refuses a caption, an alt text and an order with 409 when DeliveryRepository.isLocked (Posting, new) says so. It reads the body first, and has no await between that check and the save.
 - PhotoRoutes (Posting) tries PostsViewReader.findPhoto (Posting) first. Then PostsViewReader.findSentPicture (Posting, new) and PreparedPhotoRepository.read (Posting), which it never reads for a key that neither knows.
@@ -84,12 +85,12 @@ export type PageAddress = // src/posting/page/hooks/use-address.ts
 
 New under src/posting/page/. No folder is named publishing, since a package has that name:
 
-- hooks/sending/use-publishing.ts: usePublishing(posts, group) holds the open dialog, sends the confirmed post or the check, and keeps what the server refused.
-- hooks/sending/use-publishing-poll.ts: usePublishingPoll(api, view, showView) reads the view again while a group is publishing. usePosts calls it.
-- hooks/sending/use-move-to-history.ts: useMoveToHistory(address, view) replaces the address of a group that was published.
+- hooks/sending/use-publishing.ts: usePublishing(posts, group, account) holds the open dialog, sends the confirmed post or the check, and keeps what the server refused. account is that of ConnectionView (Posting). The photos that go are PostChecker.listSentPhotos (Posting) over the limits in posts.view.
+- hooks/sending/use-publishing-poll.ts: usePublishingPoll(api, view, showView) reads the view again while a group is publishing or unknown. usePosts calls it.
+- hooks/sending/use-move-to-history.ts: useMoveToHistory(address, view) replaces the address of a group that was published, with window.location.replace.
 - views/sending/publish-row.tsx: PublishRow, the row at the end of a group's page.
 - views/sending/publish-dialog.tsx: PublishDialog, a dialog element.
-- views/sending/delivery-line.ts: DeliveryLine.describe(delivery), the words for Groups and for the row.
+- views/sending/delivery-line.ts: DeliveryLine.describe(delivery, times), the words for the row, and DeliveryLine.describeShortly(delivery), those for Groups.
 - views/history/history-page.tsx, history-post.tsx and earlier-posts.tsx: HistoryPage, HistoryPost, and EarlierPosts over a photo.
 - views/settings-page.tsx: SettingsPage.
 

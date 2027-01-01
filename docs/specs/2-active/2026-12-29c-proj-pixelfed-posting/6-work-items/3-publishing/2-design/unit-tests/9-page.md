@@ -31,9 +31,11 @@ Test file: use-address.test.ts
 Test file: use-publishing-poll.test.ts
 
 ```text
-group publishing: reads the view a second after each answer, and stops once none is
+group publishing: reads the view a second after each answer, and stops once none is publishing or unknown
+group unknown: reads it five seconds after each answer
 read fails: reads again a second later
-none publishing: reads nothing
+none publishing or unknown: reads nothing
+usePosts.publish and checkAgain: show the view the server answers with, and throw when it refuses
 ```
 
 ### useMoveToHistory
@@ -51,7 +53,9 @@ Covered by the page's tests below, since it holds only what they show.
 
 ## Page
 
-### GroupPage, GroupPhotos, PublishRow and PublishDialog
+### A Group's Page
+
+Covers GroupPage, GroupPhotos, PhotoCard, CaptionBox, SavedTextBox, ReorderButton, RefreshButton, PublishRow, PublishDialog, EarlierPosts and DeliveryLine.describe (Posting).
 
 Test files: src/posting/page/views/sending/tests/publish-row.test.tsx and publish-dialog.test.tsx, through renderPosts
 
@@ -70,7 +74,7 @@ unknown: shows the reason and the moment with its zone, "Check again" in place o
 photo that went out twice: links to both posts, each with its day and zone
 ```
 
-### GroupList and DeliveryLine.describe
+### GroupList and DeliveryLine.describeShortly
 
 Test file: src/posting/page/views/group-pages/tests/groups-page.test.tsx
 

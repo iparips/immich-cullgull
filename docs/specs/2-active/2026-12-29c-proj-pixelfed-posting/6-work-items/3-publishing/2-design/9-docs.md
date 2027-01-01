@@ -34,12 +34,14 @@ A post stays unknown while Cullgull cannot be sure, since a late post is better 
 If "Check again" keeps saying it is not sure, look at your account on Pixelfed.
 ```
 
+Under "Choosing What to Post", the line on a photo in two groups becomes: "A group cannot be published while one of its photos is in another group that is not published, or has a tag below the title. The page names the photo."
+
 Under "What Is Kept", two rows change:
 
-| File                         | Holds                                                                               | If you delete it                                                                        |
-|------------------------------|-------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, your captions and alt text, and the History | You connect again, and published groups show as new. Do not publish them twice          |
-| state/posting/prepared/      | The pictures shown on the page                                                      | Those of groups are made again. The History loses its pictures, and keeps its links     |
+| File                         | Holds                                                                               | If you delete it                                                                    |
+|------------------------------|-------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your captions and alt text, and the History | You connect again, and published groups show as new. Do not publish them twice      |
+| state/posting/prepared/      | The pictures shown on the page                                                      | Those of groups are made again. The History loses its pictures, and keeps its links |
 
 In "Connecting Your Account", the warning on deleting the database gains: "Published groups then show as new, so do not publish them twice."
 

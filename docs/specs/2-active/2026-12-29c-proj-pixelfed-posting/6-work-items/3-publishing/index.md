@@ -9,11 +9,11 @@ updated: 2027-01-02
 
 Active.
 
-| Stage        | Reviewed   | Findings                    |
-|--------------|------------|-----------------------------|
-| Requirements | 2027-01-02 | 12: 12 fixed                |
-| Design       | 2026-12-29 | 15: 15 fixed                |
-| Build        | no         |                             |
+| Stage        | Reviewed   | Findings                                              |
+|--------------|------------|-------------------------------------------------------|
+| Requirements | 2027-01-02 | 12: 12 fixed                                          |
+| Design       | 2027-01-02 | 29 in two rounds: 29 fixed. Commit 10 is not designed |
+| Build        | no         |                                                       |
 
 What needs both this and [Ungrouped](../5-ungrouped/index.md) is [not designed yet](2-design/1-design.md#what-waits-for-ungrouped), since Ungrouped's own design is not on main. The rest can be built first.
 
@@ -27,7 +27,8 @@ What needs both this and [Ungrouped](../5-ungrouped/index.md) is [not designed y
 - [2-double-posts.md](2-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash
 - [3-tasks-and-docs.md](2-design/3-tasks-and-docs.md) - the commits, and how to try the page
 - [4-decisions.md](2-design/4-decisions.md) - four assumptions
-- [5-review.md](2-design/5-review.md) - what the design reviews found and how each finding was settled
+- [5-review.md](2-design/5-review.md) - what the first design review found and how each finding was settled
+- [10-second-review.md](2-design/10-second-review.md) - what the review after the revision found
 - [6-prompt.md](2-design/6-prompt.md) - started the session that revised the design. Spent
 - [7-pages.md](2-design/7-pages.md) - what each page shows and says
 - [8-groups-and-history.md](2-design/8-groups-and-history.md) - which posts are groups, and what the History keeps

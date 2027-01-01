@@ -7,14 +7,23 @@ updated: 2027-01-02
 
 Only one request can make a post: POST /api/v1/statuses. Every rule here is about being sure of its fate before it is sent again. None needs the page to be open.
 
+## Table of Contents
+
+1. [What Is Saved Around Each Request](#what-is-saved-around-each-request)
+2. [What Each State Means After A Crash](#what-each-state-means-after-a-crash)
+3. [What An Answer To The Final Request Means](#what-an-answer-to-the-final-request-means)
+4. [Looking For A Lost Post](#looking-for-a-lost-post)
+5. [Why Publishing Again Is Safe](#why-publishing-again-is-safe)
+6. [What The Schedule Will Use](#what-the-schedule-will-use)
+
 ## What Is Saved Around Each Request
 
 Each save is a committed transaction with full syncs, and the next request waits for it. A save that fails stops the attempt before the request.
 
 | Step                                 | Saved before it                                                                                         | Saved after it                                                            |
 |--------------------------------------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
-| Read the account                     | State publishing. A new attempt: its time, account, caption. The post's Idempotency-Key, made only once | Nothing                                                                   |
-| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, picture key, alt text and time                                 |
+| Prepare the photos, read the account | State publishing. A new attempt: its time, account, caption. The post's Idempotency-Key, made only once | Nothing                                                                   |
+| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, picture key, alt text and time                    |
 | Make the post, POST /api/v1/statuses | create_sent_at on the attempt                                                                           | State published, with the post's ID, link and time. Or failed, or unknown |
 
 The move to publishing is one SQL statement that succeeds only from no state or from failed. A double click, a second tab, or the schedule at the same moment therefore finds nothing to start.
@@ -61,17 +70,20 @@ UnknownPostChecker (Posting, new) looks once when a post becomes unknown, once a
 
 Steps 4 and 5 apply only when the final request was sent. After 1 hour 50 minutes step 5 proves nothing, since Pixelfed deletes unused uploads from two hours on. The list then decides alone.
 
-The moment in the table is ten minutes after the final request, rounded up to a whole minute, since that is all the page shows.
+A page of posts counts as read only when each post in it has an ID, and a list of photos that all have one. Anything else is an error. Leaving such a post out could make the one that is looked for seem absent.
+
+Under ten minutes, the time to check again is ten minutes after the final request, rounded up to a whole minute. The page adds it, in its own zone: "Check again after {moment}."
 
 Unsure, or an error from any request, leaves the post unknown:
 
-| Case                         | The page says, before "Check again"                                         |
-|------------------------------|-----------------------------------------------------------------------------|
-| Another account, or none     | This went to @{username} on {host}. Connect that account, then check again. |
-| Access unreadable, or a 401  | Connect @{username} on {host} again, then check again.                      |
-| Under ten minutes            | Pixelfed may still be making it. Check again after {moment}.                |
-| Upload taken                 | Pixelfed has used the photos, but shows no post yet. Check again later.     |
-| Too many posts, or an error  | Could not check: {reason}.                                                  |
+| Case                        | The page says, before "Check again"                                         |
+|-----------------------------|-----------------------------------------------------------------------------|
+| Another account, or none    | This went to @{username} on {host}. Connect that account, then check again. |
+| Access unreadable, or a 401 | Connect @{username} on {host} again, then check again.                      |
+| Under ten minutes           | Pixelfed may still be making it.                                            |
+| Upload taken                | Pixelfed has used the photos, but shows no post yet. Check again later.     |
+| Over 25 pages of posts      | Could not check. More than 1,000 newer posts would have to be read.         |
+| An error from a request     | Could not check. {the error's own message}                                  |
 
 ## Why Publishing Again Is Safe
 
@@ -92,6 +104,7 @@ The ten minutes' wait covers it instead. Two posts could follow only if Pixelfed
 
 [Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.publish (Posting, new) with a post's ID, after reading the album again.
 
-- It throws PostingRefusal (Posting) when the group cannot go, and ImmichError (Shared) when a picture cannot be made. Nothing was sent in either case, and no state is saved.
+- It throws PostingRefusal (Posting) when the group cannot go. Nothing was sent, and no state is saved.
+- A picture that cannot be made, say because Immich is out of reach, ends the attempt as failed, like anything else before the final request.
 - PublishStarted.finished (Posting, new) settles once the attempt is over, and the look after it. The post's state then says how it ended.
 - It cannot tell a server that was out of reach from one that refused, other than by the text. That feature adds what its retries need.
