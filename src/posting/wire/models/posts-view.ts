@@ -1,3 +1,7 @@
+import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
+import type { StrayTag } from '../../immich/models/stray-tag'
+import type { ServerLimits } from '../../pixelfed/models/server-limits'
+
 export interface GroupPhotoView {
   assetId: string
   fileName: string
@@ -17,4 +21,18 @@ export interface GroupView {
   /** In the order they go. */
   photos: readonly GroupPhotoView[]
   videoCount: number
+}
+
+export interface PostsView {
+  album: NamedAlbum | null
+  /** An ISO time. */
+  readAt: string | null
+  /** Null until an account has been connected. */
+  limits: ServerLimits | null
+  groups: readonly GroupView[]
+  strayTags: readonly StrayTag[]
+  /** What the page tells the user to tag photos like. */
+  tagPattern: { shape: string; example: string }
+  /** Set by a refresh that could not read the server's limits. */
+  limitsWarning: string | null
 }

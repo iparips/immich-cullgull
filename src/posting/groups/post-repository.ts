@@ -6,7 +6,6 @@ import { FoundGroupWriter } from './found-group-writer'
 import type { Post } from './models/post'
 import { PostPhoto } from './models/post-photo'
 
-const NOT_HERE = 'This photo or group is no longer here. Reload the page.'
 const LIST_IN_ALBUM = `SELECT * FROM post WHERE video_count > 0
   OR id IN (SELECT post_id FROM photo WHERE position IS NOT NULL)`
 const LIST_PHOTOS = `SELECT * FROM photo WHERE post_id = ? AND position IS NOT NULL
@@ -54,7 +53,7 @@ export class PostRepository {
   /** Throws PostingRefusal when there is no such post. */
   saveCaption(postId: number, caption: string): void {
     const sql = 'UPDATE post SET caption = ? WHERE id = ? RETURNING id'
-    if (!this.database.prepare(sql).get(caption, postId)) throw new PostingRefusal(NOT_HERE)
+    if (!this.database.prepare(sql).get(caption, postId)) throw PostingRefusal.notHere()
   }
 
   /** Throws PostingRefusal when the post has no such photo. */
@@ -62,7 +61,7 @@ export class PostRepository {
     const sql = `UPDATE photo SET alt_text = ? WHERE post_id = ? AND asset_id = ?
       RETURNING asset_id`
     if (!this.database.prepare(sql).get(altText, postId, assetId)) {
-      throw new PostingRefusal(NOT_HERE)
+      throw PostingRefusal.notHere()
     }
   }
 
