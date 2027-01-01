@@ -4,6 +4,8 @@ import type { PostPhoto } from './post-photo'
 export interface Post {
   readonly id: number
   readonly tagName: string
+  /** Null for a group made in Immich, or with no title typed. */
+  readonly title: string | null
   readonly caption: string
   readonly photos: readonly PostPhoto[]
   /** In the album at the last refresh. */

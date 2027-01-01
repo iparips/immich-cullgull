@@ -1,3 +1,4 @@
+import type { Photo } from '../../shared/wire/models/photo'
 import type { TagPattern } from '../rules'
 import { FoundPhotoBuilder } from './found-photo-builder'
 import { AlbumGroups } from './models/album-groups'
@@ -24,8 +25,9 @@ export class AlbumSorter {
     )
   }
 
-  sort(): AlbumGroups {
-    return new AlbumGroups(this.buildGroups(), this.countStrays())
+  /** Passes on every photo of the album. */
+  sort(photos: readonly Photo[]): AlbumGroups {
+    return new AlbumGroups(this.buildGroups(), this.countStrays(), photos)
   }
 
   private buildGroups(): FoundGroup[] {

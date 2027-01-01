@@ -45,7 +45,7 @@ describe('PostRepository', () => {
         { found: second, altText: '' },
       ]
       expect(repository.listPosts()).toEqual([
-        { id: 1, tagName: TRAMS, caption: '', photos, videoCount: 2 },
+        { id: 1, tagName: TRAMS, title: null, caption: '', photos, videoCount: 2 },
       ])
     })
 
@@ -74,6 +74,44 @@ describe('PostRepository', () => {
 
     it('returns null for an ID never given', () => {
       expect(repository.findPost(7)).toBeNull()
+    })
+  })
+
+  describe('savePost', () => {
+    it('leaves the new post out of the list until a photo is found with its tag', () => {
+      const postId = repository.savePost(TRAMS, 'Trams')
+      const listed = repository.listPosts()
+
+      repository.saveFound([aFoundGroup({ tagName: TRAMS })])
+
+      expect(listed).toEqual([])
+      expect(repository.listPosts().map(({ id, title }) => [id, title])).toEqual([
+        [postId, 'Trams'],
+      ])
+    })
+
+    it('keeps the ID and the caption, and takes the new title, when the tag was used before', () => {
+      const postId = repository.savePost(TRAMS, 'Trams')
+      repository.saveCaption(postId, 'Trams at night')
+
+      expect(repository.savePost(TRAMS, 'Old trams')).toBe(postId)
+
+      const post = repository.findPost(postId)
+      expect([post?.title, post?.caption]).toEqual(['Old trams', 'Trams at night'])
+    })
+
+    it('saves no title when none is given', () => {
+      expect(repository.findPost(repository.savePost(TRAMS, null))?.title).toBeNull()
+    })
+
+    it('has its title kept when the tag is renamed in Immich', () => {
+      const postId = repository.savePost(TRAMS, 'Trams')
+      repository.saveFound([aFoundGroup({ tagName: TRAMS, tagId: 'tag-1' })])
+
+      repository.saveFound([aFoundGroup({ tagName: BOATS, tagId: 'tag-1' })])
+
+      const post = repository.findPost(postId)
+      expect([post?.tagName, post?.title]).toEqual([BOATS, 'Trams'])
     })
   })
 

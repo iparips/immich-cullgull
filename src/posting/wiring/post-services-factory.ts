@@ -1,6 +1,12 @@
 import { AlbumReader, AssetSearcher, ImageReader, ImmichRequestSender } from '../../shared/immich'
 import { type AccountRepository, LimitsRefresher } from '../accounts'
-import { AlbumChoiceRepository, GroupRefresher, type GroupStores, PostRepository } from '../groups'
+import {
+  AlbumChoiceRepository,
+  AlbumPhotoRepository,
+  GroupRefresher,
+  type GroupStores,
+  PostRepository,
+} from '../groups'
 import { GroupReader, PostTagReader } from '../immich'
 import { PhotoPreparer, PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import type { LimitsReader } from '../pixelfed'
@@ -31,7 +37,11 @@ export class PostServicesFactory {
   }
 
   private static buildStores(database: SqlDatabase): GroupStores {
-    return { posts: new PostRepository(database), choices: new AlbumChoiceRepository(database) }
+    return {
+      posts: new PostRepository(database),
+      choices: new AlbumChoiceRepository(database),
+      albumPhotos: new AlbumPhotoRepository(database),
+    }
   }
 
   private static buildPhotoServices(repoRoot: string, preparer: PhotoPreparer) {
@@ -43,9 +53,10 @@ export class PostServicesFactory {
   private static buildImmichReaders({ config, fetchFn }: PostingParts, pattern: TagPattern) {
     const sender = new ImmichRequestSender(config.immichUrl, config.immichApiKey, fetchFn)
     const searcher = new AssetSearcher(sender)
+    const albums = new AlbumReader(sender, searcher)
     return {
-      albums: new AlbumReader(sender, searcher),
-      groups: new GroupReader(new PostTagReader(sender, pattern), searcher, pattern),
+      albums,
+      groups: new GroupReader(new PostTagReader(sender, pattern), searcher, pattern, albums),
       preparer: new PhotoPreparer(new ImageReader(sender)),
     }
   }
