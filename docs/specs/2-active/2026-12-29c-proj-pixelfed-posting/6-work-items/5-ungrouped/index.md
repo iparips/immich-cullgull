@@ -25,6 +25,6 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 ## For The Design
 
 - Taking out the last photo leaves a group with none. The design says what becomes of its text.
-- The grid, its selection and its right-click menu come from src/shared, once [Shared grid](../8-shared-grid/index.md) has moved them there.
+- The grid, its selection and its right-click menu come from src/shared, once [Shared grid](../8-shared-grid/index.md) has moved them there. The view of one large photo does not move, so this feature needs [its own, and three more things](../8-shared-grid/1-design/2-design.md#for-ungrouped).
 - Finding the groups in the album is designed in [Groups and captions](../2-groups-and-captions/2-design/1-design.md#reading-the-groups), which is built first. This feature uses it.
 - Starting Mistral once a group is made belongs to [Suggested text and Inbox](../7-suggested-text-and-inbox/index.md).
