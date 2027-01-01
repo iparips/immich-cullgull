@@ -13,17 +13,14 @@ Option 1. Taken by default, so the user can still change it.
 
 ### Problem
 
-Cullgull keeps the caption and alt text of a group whose photos have all left it, under the group's tag. Immich keeps the empty tag too. So the same tag can be used for a new group.
-
-Scenario: the user made Night market, typed a caption, then pressed "Undo" because one photo was missing. They select the photos again, and type Night market again.
+Cullgull keeps the caption and alt text of a group whose photos have all left it, under the group's tag. Immich keeps the empty tag too. So the same tag can be used for a new group. Scenario: the user made Night market, typed a caption, then pressed "Undo" because one photo was missing. They select the photos again, and type Night market again.
 
 ### Option 1: The Old Text Comes Back
 
 The new group opens with the caption typed before. The page says so when the group is made.
 
 Pros
-- Nothing the user typed is lost, and "Undo" costs no text.
-- It is what happens today when a tag is taken off in Immich and put back.
+- Nothing the user typed is lost, and "Undo" costs no text. It also happens today when a tag is put back in Immich.
 
 Cons
 - A new group that only shares the name starts with a caption meant for other photos.
@@ -96,9 +93,7 @@ Option 1, with U as its shortcut. The user: "option 1 is the way. Also shortcut 
 
 ### Problem
 
-The Posts page can make a group, and add photos to one. Nothing says how a photo leaves. "Undo" takes back only the latest grouping.
-
-Scenario: the user grouped five photos as Night market yesterday. Today, reading the caption, they see that one of the five is from another evening.
+The Posts page can make a group, and add photos to one. Nothing says how a photo leaves. "Undo" takes back only the latest grouping. Scenario: the user grouped five photos as Night market yesterday. Today, reading the caption, they see that one of the five is from another evening.
 
 ### Option 1: A Button On The Group's Page
 

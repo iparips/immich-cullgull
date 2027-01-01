@@ -38,7 +38,8 @@ export interface Posts {
 
 // src/posting/page/hooks/grouping/grouping-notice-text.ts
 export class GroupingNoticeText {
-  static describeMade(group: GroupView, count: number): string
+  /** hasOldText says that the tag brought its earlier text back. */
+  static describeMade(groupName: string, count: number, hasOldText: boolean): string
   static describeAdded(groupName: string, count: number): string
   static describeTakenOut(groupName: string, count: number): string
   static describeUndone(groupName: string, count: number): string
@@ -54,7 +55,7 @@ export interface Grouping {
   isChanging: boolean
   report: GroupingReport | null
   /** Null when there is nothing to undo, or a change runs. */
-  undo: (() => void) | null
+  undoFn: (() => void) | null
   /** Throws the server's refusal, for the dialog to show. */
   makeGroup: (name: GroupName, assetIds: readonly string[]) => Promise<void>
   /** Throws as makeGroup does. */
@@ -101,3 +102,5 @@ export function useGroupPhotos(
   group: GroupView,
 ): { reordering: Reordering; selection: PhotoSelection }
 ```
+
+When the album could not be read after a making, the view has no such group yet. So useGrouping (Posting, new) names it by the title that was sent, or else the slug, and says nothing of earlier text. It otherwise finds the group in the view by postId, and reads its caption and alt text there.

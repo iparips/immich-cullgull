@@ -7,12 +7,13 @@ updated: 2027-01-02
 
 Each is tested through App (Posting), at #/ungrouped.
 
-## UngroupedPage, UngroupedToolbar and useUngroupedGrid
+## UngroupedPage, UngroupedToolbar, LoosePhotoCell and useUngroupedGrid
 
 Test file: src/posting/page/views/ungrouped-pages/tests/ungrouped-page.test.tsx
 
 ```text
 no album chosen: links to Groups, with no toolbar
+cell: shows the thumbnail from the address of its photo
 no loose photo: says so, and "Refresh" reads again
 click, then Shift and a click: selects the range, and the button counts it
 Escape: clears the selection

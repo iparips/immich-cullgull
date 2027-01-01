@@ -5,6 +5,15 @@ updated: 2027-01-02
 
 # Unit Tests: The Server
 
+## Table of Contents
+
+1. [PostingSchema.migrate](#postingschemamigrate)
+2. [PostsViewReader.read](#postsviewreaderread)
+3. [GroupingRoutes](#groupingroutes)
+4. [TaggingProblem.describe](#taggingproblemdescribe)
+5. [AlbumPhotoRoutes](#albumphotoroutes)
+6. [PostingServerFactory.build](#postingserverfactorybuild)
+
 ## PostingSchema.migrate
 
 Test file: src/posting/store/tests/posting-schema.test.ts. The version becomes 4, and album_photo joins the two lists of tables.
@@ -74,4 +83,4 @@ Test file: src/posting/wiring/tests/posting-server-factory.test.ts
 POST /api/posts for a photo of a saved album: calls Immich to make the tag, and tags the photo
 ```
 
-fetchFn answers by path, as Immich does: the album holds one photo, and no tag exists until PUT /api/tags. The answer's view has the group, and no loose photo. The case covers PostServicesFactory (Posting) too.
+fetchFn answers by path, as Immich does: the album holds one photo, and no tag exists until PUT /api/tags. With no Pixelfed account the view holds no group, so the case reads changedIds in the answer, and the group from a PostRepository (Posting) over the same database. It covers PostServicesFactory (Posting) too.

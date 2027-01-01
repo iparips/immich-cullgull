@@ -11,8 +11,9 @@ Every test runs in Vitest. None calls a real Immich or Pixelfed.
 - [3-reading-the-album.md](3-reading-the-album.md) - reading the album, keeping it, and calling Immich for a group
 - [4-changing-groups.md](4-changing-groups.md) - the four changes, and what they refuse
 - [5-server.md](5-server.md) - the migration, what the page is sent, the routes and the wiring
-- [6-page.md](6-page.md) - the page's hooks, and the pages of groups
+- [6-page.md](6-page.md) - the page's hooks, the bar and the notice
 - [7-ungrouped-page.md](7-ungrouped-page.md) - the grid, the menu, the dialog and the large view
+- [8-group-pages.md](8-group-pages.md) - selecting and taking out, and where titles show
 
 ## Fakes
 

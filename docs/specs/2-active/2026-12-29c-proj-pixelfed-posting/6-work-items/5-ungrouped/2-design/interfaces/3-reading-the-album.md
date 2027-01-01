@@ -99,4 +99,4 @@ export interface Post {
 }
 ```
 
-GroupStores (Posting) moves from group-refresher.ts to src/posting/groups/models/group-stores.ts, and gains albumPhotos: AlbumPhotoRepository.
+GroupStores (Posting) moves from group-refresher.ts to src/posting/groups/models/group-stores.ts, and gains albumPhotos: AlbumPhotoRepository. src/posting/groups/index.ts exports it from there, so its three importers stay as they are.

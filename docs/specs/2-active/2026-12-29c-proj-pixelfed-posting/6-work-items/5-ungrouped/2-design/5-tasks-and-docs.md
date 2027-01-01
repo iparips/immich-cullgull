@@ -18,25 +18,28 @@ Each commit leaves `bun run build` green on its own. Line numbers were read at c
    - src/posting/immich/group-reader.ts:13-27, album-sorter.ts:27-29 and models/album-groups.ts:5-8
    - src/posting/immich/tests/group-reader.test.ts:31-46, 92, 159-166 and 190
    - src/posting/groups/post-repository.ts:14-19, 53 and 81-85, and models/post.ts
+   - src/posting/wiring/post-services-factory.ts:33-35 and 48, and src/posting/groups/tests/group-refresher.test.ts:31-34, 51, 69 and 93
+   - src/posting/posts-view/tests/posts-view-reader.test.ts:47-50
 4. Take importing out of the refresh: AlbumImporter (Posting, new).
    - src/posting/groups/group-refresher.ts:10-39, with its test
-   - src/posting/wiring/post-services-factory.ts:22-35 and 43-51
+   - src/posting/wiring/post-services-factory.ts:22-26
 5. Show titles and send the loose photos: LoosePhotoReader (Posting, new), PostsView and GroupView (Posting).
    - src/posting/posts-view/posts-view-reader.ts:13-17, 20-27, 60-70 and 72-83, with its test:51, 60, 74 and 102-116
+   - src/posting/wiring/post-services-factory.ts:25
    - src/posting/wire/models/posts-view.ts:14-38, and src/posting/testUtils/a-posts-view.ts
-   - src/posting/page/group-contents.ts:7-21, and src/posting/page/views/group-pages/group-list.tsx:10-20 and group-page.tsx:37-38
+   - src/posting/page/group-contents.ts:7-21, and src/posting/page/views/group-pages/group-list.tsx:10-20 and group-page.tsx:35-36
 6. Change groups from the server: GroupTagger, GroupingChecker, GroupChanger, GroupingRoutes and AlbumPhotoRoutes (Posting, new).
    - src/posting/server/routes/post-services.ts:8-16, and src/posting/testUtils/fake-post-services.ts
-   - src/posting/wiring/posting-server-factory.ts:47-51
+   - src/posting/wiring/posting-server-factory.ts:19-26 and 47-51, and post-services-factory.ts:23-30 and 43-51
 7. Add the page of loose photos: the bar, the grid, the large view and the menu's "Look closer".
    - src/shared/photo-grid/menu/photo-menu-target.ts:3-16, and the two tests of culling in [2-shared-and-rules.md](interfaces/2-shared-and-rules.md#shared-the-grid)
-   - src/posting/page/views/page-bar.tsx:3-16, app.tsx:20-45, src/posting/page/hooks/use-address.ts:3-18 and src/posting/page/main.tsx:6-7
-   - src/posting/page/views/group-pages/tests/groups-page.test.tsx:25, the links of the bar
+   - src/posting/page/views/page-bar.tsx:3-16, app.tsx:20-44, src/posting/page/hooks/use-address.ts:3-18 and src/posting/page/main.tsx:6-7
+   - src/posting/page/views/group-pages/tests/groups-page.test.tsx:17-27, the links of the bar
 8. Group from the page: useGrouping, GroupingNotice, GroupDialog and the rest of GroupingMenu (Posting, new).
-   - src/posting/page/hooks/use-posts.ts:7-28
+   - src/posting/page/hooks/use-posts.ts:7-26
    - src/posting/page/views/group-pages/groups-page.tsx:22, and its test:115
 9. Take photos out on a group's page: useGroupPhotos and GroupEditor (Posting, new).
-   - src/posting/page/views/group-pages/group-page.tsx:20-55, with its test:141, group-photos.tsx:20-50 and photo-card.tsx:30-50
+   - src/posting/page/views/group-pages/group-page.tsx:20-51, with its test:141, group-photos.tsx:20-50 and photo-card.tsx:30-50
 10. Change the docs, as below. The project's sections go in a commit of their own.
 
 ## Trying It
@@ -86,4 +89,5 @@ The other bullets stay. Under "What Is Kept", the first row's Holds becomes: The
 
 - 1-architecture.md:49: "Of posting, the sign-in to Pixelfed and the groups with their text are built, and so is making groups from loose photos." The sentence on Mistral stays.
 - 3-containers.md:68: "Partly built: the Posts page and the database hold the Pixelfed account, the album with its photos, and the groups with their titles and text."
-- 4-components.md already names this design for writing tags.
+- 3-containers.md:18 and 40: "Browser Storage [Culling]" becomes "Browser Storage [Culling, Posting]", and an arrow PostsPage -->|"localStorage"| BrowserStorage follows the one of CullingPage. Each page keeps its own, since the browser keeps them apart by address.
+- 4-components.md:70: the last sentence of the bullet on grouping from the Ungrouped page, "That part is not built.", goes

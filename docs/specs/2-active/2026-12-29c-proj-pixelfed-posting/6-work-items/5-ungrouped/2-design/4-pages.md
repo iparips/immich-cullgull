@@ -21,7 +21,7 @@ updated: 2027-01-02
 
 ## Ungrouped
 
-A toolbar stays at the top while the grid scrolls: "Group  G", the number selected, "Thumbnail size" and "Refresh". The project's wireframe has no "Refresh" here. Without it, the user would have to leave for Groups to see new photos.
+A toolbar stays at the top while the grid scrolls: "Group  G", the number selected, "Thumbnail size" and "Refresh". "Refresh" is not in the project's wireframe, per [D13](6-decisions.md).
 
 | When                       | The page says                                                              |
 |----------------------------|----------------------------------------------------------------------------|
@@ -61,13 +61,14 @@ It is headed "Group 5 photos", with the focus in Title. useModal (Shared) keeps 
 | The server refuses before tagging       | The server's message, as an alert                     | As before             |
 
 - Slug follows Title until the user types in it. Spaces around either are dropped when it is sent.
+- A tag used before gets the title typed now, and its older title is not kept.
 - A blank title is allowed with a typed slug. The group then shows its tag, as one made in Immich.
 - It closes on every answer but a refusal. Photos that stayed loose stay selected, so the user can try again.
 - "Cancel" and Escape close it, and the selection stays.
 
 ## The Large View
 
-LargePhoto (Posting, new) is a layer over the whole window, with Immich's preview. The grid stays in place beneath, which is how it keeps its position, focus and selection. It therefore covers the header too, unlike in the project's wireframe.
+LargePhoto (Posting, new) is a layer over the whole window, with Immich's preview. The grid stays in place beneath, which is how it keeps its position, focus and selection. It therefore covers the header too, per [D13](6-decisions.md).
 
 - It has "Back to the grid", "10 of 212", the file name, and ‹ and ›, each disabled at its end.
 - The left and right arrows go to the next photo of the whole grid, and move its focus.
@@ -89,7 +90,7 @@ useGrouping (Posting, new) in App (Posting) runs every change, so that "Undo" ou
 
 - The buttons are "Undo  Z" and "Close". "Close" takes the notice away, and "Undo" with it. Z then does nothing.
 - The number is that of changedIds, not of the photos sent.
-- Z does what "Undo" does, on Ungrouped and on a group's page. It does nothing while a change runs.
+- Z does what "Undo" does, on Ungrouped and on a group's page. It does nothing while a change runs. A group's page has it too, as every view has when culling.
 
 ## Groups And The Page Of A Group
 

@@ -24,7 +24,7 @@ The Posts page shows the album's photos that are in no group, and makes groups o
 - [unit-tests](unit-tests/1-index.md) - the test plan
 - [wireframes](wireframes/1-index.md) - every view this changes
 - [5-tasks-and-docs.md](5-tasks-and-docs.md) - the commits, the source lines, and the text of the docs
-- [6-decisions.md](6-decisions.md) - the assumptions
+- [6-decisions.md](6-decisions.md) - two departures from the agreed wireframe, and the assumptions
 
 It builds on [Groups and captions](../../2-groups-and-captions/index.md) and [Shared grid](../../8-shared-grid/index.md), which are both built.
 
