@@ -54,8 +54,8 @@ flowchart LR
     classDef built fill:#1b5e20,stroke:#81c784,color:#ffffff
     classDef first fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef after fill:#8a3b00,stroke:#ffb74d,color:#ffffff
-    class Connecting,Grid built
-    class Groups,Ungrouped,Publishing first
+    class Connecting,Groups,Grid built
+    class Ungrouped,Publishing first
     class Queue,Suggested,Settings after
 ```
 
@@ -84,7 +84,8 @@ Two build sessions at a time is the plan. Time runs from left to right, and each
 | B                               | 8. Shared grid, then the design of 5. Ungrouped | 5. Ungrouped, which merges first                 | 6. Queue and schedule, which merges second          | -                                            |
 | What the user can do by the end | See groups, and write their text                | Group photos and publish them: the first release | Have Mistral write the text, and post on a schedule | Change the key and the tag pattern on a page |
 
-- Each session has a checkout and a branch of its own, taken from main and merged back there.
+- Each session has a checkout and a branch of its own, taken from main.
+- From round 2, a session's requirements and design land on main as they are reviewed, so the other session can read them. Its build stays on the branch until it is reviewed and merged.
 - Each cell is a design, a build and a review, one after the other. The requirements and design of a later feature can be written earlier.
 - A round ends when both are reviewed and merged. The next one starts from the merged code.
 - Publishing uses Ungrouped only once both are in use. To build and test it, a group tagged by hand in Immich is enough.

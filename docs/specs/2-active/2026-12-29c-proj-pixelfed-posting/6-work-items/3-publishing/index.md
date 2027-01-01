@@ -37,5 +37,6 @@ The requirements changed on 2026-12-31, after this design was written and review
 - [3-tasks-and-docs.md](2-design/3-tasks-and-docs.md) - the commits and the text of the docs
 - [4-decisions.md](2-design/4-decisions.md) - three assumptions
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
+- [6-prompt.md](2-design/6-prompt.md) - starts the session that reviews the requirements and revises the design
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Group loose photos on a page of their own
@@ -20,6 +20,7 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [3-decisions.md](1-requirements/3-decisions.md) - two settled decisions: where a published photo is picked to post again, and how a photo leaves a group
+- [1-prompt.md](2-design/1-prompt.md) - starts the session that reviews the requirements and writes the design
 - [Its user flow](../../3-wireframes/1-index.md#ungrouped) - the wireframes, step by step
 
 ## For The Design
