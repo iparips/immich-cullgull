@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 # Unit Tests: Photos and Rules
@@ -12,7 +12,8 @@ updated: 2026-12-29
 3. [PhotoPreparer.prepare](#photopreparerprepare)
 4. [PreparedPhotoRepository.read, save and deleteAllBut](#preparedphotorepositoryread-save-and-deleteallbut)
 5. [PreparedPhotoReader.read](#preparedphotoreaderread)
-6. [CharacterCount.count and PostChecker](#charactercountcount-and-postchecker)
+6. [CharacterCount.count](#charactercountcount)
+7. [PostChecker.findProblems, listSentPhotos and looksLikeHtml](#postcheckerfindproblems-listsentphotos-and-lookslikehtml)
 
 ## CameraExif.build
 
@@ -79,18 +80,32 @@ file on disk: returns it, asking Immich for nothing
 no file: prepares, saves and returns it
 ```
 
-## CharacterCount.count and PostChecker
+## CharacterCount.count
 
-Test files: src/posting/rules/tests/character-count.test.ts and post-checker.test.ts
+Test file: src/posting/rules/tests/character-count.test.ts
 
 ```text
-count: an emoji of one code point is one
+an emoji of one code point is one
+```
+
+## PostChecker.findProblems, listSentPhotos and looksLikeHtml
+
+Test file: src/posting/rules/tests/post-checker.test.ts
+
+```text
 findProblems
   group in order: none
-  each row of the problem table: its message, on its photo or on the caption
   caption at the limit exactly: none
-  video past the last photo that goes: still a problem
+  each row of the problem table: its message
+  one character over: says 1 character
+  photo with two other tags: names both, joined by and
+  videos alone, with no caption: no photo to send comes before the caption
+  long alt text on a photo past the server's limit: none
+  two groups on a photo past the server's limit: still a problem
   more photos than the server takes: none
+listSentPhotos
+  more photos than the server takes: gives the first ones
+  fewer: gives them all
 looksLikeHtml
   true for "a <b> c" and "I <3 trams", false for "a < b"
 ```

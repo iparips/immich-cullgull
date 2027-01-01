@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="630" viewBox="0 0 1280 630" font-family="system-ui, sans-serif">
+<rect width="1280" height="630" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="236" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<rect x="236" y="71" width="46" height="3" fill="#7db4ff"/>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/><text x="1156.0" y="43" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="118" fill="#e8eaed" font-size="20" text-anchor="start" font-weight="700">2026-12/market-day</text>
+<text x="24" y="140" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">2 photos, 1 video left out</text>
+<rect x="1166" y="96" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/><text x="1211.0" y="117" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect x="24" y="158" width="1232" height="54" fill="#22262b"/><rect x="24" y="158" width="3" height="54" fill="#ffb74d"/>
+<text x="38" y="180" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Write a caption.</text>
+<text x="38" y="200" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">IMG_0412.jpg is also tagged cullgull/2026-12/night-market. Tag it cullgull/2026-12/market-day alone, then press "Refresh".</text>
+<g opacity="1"><rect x="24" y="230" width="176" height="132" fill="#2d3238" stroke="#454c55"/><path d="M24 230L200 362M200 230L24 362" stroke="#454c55"/></g>
+<rect x="30" y="236" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="42" y="252" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<rect x="24" y="372" width="176" height="58" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="32" y="392" fill="#a3abb5" font-size="12" text-anchor="start" font-weight="400">Alt text</text>
+<text x="200" y="446" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<g opacity="1"><rect x="216" y="230" width="176" height="132" fill="#2d3238" stroke="#454c55"/><path d="M216 230L392 362M392 230L216 362" stroke="#454c55"/></g>
+<rect x="222" y="236" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="234" y="252" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">2</text>
+<rect x="216" y="372" width="176" height="58" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="224" y="392" fill="#a3abb5" font-size="12" text-anchor="start" font-weight="400">Alt text</text>
+<text x="392" y="446" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<text x="24" y="480" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Caption</text>
+<rect x="24" y="490" width="1232" height="84" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1256" y="594" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 500 characters</text>
+</svg>
