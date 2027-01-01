@@ -1,5 +1,5 @@
 import type { ViewportControls } from '../use-viewport'
-import { Shortcut } from './shortcut'
+import { Shortcut } from '../../../../shared/keyboard'
 
 const ZOOM_STEP = 1.5
 const MOVE_STEP_PIXELS = 120

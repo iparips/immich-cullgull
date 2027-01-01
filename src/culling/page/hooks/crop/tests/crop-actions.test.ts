@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCropStart } from '../../../../testUtils/a-crop-start'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import type { CullSession } from '../../../session/cull-session'
-import { Shortcut } from '../../shortcuts/shortcut'
+import { Shortcut } from '../../../../../shared/keyboard'
 import { type ChangeDraftFn, CropActions } from '../crop-actions'
 import { CropDraft } from '../crop-draft'
 

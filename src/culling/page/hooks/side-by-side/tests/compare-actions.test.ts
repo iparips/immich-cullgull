@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { aCullSession } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
-import { Shortcut } from '../../shortcuts/shortcut'
+import { Shortcut } from '../../../../../shared/keyboard'
 import { CompareActions } from '../compare-actions'
 import { GroupComparison } from '../group-comparison'
 

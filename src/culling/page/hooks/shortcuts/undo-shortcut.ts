@@ -1,5 +1,5 @@
 import type { CullSession } from '../../session/cull-session'
-import { Shortcut } from './shortcut'
+import { Shortcut } from '../../../../shared/keyboard'
 
 export class UndoShortcut {
   static build(session: CullSession): Shortcut {

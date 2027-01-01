@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Shortcut } from '../shortcuts/shortcut'
+import { Shortcut } from '../../../../shared/keyboard'
 
 export interface LightsOut {
   isLightsOut: boolean

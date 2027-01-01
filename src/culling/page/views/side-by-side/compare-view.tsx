@@ -4,7 +4,7 @@ import type { NamedAlbum } from '../../../../shared/wire/models/album-summary'
 import type { Comparison } from '../../hooks/side-by-side/comparison'
 import { useCompareView } from '../../hooks/side-by-side/use-compare-view'
 import type { CullSession } from '../../session/cull-session'
-import { ShortcutsPane } from '../shortcuts-pane'
+import { ShortcutsPane } from '../../../../shared/keyboard'
 import { CompareToolbar } from './compare-toolbar'
 import { PhotoTile } from './photo-tile'
 

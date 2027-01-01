@@ -1,5 +1,5 @@
 import type { CullSession } from '../../session/cull-session'
-import { Shortcut } from './shortcut'
+import { Shortcut } from '../../../../shared/keyboard'
 
 interface CullLabels {
   cull: string
