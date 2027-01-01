@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="system-ui, sans-serif">
+<rect width="1280" height="640" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="236" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Ungrouped 212</text>
+<text x="350" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<rect x="350" y="71" width="48" height="3" fill="#7db4ff"/>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1156.0" y="43.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="118" fill="#e8eaed" font-size="20" text-anchor="start" font-weight="700">Night market</text>
+<text x="24" y="140" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">2026-12/night-market, 3 photos, 1 selected</text>
+<rect x="952" y="96" width="204" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1054.0" y="117.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Take out of the group  U</text>
+<rect x="1166" y="96" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1211.0" y="117.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect x="24" y="158" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="69.0" y="179.0" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Reorder</text>
+<rect x="24" y="206" width="220" height="165" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M24 206L244 371M244 206L24 371" stroke="#454c55"/>
+<rect x="30" y="212" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="42" y="228" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<rect x="24" y="381" width="220" height="58" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="34" y="402" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">Alt text</text>
+<text x="244" y="456" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<rect x="260" y="206" width="220" height="165" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M260 206L480 371M480 206L260 371" stroke="#454c55"/>
+<rect x="263" y="209" width="214" height="159" fill="none" stroke="#e8eaed" stroke-width="3" stroke-dasharray="8 5"/>
+<rect x="266" y="212" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="278" y="228" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">2</text>
+<rect x="260" y="381" width="220" height="58" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="270" y="402" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">Alt text</text>
+<text x="480" y="456" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<rect x="496" y="206" width="220" height="165" fill="#2d3238" stroke="#454c55" stroke-width="1"/>
+<path d="M496 206L716 371M716 206L496 371" stroke="#454c55"/>
+<rect x="502" y="212" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="514" y="228" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">3</text>
+<rect x="496" y="381" width="220" height="58" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="506" y="402" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">Alt text</text>
+<text x="716" y="456" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">0 of 1,000</text>
+<text x="24" y="496" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Caption</text>
+<rect x="24" y="506" width="1232" height="84" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="36" y="530" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Lanterns, steam and a very long queue.</text>
+<text x="1256" y="610" fill="#a3abb5" font-size="12" text-anchor="end" font-weight="400">38 of 500 characters</text>
+</svg>

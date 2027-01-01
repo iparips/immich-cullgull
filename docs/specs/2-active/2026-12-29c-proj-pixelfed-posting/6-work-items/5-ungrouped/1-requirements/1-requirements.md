@@ -49,7 +49,7 @@ Naming a group tags its photos in Immich. The dialog has two fields, whatever th
 
 ### Undo
 
-- "Undo", or Z, takes back the latest grouping, whether it made a group or added to one. It stays until the next grouping, or until the page is reloaded.
+- "Undo", or Z, takes back the latest grouping, whether it made a group or added to one. It stays until the next change to a group, or until the page is reloaded or the message with "Undo" is closed.
 - It takes the tag only off the photos that grouping put it on. A photo that had the tag already keeps it.
 - "Take out of the group" has no undo. The photos are under Ungrouped, and can be added again.
 
