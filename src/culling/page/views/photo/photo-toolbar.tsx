@@ -1,5 +1,5 @@
 import type { PhotoActions } from '../../hooks/photo/photo-actions'
-import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
+import type { ShortcutsPaneState } from '../../../../shared/keyboard'
 import type { Photo } from '../../../../shared/wire/models/photo'
 import type { CullSession } from '../../session/cull-session'
 import { GroupColour } from '../group-colour'

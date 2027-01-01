@@ -1,6 +1,6 @@
 import type { CullSession } from '../../session/cull-session'
 import { CropBlocker } from '../../session/crops/crop-blocker'
-import { Shortcut } from '../shortcuts/shortcut'
+import { Shortcut } from '../../../../shared/keyboard'
 import type { CropDraft } from './crop-draft'
 
 export type ChangeDraftFn = (draft: CropDraft) => CropDraft

@@ -1,4 +1,4 @@
-import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
+import type { ShortcutsPaneState } from '../../../../shared/keyboard'
 import type { CompareActions } from '../../hooks/side-by-side/compare-actions'
 import type { Comparison } from '../../hooks/side-by-side/comparison'
 import type { CullSession } from '../../session/cull-session'

@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from 'react'
 import { type PhotoViewPorts, usePhotoView } from '../../hooks/photo/use-photo-view'
-import { ShortcutsPane } from '../shortcuts-pane'
+import { ShortcutsPane } from '../../../../shared/keyboard'
 import { PhotoTile } from '../side-by-side/photo-tile'
 import { PhotoToolbar } from './photo-toolbar'
 

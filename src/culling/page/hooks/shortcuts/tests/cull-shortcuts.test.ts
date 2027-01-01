@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { CullShortcuts } from '../cull-shortcuts'
-import { Shortcut } from '../shortcut'
+import { Shortcut } from '../../../../../shared/keyboard'
 
 describe('CullShortcuts, with a photo picked, one culled and one unmarked', () => {
   const press = (key: string) => {

@@ -1,5 +1,5 @@
 import { type CropToolPorts, useCropTool } from '../../hooks/crop/use-crop-tool'
-import { ShortcutsPane } from '../shortcuts-pane'
+import { ShortcutsPane } from '../../../../shared/keyboard'
 import { CropStage } from './crop-stage'
 import { CropToolbar } from './crop-toolbar'
 

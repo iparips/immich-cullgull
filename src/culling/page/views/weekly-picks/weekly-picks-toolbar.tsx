@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { ShortcutsPaneState } from '../../hooks/shortcuts/use-shortcuts'
+import type { ShortcutsPaneState } from '../../../../shared/keyboard'
 import type { CullSession } from '../../session/cull-session'
 import { UndoSection } from '../sections/undo-section'
 
