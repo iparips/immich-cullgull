@@ -19,14 +19,19 @@ Ungrouped shows loose photos in a grid that works as the culling grid does. That
 It has no requirements stage, since it adds nothing to require. It is done when:
 
 - The grid, the selection, the right-click menu and "Thumbnail size" are in src/shared, and culling uses them from there.
-- Every test of the culling page passes, changed only in what it imports.
+- Every test of the culling page passes, changed only in what it imports. The design names [six exceptions](1-design/5-unit-tests.md#tests-that-change-more-than-an-import), and no assertion in them changes.
 - Nothing the user sees or presses on the culling page has changed.
 
-[1-prompt.md](1-design/1-prompt.md) starts the design's session.
+- [1-prompt.md](1-design/1-prompt.md) - started the design session; spent
+- [2-design.md](1-design/2-design.md) - what every grid does and what only culling does, how culling passes its part in, and what Ungrouped has to bring
+- [3-interfaces.md](1-design/3-interfaces.md) - what each package exports, and the types of the cell and the selection
+- [4-interfaces-grid-and-menu.md](1-design/4-interfaces-grid-and-menu.md) - the grid, the menu, and what changes in culling
+- [5-unit-tests.md](1-design/5-unit-tests.md) - which tests cover what, and the six that change more than an import
+- [6-tasks.md](1-design/6-tasks.md) - the commits, each file's move, the styles and the docs
+- [7-decisions.md](1-design/7-decisions.md) - two assumptions, and no open decision
 
-## For The Design
+## To Keep In Mind
 
 - Shared code holds no culling rule, so picks, culls and what the menu offers stay in culling, and are passed in.
-- The code is in src/culling/page, mostly under hooks/grid and views/grid, with its shortcuts under hooks/shortcuts.
-- The thumbnail size is saved in the browser under a name of culling's own. Each page has to keep its own.
+- The thumbnail size is saved in the browser, which keeps it apart by address. The Posts page has its own address, so each page keeps its own size under the same name.
 - No other culling work should be under way while it moves.
