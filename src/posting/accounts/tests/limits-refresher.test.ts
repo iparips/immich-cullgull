@@ -51,6 +51,21 @@ describe('LimitsRefresher', () => {
         expect(accounts.find()?.limits.maxPhotos).toBe(4)
       })
 
+      it('leaves the limits of an account connected while the server was answering', async () => {
+        const other = aPixelfedAccount({
+          server: 'https://other.example',
+          limits: aServerLimits({ maxPhotos: 10 }),
+        })
+        readLimits.mockImplementation(async () => {
+          await accounts.save(other, 'another-token')
+          return aServerLimits({ maxPhotos: 20 })
+        })
+
+        await refresher.refresh()
+
+        expect(accounts.find()).toEqual(other)
+      })
+
       it('throws any other error', async () => {
         readLimits.mockRejectedValue(new TypeError('No'))
 

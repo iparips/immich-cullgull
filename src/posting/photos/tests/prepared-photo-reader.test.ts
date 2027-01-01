@@ -45,5 +45,23 @@ describe('PreparedPhotoReader', () => {
       expect(repository.save).toHaveBeenCalledWith(key, picture)
       expect(bytes).toBe(picture)
     })
+
+    it('prepares two at a time', async () => {
+      const first = Promise.withResolvers<Buffer>()
+      repository.read.mockResolvedValue(null)
+      preparer.prepare.mockResolvedValue(picture).mockReturnValueOnce(first.promise)
+      preparer.prepare.mockReturnValueOnce(new Promise(() => {}))
+      const [firstRead] = ['a', 'b', 'c'].map((assetId) =>
+        reader.read(aFoundPhoto({ assetId }), 1000),
+      )
+      await vi.waitFor(() => expect(preparer.prepare).toHaveBeenCalledTimes(2))
+      await new Promise((resolveFn) => setTimeout(resolveFn))
+      expect(preparer.prepare).toHaveBeenCalledTimes(2)
+
+      first.resolve(picture)
+      await firstRead
+
+      await vi.waitFor(() => expect(preparer.prepare).toHaveBeenCalledTimes(3))
+    })
   })
 })

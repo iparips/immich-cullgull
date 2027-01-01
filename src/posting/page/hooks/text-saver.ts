@@ -31,8 +31,14 @@ export class TextSaver {
     this.unsent = null
     this.saveFn(text).then(
       () => this.report(change, { kind: 'saved' }),
-      (error: Error) => this.report(change, { kind: 'failed', reason: error.message }),
+      (error: Error) => this.keepUnsaved(change, text, error.message),
     )
+  }
+
+  /** Leaving the box or the page then tries again. */
+  private keepUnsaved(change: number, text: string, reason: string): void {
+    if (change === this.changeCount) this.unsent = text
+    this.report(change, { kind: 'failed', reason })
   }
 
   /** Says nothing of an older text, since a newer one is still on its way. */

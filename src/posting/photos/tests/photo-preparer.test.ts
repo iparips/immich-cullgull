@@ -117,6 +117,18 @@ describe('PhotoPreparer', () => {
       expect((await sharp(jpeg).metadata()).exif).toBeUndefined()
     })
 
+    it.each(['make', 'model', 'lensModel'])(
+      'keeps the end of a %s that is in brackets',
+      async (detail) => {
+        await givePreview(aPicture().jpeg())
+        const camera = aCamera({ [detail]: 'Any 35mm | A (012)' })
+
+        const jpeg = await preparer.prepare(aFoundPhoto({ camera }), NO_LIMIT)
+
+        expect((await sharp(jpeg).metadata()).exif?.includes('Any 35mm | A (012)\0')).toBe(true)
+      },
+    )
+
     it.each([true, false])('asks for the preview, edited: %s', async (isEdited) => {
       await givePreview(aPicture().jpeg())
 

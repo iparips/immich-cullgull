@@ -43,12 +43,12 @@ describe('GroupsPage', () => {
       const view = anAlbumView({ album: null, readAt: null })
       const fake = aPostsApi({}, view)
       fake.listAlbums.mockResolvedValue([anAlbum('album-1', 'Lisbon'), anAlbum('album-2', 'Porto')])
-      const { promise, resolve } = Promise.withResolvers<typeof view>()
+      const { promise, resolve, reject } = Promise.withResolvers<typeof view>()
       fake.chooseAlbum.mockReturnValue(promise)
       renderPosts(view, '', fake)
       await screen.findByRole('option', { name: 'Porto' })
       fireEvent.change(await findAlbumBox(), { target: { value: 'album-2' } })
-      return { fake, resolve }
+      return { fake, resolve, reject }
     }
 
     it('keeps its name in the box while Immich is read', async () => {
@@ -56,6 +56,23 @@ describe('GroupsPage', () => {
 
       expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Porto')
       expect(screen.getByRole('button', { name: 'Refreshing' })).toBeDefined()
+    })
+
+    it('can be neither changed nor refreshed while Immich is read', async () => {
+      await pickPorto()
+
+      const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Refreshing' })
+      expect([(await findAlbumBox()).disabled, button.disabled]).toEqual([true, true])
+    })
+
+    it('says why, and shows the album before, when it cannot be read', async () => {
+      const { reject } = await pickPorto()
+
+      reject(new Error('Could not reach Immich.'))
+
+      expect((await screen.findByRole('alert')).textContent).toBe('Could not reach Immich.')
+      await findRefresh()
+      expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Choose an album')
     })
 
     it('shows its groups and when they were read, with the zone', async () => {

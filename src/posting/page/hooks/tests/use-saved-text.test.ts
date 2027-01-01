@@ -87,6 +87,33 @@ describe('useSavedText', () => {
     expect(result.current.state).toEqual({ kind: 'saved' })
   })
 
+  it('tries a failed save again on leaving the box', async () => {
+    saveFn.mockRejectedValueOnce(new Error('Something went wrong.'))
+    const { result } = renderText()
+    act(() => result.current.save('Tram'))
+    await wait(500)
+
+    act(() => result.current.flush())
+    await wait(0)
+
+    expect(saveFn.mock.calls).toEqual([['Tram'], ['Tram']])
+    expect(result.current.state).toEqual({ kind: 'saved' })
+  })
+
+  it('sends the newer text alone when an older save fails after it was typed', async () => {
+    const first = Promise.withResolvers<void>()
+    saveFn.mockReturnValueOnce(first.promise)
+    const { result } = renderText()
+    act(() => result.current.save('T'))
+    await wait(500)
+    act(() => result.current.save('Tr'))
+
+    first.reject(new Error('Something went wrong.'))
+    await wait(500)
+
+    expect(saveFn.mock.calls).toEqual([['T'], ['Tr']])
+  })
+
   it('stays waiting when a slow first save answers after a second has started', async () => {
     const first = Promise.withResolvers<void>()
     saveFn.mockReturnValueOnce(first.promise).mockReturnValueOnce(new Promise(() => {}))

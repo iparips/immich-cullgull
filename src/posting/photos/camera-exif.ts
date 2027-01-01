@@ -9,9 +9,12 @@ type Fields = Record<string, string>
 export class CameraExif {
   /** For sharp's withExif. Null when Immich knows none of the six details. */
   static build(camera: CameraDetails): Exif | null {
-    const IFD0 = CameraExif.keepKnown({ Make: camera.make, Model: camera.model })
+    const IFD0 = CameraExif.keepKnown({
+      Make: CameraExif.writeText(camera.make),
+      Model: CameraExif.writeText(camera.model),
+    })
     const IFD2 = CameraExif.keepKnown({
-      LensModel: camera.lensModel,
+      LensModel: CameraExif.writeText(camera.lensModel),
       FNumber: CameraExif.writeFraction(camera.fNumber, 100),
       ExposureTime: CameraExif.writeExposure(camera.exposureTime),
       ISOSpeedRatings: camera.iso ? String(camera.iso) : null,
@@ -25,6 +28,11 @@ export class CameraExif {
     return Object.fromEntries(
       Object.entries(fields).filter((field): field is [string, string] => Boolean(field[1])),
     )
+  }
+
+  /** libvips takes a last part in brackets for a note of its own and drops it, so it is given one. */
+  private static writeText(text: string | null): string | null {
+    return text?.endsWith(')') ? `${text} ()` : text
   }
 
   private static writeExposure(exposureTime: string | null): string | null {

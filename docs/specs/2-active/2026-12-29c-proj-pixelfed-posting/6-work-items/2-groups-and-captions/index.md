@@ -13,7 +13,7 @@ Active.
 |--------------|------------|--------------|
 | Requirements | 2027-01-01 | 12: 12 fixed |
 | Design       | 2027-01-01 | 24: 24 fixed |
-| Build        | no         |              |
+| Build        | 2027-01-01 | 6: 6 fixed   |
 
 The Posts page shows each tagged group of one album, with every photo as it will be sent, and saves the caption and alt text. It leaves pictures and text ready to post by hand. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
@@ -35,3 +35,5 @@ The Posts page shows each tagged group of one album, with every photo as it will
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did otherwise than the design, and the findings it cleared
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, and the gaps
