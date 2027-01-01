@@ -11,8 +11,8 @@ export interface AssetFilter {
   visibility?: { eq: 'timeline' | 'archive' }
 }
 
-interface SearchPage {
-  assets: { items: FoundAsset[]; nextCursor: string | null }
+interface SearchPage<T> {
+  assets: { items: T[]; nextCursor: string | null }
 }
 
 export class AssetSearcher {
@@ -20,17 +20,21 @@ export class AssetSearcher {
 
   /** Never returns trashed photos. File sizes and cameras make a longer answer, so they come only when asked for. */
   async findPhotos(filter: AssetFilter, withExif = false): Promise<Photo[]> {
-    const query = { filter: { ...filter, trashedAt: { eq: null } }, withExif }
-    return (await this.readPagesFrom(query)).map((asset) => PhotoBuilder.build(asset))
+    return (await this.findAssets(filter, withExif)).map((asset) => PhotoBuilder.build(asset))
   }
 
-  private async readPagesFrom(query: object, cursor?: string): Promise<FoundAsset[]> {
-    const { assets } = await this.sender.sendJson<SearchPage>('POST', '/api/search/metadata', {
+  /** As Immich gives them, for a caller that needs more of the camera's details than Photo holds. */
+  findAssets<T extends FoundAsset>(filter: AssetFilter, withExif: boolean): Promise<T[]> {
+    return this.readPagesFrom<T>({ filter: { ...filter, trashedAt: { eq: null } }, withExif })
+  }
+
+  private async readPagesFrom<T>(query: object, cursor?: string): Promise<T[]> {
+    const { assets } = await this.sender.sendJson<SearchPage<T>>('POST', '/api/search/metadata', {
       ...query,
       size: SEARCH_PAGE_SIZE,
       cursor,
     })
     if (!assets.nextCursor) return assets.items
-    return [...assets.items, ...(await this.readPagesFrom(query, assets.nextCursor))]
+    return [...assets.items, ...(await this.readPagesFrom<T>(query, assets.nextCursor))]
   }
 }
