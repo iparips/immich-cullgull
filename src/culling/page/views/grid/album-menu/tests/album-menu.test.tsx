@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aCullSession } from '../../../../../testUtils/a-cull-session'
 import { aPageApi } from '../../../../../testUtils/a-page-api'
 import { anAddableAlbum } from '../../../../../testUtils/an-addable-album'
-import { AlbumMenuTarget } from '../../../../hooks/grid/album-menu/album-menu-target'
+import { AlbumMenuTarget } from '../../../../../../shared/photo-grid'
 import { AlbumMenu } from '../album-menu'
 
 const beach = anAddableAlbum({ id: 'beach', name: 'Beach' })
