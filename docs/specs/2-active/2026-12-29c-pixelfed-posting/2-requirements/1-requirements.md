@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Requirements: Posting to Pixelfed
@@ -36,7 +36,7 @@ Nothing is published before the user approves its text, by pressing "Publish now
 
 ### Privacy of the photos
 
-No photo leaves Cullgull with its place, capture time, serial numbers or people's names in it, whether it goes to Pixelfed or to Mistral. [Groups and captions](../6-features/2-groups-and-captions/1-requirements/1-requirements.md#preparing-the-photos) says how each is prepared.
+No photo file leaves Cullgull with its place, capture time, serial numbers or people's names in it, whether it goes to Pixelfed or to Mistral. Mistral also gets the descriptions the user gave the photos in Immich, which may name a place or a person. Pixelfed gets only the text the user approved. [Groups and captions](../6-features/2-groups-and-captions/1-requirements/1-requirements.md#preparing-the-photos) says how each is prepared.
 
 ### Dates and times
 
@@ -67,7 +67,7 @@ These belong to later milestones of the [posting idea](../../../1-ideas/2026-12-
 - Tailscale, and the login it brings
 - Phone alerts, and renewing access without the user
 - Instagram, and a link from the culling page
-- Photo descriptions. Until then no group needs one, and Mistral works from the pictures and the group's title
+- Writing photo descriptions in Cullgull. Mistral uses those already in Immich, and no group needs one
 
 No milestone plans these:
 

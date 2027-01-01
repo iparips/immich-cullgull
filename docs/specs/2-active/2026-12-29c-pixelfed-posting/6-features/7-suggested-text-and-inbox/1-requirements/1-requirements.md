@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Requirements: Suggested Text and the Inbox
@@ -22,7 +22,7 @@ Loose photos are one line with their number, and "Group them" opens the Ungroupe
 
 ### Suggested Text
 
-Making a group also has Mistral write its caption with hashtags, and alt text for each photo. The text is waiting when the user opens the group to review it.
+Unless turned off in Settings, making a group also has Mistral write its caption with hashtags, and alt text for each photo. The text is waiting when the user opens the group to review it.
 
 1. Mistral starts once a group is made under Ungrouped, and works in the background. A group tagged in Immich or Lightroom gets its text when it is first opened, since its photos may still be being tagged.
 2. The group shows in the Inbox with "Review the suggested text".
@@ -33,12 +33,18 @@ Making a group also has Mistral write its caption with hashtags, and alt text fo
 - A photo added later gets alt text too, and the group has to be approved again.
 - The hashtags are the last line of the caption. They have nothing to do with the Immich tags that make groups.
 - The text is asked to fit the server's limits, which are checked before it can be published, as for typed text.
-- Mistral is told to add no place, name or date that is not in the group's title.
-- If Mistral fails, the Inbox and the group say why. The user asks again or types the text.
+- Mistral builds on the descriptions the photos have in Immich. A photo's own description guides its alt text, and all of them guide the caption and hashtags.
+- Mistral is told to add no place, name or date that is not in the group's title, or in those descriptions. One that is may appear in the suggestion, so the user has to take it out if it should not be public.
+- If Mistral fails, the Inbox and the group say why. The user presses "Try again" or types the text.
 
 #### What Mistral Gets
 
-- The pictures as they will be posted, with no place, date or name in them, and the group's title. Mistral charges for them.
-- A tick in Settings, "Suggest text for new groups with Mistral", turns this on. It starts off, since photos then leave the computer without a press of a button each time. While it is off, "Suggest with Mistral" on a group's page asks for one group.
+- The pictures as they will be posted, with no place, date or name in the files, and the group's title. Mistral charges for them.
+- Each photo's description from Immich, where it has one.
+- Nothing else Immich knows, such as tags, the map position or the names of recognised faces.
+- Descriptions are read each time text is asked for. A later change in Immich does not change text already suggested, but "Suggest another" uses it.
+- A tick in Settings, "Suggest text for new groups with Mistral", decides how text is suggested. It starts on, and says beside it that each new group's photos and descriptions are sent.
+  - On: every new group gets its text without being asked. Its page offers only "Suggest another".
+  - Off: a new group starts empty, and nothing is sent. "Suggest with Mistral" on its page asks for that group's text.
 - It uses the MISTRAL_API_KEY and MISTRAL_MODEL that summarising screenshots uses, from .env. Without a key, the tick and the button are off and say so.
 - README.md has to say what is sent, and when.
