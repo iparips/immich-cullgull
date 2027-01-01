@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 import type { AccountState, ConnectionView } from '../../wire/models/connection-view'
 import type { Connection } from '../hooks/use-connection'
-
-const DAY = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })
+import type { ZonedTimes } from '../zoned-times'
 
 const STATUS_LINES: Record<AccountState, (day: string) => string> = {
   connected: (day) => `Access expires on ${day}`,
@@ -15,17 +14,18 @@ interface AccountSummaryProps {
   account: NonNullable<ConnectionView['account']>
   connection: Connection
   onReplace: () => void
+  times: ZonedTimes
 }
 
 /** The account, when its access ends, and the one button its state calls for. */
 export function AccountSummary(props: AccountSummaryProps): ReactNode {
-  const { account, connection, onReplace } = props
+  const { account, connection, onReplace, times } = props
   const { username, server, expiresAt, state } = account
   return (
     <div className="account" data-state={state}>
       <div>
         <p>{`${username} on ${server}`}</p>
-        <p className="access">{STATUS_LINES[state](DAY.format(new Date(expiresAt)))}</p>
+        <p className="access">{STATUS_LINES[state](times.writeDay(expiresAt))}</p>
       </div>
       {state === 'connected' ? (
         <button onClick={onReplace}>Connect another account</button>

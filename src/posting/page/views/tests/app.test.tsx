@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aPostsApi } from '../../../testUtils/a-posts-api'
 import type { AccountState } from '../../../wire/models/connection-view'
+import { ZonedTimes } from '../../zoned-times'
 import { App } from '../app'
 
 const anAccount = (state: AccountState) => ({
@@ -13,7 +14,7 @@ const anAccount = (state: AccountState) => ({
 
 describe('App', () => {
   const renderApp = (fake: ReturnType<typeof aPostsApi>) =>
-    render(<App api={fake.api} onApprove={vi.fn()} />)
+    render(<App api={fake.api} onApprove={vi.fn()} times={new ZonedTimes('Europe/Paris')} />)
   const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
   const type = (value: string) =>
     fireEvent.change(screen.getByLabelText('Server'), { target: { value } })
@@ -37,9 +38,13 @@ describe('App', () => {
   })
 
   it.each<[AccountState, string, string]>([
-    ['connected', 'Access expires on 12 January 2027', 'Connect another account'],
-    ['expiring', 'Access expires on 12 January 2027. Connect again before then.', 'Connect again'],
-    ['expired', 'Access expired on 12 January 2027.', 'Connect again'],
+    ['connected', 'Access expires on 12 January 2027 Europe/Paris', 'Connect another account'],
+    [
+      'expiring',
+      'Access expires on 12 January 2027 Europe/Paris. Connect again before then.',
+      'Connect again',
+    ],
+    ['expired', 'Access expired on 12 January 2027 Europe/Paris.', 'Connect again'],
     ['unreadable', 'Cullgull can no longer read its access to this account.', 'Connect again'],
   ])('shows the account, its line and its button when it is %s', async (state, line, button) => {
     renderApp(aPostsApi({ account: anAccount(state) }))

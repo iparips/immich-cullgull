@@ -1,10 +1,16 @@
 import { type ReactNode, useState } from 'react'
 import type { Connection } from '../hooks/use-connection'
+import type { ZonedTimes } from '../zoned-times'
 import { AccountSummary } from './account-summary'
 import { AddressForm } from './address-form'
 
+interface ConnectionPanelProps {
+  connection: Connection
+  times: ZonedTimes
+}
+
 /** The page's header with the account, and under it the way to connect one. */
-export function ConnectionPanel({ connection }: { connection: Connection }): ReactNode {
+export function ConnectionPanel({ connection, times }: ConnectionPanelProps): ReactNode {
   const [isReplacing, setIsReplacing] = useState(false)
   const { view, failure } = connection
   const account = view?.account ?? null
@@ -19,6 +25,7 @@ export function ConnectionPanel({ connection }: { connection: Connection }): Rea
             account={account}
             connection={connection}
             onReplace={() => setIsReplacing(true)}
+            times={times}
           />
         )}
       </header>
