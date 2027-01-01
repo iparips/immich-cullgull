@@ -1,10 +1,10 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aPhoto } from '../../../testUtils/a-photo'
-import { CellImage, type GetImageUrl } from '../cell-image'
+import { CellImage, type GetImageUrlFn } from '../cell-image'
 
 const photo = aPhoto({ fileName: 'beach.jpg' })
-const getImageUrl: GetImageUrl = ({ id }, size) => `/pictures/${id}/${size}`
+const getImageUrl: GetImageUrlFn = ({ id }, size) => `/pictures/${id}/${size}`
 const findPreview = () => document.querySelector<HTMLImageElement>('img[src*="preview"]')
 const renderWithPreview = () => {
   const { rerender } = render(

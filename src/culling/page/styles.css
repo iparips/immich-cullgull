@@ -173,6 +173,7 @@ button[data-action='favourite'][aria-pressed='true'] {
   margin-top: 12px;
 }
 
+/* One pastel per group, repeating. GroupColour gives out the names. */
 .group-colour-0 {
   --group-colour: #ffd1dc;
 }
