@@ -571,7 +571,7 @@ dialog::backdrop {
 }
 
 /* AlbumMenu sets --pointer-x and --pointer-y. Its size is fixed, so that it always fits the window. */
-.album-menu {
+.photo-menu {
   --menu-width: 280px;
   --menu-height: min(560px, 100vh - 16px);
   position: fixed;
@@ -586,11 +586,11 @@ dialog::backdrop {
   overflow: hidden;
 }
 
-.album-menu::backdrop {
+.photo-menu::backdrop {
   background: transparent;
 }
 
-.album-menu-content {
+.photo-menu-content {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -600,26 +600,26 @@ dialog::backdrop {
   overflow-y: auto;
 }
 
-.album-menu-content > * {
+.photo-menu-content > * {
   flex: none;
 }
 
-.album-menu h2 {
+.photo-menu h2 {
   margin: 0;
   font-size: 16px;
 }
 
-.album-menu h3 {
+.photo-menu h3 {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
 
-.album-menu [role='alert'] {
+.photo-menu [role='alert'] {
   margin: 0;
 }
 
-.album-menu input[type='text'] {
+.photo-menu input[type='text'] {
   width: 100%;
   background: var(--background);
 }
@@ -651,11 +651,11 @@ dialog::backdrop {
 }
 
 .ticked-albums label:has(:disabled, [aria-disabled='true']),
-.album-menu button[aria-disabled='true'] {
+.photo-menu button[aria-disabled='true'] {
   opacity: 0.5;
 }
 
-.album-menu .album-menu-list {
+.photo-menu .album-menu-list {
   flex: 1;
   min-height: 80px;
   overflow-y: auto;
@@ -675,13 +675,13 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-.album-menu form label {
+.photo-menu form label {
   display: block;
   margin-bottom: 10px;
   color: var(--muted);
 }
 
-.album-menu form label input {
+.photo-menu form label input {
   margin-top: 6px;
   color: var(--text);
 }
