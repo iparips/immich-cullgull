@@ -22,7 +22,7 @@ The first release is built in this order, per [P1](4-decisions.md#p1-into-which-
 ## Where One Stops and the Next Starts
 
 - Tags: Groups and captions reads them. Ungrouped is the only feature that writes them.
-- The bar that leads from page to page: Groups and captions brings it, with the second page. Each later page joins it.
+- The bar that leads from page to page: Groups and captions brings it, with Groups as its only entry. Each later page joins it. The account stays beside it until Settings moves the sign-in to its page.
 - The album: Groups and captions adds the choice and keeps it. Settings moves only the control to its page.
 - Time zones: Groups and captions brings the way times are written, and corrects the day access expires, which is built without a zone. Queue and schedule adds the saved zone.
 - The Immich key: it stays in .env with four permissions until Settings moves it to the page. Ungrouped needs two more, tag.create and tag.asset.
