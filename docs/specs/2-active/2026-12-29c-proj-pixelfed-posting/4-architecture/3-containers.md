@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Containers
 
-The second C4 diagram: what runs and what is stored inside Cullgull. A container here is a program or a store, as C4 uses the word. Docker runs one container, cullgull, which holds the server alone.
+The second C4 diagram: what runs and what is stored inside Cullgull. A container here is a program or a store, as C4 uses the word. So far Docker runs one container, cullgull, which holds the server alone. Tailscale joins it in a later milestone.
 
 ```mermaid
 flowchart LR
@@ -15,6 +15,7 @@ flowchart LR
         subgraph Browser["Runs In The Browser"]
             CullingPage["Culling Page [Culling]<br/>React 19, TypeScript<br/>picks, culls, adds to albums"]
             PostsPage["Posts Page [Posting]<br/>React 19, TypeScript<br/>groups photos, reviews and approves posts"]
+            BrowserStorage[("Browser Storage [Culling]<br/>localStorage<br/>groups to compare, recent crops, thumbnail size")]
         end
         subgraph Docker["Runs In Docker"]
             Server["Cullgull Server [Culling, Posting]<br/>Bun 1.3, TypeScript, sharp<br/>serves both pages, prepares photos, posts on schedule"]
@@ -23,7 +24,7 @@ flowchart LR
         subgraph Disk["Kept On The Computer's Disk"]
             Database[("Posting Database [Posting]<br/>SQLite, secrets in AES-256-GCM<br/>account, groups, text, queue, history")]
             Prepared[("Prepared Photos [Posting]<br/>JPEG files<br/>each photo as it will be sent")]
-            CullingState[("Culling State [Culling]<br/>text files<br/>last album, photos looked at")]
+            CullingState[("Culling State [Culling]<br/>text files<br/>last album, photos looked at,<br/>favourites that are not picks")]
             KeyFile[("Encryption Key [Posting]<br/>file, mounted read-only<br/>opens the secrets in the database")]
         end
     end
@@ -36,8 +37,10 @@ flowchart LR
 
     User --> CullingPage
     User --> PostsPage
+    CullingPage -->|"localStorage"| BrowserStorage
     CullingPage -->|"JSON over HTTP<br/>cullgull.localhost"| Server
     PostsPage -->|"JSON over HTTP<br/>posts.cullgull.localhost"| Server
+    PostsPage -->|"HTTPS, once there is a login"| Tailscale
     Server -->|"bun:sqlite"| Database
     Server -->|"file system"| Prepared
     Server -->|"file system"| CullingState
@@ -54,7 +57,7 @@ flowchart LR
     classDef designed fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
     classDef outside fill:#424242,stroke:#bdbdbd,color:#ffffff
-    class CullingPage,PostsPage,Server,Database,CullingState,KeyFile built
+    class CullingPage,PostsPage,Server,Database,CullingState,KeyFile,BrowserStorage built
     class Prepared designed
     class Tailscale,Instagram,Ntfy later
     class User,Immich,Mistral,Pixelfed outside

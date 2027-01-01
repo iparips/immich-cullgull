@@ -1,13 +1,15 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 # Pixelfed Facts
 
-Checked on 29 December 2026 against the source of v0.15.2, the latest stable release, and v0.16.0-beta1, which pixelfed.social runs. The [developer docs](https://developers.pixelfed.org/api/authentication) were read too. Nothing was sent to a real account.
+Checked on 29 December 2026 against the source of v0.15.2, the latest stable release, and v0.16.0-beta1, which pixelfed.social ran that day. The [developer docs](https://developers.pixelfed.org/api/authentication) were read too. Nothing was sent to a real account.
 
-All of this holds in both versions, except where the last section says otherwise.
+On 1 January 2027 pixelfed.social reported 0.16.0-beta.2, with the same limits of 2,000 characters and 20 photos. Its source has no tag yet, so it was not read.
+
+All of this holds in both versions read, except where the last section says otherwise.
 
 ## Requests
 

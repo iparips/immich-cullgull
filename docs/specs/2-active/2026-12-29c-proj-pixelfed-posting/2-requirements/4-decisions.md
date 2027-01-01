@@ -16,7 +16,7 @@ updated: 2027-01-01
 7. [D8: When does the Posts page name the time zone?](#d8-when-does-the-posts-page-name-the-time-zone-resolved-2026-12-31)
 8. [Assumptions](#assumptions)
 
-D4 is now with [Settings](../6-features/4-settings/1-requirements/3-decisions.md), and D9 with [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
+D4 is now with [Settings](../6-work-items/4-settings/1-requirements/3-decisions.md), and D9 with [Ungrouped](../6-work-items/5-ungrouped/1-requirements/3-decisions.md).
 
 ## P2: May a photo that was already published go out again in another group? [resolved 2027-01-01]
 
