@@ -12,7 +12,7 @@ Active. Enabling work: it changes nothing for the user, and makes [Ungrouped](..
 | Stage  | Reviewed   | Findings   |
 |--------|------------|------------|
 | Design | 2027-01-01 | 9: 9 fixed |
-| Build  | no         |            |
+| Build  | 2027-01-01 | 4: 4 fixed |
 
 Ungrouped shows loose photos in a grid that works as the culling grid does. That grid is in src/culling, which posting cannot import. This moves the parts both pages need to src/shared. Part of [posting to Pixelfed](../../index.md).
 
@@ -33,6 +33,8 @@ It has no requirements stage, since it adds nothing to require. It is done when:
 - [1-prompt.md](2-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](2-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](2-build/3-handoff-to-review.md) - what the build changed from the design, and how it was checked
+- [4-review.md](2-build/4-review.md) - what the review of the build found
+- [5-review-test-coverage.md](2-build/5-review-test-coverage.md) - which test covers each changed branch
 
 ## To Keep In Mind
 

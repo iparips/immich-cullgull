@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Photo } from '../../wire/models/photo'
 import type { GridImageSize } from '../thumbnails/thumbnail-size'
-import { CellImage, type GetImageUrl } from './cell-image'
+import { CellImage, type GetImageUrlFn } from './cell-image'
 
 /** What the grid knows of a photo it draws. */
 export interface PhotoCellState {
@@ -12,7 +12,7 @@ export interface PhotoCellState {
 
 interface PhotoCellProps extends PhotoCellState {
   photo: Photo
-  getImageUrlFn: GetImageUrl
+  getImageUrlFn: GetImageUrlFn
   /** Added to the class every cell has. */
   classNames?: readonly string[]
   /** What the page says under the picture. */

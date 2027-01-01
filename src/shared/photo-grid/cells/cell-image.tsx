@@ -3,12 +3,12 @@ import type { Photo } from '../../wire/models/photo'
 import type { GridImageSize } from '../thumbnails/thumbnail-size'
 
 /** Each page's server has its own addresses for pictures. */
-export type GetImageUrl = (photo: Photo, size: GridImageSize) => string
+export type GetImageUrlFn = (photo: Photo, size: GridImageSize) => string
 
 interface CellImageProps {
   photo: Photo
   imageSize: GridImageSize
-  getImageUrlFn: GetImageUrl
+  getImageUrlFn: GetImageUrlFn
 }
 
 /** The browser would go on loading it, holding up the thumbnails now on screen. */
