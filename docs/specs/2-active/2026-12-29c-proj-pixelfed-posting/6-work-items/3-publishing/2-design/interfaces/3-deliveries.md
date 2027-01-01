@@ -1,19 +1,18 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Interfaces: Deliveries
 
-New in src/posting/deliveries/. A delivery is one post on one platform. Migration 3 joins PostingSchema (Posting):
+New in src/posting/deliveries/. A delivery is one post on one platform. Its tables are a migration of their own in PostingSchema (Posting), the fifth, after Ungrouped's:
 
 ```sql
-ALTER TABLE post ADD COLUMN late_photos INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE delivery (
   post_id INTEGER NOT NULL REFERENCES post(id), platform TEXT NOT NULL,
   state TEXT NOT NULL CHECK (state IN ('publishing', 'published', 'failed', 'unknown')),
   idempotency_key TEXT NOT NULL, -- made once, and never changed
-  failure TEXT, -- why an attempt last failed, kept for the history
+  failure TEXT, -- only while failed
   doubt TEXT, check_after TEXT, -- only while unknown
   remote_id TEXT, link TEXT, published_at TEXT, published_attempt_id INTEGER,
   PRIMARY KEY (post_id, platform)
@@ -28,23 +27,25 @@ CREATE TABLE attempt (
 );
 CREATE TABLE upload (
   attempt_id INTEGER NOT NULL REFERENCES attempt(id), position INTEGER NOT NULL,
-  asset_id TEXT NOT NULL, alt_text TEXT NOT NULL,
+  asset_id TEXT NOT NULL, prepared_key TEXT NOT NULL, alt_text TEXT NOT NULL,
   media_id TEXT NOT NULL, uploaded_at TEXT NOT NULL,
   PRIMARY KEY (attempt_id, position)
 );
 ```
 
-Upload, Attempt and Delivery are interfaces, since ESLint allows a constructor four parameters. No row in delivery means never sent, which the posting idea calls pending.
+No row in delivery means never sent. The models are interfaces, since ESLint allows a constructor four parameters.
 
 ```typescript
 export type DeliveryState = 'publishing' | 'published' | 'failed' | 'unknown' // models/delivery-state.ts
-export interface Upload { // models/upload.ts
+export interface NewUpload { // models/upload.ts
+  /** In the post, from 1. */
   readonly position: number
   readonly assetId: string
+  readonly preparedKey: string
   readonly altText: string
   readonly mediaId: string
-  readonly uploadedAt: string
 }
+export interface Upload extends NewUpload { readonly uploadedAt: string }
 export interface AttemptAccount { server: string; id: string; username: string } // models/attempt-account.ts
 export interface Attempt { // models/attempt.ts
   readonly id: number
@@ -53,6 +54,7 @@ export interface Attempt { // models/attempt.ts
   readonly photoCount: number
   readonly startedAt: string
   readonly createSentAt: string | null
+  /** By position. */
   readonly uploads: readonly Upload[]
 }
 export interface Delivery { // models/delivery.ts
@@ -76,11 +78,11 @@ export class DeliveryRepository { // delivery-repository.ts
   constructor(database: SqlDatabase, nowFn: () => number) {}
   findDelivery(postId: number): Delivery | null {}
   listDeliveries(): Delivery[] {}
-  /** Posts that a refresh and typing must leave alone: any state but failed. */
-  listLockedPostIds(): Set<number> {}
+  /** While publishing, unknown or published, when nothing of the post may change. */
+  isLocked(postId: number): boolean {}
   /** Throws PostingRefusal unless the post has no state or has failed. */
   begin(postId: number, account: AttemptAccount, caption: string, photoCount: number): Delivery {}
-  saveUpload(attemptId: number, upload: Upload): void {}
+  saveUpload(attemptId: number, upload: NewUpload): void {}
   /** Throws unless the post is publishing and this is its last attempt. */
   markCreateSent(postId: number, attemptId: number): void {}
   /** The attempt whose media the post holds is saved as the one that made it, or else attemptId. */
@@ -92,22 +94,14 @@ export class DeliveryRepository { // delivery-repository.ts
 }
 ```
 
-- Each method is one transaction. The upsert of DeliveryRepository.begin (Posting, new) carries `WHERE delivery.state = 'failed'` and RETURNING, so no row back means another publish holds the post. Both SQLite clients were tried with it.
-- published_at is RemotePost.createdAt (Posting, new), since a lost post may be found days later.
+- Each method that writes is one transaction, and returns once it is committed.
+- The upsert of DeliveryRepository.begin (Posting, new) carries `WHERE delivery.state = 'failed'` and RETURNING, so no row back means another publish holds the post. bun:sqlite 1.3 and node:sqlite both answer so.
+- published_at is RemotePost.createdAt (Posting, new), since a lost post may be found days later. It is the time of saving when that is null.
 - DeliveryRepository.markPublished, markFailed and markUnknown change only a post that is publishing or unknown and whose last attempt is attemptId. Otherwise a slow look at the first attempt could mark a second one failed while it runs, and open the way to a third.
-- DeliveryRepository.markFailed replaces the failure. Every move out of unknown clears the doubt, and the failure stays.
+- Every move clears the failure and the doubt of the state before.
 - DeliveryRepository.interruptAll gives the doubt "Cullgull stopped while publishing."
+- DeliveryRepository.listDeliveries reads each table once, since the page asks for it every second while a post is publishing.
 
-DeliveryRepository would pass 120 lines with its row reading, so that goes to DeliveryRows in delivery-rows.ts, private to the package.
+Row reading goes to DeliveryRows in delivery-rows.ts, private to the package, to keep DeliveryRepository within 120 lines.
 
-## Changed: src/posting/groups
-
-```typescript
-export class PostRepository {
-  /** Leaves the photos and text of the posts in lockedPostIds. Their tag's name and ID still follow Immich, and late_photos counts the photos they lack. */
-  saveFound(groups: readonly FoundGroup[], lockedPostIds: ReadonlySet<number>): void {} // gains lockedPostIds
-}
-export interface GroupStores {
-  deliveries: DeliveryRepository // new, from PostingServerFactory
-}
-```
+src/posting/groups does not change. It knows nothing of deliveries.

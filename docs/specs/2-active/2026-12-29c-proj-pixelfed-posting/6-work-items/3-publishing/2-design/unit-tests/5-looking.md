@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # Unit Tests: Looking for a Lost Post
@@ -24,12 +24,13 @@ post holds media of the first of two attempts: found
 post is on the second page: found
 oldest post read is a day older than the first attempt: reads no further
 25 pages read without an end: unsure
-final request sent 9 minutes ago: unsure, with the time to check again
+final request sent 9 minutes ago: unsure, with the whole minute after which to check again
 upload is unused: absent
 upload is taken: unsure
 upload is 2 hours old: absent, without asking for it
 final request never sent: absent at once, without asking for an upload
 a page, or the upload, cannot be read: unsure, with the status
+a page answers 401: unsure, asking to connect the account again
 ```
 
 ## UnknownPostChecker.check and recover
@@ -41,7 +42,8 @@ found: published with its link
 absent: failed, saying it can be published again
 unsure: stays unknown, with the reason
 another account connected, or none that can be read: stays unknown, naming the account, with nothing sent
-post is not unknown: throws PostingRefusal
+account replaced while its token was being opened: stays unknown, with nothing sent
+post is not unknown: throws PostingRefusal, saying it is settled
 published again while a slow look ran: the look changes nothing
 recover: interrupts, then checks each, and goes on when one is unsure
 recover fails: logs the error's name, and does not throw

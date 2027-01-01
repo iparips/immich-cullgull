@@ -1,53 +1,44 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Tasks and Docs
 
-Each commit leaves `bun run build` green on its own. Sub-specs 1 and 2 are built first, so no line numbers exist yet for what this one changes. Every class named here is Posting's and new, unless the interfaces say it changes. [interfaces](interfaces/1-index.md) names each class and file.
+Each commit leaves `bun run build` green on its own. Line numbers were read at commit 1568e17. Every class named here is Posting's and new, unless the [interfaces](interfaces/1-index.md) say it changes.
 
-1. Add the new Pixelfed requests, with aFakePixelfedServer.
-2. Add migration 3 and src/posting/deliveries.
-3. Lock posts against a refresh: PostRepository.saveFound and GroupRefresher (Posting).
-4. Add LostPostFinder, UnknownPostChecker and PublishingLogger (Posting, new).
-5. Add PublishGuard, AttemptRunner and PostPublisher (Posting, new), with crash-recovery.test.ts.
-6. Add the routes, the view's new fields and their wiring. src/main.ts calls UnknownPostChecker.recover (Posting, new) after Bun.serve.
-7. Add the button, the dialog and the history.
-8. Change the docs, as below.
+1. Add src/posting/pixelfed/posts, with aFakePixelfedServer.
+2. Add the migration and src/posting/deliveries.
+   - src/posting/store/posting-schema.ts:36-44 - the statements and MIGRATIONS
+   - src/posting/store/tests/posting-schema.test.ts:49-50 and 71-72 - the tables and the version
+3. Add PublishingLogger, LostPostFinder and UnknownPostChecker.
+4. Sort the posts into Groups and the History, with the view's new fields.
+   - src/posting/posts-view/posts-view-reader.ts:13-89
+   - src/posting/wire/models/posts-view.ts:5-38
+   - src/posting/wiring/post-services-factory.ts:14-35
+5. Add PostContent, PublishGuard, PreparedFileReader, AttemptRunner, PostPublisher and ConfirmedPostPublisher, with crash-recovery.test.ts.
+6. Add the routes, the lock on text and order, the pictures of the History, and the wiring. src/main.ts calls UnknownPostChecker.recover.
+   - src/posting/server/routes/post-routes.ts:61-76 and photo-routes.ts:22-35
+   - src/posting/wiring/posting-server-factory.ts:39-55 and 67-77
+   - src/main.ts:23-36, 42, 44 and 49
+7. Add the end of a group's page, the confirmation, and the mark on photos that went out before.
+   - src/posting/page/views/group-pages/group-page.tsx:20-51 and group-photos.tsx:21-25
+8. Add the History and the empty Settings page to the bar.
+   - src/posting/page/hooks/use-address.ts:3-18, views/page-bar.tsx:3-16 and views/app.tsx:25-41
+9. Change the docs, per [9-docs.md](9-docs.md).
+10. Take in Ungrouped's code, then build [what waits for it](1-design.md#what-waits-for-ungrouped). Its commits are listed here once it is designed.
 
-As in sub-spec 1, a package's index.ts arrives in the commit that first imports it.
+A package's index.ts arrives in the commit that first imports it. fallow refuses a type that nothing uses, so PublishRequest waits for commit 6.
 
-After commit 7, try the page against the made-up Immich of [sub-spec 2](../../2-groups-and-captions/2-design/3-tasks-and-docs.md) and a made-up Pixelfed: a small Bun script, outside the repo, with the routes aFakePixelfedServer answers. ServerAddress.parse (Posting) takes only https addresses, so write the account row, with an http server, straight into the trial's database. Seal its token with TokenCipher (Posting). Stop the trial's container while the script holds back its answer to the final request, start it again, and count the posts the script holds.
+## The Migration's Number
 
-## docs/user/posting/index.md
+Ungrouped takes the fourth, and merges first. Commits 1 to 9 can be built before that, on a branch where this migration stands fourth. Taking in Ungrouped's code then puts its migration before this one, so that this becomes the fifth. Delete any database a trial made before that. It has counted four migrations, so Ungrouped's would never run on it.
 
-The first paragraph becomes: "The Posts page publishes groups of your photos to Pixelfed, when you press a button. It is optional, and works only on the computer Cullgull runs on." Before "What Is Kept":
+## Trying It In A Browser
 
-```markdown
-## Publishing
+After commit 8, try the page against two small Bun scripts outside the repo: the made-up Immich of [Groups and captions](../../2-groups-and-captions/2-design/3-tasks-and-docs.md), and a made-up Pixelfed with the routes aFakePixelfedServer answers. The [tasks](../../1-connecting-pixelfed/2-design/5-tasks.md) of Connecting Pixelfed say how to keep clear of the user's container.
 
-Press "Publish", check the account and the number of photos, then press "Publish now". You can close the page while it works. Every post is public. To take one back, delete it on Pixelfed.
-
-A tag makes one post, ever. Once published, the group moves to the history, which keeps its caption and a link. Photos you tag with it later are not posted, and the history says how many there are. Give them a new title, such as lisbon-trams-2, or a new month.
-
-## When Publishing Goes Wrong
-
-- Failed: your server refused the post, and nothing was published. The page shows what the server said. Put it right, then press "Publish" again.
-- Unknown: Cullgull did not hear whether the post was made, or was stopped half-way. It looks through your recent posts for the photos. If the post is there, it moves to the history. If not, you can publish again.
-
-A post stays unknown while Cullgull cannot be sure, since a late post is better than two. Press "Check again" when the page suggests it, usually after ten minutes. It must be connected to the account the post went to.
-
-If "Check again" keeps saying it is not sure, look at your account on Pixelfed.
-```
-
-The first table row under "What Is Kept" becomes "The account, with its access encrypted, your captions and alt text, and the history". Its last cell becomes "You connect again, and published groups show as new. Do not publish them twice."
-
-## README.md
-
-- Ways to Use It, under Other Jobs: "- Post photos to Pixelfed: tag them in Immich, type a caption, and publish them as one post. See [Posting to Pixelfed](docs/user/posting/index.md)."
-- What Leaves Your Computer, replacing sub-spec 1's last sentence: "Connecting a [Pixelfed account](docs/user/posting/index.md) sends your server the name Cullgull and the address of the Posts page. Publishing sends it the photos, caption and alt text of the group you chose, and only when you press "Publish now". The photos carry camera details, but no place or date."
-
-## AGENTS.md
-
-In the Bun bullet, "groups, photos and posts-view in src/posting" becomes "groups, photos, posts-view, deliveries and publishing in src/posting". A new bullet: "Before changing src/posting/publishing or src/posting/deliveries, read [how double posts are prevented](docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-work-items/3-publishing/2-design/2-double-posts.md)." Fix that link when the spec is archived.
+- ServerAddress.parse (Posting) takes only https addresses, so write the account row, with an http server, straight into the trial's database. Seal its token with TokenCipher (Posting).
+- Compare each state with the [wireframes](wireframes/1-index.md).
+- Have the script make the post and hold back its answer. Stop the trial meanwhile, start it again, and count the posts the script holds. There must be one, and the History must show it.
+- Do the same with the script making no post. Press "Check again" after ten minutes, publish again, and count one.

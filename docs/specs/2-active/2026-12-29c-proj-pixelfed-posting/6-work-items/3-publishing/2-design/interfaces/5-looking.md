@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # Interfaces: Looking for a Lost Post
@@ -50,7 +50,9 @@ export class PublishingLogger { // publishing-logger.ts
 export type PublishStep = 'verify' | 'upload' | 'create'
 ```
 
-- UnknownPostChecker.check (Posting, new) compares the stored account with the last attempt's before it asks LostPostFinder.find (Posting, new).
+- UnknownPostChecker.check (Posting, new) opens the session first. It then compares the stored account's server and ID, and the session's server, with the last attempt's, before it asks LostPostFinder.find (Posting, new). An account replaced meanwhile could otherwise make a post look absent.
+- UnknownPostChecker.check refuses a post that is not unknown with "This post is settled already. Reload the page."
+- UnknownPostChecker.recover calls DeliveryRepository.interruptAll (Posting, new) before its first await.
 - LOOK_WAIT_MS is 10 minutes, UPLOAD_PROOF_MS 110 minutes, CLOCK_MARGIN_MS one day and MAX_PAGES 25, all constants in lost-post-finder.ts.
 
 ## Logging
@@ -63,4 +65,4 @@ export type PublishStep = 'verify' | 'upload' | 'create'
 | 2        | PublishingLogger, published | INFO  | Published: post {id}, Pixelfed post {remote ID}                   |
 | 3        | PublishingLogger, begun     | INFO  | Publishing: post {id}, attempt {attempt ID}, {n} photos           |
 
-Post IDs are the database's own. A cause is a status, "no answer", or the name of an unexpected error, such as a full disk's.
+PostingServer (Posting) still logs each refusal and each failed call to Immich, as it does for every route. Post IDs are the database's own. A cause is a status, "no answer", or the name of an unexpected error, such as a full disk's.

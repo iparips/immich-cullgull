@@ -1,11 +1,11 @@
 ---
 created: 2026-12-29
-updated: 2026-12-29
+updated: 2027-01-02
 ---
 
 # Never Posting Twice
 
-Only one request can make a post: POST /api/v1/statuses. Every rule here is about being sure of its fate before it is sent again.
+Only one request can make a post: POST /api/v1/statuses. Every rule here is about being sure of its fate before it is sent again. None needs the page to be open.
 
 ## What Is Saved Around Each Request
 
@@ -14,10 +14,10 @@ Each save is a committed transaction with full syncs, and the next request waits
 | Step                                 | Saved before it                                                                                         | Saved after it                                                            |
 |--------------------------------------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | Read the account                     | State publishing. A new attempt: its time, account, caption. The post's Idempotency-Key, made only once | Nothing                                                                   |
-| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, alt text and time                                 |
+| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, picture key, alt text and time                                 |
 | Make the post, POST /api/v1/statuses | create_sent_at on the attempt                                                                           | State published, with the post's ID, link and time. Or failed, or unknown |
 
-The move to publishing is one SQL statement that succeeds only from no state or from failed. A double click, or a second tab, therefore finds nothing to start.
+The move to publishing is one SQL statement that succeeds only from no state or from failed. A double click, a second tab, or the schedule at the same moment therefore finds nothing to start.
 
 ## What Each State Means After A Crash
 
@@ -50,9 +50,9 @@ Before the final request, any failure gives failed. An uncertain upload does no 
 
 ## Looking For A Lost Post
 
-LostPostFinder (Posting, new) runs once when a post becomes unknown, once at each start, and on "Check again".
+UnknownPostChecker (Posting, new) looks once when a post becomes unknown, once at each start, and on "Check again". It takes step 1, and LostPostFinder (Posting, new) the rest.
 
-1. The account connected must be the one the last attempt used. Otherwise the look cannot be made.
+1. The account connected must be the one the last attempt used, by its server and its ID. Otherwise the look cannot be made.
 2. Read the account's posts, newest first, 40 at a time. A post holding any media ID that any attempt uploaded is the one: published.
 3. Stop at an empty page, or at a post made more than a day before the first attempt. The day allows for clocks that differ. After 25 pages, give up unsure.
 4. Not found, and the final request went out less than ten minutes before the look: unsure, as Pixelfed may still be making it.
@@ -61,13 +61,15 @@ LostPostFinder (Posting, new) runs once when a post becomes unknown, once at eac
 
 Steps 4 and 5 apply only when the final request was sent. After 1 hour 50 minutes step 5 proves nothing, since Pixelfed deletes unused uploads from two hours on. The list then decides alone.
 
+The moment in the table is ten minutes after the final request, rounded up to a whole minute, since that is all the page shows.
+
 Unsure, or an error from any request, leaves the post unknown:
 
 | Case                         | The page says, before "Check again"                                         |
 |------------------------------|-----------------------------------------------------------------------------|
-| Another account connected    | This went to @{username} on {host}. Connect that account, then check again. |
-| Access expired or unreadable | Connect @{username} on {host} again, then check again.                      |
-| Under ten minutes            | Pixelfed may still be making it. Check again after {time}.                  |
+| Another account, or none     | This went to @{username} on {host}. Connect that account, then check again. |
+| Access unreadable, or a 401  | Connect @{username} on {host} again, then check again.                      |
+| Under ten minutes            | Pixelfed may still be making it. Check again after {moment}.                |
 | Upload taken                 | Pixelfed has used the photos, but shows no post yet. Check again later.     |
 | Too many posts, or an error  | Could not check: {reason}.                                                  |
 
@@ -85,3 +87,11 @@ The key is a third guard, never the only one. A server older than the versions c
 Pixelfed remembers a running request's key for 60 seconds, and the finished post's for an hour. A request that runs longer than a minute is therefore not covered by the key until it ends.
 
 The ten minutes' wait covers it instead. Two posts could follow only if Pixelfed spent more than ten minutes on one request, had not yet attached a photo when Cullgull looked, and the user then published again. That request only writes a few rows and queues the rest, so it normally takes seconds. The price of the wait is that a post Pixelfed never made can be published again ten minutes later, not at once.
+
+## What The Schedule Will Use
+
+[Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.publish (Posting, new) with a post's ID, after reading the album again.
+
+- It throws PostingRefusal (Posting) when the group cannot go, and ImmichError (Shared) when a picture cannot be made. Nothing was sent in either case, and no state is saved.
+- PublishStarted.finished (Posting, new) settles once the attempt is over, and the look after it. The post's state then says how it ended.
+- It cannot tell a server that was out of reach from one that refused, other than by the text. That feature adds what its retries need.
