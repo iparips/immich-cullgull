@@ -54,6 +54,8 @@ photo with no camera details
   gives a file with no EXIF
 edited photo
   asks Immich for the edited preview
+Immich answers 404
+  throws ImmichError, saying there is no preview of that file yet
 file over the limit at quality 90
   gives one within it
 file over the limit at quality 60

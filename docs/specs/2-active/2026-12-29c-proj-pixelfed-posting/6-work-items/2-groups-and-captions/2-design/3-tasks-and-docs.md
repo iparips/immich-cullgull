@@ -19,7 +19,7 @@ Each commit leaves `bun run build` green on its own. Line numbers were read at c
    - src/posting/wiring/posting-server-factory.ts:34-66
 7. Add ZonedTimes (Posting, new), and the zone on the day access expires.
    - src/posting/page/views/account-summary.tsx:5 and 28, app.tsx:6-8, connection-panel.tsx:7 and 18-24, src/posting/page/main.tsx:11
-   - src/posting/page/views/tests/app.test.tsx:16-17 and 39-44
+   - src/posting/page/views/tests/app.test.tsx:15-16 and 39-44
 8. Add the page.
 9. Change the docs, as below.
 
@@ -67,6 +67,16 @@ Under "What Is Kept", the first row changes and a last one is added:
 |------------------------------|------------------------------------------------------------------------|------------------------------------------------|
 | state/posting/posting.sqlite | The account, with its access encrypted, and your captions and alt text | You connect again, and type the captions again |
 | state/posting/prepared/      | The pictures shown on the page                                         | They are made again                            |
+
+In "Connecting Your Account", the sentence on deleting the database gains a warning: "This also deletes your captions and alt text, so copy them first."
+
+## The Project's Architecture
+
+These change in a commit of their own, in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/4-architecture:
+
+- 1-architecture.md: "Of posting, the sign-in to Pixelfed and the groups with their text are built. Mistral so far only summarises screenshots, for culling."
+- 3-containers.md: "Partly built: the Posts page and the database hold the Pixelfed account, the album, and the groups with their text." Prepared moves from the class designed to built.
+- 4-components.md: Groups and Photos lose "new" in their labels, and move from the class designed to built.
 
 ## AGENTS.md
 

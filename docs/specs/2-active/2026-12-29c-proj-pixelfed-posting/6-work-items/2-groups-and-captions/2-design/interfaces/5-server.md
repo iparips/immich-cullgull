@@ -51,8 +51,8 @@ PostsViewReader (Posting, new) has a package of its own, src/posting/posts-view/
 ```typescript
 export class PostsViewReader { // posts-view-reader.ts
   constructor(accounts: AccountRepository, stores: GroupStores, pattern: TagPattern) {}
-  /** No groups without limits. */
-  read(limitsWarning: string | null = null): PostsView {}
+  /** No groups without limits. With areLimitsOld, limitsWarning names the account's host. */
+  read(areLimitsOld = false): PostsView {}
   /** Null when no photo in view has that key. */
   findPhoto(preparedKey: string): PhotoInView | null {}
   /** The keys of every photo in view. */
@@ -109,5 +109,5 @@ export class PostServicesFactory { // src/posting/wiring/post-services-factory.t
 | accounts                              | The AccountRepository that buildConnectionRoutes makes today. PostingServerFactory.build makes it now, and gives it to both |
 | limits                                | The limits member of PostingServerFactory.buildClients, which PostingServerFactory.build now calls too                      |
 | ImmichRequestSender's address and key | PostingConfig.immichUrl and immichApiKey (Posting), which nothing reads today                                               |
-| The folder of PreparedPhotoRepository | `state/posting/prepared` under PostingParts.repoRoot                                                                        |
+| The folder of PreparedPhotoRepository | state/posting/prepared, under PostingParts.repoRoot                                                                         |
 | nowFn                                 | Date.now                                                                                                                    |

@@ -20,7 +20,8 @@ The file is saved under a key: a SHA-256 of the photo's ID, its picture version,
 
 - The picture version is Immich's thumbhash, plus the time of the last change for an edited photo. A new crop therefore gives a new key.
 - "Refresh" deletes the files no group uses any more.
-- A photo with no preview yet shows Immich's message in its place.
+- Immich answers 404 for a photo whose preview it has not made yet. The page then says, in the picture's place, "Immich has no preview of {file name} yet. Reload the page in a while."
+- Preparing goes on when the page is closed, since the file is kept.
 
 Other refusals say:
 

@@ -24,7 +24,9 @@ The album box and "Refresh" come first, then the list. Each row leads to its gro
 | It holds no group            | No group in this album yet. Tag its photos like {example}, then press "Refresh".                                                                               |
 | A tag holds strays           | {n} photos are tagged {tag}, which does not fit {shape}. Tag them like {example}, then press "Refresh". For one photo it says "1 photo is tagged" and "Tag it" |
 | The limits could not be read | Could not read the limits of {host}. The ones shown are from an earlier refresh.                                                                               |
-| A photo is in two groups     | In the row, in orange: "5 photos, one is in two groups", or "{m} are in two groups". It comes before "1 video left out"                                        |
+| A photo has two tags         | In the row, in orange: "5 photos, one has two tags", or "{m} have two tags". It comes before "1 video left out"                                                |
+
+A photo has two tags when PostChecker (Posting, new) would name it: it is in another group too, or has a tag below this one's.
 
 ## The Page of a Group
 
