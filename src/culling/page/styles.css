@@ -160,20 +160,6 @@ button[data-action='favourite'][aria-pressed='true'] {
   padding-inline: 6px;
 }
 
-/* The label over the slider, both as wide as the console. */
-.thumbnail-size {
-  display: grid;
-  flex-basis: 100%;
-  gap: 4px;
-  font-size: 13px;
-}
-
-.thumbnail-size input {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
 /* At the foot of the window, however far the console is scrolled. */
 .console-foot {
   position: sticky;
@@ -187,71 +173,6 @@ button[data-action='favourite'][aria-pressed='true'] {
   margin-top: 12px;
 }
 
-.grid {
-  /*
-   * PhotoCells sets the row gap, --cell-height, --image-height, --column-width, --heading-height,
-   * --height-above and --height-below.
-   */
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--column-width)), 1fr));
-  column-gap: 10px;
-  margin-top: 8px;
-  padding: var(--height-above, 0px) 16px calc(32px + var(--height-below, 0px));
-  /* GridScroller keeps the place instead, since the browser's anchor may not be drawn. */
-  overflow-anchor: none;
-}
-
-/* Its text sits at the foot, close to its photos. */
-.month-heading {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: flex-end;
-  height: var(--heading-height);
-}
-
-.month-heading h2 {
-  margin: 0;
-  font-size: 24px;
-}
-
-.cell {
-  display: flex;
-  flex-direction: column;
-  height: var(--cell-height);
-  border: 2px solid transparent;
-  border-radius: 8px;
-  padding: 6px;
-  background: var(--surface);
-}
-
-.cell > * {
-  flex: none;
-}
-
-.cell-image {
-  position: relative;
-  height: var(--image-height);
-}
-
-.cell-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.cell-image .preview {
-  position: absolute;
-  inset: 0;
-}
-
-/* Not display: none, which would keep a lazy picture from loading. */
-.cell-image .preview.loading {
-  visibility: hidden;
-}
-
-/* One pastel per group, repeating. GroupColour gives out the names. */
 .group-colour-0 {
   --group-colour: #ffd1dc;
 }
@@ -301,20 +222,6 @@ button[data-action='favourite'][aria-pressed='true'] {
 
 .star {
   color: var(--star);
-}
-
-/* Shift and a click would otherwise select the text between the two photos. */
-.grid {
-  user-select: none;
-}
-
-.cell[aria-selected='true'] {
-  outline: 3px dashed var(--text);
-  outline-offset: -3px;
-}
-
-.cell[aria-current='true'] {
-  border-color: var(--accent);
 }
 
 .marks {
@@ -558,57 +465,6 @@ button[data-action='favourite'][aria-pressed='true'] {
   color: var(--text);
 }
 
-dialog {
-  border: 1px solid #454c55;
-  border-radius: 10px;
-  padding: 16px 20px;
-  background: var(--surface);
-  color: var(--text);
-}
-
-dialog::backdrop {
-  background: rgb(0 0 0 / 60%);
-}
-
-/* AlbumMenu sets --pointer-x and --pointer-y. Its size is fixed, so that it always fits the window. */
-.photo-menu {
-  --menu-width: 280px;
-  --menu-height: min(560px, 100vh - 16px);
-  position: fixed;
-  inset: auto;
-  top: max(8px, min(var(--pointer-y), 100vh - var(--menu-height) - 8px));
-  left: max(8px, min(var(--pointer-x), 100vw - var(--menu-width) - 8px));
-  width: var(--menu-width);
-  height: var(--menu-height);
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-.photo-menu::backdrop {
-  background: transparent;
-}
-
-.photo-menu-content {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 100%;
-  padding: 14px 16px;
-  /* Only in a window too low for both lists. */
-  overflow-y: auto;
-}
-
-.photo-menu-content > * {
-  flex: none;
-}
-
-.photo-menu h2 {
-  margin: 0;
-  font-size: 16px;
-}
-
 .photo-menu h3 {
   margin: 0;
   color: var(--muted);
@@ -690,37 +546,6 @@ dialog::backdrop {
   margin-bottom: 8px;
   border-bottom: 1px solid #454c55;
   padding-bottom: 2px;
-}
-
-.pane-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pane-title h2 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.shortcuts {
-  display: grid;
-  grid-template-columns: auto minmax(0, 340px);
-  align-items: center;
-  gap: 8px 16px;
-  margin: 16px 0 0;
-}
-
-.shortcuts dt {
-  border: 1px solid #454c55;
-  border-radius: 6px;
-  padding: 4px 12px;
-  background: var(--background);
-  text-align: center;
-}
-
-.shortcuts dd {
-  margin: 0;
 }
 
 .blocker {
