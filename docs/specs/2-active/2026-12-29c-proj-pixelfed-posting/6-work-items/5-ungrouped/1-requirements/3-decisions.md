@@ -1,9 +1,46 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Decisions: Ungrouped
+
+## D12: Does a group made with an old tag get its old caption back? [resolved 2027-01-02]
+
+### Decision
+
+Option 1. Taken by default, so the user can still change it.
+
+### Problem
+
+Cullgull keeps the caption and alt text of a group whose photos have all left it, under the group's tag. Immich keeps the empty tag too. So the same tag can be used for a new group.
+
+Scenario: the user made Night market, typed a caption, then pressed "Undo" because one photo was missing. They select the photos again, and type Night market again.
+
+### Option 1: The Old Text Comes Back
+
+The new group opens with the caption typed before. The page says so when the group is made.
+
+Pros
+- Nothing the user typed is lost, and "Undo" costs no text.
+- It is what happens today when a tag is taken off in Immich and put back.
+
+Cons
+- A new group that only shares the name starts with a caption meant for other photos.
+
+### Option 2: The Group Starts Empty
+
+The old caption and alt text are deleted when the new group is made.
+
+Pros
+- A new group never holds text from an earlier one.
+
+Cons
+- Grouping the same photos again after "Undo" loses what was typed.
+
+### Recommendation
+
+Option 1: text is hard to write again, and easy to delete.
 
 ## D11: Where does the user pick a published photo, to post it again? [resolved 2027-01-01]
 
