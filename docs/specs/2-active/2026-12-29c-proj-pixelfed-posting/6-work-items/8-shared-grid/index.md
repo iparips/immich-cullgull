@@ -22,6 +22,8 @@ It has no requirements stage, since it adds nothing to require. It is done when:
 - Every test of the culling page passes, changed only in what it imports.
 - Nothing the user sees or presses on the culling page has changed.
 
+[1-prompt.md](1-design/1-prompt.md) starts the design's session.
+
 ## For The Design
 
 - Shared code holds no culling rule, so picks, culls and what the menu offers stay in culling, and are passed in.

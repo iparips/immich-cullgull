@@ -14,7 +14,7 @@ Build the sub-spec in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-wo
 
 Read in order: docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/index.md, its 2-requirements/1-requirements.md and 4-architecture/2-pixelfed-facts.md, then the sub-spec's index.md, 2-design/2-double-posts.md, 1-design.md, 3-tasks-and-docs.md and 4-decisions.md. Before each commit, read the files in interfaces and unit-tests that cover it. Before commit 7, read wireframes/1-index.md.
 
-Repo conventions are in AGENTS.md. Work on the branch publishing, taken from pixelfed-posting. The repo is public, so write in no detail of a real setup.
+Repo conventions are in AGENTS.md. Work on the branch publishing, taken from main. The repo is public, so write in no detail of a real setup.
 
 Verify before trusting:
 - That sub-specs 1 and 2 are built, and that their classes have the signatures these files extend.
