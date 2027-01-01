@@ -26,7 +26,7 @@ The first release is built in this order, per [P1](4-decisions.md#p1-into-which-
 - The album: Groups and captions adds the choice, and Settings moves it.
 - Time zones: Groups and captions brings the way times are written, and corrects the day access expires, which is built without a zone. Queue and schedule adds the saved zone.
 - The Immich key: it stays in .env with four permissions until Settings moves it to the page. Ungrouped needs two more, tag.create and tag.asset.
-- The Settings page: whichever of three features is built first makes it. Settings brings the key, the album, the tag pattern and the sign-in, Queue and schedule the posting times, and Suggested text and Inbox Mistral's tick.
+- The Settings page: Publishing adds it, empty. Settings brings the key, the album, the tag pattern and the sign-in, Queue and schedule the posting times, and Suggested text and Inbox Mistral's tick.
 - The buttons on a group's page: "Publish now" comes with Publishing, and "Approve for publication" with Queue and schedule.
 - What needs the user: each feature shows its own problems on the group they concern. The Inbox gathers them in one list, so a feature built before it does without.
 - Photos given a published tag: the History counts them, until the Inbox lists them.

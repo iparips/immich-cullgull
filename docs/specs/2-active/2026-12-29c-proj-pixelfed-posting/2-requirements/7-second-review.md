@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Second Review, Before the Split
@@ -21,11 +21,11 @@ Fixed: the four lines now say what is there and why to open it.
 
 Fixed: a table assigns every check, both of these to Queue and schedule. The groups sub-spec says what its page has until the buttons come.
 
-### Req-12: Nothing says how a photo leaves a group [parked]
+### Req-12: Nothing says how a photo leaves a group [fixed]
 
 The idea's F22 lets a photo leave one. The requirements neither ask for it nor rule it out.
 
-Parked: D9, now in [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
+Parked as D9, then settled on 2027-01-01 in [Ungrouped](../6-features/5-ungrouped/1-requirements/3-decisions.md).
 
 ### Req-13: Photo descriptions, and the ban on invented facts, were missing [fixed]
 

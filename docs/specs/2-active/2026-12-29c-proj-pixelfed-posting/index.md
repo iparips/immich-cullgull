@@ -11,10 +11,10 @@ Active.
 
 | Section       | Cold review | Agreed | State                                         |
 |---------------|-------------|--------|-----------------------------------------------|
-| Requirements  | 2026-12-31  | no     | 13 findings: 12 fixed, 1 parked (P2)          |
+| Requirements  | 2026-12-31  | no     | 13 findings: 13 fixed                         |
 | Wireframes    | -           | no     | Drawn before the split                        |
 | Architecture  | no          | no     | Redrawn 2027-01-01 as three C4 diagrams       |
-| Work sequence | no          | no     | Written 2027-01-01. P3 open                   |
+| Work sequence | no          | no     | Written 2027-01-01                            |
 
 | Feature                                                                       | Requirements | Design     | Build      | State                |
 |-------------------------------------------------------------------------------|--------------|------------|------------|----------------------|
@@ -22,11 +22,17 @@ Active.
 | 2. [Groups and captions](6-features/2-groups-and-captions/index.md)           | no           | 2026-12-29 | no         | Design to be revised |
 | 5. [Ungrouped](6-features/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted |
 | 3. [Publishing](6-features/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised |
-| 6. [Queue and schedule](6-features/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted |
 | 7. [Suggested text and Inbox](6-features/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted |
+| 6. [Queue and schedule](6-features/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted |
 | 4. [Settings](6-features/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".
+
+## Outstanding Decisions
+
+Every decision still waiting for the user, in the sections and the features. Blocking ones come first. Whoever settles a decision takes its row out in the same edit, and whoever raises one adds it.
+
+None are open.
 
 ## Sections
 
@@ -34,7 +40,7 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 - [1-requirements.md](2-requirements/1-requirements.md) - the rules every feature follows, and what is out of scope
 - [2-feature-map.md](2-requirements/2-feature-map.md) - the seven features, and where each stops
 - [3-acceptance-criteria.md](2-requirements/3-acceptance-criteria.md) - the checks that cross features
-- [4-decisions.md](2-requirements/4-decisions.md) - one open decision, six settled ones, and an assumption
+- [4-decisions.md](2-requirements/4-decisions.md) - seven settled decisions, and an assumption
 - [5-review.md](2-requirements/5-review.md) - what the review of this section found, and how each finding was settled
 - [6-first-review.md](2-requirements/6-first-review.md) and [7-second-review.md](2-requirements/7-second-review.md) - the reviews from before the split
 - [Wireframes](3-wireframes/1-index.md) - each page, step by step
@@ -42,5 +48,5 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 - [3-containers.md](4-architecture/3-containers.md) - what runs and what is stored inside Cullgull
 - [4-components.md](4-architecture/4-components.md) - the key packages inside the server, and which exist
 - [2-pixelfed-facts.md](4-architecture/2-pixelfed-facts.md) - how Pixelfed signs in, takes uploads and handles a repeated post
-- [1-work-sequence.md](5-work-sequence/1-work-sequence.md) - what is built when, the map of what needs what with its key, and what can run side by side
-- [2-decisions.md](5-work-sequence/2-decisions.md) - one open decision, on the order after the first release
+- [1-work-sequence.md](5-work-sequence/1-work-sequence.md) - what is built when, the map of what needs what with its key, and which build sessions can run in parallel
+- [2-decisions.md](5-work-sequence/2-decisions.md) - two settled decisions: Mistral's text comes after the first release, and before the schedule

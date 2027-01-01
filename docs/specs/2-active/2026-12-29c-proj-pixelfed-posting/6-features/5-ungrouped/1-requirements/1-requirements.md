@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Requirements: Ungrouped
@@ -18,11 +18,19 @@ A page of its own for turning loose photos into groups. Hundreds of photos may b
 - G, the "Group" button, or "New group" in the right-click menu makes a group of the selected photos. The menu can also add them to a group not yet published. A queued one then has to be approved again.
 - Enter or a double-click shows a photo large, and the arrow keys go to the next one.
 - A photo given the tag of a published post later is here too. Grouping it takes the old tag off, so that it is not in two groups.
+- "Show published", off at first, adds the photos already published to the grid, each marked with the date it last went out. Grouping one gives it the new group's tag and leaves the old one, so its earlier post stays as it is in the History.
 - Grouped photos leave the grid, which keeps its place. "Undo" takes the tag off again.
 
 The album should hold only photos meant for posting, since every other one stays here.
 
 Posting cannot import the culling grid. The parts both use, such as the grid, the selection and the menu, move to src/shared first, with nothing changed for culling.
+
+### Taking a Photo Out of a Group
+
+- On the page of a group not yet published, click selects a photo, and Shift and click every photo between.
+- U or "Take out of the group" takes the selected photos out, as U does in a group when culling. While the user is typing in a text field, U is only a letter.
+- That group's tag comes off in Immich, and they are back under Ungrouped. A photo published before keeps its older tag, and is back under "Show published".
+- A queued group then has to be approved again.
 
 ### Naming a Group
 

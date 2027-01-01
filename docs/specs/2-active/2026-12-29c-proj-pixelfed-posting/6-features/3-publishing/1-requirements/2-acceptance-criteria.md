@@ -28,3 +28,12 @@ When  the user presses "Publish now", then runs docker restart cullgull before i
 Then  the post shows as published, unknown or ready to publish again
 And   once it is settled, which can take ten minutes, and published again if asked, Pixelfed holds exactly one copy
 ```
+
+### A photo that went out before
+
+```gherkin
+Given a published group, and a new group with a caption that holds one of its photos
+When  the user opens the new group
+Then  that photo says when it was published, with a link that opens the earlier post
+And   "Publish now" can still be pressed
+```
