@@ -1,43 +1,39 @@
 import { memo } from 'react'
 import type { Photo } from '../../../../shared/wire/models/photo'
-import type { GridImageSize } from '../../../../shared/photo-grid'
+import { PhotoCell, type PhotoCellState } from '../../../../shared/photo-grid'
+import { PageApi } from '../../../page-api'
 import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { FileSize } from '../file-size'
 import { GroupColour } from '../group-colour'
 import { MarkButtons } from '../mark-buttons'
-import { CellImage } from './cell-image'
 
-export interface AlbumCellProps {
+interface AlbumCellProps extends PhotoCellState {
   photo: Photo
   /** Null when the photo is in no group. */
   groupNumber: number | null
   isInCurrentGroup: boolean
   isPicked: boolean
   isCulled: boolean
-  isSelected: boolean
-  isFocused: boolean
-  imageSize: GridImageSize
 }
 
-function getClassName({ groupNumber, isInCurrentGroup, isCulled }: AlbumCellProps): string {
-  const cell = isCulled ? 'cell culled' : 'cell'
-  if (groupNumber === null) return cell
+function getClassNames(props: AlbumCellProps): readonly string[] {
+  const { groupNumber, isInCurrentGroup, isCulled } = props
+  const culled = isCulled ? ['culled'] : []
+  if (groupNumber === null) return culled
   const colour = GroupColour.getClassName(groupNumber - 1)
-  return `${cell} grouped ${colour}${isInCurrentGroup ? ' in-group' : ''}`
+  return [...culled, 'grouped', colour, ...(isInCurrentGroup ? ['in-group'] : [])]
 }
 
 /** Its clicks are handled by AlbumGrid, so that an album of thousands redraws only what changed. */
 export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
-  const { photo, groupNumber, isPicked, isCulled, isSelected, imageSize } = props
+  const { photo, groupNumber, isPicked, isCulled, isSelected, isFocused, imageSize } = props
   return (
-    <li
-      data-photo-id={photo.id}
-      aria-current={props.isFocused}
-      aria-selected={isSelected}
-      className={getClassName(props)}
+    <PhotoCell
+      {...{ photo, isSelected, isFocused, imageSize }}
+      getImageUrlFn={PageApi.getImageUrl}
+      classNames={getClassNames(props)}
     >
-      <CellImage photo={photo} imageSize={imageSize} />
       <div className="marks">
         <MarkButtons isPicked={isPicked} isCulled={isCulled} />
         {groupNumber !== null && (
@@ -53,6 +49,6 @@ export const AlbumCell = memo(function AlbumCell(props: AlbumCellProps) {
         <CopyNameButton fileName={photo.fileName} />
       </p>
       {photo.fileSizeBytes !== null && <FileSize bytes={photo.fileSizeBytes} />}
-    </li>
+    </PhotoCell>
   )
 })

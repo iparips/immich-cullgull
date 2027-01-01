@@ -7,7 +7,7 @@ import { Shortcut } from '../../../../shared/keyboard'
 import { UndoShortcut } from '../shortcuts/undo-shortcut'
 import type { GridOpener } from './grid-opener'
 import { SelectionActions } from './selection-actions'
-import type { PhotoSelection } from './use-photo-selection'
+import type { PhotoSelection } from '../../../../shared/photo-grid'
 
 interface Arranging {
   gapText: string

@@ -1,18 +1,17 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { type CullAlbum, DEFAULT_GAP_SECONDS, type PhotoOrder } from '../../../rules'
 import type { CullSession } from '../../session/cull-session'
 import {
   GridListing,
   type GridPlace,
-  GridScreen,
-  usePhotoList,
+  type usePhotoList,
+  usePhotoGrid,
 } from '../../../../shared/photo-grid'
-import { type Shortcut, useShortcuts } from '../../../../shared/keyboard'
+import { useShortcuts } from '../../../../shared/keyboard'
 import { GridActions } from './grid-actions'
 import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'
 import { buildScreens } from './leaving-screens'
-import { type PhotoSelection, usePhotoSelection } from './use-photo-selection'
 import { useSelectedGroupStart } from './use-selected-group-start'
 
 export interface AlbumGridPorts extends ScreenOpeners {
@@ -38,39 +37,17 @@ export function useAlbumGrid(ports: AlbumGridPorts) {
   const { photoIds } = listing
   const [initialId] = useState(() => findInitialId(ports, photoIds))
   const startId = useSelectedGroupStart(session)
-  const list = usePhotoList(photoIds, { initialId, startId, ...buildRowPorts(listing) })
-  const selection = usePhotoSelection(photoIds, ports)
+  const { replacedPhotos } = session
+  const grid = usePhotoGrid(listing, { ...ports, initialId, startId, replacedPhotos })
+  const { list, selection, arrowShortcuts, returnPlace } = grid
   const screens = buildScreens(ports, listing, list, selection.selectedIds)
   const opener = new GridOpener(session, selection.selectedIds, list.focusedId, screens)
   const actions = new GridActions(session, selection, opener, buildArranging(ports, gapText))
-  const pane = useShortcuts(buildGridShortcuts(list, selection, actions))
+  const pane = useShortcuts([...arrowShortcuts, ...actions.buildShortcuts(list.focusedId)])
   return {
-    ...{ listing, list, gapText, setGapText, selection, opener, actions, pane },
-    returnPlace: useReturnPlace(ports.returnPlace),
+    ...{ listing, list, gapText, setGapText, selection, opener, actions, pane, returnPlace },
     sortPhotos: buildSortHandler(session, photoIds, list.focus),
     ...buildClickHandlers(list, actions),
-  }
-}
-
-function buildGridShortcuts(
-  list: ReturnType<typeof usePhotoList>,
-  selection: PhotoSelection,
-  actions: GridActions,
-): readonly Shortcut[] {
-  return [
-    ...list.arrowShortcuts,
-    list.buildShiftArrowShortcut('Expand or reduce the selection', (fromId, toId) =>
-      selection.moveRangeEnd(fromId, toId),
-    ),
-    ...actions.buildShortcuts(list.focusedId),
-  ]
-}
-
-/** The next row comes from GridRows, since it may not be drawn. */
-function buildRowPorts(listing: GridListing) {
-  return {
-    findInNextRowFn: (list: HTMLElement, index: number, direction: -1 | 1) =>
-      GridScreen.measure(list, listing).rows.findInNextRow(index, direction),
   }
 }
 
@@ -88,13 +65,6 @@ function buildClickHandlers(
       actions.handleDoubleClick(id, action),
     ),
   }
-}
-
-/** Null once the grid has shown, so that a new year or order starts at its focused photo. */
-function useReturnPlace(place: GridPlace | null): GridPlace | null {
-  const [returnPlace, setReturnPlace] = useState(place)
-  useEffect(() => setReturnPlace(null), [])
-  return returnPlace
 }
 
 /** The first photo with the focus, or null for the first one listed. */

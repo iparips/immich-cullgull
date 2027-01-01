@@ -18,12 +18,12 @@ describe('ThumbnailSize', () => {
     })
   })
 
-  describe('cellHeight and columnWidth', () => {
+  describe('getCellHeight and columnWidth', () => {
     it.each([
       ['304 high and 190 wide at the smallest', ThumbnailSize.SMALLEST, 304, 190],
       ['624 high and 570 wide at the largest', ThumbnailSize.LARGEST, 624, 570],
     ])('is %s', (_, size, cellHeight, columnWidth) => {
-      expect([size.cellHeight, size.columnWidth]).toEqual([cellHeight, columnWidth])
+      expect([size.getCellHeight(144), size.columnWidth]).toEqual([cellHeight, columnWidth])
     })
   })
 

@@ -1,7 +1,5 @@
 import type { ImageSize } from '../../wire/models/image-size'
 
-/** Three lines of labels, the most a photo has in the narrowest cell, and the cell's own edges. */
-const LABELS_HEIGHT = 144
 const SMALLEST_COLUMN_WIDTH = 190
 /** The shorter side of Immich's thumbnail, by default. */
 const THUMBNAIL_PIXELS = 250
@@ -23,8 +21,8 @@ export class ThumbnailSize {
     return ThumbnailSize.isOnSlider(height) ? new ThumbnailSize(height) : ThumbnailSize.SMALLEST
   }
 
-  get cellHeight(): number {
-    return this.imageHeight + LABELS_HEIGHT
+  getCellHeight(labelsHeight: number): number {
+    return this.imageHeight + labelsHeight
   }
 
   /** Of the narrowest column. */
