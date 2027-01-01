@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Acceptance Criteria: Ungrouped
@@ -8,15 +8,23 @@ updated: 2027-01-01
 ## Setup
 
 - An Immich album holding five photos with no tag
-- An Immich key that also has tag.create and tag.asset
+- An Immich key for posting that also has tag.create and tag.asset
 - Cullgull started with `make start`, connected to Pixelfed, and that album chosen
 
 ### Grouping photos
 
 ```gherkin
 Given five photos under Ungrouped
-When  the user selects three, presses G and types the title Night Market
-Then  the three leave the grid, and carry a tag ending in night-market in Immich
+When  the user selects three, presses G, types the title Night Market and presses "Group"
+Then  the three carry a tag ending in night-market in Immich
+```
+
+### Undoing a grouping
+
+```gherkin
+Given the group Night Market, just made
+When  the user presses "Undo"
+Then  no photo in Immich carries the night-market tag
 ```
 
 ### Taking a photo out of a group
@@ -24,15 +32,24 @@ Then  the three leave the grid, and carry a tag ending in night-market in Immich
 ```gherkin
 Given the group Night Market, with three photos
 When  the user opens its page, clicks one photo and presses U
-Then  the group has two photos, the third is under Ungrouped, and its night-market tag is gone in Immich
+Then  that photo's night-market tag is gone in Immich, and the other two keep theirs
 ```
 
-### Posting a published photo again
-
-Waits for Publishing.
+### A key that may not tag
 
 ```gherkin
-Given a published group, and two photos in no group
-When  the user ticks "Show published", selects one published photo and the two others, and presses G
-Then  the new group holds all three, and the published group is unchanged in the History
+Given a key for posting without tag.create and tag.asset
+When  the user groups three photos
+Then  the page names the permission that is missing
+And   the three photos are still under Ungrouped
 ```
+
+### Choosing among many photos
+
+```gherkin
+Given an album of several hundred photos
+When  the user scrolls to the middle, groups ten photos and carries on
+Then  the grid stays where it was, and the wait after "Group" is short enough to group many times in a row
+```
+
+If the wait is long, the cause is known: after each grouping Cullgull searches Immich once for every tag under cullgull.

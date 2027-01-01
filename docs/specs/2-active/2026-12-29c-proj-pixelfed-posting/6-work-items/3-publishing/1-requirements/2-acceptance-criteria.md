@@ -39,3 +39,13 @@ When  the user opens the new group
 Then  that photo says when it was published, with a link that opens the earlier post
 And   "Publish now" can be pressed
 ```
+
+### Posting a published photo again
+
+It needs an Immich key for posting that also has tag.create and tag.asset.
+
+```gherkin
+Given a published group, and two photos in no group
+When  the user ticks "Show published" under Ungrouped, selects one published photo and the two others, and presses G
+Then  the new group holds all three, and the published group is unchanged in the History
+```
