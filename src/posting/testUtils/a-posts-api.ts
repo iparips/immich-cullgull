@@ -2,9 +2,11 @@ import { vi } from 'vitest'
 import { JsonClient } from '../../shared/page-client'
 import { PostsApi } from '../page-api'
 import type { ConnectionView } from '../wire/models/connection-view'
+import type { PostsView } from '../wire/models/posts-view'
+import { aPostsView } from './a-posts-view'
 
-/** An API whose every method is a mock, reading the view given. */
-export function aPostsApi(view: Partial<ConnectionView> = {}) {
+/** An API whose every method is a mock, reading the views given. */
+export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPostsView()) {
   const api = new PostsApi(new JsonClient(vi.fn()))
   return {
     api,
@@ -12,5 +14,19 @@ export function aPostsApi(view: Partial<ConnectionView> = {}) {
       .spyOn(api, 'readConnection')
       .mockResolvedValue({ account: null, signInFailure: null, ...view }),
     startSignIn: vi.spyOn(api, 'startSignIn').mockResolvedValue(),
+    ...mockPosts(api, postsView),
+  }
+}
+
+/** Choosing an album and refreshing answer with the same view, until a test says otherwise. */
+function mockPosts(api: PostsApi, postsView: PostsView) {
+  return {
+    listAlbums: vi.spyOn(api, 'listAlbums').mockResolvedValue([]),
+    readPosts: vi.spyOn(api, 'readPosts').mockResolvedValue(postsView),
+    chooseAlbum: vi.spyOn(api, 'chooseAlbum').mockResolvedValue(postsView),
+    refresh: vi.spyOn(api, 'refresh').mockResolvedValue(postsView),
+    saveCaption: vi.spyOn(api, 'saveCaption').mockResolvedValue(),
+    saveAltText: vi.spyOn(api, 'saveAltText').mockResolvedValue(),
+    readPhotoFailure: vi.spyOn(api, 'readPhotoFailure').mockResolvedValue(null),
   }
 }

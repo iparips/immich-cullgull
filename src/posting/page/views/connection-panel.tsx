@@ -7,10 +7,12 @@ import { AddressForm } from './address-form'
 interface ConnectionPanelProps {
   connection: Connection
   times: ZonedTimes
+  /** The links to the pages, once there are any to show. */
+  bar: ReactNode
 }
 
 /** The page's header with the account, and under it the way to connect one. */
-export function ConnectionPanel({ connection, times }: ConnectionPanelProps): ReactNode {
+export function ConnectionPanel({ connection, times, bar }: ConnectionPanelProps): ReactNode {
   const [isReplacing, setIsReplacing] = useState(false)
   const { view, failure } = connection
   const account = view?.account ?? null
@@ -20,6 +22,7 @@ export function ConnectionPanel({ connection, times }: ConnectionPanelProps): Re
     <>
       <header>
         <h1>Cullgull Posts</h1>
+        {bar}
         {account && (
           <AccountSummary
             account={account}

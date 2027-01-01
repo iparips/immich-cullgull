@@ -1,5 +1,7 @@
 import type { JsonClient } from '../../shared/page-client'
+import type { AlbumSummary, NamedAlbum } from '../../shared/wire/models/album-summary'
 import type { ConnectionView } from '../wire/models/connection-view'
+import type { PostsView } from '../wire/models/posts-view'
 
 /** The page's own server. Every method throws with the server's message when it refuses. */
 export class PostsApi {
@@ -11,5 +13,48 @@ export class PostsApi {
 
   async startSignIn(server: string): Promise<void> {
     await this.client.send('/api/sign-in', { method: 'POST', body: JSON.stringify({ server }) })
+  }
+
+  listAlbums(): Promise<AlbumSummary[]> {
+    return this.client.readJson('/api/albums')
+  }
+
+  readPosts(): Promise<PostsView> {
+    return this.client.readJson('/api/posts')
+  }
+
+  async chooseAlbum({ id, name }: NamedAlbum): Promise<PostsView> {
+    const body = JSON.stringify({ id, name })
+    const response = await this.client.send('/api/album', { method: 'PUT', body })
+    return (await response.json()) as PostsView
+  }
+
+  refresh(): Promise<PostsView> {
+    return this.client.postJson('/api/refresh', {})
+  }
+
+  saveCaption(postId: number, caption: string): Promise<void> {
+    return this.saveText(`/api/posts/${postId}/caption`, { caption })
+  }
+
+  saveAltText(postId: number, assetId: string, altText: string): Promise<void> {
+    return this.saveText(`/api/posts/${postId}/photos/${assetId}/alt-text`, { altText })
+  }
+
+  static getPhotoUrl(preparedKey: string): string {
+    return `/api/photos/${preparedKey}`
+  }
+
+  /** Asks for the picture again, and gives the server's message. Null when it now answers. */
+  readPhotoFailure(preparedKey: string): Promise<string | null> {
+    return this.client.send(PostsApi.getPhotoUrl(preparedKey), {}).then(
+      () => null,
+      (error: Error) => error.message,
+    )
+  }
+
+  /** keepalive lets a save that starts as the page closes still arrive. */
+  private async saveText(path: string, text: object): Promise<void> {
+    await this.client.send(path, { method: 'PUT', body: JSON.stringify(text), keepalive: true })
   }
 }

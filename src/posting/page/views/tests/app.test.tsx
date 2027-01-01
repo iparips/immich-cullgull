@@ -37,6 +37,14 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: 'Cancel' })).toBeNull()
   })
 
+  it('shows neither the bar nor the groups when there is no account yet', async () => {
+    renderApp(aPostsApi())
+    await screen.findByText("Type your server's address, then approve access there.")
+
+    expect(screen.queryByRole('navigation')).toBeNull()
+    expect(screen.queryByLabelText('Album')).toBeNull()
+  })
+
   it.each<[AccountState, string, string]>([
     ['connected', 'Access expires on 12 January 2027 Europe/Paris', 'Connect another account'],
     [
