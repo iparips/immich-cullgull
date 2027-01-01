@@ -14,17 +14,17 @@ Active.
 | Requirements  | 2026-12-31  | no     | 13 findings: 12 fixed, 1 parked (P2)          |
 | Wireframes    | -           | no     | Drawn before the split                        |
 | Architecture  | no          | no     | Redrawn 2027-01-01 as three C4 diagrams       |
-| Work sequence | no          | no     | Not written                                   |
+| Work sequence | no          | no     | Written 2027-01-01. P3 open                   |
 
 | Feature                                                                       | Requirements | Design     | Build      | State                |
 |-------------------------------------------------------------------------------|--------------|------------|------------|----------------------|
 | 1. [Connecting Pixelfed](6-features/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                |
 | 2. [Groups and captions](6-features/2-groups-and-captions/index.md)           | no           | 2026-12-29 | no         | Design to be revised |
-| 3. [Publishing](6-features/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised |
-| 4. [Settings](6-features/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted |
 | 5. [Ungrouped](6-features/5-ungrouped/index.md)                               | no           | no         | no         | Requirements drafted |
+| 3. [Publishing](6-features/3-publishing/index.md)                             | no           | 2026-12-29 | no         | Design to be revised |
 | 6. [Queue and schedule](6-features/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted |
 | 7. [Suggested text and Inbox](6-features/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted |
+| 4. [Settings](6-features/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".
 
@@ -42,3 +42,5 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 - [3-containers.md](4-architecture/3-containers.md) - what runs and what is stored inside Cullgull
 - [4-components.md](4-architecture/4-components.md) - the key packages inside the server, and which exist
 - [2-pixelfed-facts.md](4-architecture/2-pixelfed-facts.md) - how Pixelfed signs in, takes uploads and handles a repeated post
+- [1-work-sequence.md](5-work-sequence/1-work-sequence.md) - what is built when, the map of what needs what with its key, and what can run side by side
+- [2-decisions.md](5-work-sequence/2-decisions.md) - one open decision, on the order after the first release

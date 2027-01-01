@@ -11,20 +11,6 @@ This covers the whole [posting idea](../../../1-ideas/2026-12-29-idea-photo-cros
 2. [3-containers.md](3-containers.md) - what runs and what is stored inside Cullgull
 3. [4-components.md](4-components.md) - the key packages inside the server
 
-## Colours
-
-All three diagrams use the same ones:
-
-| Colour | Meaning                                         |
-|--------|-------------------------------------------------|
-| Green  | Built                                           |
-| Blue   | Designed, not built                             |
-| Orange | Required, not designed                          |
-| Purple | Later milestones                                |
-| Grey   | A person, or a system Cullgull does not contain |
-
-A box that is partly built has the colour of what is built, and the text under the diagram says what is missing.
-
 ## Systems
 
 ```mermaid
@@ -55,6 +41,8 @@ flowchart LR
 ```
 
 Arrows: uses-relationship (client to supplier). Each says what for, then the technology.
+
+Colours: Green: built, at least in part. Purple: a later milestone. Grey: a person, or an outside system.
 
 - Of posting, only the sign-in to Pixelfed is built. Mistral so far only summarises screenshots, for culling.
 - Instagram fetches photos from an address, while Pixelfed takes uploads. So only Instagram makes part of Cullgull face the internet.

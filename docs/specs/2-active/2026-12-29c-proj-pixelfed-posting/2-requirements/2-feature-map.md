@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Feature Map
 
-How the [requirements](1-requirements.md) split into features. The numbers are the order they were first planned in. The work sequence will say what is built when, starting with the first release below.
+How the [requirements](1-requirements.md) split into features. The numbers are the order they were first planned in. [The work sequence](../5-work-sequence/1-work-sequence.md) says what is built when.
 
 | Feature                                                                          | What the user can do once it is built                                                   | Size |
 |----------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|------|

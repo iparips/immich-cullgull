@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Containers
 
-The second C4 diagram: what runs and what is stored inside Cullgull. A container here is a program or a store, as C4 uses the word. Docker runs one container, cullgull, which holds the server alone. [1-architecture.md](1-architecture.md#colours) explains the colours.
+The second C4 diagram: what runs and what is stored inside Cullgull. A container here is a program or a store, as C4 uses the word. Docker runs one container, cullgull, which holds the server alone.
 
 ```mermaid
 flowchart LR
@@ -61,6 +61,8 @@ flowchart LR
 ```
 
 Arrows: uses-relationship (client to supplier), labelled with the technology.
+
+Colours: Green: built, at least in part. Blue: designed, not built. Purple: a later milestone. Grey: a person, or an outside system. The pale boxes only show where things run or are kept.
 
 - Partly built: the Posts page and the database hold only the Pixelfed account so far.
 - Culling and posting run in one process, with an Immich key each. The posting album is the only link between them.

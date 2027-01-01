@@ -5,7 +5,7 @@ updated: 2027-01-01
 
 # Components
 
-The third C4 diagram: the key packages inside the Cullgull Server, from [3-containers.md](3-containers.md). Each is a folder in src, written in TypeScript. [1-architecture.md](1-architecture.md#colours) explains the colours.
+The third C4 diagram: the key packages inside the Cullgull Server, from [3-containers.md](3-containers.md). Each is a folder in src, written in TypeScript.
 
 ```mermaid
 flowchart LR
@@ -58,6 +58,8 @@ flowchart LR
 ```
 
 Arrows: uses-relationship (client to supplier).
+
+Colours: Green: built, at least in part. Blue: designed, not built. Orange: required, not designed. Purple: a later milestone. The pale boxes only show which folder a package is in.
 
 - Only key packages are drawn. The names of the orange and purple ones are suggestions, which their features' designs settle.
 - "groups" stands for groups, rules, posts-view and posting's own immich package, and "publishing" for publishing and deliveries, as the designs name them.
