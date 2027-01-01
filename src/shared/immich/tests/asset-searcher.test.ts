@@ -119,4 +119,18 @@ describe('AssetSearcher', () => {
       expect([photo.width, photo.height]).toEqual([1, 1])
     })
   })
+
+  describe('findAssets', () => {
+    it('returns each asset as Immich gave it, with every camera detail', async () => {
+      const { sender, sendJson } = aFakeSender()
+      const asset = anAsset({
+        exifInfo: { make: 'Any', model: null, lensModel: 'Any 35mm', iso: 200 },
+      })
+      sendJson.mockResolvedValue(aPage([asset]))
+
+      const assets = await new AssetSearcher(sender).findAssets(filter, true)
+
+      expect(assets).toEqual([asset])
+    })
+  })
 })
