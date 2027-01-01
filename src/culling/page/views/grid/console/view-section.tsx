@@ -2,13 +2,12 @@ import type { ReactNode } from 'react'
 import type { PhotoOrder } from '../../../../rules'
 import type { AlbumGridState } from '../../../hooks/grid/use-album-grid'
 import type { GridArrangement } from '../../../hooks/grid/grid-arrangement'
-import type { ThumbnailSizeState } from '../../../hooks/grid/thumbnails/use-thumbnail-size'
+import { SizeSlider, type ThumbnailSizeState } from '../../../../../shared/photo-grid'
 import type { CullSession } from '../../../session/cull-session'
 import { ControlSection } from '../../sections/control-section'
 import { ChoiceSelect } from './choice-select'
 import { DeleteGroupButton } from './delete-group-button'
 import { FilterControls } from './filter-controls'
-import { SizeSlider } from './size-slider'
 
 const ORDERS: readonly { value: PhotoOrder; label: string }[] = [
   { value: 'oldest', label: 'Oldest first' },

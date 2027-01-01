@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { type CullAlbum, DEFAULT_GAP_SECONDS, type PhotoOrder } from '../../../rules'
 import type { CullSession } from '../../session/cull-session'
-import { usePhotoList } from '../use-photo-list'
+import {
+  GridListing,
+  type GridPlace,
+  GridScreen,
+  usePhotoList,
+} from '../../../../shared/photo-grid'
 import { type Shortcut, useShortcuts } from '../../../../shared/keyboard'
-import { GridListing } from './drawing/grid-listing'
-import type { GridPlace } from './drawing/grid-place'
-import { GridScreen } from './drawing/grid-screen'
 import { GridActions } from './grid-actions'
 import type { GridArrangement } from './grid-arrangement'
 import { GridOpener, type ScreenOpeners } from './grid-opener'

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { aGridListing } from '../../../../../testUtils/a-grid-listing'
-import { stubGridLayout } from '../../../../../testUtils/fake-layout'
+import { aGridListing } from '../../../testUtils/a-grid-listing'
+import { stubGridLayout } from '../../../testUtils/fake-grid-layout'
 import { GridPlace } from '../grid-place'
 
 describe('GridPlace', () => {

@@ -1,7 +1,7 @@
 import type { PageApi } from '../../../page-api'
 import type { CullSession } from '../../session/cull-session'
 import { useFullSizePhotos } from '../use-full-size-photos'
-import { usePhotoList } from '../use-photo-list'
+import { usePhotoList } from '../../../../shared/photo-grid'
 import { useShortcuts } from '../../../../shared/keyboard'
 import { useViewport } from '../use-viewport'
 import { CompareActions } from './compare-actions'

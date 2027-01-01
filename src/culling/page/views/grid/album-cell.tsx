@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import type { Photo } from '../../../../shared/wire/models/photo'
-import type { GridImageSize } from '../../hooks/grid/thumbnails/thumbnail-size'
+import type { GridImageSize } from '../../../../shared/photo-grid'
 import { CopyNameButton } from '../copy-name-button'
 import { FavouriteStar } from '../favourite-star'
 import { FileSize } from '../file-size'

@@ -1,6 +1,5 @@
-import { GridListing } from '../page/hooks/grid/drawing/grid-listing'
-import { PhotoMonth } from '../page/hooks/grid/drawing/photo-month'
-import { aPhoto } from '../../shared/testUtils/a-photo'
+import { GridListing, PhotoMonth } from '../photo-grid'
+import { aPhoto } from './a-photo'
 
 /** Photos of those IDs, under months that start at those places in the list. */
 export function aGridListing(

@@ -7,7 +7,7 @@ import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
 import { GridArrangement } from '../../../hooks/grid/grid-arrangement'
-import { GridPlace } from '../../../hooks/grid/drawing/grid-place'
+import { GridPlace } from '../../../../../shared/photo-grid'
 import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 

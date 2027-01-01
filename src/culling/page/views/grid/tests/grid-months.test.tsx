@@ -4,7 +4,7 @@ import { PhotoFilter } from '../../../../rules'
 import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
-import { stubGridLayout } from '../../../../testUtils/fake-layout'
+import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
 import { GridArrangement } from '../../../hooks/grid/grid-arrangement'
 import { AlbumGrid } from '../album-grid'
 

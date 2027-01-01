@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReplacedPhotos } from '../session/crops/replaced-photos'
-import type { GridPlace } from './grid/drawing/grid-place'
+import type { GridPlace } from '../../../shared/photo-grid'
 
 type PhotoIds = readonly string[]
 

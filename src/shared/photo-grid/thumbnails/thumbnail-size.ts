@@ -1,4 +1,4 @@
-import type { ImageSize } from '../../../../../shared/wire/models/image-size'
+import type { ImageSize } from '../../wire/models/image-size'
 
 /** Three lines of labels, the most a photo has in the narrowest cell, and the cell's own edges. */
 const LABELS_HEIGHT = 144

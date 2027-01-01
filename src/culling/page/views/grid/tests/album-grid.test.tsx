@@ -6,7 +6,7 @@ import { aCullSession, aCullState } from '../../../../testUtils/a-cull-session'
 import { aGroup } from '../../../../testUtils/a-group'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { albumGridProps } from '../../../../testUtils/album-grid-props'
-import { stubGridLayout } from '../../../../testUtils/fake-layout'
+import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
 import type { CullSession } from '../../../session/cull-session'
 import { AlbumGrid } from '../album-grid'
 

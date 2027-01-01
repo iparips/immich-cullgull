@@ -1,6 +1,6 @@
 import type { KeyboardEvent, PointerEvent } from 'react'
-import { ThumbnailSize } from '../../../hooks/grid/thumbnails/thumbnail-size'
-import type { ThumbnailSizeState } from '../../../hooks/grid/thumbnails/use-thumbnail-size'
+import { ThumbnailSize } from './thumbnail-size'
+import type { ThumbnailSizeState } from './use-thumbnail-size'
 
 /** Gives the keyboard back to the grid's shortcuts, wherever in the window the drag ends. */
 function blurOnRelease({ currentTarget }: PointerEvent<HTMLInputElement>) {

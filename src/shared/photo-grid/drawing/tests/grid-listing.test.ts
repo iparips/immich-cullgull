@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aPhoto } from '../../../../../../shared/testUtils/a-photo'
+import { aPhoto } from '../../../testUtils/a-photo'
 import { GridListing } from '../grid-listing'
 
 describe('GridListing', () => {

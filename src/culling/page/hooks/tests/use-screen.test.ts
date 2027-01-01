@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { aCullSession, aCullState } from '../../../testUtils/a-cull-session'
 import { aPhoto } from '../../../../shared/testUtils/a-photo'
 import { type AlbumNavigation, usePageAddress } from '../address/use-page-address'
-import { GridPlace } from '../grid/drawing/grid-place'
+import { GridPlace } from '../../../../shared/photo-grid'
 import { useScreen } from '../use-screen'
 
 const [a, b, c] = ['a', 'b', 'c'].map((id) => aPhoto({ id }))
