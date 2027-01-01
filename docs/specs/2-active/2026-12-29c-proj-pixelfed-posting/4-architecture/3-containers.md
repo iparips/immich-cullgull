@@ -54,20 +54,18 @@ flowchart LR
     Tailscale -->|"HTTP, a port for images alone"| Server
 
     classDef built fill:#1b5e20,stroke:#81c784,color:#ffffff
-    classDef designed fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
     classDef outside fill:#424242,stroke:#bdbdbd,color:#ffffff
-    class CullingPage,PostsPage,Server,Database,CullingState,KeyFile,BrowserStorage built
-    class Prepared designed
+    class CullingPage,PostsPage,Server,Database,CullingState,KeyFile,BrowserStorage,Prepared built
     class Tailscale,Instagram,Ntfy later
     class User,Immich,Mistral,Pixelfed outside
 ```
 
 Arrows: uses-relationship (client to supplier), labelled with the technology.
 
-Colours: Green: built, at least in part. Blue: designed, not built. Purple: a later milestone. Grey: a person, or an outside system. The pale boxes only show where things run or are kept.
+Colours: Green: built, at least in part. Purple: a later milestone. Grey: a person, or an outside system. The pale boxes only show where things run or are kept.
 
-- Partly built: the Posts page and the database hold only the Pixelfed account so far.
+- Partly built: the Posts page and the database hold the Pixelfed account, the album, and the groups with their text.
 - Culling and posting run in one process, with an Immich key each. The posting album is the only link between them.
 - The key file stays outside the state folder, so a copy of the database alone gives no secrets away.
 - The server has to be running at a posting time, so the computer has to be awake. Docker restarts it after a crash or a reboot.

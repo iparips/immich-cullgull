@@ -19,11 +19,11 @@ flowchart LR
             Routes["server [Posting]<br/>Responsibility: answers the Posts page"]
             Settings["settings [Posting, new]<br/>Responsibility: keeps the key, tag pattern, posting times,<br/>time zone and Mistral's tick"]
             Accounts["accounts [Posting]<br/>Responsibility: signs in, and keeps the access"]
-            Groups["groups [Posting, new]<br/>Responsibility: keeps the album choice, finds and makes groups,<br/>checks them, and keeps their text"]
+            Groups["groups [Posting]<br/>Responsibility: keeps the album choice, finds and makes groups,<br/>checks them, and keeps their text"]
             Drafting["drafting [Posting, new]<br/>Responsibility: asks for suggested text"]
             Schedule["schedule [Posting, new]<br/>Responsibility: keeps the Queue, and publishes from it at set times"]
             Publishing["publishing [Posting, new]<br/>Responsibility: posts each group once, and keeps the history"]
-            Photos["photos [Posting, new]<br/>sharp<br/>Responsibility: prepares each photo as it will be sent"]
+            Photos["photos [Posting]<br/>sharp<br/>Responsibility: prepares each photo as it will be sent"]
             Images["images [Posting, new]<br/>Responsibility: serves photos at temporary addresses"]
             PixelfedClient["pixelfed [Posting]<br/>Responsibility: speaks Pixelfed's API"]
             Alerts["alerts [Posting, new]<br/>Responsibility: reports a failure to the phone"]
@@ -54,8 +54,8 @@ flowchart LR
     classDef designed fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef proposed fill:#8a3b00,stroke:#ffb74d,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
-    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid built
-    class Groups,Photos,Publishing designed
+    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid,Groups,Photos built
+    class Publishing designed
     class Settings,Drafting,Schedule proposed
     class Images,InstagramClient,Alerts later
 ```
@@ -70,7 +70,7 @@ Colours: Green: built, at least in part. Blue: designed, not built. Orange: requ
 - Grouping from the Ungrouped page adds writing tags to groups. That part is not designed.
 - The Inbox has no package of its own. It lists what groups, drafting, schedule, publishing and accounts report.
 - "Publish now" and the schedule both go through publishing, so the protection against double posts covers both.
-- Every time the Posts page shows is written in one place in that page, with its zone. Groups and captions adds it.
+- Every time the Posts page shows is written in one place in that page, with its zone.
 - Posting and culling never import each other, and the build fails if they do. What both need is in Shared.
 
 ## What Each Reaches Outside The Server
