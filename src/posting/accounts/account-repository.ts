@@ -9,6 +9,9 @@ const INSERT = `INSERT OR REPLACE INTO account (
   platform, server, account_id, username, sealed_token, expires_at,
   max_characters, max_photos, max_photo_bytes, max_alt_characters
 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+const UPDATE_LIMITS = `UPDATE account SET
+  max_characters = ?, max_photos = ?, max_photo_bytes = ?, max_alt_characters = ?
+  WHERE platform = ?`
 
 interface AccountRow {
   server: string
@@ -52,6 +55,13 @@ export class AccountRepository {
     this.database
       .prepare(INSERT)
       .run(PLATFORM, server, id, username, sealedToken, expiresAt, ...limitValues)
+  }
+
+  /** Changes nothing else of the account, its sealed token included. */
+  saveLimits({ maxCharacters, maxPhotos, maxPhotoBytes, maxAltCharacters }: ServerLimits): void {
+    this.database
+      .prepare(UPDATE_LIMITS)
+      .run(maxCharacters, maxPhotos, maxPhotoBytes, maxAltCharacters, PLATFORM)
   }
 
   private findRow(): AccountRow | null {

@@ -4,6 +4,22 @@ import { openEmptyDatabase, openTestDatabase } from '../../testUtils/open-test-d
 import { PostingSchema } from '../posting-schema'
 import type { SqlDatabase } from '../sql-database'
 
+// As version 1 was released, with an account in it.
+const VERSION_1 = `
+CREATE TABLE app (
+  server TEXT PRIMARY KEY, client_id TEXT NOT NULL, sealed_secret TEXT NOT NULL,
+  was_accepted INTEGER NOT NULL
+);
+CREATE TABLE account (
+  platform TEXT PRIMARY KEY, server TEXT NOT NULL, account_id TEXT NOT NULL,
+  username TEXT NOT NULL, sealed_token TEXT NOT NULL, expires_at TEXT NOT NULL,
+  max_characters INTEGER NOT NULL, max_photos INTEGER NOT NULL,
+  max_photo_bytes INTEGER NOT NULL, max_alt_characters INTEGER NOT NULL
+);
+INSERT INTO account VALUES ('pixelfed', 'https://pixelfed.example', '1', 'ada', 'sealed',
+  '2027-01-01T00:00:00.000Z', 500, 4, 1000, 100);
+PRAGMA user_version = 1;`
+
 const readTables = (database: SqlDatabase) =>
   database
     .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name")
@@ -30,8 +46,8 @@ describe('PostingSchema', () => {
 
       PostingSchema.migrate(database)
 
-      expect(readTables(database)).toEqual(['account', 'app'])
-      expect(readVersion(database)).toBe(1)
+      expect(readTables(database)).toEqual(['account', 'album_choice', 'app', 'photo', 'post'])
+      expect(readVersion(database)).toBe(2)
     })
 
     it('keeps the account when the database was migrated before', () => {
@@ -42,6 +58,18 @@ describe('PostingSchema', () => {
 
       PostingSchema.migrate(database)
 
+      const row = database.prepare('SELECT username FROM account').get() as { username: string }
+      expect(row.username).toBe('ada')
+    })
+
+    it('adds the later tables and keeps the account when the database is at version 1', () => {
+      const database = openEmptyDatabase()
+      database.exec(VERSION_1)
+
+      PostingSchema.migrate(database)
+
+      expect(readTables(database)).toEqual(['account', 'album_choice', 'app', 'photo', 'post'])
+      expect(readVersion(database)).toBe(2)
       const row = database.prepare('SELECT username FROM account').get() as { username: string }
       expect(row.username).toBe('ada')
     })

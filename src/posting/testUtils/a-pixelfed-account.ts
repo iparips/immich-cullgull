@@ -1,7 +1,7 @@
 import type { PixelfedAccount } from '../accounts/models/pixelfed-account'
 import { ServerLimits } from '../pixelfed/models/server-limits'
 
-function aServerLimits(fields: Partial<ServerLimits> = {}): ServerLimits {
+export function aServerLimits(fields: Partial<ServerLimits> = {}): ServerLimits {
   const { maxCharacters = 500, maxPhotos = 4 } = fields
   const { maxPhotoBytes = 15_000_000, maxAltCharacters = 1000 } = fields
   return new ServerLimits(maxCharacters, maxPhotos, maxPhotoBytes, maxAltCharacters)
