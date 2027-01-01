@@ -13,8 +13,31 @@ const CREATE_ACCOUNT = `CREATE TABLE account (
   max_photo_bytes INTEGER NOT NULL, max_alt_characters INTEGER NOT NULL
 )`
 
+const CREATE_ALBUM_CHOICE = `CREATE TABLE album_choice (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  album_id TEXT NOT NULL, album_name TEXT NOT NULL, read_at TEXT NOT NULL,
+  stray_tags TEXT NOT NULL
+)`
+
+const CREATE_POST = `CREATE TABLE post (
+  id INTEGER PRIMARY KEY,
+  tag_name TEXT NOT NULL UNIQUE, tag_id TEXT UNIQUE, caption TEXT NOT NULL DEFAULT '',
+  video_count INTEGER NOT NULL DEFAULT 0 -- in the album at the last refresh
+)`
+
+const CREATE_PHOTO = `CREATE TABLE photo (
+  post_id INTEGER NOT NULL REFERENCES post(id), asset_id TEXT NOT NULL,
+  position INTEGER, -- from 1, or NULL when the last refresh did not find it in the group
+  file_name TEXT NOT NULL, is_edited INTEGER NOT NULL,
+  picture_version TEXT NOT NULL, camera TEXT NOT NULL, other_tags TEXT NOT NULL,
+  alt_text TEXT NOT NULL DEFAULT '', PRIMARY KEY (post_id, asset_id)
+)`
+
 /** A released migration never changes: a later one alters what it made. */
-const MIGRATIONS: readonly (readonly string[])[] = [[CREATE_APP, CREATE_ACCOUNT]]
+const MIGRATIONS: readonly (readonly string[])[] = [
+  [CREATE_APP, CREATE_ACCOUNT],
+  [CREATE_ALBUM_CHOICE, CREATE_POST, CREATE_PHOTO],
+]
 
 export class PostingSchema {
   /** Runs each migration that PRAGMA user_version has not counted. */

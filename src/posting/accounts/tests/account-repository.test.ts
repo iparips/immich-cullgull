@@ -57,6 +57,21 @@ describe('AccountRepository', () => {
       expect(JSON.stringify(rows)).not.toContain('a-token')
     })
 
+    it('changes the limits alone from saveLimits, and its token still opens', async () => {
+      repository.saveLimits(new ServerLimits(2000, 20, 8_000_000, 500))
+
+      expect(repository.find()).toEqual({
+        ...account,
+        limits: {
+          maxCharacters: 2000,
+          maxPhotos: 20,
+          maxPhotoBytes: 8_000_000,
+          maxAltCharacters: 500,
+        },
+      })
+      expect(await repository.openSession()).toEqual({ server, token: 'a-token' })
+    })
+
     it('replaces it when another is saved', async () => {
       const other = aPixelfedAccount({ server: 'https://other.example', username: 'grace' })
 
