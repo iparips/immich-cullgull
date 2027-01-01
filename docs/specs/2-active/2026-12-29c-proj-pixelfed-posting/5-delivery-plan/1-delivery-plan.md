@@ -13,7 +13,7 @@ The order the work is built in, and why. A work item is a feature, or enabling w
 |-------|---------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------|
 | 1     | [Connecting Pixelfed](../6-work-items/1-connecting-pixelfed/index.md)           | Connect their account                               | Built                                           |
 | 2     | [Groups and captions](../6-work-items/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Review the requirements, then revise the design |
-| 3     | [Shared grid](../6-work-items/8-shared-grid/index.md)                           | Nothing new. It makes Ungrouped possible            | Design                                          |
+| 3     | [Shared grid](../6-work-items/8-shared-grid/index.md)                           | Nothing new. It makes Ungrouped possible            | Build                                           |
 | 4     | [Ungrouped](../6-work-items/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Review the requirements                         |
 | 5     | [Publishing](../6-work-items/3-publishing/index.md)                             | Post a group. The first release is complete         | Review the requirements, then revise the design |
 | 6     | [Suggested text and Inbox](../6-work-items/7-suggested-text-and-inbox/index.md) | Review text instead of writing it                   | Review the requirements                         |
