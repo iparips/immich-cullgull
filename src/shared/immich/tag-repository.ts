@@ -1,6 +1,8 @@
 import type { AssetSearcher } from './asset-searcher'
 import { ImmichError } from './immich-error'
 import type { ImmichRequestSender } from './immich-request-sender'
+import type { TagChange } from './models/tag-change'
+import { PhotoTagger } from './photo-tagger'
 import { ScopeFilter } from './scope-filter'
 
 interface Tag {
@@ -8,19 +10,17 @@ interface Tag {
   value: string
 }
 
-interface TaggedAsset {
-  id: string
-  success: boolean
-  error?: string
-}
-
 /** Photos marked with one tag in Immich. Its ID goes stale, so it is looked up on every call. */
 export class TagRepository {
+  private readonly tagger: PhotoTagger
+
   constructor(
     private readonly sender: ImmichRequestSender,
     private readonly searcher: AssetSearcher,
     private readonly tagName: string,
-  ) {}
+  ) {
+    this.tagger = new PhotoTagger(sender)
+  }
 
   async readTaggedIds(albumId: string): Promise<string[]> {
     const tag = await this.findTag()
@@ -33,13 +33,13 @@ export class TagRepository {
   }
 
   async tag(photoIds: string[]): Promise<void> {
-    const [tag] = await this.sender.sendJson<Tag[]>('PUT', '/api/tags', { tags: [this.tagName] })
-    await this.changeTaggedPhotos('PUT', tag, photoIds, 'duplicate')
+    const tagId = await this.tagger.createTag(this.tagName)
+    this.throwWhenRefused(await this.tagger.tagPhotos(tagId, photoIds))
   }
 
   async untag(photoIds: string[]): Promise<void> {
     const tag = await this.findTag()
-    if (tag) await this.changeTaggedPhotos('DELETE', tag, photoIds, 'not_found')
+    if (tag) this.throwWhenRefused(await this.tagger.untagPhotos(tag.id, photoIds))
   }
 
   private async findTag(): Promise<Tag | undefined> {
@@ -47,19 +47,10 @@ export class TagRepository {
     return tags.find(({ value }) => value === this.tagName)
   }
 
-  /** Immich answers 200 even when it refuses a photo, so the answer's body decides. */
-  private async changeTaggedPhotos(
-    method: 'PUT' | 'DELETE',
-    tag: Tag,
-    photoIds: string[],
-    alreadyDone: string,
-  ): Promise<void> {
-    const path = `/api/tags/${tag.id}/assets`
-    const answers = await this.sender.sendJson<TaggedAsset[]>(method, path, { ids: photoIds })
-    const refused = answers.find(({ success, error }) => !success && error !== alreadyDone)
+  private throwWhenRefused({ refusals: [refused] }: TagChange): void {
     if (!refused) return
     throw new ImmichError(
-      `Immich could not change the tag "${this.tagName}": ${refused.error}`,
+      `Immich could not change the tag "${this.tagName}": ${refused.reason}`,
       null,
     )
   }
