@@ -11,6 +11,10 @@ export class TagChange {
     readonly refusals: readonly PhotoRefusal[],
   ) {}
 
+  static buildEmpty(): TagChange {
+    return new TagChange([], [])
+  }
+
   /** Each photo once in each list. */
   static merge(changes: readonly TagChange[]): TagChange {
     const refusals = changes.flatMap((change) => change.refusals)
