@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Show tagged groups with captions, as they will be sent
@@ -11,7 +11,7 @@ Active. The design has to be revised, as below.
 
 | Stage        | Reviewed   | Findings                    |
 |--------------|------------|-----------------------------|
-| Requirements | no         | Drafted from the whole spec |
+| Requirements | 2027-01-01 | 12: 12 fixed                |
 | Design       | 2026-12-29 | 13: 13 fixed                |
 | Build        | no         |                             |
 
@@ -30,13 +30,15 @@ The Posts page shows each tagged group of one album, with every photo as it will
 
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
+- [3-decisions.md](1-requirements/3-decisions.md) - three assumptions, and no open decision
+- [4-review.md](1-requirements/4-review.md) - what the requirements review found and how each finding was settled
 - [1-design.md](2-design/1-design.md) - how groups are found and kept
 - [2-photos-and-text.md](2-design/2-photos-and-text.md) - the prepared file, saving text, and what stops a group
 - [interfaces/1-index.md](2-design/interfaces/1-index.md) - every class, type and changed signature
 - [unit-tests/1-index.md](2-design/unit-tests/1-index.md) - the test plan
 - [wireframes/1-index.md](2-design/wireframes/1-index.md) - the album box, a group, and a group with problems
 - [3-tasks-and-docs.md](2-design/3-tasks-and-docs.md) - the commits and the text of the docs
-- [4-decisions.md](2-design/4-decisions.md) - one settled decision, on the shape of the tags, and the assumptions
+- [4-decisions.md](2-design/4-decisions.md) - one settled decision, on the shape of the tags, which [Settings](../4-settings/index.md) later lets the user change, and the assumptions
 - [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
 - [6-prompt.md](2-design/6-prompt.md) - starts the session that brings the design up to date
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
