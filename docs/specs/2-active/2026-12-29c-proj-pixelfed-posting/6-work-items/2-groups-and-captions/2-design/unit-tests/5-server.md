@@ -30,7 +30,7 @@ read
   no account: limits are null, with no groups
   no album chosen: album and time are null, and the tag's shape and example are there
   account and album: gives each group its short name and its tag, a key per photo, its video count, and the stray tags
-  given a warning: carries it
+  with areLimitsOld: warns, naming the host; without it: no warning
 findPhoto
   key of the second photo of a group: gives it, the group's name, position 2 and the size limit
   key of no photo in view: null

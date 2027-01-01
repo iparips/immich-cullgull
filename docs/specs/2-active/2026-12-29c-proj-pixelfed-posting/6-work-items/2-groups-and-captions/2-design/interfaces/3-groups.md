@@ -14,7 +14,7 @@ CREATE TABLE album_choice (
   stray_tags TEXT NOT NULL
 );
 CREATE TABLE post (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  id INTEGER PRIMARY KEY,
   tag_name TEXT NOT NULL UNIQUE, tag_id TEXT UNIQUE, caption TEXT NOT NULL DEFAULT '',
   video_count INTEGER NOT NULL DEFAULT 0 -- in the album at the last refresh
 );
@@ -30,6 +30,7 @@ CREATE TABLE photo (
 - camera, other_tags and stray_tags hold JSON.
 - When a found tag's name matches one post and its ID another, the first takes the ID and the second's becomes NULL.
 - A photo that leaves a group keeps its row, so its alt text is there if it returns.
+- No post is ever deleted, so no ID is used twice.
 - tag_name is the full tag, so a change of the pattern later loses nothing.
 - Later features add columns and tables of their own, each in its own migration, such as the plain title that Ungrouped keeps.
 

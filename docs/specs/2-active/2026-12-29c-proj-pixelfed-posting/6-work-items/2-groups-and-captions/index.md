@@ -12,7 +12,7 @@ Active.
 | Stage        | Reviewed   | Findings     |
 |--------------|------------|--------------|
 | Requirements | 2027-01-01 | 12: 12 fixed |
-| Design       | 2026-12-29 | 13: 13 fixed |
+| Design       | 2027-01-01 | 24: 24 fixed |
 | Build        | no         |              |
 
 The Posts page shows each tagged group of one album, with every photo as it will be sent, and saves the caption and alt text. It leaves pictures and text ready to post by hand. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
@@ -29,7 +29,8 @@ The Posts page shows each tagged group of one album, with every photo as it will
 - [wireframes/1-index.md](2-design/wireframes/1-index.md) - Groups before and after an album is chosen, a group, and one with problems
 - [3-tasks-and-docs.md](2-design/3-tasks-and-docs.md) - the commits and the text of the docs
 - [4-decisions.md](2-design/4-decisions.md) - one settled decision, on the shape of the tags, which [Settings](../4-settings/index.md) later lets the user change, and the assumptions
-- [5-review.md](2-design/5-review.md) - what the design review found and how each finding was settled
+- [5-review.md](2-design/5-review.md) - what the first design review found, on 29 December 2026, and how each finding was settled
+- [8-second-review.md](2-design/8-second-review.md) - what the review of the revised design found
 - [6-prompt.md](2-design/6-prompt.md) - started the session that brought the design up to date; spent
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session

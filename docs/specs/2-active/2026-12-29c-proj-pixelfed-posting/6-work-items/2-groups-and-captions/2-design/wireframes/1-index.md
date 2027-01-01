@@ -20,7 +20,7 @@ An account is connected. The list of albums is a select box, and "Refresh" waits
 
 ## Groups
 
-An album with four groups, and three photos whose tag does not fit. One photo is in two groups, so both rows say so.
+An album with four groups, and three photos whose tag does not fit. One photo is in two groups, so both rows say it has two tags.
 
 ![The groups of an album](3-groups.svg)
 

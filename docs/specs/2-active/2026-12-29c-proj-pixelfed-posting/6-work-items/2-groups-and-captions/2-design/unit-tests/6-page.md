@@ -17,7 +17,7 @@ getPhotoUrl gives the picture's path
 readPhotoFailure gives the server's message, and null when the picture answers
 ```
 
-## ZonedTimes.writeMoment and writeDay
+## ZonedTimes.writeMoment, writeDay and buildForBrowser
 
 Test file: src/posting/page/tests/zoned-times.test.ts
 
@@ -28,9 +28,9 @@ writeMoment
   a zone at zero: (UTC+0)
 writeDay
   late evening UTC, in Tokyo: the next day, with Asia/Tokyo
+buildForBrowser
+  names the zone Intl gives for the browser
 ```
-
-ZonedTimes.buildForBrowser only reads the browser's zone, and main.tsx alone calls it.
 
 ## Hooks
 
@@ -60,7 +60,7 @@ usePhotoFailure (use-photo-failure.test.ts)
 
 ## App
 
-Test files: src/posting/page/views/tests/app.test.tsx for the account, and src/posting/page/views/groups/tests/groups-page.test.tsx and group-page.test.tsx for the rest. All render App with new ZonedTimes('Europe/Paris').
+Test files: src/posting/page/views/tests/app.test.tsx for the account, and src/posting/page/views/group-pages/tests/groups-page.test.tsx and group-page.test.tsx for the rest. All render App with new ZonedTimes('Europe/Paris').
 
 app.test.tsx changes in three rows of its table, whose days gain their zone:
 
@@ -86,7 +86,7 @@ album list fails: shows why, with the saved groups
 album without groups: says how to tag them
 strays: says how many, their tag, the shape and the example; one photo: in the singular
 limits not read: says so
-row: counts photos, those in two groups, and videos; leads to the group
+row: counts photos, those with two tags, and videos; leads to the group
 ```
 
 group-page.test.tsx:

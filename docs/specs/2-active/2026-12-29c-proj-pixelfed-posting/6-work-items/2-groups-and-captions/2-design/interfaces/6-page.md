@@ -80,12 +80,12 @@ export function usePhotoFailure(api: PostsApi, preparedKey: string): { failure: 
 | Component  | File under src/posting/page/views | Shows                                                                   |
 |------------|-----------------------------------|-------------------------------------------------------------------------|
 | PageBar    | page-bar.tsx                      | A link to each page, the current one marked with aria-current           |
-| GroupsPage | groups/groups-page.tsx            | AlbumBar, the messages under it, and GroupList                          |
-| AlbumBar   | groups/album-bar.tsx              | The album box, "Refresh" and the time of the last read                  |
-| GroupList  | groups/group-list.tsx             | A row for each group                                                    |
-| GroupPage  | groups/group-page.tsx             | One group: its heading, its problems, each PhotoCard and the CaptionBox |
-| PhotoCard  | groups/photo-card.tsx             | The picture, its number, its alt text, and whether it will not be sent  |
-| CaptionBox | groups/caption-box.tsx            | The caption, its count, its save state, and the warning on HTML         |
+| GroupsPage | group-pages/groups-page.tsx       | AlbumBar, the messages under it, and GroupList                          |
+| AlbumBar   | group-pages/album-bar.tsx         | The album box, "Refresh" and the time of the last read                  |
+| GroupList  | group-pages/group-list.tsx        | A row for each group                                                    |
+| GroupPage  | group-pages/group-page.tsx        | One group: its heading, its problems, each PhotoCard and the CaptionBox |
+| PhotoCard  | group-pages/photo-card.tsx        | The picture, its number, its alt text, and whether it will not be sent  |
+| CaptionBox | group-pages/caption-box.tsx       | The caption, its count, its save state, and the warning on HTML         |
 
 These change:
 
@@ -95,6 +95,7 @@ export function ConnectionPanel(props: { connection: Connection; times: ZonedTim
 interface AccountSummaryProps { times: ZonedTimes } // new, in place of the DAY constant
 ```
 
+- The folder is group-pages, not groups, since ESLint takes a path with groups/ in it for the package src/posting/groups.
 - App (Posting) is made in src/posting/page/main.tsx, which passes ZonedTimes.buildForBrowser, and in app.test.tsx.
 - App gives ConnectionPanel (Posting) the PageBar once PostsView.limits is there, and shows the page the address names under it. Before that it shows neither, as today.
 - CaptionBox and PhotoCard are keyed by post and photo, so that no save state passes from one group to another.

@@ -55,6 +55,7 @@ Option 1: the inner tag says which post the photo is for, and no photo can go ou
 
 ## Assumptions
 
+- Immich answers 404 for a preview it has not made yet. If it answers otherwise, the page shows that status in place of the reason.
 - Immich writes an exposure as a fraction of whole numbers or a plain number. Any other form is left out of the file, and the post then shows no shutter speed.
 - An empty tag that Immich deletes comes back under the same name. A tag that is both renamed and made again looks new, and its group starts with no caption.
 - Nobody renames a published tag to the name of an older group that was not published. Its photos would join the older group, which can be published.

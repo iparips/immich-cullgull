@@ -20,7 +20,7 @@ export class PhotoRecipe { // photo-recipe.ts
 }
 export class PhotoPreparer { // photo-preparer.ts
   constructor(private readonly imageReader: ImageReader) {}
-  /** Throws PostingRefusal when quality 60 is still over maxBytes. */
+  /** Throws PostingRefusal when quality 60 is still over maxBytes, and ImmichError when there is no preview. */
   prepare(photo: FoundPhoto, maxBytes: number): Promise<Buffer> {}
 }
 export class PreparedPhotoRepository { // prepared-photo-repository.ts
@@ -36,6 +36,8 @@ export class PreparedPhotoReader { // prepared-photo-reader.ts
   read(photo: FoundPhoto, maxBytes: number): Promise<Buffer> {}
 }
 ```
+
+ImageReader.readImage (Shared) wants an AbortSignal, and PhotoPreparer gives it one that never fires. It words a 404 with ImmichError.throwExplained (Shared).
 
 sharp's EXIF groups are IFD0 for Make and Model, and IFD2 for LensModel, FNumber, ExposureTime, ISOSpeedRatings and FocalLength. FNumber and FocalLength are written over 100, such as 280/100. ExposureTime is passed on when it is a fraction of whole numbers, written over 1,000 when it is a plain number, and left out otherwise.
 
