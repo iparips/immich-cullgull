@@ -146,7 +146,7 @@ describe('GroupPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
 
-    await screen.findByText('This group is no longer in the album.')
+    await screen.findByText(/^This group has no photo in the album/)
     expect(screen.getByRole('link', { name: 'All groups' }).getAttribute('href')).toBe('#/groups')
     expect(screen.queryByRole('heading', { name: '2026-12/trams' })).toBeNull()
   })

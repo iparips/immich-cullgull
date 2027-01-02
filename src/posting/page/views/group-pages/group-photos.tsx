@@ -3,13 +3,13 @@ import type { PostsApi } from '../../../page-api'
 import type { ServerLimits } from '../../../pixelfed/models/server-limits'
 import { PostChecker } from '../../../rules'
 import type { GroupView } from '../../../wire/models/posts-view'
-import { useReordering } from '../../hooks/reordering/use-reordering'
+import type { GroupPhotosState } from '../../hooks/use-group-photos'
 import type { Posts } from '../../hooks/use-posts'
 import { PhotoCard } from './photo-card'
 import { PhotoHandle } from './photo-handle'
 import { ReorderButton } from './reorder-button'
 
-interface GroupPhotosProps {
+interface GroupPhotosProps extends GroupPhotosState {
   api: PostsApi
   posts: Posts
   group: GroupView
@@ -17,9 +17,11 @@ interface GroupPhotosProps {
 }
 
 /** The photos in the order they go, which the user can change. */
-export function GroupPhotos({ api, posts, group, limits }: GroupPhotosProps): ReactNode {
-  const reordering = useReordering(group.photos, (ids) => posts.saveOrder(group.postId, ids))
+export function GroupPhotos(props: GroupPhotosProps): ReactNode {
+  const { api, posts, group, limits, reordering, selection } = props
   const { photos, isReordering, isSaving, failure, draggedId, startDrag, move } = reordering
+  const select = (assetId: string, isShifted: boolean) =>
+    isShifted ? selection.selectTo(assetId) : selection.toggle(assetId)
   const sentPhotos = new PostChecker(limits).listSentPhotos({ ...group, photos })
   return (
     <>
@@ -38,6 +40,8 @@ export function GroupPhotos({ api, posts, group, limits }: GroupPhotosProps): Re
             limits={limits}
             isSent={sentPhotos.includes(photo)}
             isDragged={photo.assetId === draggedId}
+            isSelected={selection.selectedIds.has(photo.assetId)}
+            onSelect={isReordering ? null : (isShifted) => select(photo.assetId, isShifted)}
             handle={
               isReordering && (
                 <PhotoHandle

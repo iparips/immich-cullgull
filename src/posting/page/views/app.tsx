@@ -50,6 +50,7 @@ export function App({ api, onApprove, times }: AppProps): ReactNode {
             posts={posts}
             group={view.groups.find(({ postId }) => postId === address.postId)}
             limits={limits}
+            grouping={grouping}
           />
         )}
       </main>
