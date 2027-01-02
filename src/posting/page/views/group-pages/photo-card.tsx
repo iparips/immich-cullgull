@@ -18,13 +18,16 @@ interface PhotoCardProps {
   limits: ServerLimits
   isSent: boolean
   isDragged: boolean
+  isSelected: boolean
+  /** Null while the photos are reordered. */
+  onSelect: ((isShifted: boolean) => void) | null
   /** What to move it by, over the picture. */
   handle: ReactNode
 }
 
 /** A photo as it will be sent, with its number and its alt text. */
 export function PhotoCard(props: PhotoCardProps): ReactNode {
-  const { api, posts, postId, photo, position, limits, isSent } = props
+  const { api, posts, postId, photo, position, limits, isSent, onSelect } = props
   const { assetId, fileName, altText, preparedKey } = photo
   const { failure, reportError } = usePhotoFailure(api, preparedKey)
   const boxId = `alt-text-${assetId}`
@@ -41,6 +44,14 @@ export function PhotoCard(props: PhotoCardProps): ReactNode {
           <p>{failure}</p>
         )}
         <span className="position">{position}</span>
+        {onSelect && (
+          <button
+            className="pick"
+            aria-label={`Select photo ${position}`}
+            aria-pressed={props.isSelected}
+            onClick={({ shiftKey }) => onSelect(shiftKey)}
+          />
+        )}
         {props.handle}
       </div>
       <label htmlFor={boxId} className="unseen">{`Alt text of photo ${position}`}</label>

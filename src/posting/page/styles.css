@@ -490,3 +490,17 @@ kbd {
   background: none;
   color: var(--warning);
 }
+
+/* Clear, over the whole picture, and under the handle. */
+.pick {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.pick[aria-pressed='true'] {
+  outline: 3px dashed var(--text);
+  outline-offset: -3px;
+}
