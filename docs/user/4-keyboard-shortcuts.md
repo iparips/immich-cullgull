@@ -43,3 +43,7 @@ With the keyboard, hold Shift and press the arrows. The selection starts at the 
 - With no groups either, it opens the photo with the focus.
 
 Double-clicking a photo opens it alone. After viewing one photo, what was selected in the grid still is.
+
+## On the Posts Page
+
+On the Posts page, Ungrouped and the page of a group have keys of their own. Press ? there to list them.
