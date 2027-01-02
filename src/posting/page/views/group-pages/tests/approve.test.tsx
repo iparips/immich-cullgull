@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { anAccountView } from '../../../../testUtils/a-pixelfed-account'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aGroupView, aPhotoView, aQueueView } from '../../../../testUtils/a-posts-view'
+import { aSuggestionView } from '../../../../testUtils/a-suggestion'
 import type { GroupView } from '../../../../wire/models/posts-view'
 import type { QueueView } from '../../../../wire/models/queue-view'
 import { aDeliveryView, getButton, press } from '../../sending/tests/render-group'
@@ -73,6 +74,33 @@ describe('approving on the page of a group', () => {
 
     await waitFor(() => expect(screen.queryByText(/^Trams goes out/)).toBeNull())
     expect(fake.takeOutOfQueue).toHaveBeenCalledTimes(count)
+  })
+
+  it('opens the next group to review, and this one is no longer to review', async () => {
+    const toReview = aSuggestionView({ isToReview: true, isCaptionSuggested: true })
+    const figs = aGroupView({ postId: 14, title: 'Figs', suggestion: toReview })
+    const before = aTwoGroupView({}, { suggestion: toReview })
+    const after = aTwoGroupView({ postIds: [12] }, { suggestion: aSuggestionView() })
+    const fake = await openTrams({ ...before, groups: [...before.groups, figs] })
+    fake.approve.mockResolvedValue({ ...after, groups: [...after.groups, figs] })
+    expect(screen.getByText(/1 of 2 groups to review/)).toBeDefined()
+
+    press('Approve for publication')
+
+    await screen.findByRole('heading', { name: 'Figs' })
+    expect(screen.getByText(/1 of 1 group to review/)).toBeDefined()
+    window.location.hash = '#/groups/12'
+    await screen.findByRole('heading', { name: 'Trams' })
+    expect(screen.queryByText('Suggested by Mistral. Not reviewed yet.')).toBeNull()
+  })
+
+  it.each([
+    ['queued', [12], 1],
+    ['not queued', [], 0],
+  ])('says that another suggestion takes out a group that is %s', async (_, postIds, count) => {
+    await openTrams(aTwoGroupView({ postIds }))
+
+    expect(screen.queryAllByText('This takes it out of the Queue.')).toHaveLength(count)
   })
 
   it('opens the Queue after the last group', async () => {

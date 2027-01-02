@@ -11,6 +11,7 @@ import {
   TurnRunner,
   TurnTrier,
 } from '../schedule'
+import type { TextRepository } from '../suggestions'
 import type { PublishingServices } from './publishing-factory'
 import type { QueueParts } from './queue-factory'
 
@@ -21,6 +22,7 @@ export interface ScheduleFactoryParts {
   accounts: AccountRepository
   posts: PostRepository
   deliveries: DeliveryRepository
+  texts: TextRepository
   logger: Logger
 }
 
@@ -36,7 +38,7 @@ export interface ScheduleFactoryParts {
  */
 export class ScheduleFactory {
   static build(parts: ScheduleFactoryParts): { approver: QueueApprover; pulse: SchedulePulse } {
-    const { queueParts, publishing, posts, deliveries } = parts
+    const { queueParts, publishing, posts, deliveries, texts } = parts
     const { postingTimes, reconciler } = queueParts
     const { saver, guard } = publishing
     const logger = new ScheduleLogger(parts.logger)
@@ -45,7 +47,7 @@ export class ScheduleFactory {
     const steps = { reconciler, turnRunner }
     const runner = new ScheduleRunner(queueParts, postingTimes, steps, context)
     return {
-      approver: new QueueApprover(saver, guard, posts, { ...queueParts, deliveries }),
+      approver: new QueueApprover(saver, guard, posts, { ...queueParts, deliveries, texts }),
       pulse: new SchedulePulse(runner, logger),
     }
   }

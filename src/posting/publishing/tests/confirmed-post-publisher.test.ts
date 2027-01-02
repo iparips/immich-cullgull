@@ -64,6 +64,15 @@ describe('ConfirmedPostPublisher', () => {
         expect(findOrigins()).toEqual(['typed', 'reviewed', 'typed'])
       })
 
+      it('ends the review before it opens the session', async () => {
+        const publishing = side.confirmedPublisher.publish(1, confirm())
+
+        expect(findSuggestion()).toMatchObject({ state: 'idle', isToReview: false })
+        await (
+          await publishing
+        ).finished
+      })
+
       it('ends the review and the writing, also when the publish then fails', async () => {
         side.prepareFn.mockRejectedValue(new Error('No picture'))
 

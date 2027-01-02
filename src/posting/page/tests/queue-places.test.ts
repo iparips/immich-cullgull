@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { aGroupView, aPostsView, aQueueView } from '../../testUtils/a-posts-view'
+import { aSuggestionView } from '../../testUtils/a-suggestion'
 import type { QueueView } from '../../wire/models/queue-view'
 import { QueuePlaces } from '../queue-places'
 
@@ -63,6 +64,15 @@ describe('QueuePlaces', () => {
   describe('findNextOpen', () => {
     it('gives the one after it, past those that are queued', () => {
       expect(aPlaces({ postIds: [2] }).findNextOpen(1)?.postId).toBe(3)
+    })
+
+    it('gives one to review before a nearer one that is not', () => {
+      const suggestion = aSuggestionView({ isToReview: true })
+      const view = aPostsView({
+        groups: [groups[0], groups[1], aGroupView({ postId: 3, suggestion })],
+      })
+
+      expect(new QueuePlaces(view).findNextOpen(1)?.postId).toBe(3)
     })
 
     it('goes round to the first after the last', () => {

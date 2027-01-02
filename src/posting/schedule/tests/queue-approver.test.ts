@@ -44,6 +44,32 @@ describe('QueueApprover', () => {
       })
     })
 
+    it('ends the review, so that an answer from Mistral that comes later changes nothing', () => {
+      const run = schedule.suggestions.begin(1, [null, 'trams'])
+      schedule.texts.saveSuggested(1, null, 'Suggested')
+
+      schedule.approver.approve(1, confirm())
+      schedule.suggestions.fail(run, 'No answer')
+
+      expect(schedule.suggestions.find(1)).toMatchObject({
+        state: 'idle',
+        isToReview: false,
+        texts: [
+          { key: null, origin: 'typed', isAwaited: false },
+          { key: 'trams', origin: 'typed', isAwaited: false },
+        ],
+      })
+    })
+
+    it('keeps the review when a problem stops it', () => {
+      schedule.suggestions.begin(1, [null])
+      schedule.texts.saveSuggested(1, null, 'Suggested')
+
+      expect(() => schedule.approver.approve(1, confirm(''))).toThrow(PostingRefusal)
+
+      expect(schedule.suggestions.find(1)).toMatchObject({ state: 'writing', isToReview: true })
+    })
+
     it('counts from now when the Queue was empty', () => {
       schedule.queue.remove(2)
 

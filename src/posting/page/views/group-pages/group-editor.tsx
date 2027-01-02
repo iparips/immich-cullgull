@@ -12,6 +12,7 @@ import { useOpenedGroup } from '../../hooks/suggesting/use-opened-group'
 import { useGroupPhotos } from '../../hooks/use-group-photos'
 import { useGroupShortcuts } from '../../hooks/use-group-shortcuts'
 import type { Posts } from '../../hooks/use-posts'
+import { QueuePlaces } from '../../queue-places'
 import { ReviewPlace } from '../../review-place'
 import type { ZonedTimes } from '../../zoned-times'
 import { PublishDialog } from '../sending/publish-dialog'
@@ -45,7 +46,8 @@ export function GroupEditor(props: GroupEditorProps): ReactNode {
   const takeOutFn = canTakeOut ? () => grouping.takeOut(group, [...selectedIds]) : null
   const clear = () => selection.clear()
   const pane = useGroupShortcuts({ takeOutFn, undoFn: grouping.undoFn, clear })
-  const reviewPlace = ReviewPlace.describe(view.groups, group.postId)
+  const places = new QueuePlaces(view)
+  const reviewPlace = ReviewPlace.describe(places.listOpen(), group.postId)
   const isLocked = GroupContents.isLocked(group)
   const problems = isLocked ? [] : new PostChecker(limits).findProblems(group)
   const refreshButton = <RefreshButton posts={posts} isDisabled={grouping.isChanging || isLocked} />
@@ -66,6 +68,7 @@ export function GroupEditor(props: GroupEditorProps): ReactNode {
       <CaptionBox
         {...{ posts, group, limits, isLocked }}
         mistral={view.mistral}
+        isQueued={places.isQueued(group.postId)}
         isReordering={reordering.isReordering}
       />
       <PublishRow

@@ -3,12 +3,14 @@ import { mkdir, rename } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import sharp from 'sharp'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MistralSettings } from '../../../shared/mistral'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
 import { AccountRepository } from '../../accounts'
 import { DeliveryRepository } from '../../deliveries'
 import { TokenCipher } from '../../secrets'
 import { PostingConfig } from '../../server'
 import type { SqlDatabase } from '../../store'
+import { SuggestionRepository } from '../../suggestions'
 import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
@@ -19,6 +21,7 @@ import { PostingServerFactory } from '../posting-server-factory'
 import type { PostingSide } from '../posting-side'
 
 const TRAMS = { id: 'tag-1', value: 'cullgull/2026-12/trams' }
+const MISTRAL = new MistralSettings('mistral-key', 'a-model')
 const LIST = 'GET /api/v1/accounts/1/statuses'
 const asset = {
   id: 'photo-1',
@@ -70,7 +73,7 @@ describe('The schedule of PostingServerFactory', () => {
       calls.push(`${init.method} ${new URL(url).pathname}`)
       return pixelfed.fetchFn(url, init)
     }
-    const config = new PostingConfig('http://immich.test', 'a-key', 'posts.test', null)
+    const config = new PostingConfig('http://immich.test', 'a-key', 'posts.test', MISTRAL)
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const built = PostingServerFactory.build({ config, database, repoRoot, fetchFn, logger })
     const cipher = new TokenCipher(`${repoRoot}/secrets/posting.key`)
@@ -112,6 +115,20 @@ describe('The schedule of PostingServerFactory', () => {
     await vi.waitFor(() => expect(pixelfed.posts).toHaveLength(1))
 
     expect(pixelfed.posts).toMatchObject([{ caption: 'Trams at night' }])
+  })
+
+  it('sends the queued group after a stop, and asks nothing for one that was being written', async () => {
+    database.exec("INSERT INTO post (tag_name) VALUES ('cullgull/2026-12/boats')")
+    const suggestions = new SuggestionRepository(database)
+    suggestions.begin(2, [null])
+
+    await side.startFn()
+    vi.setSystemTime('2027-01-02T17:00:00.000Z')
+    await vi.advanceTimersByTimeAsync(15_000)
+    await vi.waitFor(() => expect(pixelfed.posts).toHaveLength(1))
+
+    expect(suggestions.find(2)?.state).toBe('failed')
+    expect(calls).not.toContain('POST /v1/chat/completions')
   })
 
   it('looks for an unknown post before it reads the album', async () => {

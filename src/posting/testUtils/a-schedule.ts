@@ -80,12 +80,12 @@ export async function aSchedule(
   album: readonly FoundGroup[],
 ) {
   const side = await aPublishingSide(database, fetchFn, nowFn)
-  const { stores, queueParts, saver, guard, posts, deliveries } = side
+  const { stores, queueParts, saver, guard, posts, deliveries, texts } = side
   const readGroupsFn = vi.fn<GroupReader['readGroups']>()
   readGroupsFn.mockImplementation(() => Promise.resolve(new AlbumGroups(album, [], [])))
   const reader = { readGroups: readGroupsFn } as unknown as GroupReader
   const importer = new AlbumImporter(reader, stores, nowFn, queueParts.reconciler)
-  const approver = new QueueApprover(saver, guard, posts, { ...queueParts, deliveries })
+  const approver = new QueueApprover(saver, guard, posts, { ...queueParts, deliveries, texts })
   return { ...side, ...queueParts, ...buildRunner(side, importer), readGroupsFn, approver }
 }
 

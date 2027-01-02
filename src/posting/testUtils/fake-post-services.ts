@@ -61,6 +61,7 @@ const buildQueue = () => ({
   queue: {
     arrange: vi.fn<QueueRepository['arrange']>(),
     remove: vi.fn<QueueRepository['remove']>(),
+    isQueued: vi.fn<QueueRepository['isQueued']>().mockReturnValue(false),
     markEdited: vi.fn<QueueRepository['markEdited']>(),
     dismiss: vi.fn<QueueRepository['dismiss']>(),
   },

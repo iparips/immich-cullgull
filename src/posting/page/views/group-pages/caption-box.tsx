@@ -19,10 +19,11 @@ interface CaptionBoxProps {
   isLocked: boolean
   isReordering: boolean
   mistral: MistralView
+  isQueued: boolean
 }
 
 export function CaptionBox(props: CaptionBoxProps): ReactNode {
-  const { posts, group, limits, isLocked, isReordering, mistral } = props
+  const { posts, group, limits, isLocked, isReordering, mistral, isQueued } = props
   const { postId, caption, suggestion, photos } = group
   return (
     <div className="caption">
@@ -30,7 +31,7 @@ export function CaptionBox(props: CaptionBoxProps): ReactNode {
         <label htmlFor="caption">Caption</label>
         {suggestion?.isToReview && <span className="to-review">{TO_REVIEW}</span>}
         <SuggestionRow
-          {...{ posts, group }}
+          {...{ posts, group, isQueued }}
           hasKey={mistral.hasKey}
           isDisabled={isLocked || isReordering || photos.length === 0}
         />

@@ -41,6 +41,11 @@ export class QueueRepository {
     return (statement.all() as QueueEntryRow[]).map((row) => QueueRepository.buildEntry(row))
   }
 
+  isQueued(postId: number): boolean {
+    const statement = this.database.prepare('SELECT 1 FROM queue_entry WHERE post_id = ?')
+    return Boolean(statement.get(postId))
+  }
+
   /** At the end. One that is queued keeps its place. Deletes the reason it left for before. */
   add(postId: number, photos: ApprovedPhotos, lastAttemptId: number | null): void {
     SqlTransaction.run(this.database, () => {

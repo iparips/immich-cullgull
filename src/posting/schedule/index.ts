@@ -3,6 +3,7 @@
  *   +--> publishing.ConfirmedTextSaver, publishing.PublishGuard --> [Posting database]
  *   +--> queue.QueueSwitch, queue.QueueRepository --> [Posting database]
  *   +--> groups.PostRepository, deliveries.DeliveryRepository --> [Posting database]
+ *   +--> suggestions.TextRepository --> [Posting database]
  * SchedulePulse --> ScheduleRunner, ScheduleLogger
  * ScheduleRunner
  *   +--> TurnRunner, ScheduleLogger

@@ -19,6 +19,10 @@ describe('QueueRepository', () => {
     queue.add(1, photos, null)
   })
 
+  it('tells a queued group from one that is not from isQueued', () => {
+    expect([queue.isQueued(2), queue.isQueued(3)]).toEqual([true, false])
+  })
+
   describe('add', () => {
     it('puts a group last, with its photos and the attempt before it', () => {
       expect(queue.list()).toEqual([

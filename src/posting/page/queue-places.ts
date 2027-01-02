@@ -40,15 +40,19 @@ export class QueuePlaces {
     return dates[postIds.indexOf(postId)] ?? null
   }
 
-  /** The next one to review after that group, or null. Goes round to the first. */
+  /**
+   * The next group after that one, or null. Goes round to the first. One with suggested text to
+   * review comes before any other.
+   */
   findNextOpen(postId: number): GroupView | null {
     const { groups } = this.view
     const index = groups.findIndex((group) => group.postId === postId)
     const inTurn = [...groups.slice(index + 1), ...groups.slice(0, index + 1)]
-    return inTurn.find((group) => this.isToReview(group) && group.postId !== postId) ?? null
+    const open = inTurn.filter((group) => this.isOpen(group) && group.postId !== postId)
+    return open.find(({ suggestion }) => suggestion?.isToReview) ?? open[0] ?? null
   }
 
-  private isToReview(group: GroupView): boolean {
+  private isOpen(group: GroupView): boolean {
     return !this.isQueued(group.postId) && !GroupContents.isLocked(group)
   }
 }

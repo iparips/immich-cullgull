@@ -39,6 +39,7 @@
  *          --> [Key file], [Prepared pictures folder]
  *   +--> suggestions.TextRepository, suggestions.SuggestionRepository --> [Posting database]
  *   +--> posts-view.PostsViewReader, deliveries.DeliveryRepository --> [Posting database]
+ *   +--> queue.QueueRepository --> [Posting database]
  * SettingsController
  *   +--> settings.SuggestionSettings, posts-view.PostsViewReader --> [Posting database]
  * PhotoController
