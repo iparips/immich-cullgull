@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AccountRepository } from '../../accounts'
-import { type GroupStores, LoosePhotoReader } from '../../groups'
+import { DeliveryRepository } from '../../deliveries'
+import { LoosePhotoReader } from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { PhotoRecipe } from '../../photos'
@@ -13,7 +14,7 @@ import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
 import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
-import { PostsViewReader } from '../posts-view-reader'
+import { PostsViewReader, type ViewStores } from '../posts-view-reader'
 
 const MAX_BYTES = 8_000_000
 const TRAMS = 'cullgull/2026-12/trams'
@@ -30,7 +31,7 @@ const tagPattern = {
 describe('PostsViewReader', () => {
   let database: SqlDatabase
   let accounts: AccountRepository
-  let stores: GroupStores
+  let stores: ViewStores
   let reader: PostsViewReader
   const saveAlbum = () => {
     stores.posts.savePost(TRAMS, 'Trams')
@@ -45,10 +46,25 @@ describe('PostsViewReader', () => {
     )
   }
 
+  const beginTrams = () => {
+    const account = { server: 'https://pixelfed.example', id: '1', username: 'ada' }
+    return stores.deliveries.begin(1, account, 'Trams at night', 2).attempts[0].id
+  }
+  const publishTrams = () =>
+    stores.deliveries.markPublished(1, beginTrams(), {
+      id: '77',
+      url: 'https://pixelfed.example/p/ada/77',
+      createdAt: null,
+      mediaIds: null,
+    })
+
   beforeEach(async () => {
     database = openTestDatabase()
     accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
-    stores = buildGroupStores(database)
+    stores = {
+      ...buildGroupStores(database),
+      deliveries: new DeliveryRepository(database, Date.now),
+    }
     const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
     reader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   })
@@ -56,14 +72,17 @@ describe('PostsViewReader', () => {
   describe('when no account is connected', () => {
     beforeEach(saveAlbum)
 
-    it('reads no limits, no groups and no loose photos', () => {
-      const view = reader.read(true)
+    it('reads no limits, no groups, no loose photos and no history', () => {
+      publishTrams()
 
-      expect([view.limits, view.groups, view.loosePhotos, view.limitsWarning]).toEqual([
+      const { limits: noLimits, groups, loosePhotos, limitsWarning, history } = reader.read(true)
+
+      expect([noLimits, groups, loosePhotos, limitsWarning, history]).toEqual([
         null,
         [],
         [],
         null,
+        [],
       ])
     })
 
@@ -87,6 +106,7 @@ describe('PostsViewReader', () => {
         strayTags: [],
         tagPattern,
         limitsWarning: null,
+        history: [],
       })
     })
 
@@ -115,10 +135,11 @@ describe('PostsViewReader', () => {
             title: 'Trams',
             caption: 'Trams at night',
             photos: [
-              { ...photoA, preparedKey: keyOf(a) },
-              { ...photoB, preparedKey: keyOf(b) },
+              { ...photoA, preparedKey: keyOf(a), earlierPosts: [] },
+              { ...photoB, preparedKey: keyOf(b), earlierPosts: [] },
             ],
             videoCount: 2,
+            delivery: null,
           },
         ])
       })
@@ -157,6 +178,37 @@ describe('PostsViewReader', () => {
         ])
 
         expect(reader.findPhoto(keyOf(a))?.groupName).toBe('2026-12/boats')
+      })
+
+      it('keeps an unknown post among the groups when all its photos left the album', () => {
+        stores.deliveries.markUnknown(1, beginTrams(), { reason: 'No answer.', checkAfter: null })
+        stores.posts.saveFound([])
+
+        const groups = reader.read().groups.map(({ name, delivery }) => [name, delivery?.state])
+
+        expect(groups).toEqual([['2026-12/trams', 'unknown']])
+      })
+
+      it('keeps the files of a failed post', () => {
+        stores.deliveries.markFailed(1, beginTrams(), 'No')
+
+        expect(reader.listKeys()).toEqual(new Set([keyOf(a), keyOf(b)]))
+      })
+
+      describe('and its group was published', () => {
+        beforeEach(publishTrams)
+
+        it('moves it from the groups to the history', () => {
+          const { groups, history } = reader.read()
+
+          expect(groups).toEqual([])
+          expect(history.map(({ name }) => name)).toEqual(['2026-12/trams'])
+        })
+
+        it('has none of its photos in view', () => {
+          expect(reader.findPhoto(keyOf(b))).toBeNull()
+          expect(reader.listKeys()).toEqual(new Set())
+        })
       })
     })
   })

@@ -8,11 +8,12 @@ export function aPhotoView(fields: Partial<GroupPhotoView> = {}): GroupPhotoView
     otherTags: [],
     altText: '',
     preparedKey: 'key-1',
+    earlierPosts: [],
     ...fields,
   }
 }
 
-/** In order, unless a test gives it a problem. */
+/** In order and never sent, unless a test gives it a problem. */
 export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
   return {
     postId: 12,
@@ -22,6 +23,7 @@ export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
     caption: 'Trams at night',
     photos: [aPhotoView()],
     videoCount: 0,
+    delivery: null,
     ...fields,
   }
 }
@@ -40,6 +42,7 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
       example: 'cullgull/2026-12/lisbon-trams',
     },
     limitsWarning: null,
+    history: [],
     ...fields,
   }
 }

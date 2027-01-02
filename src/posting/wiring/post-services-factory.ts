@@ -6,6 +6,7 @@ import {
   PhotoTagger,
 } from '../../shared/immich'
 import { type AccountRepository, LimitsRefresher } from '../accounts'
+import { DeliveryRepository } from '../deliveries'
 import {
   AlbumChoiceRepository,
   AlbumImporter,
@@ -60,12 +61,13 @@ export class PostServicesFactory {
     const immich = PostServicesFactory.buildImmichReaders(parts, pattern)
     const stores = PostServicesFactory.buildStores(parts.database)
     const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+    const viewStores = { ...stores, deliveries: new DeliveryRepository(parts.database, Date.now) }
     const groupParts = { immich, stores, loosePhotos, pattern }
     return {
       ...PostServicesFactory.buildGroupServices(groupParts, new LimitsRefresher(accounts, limits)),
       albumReader: immich.albums,
       imageReader: immich.images,
-      viewReader: new PostsViewReader(accounts, stores, pattern, loosePhotos),
+      viewReader: new PostsViewReader(accounts, viewStores, pattern, loosePhotos),
       ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich.preparer),
       logger: parts.logger,
     }

@@ -2,6 +2,9 @@ import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
 import type { Photo } from '../../../shared/wire/models/photo'
 import type { StrayTag } from '../../immich/models/stray-tag'
 import type { ServerLimits } from '../../pixelfed/models/server-limits'
+import type { DeliveryView } from './delivery-view'
+import type { EarlierPostView } from './earlier-post-view'
+import type { PublishedPostView } from './published-post-view'
 
 export interface GroupPhotoView {
   assetId: string
@@ -10,6 +13,8 @@ export interface GroupPhotoView {
   otherTags: readonly string[]
   altText: string
   preparedKey: string
+  /** Newest first. */
+  earlierPosts: readonly EarlierPostView[]
 }
 
 export interface GroupView {
@@ -24,6 +29,8 @@ export interface GroupView {
   /** In the order they go. */
   photos: readonly GroupPhotoView[]
   videoCount: number
+  /** Null when it was never sent. */
+  delivery: DeliveryView | null
 }
 
 export interface PostsView {
@@ -40,4 +47,6 @@ export interface PostsView {
   tagPattern: { shape: string; example: string }
   /** Set by a refresh that could not read the server's limits. */
   limitsWarning: string | null
+  /** The published posts, newest first. Empty without limits, as groups is. */
+  history: readonly PublishedPostView[]
 }

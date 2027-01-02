@@ -44,3 +44,13 @@ export function aDelivery(fields: Partial<Delivery> = {}): Delivery {
     ...fields,
   }
 }
+
+/** By its first attempt, which sent photo-1. */
+export function aPublishedDelivery(fields: Partial<Delivery> = {}): Delivery {
+  const published = {
+    link: 'https://pixelfed.example/p/ada/77',
+    at: '2027-01-02T10:00:03.000Z',
+    attemptId: 1,
+  }
+  return aDelivery({ state: 'published', published, ...fields })
+}
