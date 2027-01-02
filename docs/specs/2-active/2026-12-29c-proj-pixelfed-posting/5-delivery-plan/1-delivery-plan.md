@@ -9,16 +9,16 @@ The order the work is built in, and why. A work item is a feature, or enabling w
 
 ## Releases
 
-| Order | Work item                                                                       | What the user can do after it                       | First step                                      |
-|-------|---------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------------------------------|
-| 1     | [Connecting Pixelfed](../6-work-items/1-connecting-pixelfed/index.md)           | Connect their account                               | Built                                           |
-| 2     | [Groups and captions](../6-work-items/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Built                                           |
-| 3     | [Shared grid](../6-work-items/8-shared-grid/index.md)                           | Nothing new. It makes Ungrouped possible            | Built                                           |
-| 4     | [Ungrouped](../6-work-items/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Review the requirements                         |
-| 5     | [Publishing](../6-work-items/3-publishing/index.md)                             | Post a group. The first release is complete         | Review the requirements, then revise the design |
-| 6     | [Suggested text and Inbox](../6-work-items/7-suggested-text-and-inbox/index.md) | Review text instead of writing it                   | Review the requirements                         |
-| 7     | [Queue and schedule](../6-work-items/6-queue-and-schedule/index.md)             | Approve many groups, and let them go out over weeks | Review the requirements                         |
-| 8     | [Settings](../6-work-items/4-settings/index.md)                                 | Change the key and the tag pattern on the page      | Review the requirements                         |
+| Order | Work item                                                                       | What the user can do after it                       | First step              |
+|-------|---------------------------------------------------------------------------------|-----------------------------------------------------|-------------------------|
+| 1     | [Connecting Pixelfed](../6-work-items/1-connecting-pixelfed/index.md)           | Connect their account                               | Built                   |
+| 2     | [Groups and captions](../6-work-items/2-groups-and-captions/index.md)           | See groups as they will be posted, and write text   | Built                   |
+| 3     | [Shared grid](../6-work-items/8-shared-grid/index.md)                           | Nothing new. It makes Ungrouped possible            | Built                   |
+| 4     | [Ungrouped](../6-work-items/5-ungrouped/index.md)                               | Group photos without opening Immich                 | Built                   |
+| 5     | [Publishing](../6-work-items/3-publishing/index.md)                             | Post a group. The first release is complete         | Built                   |
+| 6     | [Suggested text and Inbox](../6-work-items/7-suggested-text-and-inbox/index.md) | Review text instead of writing it                   | Review the requirements |
+| 7     | [Queue and schedule](../6-work-items/6-queue-and-schedule/index.md)             | Approve many groups, and let them go out over weeks | Review the requirements |
+| 8     | [Settings](../6-work-items/4-settings/index.md)                                 | Change the key and the tag pattern on the page      | Review the requirements |
 
 The first five are the first release: the first version in which the user can take photos from Immich to Pixelfed without leaving Cullgull, one post at a time. Built one at a time, they follow the order [P1](../2-requirements/4-decisions.md#p1-into-which-features-is-the-work-split-resolved-2027-01-01) settled. [P3](2-decisions.md) settled the order of the last three.
 
@@ -52,16 +52,14 @@ flowchart LR
     Suggested -->|"failed and unknown posts, Settings page"| Publishing
 
     classDef built fill:#1b5e20,stroke:#81c784,color:#ffffff
-    classDef first fill:#0d47a1,stroke:#90caf9,color:#ffffff
     classDef after fill:#8a3b00,stroke:#ffb74d,color:#ffffff
-    class Connecting,Groups,Grid built
-    class Ungrouped,Publishing first
+    class Connecting,Groups,Grid,Ungrouped,Publishing built
     class Queue,Suggested,Settings after
 ```
 
 Arrows: uses-relationship (client to supplier). Each points from a work item to one it uses, labelled with what it uses. Queue and schedule points to Publishing, so Publishing has to be built first. What is built first is therefore on the right.
 
-Colours: Green: built. Blue: the rest of the first release. Orange: after the first release.
+Colours: Green: built, which is the first release. Orange: after the first release.
 
 | Work item                   | Input                                              | Output                                                                                                      |
 |-----------------------------|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
