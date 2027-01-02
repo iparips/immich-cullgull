@@ -66,6 +66,8 @@ Where it is built:
 - PhotoMenuTarget.build passes its photoId. Its own signature stays.
 - src/culling/page/views/grid/album-menu/tests/album-menu.test.tsx:26 and ticked-albums.test.tsx:23 pass the first of their photos.
 
+GridScreen (Shared), in src/shared/photo-grid/drawing/grid-screen.ts, reads --covered-height off the list: how much of the window's top a bar covers. GridScreen.isWhollyShown and GridScreen.getScrollTo leave that much free. Without it, the focus could stop under the toolbar of Ungrouped. Culling sets none, so its grid is unchanged.
+
 src/shared/photo-grid/index.ts also exports useModal and usePhotoSelection (Shared), which exist.
 
 ## Rules

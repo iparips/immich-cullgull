@@ -26,11 +26,12 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 - [3-tagging.md](2-design/3-tagging.md) - what is written to Immich, failures half-way, and "Undo"
 - [4-pages.md](2-design/4-pages.md) - what each page shows and says
 - [5-tasks-and-docs.md](2-design/5-tasks-and-docs.md) - the commits, and the text of the docs
-- [6-decisions.md](2-design/6-decisions.md) - one settled decision, on two departures from the wireframe, and the assumptions
+- [6-decisions.md](2-design/6-decisions.md) - two settled decisions, on two departures from the wireframe and on what "Undo" selects, and the assumptions
 - [7-review.md](2-design/7-review.md) - what the review of the design found
 - [interfaces](2-design/interfaces/1-index.md) - every class, type and changed signature
 - [unit-tests](2-design/unit-tests/1-index.md) - the test plan
 - [wireframes](2-design/wireframes/1-index.md) - every view it adds or changes
 - [1-prompt.md](3-build/1-prompt.md) - starts the session that builds the design
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the session that reviews the build
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did otherwise than designed, and what it fixed
 - [Its user flow](../../3-wireframes/1-index.md#ungrouped) - the wireframes, step by step
