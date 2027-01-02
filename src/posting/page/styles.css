@@ -425,6 +425,29 @@ kbd {
   width: 140px;
 }
 
+.show-published {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* The tick before it takes the free room. */
+.show-published + .thumbnail-size {
+  margin-left: 0;
+}
+
+.published-day {
+  display: -webkit-box;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 14px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .ungrouped .grid {
   /* GridScreen scrolls the focus clear of the toolbar. */
   --covered-height: var(--toolbar-height);

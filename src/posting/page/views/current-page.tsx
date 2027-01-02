@@ -35,7 +35,7 @@ export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode 
     case 'groups':
       return <GroupsPage {...{ api, posts, view, times }} />
     case 'ungrouped':
-      return <UngroupedPage {...{ posts, view, grouping, pattern }} />
+      return <UngroupedPage {...{ posts, view, grouping, pattern, times }} />
     case 'history':
       return <HistoryPage history={view.history} openId={address.postId} times={times} />
     case 'settings':
