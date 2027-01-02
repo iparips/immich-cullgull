@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ImmichError } from '../../../shared/immich'
 import { MistralError } from '../../../shared/mistral'
-import type { ApiRoutes } from '../routes/api-routes'
+import type { ApiRouter } from '../controllers/api-router'
 import { PageServer } from '../page-server'
 import { PageFileReader } from '../page-file-reader'
 import { RequestGuard, StaticFiles } from '../../../shared/server'
@@ -10,12 +10,12 @@ import { MoveRefusal } from '../moves/move-refusal'
 
 describe('PageServer', () => {
   describe('handle', () => {
-    const routes = { handle: vi.fn<ApiRoutes['handle']>() }
+    const router = { handle: vi.fn<ApiRouter['handle']>() }
     const files = new StaticFiles('/nowhere')
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PageServer(
       new RequestGuard(['localhost:2285'], 'the culling page'),
-      routes as unknown as ApiRoutes,
+      router as unknown as ApiRouter,
       new PageFileReader(files),
       logger,
     )
@@ -29,14 +29,14 @@ describe('PageServer', () => {
 
     beforeEach(() => {
       vi.clearAllMocks()
-      routes.handle.mockReset().mockResolvedValue(null)
+      router.handle.mockReset().mockResolvedValue(null)
       vi.spyOn(files, 'read').mockResolvedValue(null)
     })
 
     it('answers 403 and calls no route when the guard refuses', async () => {
       const response = await send('/api/albums', {}, 'evil.test')
 
-      expect(routes.handle).not.toHaveBeenCalled()
+      expect(router.handle).not.toHaveBeenCalled()
       expect(logger.warn).toHaveBeenCalledWith(
         'Refused: GET /api/albums, This address is not the culling page.',
       )
@@ -45,7 +45,7 @@ describe('PageServer', () => {
 
     it("returns the route's answer when one matches", async () => {
       const answer = Response.json([])
-      routes.handle.mockResolvedValue(answer)
+      router.handle.mockResolvedValue(answer)
 
       expect(await send('/api/albums')).toBe(answer)
     })
@@ -68,7 +68,7 @@ describe('PageServer', () => {
       const applyMarks = () => send('/api/albums/album-1/apply-marks', { method: 'POST' })
 
       it('answers 409 with the reason when it is refused', async () => {
-        routes.handle.mockRejectedValue(new MoveRefusal('Trash is off.'))
+        router.handle.mockRejectedValue(new MoveRefusal('Trash is off.'))
 
         const response = await applyMarks()
 
@@ -81,7 +81,7 @@ describe('PageServer', () => {
 
       it('logs the counts when every photo moved', async () => {
         const outcome = { trashedIds: ['a', 'b'], archivedIds: ['c'], keptIds: [], failure: null }
-        routes.handle.mockResolvedValue(Response.json(outcome))
+        router.handle.mockResolvedValue(Response.json(outcome))
 
         const response = await applyMarks()
 
@@ -98,7 +98,7 @@ describe('PageServer', () => {
           keptIds: ['b', 'c'],
           failure: 'Immich said no',
         }
-        routes.handle.mockResolvedValue(Response.json(outcome))
+        router.handle.mockResolvedValue(Response.json(outcome))
 
         const response = await applyMarks()
 
@@ -110,7 +110,7 @@ describe('PageServer', () => {
 
       it('logs the counts of an archive too', async () => {
         const outcome = { trashedIds: [], archivedIds: ['a'], keptIds: [], failure: null }
-        routes.handle.mockResolvedValue(Response.json(outcome))
+        router.handle.mockResolvedValue(Response.json(outcome))
 
         await send('/api/albums/album-1/archive', { method: 'POST' })
 
@@ -120,7 +120,7 @@ describe('PageServer', () => {
       })
 
       it('logs no counts when the request was malformed', async () => {
-        routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
+        router.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
 
         expect((await applyMarks()).status).toBe(400)
         expect(logger.info).not.toHaveBeenCalled()
@@ -143,7 +143,7 @@ describe('PageServer', () => {
       it.each(['/api/albums/album-1/photos', '/api/albums'])(
         'logs the counts and returns the outcome from %s',
         async (path) => {
-          routes.handle.mockResolvedValue(Response.json(outcome))
+          router.handle.mockResolvedValue(Response.json(outcome))
 
           const response = await send(path, { method: 'POST' })
 
@@ -157,7 +157,7 @@ describe('PageServer', () => {
 
       it('also warns with the cause when the last album was not saved', async () => {
         const rememberFailure = 'disk full'
-        routes.handle.mockResolvedValue(Response.json({ ...outcome, rememberFailure }))
+        router.handle.mockResolvedValue(Response.json({ ...outcome, rememberFailure }))
 
         await send('/api/albums', { method: 'POST' })
 
@@ -165,7 +165,7 @@ describe('PageServer', () => {
       })
 
       it('logs no counts when the request was malformed', async () => {
-        routes.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
+        router.handle.mockResolvedValue(Response.json({ message: 'Bad ID' }, { status: 400 }))
 
         await send('/api/albums/album-1/photos', { method: 'POST' })
 
@@ -173,7 +173,7 @@ describe('PageServer', () => {
       })
 
       it('logs nothing when the albums are only listed', async () => {
-        routes.handle.mockResolvedValue(Response.json([]))
+        router.handle.mockResolvedValue(Response.json([]))
 
         await send('/api/albums')
 
@@ -204,7 +204,7 @@ describe('PageServer', () => {
         isMerged: true,
       }
       const readWeeklyPicks = (body: object, status = 200) => {
-        routes.handle.mockResolvedValue(Response.json(body, { status }))
+        router.handle.mockResolvedValue(Response.json(body, { status }))
         return send('/api/weekly-picks', { method: 'POST' })
       }
 
@@ -242,7 +242,7 @@ describe('PageServer', () => {
     })
 
     it('answers 502 with the message, and logs it, when Mistral fails', async () => {
-      routes.handle.mockRejectedValue(new MistralError('Mistral rejected the API key', 401))
+      router.handle.mockRejectedValue(new MistralError('Mistral rejected the API key', 401))
 
       const response = await send('/api/weekly-picks', { method: 'POST' })
 
@@ -254,7 +254,7 @@ describe('PageServer', () => {
     })
 
     it('answers 502 with the message, and logs it, when Immich fails', async () => {
-      routes.handle.mockRejectedValue(new ImmichError('Immich rejected the API key', 401))
+      router.handle.mockRejectedValue(new ImmichError('Immich rejected the API key', 401))
 
       const response = await send('/api/albums')
 
@@ -266,7 +266,7 @@ describe('PageServer', () => {
     })
 
     it('logs no error when the browser aborts an image', async () => {
-      routes.handle.mockRejectedValue(new DOMException('Aborted', 'AbortError'))
+      router.handle.mockRejectedValue(new DOMException('Aborted', 'AbortError'))
 
       await send('/api/photos/1/preview', { signal: AbortSignal.abort() })
 
@@ -275,7 +275,7 @@ describe('PageServer', () => {
 
     it('answers 500 without the details, and logs them, on an unexpected error', async () => {
       const error = new Error('a private detail')
-      routes.handle.mockRejectedValue(error)
+      router.handle.mockRejectedValue(error)
 
       const response = await send('/api/albums')
 

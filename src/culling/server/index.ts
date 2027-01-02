@@ -2,20 +2,20 @@
  * PageServer
  *   +--> shared/server.RequestGuard
  *   +--> PageFileReader --> shared/server.StaticFiles --> [Built page files]
- *   +--> ApiRoutes
+ *   +--> ApiRouter
  *   +--> AnswerLogger
- * ApiRoutes
- *   +--> AlbumRoutes, PhotoRoutes, AlbumAddRoutes, AlbumRemovalRoutes
- *   +--> CropRoutes, WeeklyPicksRoutes
+ * ApiRouter
+ *   +--> AlbumController, PhotoController, AlbumAddController, AlbumRemovalController
+ *   +--> CropController, WeeklyPicksController
  *
  * Albums and marks:
  *
- * AlbumRoutes
+ * AlbumController
  *   +--> MarkRepository, PhotoMover
  *   +--> shared/immich.AlbumReader --> [Immich API]
  *   +--> immich.OtherAlbumsReader, immich.AssetTrasher --> [Immich API]
  *   +--> photo-ids.PhotoIdRepository --> [State folder]
- * PhotoRoutes
+ * PhotoController
  *   +--> MarkRepository, MoveUndoer
  *   +--> immich.FavouriteRepository, shared/immich.ImageReader --> [Immich API]
  *   +--> photo-ids.PhotoIdRepository --> [State folder]
@@ -39,17 +39,17 @@
  *
  * Adding to albums:
  *
- * AlbumAddRoutes
+ * AlbumAddController
  *   +--> AlbumAdder, RecentAlbumRepository
  *   +--> immich.AddableAlbumReader --> [Immich API]
  * AlbumAdder
  *   +--> RecentAlbumRepository --> [State folder]
  *   +--> immich.AlbumWriter --> [Immich API]
- * AlbumRemovalRoutes --> AlbumRemover --> immich.AlbumWriter --> [Immich API]
+ * AlbumRemovalController --> AlbumRemover --> immich.AlbumWriter --> [Immich API]
  *
  * Crops:
  *
- * CropRoutes --> CropService --> CropSourceReader, PhotoEditor, PhotoReplacer
+ * CropController --> CropService --> CropSourceReader, PhotoEditor, PhotoReplacer
  * CropSourceReader --> immich.AssetReader, immich.EditRepository --> [Immich API]
  * PhotoEditor
  *   +--> RedrawWaiter --> immich.AssetReader --> [Immich API]
@@ -72,7 +72,7 @@
  *
  * Weekly picks:
  *
- * WeeklyPicksRoutes --> WeeklyPicksReader --> ScreenshotReader, PickMerger
+ * WeeklyPicksController --> WeeklyPicksReader --> ScreenshotReader, PickMerger
  * ScreenshotReader
  *   +--> shared/immich.ImageReader --> [Immich API]
  *   +--> shared/mistral.MistralRequestSender --> [Mistral API]
@@ -90,8 +90,8 @@ export { LevelledPhotoMaker } from './crops/replacing/levelled-photo-maker'
 export { NewPhotoRepository } from './crops/replacing/new-photo-repository'
 export { OriginalRetirer } from './crops/replacing/original-retirer'
 export { PhotoReplacer } from './crops/replacing/photo-replacer'
-export { ApiRoutes } from './routes/api-routes'
-export type { ApiServices } from './routes/route'
+export { ApiRouter } from './controllers/api-router'
+export type { ApiServices } from './controllers/route'
 export { FavouritePickRepository } from './favourite-pick-repository'
 export { MarkRepository } from './mark-repository'
 export { CULL_TAG, PICK_TAG } from './mark-tags'
@@ -102,7 +102,7 @@ export { PageFileReader } from './page-file-reader'
 export { PageServer } from './page-server'
 export { PhotoMover } from './moves/photo-mover'
 export { PAGE_PORT, ServerConfig } from './server-config'
-export { WEEKLY_PICKS_PATH } from './routes/weekly-picks-routes'
+export { WEEKLY_PICKS_PATH } from './controllers/weekly-picks-controller'
 export { PickMerger } from './weekly-picks/pick-merger'
 export { ScreenshotReader } from './weekly-picks/screenshot-reader'
 export { WeeklyPicksReader } from './weekly-picks/weekly-picks-reader'
