@@ -124,6 +124,31 @@ describe('UngroupedPage', () => {
     await screen.findByRole('button', { name: 'Refresh' })
   })
 
+  it('disables "Group" while the album is read again', async () => {
+    const fake = await renderUngrouped(aLooseView('abc'))
+    fake.refresh.mockReturnValue(new Promise(() => {}))
+    clickPhoto('a')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Refresh' }))
+
+    const group = screen.getByRole<HTMLButtonElement>('button', { name: 'Group 1 photo G' })
+    expect(group.disabled).toBe(true)
+  })
+
+  it('selects the photos again when undoing brings them back', async () => {
+    const fake = await renderUngrouped(aLooseView('abc', { groups: [aGroupView()] }))
+    fake.addPhotos.mockResolvedValue(aGroupingAnswer({ view: aLooseView('c'), changedIds: ['a'] }))
+    clickPhoto('a')
+    fireEvent.contextMenu(screen.getByAltText('a.jpg'))
+    fireEvent.click(screen.getByRole('button', { name: /^Add to/ }))
+    await waitFor(() => expect(readShown()).toEqual(['c']))
+
+    press('z')
+
+    await waitFor(() => expect(readShown()).toEqual(['a', 'b', 'c']))
+    expect(readSelected()).toEqual(['a'])
+  })
+
   it('disables "Group" and "Refresh" while a change runs', async () => {
     const fake = await renderUngrouped(aLooseView('abc', { groups: [aGroupView()] }))
     fake.addPhotos.mockReturnValue(new Promise(() => {}))

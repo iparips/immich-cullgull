@@ -120,6 +120,21 @@ describe('AlbumImporter', () => {
         expect(readSaved().tags).toEqual([])
       })
 
+      it('waits for an import under way before it changes anything', async () => {
+        const earlier = Promise.withResolvers<AlbumGroups>()
+        reader.readGroups.mockReturnValueOnce(earlier.promise)
+        changeFn.mockResolvedValue(change)
+
+        const imports = [importer.importChosen(), importer.importAfter(changeFn)]
+        await new Promise((resolveFn) => setTimeout(resolveFn))
+        const changeCount = changeFn.mock.calls.length
+        earlier.resolve(trams)
+        await Promise.all(imports)
+
+        expect(changeCount).toBe(0)
+        expect(readSaved().tags).toEqual([])
+      })
+
       it('returns the error and an empty change, and still reads, when the change fails', async () => {
         changeFn.mockRejectedValue(failure)
 

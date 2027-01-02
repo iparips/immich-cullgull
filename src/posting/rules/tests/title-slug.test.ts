@@ -8,6 +8,8 @@ describe('TitleSlug', () => {
       ['Café  del/Mar!', 'cafe-del-mar'],
       ['हिन्दी गली', 'हिन्दी-गली'],
       ['Øresund', 'øresund'],
+      ['Night ❤️ market ❤️', 'night-market'],
+      ['1️⃣ tram', '1-tram'],
       ['!!!', ''],
     ])('turns %s into "%s"', (title, slug) => {
       expect(TitleSlug.build(title)).toBe(slug)

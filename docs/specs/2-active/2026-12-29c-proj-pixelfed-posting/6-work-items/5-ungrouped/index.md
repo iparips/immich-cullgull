@@ -13,7 +13,7 @@ Active.
 |--------------|------------|--------------------------|
 | Requirements | 2027-01-02 | 9: 9 fixed               |
 | Design       | 2027-01-02 | 12: 11 fixed, 1 rejected |
-| Build        | no         |                          |
+| Build        | 2027-01-02 | 6: 6 fixed               |
 
 Ungrouped shows the photos of the album that are in no group. The user selects several and names a group, which tags them in Immich. It leaves groups ready for text. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
@@ -34,4 +34,6 @@ Ungrouped shows the photos of the album that are in no group. The user selects s
 - [1-prompt.md](3-build/1-prompt.md) - starts the session that builds the design
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the session that reviews the build
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did otherwise than designed, and what it fixed
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, and the gaps
 - [Its user flow](../../3-wireframes/1-index.md#ungrouped) - the wireframes, step by step

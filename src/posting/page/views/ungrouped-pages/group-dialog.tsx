@@ -35,7 +35,11 @@ export function GroupDialog(props: GroupDialogProps): ReactNode {
     const change = group
       ? grouping.addPhotos(group, assetIds)
       : grouping.makeGroup(sentName, assetIds)
-    void change.then(onClose, (error: Error) => setRefusal(error.message))
+    void change.then(onClose, (error: Error) => {
+      // The user can close the dialog before the answer comes.
+      if (dialogRef.current) setRefusal(error.message)
+      else grouping.showRefusal(error)
+    })
   }
   const mainLabel = group ? `Add to ${GroupContents.getTitle(group)}` : 'Group'
   return (

@@ -84,6 +84,16 @@ describe('PostingServer', () => {
       },
     )
 
+    it('logs no error when the browser no longer waits for a picture', async () => {
+      answerFn.mockRejectedValue(new DOMException('Aborted', 'AbortError'))
+      const init = { headers: { host }, signal: AbortSignal.abort() }
+
+      await server.handle(new Request(`http://${host}/pixelfed/callback`, init))
+
+      expect(answerFn).toHaveBeenCalled()
+      expect(logger.error).not.toHaveBeenCalled()
+    })
+
     it.each([
       ['TypeError', new TypeError('a detail')],
       ['string', 'a detail'],

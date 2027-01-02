@@ -19,9 +19,15 @@ export class GroupNameHint {
   }
 
   private describeUnfit({ title, slug }: GroupNameState): string | null {
-    if (slug.trim() !== '') return `A slug looks like ${this.pattern.exampleSlug}.`
-    if (title.trim() === '') return null
-    return 'Type a slug too: this title has no letter or number.'
+    if (slug.trim() === '' && title.trim() === '') return null
+    return slug.trim() === '' && this.leavesNoSlug(title)
+      ? 'Type a slug too: this title has no letter or number.'
+      : `A slug looks like ${this.pattern.exampleSlug}.`
+  }
+
+  /** In any month. */
+  private leavesNoSlug(title: string): boolean {
+    return this.pattern.buildSlug(title, new Date()) === ''
   }
 
   private static describeTagInUse(group: GroupView): string {
