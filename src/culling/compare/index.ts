@@ -4,9 +4,8 @@
  *   +--> PixelBudget
  *   +--> [Cullgull's server]
  * PhotoDecoder --> DecodedPhoto
- * TileGrid --> PhotoPlacement
- * LayerChooser
- * Viewport
+ * TileGrid --> PhotoPlacement --> Viewport
+ * LayerChooser --> DecodedPhoto
  */
 export { DecodedPhoto } from './decoded-photo'
 export { FullSizeLoader } from './full-size-loader'

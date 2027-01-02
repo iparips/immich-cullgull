@@ -23,7 +23,13 @@ export interface ListedPhoto {
   listed: readonly Photo[]
 }
 
-/** What each key and button does while one photo fills the window. */
+/**
+ * Does what each key and button asks for while one photo fills the window.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class PhotoActions {
   readonly groupIndex: number | null
   readonly previous: Photo | undefined

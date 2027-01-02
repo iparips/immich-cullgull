@@ -14,7 +14,14 @@ const ZOOM_STEP = 1.2
 const TILT_STEP = 0.1
 const LARGE_TILT_STEP = 1
 
-/** What each key and button does in the crop tool. None of them acts while a crop is saved. */
+/**
+ * Does what each key and button in the crop tool asks for. None of them acts while a crop is
+ * saved.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class CropActions {
   constructor(
     private readonly session: CullSession,

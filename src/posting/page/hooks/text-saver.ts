@@ -3,7 +3,12 @@ export type SaveState =
 
 const PAUSE_MS = 500
 
-/** Saves one text half a second after its last change, or at once when told to. */
+/**
+ * Saves one text half a second after its last change, or at once when told to.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ */
 export class TextSaver {
   /** Null when nothing typed is left to send. */
   private unsent: string | null = null
