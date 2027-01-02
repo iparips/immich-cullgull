@@ -17,6 +17,7 @@ export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPosts
     ...mockPosts(api, postsView),
     ...mockGrouping(api, postsView),
     ...mockPublishing(api, postsView),
+    ...mockSuggesting(api, postsView),
   }
 }
 
@@ -39,6 +40,16 @@ function mockPublishing(api: PostsApi, postsView: PostsView) {
     publish: vi.spyOn(api, 'publish').mockResolvedValue(postsView),
     checkAgain: vi.spyOn(api, 'checkAgain').mockResolvedValue(postsView),
     readDeliveries: vi.spyOn(api, 'readDeliveries').mockResolvedValue([]),
+  }
+}
+
+function mockSuggesting(api: PostsApi, postsView: PostsView) {
+  return {
+    // Unanswered, or the first view would come back over each change a test makes.
+    openGroup: vi.spyOn(api, 'openGroup').mockReturnValue(new Promise(() => {})),
+    suggest: vi.spyOn(api, 'suggest').mockResolvedValue(postsView),
+    undoSuggestion: vi.spyOn(api, 'undoSuggestion').mockResolvedValue(postsView),
+    readSuggestions: vi.spyOn(api, 'readSuggestions').mockResolvedValue([]),
   }
 }
 

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aGroupView, aPostsView } from '../../../../testUtils/a-posts-view'
+import { aSuggestionView } from '../../../../testUtils/a-suggestion'
 import type { DeliveryView } from '../../../../wire/models/delivery-view'
 import { usePosts } from '../../use-posts'
 
@@ -68,6 +69,56 @@ describe('usePosts, as it follows what is published', () => {
     await wait(5000)
 
     expect(fake.readDeliveries).toHaveBeenCalledTimes(2)
+  })
+
+  describe('when Mistral writes for a group', () => {
+    const aWrittenView = (awaitedCount: number, delivery: DeliveryView | null = null) => {
+      const suggestion = aSuggestionView({ state: 'writing', awaitedCount })
+      const written = aGroupView({ postId: 13, suggestion })
+      return aPostsView({ groups: [aGroupView({ postId: 12, delivery }), written] })
+    }
+    const renderWriting = async (delivery: DeliveryView | null = null) => {
+      const { fake, result, wait } = await renderPosts(null)
+      fake.readDeliveries.mockResolvedValue(delivery ? [{ postId: 12, delivery }] : [])
+      fake.readSuggestions.mockResolvedValue([{ postId: 13, awaitedCount: 2 }])
+      act(() => result.current.showView(aWrittenView(2, delivery)))
+      return { fake, result, wait }
+    }
+
+    it('reads after two seconds, and not the view while the number of texts stays', async () => {
+      const { fake, wait } = await renderWriting()
+
+      await wait(1999)
+      expect(fake.readSuggestions).not.toHaveBeenCalled()
+      await wait(1)
+      await wait(2000)
+
+      expect(fake.readSuggestions).toHaveBeenCalledTimes(2)
+      expect(fake.readPosts).not.toHaveBeenCalled()
+    })
+
+    it.each([
+      ['another text was written', [{ postId: 13, awaitedCount: 1 }]],
+      ['the writing ended', []],
+    ])('reads the view once %s', async (_, progress) => {
+      const { fake, result, wait } = await renderWriting()
+      const changed = aPostsView({ groups: [aGroupView({ caption: 'Suggested' })] })
+      fake.readSuggestions.mockResolvedValue(progress)
+      fake.readPosts.mockResolvedValue(changed)
+
+      await wait(2000)
+
+      expect(result.current.view).toEqual(changed)
+    })
+
+    it('reads each second while another group is publishing', async () => {
+      const { fake, wait } = await renderWriting(sending(0))
+
+      await wait(1000)
+      await wait(1000)
+
+      expect(fake.readSuggestions).toHaveBeenCalledTimes(2)
+    })
   })
 
   it('reads again when a read failed', async () => {

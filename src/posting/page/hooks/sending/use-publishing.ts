@@ -4,6 +4,7 @@ import { PostChecker } from '../../../rules'
 import type { ConnectionView } from '../../../wire/models/connection-view'
 import type { GroupPhotoView, GroupView } from '../../../wire/models/posts-view'
 import type { Posts } from '../use-posts'
+import { useSending } from './use-sending'
 
 export type PageAccount = NonNullable<ConnectionView['account']>
 
@@ -25,21 +26,22 @@ export interface Publishing {
 
 /** Sends what is on the screen, and nothing the user did not see. */
 export function usePublishing(posts: Posts, group: GroupView, limits: ServerLimits): Publishing {
-  const [isConfirming, setIsConfirming] = useState(false)
+  // Kept as it was, since a suggestion can come while the confirmation is open.
+  const [asked, setAsked] = useState<GroupView | null>(null)
   const { run, ...sending } = useSending()
-  const { postId, caption } = group
-  const sentPhotos = new PostChecker(limits).listSentPhotos(group)
+  const { postId, caption } = asked ?? group
+  const sentPhotos = new PostChecker(limits).listSentPhotos(asked ?? group)
   const confirm = ({ username, server }: PageAccount) => {
-    setIsConfirming(false)
+    setAsked(null)
     const photos = sentPhotos.map(describePhoto)
     run(posts.publish(postId, { username, server, caption, photos }))
   }
   return {
     ...sending,
-    isConfirming,
+    isConfirming: asked !== null,
     sentPhotos,
-    askToConfirm: () => setIsConfirming(true),
-    cancel: () => setIsConfirming(false),
+    askToConfirm: () => setAsked(group),
+    cancel: () => setAsked(null),
     confirm,
     checkAgain: () => run(posts.checkAgain(postId)),
   }
@@ -47,17 +49,4 @@ export function usePublishing(posts: Posts, group: GroupView, limits: ServerLimi
 
 function describePhoto({ assetId, altText, preparedKey }: GroupPhotoView) {
   return { assetId, altText, preparedKey }
-}
-
-function useSending() {
-  const [isSending, setIsSending] = useState(false)
-  const [refusal, setRefusal] = useState<string | null>(null)
-  const run = (answer: Promise<void>) => {
-    setRefusal(null)
-    setIsSending(true)
-    void answer
-      .catch((error: Error) => setRefusal(error.message))
-      .finally(() => setIsSending(false))
-  }
-  return { isSending, refusal, run }
 }

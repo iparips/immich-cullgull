@@ -66,8 +66,9 @@ export function PhotoCard(props: PhotoCardProps): ReactNode {
         limit={limits.maxAltCharacters}
         placeholder="Alt text"
         isReadOnly={props.isLocked}
+        isSuggested={photo.isSuggested}
         onType={(text) => posts.typeAltText(postId, assetId, text)}
-        saveFn={(text) => api.saveAltText(postId, assetId, text)}
+        saveFn={(text) => posts.saveText(postId, assetId, text)}
       />
       {!isSent && (
         <p className="unsent">

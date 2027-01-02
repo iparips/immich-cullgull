@@ -56,6 +56,14 @@ suggested text: its box is marked, and typing takes the mark off
 to review: says so beside Caption and in the heading
 ```
 
+## PublishDialog
+
+Test file: views/sending/tests/publish-dialog.test.tsx
+
+```text
+suggestion that comes while it is open: is not sent
+```
+
 ## SettingsPage
 
 Test file: views/tests/settings-page.test.tsx

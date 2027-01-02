@@ -52,6 +52,11 @@ export class ReviewPlace { // review-place.ts, static
   /** Such as 1 of 3 groups to review. Null when this one is not to review. */
   static describe(groups: readonly GroupView[], postId: number): string | null {}
 }
+export class MistralLine { // mistral-line.ts, static
+  static readonly noKey: string
+  /** That it is writing, or why it failed. Null when there is nothing to say. */
+  static describe(suggestion: SuggestionView | null): string | null {}
+}
 export class AccessLine { // access-line.ts, static. Takes STATUS_LINES out of account-summary.tsx
   static describe(account: PageAccount, times: ZonedTimes): string {}
 }
@@ -61,9 +66,7 @@ export class AccessLine { // access-line.ts, static. Takes STATUS_LINES out of a
 
 ```typescript
 export class TypedTexts { // typed-texts.ts
-  /** Drops the typed text when it still equals the one saved. */
-  forget(postId: number, key: TextKey, saved: string): TypedTexts {} // new
-  /** What is typed for that post and not saved. */
+  forget(postId: number, key: TextKey, saved: string): TypedTexts {} // new. Drops it when it still equals the one saved
   listUnsaved(postId: number): SuggestionRequest['unsaved'] {} // new
 }
 export interface TypedTextsState { forget: (postId: number, key: TextKey, saved: string) => void } // gains it
@@ -71,13 +74,13 @@ export class SavedTextWriter { // saved-text-writer.ts, static
   /** The view as the server has it once the text is saved. */
   static write(view: PostsView, postId: number, key: TextKey, text: string): PostsView {}
 }
+export function useGroupTexts(api: PostsApi, reading: Reading): GroupTexts {} // use-group-texts.ts: typed, saveText, suggest
+export function useSending(): Sending {} // sending/use-sending.ts, out of usePublishing. useSuggesting shares it
 export interface Posts { // use-posts.ts, gains
-  /** Saves, then shows it as saved. Throws when it was not. */
-  saveText: (postId: number, key: TextKey, text: string) => Promise<void>
+  saveText: (postId: number, key: TextKey, text: string) => Promise<void> // then shows it. Throws when it was not saved
   suggest: (postId: number, isAgain: boolean) => Promise<void>
   undoSuggestion: (postId: number) => Promise<void>
-  /** Shows what the server did. Never throws. */
-  openGroup: (postId: number) => void
+  openGroup: (postId: number) => void // shows what the server did. Never throws
   saveSuggests: (isOn: boolean) => Promise<void>
 }
 export type PageAddress = { page: 'inbox' } // use-address.ts, gains it
@@ -85,8 +88,7 @@ export class GroupSuggestions { // suggesting/group-suggestions.ts
   constructor(progress: readonly GroupProgress[]) {}
   hasProgressOf(view: PostsView): boolean {}
 }
-/** Was usePublishingPoll. */
-export function useProgressPoll(api: PostsApi, view: PostsView | null, reading: Reading): void {} // sending/use-progress-poll.ts
+export function useProgressPoll(api: PostsApi, view: PostsView | null, reading: Reading): void {} // sending/use-progress-poll.ts, was usePublishingPoll
 /** Tells the server that the group is open, again when its photos or their order change. */
 export function useOpenedGroup(posts: Posts, group: GroupView): void {} // suggesting/use-opened-group.ts
 export interface Suggesting { // suggesting/use-suggesting.ts

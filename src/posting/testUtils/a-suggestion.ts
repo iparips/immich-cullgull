@@ -1,4 +1,5 @@
 import type { Suggestion, TextState } from '../suggestions/models/suggestion'
+import type { SuggestionView } from '../wire/models/suggestion-view'
 
 /** Of the caption, empty and not awaited, unless given. */
 export function aTextState(fields: Partial<TextState> = {}): TextState {
@@ -23,6 +24,22 @@ export function aSuggestion(fields: Partial<Suggestion> = {}): Suggestion {
     hasWritten: false,
     isToReview: false,
     texts: [],
+    ...fields,
+  }
+}
+
+/** Written and reviewed, with nothing to undo. awaitedCount follows awaitedKeys unless given. */
+export function aSuggestionView(fields: Partial<SuggestionView> = {}): SuggestionView {
+  const { awaitedKeys = [] } = fields
+  return {
+    state: 'idle',
+    failure: null,
+    awaitedCount: awaitedKeys.length,
+    awaitedKeys,
+    isCaptionSuggested: false,
+    isToReview: false,
+    hasWritten: true,
+    canUndo: false,
     ...fields,
   }
 }

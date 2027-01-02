@@ -386,6 +386,33 @@ a.button:hover {
   min-height: 84px;
 }
 
+.caption-heading,
+.suggestion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.suggestion {
+  justify-content: end;
+  margin-left: auto;
+}
+
+.suggestion span:not([data-warns='true']) {
+  color: var(--muted);
+}
+
+.to-review {
+  color: var(--accent);
+}
+
+/* A shadow, since a wider border would move the text. */
+textarea[data-suggested='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
 /* Read aloud, and not shown. */
 .unseen {
   position: absolute;

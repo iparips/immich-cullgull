@@ -17,6 +17,13 @@ No decision is open. These are the choices the design made, and what it rests on
 | How a stale answer is known                    | A run's number, and a flag on each text               | Cancelling the request needs a live handle for each group, and would not help after a restart                           |
 | How the page follows the writing               | The poll that follows publishing                      | A second timer would restart at every new view, and never fire while another group publishes                            |
 
+## Choices The Build Made
+
+| Choice                                                | Taken                              | Why not the other                                                            |
+|-------------------------------------------------------|------------------------------------|------------------------------------------------------------------------------|
+| What is sent when a suggestion comes under the dialog | The texts as they were when asked  | The newest would publish text that nobody read                               |
+| "Undo suggestion" while Mistral writes                | Hidden                             | TextRepository.undo does nothing then, and the wireframe shows no such button |
+
 ## Assumptions
 
 - The model follows the instruction to leave out trending tags that do not fit. If it adds them all, the question asks which fit first, or HashtagLine caps them.

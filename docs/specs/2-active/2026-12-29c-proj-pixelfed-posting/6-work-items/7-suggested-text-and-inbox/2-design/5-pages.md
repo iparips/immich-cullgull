@@ -34,14 +34,15 @@ GroupReasonFinder.find (new) gives a group's reason, or null:
 
 ## A Group's Page
 
-- Opening it sends POST /api/posts/{id}/opened, and again when the group's photos or their order change. It is not sent for a locked group. A failure is not shown, since the button remains.
+- Opening it sends POST /api/posts/{id}/opened, and again when the group's photos or their order change. It is not sent for a locked group. A failure is not shown, since the button remains. A group that stops being locked while it is open is told of then.
 - The button stands above the caption at the right, with "Undo suggestion" beside it when there is something to undo. Both are off while the group is locked, reordered or empty.
 - The label is "Try again" after a failure, "Suggest another" once Mistral has written, and "Suggest with Mistral" before.
-- While Mistral writes, the button is off, and "Mistral is writing. 3 texts to go." stands beside it.
+- While Mistral writes, the button is off, and "Mistral is writing. 3 texts to go." stands beside it. With none to go, such as when the user typed the rest, the count is left out.
 - After a failure, the failure stands there as a warning.
 - Without a key, the button is off, and "Add MISTRAL_API_KEY to .env to use this." stands there.
 - "Suggested by Mistral. Not reviewed yet." stands beside Caption while the group is to review.
 - A box whose text is suggested has a blue outline and the description "Suggested by Mistral" for a screen reader. What the user types takes it off at once.
+- "Publish now" sends the texts as they were when it was pressed. A suggestion that comes while the confirmation is open is not sent, and the confirmed texts replace it.
 - The heading gains ", 1 of 3 groups to review", in the order of the Groups page. ReviewPlace.describe (new) writes it.
 
 ## Typed Text And New Suggestions
