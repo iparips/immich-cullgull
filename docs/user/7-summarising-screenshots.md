@@ -2,6 +2,8 @@
 
 A model lists what your screenshots are about, such as a book, a film, a workshop or a product, as weekly picks for your notes. A screenshot of a quote is copied word for word instead. This has nothing to do with picking photos to keep.
 
+With posting to Pixelfed set up, the same key also has Mistral [write the text of each new group](posting/index.md#having-mistral-write-the-text). You can turn that off on its Settings page.
+
 This is optional, and needs a Mistral API key. Make one in [Mistral's console](https://console.mistral.ai/api-keys), set MISTRAL_API_KEY in .env, and run `make restart`. Mistral charges for each screenshot read.
 
 ## Making a List

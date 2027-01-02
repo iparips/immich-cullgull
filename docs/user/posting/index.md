@@ -1,6 +1,6 @@
 # Posting to Pixelfed
 
-The Posts page publishes groups of your photos to Pixelfed, when you press a button. It is optional, and works only on the computer Cullgull runs on.
+The Posts page publishes groups of your photos to Pixelfed, when you press a button. Mistral can write their text for you to correct. It is optional, and works only on the computer Cullgull runs on.
 
 ## Setting It Up
 
@@ -19,12 +19,16 @@ Type your server's address, such as pixelfed.example, and press "Connect". Appro
 
 Anyone using this computer can open the page, since it has no login.
 
+## The Inbox
+
+The page opens on what needs you: access that is ending, photos in no group, and each group that something stops or that has suggested text to review. A group that is ready and only waits for "Publish now" is not listed.
+
 ## Choosing What to Post
 
 1. Choose an album under Groups. Photos outside it are never shown, whatever their tags.
 2. Open Ungrouped, which shows every photo of the album that is in no group yet. Click the photos of one post, or click the first and hold Shift for the last.
 3. Press G and type a title, such as Lisbon trams. Cullgull tags the photos cullgull/2026-12/lisbon-trams in Immich.
-4. Open the group under Groups to write its caption. Once no photo is left under Ungrouped, "Review groups" there leads to them.
+4. Open the group from the Inbox or under Groups to write its text, or to correct what Mistral wrote. Once no photo is left under Ungrouped, "Review groups" there leads to them.
 
 - The slug, which is the end of the tag, follows the title as you type. If another group has it, Cullgull adds -2, or the next free number. Type your own slug to replace it. Typing the slug of a group there is adds the photos to that group.
 - You can also tag photos in Immich or Lightroom yourself, with cullgull, a year and month, and a title. Then press "Refresh".
@@ -58,6 +62,26 @@ Type a caption, and alt text for each photo. Both are saved as you type. The pag
 
 Pixelfed removes anything in a caption that looks like an HTML tag, starting at a < with no space after it.
 
+## Having Mistral Write the Text
+
+Set [MISTRAL_API_KEY](../8-settings-and-saved-data.md) in .env and run `make restart`. Mistral then writes a caption with hashtags, and alt text for each photo that will be sent, for every new group. Mistral charges for each request: one for each photo, and one for the caption.
+
+- It starts when you make a group under Ungrouped, or first open one tagged elsewhere. You can close the page while it writes.
+- To write only when you ask, take off the tick under Settings. "Suggest with Mistral" on a group's page works either way.
+- Each suggested text has a blue outline until you change it. Publishing ends the review.
+- What you type is never replaced by itself. "Suggest another" replaces the caption, and the alt text you did not change. "Undo suggestion" takes that back.
+- A group from before this feature gets its text when you open it, if it has none at all.
+- If Mistral fails, or Cullgull is stopped while it writes, the page says so. Press "Try again". Nothing is sent again by itself.
+
+The hashtags include those trending on your Pixelfed server that fit the photos. They are read each time a caption is written.
+
+### What Mistral Gets
+
+- The pictures as they will be posted, with no place, date or name in the files.
+- The title of the group, or the end of its tag.
+- The descriptions your photos have in Immich. They may name a place or a person, and the text may then too, so read it before you publish.
+- The alt text of the photos, and its own last text when you ask for another.
+
 ## What Is in Each Picture
 
 The page shows each photo as it will be sent. Save one from the page to get the exact file.
@@ -89,8 +113,8 @@ If "Check again" keeps saying it is not sure, look at your account on Pixelfed.
 
 ## What Is Kept
 
-| File                         | Holds                                                                                                                     | If you delete it                                                               |
-|------------------------------|---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, a list of the album's photos, and the History | You connect again, and published groups show as new. Do not publish them twice |
-| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                                   | `make start` makes a new one, and you connect again                            |
-| state/posting/prepared/      | The JPEGs to send, until their post is published                                                                          | They are made again when needed                                                |
+| File                         | Holds                                                                                                                                                                | If you delete it                                                               |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, who wrote each text, the tick for Mistral, a list of the album's photos, and the History | You connect again, and published groups show as new. Do not publish them twice |
+| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                                                                              | `make start` makes a new one, and you connect again                            |
+| state/posting/prepared/      | The JPEGs to send, until their post is published                                                                                                                     | They are made again when needed                                                |
