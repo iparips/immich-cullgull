@@ -3,10 +3,17 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
 import { anAlbumView, renderPosts } from './render-posts'
+import type { DeliveryView } from '../../../../wire/models/delivery-view'
 import type { GroupView } from '../../../../wire/models/posts-view'
 
 const anAlbum = (id: string, name: string) => ({ id, name, photoCount: 1, createdAt: '2026-05-01' })
 const tagged = (assetId: string) => aPhotoView({ assetId, otherTags: ['cullgull/2026-12/boats'] })
+const settled = { reason: null, checkAfter: null, progress: null }
+const aProgress = (sentPhotos: number, isCreating: boolean): DeliveryView => ({
+  ...settled,
+  state: 'publishing',
+  progress: { sentPhotos, totalPhotos: 4, isCreating },
+})
 
 describe('GroupsPage', () => {
   const findRefresh = () => screen.findByRole<HTMLButtonElement>('button', { name: 'Refresh' })
@@ -137,6 +144,21 @@ describe('GroupsPage', () => {
     const text = await screen.findByText('2026-12/trams, 1 photo')
 
     expect(text.closest('a')?.textContent).toBe('Trams2026-12/trams, 1 photo')
+  })
+
+  it.each<[string, DeliveryView, string]>([
+    ['Sending photo 2 of 4', aProgress(1, false), 'false'],
+    ['Making the post', aProgress(4, false), 'false'],
+    ['Making the post', aProgress(4, true), 'false'],
+    ['Failed', { ...settled, state: 'failed', reason: 'No' }, 'true'],
+    ['Unknown', { ...settled, state: 'unknown' }, 'true'],
+  ])('says "%s" after the count of a group', async (words, delivery, warns) => {
+    renderPosts(anAlbumView({ groups: [aGroupView({ name: '2026-12/trams', delivery })] }))
+
+    const text = await screen.findByText(`, ${words}`)
+
+    expect(text.dataset.warns).toBe(warns)
+    expect(text.closest('a')?.textContent).toBe(`2026-12/trams1 photo, ${words}`)
   })
 
   it.each<[string, Partial<GroupView>, string]>([

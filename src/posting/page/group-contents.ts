@@ -4,7 +4,7 @@ import { Quantity } from './quantity'
 /** What a group holds, in a line. */
 export class GroupContents {
   /** What the group is called. Its tag without cullgull/ when it has no title. */
-  static getTitle({ title, name }: GroupView): string {
+  static getTitle({ title, name }: Pick<GroupView, 'title' | 'name'>): string {
     return title ?? name
   }
 
@@ -29,6 +29,11 @@ export class GroupContents {
 
   static countTwiceTagged({ photos }: GroupView): number {
     return photos.filter(({ otherTags }) => otherTags.length > 0).length
+  }
+
+  /** While it is being published, or may have been. */
+  static isLocked({ delivery }: GroupView): boolean {
+    return delivery?.state === 'publishing' || delivery?.state === 'unknown'
   }
 
   private static findNameUnderTitle({ title, name }: GroupView): string | null {

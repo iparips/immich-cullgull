@@ -2,8 +2,10 @@ import type { JsonClient } from '../../shared/page-client'
 import type { AlbumSummary, NamedAlbum } from '../../shared/wire/models/album-summary'
 import type { Photo } from '../../shared/wire/models/photo'
 import type { ConnectionView } from '../wire/models/connection-view'
+import type { GroupDelivery } from '../wire/models/group-delivery'
 import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
+import type { PublishRequest } from '../wire/models/publish-request'
 
 /**
  * Calls the page's own server. Every method throws with the server's message when it refuses.
@@ -68,6 +70,21 @@ export class PostsApi {
 
   takeOut(postId: number, assetIds: readonly string[]): Promise<GroupingAnswer> {
     return this.client.postJson(`/api/posts/${postId}/take-out`, { assetIds })
+  }
+
+  /** Answers once the publish has started. */
+  publish(postId: number, request: PublishRequest): Promise<PostsView> {
+    return this.client.postJson(`/api/posts/${postId}/publish`, request)
+  }
+
+  /** Answers once the server has looked for the post. */
+  checkAgain(postId: number): Promise<PostsView> {
+    return this.client.postJson(`/api/posts/${postId}/check`, {})
+  }
+
+  /** Of each group that was sent and is not published. */
+  readDeliveries(): Promise<GroupDelivery[]> {
+    return this.client.readJson('/api/deliveries')
   }
 
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */

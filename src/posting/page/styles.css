@@ -284,6 +284,49 @@ ul.notice {
   gap: 12px;
 }
 
+/* On top of the clear button that selects the photo, so that the links can be clicked. */
+.earlier-posts {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  background: rgb(22 24 27 / 85%);
+  font-size: 12px;
+  text-align: center;
+}
+
+textarea:read-only {
+  background: none;
+}
+
+.publish {
+  display: grid;
+  gap: 10px;
+}
+
+/* An unknown post says why on a line of its own. */
+.publish p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.publish > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.publish-dialog {
+  width: 500px;
+}
+
+.publish-dialog[open] {
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
 .caption {
   display: grid;
   gap: 8px;

@@ -4,6 +4,7 @@ import { aPostsApi } from '../../../testUtils/a-posts-api'
 import { aGroupView, aPhotoView, aPostsView } from '../../../testUtils/a-posts-view'
 import type { PostsView } from '../../../wire/models/posts-view'
 import { usePosts } from '../use-posts'
+import { usePostsView } from '../use-posts-view'
 
 describe('usePosts', () => {
   const renderPosts = async (view: PostsView) => {
@@ -74,5 +75,21 @@ describe('usePosts', () => {
     act(() => result.current.refresh())
     expect(result.current.failure).toBeNull()
     await waitFor(() => expect(result.current.isReading).toBe(false))
+  })
+})
+
+describe('usePostsView', () => {
+  it('changes the newest view from updateView, and nothing before there is one', async () => {
+    const fake = aPostsApi({}, aPostsView({ readAt: 'first' }))
+    const { result } = renderHook(() => usePostsView(fake.api))
+    const { updateView } = result.current
+    act(() => updateView(() => aPostsView({ readAt: 'too early' })))
+    expect(result.current.view).toBeNull()
+    await waitFor(() => expect(result.current.view?.readAt).toBe('first'))
+
+    act(() => result.current.showView(aPostsView({ readAt: 'newest' })))
+    act(() => updateView((view) => ({ ...view, limitsWarning: 'changed' })))
+
+    expect(result.current.view).toEqual(aPostsView({ readAt: 'newest', limitsWarning: 'changed' }))
   })
 })

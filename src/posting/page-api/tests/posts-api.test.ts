@@ -122,6 +122,33 @@ describe('PostsApi', () => {
       expect(answered).toEqual(answer)
     })
 
+    it('posts what was confirmed from publish, and returns the view', async () => {
+      const photos = [{ assetId: 'a', altText: 'A tram', preparedKey: 'key-a' }]
+      const request = { username: 'ada', server: 'pixelfed.example', caption: 'Trams', photos }
+
+      const answer = await api.publish(12, request)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts/12/publish', {
+        method: 'POST',
+        body: JSON.stringify(request),
+      })
+      expect(answer).toEqual(view)
+    })
+
+    it('posts from checkAgain, and returns the view', async () => {
+      const answer = await api.checkAgain(12)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posts/12/check', { method: 'POST', body: '{}' })
+      expect(answer).toEqual(view)
+    })
+
+    it('reads the deliveries from readDeliveries', async () => {
+      fetchFn.mockResolvedValue(Response.json([]))
+
+      expect(await api.readDeliveries()).toEqual([])
+      expect(fetchFn).toHaveBeenCalledWith('/api/deliveries', {})
+    })
+
     it("gives the picture's path, with its position, from getPhotoUrl", () => {
       expect(PostsApi.getPhotoUrl('key-1', 2)).toBe('/api/photos/key-1?position=2')
     })
