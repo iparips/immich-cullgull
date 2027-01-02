@@ -10,15 +10,20 @@ interface PageBarProps {
 
 /** A link to each page, with the current one marked. The page of a group counts as Groups. */
 export function PageBar({ address, looseCount }: PageBarProps): ReactNode {
-  const isUngrouped = address.page === 'ungrouped'
+  const current = address.page === 'group' ? 'groups' : address.page
+  const links = [
+    { page: 'ungrouped', label: `Ungrouped ${Quantity.writeNumber(looseCount)}` },
+    { page: 'groups', label: 'Groups' },
+    { page: 'history', label: 'History' },
+    { page: 'settings', label: 'Settings' },
+  ]
   return (
     <nav aria-label="Pages">
-      <a href="#/ungrouped" aria-current={isUngrouped ? 'page' : undefined}>
-        {`Ungrouped ${Quantity.writeNumber(looseCount)}`}
-      </a>
-      <a href="#/groups" aria-current={isUngrouped ? undefined : 'page'}>
-        Groups
-      </a>
+      {links.map(({ page, label }) => (
+        <a key={page} href={`#/${page}`} aria-current={page === current ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
     </nav>
   )
 }

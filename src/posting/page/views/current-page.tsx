@@ -10,6 +10,8 @@ import type { Posts } from '../hooks/use-posts'
 import type { ZonedTimes } from '../zoned-times'
 import { GroupPage } from './group-pages/group-page'
 import { GroupsPage } from './group-pages/groups-page'
+import { HistoryPage } from './history/history-page'
+import { SettingsPage } from './settings-page'
 import { UngroupedPage } from './ungrouped-pages/ungrouped-page'
 
 const pattern = new TagPattern()
@@ -34,6 +36,10 @@ export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode 
       return <GroupsPage {...{ api, posts, view, times }} />
     case 'ungrouped':
       return <UngroupedPage {...{ posts, view, grouping, pattern }} />
+    case 'history':
+      return <HistoryPage history={view.history} openId={address.postId} times={times} />
+    case 'settings':
+      return <SettingsPage />
     case 'group': {
       const group = view.groups.find(({ postId }) => postId === address.postId)
       return <GroupPage key={address.postId} {...props} group={group} />

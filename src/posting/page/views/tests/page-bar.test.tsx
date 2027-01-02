@@ -23,14 +23,19 @@ describe('PageBar', () => {
       expect(readLinks(address)).toEqual([
         ['Ungrouped 1,212', '#/ungrouped', null],
         ['Groups', '#/groups', 'page'],
+        ['History', '#/history', null],
+        ['Settings', '#/settings', null],
       ])
     },
   )
 
-  it('marks Ungrouped alone when it is the current page', () => {
-    expect(readLinks({ page: 'ungrouped' })).toEqual([
-      ['Ungrouped 1,212', '#/ungrouped', 'page'],
-      ['Groups', '#/groups', null],
-    ])
+  it.each<[string, PageAddress]>([
+    ['Ungrouped 1,212', { page: 'ungrouped' }],
+    ['History', { page: 'history', postId: 12 }],
+    ['Settings', { page: 'settings' }],
+  ])('marks %s alone when it is the current page', (label, address) => {
+    const marked = readLinks(address).filter(([, , current]) => current !== null)
+
+    expect(marked.map(([text]) => text)).toEqual([label])
   })
 })

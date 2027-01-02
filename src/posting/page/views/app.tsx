@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { PostsApi } from '../../page-api'
 import { useGrouping } from '../hooks/grouping/use-grouping'
+import { useMoveToHistory } from '../hooks/sending/use-move-to-history'
 import { useAddress } from '../hooks/use-address'
 import { useConnection } from '../hooks/use-connection'
 import { usePosts } from '../hooks/use-posts'
@@ -22,6 +23,7 @@ export function App({ api, onApprove, times }: AppProps): ReactNode {
   const grouping = useGrouping(api, posts)
   const address = useAddress()
   const { view, failure } = posts
+  useMoveToHistory(address, view)
   const limits = view?.limits
   return (
     <>

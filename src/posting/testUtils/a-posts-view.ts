@@ -1,5 +1,6 @@
 import type { GroupingAnswer } from '../wire/models/grouping'
 import type { GroupPhotoView, GroupView, PostsView } from '../wire/models/posts-view'
+import type { PublishedPostView } from '../wire/models/published-post-view'
 
 export function aPhotoView(fields: Partial<GroupPhotoView> = {}): GroupPhotoView {
   return {
@@ -43,6 +44,24 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
     },
     limitsWarning: null,
     history: [],
+    ...fields,
+  }
+}
+
+/** Of one photo, with no title and nothing left to post. */
+export function aPublishedPostView(fields: Partial<PublishedPostView> = {}): PublishedPostView {
+  return {
+    postId: 12,
+    name: '2026-12/trams',
+    tagName: 'cullgull/2026-12/trams',
+    title: null,
+    caption: 'Trams at night',
+    altTexts: ['A tram'],
+    username: 'ada',
+    server: 'pixelfed.example',
+    link: 'https://pixelfed.example/p/ada/77',
+    publishedAt: '2027-01-01T13:05:00.000Z',
+    unpostedCount: 0,
     ...fields,
   }
 }

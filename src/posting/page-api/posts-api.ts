@@ -92,6 +92,11 @@ export class PostsApi {
     return `/api/photos/${preparedKey}?position=${position}`
   }
 
+  /** position counts from 1, in the order the post was sent. */
+  static getHistoryPhotoUrl(postId: number, position: number): string {
+    return `/api/history/${postId}/photos/${position}`
+  }
+
   /** Holds the picture's version, so that the browser asks again after an edit. */
   static getAlbumPhotoUrl(this: void, photo: Photo, size: 'thumbnail' | 'preview'): string {
     const path = `/api/album-photos/${photo.id}/${size}`

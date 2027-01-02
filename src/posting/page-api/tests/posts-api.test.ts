@@ -153,6 +153,10 @@ describe('PostsApi', () => {
       expect(PostsApi.getPhotoUrl('key-1', 2)).toBe('/api/photos/key-1?position=2')
     })
 
+    it('names the post and the position from getHistoryPhotoUrl', () => {
+      expect(PostsApi.getHistoryPhotoUrl(12, 2)).toBe('/api/history/12/photos/2')
+    })
+
     it('gives the path of a photo of the album, with the version of an edited one', () => {
       const edited = aPhoto({ id: 'b', pictureVersion: 'A+ 1' })
 

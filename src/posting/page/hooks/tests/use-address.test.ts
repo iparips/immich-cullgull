@@ -8,6 +8,9 @@ describe('useAddress', () => {
   it.each([
     ['#/groups/12', { page: 'group', postId: 12 }],
     ['#/ungrouped', { page: 'ungrouped' }],
+    ['#/history', { page: 'history', postId: null }],
+    ['#/history/12', { page: 'history', postId: 12 }],
+    ['#/settings', { page: 'settings' }],
     ['#/groups', { page: 'groups' }],
     ['', { page: 'groups' }],
     ['#/groups/trams', { page: 'groups' }],
