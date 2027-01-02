@@ -17,7 +17,7 @@ Each commit leaves `bun run build` green on its own. Line numbers were read at c
    - src/posting/wire/models/posts-view.ts:6-43, and src/posting/testUtils/a-posts-view.ts:4-45
    - src/posting/wiring/post-services-factory.ts:53-71 and 91-97
 4. Add PublishingLogger, LostPostFinder, PublishedRecorder and UnknownPostChecker, with aFakePixelfedServer. The gate refuses it before a test uses it.
-5. Add PostContent, PublishGuard, PreparedFileReader, AttemptRunner, PostPublisher and ConfirmedPostPublisher, with crash-recovery.test.ts.
+5. Add PostContent, PublishGuard, PreparedFileReader, PhotoSender, AttemptRunner, PostPublisher and ConfirmedPostPublisher, with crash-recovery.test.ts.
 6. Add the routes, the lock on text and order, and the wiring. src/main.ts calls UnknownPostChecker.recover.
    - src/posting/server/routes/post-routes.ts:69-84 and post-services.ts:13-24, and src/posting/server/index.ts
    - src/posting/wiring/posting-server-factory.ts:53-68, 80-87 and 89-98, with its test:52

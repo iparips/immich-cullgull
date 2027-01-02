@@ -57,6 +57,14 @@ export class FakePixelfedServer {
     this.answerNext(route, () => Response.json({ message }, { status }))
   }
 
+  /** Does the work once, and then never answers. */
+  loseNextAnswer(route: string): void {
+    this.answerNext(route, (request) => {
+      this.answer(request)
+      throw new TypeError('The connection closed')
+    })
+  }
+
   /** As if made without Cullgull. */
   addPost(createdMs: number, mediaIds: readonly string[] = []): FakePost {
     const post = { id: this.buildId(), caption: '', mediaIds, createdMs }

@@ -149,6 +149,17 @@ describe('UnknownPostChecker', () => {
     })
   })
 
+  describe('checkIfUnknown', () => {
+    it('looks for nothing when the post is settled', async () => {
+      deliveries.markFailed(1, 1, 'No')
+
+      await checker.checkIfUnknown(1)
+
+      expect(finder.find).not.toHaveBeenCalled()
+      expect(logger.error).not.toHaveBeenCalled()
+    })
+  })
+
   describe('recover', () => {
     it('makes a publishing post unknown, and looks for each even when one look fails', async () => {
       begin(2)

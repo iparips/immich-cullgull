@@ -31,6 +31,7 @@ export class PlannedPhoto { // models/planned-photo.ts
 export class PublishPlan { // models/publish-plan.ts
   constructor(
     readonly account: PixelfedAccount,
+    readonly session: PixelfedSession,
     readonly caption: string,
     readonly photos: readonly PlannedPhoto[],
   ) {}
@@ -57,10 +58,19 @@ export class PublishJob { // models/publish-job.ts
     readonly photos: readonly PlannedPhoto[],
   ) {}
 }
+export class AttemptFailure extends Error { // models/attempt-failure.ts
+  /** message is for the page, and loggedCause for the log. */
+  constructor(readonly step: PublishStep, message: string, readonly loggedCause: string) {}
+  static buildFrom(step: PublishStep, error: unknown, server: string): AttemptFailure {}
+}
+export interface PhotoSenderSteps { files: PreparedFileReader; accounts: AccountReader; uploader: MediaUploader } // photo-sender.ts
+export class PhotoSender {
+  constructor(steps: PhotoSenderSteps, deliveries: DeliveryRepository) {}
+  /** All that comes before the final request. Throws AttemptFailure at the first step that fails. */
+  send(job: PublishJob): Promise<NewPost> {}
+}
 export interface AttemptSteps { // attempt-runner.ts
-  files: PreparedFileReader
-  accounts: AccountReader
-  uploader: MediaUploader
+  photoSender: PhotoSender
   creator: PostCreator
   recorder: PublishedRecorder // in 5-looking.md
 }
@@ -100,6 +110,10 @@ export class ConfirmedPostPublisher { // confirmed-post-publisher.ts
 - The text is locked from then on, and the plan holds the photos. A refresh during the attempt changes neither.
 - Something can change while the session is opened, after the texts were saved. So PublishGuard.check compares the whole content and the account with what was confirmed.
 - The route ignores PublishStarted.finished (Posting, new), and tests await it. An uploaded file is named photo-{position}.jpg.
+
+AttemptRunner.run keeps what comes before the final request apart from what comes after. An error before it gives failed, and no error after it can, but for a refusal by Pixelfed.
+
+PublishGuard.check also refuses a session for another server than the account's, as another account than the one confirmed. PostPublisher.publish ends with UnknownPostChecker.checkIfUnknown (Posting, new), which looks only when the attempt left the post unknown.
 
 When the token turns out to belong to another account, the attempt fails before any upload with "{host} says this access is for another account. Connect yours again."
 

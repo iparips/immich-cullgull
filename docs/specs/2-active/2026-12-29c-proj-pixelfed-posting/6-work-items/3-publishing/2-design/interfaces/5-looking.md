@@ -52,7 +52,9 @@ export class UnknownPostChecker {
   constructor(steps: LookSteps, deliveries: DeliveryRepository, logger: PublishingLogger) {}
   /** Looks, and saves what it found. Throws PostingRefusal when the post is not unknown. */
   check(postId: number): Promise<void> {}
-  /** For the start: DeliveryRepository.interruptAll, then a check of each in turn. Logs an error, and never throws. */
+  /** As check, for a post that may be settled by now. Logs an error, and never throws. */
+  checkIfUnknown(postId: number): Promise<void> {}
+  /** For the start: DeliveryRepository.interruptAll, then checkIfUnknown for each in turn. Logs an error, and never throws. */
   recover(): Promise<void> {}
 }
 export class PublishingLogger { // publishing-logger.ts

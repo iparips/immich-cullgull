@@ -44,24 +44,29 @@ export class UnknownPostChecker {
     await this.save(delivery, outcome)
   }
 
-  /** For the start: every post cut off while publishing becomes unknown, then each is looked for. Never throws. */
+  /** As check, for a post that may be settled by now. Logs an error, and never throws. */
+  async checkIfUnknown(postId: number): Promise<void> {
+    try {
+      const isUnknown = this.deliveries.findDelivery(postId)?.state === 'unknown'
+      await (isUnknown ? this.check(postId) : Promise.resolve())
+    } catch (error) {
+      this.logger.logLookFailed(postId, ErrorCause.describe(error))
+    }
+  }
+
+  /**
+   * For the start: every post cut off while publishing becomes unknown, before the first await. Then
+   * each unknown one is looked for. Never throws.
+   */
   async recover(): Promise<void> {
     try {
       const unknownIds = this.deliveries.interruptAll()
       await unknownIds.reduce(
-        (earlier, postId) => earlier.then(() => this.checkAtStart(postId)),
+        (earlier, postId) => earlier.then(() => this.checkIfUnknown(postId)),
         Promise.resolve(),
       )
     } catch (error) {
       this.logger.logLookFailed(null, ErrorCause.describe(error))
-    }
-  }
-
-  private async checkAtStart(postId: number): Promise<void> {
-    try {
-      await this.check(postId)
-    } catch (error) {
-      this.logger.logLookFailed(postId, ErrorCause.describe(error))
     }
   }
 

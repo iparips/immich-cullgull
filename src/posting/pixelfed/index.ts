@@ -1,6 +1,7 @@
 /*
  * AppRegistrar, SignInClient, AccountReader, LimitsReader --> PixelfedRequestSender
- * posts.RecentPostReader, posts.UploadChecker --> PixelfedRequestSender
+ * posts.MediaUploader, posts.PostCreator, posts.RecentPostReader, posts.UploadChecker
+ *   +--> PixelfedRequestSender
  * PixelfedRequestSender --> PixelfedRefusal, PixelfedError, [Pixelfed API]
  * PixelfedRefusal, PixelfedError --> ServerAddress
  */
@@ -10,6 +11,6 @@ export { LimitsReader } from './limits-reader'
 export { PixelfedError } from './pixelfed-error'
 export { PixelfedRefusal } from './pixelfed-refusal'
 export { PixelfedRequestSender } from './pixelfed-request-sender'
-export { RecentPostReader, UploadChecker } from './posts'
+export { MediaUploader, PostCreator, RecentPostReader, UploadChecker } from './posts'
 export { ServerAddress } from './server-address'
 export { SignInClient } from './sign-in-client'
