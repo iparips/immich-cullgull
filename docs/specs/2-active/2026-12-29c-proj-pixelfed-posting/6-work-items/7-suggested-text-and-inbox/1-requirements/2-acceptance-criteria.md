@@ -22,6 +22,16 @@ And   the boat's name is in the caption or in that photo's alt text
 And   no other place, name or date is
 ```
 
+### Trending tags that fit
+
+```gherkin
+Given a group with suggested text, and the trending tags that the Pixelfed server shows under Discover
+When  the user compares the last line of its caption with them
+Then  trending tags that fit the photos are in it, and none that does not fit
+```
+
+Discover can differ from what Cullgull read, since the server keeps its list for 12 hours.
+
 ### Typing wins over Mistral
 
 ```gherkin

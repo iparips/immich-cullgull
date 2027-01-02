@@ -83,23 +83,9 @@ A button beside the caption asks Mistral, whatever the tick says. Its label foll
 - Until then the group counts as not reviewed, even when every text was changed.
 - New text from Mistral, also for a photo added later, starts a new review.
 
-### What Mistral Gets
+### What Mistral Gets And Writes
 
-- The pictures as they will be posted, with no place, date or name in the files.
-- The group's title. For a group without one, the last part of its tag.
-- Each photo's description from Immich, where it has one. It is read each time text is asked for, so a later change counts from the next time.
-- For a caption, the alt text of its photos, the user's own included.
-- Nothing else Immich knows, such as tags, the map position or the names of recognised faces.
-
-### What It Is Asked For
-
-- A caption whose last line is hashtags, which have nothing to do with the tags in Immich that make groups.
-- Alt text guided by the photo's own description, and a caption guided by all of them.
-- Text that fits the server's limits. They are checked as for typed text.
-- No place, name or date that is not in the title or the descriptions. One that is may appear, so the user takes it out if it should not be public.
-- The language that [D20](3-decisions.md) settles.
-
-It uses MISTRAL_API_KEY and MISTRAL_MODEL from .env, as summarising screenshots does. README.md says what is sent, and when.
+[4-what-mistral-gets.md](4-what-mistral-gets.md) lists what is sent and what is asked for, trending tags included.
 
 ## Out of Scope
 

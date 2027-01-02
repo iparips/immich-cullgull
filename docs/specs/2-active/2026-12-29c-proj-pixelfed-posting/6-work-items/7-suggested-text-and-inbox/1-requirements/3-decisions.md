@@ -5,45 +5,11 @@ updated: 2027-01-02
 
 # Decisions: Suggested Text and the Inbox
 
-## D20: In which language does Mistral write? [open]
-
-### Problem
-
-Mistral can write in any language, and nothing tells it which. Without an instruction it guesses, and may guess differently for two groups.
-
-Scenario: a group is titled "Elétricos de Lisboa", and one photo's description is in Portuguese. The reader is a follower on Pixelfed. Either option is one line in the instructions, so it is cheap to change later.
-
-### Option 1: Always English
-
-The follower reads an English caption, with Australian spelling.
-
-Pros
-- Every group is in the same language.
-
-Cons
-- A user who posts in another language corrects every text.
-
-### Option 2: The Language Of The Title And Descriptions
-
-The follower reads a Portuguese caption. A group with no description and the title "Night market" gets English.
-
-Pros
-- It follows the user with nothing to set.
-
-Cons
-- A foreign place name as a title can switch the language by mistake.
-
-### Recommendation
-
-Option 1: it is predictable, and a wrong language costs the most to correct.
-
 ## D19: Does Mistral write for the groups that exist before this feature arrives? [resolved 2027-01-02]
 
 ### Decision
 
-Option 2, for groups with no text at all. The user: "yes, unless they have been published or already have values".
-
-An old group with a caption or any alt text is sent only when the user presses the button. One with neither gets its text when it is next opened, as a group tagged in Immich does. A published group is never sent.
+Option 2, for groups with no text at all. The user: "yes, unless they have been published or already have values". An old group with a caption or any alt text is sent only when the user presses the button. One with neither gets its text when it is next opened, as a group tagged in Immich does. A published group is never sent.
 
 ### Problem
 
@@ -111,7 +77,44 @@ Cons
 
 Option 1: the page is there to show what stands between a photo and its post, and here that is the user.
 
+## D20: In which language does Mistral write? [resolved 2027-01-02]
+
+### Decision
+
+Option 1. The user: "australian english".
+
+### Problem
+
+Mistral can write in any language. With nothing to tell it which, it may guess differently for two groups.
+
+Scenario: a group is titled "Elétricos de Lisboa", and one photo's description is in Portuguese. The reader is a follower on Pixelfed. Either option is one line in the instructions, so it is cheap to change later.
+
+### Option 1: Always English
+
+The follower reads an English caption, with Australian spelling.
+
+Pros
+- Every group is in the same language.
+
+Cons
+- A user who posts in another language corrects every text.
+
+### Option 2: The Language Of The Title And Descriptions
+
+The follower reads a Portuguese caption. A group with no description and the title "Night market" gets English.
+
+Pros
+- It follows the user with nothing to set.
+
+Cons
+- A foreign place name as a title can switch the language by mistake.
+
+### Recommendation
+
+Option 1: it is predictable, and a wrong language costs the most to correct.
+
 ## Assumptions
 
 - The tick starts on for a user whose MISTRAL_API_KEY was added for screenshots alone, as the agreed wireframes of Settings show it ticked. The first group made after the update is then sent without a question. If that is too much, the tick starts off, which changes one value.
 - Mistral's model describes pictures well enough to be worth correcting. It has only read screenshots so far. If it does not, MISTRAL_MODEL takes another that reads pictures.
+- Trending tags stay worth having while a group waits in the Queue. Pixelfed counts them over two weeks, so they change slowly. A group that waits for months may carry stale ones. Changing them at the posting time would send text nobody approved, so the remedy would be a warning on old captions.
