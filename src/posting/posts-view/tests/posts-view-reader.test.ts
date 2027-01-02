@@ -1,8 +1,9 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AccountRepository } from '../../accounts'
-import type { GroupStores } from '../../groups'
+import { type GroupStores, LoosePhotoReader } from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
+import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { PhotoRecipe } from '../../photos'
 import { TagPattern } from '../../rules'
 import { TokenCipher } from '../../secrets'
@@ -32,7 +33,9 @@ describe('PostsViewReader', () => {
   let stores: GroupStores
   let reader: PostsViewReader
   const saveAlbum = () => {
+    stores.posts.savePost(TRAMS, 'Trams')
     stores.posts.saveFound([aFoundGroup({ tagName: TRAMS, photos: [a, b], videoCount: 2 })])
+    stores.albumPhotos.save([aPhoto({ id: 'a' }), aPhoto({ id: 'c' })])
     stores.posts.saveCaption(1, 'Trams at night')
     stores.posts.saveAltText(1, 'b', 'A yellow tram')
     stores.choices.save(
@@ -46,16 +49,22 @@ describe('PostsViewReader', () => {
     database = openTestDatabase()
     accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
     stores = buildGroupStores(database)
-    reader = new PostsViewReader(accounts, stores, new TagPattern())
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+    reader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   })
 
   describe('when no account is connected', () => {
     beforeEach(saveAlbum)
 
-    it('reads no limits and no groups', () => {
+    it('reads no limits, no groups and no loose photos', () => {
       const view = reader.read(true)
 
-      expect([view.limits, view.groups, view.limitsWarning]).toEqual([null, [], null])
+      expect([view.limits, view.groups, view.loosePhotos, view.limitsWarning]).toEqual([
+        null,
+        [],
+        [],
+        null,
+      ])
     })
 
     it('has no photo in view', () => {
@@ -74,6 +83,7 @@ describe('PostsViewReader', () => {
         readAt: null,
         limits,
         groups: [],
+        loosePhotos: [],
         strayTags: [],
         tagPattern,
         limitsWarning: null,
@@ -102,6 +112,7 @@ describe('PostsViewReader', () => {
             postId: 1,
             name: '2026-12/trams',
             tagName: TRAMS,
+            title: 'Trams',
             caption: 'Trams at night',
             photos: [
               { ...photoA, preparedKey: keyOf(a) },
@@ -110,6 +121,10 @@ describe('PostsViewReader', () => {
             videoCount: 2,
           },
         ])
+      })
+
+      it('reads the photos of the album that are in no group', () => {
+        expect(reader.read().loosePhotos).toEqual([aPhoto({ id: 'c' })])
       })
 
       it('warns, naming the host, when the limits are old', () => {

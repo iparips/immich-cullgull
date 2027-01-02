@@ -9,7 +9,7 @@ export function GroupList({ groups }: { groups: readonly GroupView[] }): ReactNo
       {groups.map((group) => (
         <li key={group.postId}>
           <a href={`#/groups/${group.postId}`}>
-            {group.name}
+            {GroupContents.getTitle(group)}
             <span data-warns={GroupContents.countTwiceTagged(group) > 0}>
               {GroupContents.describeWithTags(group)}
             </span>

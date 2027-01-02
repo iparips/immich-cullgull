@@ -1,6 +1,6 @@
 import type { AccountRepository } from '../accounts'
 import type { PixelfedAccount } from '../accounts/models/pixelfed-account'
-import type { GroupStores } from '../groups'
+import type { GroupStores, LoosePhotoReader } from '../groups'
 import type { Post } from '../groups/models/post'
 import { PhotoRecipe } from '../photos'
 import { ServerAddress } from '../pixelfed'
@@ -14,9 +14,10 @@ export class PostsViewReader {
     private readonly accounts: AccountRepository,
     private readonly stores: GroupStores,
     private readonly pattern: TagPattern,
+    private readonly loosePhotos: LoosePhotoReader,
   ) {}
 
-  /** No groups without limits. With areLimitsOld, limitsWarning names the account's host. */
+  /** No groups and no loose photos without limits. With areLimitsOld, limitsWarning names the account's host. */
   read(areLimitsOld = false): PostsView {
     const { shape, example } = this.pattern
     return {
@@ -59,18 +60,18 @@ export class PostsViewReader {
 
   private readGroups(
     areLimitsOld: boolean,
-  ): Pick<PostsView, 'limits' | 'groups' | 'limitsWarning'> {
+  ): Pick<PostsView, 'limits' | 'groups' | 'loosePhotos' | 'limitsWarning'> {
     const account = this.accounts.find()
-    if (account === null) return { limits: null, groups: [], limitsWarning: null }
+    if (account === null) return { limits: null, groups: [], loosePhotos: [], limitsWarning: null }
     const { limits } = account
     const posts = this.stores.posts.listPosts()
     const groups = posts.map((post) => this.buildGroup(post, limits.maxPhotoBytes))
     const limitsWarning = areLimitsOld ? PostsViewReader.warnOfOldLimits(account) : null
-    return { limits, groups, limitsWarning }
+    return { limits, groups, loosePhotos: this.loosePhotos.listPhotos(), limitsWarning }
   }
 
   private buildGroup(post: Post, maxBytes: number): GroupView {
-    const { id, tagName, caption, videoCount } = post
+    const { id, tagName, title, caption, videoCount } = post
     const name = this.pattern.getShortName(tagName)
     const photos = post.photos.map(({ found, altText }) => ({
       assetId: found.assetId,
@@ -79,7 +80,7 @@ export class PostsViewReader {
       altText,
       preparedKey: PhotoRecipe.buildKey(found, maxBytes),
     }))
-    return { postId: id, name, tagName, caption, photos, videoCount }
+    return { postId: id, name, tagName, title, caption, photos, videoCount }
   }
 
   private static warnOfOldLimits({ server }: PixelfedAccount): string {

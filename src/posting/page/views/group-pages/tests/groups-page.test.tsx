@@ -133,6 +133,15 @@ describe('GroupsPage', () => {
     await screen.findByText('Could not read the limits of pixelfed.example.')
   })
 
+  it('has a row with the title, and the tag under it, when the group has one', async () => {
+    const group = aGroupView({ title: 'Trams', name: '2026-12/trams' })
+    renderPosts(anAlbumView({ groups: [group] }))
+
+    const text = await screen.findByText('2026-12/trams, 1 photo')
+
+    expect(text.closest('a')?.textContent).toBe('Trams2026-12/trams, 1 photo')
+  })
+
   it.each<[string, Partial<GroupView>, string]>([
     ['2 photos', { photos: [aPhotoView(), aPhotoView({ assetId: 'b' })] }, 'false'],
     [

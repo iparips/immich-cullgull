@@ -1,4 +1,5 @@
 import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
+import type { Photo } from '../../../shared/wire/models/photo'
 import type { StrayTag } from '../../immich/models/stray-tag'
 import type { ServerLimits } from '../../pixelfed/models/server-limits'
 
@@ -17,6 +18,8 @@ export interface GroupView {
   name: string
   /** Such as cullgull/2026-12/lisbon-trams. */
   tagName: string
+  /** Null when the group shows its name instead. */
+  title: string | null
   caption: string
   /** In the order they go. */
   photos: readonly GroupPhotoView[]
@@ -30,6 +33,8 @@ export interface PostsView {
   /** Null until an account has been connected. */
   limits: ServerLimits | null
   groups: readonly GroupView[]
+  /** The photos in no group, oldest first. Empty without limits, as groups is. */
+  loosePhotos: readonly Photo[]
   strayTags: readonly StrayTag[]
   /** What the page tells the user to tag photos like. */
   tagPattern: { shape: string; example: string }

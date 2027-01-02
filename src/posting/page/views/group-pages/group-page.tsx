@@ -32,7 +32,7 @@ export function GroupPage({ api, posts, group, limits }: GroupPageProps): ReactN
     <>
       <div className="group-heading">
         <div>
-          <h2>{group.name}</h2>
+          <h2>{GroupContents.getTitle(group)}</h2>
           <p className="quiet">{GroupContents.describe(group)}</p>
         </div>
         <RefreshButton posts={posts} />
