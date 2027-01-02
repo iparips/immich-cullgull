@@ -62,6 +62,18 @@ describe('PostsApi', () => {
       expect(answer).toEqual(view)
     })
 
+    it('puts the posting times from savePostingTimes, and returns the view', async () => {
+      const times = { weekdays: [1], clockTime: '18:00', timeZone: 'Europe/Paris' }
+
+      const answer = await api.savePostingTimes(times)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/posting-times', {
+        method: 'PUT',
+        body: JSON.stringify(times),
+      })
+      expect(answer).toEqual(view)
+    })
+
     it('posts from refresh, and returns the view', async () => {
       const answer = await api.refresh()
 

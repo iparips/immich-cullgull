@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { aPostsView, aQueueView } from '../../testUtils/a-posts-view'
 import { ZonedTimes } from '../zoned-times'
 
 describe('ZonedTimes', () => {
@@ -25,6 +26,22 @@ describe('ZonedTimes', () => {
       const day = new ZonedTimes('Asia/Tokyo').writeDay('2027-08-02T22:00:00.000Z')
 
       expect(day).toBe('3 August 2027 Asia/Tokyo')
+    })
+  })
+
+  describe('withZoneOf', () => {
+    const berlin = new ZonedTimes('Europe/Berlin')
+
+    it('has the zone that is saved', () => {
+      const times = { weekdays: [], clockTime: '18:00', timeZone: 'Asia/Tokyo' }
+
+      const zoned = berlin.withZoneOf(aPostsView({ queue: aQueueView({ times }) }))
+
+      expect(zoned.timeZone).toBe('Asia/Tokyo')
+    })
+
+    it.each([null, aPostsView()])('keeps its own zone when none is saved: %#', (view) => {
+      expect(berlin.withZoneOf(view).timeZone).toBe('Europe/Berlin')
     })
   })
 

@@ -1,9 +1,9 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { MistralView } from '../../../wire/models/mistral-view'
-import { anAlbumView, renderPosts } from '../group-pages/tests/render-posts'
+import type { MistralView } from '../../../../wire/models/mistral-view'
+import { anAlbumView, renderPosts } from '../../group-pages/tests/render-posts'
 
-describe('SettingsPage', () => {
+describe('SuggestionTick', () => {
   const COST = "Sends each new group's photos and descriptions to Mistral, which charges."
   const renderSettings = async (mistral: MistralView) => {
     const fake = renderPosts(anAlbumView({ mistral }), '#/settings')

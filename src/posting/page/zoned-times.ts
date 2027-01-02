@@ -1,3 +1,5 @@
+import type { PostsView } from '../wire/models/posts-view'
+
 const DAY = { day: 'numeric', month: 'long', year: 'numeric' } as const
 const MOMENT = {
   ...DAY,
@@ -10,10 +12,15 @@ const MOMENT = {
 
 /** Writes every date and time on the page, each with its zone. */
 export class ZonedTimes {
-  constructor(private readonly timeZone: string) {}
+  constructor(readonly timeZone: string) {}
 
   static buildForBrowser(): ZonedTimes {
     return new ZonedTimes(Intl.DateTimeFormat().resolvedOptions().timeZone)
+  }
+
+  /** In the zone saved in Settings, or else in this one. */
+  withZoneOf(view: PostsView | null): ZonedTimes {
+    return new ZonedTimes(view?.queue.times?.timeZone ?? this.timeZone)
   }
 
   /** Such as Fri 1 January 2027, 18:00 Europe/Paris (UTC+1). */

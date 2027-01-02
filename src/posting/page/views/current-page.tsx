@@ -4,6 +4,7 @@ import type { ServerLimits } from '../../pixelfed/models/server-limits'
 import { TagPattern } from '../../rules'
 import type { PostsView } from '../../wire/models/posts-view'
 import type { Grouping } from '../hooks/grouping/use-grouping'
+import type { QueueActions } from '../hooks/queueing/use-queue'
 import type { PageAccount } from '../hooks/sending/use-publishing'
 import type { PageAddress } from '../hooks/use-address'
 import type { Connection } from '../hooks/use-connection'
@@ -14,7 +15,7 @@ import { GroupPage } from './group-pages/group-page'
 import { GroupsPage } from './group-pages/groups-page'
 import { HistoryPage } from './history/history-page'
 import { InboxPage } from './inbox-pages/inbox-page'
-import { SettingsPage } from './settings-page'
+import { SettingsPage } from './settings-pages/settings-page'
 import { UngroupedPage } from './ungrouped-pages/ungrouped-page'
 
 const pattern = new TagPattern()
@@ -28,6 +29,7 @@ interface CurrentPageProps {
   /** Null until it is read. */
   account: PageAccount | null
   grouping: Grouping
+  queue: QueueActions
   times: ZonedTimes
   connection: Connection
   /** What the Inbox shows. */
@@ -36,7 +38,7 @@ interface CurrentPageProps {
 
 /** The page that the address names. */
 export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode {
-  const { api, posts, view, grouping, times, connection, lines } = props
+  const { api, posts, view, grouping, queue, times, connection, lines } = props
   switch (address.page) {
     case 'inbox':
       return <InboxPage {...{ posts, view, connection, lines }} />
@@ -47,7 +49,15 @@ export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode 
     case 'history':
       return <HistoryPage history={view.history} openId={address.postId} times={times} />
     case 'settings':
-      return <SettingsPage posts={posts} mistral={view.mistral} />
+      return (
+        <SettingsPage
+          posts={posts}
+          mistral={view.mistral}
+          view={view.queue}
+          queue={queue}
+          times={times}
+        />
+      )
     case 'group': {
       const group = view.groups.find(({ postId }) => postId === address.postId)
       return <GroupPage key={address.postId} {...props} group={group} />

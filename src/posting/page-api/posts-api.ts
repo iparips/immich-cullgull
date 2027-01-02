@@ -7,6 +7,7 @@ import type { GroupProgress } from '../wire/models/group-progress'
 import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
 import type { PublishRequest } from '../wire/models/publish-request'
+import type { QueueView } from '../wire/models/queue-view'
 import type { SuggestionRequest } from '../wire/models/suggestion-request'
 
 /**
@@ -34,10 +35,8 @@ export class PostsApi {
     return this.client.readJson('/api/posts')
   }
 
-  async chooseAlbum({ id, name }: NamedAlbum): Promise<PostsView> {
-    const body = JSON.stringify({ id, name })
-    const response = await this.client.send('/api/album', { method: 'PUT', body })
-    return (await response.json()) as PostsView
+  chooseAlbum({ id, name }: NamedAlbum): Promise<PostsView> {
+    return this.putJson('/api/album', { id, name })
   }
 
   refresh(): Promise<PostsView> {
@@ -52,10 +51,8 @@ export class PostsApi {
     return this.saveText(`/api/posts/${postId}/photos/${assetId}/alt-text`, { altText })
   }
 
-  async saveOrder(postId: number, assetIds: readonly string[]): Promise<PostsView> {
-    const body = JSON.stringify({ assetIds })
-    const response = await this.client.send(`/api/posts/${postId}/order`, { method: 'PUT', body })
-    return (await response.json()) as PostsView
+  saveOrder(postId: number, assetIds: readonly string[]): Promise<PostsView> {
+    return this.putJson(`/api/posts/${postId}/order`, { assetIds })
   }
 
   makeGroup({ title, slug }: GroupName, assetIds: readonly string[]): Promise<GroupingAnswer> {
@@ -115,6 +112,10 @@ export class PostsApi {
     return (await response.json()) as PostsView
   }
 
+  savePostingTimes(times: NonNullable<QueueView['times']>): Promise<PostsView> {
+    return this.putJson('/api/posting-times', times)
+  }
+
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */
   static getPhotoUrl(preparedKey: string, position: number): string {
     return `/api/photos/${preparedKey}?position=${position}`
@@ -138,6 +139,11 @@ export class PostsApi {
       () => null,
       (error: Error) => error.message,
     )
+  }
+
+  private async putJson(path: string, body: object): Promise<PostsView> {
+    const response = await this.client.send(path, { method: 'PUT', body: JSON.stringify(body) })
+    return (await response.json()) as PostsView
   }
 
   /** keepalive lets a save that starts as the page closes still arrive. */

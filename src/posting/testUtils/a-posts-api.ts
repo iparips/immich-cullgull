@@ -18,6 +18,7 @@ export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPosts
     ...mockGrouping(api, postsView),
     ...mockPublishing(api, postsView),
     ...mockSuggesting(api, postsView),
+    ...mockQueue(api, postsView),
   }
 }
 
@@ -51,6 +52,12 @@ function mockSuggesting(api: PostsApi, postsView: PostsView) {
     undoSuggestion: vi.spyOn(api, 'undoSuggestion').mockResolvedValue(postsView),
     saveSuggests: vi.spyOn(api, 'saveSuggests').mockResolvedValue(postsView),
     readSuggestions: vi.spyOn(api, 'readSuggestions').mockResolvedValue([]),
+  }
+}
+
+function mockQueue(api: PostsApi, postsView: PostsView) {
+  return {
+    savePostingTimes: vi.spyOn(api, 'savePostingTimes').mockResolvedValue(postsView),
   }
 }
 
