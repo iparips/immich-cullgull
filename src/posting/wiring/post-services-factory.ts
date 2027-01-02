@@ -6,6 +6,7 @@ import {
   AlbumPhotoRepository,
   GroupRefresher,
   type GroupStores,
+  LoosePhotoReader,
   PostRepository,
 } from '../groups'
 import { GroupReader, PostTagReader } from '../immich'
@@ -26,11 +27,12 @@ export class PostServicesFactory {
     const pattern = new TagPattern()
     const immich = PostServicesFactory.buildImmichReaders(parts, pattern)
     const stores = PostServicesFactory.buildStores(parts.database)
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
     const importer = new AlbumImporter(immich.groups, stores, Date.now)
     const limitsRefresher = new LimitsRefresher(accounts, limits)
     return {
       albumReader: immich.albums,
-      viewReader: new PostsViewReader(accounts, stores, pattern),
+      viewReader: new PostsViewReader(accounts, stores, pattern, loosePhotos),
       refresher: new GroupRefresher(importer, limitsRefresher),
       posts: stores.posts,
       ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich.preparer),

@@ -17,6 +17,7 @@ export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
     postId: 12,
     name: '2026-12/trams',
     tagName: 'cullgull/2026-12/trams',
+    title: null,
     caption: 'Trams at night',
     photos: [aPhotoView()],
     videoCount: 0,
@@ -31,6 +32,7 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
     readAt: null,
     limits: null,
     groups: [],
+    loosePhotos: [],
     strayTags: [],
     tagPattern: {
       shape: 'cullgull/{year}-{month}/{title}',

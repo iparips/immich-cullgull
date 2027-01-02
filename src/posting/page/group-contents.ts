@@ -3,17 +3,24 @@ import { Quantity } from './quantity'
 
 /** What a group holds, in a line. */
 export class GroupContents {
-  /** Such as 5 photos, 1 video left out. */
-  static describe({ photos, videoCount }: GroupView): string {
+  /** What the group is called. Its tag without cullgull/ when it has no title. */
+  static getTitle({ title, name }: GroupView): string {
+    return title ?? name
+  }
+
+  /** Such as 5 photos, 1 video left out. Starts with the name when the group shows a title. */
+  static describe(group: GroupView): string {
     return GroupContents.join([
-      Quantity.write(photos.length, 'photo'),
-      GroupContents.describeVideos(videoCount),
+      GroupContents.findNameUnderTitle(group),
+      Quantity.write(group.photos.length, 'photo'),
+      GroupContents.describeVideos(group.videoCount),
     ])
   }
 
-  /** Such as 5 photos, one has two tags, 1 video left out. */
+  /** Such as 5 photos, one has two tags, 1 video left out. Starts as describe does. */
   static describeWithTags(group: GroupView): string {
     return GroupContents.join([
+      GroupContents.findNameUnderTitle(group),
       Quantity.write(group.photos.length, 'photo'),
       GroupContents.describeTags(GroupContents.countTwiceTagged(group)),
       GroupContents.describeVideos(group.videoCount),
@@ -22,6 +29,10 @@ export class GroupContents {
 
   static countTwiceTagged({ photos }: GroupView): number {
     return photos.filter(({ otherTags }) => otherTags.length > 0).length
+  }
+
+  private static findNameUnderTitle({ title, name }: GroupView): string | null {
+    return title === null ? null : name
   }
 
   private static describeTags(count: number): string | null {

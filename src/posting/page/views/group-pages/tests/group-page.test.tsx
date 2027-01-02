@@ -38,6 +38,14 @@ describe('GroupPage', () => {
     expect(screen.queryByRole('list', { name: 'Problems' })).toBeNull()
   })
 
+  it('is headed by the title, with the tag below, when the group has one', async () => {
+    const group = aGroupView({ postId: 12, title: 'Trams', name: '2026-12/trams' })
+    renderPosts(anAlbumView({ limits, groups: [group] }), '#/groups/12')
+
+    await screen.findByRole('heading', { name: 'Trams' })
+    expect(screen.getByText('2026-12/trams, 1 photo')).toBeDefined()
+  })
+
   it('counts the caption as it is typed, and shows each problem as it appears', async () => {
     const fake = await renderGroup({ caption: '' })
     expect(screen.getByText('0 of 1,000 characters')).toBeDefined()
