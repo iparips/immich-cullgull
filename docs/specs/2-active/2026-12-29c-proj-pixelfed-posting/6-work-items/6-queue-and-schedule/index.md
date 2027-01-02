@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Publish approved groups on a schedule
@@ -20,6 +20,7 @@ Active.
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
 - [Its user flow](../../3-wireframes/1-index.md#publishing) - the wireframes, step by step
+- [1-prompt.md](2-design/1-prompt.md) - starts the session that reviews the requirements and writes the design
 
 ## For The Design
 

@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Suggest text with Mistral, and list what needs the user
@@ -20,6 +20,7 @@ Mistral writes a caption, hashtags and alt text for each group, and the user rev
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the check to run by hand
 - [Its user flows](../../3-wireframes/1-index.md#inbox) - the wireframes of the Inbox, and of [reviewing groups](../../3-wireframes/1-index.md#reviewing-groups)
+- [1-prompt.md](2-design/1-prompt.md) - starts the session that reviews the requirements and writes the design
 
 ## For The Requirements
 
