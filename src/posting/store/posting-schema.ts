@@ -45,12 +45,39 @@ const CREATE_ALBUM_PHOTO = `CREATE TABLE album_photo (
   photo TEXT NOT NULL -- Photo, as JSON
 )`
 
+const CREATE_DELIVERY = `CREATE TABLE delivery (
+  post_id INTEGER NOT NULL REFERENCES post(id), platform TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('publishing', 'published', 'failed', 'unknown')),
+  idempotency_key TEXT NOT NULL, -- made once, and never changed
+  failure TEXT, -- only while failed
+  doubt TEXT, check_after TEXT, -- only while unknown
+  remote_id TEXT, link TEXT, published_at TEXT, published_attempt_id INTEGER,
+  PRIMARY KEY (post_id, platform)
+)`
+
+const CREATE_ATTEMPT = `CREATE TABLE attempt (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL, platform TEXT NOT NULL,
+  server TEXT NOT NULL, account_id TEXT NOT NULL, username TEXT NOT NULL,
+  caption TEXT NOT NULL, photo_count INTEGER NOT NULL,
+  started_at TEXT NOT NULL, create_sent_at TEXT,
+  FOREIGN KEY (post_id, platform) REFERENCES delivery (post_id, platform)
+)`
+
+const CREATE_UPLOAD = `CREATE TABLE upload (
+  attempt_id INTEGER NOT NULL REFERENCES attempt(id), position INTEGER NOT NULL,
+  asset_id TEXT NOT NULL, is_edited INTEGER NOT NULL, alt_text TEXT NOT NULL,
+  media_id TEXT NOT NULL, uploaded_at TEXT NOT NULL,
+  PRIMARY KEY (attempt_id, position)
+)`
+
 /** A released migration never changes: a later one alters what it made. */
 const MIGRATIONS: readonly (readonly string[])[] = [
   [CREATE_APP, CREATE_ACCOUNT],
   [CREATE_ALBUM_CHOICE, CREATE_POST, CREATE_PHOTO],
   [ADD_CHOSEN_POSITION],
   [ADD_TITLE, CREATE_ALBUM_PHOTO],
+  [CREATE_DELIVERY, CREATE_ATTEMPT, CREATE_UPLOAD],
 ]
 
 /**

@@ -18,6 +18,20 @@ describe('GroupContents', () => {
     expect(GroupContents.describeWithTags(titled)).toBe('2026-12/trams, 1 photo')
   })
 
+  it.each([
+    ['publishing', true],
+    ['unknown', true],
+    ['failed', false],
+  ] as const)('says from isLocked whether a %s group is: %s', (state, isLocked) => {
+    const delivery = { state, reason: null, checkAfter: null, progress: null }
+
+    expect(GroupContents.isLocked(aGroupView({ delivery }))).toBe(isLocked)
+  })
+
+  it('says from isLocked that a group never sent is not', () => {
+    expect(GroupContents.isLocked(aGroupView({ delivery: null }))).toBe(false)
+  })
+
   it('leaves the name out when there is no title', () => {
     expect(GroupContents.describe(untitled)).toBe('1 photo')
     expect(GroupContents.describeWithTags(untitled)).toBe('1 photo')

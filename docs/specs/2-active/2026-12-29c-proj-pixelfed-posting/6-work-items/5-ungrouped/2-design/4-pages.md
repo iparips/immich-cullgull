@@ -31,6 +31,7 @@ A toolbar stays at the top while the grid scrolls: "Group  G", the number select
 | Five photos are selected   | "Group 5 photos  G", and "5 selected"                                      |
 | A change or a refresh runs | "Group" and "Refresh" are disabled. The grid still scrolls and selects     |
 
+- When no photo is loose and the album has groups, "Review 2 groups" under the words leads to Groups.
 - The grid is PhotoGrid (Shared), oldest first, by month, with no labels under the pictures. LoosePhotoCell (Posting, new) wraps PhotoCell (Shared) in memo.
 - GridListing.build (Shared) is memoised on the view's list, so typing in the dialog redraws no cell.
 - A click toggles one photo, and Shift and a click selects up to it. Arrows, Shift and arrows, Space and Escape work as when culling.
@@ -60,7 +61,7 @@ It is headed "Group 5 photos", with the focus in Title. useModal (Shared) keeps 
 | It is working                           | The same                                              | Grouping, disabled    |
 | The server refuses before tagging       | The server's message, as an alert                     | As before             |
 
-- Slug follows Title until the user types in it. Spaces around either are dropped when it is sent.
+- Slug follows Title until the user types in it. When a listed group or a post in the History has that tag, it ends in -2, or the next free number. A typed slug is never changed, and an emptied one follows Title again once Title changes. Until a title is typed, Slug has the placeholder "Generated from the title". Spaces around either are dropped when it is sent.
 - A tag used before gets the title typed now, and its older title is not kept.
 - A blank title is allowed with a typed slug. The group then shows its tag, as one made in Immich.
 - It closes on every answer but a refusal. Photos that stayed loose stay selected, so the user can try again.

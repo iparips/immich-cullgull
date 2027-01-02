@@ -1,12 +1,30 @@
 import type { AccountRepository } from '../accounts'
 import type { PixelfedAccount } from '../accounts/models/pixelfed-account'
+import type { DeliveryRepository } from '../deliveries'
 import type { GroupStores, LoosePhotoReader } from '../groups'
-import type { Post } from '../groups/models/post'
 import { PhotoRecipe } from '../photos'
 import { ServerAddress } from '../pixelfed'
 import type { TagPattern } from '../rules'
-import type { GroupView, PostsView } from '../wire/models/posts-view'
+import type { PostsView } from '../wire/models/posts-view'
+import { GroupViewBuilder } from './group-view-builder'
+import { HistoryBuilder } from './history-builder'
 import type { PhotoInView } from './models/photo-in-view'
+import { PostSorter } from './post-sorter'
+
+type AlbumField = 'album' | 'readAt' | 'strayTags'
+
+const NO_GROUPS = {
+  limits: null,
+  limitsWarning: null,
+  groups: [],
+  loosePhotos: [],
+  publishedPhotos: [],
+  history: [],
+}
+
+export interface ViewStores extends GroupStores {
+  deliveries: DeliveryRepository
+}
 
 /**
  * Gathers what the page shows, from what the last refresh saved.
@@ -17,12 +35,12 @@ import type { PhotoInView } from './models/photo-in-view'
 export class PostsViewReader {
   constructor(
     private readonly accounts: AccountRepository,
-    private readonly stores: GroupStores,
+    private readonly stores: ViewStores,
     private readonly pattern: TagPattern,
     private readonly loosePhotos: LoosePhotoReader,
   ) {}
 
-  /** No groups and no loose photos without limits. With areLimitsOld, limitsWarning names the account's host. */
+  /** No groups, no photos and no history without limits. With areLimitsOld, limitsWarning names the account's host. */
   read(areLimitsOld = false): PostsView {
     const { shape, example } = this.pattern
     return {
@@ -46,7 +64,8 @@ export class PostsViewReader {
   private listPhotos(): Map<string, PhotoInView> {
     const maxBytes = this.accounts.find()?.limits.maxPhotoBytes
     if (maxBytes === undefined) return new Map()
-    const photos = this.stores.posts.listPosts().flatMap(({ tagName, photos: postPhotos }) =>
+    const posts = this.sortPosts().listUnpublished()
+    const photos = posts.flatMap(({ post: { tagName, photos: postPhotos } }) =>
       postPhotos.map(({ found }, index) => ({
         found,
         groupName: this.pattern.getShortName(tagName),
@@ -59,33 +78,46 @@ export class PostsViewReader {
     )
   }
 
-  private readAlbum(): Pick<PostsView, 'album' | 'readAt' | 'strayTags'> {
+  private readAlbum(): Pick<PostsView, AlbumField> {
     return this.stores.choices.find() ?? { album: null, readAt: null, strayTags: [] }
   }
 
-  private readGroups(
-    areLimitsOld: boolean,
-  ): Pick<PostsView, 'limits' | 'groups' | 'loosePhotos' | 'limitsWarning'> {
+  private readGroups(areLimitsOld: boolean): Omit<PostsView, AlbumField | 'tagPattern'> {
     const account = this.accounts.find()
-    if (account === null) return { limits: null, groups: [], loosePhotos: [], limitsWarning: null }
+    if (account === null) return NO_GROUPS
     const { limits } = account
-    const posts = this.stores.posts.listPosts()
-    const groups = posts.map((post) => this.buildGroup(post, limits.maxPhotoBytes))
     const limitsWarning = areLimitsOld ? PostsViewReader.warnOfOldLimits(account) : null
-    return { limits, groups, loosePhotos: this.loosePhotos.listPhotos(), limitsWarning }
+    return {
+      limits,
+      limitsWarning,
+      loosePhotos: this.loosePhotos.listPhotos(),
+      publishedPhotos: this.loosePhotos.listPublished(),
+      ...this.readPosts(limits.maxPhotoBytes),
+    }
   }
 
-  private buildGroup(post: Post, maxBytes: number): GroupView {
-    const { id, tagName, title, caption, videoCount } = post
-    const name = this.pattern.getShortName(tagName)
-    const photos = post.photos.map(({ found, altText }) => ({
-      assetId: found.assetId,
-      fileName: found.fileName,
-      otherTags: found.otherTags,
-      altText,
-      preparedKey: PhotoRecipe.buildKey(found, maxBytes),
-    }))
-    return { postId: id, name, tagName, title, caption, photos, videoCount }
+  private readPosts(maxBytes: number): Pick<PostsView, 'groups' | 'history'> {
+    const sorter = this.sortPosts()
+    const published = sorter.listPublished()
+    const groupBuilder = new GroupViewBuilder(this.pattern, maxBytes, published)
+    const historyBuilder = new HistoryBuilder(this.pattern)
+    return {
+      groups: sorter.listUnpublished().map((post) => groupBuilder.build(post)),
+      history: published.map((post) => historyBuilder.build(post)),
+    }
+  }
+
+  /** A post that was sent counts even when the album holds nothing of it any more. */
+  private sortPosts(): PostSorter {
+    const { posts, deliveries } = this.stores
+    const inAlbum = posts.listPosts()
+    const idsInAlbum = new Set(inAlbum.map(({ id }) => id))
+    const sent = deliveries.listDeliveries()
+    const others = sent
+      .filter(({ postId }) => !idsInAlbum.has(postId))
+      .map(({ postId }) => posts.findPost(postId))
+      .filter((post) => post !== null)
+    return new PostSorter([...inAlbum, ...others], sent, this.pattern)
   }
 
   private static warnOfOldLimits({ server }: PixelfedAccount): string {

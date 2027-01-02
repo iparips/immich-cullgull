@@ -1,5 +1,6 @@
 import type { AlbumReader, ImageReader } from '../../../shared/immich'
 import type { Logger } from '../../../shared/server'
+import type { DeliveryRepository } from '../../deliveries'
 import type {
   AlbumPhotoRepository,
   GroupChanger,
@@ -8,6 +9,7 @@ import type {
 } from '../../groups'
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../../photos'
 import type { PostsViewReader } from '../../posts-view'
+import type { ConfirmedPostPublisher, UnknownPostChecker } from '../../publishing'
 
 /** What answering about the groups needs. */
 export interface PostServices {
@@ -21,4 +23,7 @@ export interface PostServices {
   groupChanger: GroupChanger
   albumPhotos: AlbumPhotoRepository
   imageReader: ImageReader
+  deliveries: DeliveryRepository
+  publisher: ConfirmedPostPublisher
+  checker: UnknownPostChecker
 }

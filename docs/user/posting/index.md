@@ -1,6 +1,6 @@
 # Posting to Pixelfed
 
-The Posts page connects your Pixelfed account. It shows your photos in groups, ready to post. It is optional, and works only on the computer Cullgull runs on.
+The Posts page publishes groups of your photos to Pixelfed, when you press a button. It is optional, and works only on the computer Cullgull runs on.
 
 ## Setting It Up
 
@@ -15,7 +15,7 @@ Type your server's address, such as pixelfed.example, and press "Connect". Appro
 
 - From 14 days before that day, the page asks you to connect again.
 - Connecting another account replaces the first.
-- Some servers review new apps first. The page says so, and an administrator there has to approve Cullgull before you can connect. Press "Connect" again at any time to check. If the administrator deleted Cullgull instead, delete state/posting/posting.sqlite and run `make restart` to register again. This also deletes your captions and alt text, so copy them first.
+- Some servers review new apps first. The page says so, and an administrator there has to approve Cullgull before you can connect. Press "Connect" again at any time to check. If the administrator deleted Cullgull instead, delete state/posting/posting.sqlite and run `make restart` to register again. This also deletes your captions and alt text, so copy them first. Published groups then show as new, so do not publish them twice.
 
 Anyone using this computer can open the page, since it has no login.
 
@@ -24,20 +24,23 @@ Anyone using this computer can open the page, since it has no login.
 1. Choose an album under Groups. Photos outside it are never shown, whatever their tags.
 2. Open Ungrouped, which shows every photo of the album that is in no group yet. Click the photos of one post, or click the first and hold Shift for the last.
 3. Press G and type a title, such as Lisbon trams. Cullgull tags the photos cullgull/2026-12/lisbon-trams in Immich.
-4. Open the group under Groups to write its caption.
+4. Open the group under Groups to write its caption. Once no photo is left under Ungrouped, "Review groups" there leads to them.
 
+- The slug, which is the end of the tag, follows the title as you type. If another group has it, Cullgull adds -2, or the next free number. Type your own slug to replace it. Typing the slug of a group there is adds the photos to that group.
 - You can also tag photos in Immich or Lightroom yourself, with cullgull, a year and month, and a title. Then press "Refresh".
 - Right-click a photo to add it to a group there is, or to look closer. Press ? to list the keys.
 - "Undo", or Z, takes the tag off again. It works for the latest grouping, until you reload the page.
 - To take photos out of a group, open its page, click them and press U.
 - The title is a label for you, and is not sent. Rename the tag in Immich before publishing if you like. The title and the caption stay.
 - A tag you used before brings its caption and alt text back.
+- Published photos are left out of Ungrouped. Tick "Show published" to pick one for another group. Its earlier post stays as it is.
+- A published group is closed: no photo can join or leave it, and its tag makes no other group.
 - If Immich fails half-way, the page shows the photos that did get the tag in their group. Group the others again.
 - The month keeps titles apart, so you can post the same subject again in another one. It has to look like 2026-12, but publishing in a later month is fine.
 - Photos with another tag under cullgull/, such as cullgull/trams, are in no group. The page says how many there are.
 - Tags outside cullgull/ are ignored.
 - Archived photos are left out. So are videos, and the page says how many.
-- A group cannot be published while one of its photos is in another group too, or has a tag below the title. The page names the photo.
+- A group cannot be published while one of its photos is in another group that is not published, or has a tag below the title. The page names the photo.
 - When a group holds more photos than your server takes, the page marks the ones that will not be sent.
 
 ## Changing the Order
@@ -63,10 +66,31 @@ The page shows each photo as it will be sent. Save one from the page to get the 
 - It holds the camera, lens, aperture, shutter, ISO and focal length, where Immich knows them.
 - It holds no place, date, serial number, name or copyright notice.
 
+## Publishing
+
+On a group's page, press "Publish now". Check the account and the number of photos, then press "Publish now" again. You can close the page while it works. Every post is public. To take one back, delete it on Pixelfed.
+
+- A tag makes one post, ever. Once published, the group moves to the History.
+- Photos you tag with it later are not posted. Nor are those past the number your server takes. The History says how many there are. They are under Ungrouped. Group them again, and the old tag comes off.
+- A photo can go out again in another group. That group's page shows the day of each earlier post, with a link to it.
+
+## The History
+
+It holds every published post, with its caption as it was sent, and a link to it on Pixelfed. Its pictures come from Immich, so a photo you delete there is missing here.
+
+## When Publishing Goes Wrong
+
+- Failed: nothing was published, and the group's page says why. Put it right, then press "Publish now" again.
+- Unknown: Cullgull did not hear whether the post was made, or was stopped half-way. It looks through your recent posts for the photos. If the post is there, the group moves to the History. If not, you can publish again.
+
+A post stays unknown while Cullgull cannot be sure, since a late post is better than two. Press "Check again" when the page suggests it, usually after ten minutes. Cullgull must be connected to the account the post went to.
+
+If "Check again" keeps saying it is not sure, look at your account on Pixelfed.
+
 ## What Is Kept
 
-| File                         | Holds                                                                                                        | If you delete it                                    |
-|------------------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, and a list of the album's photos | You connect again, and type the captions again      |
-| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                      | `make start` makes a new one, and you connect again |
-| state/posting/prepared/      | The pictures shown on the page                                                                               | They are made again                                 |
+| File                         | Holds                                                                                                                     | If you delete it                                                               |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, a list of the album's photos, and the History | You connect again, and published groups show as new. Do not publish them twice |
+| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                                   | `make start` makes a new one, and you connect again                            |
+| state/posting/prepared/      | The JPEGs to send, until their post is published                                                                          | They are made again when needed                                                |

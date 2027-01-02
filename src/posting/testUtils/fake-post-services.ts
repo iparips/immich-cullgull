@@ -1,8 +1,10 @@
 import { vi } from 'vitest'
 import type { AlbumReader, ImageReader } from '../../shared/immich'
+import type { DeliveryRepository } from '../deliveries'
 import type { AlbumPhotoRepository, GroupChanger, GroupRefresher, PostRepository } from '../groups'
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import type { PostsViewReader } from '../posts-view'
+import type { ConfirmedPostPublisher, UnknownPostChecker } from '../publishing'
 import type { PostServices } from '../server'
 
 const buildReaders = () => ({
@@ -24,10 +26,21 @@ const buildGroupChanger = () => ({
   takeOut: vi.fn<GroupChanger['takeOut']>(),
 })
 
-/** Each service the routes call, as mocks. */
+const buildPublishing = () => ({
+  deliveries: {
+    isLocked: vi.fn<DeliveryRepository['isLocked']>().mockReturnValue(false),
+    findDelivery: vi.fn<DeliveryRepository['findDelivery']>(),
+    listDeliveries: vi.fn<DeliveryRepository['listDeliveries']>(),
+  },
+  publisher: { publish: vi.fn<ConfirmedPostPublisher['publish']>() },
+  checker: { check: vi.fn<UnknownPostChecker['check']>() },
+})
+
+/** Each service the routes call, as mocks. No post is locked. */
 export function aFakePostServices() {
   const mocks = {
     ...buildReaders(),
+    ...buildPublishing(),
     groupChanger: buildGroupChanger(),
     refresher: {
       choose: vi.fn<GroupRefresher['choose']>(),

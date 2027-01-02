@@ -2,6 +2,10 @@ import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
 import type { Photo } from '../../../shared/wire/models/photo'
 import type { StrayTag } from '../../immich/models/stray-tag'
 import type { ServerLimits } from '../../pixelfed/models/server-limits'
+import type { DeliveryView } from './delivery-view'
+import type { EarlierPostView } from './earlier-post-view'
+import type { PublishedPhoto } from './published-photo'
+import type { PublishedPostView } from './published-post-view'
 
 export interface GroupPhotoView {
   assetId: string
@@ -10,6 +14,8 @@ export interface GroupPhotoView {
   otherTags: readonly string[]
   altText: string
   preparedKey: string
+  /** Newest first. */
+  earlierPosts: readonly EarlierPostView[]
 }
 
 export interface GroupView {
@@ -24,6 +30,8 @@ export interface GroupView {
   /** In the order they go. */
   photos: readonly GroupPhotoView[]
   videoCount: number
+  /** Null when it was never sent. */
+  delivery: DeliveryView | null
 }
 
 export interface PostsView {
@@ -33,11 +41,15 @@ export interface PostsView {
   /** Null until an account has been connected. */
   limits: ServerLimits | null
   groups: readonly GroupView[]
-  /** The photos in no group, oldest first. Empty without limits, as groups is. */
+  /** In no group and never published, oldest first. Empty without limits, as groups is. */
   loosePhotos: readonly Photo[]
+  /** In no group and published before, oldest first. Empty without limits. */
+  publishedPhotos: readonly PublishedPhoto[]
   strayTags: readonly StrayTag[]
   /** What the page tells the user to tag photos like. */
   tagPattern: { shape: string; example: string }
   /** Set by a refresh that could not read the server's limits. */
   limitsWarning: string | null
+  /** The published posts, newest first. Empty without limits, as groups is. */
+  history: readonly PublishedPostView[]
 }

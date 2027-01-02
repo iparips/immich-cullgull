@@ -22,7 +22,7 @@ Active.
 | 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | 2027-01-01   | 2027-01-01 | 2027-01-01 | Built                 |
 | 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | 2027-01-01 | 2027-01-01 | Enabling. Built       |
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | no         | Built, to be reviewed |
-| 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | no         | Waits for 5's design |
+| 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | no         | Designed |
 | 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted  |
 | 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted  |
 | 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |

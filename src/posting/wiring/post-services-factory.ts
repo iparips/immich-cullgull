@@ -6,6 +6,7 @@ import {
   PhotoTagger,
 } from '../../shared/immich'
 import { type AccountRepository, LimitsRefresher } from '../accounts'
+import { DeliveryRepository } from '../deliveries'
 import {
   AlbumChoiceRepository,
   AlbumImporter,
@@ -13,18 +14,19 @@ import {
   GroupChanger,
   GroupingChecker,
   GroupRefresher,
-  type GroupStores,
+  GroupRegrouper,
   LoosePhotoReader,
   PostRepository,
 } from '../groups'
 import { GroupReader, GroupTagger, PostTagReader } from '../immich'
 import { PhotoPreparer, PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
-import type { LimitsReader } from '../pixelfed'
-import { PostsViewReader } from '../posts-view'
+import { LimitsReader, type PixelfedRequestSender } from '../pixelfed'
+import { PostsViewReader, type ViewStores } from '../posts-view'
 import { TagPattern } from '../rules'
 import type { PostServices } from '../server'
 import type { SqlDatabase } from '../store'
 import type { PostingParts } from './posting-parts'
+import { PublishingFactory } from './publishing-factory'
 
 interface ImmichReaders {
   albums: AlbumReader
@@ -36,7 +38,7 @@ interface ImmichReaders {
 
 interface GroupParts {
   immich: ImmichReaders
-  stores: GroupStores
+  stores: ViewStores
   loosePhotos: LoosePhotoReader
   pattern: TagPattern
 }
@@ -46,29 +48,31 @@ interface GroupParts {
  *
  * Externals:
  * - Immich API: reads, writes
- * - Pixelfed API: reads
+ * - Pixelfed API: reads, writes
  * - Posting database: reads, writes
+ * - Key file: reads
  * - Prepared pictures folder: reads, writes
  */
 export class PostServicesFactory {
   static build(
     parts: PostingParts,
     accounts: AccountRepository,
-    limits: LimitsReader,
+    sender: PixelfedRequestSender,
   ): PostServices {
     const pattern = new TagPattern()
     const immich = PostServicesFactory.buildImmichReaders(parts, pattern)
     const stores = PostServicesFactory.buildStores(parts.database)
-    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     const groupParts = { immich, stores, loosePhotos, pattern }
-    return {
-      ...PostServicesFactory.buildGroupServices(groupParts, new LimitsRefresher(accounts, limits)),
-      albumReader: immich.albums,
-      imageReader: immich.images,
+    const limits = new LimitsRefresher(accounts, new LimitsReader(sender))
+    const services = {
+      ...PostServicesFactory.buildGroupServices(groupParts, limits),
       viewReader: new PostsViewReader(accounts, stores, pattern, loosePhotos),
-      ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich.preparer),
+      ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich),
       logger: parts.logger,
+      deliveries: stores.deliveries,
     }
+    return { ...services, ...PublishingFactory.build({ ...services, accounts, sender }) }
   }
 
   /** One importer for both, or their imports could overlap. */
@@ -76,29 +80,32 @@ export class PostServicesFactory {
     { immich, stores, loosePhotos, pattern }: GroupParts,
     limitsRefresher: LimitsRefresher,
   ) {
-    const { posts, albumPhotos } = stores
+    const { posts, albumPhotos, deliveries } = stores
+    const { tagger } = immich
+    const regrouper = new GroupRegrouper(tagger, posts, deliveries)
     const importer = new AlbumImporter(immich.groups, stores, Date.now)
-    const checker = new GroupingChecker(posts, loosePhotos, pattern)
+    const checker = new GroupingChecker(posts, loosePhotos, pattern, deliveries)
     return {
       refresher: new GroupRefresher(importer, limitsRefresher),
-      groupChanger: new GroupChanger(checker, posts, immich.tagger, importer),
+      groupChanger: new GroupChanger(checker, posts, { tagger, regrouper }, importer),
       posts,
       albumPhotos,
     }
   }
 
-  private static buildStores(database: SqlDatabase): GroupStores {
+  private static buildStores(database: SqlDatabase): ViewStores {
     return {
       posts: new PostRepository(database),
       choices: new AlbumChoiceRepository(database),
       albumPhotos: new AlbumPhotoRepository(database),
+      deliveries: new DeliveryRepository(database, Date.now),
     }
   }
 
-  private static buildPhotoServices(repoRoot: string, preparer: PhotoPreparer) {
+  private static buildPhotoServices(repoRoot: string, { albums, images, preparer }: ImmichReaders) {
     const preparedRepository = new PreparedPhotoRepository(`${repoRoot}/state/posting/prepared`)
     const preparedReader = new PreparedPhotoReader(preparer, preparedRepository)
-    return { preparedReader, preparedRepository }
+    return { albumReader: albums, imageReader: images, preparedReader, preparedRepository }
   }
 
   private static buildImmichReaders(

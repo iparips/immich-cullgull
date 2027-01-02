@@ -14,9 +14,11 @@ interface CaptionBoxProps {
   posts: Posts
   group: GroupView
   limits: ServerLimits
+  isLocked: boolean
 }
 
-export function CaptionBox({ api, posts, group, limits }: CaptionBoxProps): ReactNode {
+export function CaptionBox(props: CaptionBoxProps): ReactNode {
+  const { api, posts, group, limits, isLocked } = props
   const { postId, caption } = group
   return (
     <div className="caption">
@@ -26,6 +28,7 @@ export function CaptionBox({ api, posts, group, limits }: CaptionBoxProps): Reac
         text={caption}
         limit={limits.maxCharacters}
         unit=" characters"
+        isReadOnly={isLocked}
         onType={(text) => posts.typeCaption(postId, text)}
         saveFn={(text) => api.saveCaption(postId, text)}
       />

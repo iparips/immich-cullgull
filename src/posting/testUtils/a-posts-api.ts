@@ -16,6 +16,7 @@ export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPosts
     startSignIn: vi.spyOn(api, 'startSignIn').mockResolvedValue(),
     ...mockPosts(api, postsView),
     ...mockGrouping(api, postsView),
+    ...mockPublishing(api, postsView),
   }
 }
 
@@ -30,6 +31,14 @@ function mockPosts(api: PostsApi, postsView: PostsView) {
     saveAltText: vi.spyOn(api, 'saveAltText').mockResolvedValue(),
     saveOrder: vi.spyOn(api, 'saveOrder').mockResolvedValue(postsView),
     readPhotoFailure: vi.spyOn(api, 'readPhotoFailure').mockResolvedValue(null),
+  }
+}
+
+function mockPublishing(api: PostsApi, postsView: PostsView) {
+  return {
+    publish: vi.spyOn(api, 'publish').mockResolvedValue(postsView),
+    checkAgain: vi.spyOn(api, 'checkAgain').mockResolvedValue(postsView),
+    readDeliveries: vi.spyOn(api, 'readDeliveries').mockResolvedValue([]),
   }
 }
 

@@ -35,10 +35,11 @@ Naming a group tags its photos in Immich. The dialog has two fields, whatever th
 - The title is plain text, such as "Night market".
 - The slug is the part of the tag after the pattern's fixed start, in one field. Cullgull fills it in from the pattern: 2026-12/night-market for cullgull/{year}-{month}/{title}, or night-market for cullgull/{title}. Any year and month come from the newest photo selected.
 - The slug follows the title until the user edits it. It is then used as typed. The whole tag shows under it before anything is saved.
+- A slug made from a title is never one that a group in the album or a published post has. It then ends in -2, or the next free number.
 - A slug that does not fit the pattern is refused, with an example of one that does, since its tag would not be read as a post.
 - In the slug made from a title, letters become lower case, and Latin ones lose their accents. Each run of spaces, slashes, punctuation and symbols becomes one hyphen, with none at the ends. Letters of other scripts stay as they are.
 - A title that leaves nothing, such as "!!!", is refused until the user types a slug.
-- When a group in the album has the tag already, the dialog says so and offers to add the photos to it. A tag with no photo in the album does not count.
+- When the user types the slug of a group in the album, the dialog says so and offers to add the photos to it. A tag with no photo in the album does not count.
 - A tag that had a group before brings its caption and alt text back, per [D12](3-decisions.md). The page says so.
 
 ### Where the Title Shows

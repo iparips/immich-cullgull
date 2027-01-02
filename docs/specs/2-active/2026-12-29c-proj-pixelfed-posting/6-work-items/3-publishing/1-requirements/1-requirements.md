@@ -58,13 +58,14 @@ The Posts page shows each group as it will be posted, and lets the user write it
 
 - The History is a page of its own, newest post first. It holds published posts only.
 - One post is open at the top, with its pictures, caption, time, account, number of photos and link. The newest is open at first, and the page of a group that was just published leads to its own.
-- It shows each picture as it was sent, for as long as its file is kept.
+- Its pictures come from Immich, in the order they were sent. Caption and alt text are those that were sent. A photo Immich no longer has shows a note in its place.
+- The copy Cullgull makes of a photo to send it is deleted once the post is published, per [D14](3-decisions.md). One that an unpublished group still uses stays.
 - It says how many photos have the tag and were not posted, until [the Inbox](../../7-suggested-text-and-inbox/index.md) lists them.
 - The History outlasts rebuilding the container.
 
 ### What joins it to other features
 
-- Once [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md) is merged, every rule of it that depends on a published group. The [delivery plan](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two) lists them in the first row of its table.
+- Every rule of [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md) that depends on a published group. The [delivery plan](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two) lists them in the first row of its table.
 - An empty Settings page in the bar at the top, which later features fill.
 
 ## References

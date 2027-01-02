@@ -19,6 +19,7 @@ export interface DeliveryView { // delivery-view.ts, new
   /** While publishing. */
   progress: { sentPhotos: number; totalPhotos: number; isCreating: boolean } | null
 }
+export interface GroupDelivery { postId: number; delivery: DeliveryView } // group-delivery.ts, new
 export interface EarlierPostView { publishedAt: string; link: string } // earlier-post-view.ts, new
 export interface GroupPhotoView {
   /** Newest first. */
@@ -31,15 +32,19 @@ export interface GroupView {
 export interface PublishedPostView { // published-post-view.ts, new
   postId: number
   name: string
-  /** As sent, like the pictures and their alt text. */
+  tagName: string
+  /** Null when it shows its name instead. */
+  title: string | null
+  /** As sent, like the alt texts. */
   caption: string
-  pictures: readonly { preparedKey: string; altText: string }[]
+  /** One for each photo, in order. */
+  altTexts: readonly string[]
   username: string
   /** Such as pixelfed.example. */
   server: string
   link: string
   publishedAt: string
-  /** Photos with its tag that were not posted. */
+  /** Photos with its tag that no post has sent, and that are in no other group. */
   unpostedCount: number
 }
 export interface PostsView {
@@ -66,6 +71,7 @@ export interface PublishedPost { // models/published-post.ts
   attempt: Attempt
   link: string
   publishedAt: string
+  unpostedCount: number
 }
 export class PostSorter { // post-sorter.ts
   /** posts holds those in the album, and each other one that has a delivery. */
@@ -87,18 +93,15 @@ export class HistoryBuilder { // history-builder.ts
   constructor(pattern: TagPattern) {}
   build(published: PublishedPost): PublishedPostView {}
 }
-export interface SentPicture { groupName: string; position: number } // models/sent-picture.ts
 export interface ViewStores extends GroupStores { deliveries: DeliveryRepository } // posts-view-reader.ts
 export class PostsViewReader {
-  constructor(accounts: AccountRepository, stores: ViewStores, pattern: TagPattern) {} // stores was GroupStores
-  /** Of a published post. Null when no upload of one has that key. */
-  findSentPicture(preparedKey: string): SentPicture | null {} // new
-  /** The keys of every group's photos, and of what was sent for a post that is publishing, unknown or published. */
-  listKeys(): Set<string> {} // gains what was sent
+  constructor( // stores was GroupStores
+    accounts: AccountRepository, stores: ViewStores, pattern: TagPattern, loosePhotos: LoosePhotoReader,
+  ) {}
 }
 ```
 
-- PostsViewReader.findPhoto (Posting) finds the photos of groups alone, as before, but no longer those of published posts.
+- PostsViewReader.findPhoto and PostsViewReader.listKeys (Posting) keep their signatures. They go by the groups alone, so no longer by published posts.
 - PostsViewReader (Posting) reads the posts with PostRepository.listPosts (Posting). It adds each post that has a delivery and is not among them, with PostRepository.findPost (Posting).
 - PostSorter leaves out a post that failed, or was never sent, when the album holds nothing of it.
 - PostsViewReader.buildGroup (Posting) moves to GroupViewBuilder as it is, and gains the two new fields. PostsViewReader would otherwise pass 120 lines.

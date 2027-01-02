@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { aServerLimits } from '../../../testUtils/a-pixelfed-account'
 import { aPostsApi } from '../../../testUtils/a-posts-api'
+import { aGroupView, aPostsView, aPublishedPostView } from '../../../testUtils/a-posts-view'
 import type { AccountState } from '../../../wire/models/connection-view'
 import { ZonedTimes } from '../../zoned-times'
 import { App } from '../app'
@@ -92,5 +94,30 @@ describe('App', () => {
     click('Cancel')
 
     expect(screen.queryByLabelText('Server')).toBeNull()
+  })
+
+  it("shows a group's post in the history once it is published", async () => {
+    window.history.replaceState(null, '', '/#/groups/12')
+    const group = aGroupView({ postId: 12, title: 'Trams' })
+    const view = aPostsView({ limits: aServerLimits(), groups: [group] })
+    const fake = aPostsApi({}, view)
+    fake.refresh.mockResolvedValue({
+      ...view,
+      groups: [],
+      history: [aPublishedPostView({ postId: 12, title: 'Trams' })],
+    })
+    renderApp(fake)
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Refresh' }))
+
+    await screen.findByRole('link', { name: 'Open on Pixelfed' })
+    expect(window.location.hash).toBe('#/history/12')
+  })
+
+  it('says under Settings that there is nothing to set yet', async () => {
+    window.history.replaceState(null, '', '/#/settings')
+    renderApp(aPostsApi({}, aPostsView({ limits: aServerLimits() })))
+
+    await screen.findByText('Nothing to set here yet.')
   })
 })

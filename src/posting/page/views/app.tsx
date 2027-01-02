@@ -1,19 +1,15 @@
 import type { ReactNode } from 'react'
 import type { PostsApi } from '../../page-api'
-import { TagPattern } from '../../rules'
 import { useGrouping } from '../hooks/grouping/use-grouping'
+import { useMoveToHistory } from '../hooks/sending/use-move-to-history'
 import { useAddress } from '../hooks/use-address'
 import { useConnection } from '../hooks/use-connection'
 import { usePosts } from '../hooks/use-posts'
 import type { ZonedTimes } from '../zoned-times'
 import { ConnectionPanel } from './connection-panel'
-import { GroupPage } from './group-pages/group-page'
-import { GroupsPage } from './group-pages/groups-page'
+import { CurrentPage } from './current-page'
 import { GroupingNotice } from './grouping-notice'
 import { PageBar } from './page-bar'
-import { UngroupedPage } from './ungrouped-pages/ungrouped-page'
-
-const pattern = new TagPattern()
 
 interface AppProps {
   api: PostsApi
@@ -27,6 +23,7 @@ export function App({ api, onApprove, times }: AppProps): ReactNode {
   const grouping = useGrouping(api, posts)
   const address = useAddress()
   const { view, failure } = posts
+  useMoveToHistory(address, view)
   const limits = view?.limits
   return (
     <>
@@ -37,20 +34,10 @@ export function App({ api, onApprove, times }: AppProps): ReactNode {
       />
       <main>
         {failure !== null && <p role="alert">{failure}</p>}
-        {limits && address.page === 'ungrouped' && (
-          <UngroupedPage {...{ posts, view, grouping, pattern }} />
-        )}
-        {limits && address.page === 'groups' && (
-          <GroupsPage api={api} posts={posts} view={view} times={times} />
-        )}
-        {limits && address.page === 'group' && (
-          <GroupPage
-            key={address.postId}
-            api={api}
-            posts={posts}
-            group={view.groups.find(({ postId }) => postId === address.postId)}
-            limits={limits}
-            grouping={grouping}
+        {view && limits && (
+          <CurrentPage
+            {...{ address, api, posts, view, limits, grouping, times }}
+            account={connection.view?.account ?? null}
           />
         )}
       </main>

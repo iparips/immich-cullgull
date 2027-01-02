@@ -12,6 +12,7 @@ interface SavedTextBoxProps {
   /** What follows the limit in the count. */
   unit?: string
   placeholder?: string
+  isReadOnly: boolean
   onType: (text: string) => void
   saveFn: (text: string) => Promise<void>
 }
@@ -23,7 +24,7 @@ function describeState(state: SaveState): string {
 
 /** A box that saves what is typed, and under it whether it did and the count. */
 export function SavedTextBox(props: SavedTextBoxProps): ReactNode {
-  const { id, text, limit, unit = '', placeholder, onType, saveFn } = props
+  const { id, text, limit, unit = '', placeholder, isReadOnly, onType, saveFn } = props
   const { save, flush, state } = useSavedText(saveFn)
   const count = CharacterCount.count(text)
   return (
@@ -32,6 +33,7 @@ export function SavedTextBox(props: SavedTextBoxProps): ReactNode {
         id={id}
         value={text}
         placeholder={placeholder}
+        readOnly={isReadOnly}
         onBlur={flush}
         onChange={({ target }) => {
           onType(target.value)

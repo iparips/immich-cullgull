@@ -1,18 +1,10 @@
 import type { ReactNode } from 'react'
-import type { PostsApi } from '../../../page-api'
-import type { ServerLimits } from '../../../pixelfed/models/server-limits'
 import type { GroupView } from '../../../wire/models/posts-view'
-import type { Grouping } from '../../hooks/grouping/use-grouping'
-import type { Posts } from '../../hooks/use-posts'
-import { GroupEditor } from './group-editor'
+import { GroupEditor, type GroupEditorProps } from './group-editor'
 
-interface GroupPageProps {
-  api: PostsApi
-  posts: Posts
+interface GroupPageProps extends Omit<GroupEditorProps, 'group'> {
   /** Undefined when the last reading of the album did not find it. */
   group: GroupView | undefined
-  limits: ServerLimits
-  grouping: Grouping
 }
 
 /** One group as it will be sent, its text, and what stops it. */

@@ -62,7 +62,7 @@ export class RecentPostReader { // recent-post-reader.ts
 }
 export class UploadChecker { // upload-checker.ts
   constructor(private readonly sender: PixelfedRequestSender) {}
-  /** False on 404: a post has it, or Pixelfed deleted it. Throws on any other refusal. */
+  /** False on 404: a post has it, or Pixelfed deleted it. Throws on any other refusal, and on a 2xx answer that holds no ID. */
   isUnused(session: PixelfedSession, mediaId: string): Promise<boolean> {}
 }
 ```
@@ -76,4 +76,6 @@ Each class of the union sits in its own file under models/, since a file holds o
 | GET /api/v1/accounts/{id}/statuses | limit 40, and max_id for a later page                                       |
 | GET /api/v1/media/{id}             | Nothing more                                                                |
 
-A media attachment in a post carries its ID as text, as an upload's answer does. RemotePost.read (Posting, new) turns either kind to text before comparing.
+A media attachment in a post carries its ID as text, as an upload's answer does. RemoteId.read (Posting, new) turns either kind to text before comparing.
+
+UploadChecker.isUnused (Posting, new) asks for an ID too, since Pixelfed answers an empty list with 200 when it does not know the account. Taking that for an upload still unused could call a lost post absent.

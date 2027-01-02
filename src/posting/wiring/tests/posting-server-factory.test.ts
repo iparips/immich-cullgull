@@ -1,8 +1,14 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
+import { AccountRepository } from '../../accounts'
+import { DeliveryRepository } from '../../deliveries'
 import { PostRepository } from '../../groups'
+import { TokenCipher } from '../../secrets'
 import { PostingConfig, type PostingServer } from '../../server'
+import { aKeyFile } from '../../testUtils/a-key-file'
+import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
+import type { SqlDatabase } from '../../store'
 import { openEmptyDatabase } from '../../testUtils/open-test-database'
 import { PostingServerFactory } from '../posting-server-factory'
 
@@ -48,7 +54,7 @@ function answerWith(answers: Answers): FetchFn {
 describe('PostingServerFactory', () => {
   describe('build', () => {
     const fetchFn = vi.fn<FetchFn>()
-    const buildServer = (database = openEmptyDatabase()) =>
+    const buildSide = (database = openEmptyDatabase()) =>
       PostingServerFactory.build({
         config: new PostingConfig('http://immich.test', 'a-key', 'posts.test'),
         database,
@@ -56,6 +62,7 @@ describe('PostingServerFactory', () => {
         fetchFn,
         logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
       })
+    const buildServer = (database = openEmptyDatabase()) => buildSide(database).server
     const send = async (server: PostingServer, path: string, method = 'GET', body?: object) => {
       const headers = { host: 'posts.test', origin: 'http://posts.test' }
       const init = { method, headers, body: JSON.stringify(body) }
@@ -85,6 +92,39 @@ describe('PostingServerFactory', () => {
       expect(posts.map(({ title, tagName, photos }) => [title, tagName, photos.length])).toEqual([
         ['Trams', TRAMS, 1],
       ])
+    })
+
+    const connect = async (database: SqlDatabase, username: string) => {
+      const accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
+      await accounts.save(aPixelfedAccount({ username }), 'a-token')
+    }
+
+    it('shows a post cut off while publishing as unknown once recover has run', async () => {
+      const database = openEmptyDatabase()
+      const { server, checker } = buildSide(database)
+      await connect(database, 'eve')
+      const postId = new PostRepository(database).savePost(TRAMS, 'Trams')
+      const ada = { server: 'https://pixelfed.example', id: '2', username: 'ada' }
+      new DeliveryRepository(database, Date.now).begin(postId, ada, 'Trams at night', 1)
+
+      await checker.recover()
+
+      const reason =
+        'This went to @ada on pixelfed.example. Connect that account, then check again.'
+      expect(await send(server, '/api/deliveries')).toEqual([
+        { postId, delivery: { state: 'unknown', reason, checkAfter: null, progress: null } },
+      ])
+    })
+
+    it('refuses to publish a group that is not there', async () => {
+      const database = openEmptyDatabase()
+      const server = buildServer(database)
+      await connect(database, 'ada')
+      const body = { username: 'ada', server: 'pixelfed.example', caption: 'Trams', photos: [] }
+
+      expect(await send(server, '/api/posts/7/publish', 'POST', body)).toEqual({
+        message: 'This photo or group is no longer here. Reload the page.',
+      })
     })
 
     it('asks the Immich of its config for the albums, with its key', async () => {
