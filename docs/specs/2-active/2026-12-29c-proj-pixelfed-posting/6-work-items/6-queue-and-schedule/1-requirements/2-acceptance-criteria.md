@@ -8,7 +8,7 @@ updated: 2027-01-02
 ## Setup
 
 - A Pixelfed account on which test posts can be made and deleted
-- An album holding three groups with captions, ready to approve
+- An album with nine groups that have captions and were never published. A group makes one post ever, so each check takes new ones
 - Cullgull started with `make start`, connected to Pixelfed, and that album chosen
 
 ### Publishing on schedule
@@ -37,15 +37,14 @@ When  the user puts the computer to sleep, and wakes it after that time
 Then  one group goes out within a minute or two, and the other waits for the next posting time
 ```
 
-If nothing goes out, the clock inside Docker may not have caught up after the sleep.
+If nothing goes out, compare `docker exec cullgull date` with the computer's clock, per the [assumptions](3-decisions.md#assumptions).
 
 ### Immich out of reach
 
 ```gherkin
 Given an approved group, and Immich stopped before a posting time
-When  that time passes, and the user starts Immich again within five minutes
-Then  the Queue said that Immich was out of reach, and when it tries again
-And   the group goes out at that time
+When  that time passes, and the user starts Immich again once the Queue says that it tries again
+Then  the group goes out at the time the Queue gave
 ```
 
 ### Reviewing many in a row

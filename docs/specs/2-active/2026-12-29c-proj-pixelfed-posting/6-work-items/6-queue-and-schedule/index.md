@@ -9,17 +9,18 @@ updated: 2027-01-02
 
 Active.
 
-| Stage        | Reviewed | Findings       |
-|--------------|----------|----------------|
-| Requirements | no       | To be reviewed |
-| Design       | no       |                |
-| Build        | no       |                |
+| Stage        | Reviewed   | Findings         |
+|--------------|------------|------------------|
+| Requirements | 2027-01-02 | 14, all 14 fixed |
+| Design       | no         |                  |
+| Build        | no         |                  |
 
 "Approve for publication" puts a group in the Queue, and one group goes out at each posting time. It publishes through what [Publishing](../3-publishing/index.md) built, where "Publish now" is the only button. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. Nothing is designed yet.
 
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
-- [3-decisions.md](1-requirements/3-decisions.md) - three settled decisions, and two assumptions
+- [3-decisions.md](1-requirements/3-decisions.md) - three settled decisions, and four assumptions
+- [4-review.md](1-requirements/4-review.md) - what the review of the requirements found
 - [Its user flow](../../3-wireframes/1-index.md#publishing) - the wireframes, step by step
 - [1-prompt.md](2-design/1-prompt.md) - starts the session that reviews the requirements and writes the design
 

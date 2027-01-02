@@ -20,12 +20,13 @@ Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose 
 - It is off while a listed problem stops the group, while an order is not saved, and while the group is publishing or unknown. A failed group can be approved.
 - Expired access does not turn it off, since the group only joins the Queue.
 - Beside the buttons, the page says when the group would go out if it were approved. Without posting times it says so, and links to Settings.
-- After approving, the next group in Groups opens, so that many can be reviewed in a row. A message says when the approved one goes out, and its "Undo" takes the approval back.
+- After approving, the next group in Groups opens, so that many can be reviewed in a row. After the last one the Queue opens. A message says when the approved one goes out, and its "Undo" takes the approval back.
 
 ### Posting times
 
 Settings holds them: one or more days of the week, one time of day, and a time zone.
 
+- Settings also says when the next group goes out, and when the last queued one does.
 - No days are chosen at first. Groups can be approved before then, and the Queue asks for posting times.
 - The time zone starts as the browser's. It is saved as a place, such as Europe/Paris, not as hours from UTC.
 - Posting times follow the saved zone, whatever zone the computer, the container or the browser is in.
@@ -40,7 +41,8 @@ It lists the approved groups in the order they go out, each with its date and ti
 - Dragging a group changes the order. Its menu has "Move to the front", "Move to the end", "Publish now" and "Take out of the Queue".
 - Dates belong to places in the Queue, not to groups. Moving, adding or removing one changes the dates of those behind it.
 - "Pause" stops scheduled posts and keeps the order. "Resume" gives the groups new dates, and makes up for no time that passed. "Publish now" works either way.
-- A line says what the last posting time did, and when it was late.
+- "Publish now" in the menu asks for the same confirmation as on the group's page. The group then leaves the Queue. If it fails or is unknown, it is in Groups and is not tried again by itself.
+- A line says what the last posting time did, and when it was late. While Cullgull is to try again, it says why and when.
 - The page warns when dates fall after the day Pixelfed access expires.
 - A queued group that something would stop, such as an empty caption, is marked with the reason.
 
@@ -48,8 +50,9 @@ It lists the approved groups in the order they go out, each with its date and ti
 
 - It is in the Queue and not in Groups. Its page still opens, and offers "Take out of the Queue" in place of "Approve for publication".
 - Its caption, alt text and order can be changed there, and it stays approved.
-- It leaves the Queue when its photos change, in Cullgull or in Immich: one joins, one goes, or one is edited. It has to be approved again.
-- A group that leaves the Queue by itself is back in Groups, which says why until it is approved again or published.
+- It leaves the Queue when its photos change, in Cullgull or in Immich: one joins, one goes, or one is edited. It has to be approved again. The order they were taken in does not count.
+- While it is publishing or unknown, its text and order are locked as in Groups, and a change to its photos waits until that is settled. An unknown one can be moved, taken out, or looked for with "Check again".
+- A group that leaves the Queue by itself is back in Groups, which says why until it is approved again or published. Groups does not list a group with no photo in the album, so the Queue page names that one until the user presses "Dismiss".
 
 ### At a posting time
 
@@ -63,12 +66,13 @@ One posting time publishes one group at most. That holds through a restart at an
 ### When something goes wrong
 
 - The computer was off or asleep: when Cullgull next runs, one group goes out at once, however many posting times passed. The others move back.
-- Pixelfed or Immich cannot be reached, and it is certain that nothing was posted: Cullgull tries again after 5 minutes, 30 minutes and 2 hours. After the last try the group stays first in the Queue as unsent, and goes out at the next posting time. The Queue says what was out of reach and since when, per [D16](3-decisions.md).
-- Cullgull stopped before the final request: nothing was posted, so the group is tried again in the same way.
-- The server refuses the post: the group goes back to Groups as failed. Nothing else goes out at that time, and the others keep theirs.
-- The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post again later, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again. Still unsure after the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
+- A server is at fault, and it is certain that nothing was posted: Cullgull tries again 5 minutes, 30 minutes and 2 hours after the first try. That covers a server that cannot be reached or reports an error of its own, and an Immich that rejects the key. It also covers a stop of Cullgull before the final request.
+- After the last try the group stays first in the Queue as unsent, and goes out at the next posting time. The Queue says what was wrong and since when, per [D16](3-decisions.md).
+- The group is at fault: it goes back to Groups as failed. That covers a post the server refuses, and a photo that cannot be prepared. Nothing else goes out at that time, and the others keep theirs.
+- The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post at the same three times, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again at once. Still unsure at the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
+- The next posting time comes before the last try, say after a long sleep: it starts afresh. A lost post is looked for first.
 - Access to Pixelfed has expired, was withdrawn or cannot be read: the Queue pauses itself and keeps its order. It starts again when the user connects the same account, unless the user had pressed "Pause".
-- The user connects another account: the Queue stays paused until "Resume", so that nothing goes to that account unasked.
+- The user connects another account while groups are queued: the Queue pauses until "Resume", so that nothing goes to that account unasked.
 
 ### What needs the other feature
 
@@ -78,6 +82,7 @@ One posting time publishes one group at most. That holds through a restart at an
 - "Suggest another" on a queued group takes the approval back, since nobody has read the new text.
 - The Inbox lists each group the Queue sent back, and a group that stays in the Queue as unsent after the last try.
 - It also lists a Queue that paused itself, and an empty Queue when there are posting times.
+- When nothing needs the user, the Inbox says how many groups are queued and when the last goes out, with "Open Queue".
 
 ## Out of Scope
 
@@ -95,5 +100,5 @@ One posting time publishes one group at most. That holds through a restart at an
 
 ### Project
 
-- [The wireframes](../../../3-wireframes/1-index.md#publishing) - open for the Queue, and for [the posting times](../../../3-wireframes/1-index.md#changing-settings-later)
+- [The wireframes](../../../3-wireframes/1-index.md#publishing) - open for the Queue, [the posting times](../../../3-wireframes/1-index.md#changing-settings-later), [approving](../../../3-wireframes/1-index.md#reviewing-groups) and [the Inbox](../../../3-wireframes/1-index.md#inbox)
 - [What the second to merge builds](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two) - open when joining the Inbox

@@ -113,3 +113,5 @@ Option 2: a few minutes matter less than a broken caption nobody can correct.
 
 - Choosing another album takes every queued group it does not hold out of the Queue, since photos outside the album are never posted. No question is asked first, as the album is rarely changed. If it is changed often, the page needs to warn before it.
 - After access expired, connecting the same account again starts the Queue again by itself, from the next posting time. The user did not pause it. If it should wait for "Resume", so that the user sees the new dates first, the change is small.
+- Docker sets its clock right within a minute of the computer waking. If it stays behind, a posting time that passed during the sleep goes out late by as much, and Cullgull cannot tell.
+- Immich gives an edited photo a new time of change only when the photo or its details change. If it does so by itself, a group leaves the Queue for no reason the user can see. Cullgull then has to compare the picture alone.
