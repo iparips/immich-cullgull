@@ -47,7 +47,7 @@ flowchart LR
     Groups --> Settings & Accounts & Photos & ImmichClient & Drafting & Queue & Store
     Drafting --> Settings & Accounts & PixelfedClient & MistralClient & ImmichClient & Photos & Store
     Queue --> Settings & Groups & Accounts & Publishing & Store
-    Schedule --> Queue & Settings & Groups & Accounts & Publishing & Alerts
+    Schedule --> Queue & Settings & Groups & Accounts & Drafting & Publishing & Alerts
     Publishing --> Accounts & Groups & Photos & Images & PixelfedClient & InstagramClient & Alerts & Store
     Photos --> ImmichClient
     Images --> Photos

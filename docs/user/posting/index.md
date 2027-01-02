@@ -21,7 +21,7 @@ Anyone using this computer can open the page, since it has no login.
 
 ## The Inbox
 
-The page opens on what needs you: access that is ending, photos in no group, and each group that something stops or that has suggested text to review. A group that is ready and only waits for "Publish now" is not listed.
+The page opens on what needs you: access that is ending, photos in no group, and each group that something stops or that has suggested text to review. It also lists a Queue that paused itself or is empty, and a group that left the Queue or could not be sent. A group that is ready and only waits for you to approve or publish it is not listed.
 
 ## Choosing What to Post
 
@@ -68,7 +68,7 @@ Set [MISTRAL_API_KEY](../8-settings-and-saved-data.md) in .env and run `make res
 
 - It starts when you make a group under Ungrouped, or first open one tagged elsewhere. You can close the page while it writes.
 - To write only when you ask, take off the tick under Settings. "Suggest with Mistral" on a group's page works either way.
-- Each suggested text has a blue outline until you change it. Publishing ends the review.
+- Each suggested text has a blue outline until you change it. Approving or publishing ends the review.
 - What you type is never replaced by itself. "Suggest another" replaces the caption, and the alt text you did not change. "Undo suggestion" takes that back.
 - A group from before this feature gets its text when you open it, if it has none at all.
 - If Mistral fails, or Cullgull is stopped while it writes, the page says so. Press "Try again". Nothing is sent again by itself.
@@ -110,6 +110,7 @@ Your computer has to be awake, and Cullgull running. If it was off, one group go
 - "Pause" stops the schedule and keeps the order. "Publish now" still works.
 - You can go on changing the text and the order of a queued group. If it is next, it waits until you have left it alone for five minutes.
 - If its photos change, it leaves the Queue, and its page says why. Approve it again.
+- "Suggest another" takes a queued group out of the Queue, since nobody has read the new text. Approve it again.
 - A posting time keeps its clock time when daylight saving changes. A time that is skipped that day goes out as the clock jumps, and one that comes twice goes out the first time.
 
 ## The History
