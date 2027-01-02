@@ -1,1 +1,16 @@
+/*
+ * PostingServerFactory
+ *   +--> PostServicesFactory
+ *   +--> store.PostingSchema --> [Posting database]
+ *   +--> secrets.TokenCipher --> [Key file]
+ *   +--> accounts.AccountConnector --> [Pixelfed API], [Posting database], [Key file]
+ *   +--> server.PostingServer
+ *          --> [Immich API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder], [Built page files]
+ * PostServicesFactory
+ *   +--> groups.GroupChanger --> [Immich API], [Posting database]
+ *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
+ *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
+ *   +--> posts-view.PostsViewReader --> [Posting database]
+ */
 export { PostingServerFactory } from './posting-server-factory'
