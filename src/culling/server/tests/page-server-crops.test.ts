@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { CropRefusal } from '../crops/crop-refusal'
 import { PageServer } from '../page-server'
-import type { ApiRoutes } from '../routes/api-routes'
+import type { ApiRouter } from '../controllers/api-router'
 import { PageFileReader } from '../page-file-reader'
 import { RequestGuard, StaticFiles } from '../../../shared/server'
 
@@ -15,11 +15,11 @@ const SAVED = {
 
 describe('PageServer', () => {
   describe('handle, for crops', () => {
-    const routes = { handle: vi.fn<ApiRoutes['handle']>() }
+    const router = { handle: vi.fn<ApiRouter['handle']>() }
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PageServer(
       new RequestGuard(['localhost:2285'], 'the culling page'),
-      routes as unknown as ApiRoutes,
+      router as unknown as ApiRouter,
       new PageFileReader(new StaticFiles('/nowhere')),
       logger,
     )
@@ -33,7 +33,7 @@ describe('PageServer', () => {
     })
 
     it('answers 409 with the reason, and logs a warning, for a refused crop', async () => {
-      routes.handle.mockRejectedValue(new CropRefusal('It has no size.'))
+      router.handle.mockRejectedValue(new CropRefusal('It has no size.'))
 
       const response = await send('POST', '/api/crops/photo-1')
 
@@ -50,7 +50,7 @@ describe('PageServer', () => {
       ['/undo', null, 'info: Crop undone: photo photo-1, now photo-1'],
       ['/undo', 'Not yet', 'warn: Crop undone: photo photo-1, now photo-1, cause: Not yet'],
     ])('logs a crop answered at "%s" with the failure %j', async (path, failure, line) => {
-      routes.handle.mockResolvedValue(Response.json({ ...SAVED, failure }))
+      router.handle.mockResolvedValue(Response.json({ ...SAVED, failure }))
 
       const response = await send('POST', `/api/crops/photo-1${path}`)
 
@@ -65,7 +65,7 @@ describe('PageServer', () => {
     it('logs an error for a crop that is only half saved', async () => {
       const photo = aPhoto({ id: 'photo-2' })
       const undo = { kind: 'replacement', original: {} }
-      routes.handle.mockResolvedValue(Response.json({ photo, undo, failure: 'No tags.' }))
+      router.handle.mockResolvedValue(Response.json({ photo, undo, failure: 'No tags.' }))
 
       await send('POST', '/api/crops/photo-1')
 
@@ -76,7 +76,7 @@ describe('PageServer', () => {
     })
 
     it('logs nothing for reading how a crop starts', async () => {
-      routes.handle.mockResolvedValue(Response.json({}))
+      router.handle.mockResolvedValue(Response.json({}))
 
       await send('GET', '/api/crops/photo-1')
 

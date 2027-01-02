@@ -16,17 +16,17 @@ import {
 } from '../pixelfed'
 import { TokenCipher } from '../secrets'
 import {
-  AlbumPhotoRoutes,
-  ConnectionRoutes,
-  GroupingRoutes,
-  HistoryPhotoRoutes,
-  PhotoRoutes,
+  AlbumPhotoController,
+  ConnectionController,
+  GroupingController,
+  HistoryPhotoController,
+  PhotoController,
   type PostingConfig,
-  PostingRoutes,
+  PostingRouter,
   PostingServer,
-  PostRoutes,
+  PostController,
   type PostServices,
-  PublishRoutes,
+  PublishController,
 } from '../server'
 import { PostingSchema } from '../store'
 import { PostServicesFactory } from './post-services-factory'
@@ -62,33 +62,33 @@ export class PostingServerFactory {
     const connector = { clients, apps: new AppRepository(database, cipher), accounts }
     const services = PostServicesFactory.build(parts, accounts, sender)
     const routes = [
-      ...PostingServerFactory.buildConnectionRoutes(connector, logger).routes,
+      ...PostingServerFactory.buildConnectionController(connector, logger).routes,
       ...PostingServerFactory.buildPostRoutes(services),
     ]
     const guard = new RequestGuard([config.host], 'the Posts page')
     const files = new StaticFiles(`${repoRoot}/dist/posting`)
-    const server = new PostingServer(guard, new PostingRoutes(routes), files, logger)
+    const server = new PostingServer(guard, new PostingRouter(routes), files, logger)
     return { server, checker: services.checker }
   }
 
-  private static buildConnectionRoutes(
+  private static buildConnectionController(
     { clients, apps, accounts }: ConnectorParts,
     logger: Logger,
-  ): ConnectionRoutes {
+  ): ConnectionController {
     const signIns = new SignInRepository(Date.now)
     const connector = new AccountConnector(clients, apps, accounts, signIns)
     const statusReader = new AccountStatusReader(accounts, signIns, Date.now)
-    return new ConnectionRoutes(connector, statusReader, signIns, logger)
+    return new ConnectionController(connector, statusReader, signIns, logger)
   }
 
   private static buildPostRoutes(services: PostServices) {
     return [
-      new PostRoutes(services),
-      new GroupingRoutes(services),
-      new PhotoRoutes(services),
-      new AlbumPhotoRoutes(services),
-      new PublishRoutes(services),
-      new HistoryPhotoRoutes(services),
+      new PostController(services),
+      new GroupingController(services),
+      new PhotoController(services),
+      new AlbumPhotoController(services),
+      new PublishController(services),
+      new HistoryPhotoController(services),
     ].flatMap(({ routes }) => routes)
   }
 

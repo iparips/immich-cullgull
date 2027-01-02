@@ -44,7 +44,7 @@ interface GroupParts {
 }
 
 /**
- * Builds the services that the routes for groups and photos call.
+ * Builds the services that the controllers for groups and photos call.
  *
  * Externals:
  * - Immich API: reads, writes

@@ -2,48 +2,48 @@
  * PostingServer
  *   +--> shared/server.RequestGuard
  *   +--> shared/server.StaticFiles --> [Built page files]
- *   +--> PostingRoutes
- * PostingRoutes
- *   +--> ConnectionRoutes, PostRoutes, GroupingRoutes, PublishRoutes
- *   +--> PhotoRoutes, AlbumPhotoRoutes, HistoryPhotoRoutes
- * ConnectionRoutes
+ *   +--> PostingRouter
+ * PostingRouter
+ *   +--> ConnectionController, PostController, GroupingController, PublishController
+ *   +--> PhotoController, AlbumPhotoController, HistoryPhotoController
+ * ConnectionController
  *   +--> accounts.AccountConnector --> [Pixelfed API], [Posting database], [Key file]
  *   +--> accounts.AccountStatusReader --> [Posting database], [Key file]
  *   +--> accounts.SignInRepository
- * PostRoutes
+ * PostController
  *   +--> posts-view.PostsViewReader, groups.PostRepository --> [Posting database]
  *   +--> deliveries.DeliveryRepository --> [Posting database]
  *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
  *   +--> photos.PreparedPhotoRepository --> [Prepared pictures folder]
  *   +--> shared/immich.AlbumReader --> [Immich API]
- * GroupingRoutes
+ * GroupingController
  *   +--> groups.GroupChanger --> [Immich API], [Posting database]
  *   +--> posts-view.PostsViewReader, groups.AlbumPhotoRepository --> [Posting database]
- * PublishRoutes
+ * PublishController
  *   +--> publishing.ConfirmedPostPublisher
  *          --> [Immich API], [Pixelfed API], [Posting database]
  *          --> [Key file], [Prepared pictures folder]
  *   +--> publishing.UnknownPostChecker
  *          --> [Pixelfed API], [Posting database], [Key file], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader, deliveries.DeliveryRepository --> [Posting database]
- * PhotoRoutes
+ * PhotoController
  *   +--> posts-view.PostsViewReader --> [Posting database]
  *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
- * AlbumPhotoRoutes
+ * AlbumPhotoController
  *   +--> groups.AlbumPhotoRepository --> [Posting database]
  *   +--> shared/immich.ImageReader --> [Immich API]
- * HistoryPhotoRoutes
+ * HistoryPhotoController
  *   +--> deliveries.DeliveryRepository --> [Posting database]
  *   +--> shared/immich.ImageReader --> [Immich API]
  */
-export { AlbumPhotoRoutes } from './routes/album-photo-routes'
-export { ConnectionRoutes } from './routes/connection-routes'
-export { GroupingRoutes } from './routes/grouping-routes'
-export { HistoryPhotoRoutes } from './routes/sending/history-photo-routes'
-export { PhotoRoutes } from './routes/photo-routes'
-export { PostRoutes } from './routes/post-routes'
-export type { PostServices } from './routes/post-services'
+export { AlbumPhotoController } from './controllers/album-photo-controller'
+export { ConnectionController } from './controllers/connection-controller'
+export { GroupingController } from './controllers/grouping-controller'
+export { HistoryPhotoController } from './controllers/sending/history-photo-controller'
+export { PhotoController } from './controllers/photo-controller'
+export { PostController } from './controllers/post-controller'
+export type { PostServices } from './controllers/post-services'
 export { PostingConfig } from './posting-config'
-export { PostingRoutes } from './routes/posting-routes'
+export { PostingRouter } from './controllers/posting-router'
 export { PostingServer } from './posting-server'
-export { PublishRoutes } from './routes/sending/publish-routes'
+export { PublishController } from './controllers/sending/publish-controller'

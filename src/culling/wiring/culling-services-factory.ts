@@ -20,7 +20,7 @@ import { MarkRepositoryFactory } from './mark-repository-factory'
 import { WeeklyPicksReaderFactory } from './weekly-picks-reader-factory'
 
 /**
- * Builds the services that the culling page's routes call.
+ * Builds the services that the culling page's controllers call.
  *
  * Externals:
  * - Immich API: reads, writes

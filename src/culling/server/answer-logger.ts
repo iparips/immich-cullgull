@@ -4,13 +4,13 @@ import type { MoveOutcome } from '../wire/models/move-outcome'
 import type { WeeklyPicks } from '../wire/models/weekly-picks'
 import type { Logger } from '../../shared/server'
 import { CropLogger } from './crops/crop-logger'
-import { WEEKLY_PICKS_PATH } from './routes/weekly-picks-routes'
+import { WEEKLY_PICKS_PATH } from './controllers/weekly-picks-controller'
 
 const MOVE_PATH = /^\/api\/albums\/([^/]+)\/(?:apply-marks|archive)$/
 const ADD_PATH = /^\/api\/albums(?:\/[^/]+\/photos)?$/
 const CHANGE_PATH = /^\/api\/albums\/[^/]+\/(remove|put-back)-photos$/
 
-/** Logs what the routes did for the page, as counts. */
+/** Logs what the controllers did for the page, as counts. */
 export class AnswerLogger {
   private readonly cropLogger: CropLogger
 

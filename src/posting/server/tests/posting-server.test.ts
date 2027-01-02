@@ -5,19 +5,19 @@ import { BadRequest, RequestGuard, StaticFiles } from '../../../shared/server'
 import { PostingRefusal } from '../../models/posting-refusal'
 import { PixelfedError } from '../../pixelfed'
 import { PostingServer } from '../posting-server'
-import { PostingRoutes } from '../routes/posting-routes'
+import { PostingRouter } from '../controllers/posting-router'
 
 const host = 'posts.test'
 
 describe('PostingServer', () => {
   describe('handle', () => {
     const answerFn = vi.fn<() => Promise<Response>>()
-    const routes = new PostingRoutes([{ method: 'GET', path: /^\/pixelfed\/callback$/, answerFn }])
+    const router = new PostingRouter([{ method: 'GET', path: /^\/pixelfed\/callback$/, answerFn }])
     const files = new StaticFiles('/nowhere')
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PostingServer(
       new RequestGuard([host], 'the Posts page'),
-      routes,
+      router,
       files,
       logger,
     )

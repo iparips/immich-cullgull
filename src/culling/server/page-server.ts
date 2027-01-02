@@ -1,6 +1,6 @@
 import { ImmichError } from '../../shared/immich'
 import { MistralError } from '../../shared/mistral'
-import type { ApiRoutes } from './routes/api-routes'
+import type { ApiRouter } from './controllers/api-router'
 import type { PageFileReader } from './page-file-reader'
 import { AnswerLogger } from './answer-logger'
 import type { Logger, RequestGuard } from '../../shared/server'
@@ -24,7 +24,7 @@ export class PageServer {
 
   constructor(
     private readonly guard: RequestGuard,
-    private readonly routes: ApiRoutes,
+    private readonly router: ApiRouter,
     private readonly files: PageFileReader,
     private readonly logger: Logger,
   ) {
@@ -43,7 +43,7 @@ export class PageServer {
 
   private async answer(request: Request): Promise<Response> {
     const { pathname } = new URL(request.url)
-    const answer = await this.routes.handle(request)
+    const answer = await this.router.handle(request)
     if (!answer) {
       return (await this.files.read(pathname)) ?? PageServer.buildError(404, 'Not found.')
     }

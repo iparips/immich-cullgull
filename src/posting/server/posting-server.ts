@@ -2,7 +2,7 @@ import { ImmichError } from '../../shared/immich'
 import { BadRequest, type Logger, type RequestGuard, type StaticFiles } from '../../shared/server'
 import { PostingRefusal } from '../models/posting-refusal'
 import { PixelfedError } from '../pixelfed'
-import type { PostingRoutes } from './routes/posting-routes'
+import type { PostingRouter } from './controllers/posting-router'
 
 /** As nginx answers it. Nobody reads the answer. */
 const CLIENT_CLOSED_REQUEST = 499
@@ -22,7 +22,7 @@ const CLIENT_CLOSED_REQUEST = 499
 export class PostingServer {
   constructor(
     private readonly guard: RequestGuard,
-    private readonly routes: PostingRoutes,
+    private readonly router: PostingRouter,
     private readonly files: StaticFiles,
     private readonly logger: Logger,
   ) {}
@@ -31,7 +31,7 @@ export class PostingServer {
     const reason = this.guard.findRefusalReason(request)
     if (reason !== null) return this.refuse(request, 403, reason)
     try {
-      return (await this.routes.handle(request)) ?? (await this.readFile(request))
+      return (await this.router.handle(request)) ?? (await this.readFile(request))
     } catch (error) {
       return this.answerError(request, error)
     }

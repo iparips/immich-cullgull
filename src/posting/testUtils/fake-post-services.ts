@@ -36,7 +36,7 @@ const buildPublishing = () => ({
   checker: { check: vi.fn<UnknownPostChecker['check']>() },
 })
 
-/** Each service the routes call, as mocks. No post is locked. */
+/** Each service the controllers call, as mocks. No post is locked. */
 export function aFakePostServices() {
   const mocks = {
     ...buildReaders(),

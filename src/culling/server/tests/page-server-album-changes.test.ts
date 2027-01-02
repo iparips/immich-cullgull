@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PageServer } from '../page-server'
-import type { ApiRoutes } from '../routes/api-routes'
+import type { ApiRouter } from '../controllers/api-router'
 import { PageFileReader } from '../page-file-reader'
 import { RequestGuard, StaticFiles } from '../../../shared/server'
 
@@ -18,16 +18,16 @@ const OUTCOME = {
 
 describe('PageServer', () => {
   describe('handle', () => {
-    const routes = { handle: vi.fn<ApiRoutes['handle']>() }
+    const router = { handle: vi.fn<ApiRouter['handle']>() }
     const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
     const server = new PageServer(
       new RequestGuard(['localhost:2285'], 'the culling page'),
-      routes as unknown as ApiRoutes,
+      router as unknown as ApiRouter,
       new PageFileReader(new StaticFiles('/nowhere')),
       logger,
     )
     const send = (path: string, answer: Response) => {
-      routes.handle.mockResolvedValue(answer)
+      router.handle.mockResolvedValue(answer)
       const headers = { host: 'localhost:2285', origin: 'http://localhost:2285' }
       const url = `http://localhost:2285/api/albums/album-1/${path}`
       return server.handle(new Request(url, { method: 'POST', headers }))
