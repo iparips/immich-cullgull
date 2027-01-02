@@ -98,7 +98,7 @@ It takes in the first one's code, then builds what needs both, before its own re
 | 2     | Publishing         | "Show published" under Ungrouped. A photo given a published tag later shows there, and grouping it takes the old tag off. A published group can no longer be added to or taken from, and its slug is refused for a new group |
 | 2     | Publishing         | The empty Settings page, which both sessions of round 3 add to                                                                                                                                                               |
 | 3     | Queue and schedule | "Approve for publication" at the end of a review. "Suggest another" takes an approval back                                                                                                                                   |
-| 3     | Queue and schedule | In the Inbox: groups the Queue sent back, an empty Queue, and one that paused itself                                                                                                                                         |
+| 3     | Queue and schedule | In the Inbox: groups the Queue sent back, a group left unsent after the last try, an empty Queue, and one that paused itself                                                                                                 |
 
 Both sessions of a round change the page of a group, the code that reads groups and the database. The second to merge settles any clash, and takes the next free number for its change to the database's tables. Two changes with one number would leave the later one out.
 

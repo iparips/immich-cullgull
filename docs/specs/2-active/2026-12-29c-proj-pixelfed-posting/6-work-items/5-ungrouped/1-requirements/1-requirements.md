@@ -79,7 +79,7 @@ Naming a group tags its photos in Immich. The dialog has two fields, whatever th
 - A published group can no longer be added to or taken from. Its slug is refused for a new group, and the dialog asks for another.
 - A photo published before, once taken out of a group, keeps its older tag and is back under "Show published".
 
-[Queue and schedule](../../6-queue-and-schedule/1-requirements/1-requirements.md#queue) takes a group out of the Queue when its photos change.
+[Queue and schedule](../../6-queue-and-schedule/1-requirements/1-requirements.md#a-group-while-it-is-queued) takes a group out of the Queue when its photos change.
 
 ## References
 

@@ -37,7 +37,7 @@ The Posts page shows each group as it will be posted, and lets the user write it
 
 - A post is failed when it is certain that Pixelfed did not make it: the server refused it, or something went wrong before the final request. The page shows the reason, with the server's own message where there is one.
 - A failed group can be changed, and "Publish now" pressed again.
-- A failed or unknown group stays in Groups, and its row there says which it is.
+- A failed or unknown group stays in Groups, and its row there says which it is. A queued one follows [the Queue](../../6-queue-and-schedule/1-requirements/1-requirements.md#when-something-goes-wrong).
 
 ### Never two posts
 
