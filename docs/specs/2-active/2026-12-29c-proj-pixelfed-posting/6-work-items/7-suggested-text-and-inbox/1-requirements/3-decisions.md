@@ -5,38 +5,6 @@ updated: 2027-01-02
 
 # Decisions: Suggested Text and the Inbox
 
-## D19: Does Mistral write for the groups that exist before this feature arrives? [open]
-
-### Problem
-
-Some groups are in Cullgull already, often with a caption and no alt text. The tick in Settings starts on, and a group tagged in Immich is sent when it is first opened. Cullgull does not know which of the old groups were opened before.
-
-Scenario: the user updates Cullgull with ten such groups, then opens one to read its caption.
-
-### Option 1: Only When Asked
-
-Nothing is sent. The user sees their caption, the empty alt text, and "Suggest with Mistral".
-
-Pros
-- An update never sends photos, or costs money, for a group the user thought finished.
-
-Cons
-- One press for each old group that should have text. It replaces the caption too, until "Undo suggestion".
-
-### Option 2: When Each Is Opened
-
-The photos are sent, and the empty alt text fills in. The caption stays.
-
-Pros
-- Old groups get alt text with no press.
-
-Cons
-- Opening a group to read it sends its photos, which the user may not expect.
-
-### Recommendation
-
-Option 1: the first release holds few groups, and a surprise here cannot be taken back.
-
 ## D20: In which language does Mistral write? [open]
 
 ### Problem
@@ -68,6 +36,44 @@ Cons
 ### Recommendation
 
 Option 1: it is predictable, and a wrong language costs the most to correct.
+
+## D19: Does Mistral write for the groups that exist before this feature arrives? [resolved 2027-01-02]
+
+### Decision
+
+Option 2, for groups with no text at all. The user: "yes, unless they have been published or already have values".
+
+An old group with a caption or any alt text is sent only when the user presses the button. One with neither gets its text when it is next opened, as a group tagged in Immich does. A published group is never sent.
+
+### Problem
+
+Some groups are in Cullgull already, often with a caption and no alt text. The tick in Settings starts on, and a group tagged in Immich is sent when it is first opened. Cullgull does not know which of the old groups were opened before.
+
+Scenario: the user updates Cullgull with ten such groups, then opens one to read its caption.
+
+### Option 1: Only When Asked
+
+Nothing is sent. The user sees their caption, the empty alt text, and "Suggest with Mistral".
+
+Pros
+- An update never sends photos, or costs money, for a group the user thought finished.
+
+Cons
+- One press for each old group that should have text. It replaces the caption too, until "Undo suggestion".
+
+### Option 2: When Each Is Opened
+
+The photos are sent, and the empty alt text fills in. The caption stays.
+
+Pros
+- Old groups get alt text with no press.
+
+Cons
+- Opening a group to read it sends its photos, which the user may not expect.
+
+### Recommendation
+
+Option 1: the first release holds few groups, and a surprise here cannot be taken back.
 
 ## D18: Does the Inbox list a group that is ready, and only waits for "Publish now"? [resolved 2027-01-02]
 

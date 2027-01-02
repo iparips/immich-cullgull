@@ -50,7 +50,7 @@ With the tick on, Mistral writes in the background, and no page need be open:
 - It writes alt text only for photos that will be sent, not for those past the server's limit.
 - It fills only what is empty and was never typed in. So a caption that comes back with an old tag stays, and so does a box the user emptied.
 - With the tick off, a new group starts empty and nothing is sent. Turning it on later does not send groups that were opened before.
-- Groups that exist when this feature arrives follow [D19](3-decisions.md).
+- A group from before this feature gets its text when it is next opened, if it has no caption and no alt text. One that has either waits for the button, per [D19](3-decisions.md). A published group is never sent.
 
 ### Asking For Text
 
