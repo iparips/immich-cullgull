@@ -410,6 +410,7 @@ a.button:hover {
 .setting {
   display: grid;
   gap: 8px;
+  margin-top: 24px;
 }
 
 .setting label {
