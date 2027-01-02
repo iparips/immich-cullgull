@@ -43,6 +43,19 @@ describe('useQueueOrder', () => {
     expect(readIds()).toEqual([2, 3, 1])
   })
 
+  it('saves the last move of a drag that ends before the page shows it', () => {
+    const { saveFn, result } = renderOrder()
+    act(() => result.current.startDrag('1'))
+
+    act(() => {
+      fireEvent.pointerMove(document.getElementById('row-2') as Element)
+      fireEvent.pointerMove(document.getElementById('row-3') as Element)
+      fireEvent.pointerUp(window)
+    })
+
+    expect(saveFn).toHaveBeenCalledExactlyOnceWith([2, 3, 1])
+  })
+
   it('saves nothing when the group is back at its place', () => {
     const { saveFn, result } = renderOrder()
     act(() => result.current.startDrag('1'))

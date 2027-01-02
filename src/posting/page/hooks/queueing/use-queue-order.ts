@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { type Drag, useDrag } from '../reordering/use-drag'
 
 type PostIds = readonly number[]
@@ -17,18 +17,30 @@ export function useQueueOrder(
   postIds: PostIds,
   saveFn: (postIds: PostIds) => Promise<void>,
 ): QueueOrder {
-  const [dragged, setDragged] = useState<PostIds | null>(null)
   const { settled, save } = useSaving(postIds, saveFn)
-  const shown = arrange(postIds, dragged ?? settled)
+  const { shown, readLatest, keep } = useDraggedOrder(postIds, settled)
   const dragOver = (draggedId: string, overId: string) =>
-    setDragged(moveTo(shown, Number(draggedId), shown.indexOf(Number(overId))))
+    keep(moveTo(readLatest(), Number(draggedId), readLatest().indexOf(Number(overId))))
   const drop = () => {
-    save(shown)
-    setDragged(null)
+    save(readLatest())
+    keep(null)
   }
   const drag = useDrag(dragOver, { attribute: 'data-post-id', onDrop: drop })
   const move = (postId: number, index: number) => save(moveTo(shown, postId, index))
   return { ...drag, postIds: shown, move }
+}
+
+/** A fast drag can end before its last move is drawn, so readLatest gives that move too. */
+function useDraggedOrder(postIds: PostIds, settled: PostIds) {
+  const [dragged, setDragged] = useState<PostIds | null>(null)
+  const latestRef = useRef<PostIds | null>(null)
+  const keep = (order: PostIds | null) => {
+    latestRef.current = order
+    setDragged(order)
+  }
+  const shown = arrange(postIds, dragged ?? settled)
+  const readLatest = () => arrange(postIds, latestRef.current ?? settled)
+  return { shown, readLatest, keep }
 }
 
 /** settled is the order sent last, or else the server's. */

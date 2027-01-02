@@ -60,8 +60,10 @@ export function PostingTimesForm({ view, queue, times }: PostingTimesFormProps):
         </select>
       </label>
       {isSaved && <SaveResult refusal={queue.refusal} />}
-      {QueueText.listUpcoming(view, times).map((line) => (
-        <p key={line}>{line}</p>
+      {QueueText.listUpcoming(view, times).map((line, index) => (
+        <p key={line} className={index > 0 ? 'quiet' : undefined}>
+          {line}
+        </p>
       ))}
     </section>
   )
