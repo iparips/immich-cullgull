@@ -33,14 +33,18 @@ export class TurnText {
   }
 
   private describeWait(turn: TurnView): TurnLine | null {
-    const { waitsFor, nextTryAt, trouble } = turn
+    const { waitsFor, nextTryAt } = turn
     if (waitsFor === null || nextTryAt === null) return null
     const next = this.times.writeMoment(nextTryAt)
     if (waitsFor === 'edit') {
       const text = ` was changed just now. It goes out on ${next}, unless it changes again.`
       return { before: NEXT_GROUP, name: '', after: text, warns: false }
     }
-    const after = ['has not gone out yet.', trouble, `Cullgull tries again on ${next}.`]
+    const after = [
+      'has not gone out yet.',
+      TurnText.endTrouble(turn),
+      `Cullgull tries again on ${next}.`,
+    ]
     return TurnText.warn(turn, ` ${TurnText.join(after)}`)
   }
 
@@ -55,10 +59,11 @@ export class TurnText {
     }
   }
 
-  private describeUnsent({ trouble, troubleSince }: TurnView, due: string): string {
+  private describeUnsent(turn: TurnView, due: string): string {
+    const { troubleSince } = turn
     return TurnText.join([
       `No group went out on ${due}.`,
-      trouble,
+      TurnText.endTrouble(turn),
       troubleSince && `This has lasted since ${this.times.writeMoment(troubleSince)}.`,
       'The first group goes out at the next posting time.',
     ])
@@ -88,6 +93,11 @@ export class TurnText {
 
   private static warnOfAll(text: string): TurnLine {
     return { before: text, name: '', after: '', warns: true }
+  }
+
+  /** What Immich's errors say has no full stop. */
+  private static endTrouble({ trouble }: TurnView): string | null {
+    return trouble === null || trouble.endsWith('.') ? trouble : `${trouble}.`
   }
 
   private static join(parts: (string | null)[]): string {

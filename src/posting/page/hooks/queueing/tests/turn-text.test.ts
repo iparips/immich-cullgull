@@ -92,11 +92,11 @@ describe('TurnText', () => {
   })
 
   it('says what kept every group back, and since when', () => {
-    const trouble = 'Could not reach Immich.'
+    const trouble = 'Could not reach Immich at http://immich.example'
     const troubleSince = '2026-12-30T17:00:00.000Z'
 
     expect(write({ outcome: 'unsent', trouble, troubleSince })).toEqual({
-      text: `No group went out on ${DUE}. Could not reach Immich. This has lasted since Wed 30 December 2026, 18:00 Europe/Paris (UTC+1). The first group goes out at the next posting time.[]`,
+      text: `No group went out on ${DUE}. Could not reach Immich at http://immich.example. This has lasted since Wed 30 December 2026, 18:00 Europe/Paris (UTC+1). The first group goes out at the next posting time.[]`,
       warns: true,
     })
   })
