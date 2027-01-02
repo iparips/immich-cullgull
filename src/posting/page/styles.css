@@ -652,11 +652,21 @@ kbd {
   gap: 12px;
 }
 
-.grouping-notice {
+.notices {
   position: fixed;
   z-index: 2;
   bottom: 24px;
   left: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+/* So that the end of the page can be scrolled clear of them. */
+main:has(+ .notices > *) {
+  padding-bottom: 150px;
+}
+
+.foot-notice {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -668,11 +678,11 @@ kbd {
   background: var(--surface);
 }
 
-.grouping-notice[data-warns='true'] {
+.foot-notice[data-warns='true'] {
   border-color: var(--warning);
 }
 
-.grouping-notice > div {
+.foot-notice > div {
   display: grid;
   flex: 1;
   gap: 6px;
@@ -680,7 +690,7 @@ kbd {
   overflow-wrap: anywhere;
 }
 
-.grouping-notice [role='alert'] {
+.foot-notice [role='alert'] {
   border: 0;
   padding: 0;
   background: none;

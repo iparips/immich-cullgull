@@ -56,6 +56,30 @@ export class QueueText {
     return `Access to Pixelfed expires on ${day}. Connect again before then, or the groups after it wait.`
   }
 
+  /** For a group that joined last. */
+  static describeApproval(name: string, view: QueueView, times: ZonedTimes): string {
+    const date = QueueText.findLastDate(view)
+    return date === null
+      ? `${name} is in the Queue`
+      : `${name} goes out on ${times.writeMoment(date)}`
+  }
+
+  /** What approving would do. The page adds a link to Settings when hasTimes is false. */
+  static describeJoining(view: QueueView, times: ZonedTimes): string {
+    if (!QueueText.hasTimes(view)) return 'Approved groups wait until you choose posting times.'
+    const date = view.dates[view.postIds.length]
+    return date ? `Would go out on ${times.writeMoment(date)}` : 'The Queue is paused.'
+  }
+
+  /** Of a queued group. date is null while there are none. */
+  static describePlace(date: string | null, times: ZonedTimes): string {
+    return date === null ? 'Queued' : `Goes out on ${times.writeMoment(date)}`
+  }
+
+  static hasTimes({ times }: QueueView): boolean {
+    return times !== null && times.weekdays.length > 0
+  }
+
   /** subject is the group's name, or It on its own page. */
   static describeRemoval(
     { reason, removedAt }: QueueView['removals'][number],

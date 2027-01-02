@@ -3,6 +3,7 @@ import type { ServerLimits } from '../../../pixelfed/models/server-limits'
 import { PostChecker } from '../../../rules'
 import type { ConnectionView } from '../../../wire/models/connection-view'
 import type { GroupPhotoView, GroupView } from '../../../wire/models/posts-view'
+import type { PublishRequest } from '../../../wire/models/publish-request'
 import type { Posts } from '../use-posts'
 import { useSending } from './use-sending'
 
@@ -17,6 +18,8 @@ export interface Publishing {
   refusal: string | null
   /** The photos that go, in order. */
   sentPhotos: readonly GroupPhotoView[]
+  /** What is on the screen, for that account. */
+  buildRequest: (account: PageAccount) => PublishRequest
   askToConfirm: () => void
   cancel: () => void
   /** Sends to the account that the confirmation named. */
@@ -26,25 +29,42 @@ export interface Publishing {
 
 /** Sends what is on the screen, and nothing the user did not see. */
 export function usePublishing(posts: Posts, group: GroupView, limits: ServerLimits): Publishing {
-  // Kept as it was, since a suggestion can come while the confirmation is open.
-  const [asked, setAsked] = useState<GroupView | null>(null)
   const { run, ...sending } = useSending()
-  const { postId, caption } = asked ?? group
-  const sentPhotos = new PostChecker(limits).listSentPhotos(asked ?? group)
-  const confirm = ({ username, server }: PageAccount) => {
-    setAsked(null)
-    const photos = sentPhotos.map(describePhoto)
-    run(posts.publish(postId, { username, server, caption, photos }))
+  const { shown, cancel, ...confirmation } = useConfirmation(group)
+  const sentPhotos = new PostChecker(limits).listSentPhotos(shown)
+  const buildRequest = (account: PageAccount) => describeRequest(account, shown.caption, sentPhotos)
+  const confirm = (account: PageAccount) => {
+    cancel()
+    run(posts.publish(shown.postId, buildRequest(account)))
   }
   return {
     ...sending,
-    isConfirming: asked !== null,
+    ...confirmation,
     sentPhotos,
+    buildRequest,
+    cancel,
+    confirm,
+    checkAgain: () => run(posts.checkAgain(shown.postId)),
+  }
+}
+
+/** The group is kept as it was, since a suggestion can come while the confirmation is open. */
+function useConfirmation(group: GroupView) {
+  const [asked, setAsked] = useState<GroupView | null>(null)
+  return {
+    shown: asked ?? group,
+    isConfirming: asked !== null,
     askToConfirm: () => setAsked(group),
     cancel: () => setAsked(null),
-    confirm,
-    checkAgain: () => run(posts.checkAgain(postId)),
   }
+}
+
+function describeRequest(
+  { username, server }: PageAccount,
+  caption: string,
+  photos: readonly GroupPhotoView[],
+): PublishRequest {
+  return { username, server, caption, photos: photos.map(describePhoto) }
 }
 
 function describePhoto({ assetId, altText, preparedKey }: GroupPhotoView) {

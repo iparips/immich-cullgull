@@ -8,7 +8,7 @@ import type { GroupView } from '../../../../wire/models/posts-view'
 
 const anAlbum = (id: string, name: string) => ({ id, name, photoCount: 1, createdAt: '2026-05-01' })
 const tagged = (assetId: string) => aPhotoView({ assetId, otherTags: ['cullgull/2026-12/boats'] })
-const settled = { reason: null, checkAfter: null, progress: null }
+const settled = { reason: null, fault: null, checkAfter: null, progress: null }
 const aProgress = (sentPhotos: number, isCreating: boolean): DeliveryView => ({
   ...settled,
   state: 'publishing',

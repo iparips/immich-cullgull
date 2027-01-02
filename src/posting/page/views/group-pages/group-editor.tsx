@@ -6,6 +6,7 @@ import { PostChecker } from '../../../rules'
 import type { GroupView, PostsView } from '../../../wire/models/posts-view'
 import { GroupContents } from '../../group-contents'
 import type { Grouping } from '../../hooks/grouping/use-grouping'
+import type { QueueActions } from '../../hooks/queueing/use-queue'
 import { type PageAccount, usePublishing } from '../../hooks/sending/use-publishing'
 import { useOpenedGroup } from '../../hooks/suggesting/use-opened-group'
 import { useGroupPhotos } from '../../hooks/use-group-photos'
@@ -29,12 +30,13 @@ export interface GroupEditorProps {
   /** Null until it is read. */
   account: PageAccount | null
   grouping: Grouping
+  queue: QueueActions
   times: ZonedTimes
 }
 
 /** A group that is in the album: its photos, its text, what stops it and how far it has come. */
 export function GroupEditor(props: GroupEditorProps): ReactNode {
-  const { api, posts, view, group, limits, account, grouping, times } = props
+  const { api, posts, view, group, limits, account, grouping, queue, times } = props
   useOpenedGroup(posts, group)
   const { reordering, selection } = useGroupPhotos(posts, group)
   const publishing = usePublishing(posts, group, limits)
@@ -67,7 +69,7 @@ export function GroupEditor(props: GroupEditorProps): ReactNode {
         isReordering={reordering.isReordering}
       />
       <PublishRow
-        {...{ group, account, publishing, times }}
+        {...{ group, view, account, publishing, queue, times }}
         hasProblem={problems.length > 0}
         isReordering={reordering.isReordering}
       />

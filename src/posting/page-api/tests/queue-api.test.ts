@@ -35,6 +35,18 @@ describe('QueueApi', () => {
     expect(answer).toEqual(view)
   })
 
+  it('posts what was on the screen from approve, and returns the view', async () => {
+    const request = { username: 'ada', server: 'pixelfed.example', caption: 'Trams', photos: [] }
+
+    const answer = await api.approve(12, request)
+
+    expect(fetchFn).toHaveBeenCalledWith('/api/queue/12', {
+      method: 'POST',
+      body: JSON.stringify(request),
+    })
+    expect(answer).toEqual(view)
+  })
+
   it('puts the order from saveQueueOrder, and returns the view', async () => {
     const answer = await api.saveQueueOrder([13, 12])
 

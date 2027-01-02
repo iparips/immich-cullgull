@@ -94,6 +94,55 @@ describe('QueueText', () => {
     })
   })
 
+  describe('describeApproval', () => {
+    it('says when the group that joined last goes out', () => {
+      const view = aQueueView({ postIds: [1, 2], dates: [MONDAY, TUESDAY, WEDNESDAY] })
+
+      expect(QueueText.describeApproval('Trams', view, times)).toBe(
+        'Trams goes out on Tue 5 January 2027, 18:00 Europe/Paris (UTC+1)',
+      )
+    })
+
+    it('only says that it is queued while there are no dates', () => {
+      expect(QueueText.describeApproval('Trams', aQueueView({ postIds: [1] }), times)).toBe(
+        'Trams is in the Queue',
+      )
+    })
+  })
+
+  describe('describeJoining', () => {
+    const saved = { weekdays: [1], clockTime: '18:00', timeZone: 'Europe/Paris' }
+
+    it('says when a group that joins now would go out', () => {
+      const view = aQueueView({ times: saved, postIds: [1], dates: [MONDAY, TUESDAY] })
+
+      expect(QueueText.describeJoining(view, times)).toBe(
+        'Would go out on Tue 5 January 2027, 18:00 Europe/Paris (UTC+1)',
+      )
+    })
+
+    it('says that it would wait for posting times', () => {
+      expect(QueueText.describeJoining(aQueueView(), times)).toBe(
+        'Approved groups wait until you choose posting times.',
+      )
+    })
+
+    it('says that the Queue is paused', () => {
+      const view = aQueueView({ times: saved, pausedBy: 'user' })
+
+      expect(QueueText.describeJoining(view, times)).toBe('The Queue is paused.')
+    })
+  })
+
+  describe('describePlace', () => {
+    it.each([
+      [MONDAY, 'Goes out on Mon 4 January 2027, 18:00 Europe/Paris (UTC+1)'],
+      [null, 'Queued'],
+    ])('says when a queued group goes out at %s', (date, expected) => {
+      expect(QueueText.describePlace(date, times)).toBe(expected)
+    })
+  })
+
   describe('describeRemoval', () => {
     it('says when the group left, and why', () => {
       const removal = { postId: 1, name: 'Trams', reason: 'A photo was edited.', removedAt: MONDAY }

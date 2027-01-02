@@ -13,6 +13,7 @@ describe('GroupReasonFinder.find', () => {
   const aDelivery = (fields: Partial<DeliveryView>): DeliveryView => ({
     state: 'failed',
     reason: null,
+    fault: null,
     checkAfter: null,
     progress: null,
     ...fields,

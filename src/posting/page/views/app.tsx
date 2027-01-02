@@ -10,6 +10,7 @@ import { usePosts } from '../hooks/use-posts'
 import { InboxLister } from '../inbox/inbox-lister'
 import { QueuePlaces } from '../queue-places'
 import type { ZonedTimes } from '../zoned-times'
+import { ApprovalNotice } from './approval-notice'
 import { ConnectionPanel } from './connection-panel'
 import { CurrentPage } from './current-page'
 import { GroupingNotice } from './grouping-notice'
@@ -27,9 +28,9 @@ export function App({ api, onApprove, times: browserTimes }: AppProps): ReactNod
   const posts = usePosts(api)
   const grouping = useGrouping(api, posts)
   const address = useAddress()
-  const queue = useQueue(api, posts)
   const { view, failure } = posts
   const times = browserTimes.withZoneOf(view)
+  const queue = useQueue(api, posts, times)
   useMoveToHistory(address, view)
   const limits = view?.limits
   const account = connection.view?.account ?? null
@@ -50,7 +51,10 @@ export function App({ api, onApprove, times: browserTimes }: AppProps): ReactNod
           />
         )}
       </main>
-      <GroupingNotice grouping={grouping} />
+      <div className="notices">
+        <ApprovalNotice queue={queue} />
+        <GroupingNotice grouping={grouping} />
+      </div>
     </>
   )
 }

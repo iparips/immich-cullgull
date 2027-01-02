@@ -1,5 +1,6 @@
 import type { JsonClient } from '../../shared/page-client'
 import type { PostsView } from '../wire/models/posts-view'
+import type { PublishRequest } from '../wire/models/publish-request'
 import type { QueueView } from '../wire/models/queue-view'
 
 /**
@@ -14,6 +15,10 @@ export class QueueApi {
 
   readQueue(): Promise<QueueView> {
     return this.client.readJson('/api/queue')
+  }
+
+  approve(postId: number, request: PublishRequest): Promise<PostsView> {
+    return this.client.postJson(`/api/queue/${postId}`, request)
   }
 
   takeOutOfQueue(postId: number): Promise<PostsView> {

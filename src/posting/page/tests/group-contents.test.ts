@@ -23,7 +23,7 @@ describe('GroupContents', () => {
     ['unknown', true],
     ['failed', false],
   ] as const)('says from isLocked whether a %s group is: %s', (state, isLocked) => {
-    const delivery = { state, reason: null, checkAfter: null, progress: null }
+    const delivery = { state, reason: null, fault: null, checkAfter: null, progress: null }
 
     expect(GroupContents.isLocked(aGroupView({ delivery }))).toBe(isLocked)
   })

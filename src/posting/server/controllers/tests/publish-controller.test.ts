@@ -97,9 +97,12 @@ describe('PublishController', () => {
     expect(await response.json()).toEqual([
       {
         postId: 1,
-        delivery: { state: 'failed', reason: 'No', checkAfter: null, progress: null },
+        delivery: { state: 'failed', reason: 'No', fault: null, checkAfter: null, progress: null },
       },
-      { postId: 3, delivery: { state: 'publishing', reason: null, checkAfter: null, progress } },
+      {
+        postId: 3,
+        delivery: { state: 'publishing', reason: null, fault: null, checkAfter: null, progress },
+      },
     ])
   })
 })

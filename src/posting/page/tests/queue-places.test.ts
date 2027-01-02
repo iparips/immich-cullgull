@@ -59,4 +59,27 @@ describe('QueuePlaces', () => {
       expect(aPlaces({ postIds: [3] }).findDate(3)).toBeNull()
     })
   })
+
+  describe('findNextOpen', () => {
+    it('gives the one after it, past those that are queued', () => {
+      expect(aPlaces({ postIds: [2] }).findNextOpen(1)?.postId).toBe(3)
+    })
+
+    it('goes round to the first after the last', () => {
+      expect(aPlaces({}).findNextOpen(3)?.postId).toBe(1)
+    })
+
+    it('gives null for the only one', () => {
+      expect(aPlaces({ postIds: [1, 2] }).findNextOpen(3)).toBeNull()
+    })
+
+    it.each(['publishing', 'unknown'] as const)('passes over one that is %s', (state) => {
+      const delivery = { state, reason: null, fault: null, checkAfter: null, progress: null }
+      const view = aPostsView({
+        groups: [groups[0], aGroupView({ postId: 2, delivery }), groups[2]],
+      })
+
+      expect(new QueuePlaces(view).findNextOpen(1)?.postId).toBe(3)
+    })
+  })
 })

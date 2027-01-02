@@ -11,7 +11,7 @@ interface QueueHeadingProps {
 /** The posting times, and the way to change them or to hold the Queue. */
 export function QueueHeading({ view, queue }: QueueHeadingProps): ReactNode {
   const { times, pausedBy } = view
-  const hasTimes = times !== null && times.weekdays.length > 0
+  const hasTimes = QueueText.hasTimes(view)
   return (
     <div className="group-heading">
       <h2>{QueueText.describeTimes(times)}</h2>

@@ -34,7 +34,13 @@ describe('useOpenedGroup', () => {
   })
 
   describe('when the group is locked', () => {
-    const delivery = { state: 'unknown', reason: null, checkAfter: null, progress: null } as const
+    const delivery = {
+      state: 'unknown',
+      reason: null,
+      fault: null,
+      checkAfter: null,
+      progress: null,
+    } as const
 
     it('tells nothing', () => {
       const { openGroup } = renderOpened(aGroupOf(['a'], delivery))

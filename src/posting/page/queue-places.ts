@@ -1,5 +1,6 @@
 import type { GroupView, PostsView } from '../wire/models/posts-view'
 import type { QueueView } from '../wire/models/queue-view'
+import { GroupContents } from './group-contents'
 
 /** Which groups are queued, and when each goes out. */
 export class QueuePlaces {
@@ -37,5 +38,17 @@ export class QueuePlaces {
   findDate(postId: number): string | null {
     const { postIds, dates } = this.view.queue
     return dates[postIds.indexOf(postId)] ?? null
+  }
+
+  /** The next one to review after that group, or null. Goes round to the first. */
+  findNextOpen(postId: number): GroupView | null {
+    const { groups } = this.view
+    const index = groups.findIndex((group) => group.postId === postId)
+    const inTurn = [...groups.slice(index + 1), ...groups.slice(0, index + 1)]
+    return inTurn.find((group) => this.isToReview(group) && group.postId !== postId) ?? null
+  }
+
+  private isToReview(group: GroupView): boolean {
+    return !this.isQueued(group.postId) && !GroupContents.isLocked(group)
   }
 }

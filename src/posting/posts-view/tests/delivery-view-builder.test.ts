@@ -12,10 +12,13 @@ describe('DeliveryViewBuilder', () => {
       },
     )
 
-    it('has the failure of a failed post', () => {
-      expect(DeliveryViewBuilder.build(aDelivery({ state: 'failed', failure: 'No' }))).toEqual({
+    it('has the failure of a failed post, and whose fault it was', () => {
+      const delivery = aDelivery({ state: 'failed', failure: 'No', fault: 'server' })
+
+      expect(DeliveryViewBuilder.build(delivery)).toEqual({
         state: 'failed',
         reason: 'No',
+        fault: 'server',
         checkAfter: null,
         progress: null,
       })
@@ -27,6 +30,7 @@ describe('DeliveryViewBuilder', () => {
       expect(DeliveryViewBuilder.build(aDelivery({ state: 'unknown', doubt }))).toEqual({
         state: 'unknown',
         reason: 'Could not check.',
+        fault: null,
         checkAfter: '2027-01-02T10:10:00.000Z',
         progress: null,
       })
@@ -41,6 +45,7 @@ describe('DeliveryViewBuilder', () => {
       expect(DeliveryViewBuilder.build(aDelivery({ state: 'publishing', attempts }))).toEqual({
         state: 'publishing',
         reason: null,
+        fault: null,
         checkAfter: null,
         progress: { sentPhotos: 1, totalPhotos: 2, isCreating },
       })

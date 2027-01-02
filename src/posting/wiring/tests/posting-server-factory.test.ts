@@ -116,7 +116,10 @@ describe('PostingServerFactory', () => {
       const reason =
         'This went to @ada on pixelfed.example. Connect that account, then check again.'
       expect(await send(server, '/api/deliveries')).toEqual([
-        { postId, delivery: { state: 'unknown', reason, checkAfter: null, progress: null } },
+        {
+          postId,
+          delivery: { state: 'unknown', reason, fault: null, checkAfter: null, progress: null },
+        },
       ])
     })
 
