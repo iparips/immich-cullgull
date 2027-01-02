@@ -35,5 +35,6 @@ Mistral writes a caption, hashtags and alt text for each group, and the user rev
 - [Wireframes](2-design/wireframes/1-index.md) - every view that changes
 - [9-review.md](2-design/9-review.md) - what the review of the design found
 - [1-prompt.md](2-design/1-prompt.md) - spent: it started the session that reviewed the requirements and wrote the design
-- [1-prompt.md](3-build/1-prompt.md) - starts the build
+- [1-prompt.md](3-build/1-prompt.md) - spent: it started the build
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the review of the build
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build changed from the design, and what it checked
