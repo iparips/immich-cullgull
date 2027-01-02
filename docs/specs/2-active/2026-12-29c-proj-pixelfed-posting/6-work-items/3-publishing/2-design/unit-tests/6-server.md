@@ -13,6 +13,8 @@ Test file: src/posting/server/routes/tests/publish-routes.test.ts
 POST publish
   hands over what was confirmed, and answers 202 with the view before the attempt ends
   throws BadRequest when a photo has no key, the caption is not text, or the account is missing
+GET deliveries
+  gives a failed post and a publishing one, and not a published one
 POST check
   returns the view after the look
 ```

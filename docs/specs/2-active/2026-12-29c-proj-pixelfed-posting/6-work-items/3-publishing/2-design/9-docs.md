@@ -55,6 +55,17 @@ In "Connecting Your Account", the warning on deleting the database gains: "Publi
 - In the Bun bullet, "groups, photos and posts-view in src/posting" becomes "groups, photos, posts-view, deliveries and publishing in src/posting".
 - A new bullet: "Before changing src/posting/publishing or src/posting/deliveries, read [how double posts are prevented](docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/6-work-items/3-publishing/2-design/2-double-posts.md)." Fix that link when the spec is archived.
 
+## With Ungrouped
+
+Under "Choosing What to Post" in docs/user/posting/index.md, after the bullet on an old tag's caption:
+
+```markdown
+- Published photos are left out of Ungrouped. Tick "Show published" to pick one for another group. Its earlier post stays as it is.
+- A published group is closed: its photos and its slug cannot be used for another post. A photo you gave its tag too late is under Ungrouped. Group it again, and the old tag comes off.
+```
+
+In "Publishing", "Give them another tag, such as cullgull/2026-12/lisbon-trams-2." becomes "They are under Ungrouped, to put in another group."
+
 ## The Project's Architecture
 
 These change in a commit of their own, in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting/4-architecture:

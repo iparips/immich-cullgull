@@ -13,3 +13,4 @@ What Publishing adds and changes, in build order. Everything here is Posting's.
 - [5-looking.md](5-looking.md) - the look for a lost post, and the log
 - [7-views.md](7-views.md) - the wire models, and sorting posts into Groups and the History
 - [6-server-and-page.md](6-server-and-page.md) - the routes, the wiring and the page
+- [8-with-ungrouped.md](8-with-ungrouped.md) - what changes in Ungrouped's classes

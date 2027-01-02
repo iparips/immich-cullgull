@@ -15,7 +15,7 @@ PostSorter (Posting, new) decides, from the posts and their deliveries. A delive
 
 - A refresh changes the photos of every post as before, whatever its state. What was sent is kept apart, with the attempt that sent it.
 - A photo was published when the attempt that made a post uploaded it. So one left behind by the server's limit never was.
-- Photos found under a published post's tag that its attempt did not upload are those "not posted". PostSorter counts them each time, so nothing has to be stored.
+- Photos under a published post's tag that no post has sent, and that no other group holds, are those "not posted". PostSorter counts them each time, so nothing has to be stored.
 - A tag of a published post, or one below it, no longer stops another group. PostSorter takes it out of each photo's other tags.
 
 ## Photos That Went Out Before

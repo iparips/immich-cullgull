@@ -39,7 +39,7 @@ A row of its own after the caption, which [Queue and schedule](../../6-queue-and
 - What the server refuses shows above the button. It goes when the button is pressed again.
 - While a post is publishing or unknown, the boxes are read-only, "Reorder" and "Refresh" are disabled, and no problem is listed.
 
-While a group is publishing, the page reads GET /api/posts a second after each answer. While one is unknown, it does so after five seconds, since Cullgull may be looking for it, and may find it. A read that fails is tried again, since Cullgull may be restarting.
+While a group is publishing, the page reads GET /api/deliveries a second after each answer. It reads the whole view only when a group changed its state. The view can hold thousands of loose photos once Ungrouped is there, and a new list of them would redraw its grid. While one is unknown, it does so after five seconds, since Cullgull may be looking for it, and may find it. A read that fails is tried again, since Cullgull may be restarting.
 
 ## The Confirmation
 

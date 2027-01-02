@@ -11,7 +11,7 @@ updated: 2027-01-02
 2. [From The Button To The Post](#from-the-button-to-the-post)
 3. [Behaviour Change](#behaviour-change)
 4. [Behaviour Sequence](#behaviour-sequence)
-5. [What Waits For Ungrouped](#what-waits-for-ungrouped)
+5. [With Ungrouped](#with-ungrouped)
 6. [Out Of Scope](#out-of-scope)
 
 ## Goal
@@ -105,11 +105,9 @@ sequenceDiagram
 
 Green: calls the change adds.
 
-## What Waits For Ungrouped
+## With Ungrouped
 
-[Ungrouped](../../5-ungrouped/index.md) merges first, and is not designed yet. What needs both is therefore not designed here either. The delivery plan [lists it](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two): "Show published", grouping a photo that has a published tag, and refusing changes to a published group.
-
-It will stand on two things in [8-groups-and-history.md](8-groups-and-history.md): which photos were published and when, and which photos have a published tag and were not. Group names follow too, since Ungrouped gives a group a plain title.
+[Ungrouped](../../5-ungrouped/index.md) merges first. [11-with-ungrouped.md](11-with-ungrouped.md) holds what needs both: "Show published", taking off the tag of a published group, refusing changes to a closed group, and titles. It is built last, on Ungrouped's code.
 
 ## Out Of Scope
 

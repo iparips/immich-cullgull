@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Wireframes
 
-The layout, labels and order of the controls, with made-up names. Where a picture and the text differ, the text wins. Sizes, spacing and exact colours are the builder's, within the shared styles. Ungrouped adds its own page to the bar and a button to a group's page, which are not drawn. Nor is "Save the order first.", which stands beside the disabled button while the photos are being reordered.
+The layout, labels and order of the controls, with made-up names. Where a picture and the text differ, the text wins. Sizes, spacing and exact colours are the builder's, within the shared styles. [Ungrouped's wireframes](../../../5-ungrouped/2-design/wireframes/1-index.md) show what it adds to the bar and to a group's page. Only the last two pictures have it. Not drawn is "Save the order first.", which stands beside the disabled button while the photos are being reordered.
 
 - A blue button is the next step. A blue outline is the focus.
 - A blue underline is the current page in the bar.
@@ -23,6 +23,8 @@ The layout, labels and order of the controls, with made-up names. Where a pictur
 6. [Groups](#groups)
 7. [History](#history)
 8. [Settings](#settings)
+9. [Show Published](#show-published)
+10. [A Slug That Is Taken](#a-slug-that-is-taken)
 
 ## Ready To Publish
 
@@ -69,3 +71,13 @@ The post just published is open, with the earlier ones below.
 ## Settings
 
 ![The empty Settings page](9-settings.svg)
+
+## Show Published
+
+Two photos went out in March. One of them is selected, to go in a new group with a loose one.
+
+![Ungrouped with the published photos among the others](10-show-published.svg)
+
+## A Slug That Is Taken
+
+![The dialog refusing the slug of a published group](11-slug-taken.svg)

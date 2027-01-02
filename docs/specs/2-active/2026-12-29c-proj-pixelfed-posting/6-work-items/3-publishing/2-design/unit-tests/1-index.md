@@ -14,6 +14,7 @@ Every test runs in Vitest. None calls a real Immich or Pixelfed. Where a heading
 - [5-looking.md](5-looking.md) - the look for a lost post, and the log
 - [7-views.md](7-views.md) - sorting posts into Groups and the History, and what each shows
 - [6-server.md](6-server.md) - the routes, the pictures and the start
+- [10-with-ungrouped.md](10-with-ungrouped.md) - what joins Publishing to Ungrouped
 - [9-page.md](9-page.md) - the page, from its requests to what it shows
 
 ## Fakes

@@ -14,14 +14,14 @@ Read in order: AGENTS.md, then in docs/specs/2-active/2026-12-29c-proj-pixelfed-
 
 Work on the branch publishing. The requirements and design are on main. From here on land nothing there: the code and your notes stay on publishing until the user merges them. Do not push main.
 
-Ungrouped merges first. Commits 1 to 9 do not need it. Stop before commit 10 until Ungrouped's code is on main, and 1-design.md says what commit 10 builds. If either is missing, tell the user you are waiting, and do not guess. Then run git rebase main, and put this work item's migration after Ungrouped's.
+Ungrouped merges first. Commits 1 to 9 do not need it. Commits 10 to 13 do: stop before them until Ungrouped's code is on main. If it is not there, tell the user you are waiting. Then read 2-design/11-with-ungrouped.md, interfaces/8-with-ungrouped.md and unit-tests/10-with-ungrouped.md, and run git rebase main.
 
 Verify before trusting:
-- That the classes in src/posting still have the signatures these files extend, once Ungrouped's code is in.
+- That the classes in src/posting still have the signatures these files extend, before commit 1 and again before commit 10. Ungrouped's code wins over its design.
 - That every save commits before the next request leaves, by the tests in 8-attempts-and-crashes.md.
 - The upsert of DeliveryRepository.begin, in Bun as well as in Node.
 
-After commit 8, try the page as 3-tasks-and-docs.md describes, and count the posts the made-up Pixelfed holds. The checks in 1-requirements/2-acceptance-criteria.md belong to the user.
+After commits 8 and 12, try the page as 3-tasks-and-docs.md describes, and count the posts the made-up Pixelfed holds. The checks in 1-requirements/2-acceptance-criteria.md belong to the user.
 
 The repo is public, so write in no detail of a real setup. bun run build reformats src and rebuilds dist: say so before the first run. Leave the user's running containers alone, and call no real Immich, Mistral or Pixelfed.
 

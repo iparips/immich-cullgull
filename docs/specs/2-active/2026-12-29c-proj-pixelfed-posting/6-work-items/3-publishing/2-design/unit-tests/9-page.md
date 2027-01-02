@@ -32,7 +32,8 @@ Test file: use-address.test.ts
 Test file: use-publishing-poll.test.ts
 
 ```text
-group publishing: reads the view a second after each answer, and stops once none is publishing or unknown
+group publishing: reads the deliveries a second after each answer, shows the progress, and keeps the other lists of the view as they are
+state changed: reads the view, and stops once none is publishing or unknown
 group unknown: reads it five seconds after each answer
 read fails: reads again a second later
 none publishing or unknown: reads nothing
@@ -98,4 +99,13 @@ photos with its tag that were not posted: says how many
 nothing published, or a post that is not there: says so
 picture that does not load: says so in its place
 settings: says there is nothing to set yet
+```
+
+### Titles
+
+In publish-dialog.test.tsx and history-page.test.tsx, once Ungrouped's code is in.
+
+```text
+group with a title: the confirmation names it by the title
+post with a title: the history shows the title, with the tag beside it
 ```

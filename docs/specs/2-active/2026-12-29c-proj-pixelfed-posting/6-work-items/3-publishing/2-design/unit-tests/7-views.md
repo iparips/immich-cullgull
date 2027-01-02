@@ -32,6 +32,7 @@ photo with the tag of an unpublished post, or one below its own
 ```text
 two published posts: gives the newest first, each with the attempt that made it
 post published by its first of two attempts: gives the first
+three more photos with its tag, one of them sent by another post and one in an unpublished group: counts one not posted
 ```
 
 ## GroupViewBuilder.build
@@ -64,8 +65,6 @@ Test file: history-builder.test.ts
 ```text
 post published, with its text and photos changed since
   has the caption, the alt texts and the account of the attempt that made it
-two photos in the album with its tag, one of them never uploaded
-  counts one not posted
 ```
 
 ## PostsViewReader

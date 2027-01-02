@@ -19,6 +19,7 @@ export interface DeliveryView { // delivery-view.ts, new
   /** While publishing. */
   progress: { sentPhotos: number; totalPhotos: number; isCreating: boolean } | null
 }
+export interface GroupDelivery { postId: number; delivery: DeliveryView } // group-delivery.ts, new
 export interface EarlierPostView { publishedAt: string; link: string } // earlier-post-view.ts, new
 export interface GroupPhotoView {
   /** Newest first. */
@@ -40,7 +41,7 @@ export interface PublishedPostView { // published-post-view.ts, new
   server: string
   link: string
   publishedAt: string
-  /** Photos with its tag that were not posted. */
+  /** Photos with its tag that no post has sent, and that are in no other group. */
   unpostedCount: number
 }
 export interface PostsView {
@@ -67,6 +68,7 @@ export interface PublishedPost { // models/published-post.ts
   attempt: Attempt
   link: string
   publishedAt: string
+  unpostedCount: number
 }
 export class PostSorter { // post-sorter.ts
   /** posts holds those in the album, and each other one that has a delivery. */

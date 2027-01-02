@@ -63,6 +63,7 @@ PostingServerFactory.build (Posting) makes the one PixelfedRequestSender (Postin
 |-----------------------------------------|----------------|----------------------------------------------------------|
 | POST /api/posts/{id}/publish            | PublishRequest | 202 with PostsView, once the attempt is saved            |
 | POST /api/posts/{id}/check              | None           | PostsView, after UnknownPostChecker.check (Posting, new) |
+| GET /api/deliveries                     | -              | GroupDelivery[], one for each post that is not published |
 | GET /api/history/{id}/photos/{position} | -              | The picture from Immich, or 404                          |
 
 - PostRoutes (Posting) refuses a caption, an alt text and an order with 409 when DeliveryRepository.isLocked (Posting, new) says so. It reads the body first, and has no await between that check and the save.
@@ -77,6 +78,7 @@ src/main.ts calls UnknownPostChecker.recover (Posting, new) straight after Bun.s
 export class PostsApi { // src/posting/page-api/posts-api.ts
   publish(postId: number, request: PublishRequest): Promise<PostsView> {} // new
   checkAgain(postId: number): Promise<PostsView> {} // new
+  readDeliveries(): Promise<GroupDelivery[]> {} // new
   static getHistoryPhotoUrl(postId: number, position: number): string {} // new
 }
 export interface Posts { // src/posting/page/hooks/use-posts.ts
@@ -92,7 +94,7 @@ export type PageAddress = // src/posting/page/hooks/use-address.ts
 New under src/posting/page/. No folder is named publishing, since a package has that name:
 
 - hooks/sending/use-publishing.ts: usePublishing(posts, group, account) holds the open dialog, sends the confirmed post or the check, and keeps what the server refused. account is that of ConnectionView (Posting). The photos that go are PostChecker.listSentPhotos (Posting) over the limits in posts.view.
-- hooks/sending/use-publishing-poll.ts: usePublishingPoll(api, view, showView) reads the view again while a group is publishing or unknown. usePosts calls it.
+- hooks/sending/use-publishing-poll.ts: usePublishingPoll(api, view, reading) reads the deliveries while a group is publishing or unknown. When each has the state shown, it lays them over the view, and otherwise reads the view. usePosts calls it. usePostsView (Posting) gains updateView, which changes the newest view.
 - hooks/sending/use-move-to-history.ts: useMoveToHistory(address, view) replaces the address of a group that was published, with window.location.replace.
 - views/sending/publish-row.tsx: PublishRow, the row at the end of a group's page.
 - views/sending/publish-dialog.tsx: PublishDialog, a dialog element.
