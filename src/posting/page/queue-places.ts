@@ -21,6 +21,12 @@ export class QueuePlaces {
     return this.view.queue.postIds.includes(postId)
   }
 
+  /** It is queued, and failed for a reason that the Queue tries again after. */
+  isRetried({ postId, delivery }: GroupView): boolean {
+    if (delivery?.state !== 'failed' || !this.isQueued(postId)) return false
+    return delivery.fault === 'server' || delivery.fault === 'absent'
+  }
+
   /** Why it left the Queue by itself, or null. */
   findRemoval(postId: number): QueueView['removals'][number] | null {
     return this.view.queue.removals.find((removal) => removal.postId === postId) ?? null

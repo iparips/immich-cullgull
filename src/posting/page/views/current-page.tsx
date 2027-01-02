@@ -4,6 +4,7 @@ import type { ServerLimits } from '../../pixelfed/models/server-limits'
 import { TagPattern } from '../../rules'
 import type { PostsView } from '../../wire/models/posts-view'
 import type { Grouping } from '../hooks/grouping/use-grouping'
+import { QueueText } from '../hooks/queueing/queue-text'
 import type { QueueActions } from '../hooks/queueing/use-queue'
 import type { PageAccount } from '../hooks/sending/use-publishing'
 import type { PageAddress } from '../hooks/use-address'
@@ -42,7 +43,7 @@ export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode 
   const { api, posts, view, limits, account, grouping, queue, times } = props
   switch (address.page) {
     case 'inbox':
-      return <InboxPage {...props} />
+      return <InboxPage {...props} queued={QueueText.describeQueued(view.queue, times)} />
     case 'groups':
       return <GroupsPage {...{ api, posts, view, times }} />
     case 'ungrouped':

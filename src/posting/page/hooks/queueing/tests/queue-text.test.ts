@@ -70,6 +70,31 @@ describe('QueueText', () => {
     })
   })
 
+  describe('describeOwnPause', () => {
+    it.each([
+      ['access', 'Cullgull has lost its access to Pixelfed.'],
+      ['account', 'Another account is connected.'],
+      ['user', null],
+      [null, null],
+    ] as const)('says why when it is paused by %s', (pausedBy, expected) => {
+      expect(QueueText.describeOwnPause(pausedBy)).toBe(expected)
+    })
+  })
+
+  describe('describeQueued', () => {
+    it.each([
+      [[], [MONDAY], null],
+      [[1], [], '1 group is queued.'],
+      [
+        [1, 2],
+        [MONDAY, TUESDAY],
+        '2 groups are queued. The last goes out on Tue 5 January 2027, 18:00 Europe/Paris (UTC+1).',
+      ],
+    ])('says how many are queued, and until when: %j at %j', (postIds, dates, expected) => {
+      expect(QueueText.describeQueued(aQueueView({ postIds, dates }), times)).toBe(expected)
+    })
+  })
+
   describe('describeExpiry', () => {
     const view = aQueueView({ postIds: [1, 2], dates: [MONDAY, TUESDAY, WEDNESDAY] })
 

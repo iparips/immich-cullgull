@@ -33,6 +33,18 @@ describe('QueuePlaces', () => {
     expect([places.isQueued(2), places.isQueued(1)]).toEqual([true, false])
   })
 
+  it.each([
+    ['failed', 'server', [2], true],
+    ['failed', 'absent', [2], true],
+    ['failed', 'group', [2], false],
+    ['failed', 'server', [], false],
+    ['unknown', null, [2], false],
+  ] as const)('tells from isRetried for %s by %s, with %j queued', (state, fault, postIds, is) => {
+    const delivery = { state, reason: null, fault, checkAfter: null, progress: null }
+
+    expect(aPlaces({ postIds }).isRetried(aGroupView({ postId: 2, delivery }))).toBe(is)
+  })
+
   it('gives why a group left from findRemoval, and null for one that did not', () => {
     const places = aPlaces({ removals: [aRemoval(2)] })
 

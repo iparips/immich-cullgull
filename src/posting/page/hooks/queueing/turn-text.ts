@@ -32,6 +32,15 @@ export class TurnText {
     }
   }
 
+  /** Of a group that the last posting time did not send. */
+  static describeUnsentGroup(turn: TurnView): string {
+    return TurnText.join([
+      'Not sent yet.',
+      TurnText.endTrouble(turn),
+      'It goes out at the next posting time.',
+    ])
+  }
+
   private describeWait(turn: TurnView): TurnLine | null {
     const { waitsFor, nextTryAt } = turn
     if (waitsFor === null || nextTryAt === null) return null

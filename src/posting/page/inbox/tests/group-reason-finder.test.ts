@@ -1,15 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { aServerLimits } from '../../../testUtils/a-pixelfed-account'
-import { aGroupView, aPhotoView } from '../../../testUtils/a-posts-view'
+import { aGroupView, aPhotoView, aPostsView, aQueueView } from '../../../testUtils/a-posts-view'
 import { aSuggestionView } from '../../../testUtils/a-suggestion'
 import type { DeliveryView } from '../../../wire/models/delivery-view'
 import type { GroupView } from '../../../wire/models/posts-view'
+import type { QueueView } from '../../../wire/models/queue-view'
+import { QueuePlaces } from '../../queue-places'
 import { GroupReasonFinder } from '../group-reason-finder'
 
 describe('GroupReasonFinder.find', () => {
   const NO_ANSWER = 'Mistral did not answer. Try again, or type it.'
-  const find = (fields: Partial<GroupView>) =>
-    new GroupReasonFinder(aServerLimits({ maxCharacters: 20 })).find(aGroupView(fields))
+  const find = (fields: Partial<GroupView>, queue: Partial<QueueView> = {}) => {
+    const group = aGroupView(fields)
+    const places = new QueuePlaces(aPostsView({ groups: [group], queue: aQueueView(queue) }))
+    return new GroupReasonFinder(aServerLimits({ maxCharacters: 20 }), places).find(group)
+  }
   const aDelivery = (fields: Partial<DeliveryView>): DeliveryView => ({
     state: 'failed',
     reason: null,
@@ -79,6 +84,39 @@ describe('GroupReasonFinder.find', () => {
     const reason = find({ suggestion: aSuggestionView({ isToReview: true }) })
 
     expect(reason).toEqual({ text: 'Review the suggested text', isReview: true })
+  })
+
+  describe('when it left the Queue', () => {
+    const removedAt = '2027-01-01T17:00:00.000Z'
+    const reason = 'A photo was edited.'
+    const queue = { removals: [{ postId: 12, name: '2026-12/trams', reason, removedAt }] }
+
+    it('says so before a problem', () => {
+      const text = 'It left the Queue. A photo was edited.'
+
+      expect(find({ caption: '' }, queue)).toEqual({ text, isReview: false })
+    })
+
+    it('gives first that the server refused it', () => {
+      const delivery = aDelivery({ reason: 'Too long.', fault: 'group' })
+
+      expect(find({ delivery }, queue)?.text).toBe('Not published. Too long.')
+    })
+  })
+
+  describe('while it is queued', () => {
+    const queue = { postIds: [12] }
+
+    it.each([aDelivery({ fault: 'server' }), aDelivery({ state: 'unknown' })])(
+      'gives null for what the Queue settles: %j',
+      (delivery) => {
+        expect(find({ delivery }, queue)).toBeNull()
+      },
+    )
+
+    it('gives a problem that would stop it', () => {
+      expect(find({ caption: '' }, queue)?.text).toBe('Write a caption.')
+    })
   })
 
   it('gives null when nothing needs the user', () => {

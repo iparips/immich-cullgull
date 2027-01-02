@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { aTurnView } from '../../../../testUtils/a-turn-view'
 import type { TurnView } from '../../../../wire/models/queue-view'
 import { ZonedTimes } from '../../../zoned-times'
 import { TurnText } from '../turn-text'
@@ -6,22 +7,8 @@ import { TurnText } from '../turn-text'
 const DUE = 'Fri 1 January 2027, 18:00 Europe/Paris (UTC+1)'
 const text = new TurnText(new ZonedTimes('Europe/Paris'))
 
-/** Of Harbour fog, opened on time and waiting for nothing. */
-const aTurn = (fields: Partial<TurnView>): TurnView => ({
-  dueAt: '2027-01-01T17:00:00.000Z',
-  openedAt: '2027-01-01T17:00:00.000Z',
-  nextTryAt: null,
-  waitsFor: null,
-  trouble: null,
-  troubleSince: null,
-  outcome: null,
-  postId: 12,
-  name: 'Harbour fog',
-  endedAt: null,
-  ...fields,
-})
 const write = (fields: Partial<TurnView>) => {
-  const line = text.describe(aTurn(fields))
+  const line = text.describe(aTurnView(fields))
   return line && { text: `${line.before}[${line.name}]${line.after}`, warns: line.warns }
 }
 

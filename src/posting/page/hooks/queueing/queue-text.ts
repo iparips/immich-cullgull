@@ -22,9 +22,7 @@ export class QueueText {
   static describeCount(view: QueueView, times: ZonedTimes): string {
     const { length } = view.postIds
     if (length === 0) return 'No group is queued. Approve one on its page, under Groups.'
-    const last = QueueText.findLastDate(view)
-    const count = `${Quantity.write(length, 'group')}.`
-    return last === null ? count : `${count} The last goes out on ${times.writeMoment(last)}.`
+    return QueueText.addLastDate(`${Quantity.write(length, 'group')}.`, view, times)
   }
 
   /** Null while it runs. */
@@ -41,6 +39,20 @@ export class QueueText {
         return `Paused, since another account is connected. Press "Resume" to post these groups to ${place}.`
       }
     }
+  }
+
+  /** Why it paused itself. Null when it runs, or the user paused it. */
+  static describeOwnPause(pausedBy: QueueView['pausedBy']): string | null {
+    if (pausedBy === 'access') return 'Cullgull has lost its access to Pixelfed.'
+    return pausedBy === 'account' ? 'Another account is connected.' : null
+  }
+
+  /** Such as 12 groups are queued. Null when none is. */
+  static describeQueued(view: QueueView, times: ZonedTimes): string | null {
+    const { length } = view.postIds
+    if (length === 0) return null
+    const count = `${Quantity.write(length, 'group')} ${length === 1 ? 'is' : 'are'} queued.`
+    return QueueText.addLastDate(count, view, times)
   }
 
   /** That access expires before the last date. Null when it does not. */
@@ -89,6 +101,11 @@ export class QueueText {
     return `${subject} left the Queue on ${times.writeMoment(removedAt)}. ${reason}`
   }
 
+  /** Of a group that left by itself. */
+  static describeLeaving(reason: string): string {
+    return `It left the Queue. ${reason}`
+  }
+
   /** The lines under the posting times in Settings. */
   static listUpcoming(view: QueueView, times: ZonedTimes): string[] {
     const { pausedBy, postIds, dates } = view
@@ -99,6 +116,11 @@ export class QueueText {
     if (last === null) return [next]
     const groups = Quantity.write(postIds.length, 'group')
     return [next, `With ${groups} queued, the last goes out on ${times.writeMoment(last)}.`]
+  }
+
+  private static addLastDate(count: string, view: QueueView, times: ZonedTimes): string {
+    const last = QueueText.findLastDate(view)
+    return last === null ? count : `${count} The last goes out on ${times.writeMoment(last)}.`
   }
 
   /** Of the queued groups. Null without one, and without dates. */

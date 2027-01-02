@@ -64,11 +64,9 @@ function StepButton(props: PublishRowProps): ReactNode {
 
 /** Null while it is being published, and for a queued group that will be sent again by itself. */
 function describeOutcome({ group, view, times }: PublishRowProps): string | null {
-  const { postId, delivery } = group
+  const { delivery } = group
   if (delivery === null || delivery.state === 'publishing') return null
-  const isRetried = delivery.fault === 'server' || delivery.fault === 'absent'
-  const waits = isRetried && new QueuePlaces(view).isQueued(postId)
-  return waits ? null : DeliveryLine.describe(delivery, times)
+  return new QueuePlaces(view).isRetried(group) ? null : DeliveryLine.describe(delivery, times)
 }
 
 /** Why the group left the Queue by itself. */
