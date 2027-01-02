@@ -6,6 +6,13 @@ interface CullLabels {
   takeOff: string
 }
 
+/**
+ * Builds the keys that cull photos and take their marks off.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: writes
+ */
 export class CullShortcuts {
   /** X only ever culls, and U only ever takes a mark off, whatever marks the photos have. */
   static build(

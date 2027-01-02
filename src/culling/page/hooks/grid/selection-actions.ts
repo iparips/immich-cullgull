@@ -4,7 +4,13 @@ import type { MoveAction } from '../move-actions/move-action'
 import { MoveActionFactory } from '../move-actions/move-action-factory'
 import type { PhotoSelection } from '../../../../shared/photo-grid'
 
-/** What the console does to the selected photos. Picking them leaves them selected. */
+/**
+ * Does what the console asks for to the selected photos. Picking them leaves them selected.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class SelectionActions {
   constructor(
     private readonly session: CullSession,

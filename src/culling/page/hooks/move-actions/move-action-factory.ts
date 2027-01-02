@@ -14,6 +14,13 @@ interface UnpickedOptions {
   needsPick?: boolean
 }
 
+/**
+ * Builds the buttons that trash or archive photos, each with why it may not be pressed.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class MoveActionFactory {
   constructor(private readonly session: CullSession) {}
 

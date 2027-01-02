@@ -5,7 +5,7 @@
  *   +--> PhotoGroup
  * CullAlbum
  *   +--> PhotoMarks
- *   +--> PhotoFilter --> PhotoSorter
+ *   +--> PhotoFilter --> PhotoSorter, PhotoMarks
  *   +--> PhotoSorter
  * TimeGrouper
  *   +--> LookGrouper --> PhotoLook

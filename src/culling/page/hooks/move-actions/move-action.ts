@@ -5,7 +5,13 @@ interface MoveButton {
   isDelete: boolean
 }
 
-/** A button that takes photos out of the album, and why it may not be pressed. */
+/**
+ * Runs a button that takes photos out of the album, unless it may not be pressed.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class MoveAction {
   constructor(
     readonly button: MoveButton,

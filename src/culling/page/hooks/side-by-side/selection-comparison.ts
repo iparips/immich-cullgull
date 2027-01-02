@@ -1,7 +1,13 @@
 import type { CullSession } from '../../session/cull-session'
 import type { Comparison } from './comparison'
 
-/** Photos selected in the grid. Comparing them leaves every group as it is. */
+/**
+ * Compares photos selected in the grid, and leaves every group as it is.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class SelectionComparison implements Comparison {
   readonly isGroup = false
 

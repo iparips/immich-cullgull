@@ -14,7 +14,12 @@ interface LargeActions {
   close: () => void
 }
 
-/** What the keys of Ungrouped do, but for the arrows over the grid. */
+/**
+ * Builds the keys of Ungrouped, but for the arrows over the grid.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ */
 export class UngroupedShortcuts {
   static buildForGrid(actions: GridActions): readonly Shortcut[] {
     return [

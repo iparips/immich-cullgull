@@ -9,7 +9,13 @@ import type { ViewportControls } from '../use-viewport'
 import { ZoomShortcuts } from '../shortcuts/zoom-shortcuts'
 import type { Comparison } from './comparison'
 
-/** What each key and button in the side-by-side view does. */
+/**
+ * Does what each key and button in the side-by-side view asks for.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class CompareActions {
   readonly rest: GroupRest
   /** Deletes the unpicked, then the culled. */

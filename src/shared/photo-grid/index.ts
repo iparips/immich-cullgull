@@ -1,18 +1,18 @@
 /*
  * usePhotoGrid
+ *   +--> GridListing --> PhotoMonth
  *   +--> usePhotoList
  *   +--> usePhotoSelection --> ChosenPhotos
  * PhotoGrid --> useDrawnPhotos
  * useDrawnPhotos
  *   +--> GridScroller --> GridPlace, GridScreen
  *   +--> DrawnPhotos --> GridRows
- * GridPlace --> GridScreen --> GridRows
+ * GridPlace --> GridScreen --> GridRows, DrawnPhotos
  * PhotoCell --> CellImage --> PreviewImage
  * usePhotoMenu --> PhotoMenuTarget
  * PhotoMenu --> useModal
  * SizeSlider --> ThumbnailSize
  * useThumbnailSize --> ThumbnailSizeRepository --> [Browser localStorage]
- * GridListing --> PhotoMonth
  */
 export { PhotoCell, type PhotoCellState } from './cells/photo-cell'
 export { GridListing } from './drawing/grid-listing'

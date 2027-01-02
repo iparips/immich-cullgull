@@ -15,7 +15,13 @@ interface Arranging {
   year: number | null
 }
 
-/** What each key, button and click in the album grid does. */
+/**
+ * Does what each key, button and click in the album grid asks for.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class GridActions {
   readonly selected: SelectionActions
 

@@ -2,6 +2,13 @@ import type { PhotoGroup } from '../../../rules'
 import type { CullSession } from '../../session/cull-session'
 import type { Comparison } from './comparison'
 
+/**
+ * Compares the photos of one group, and changes that group from the side-by-side view.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class GroupComparison implements Comparison {
   readonly isGroup = true
   readonly photoIds: readonly string[]
