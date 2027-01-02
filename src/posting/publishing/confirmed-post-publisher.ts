@@ -1,8 +1,8 @@
 import type { TextRepository } from '../suggestions'
+import type { ConfirmedTextSaver } from './confirmed-text-saver'
 import type { ConfirmedPost } from './models/confirmed-post'
 import type { PublishStarted } from './models/publish-started'
 import type { PostPublisher } from './post-publisher'
-import type { PublishGuard } from './publish-guard'
 
 /**
  * Publishes what the user confirmed on the page, or nothing.
@@ -16,9 +16,9 @@ import type { PublishGuard } from './publish-guard'
  */
 export class ConfirmedPostPublisher {
   constructor(
-    private readonly guard: PublishGuard,
-    private readonly texts: TextRepository,
+    private readonly saver: ConfirmedTextSaver,
     private readonly publisher: PostPublisher,
+    private readonly texts: TextRepository,
   ) {}
 
   /**
@@ -26,10 +26,7 @@ export class ConfirmedPostPublisher {
    * Mistral's answer could slip in. Throws as PostPublisher.publish does.
    */
   async publish(postId: number, confirmed: ConfirmedPost): Promise<PublishStarted> {
-    this.guard.refuseOtherPhotos(postId, confirmed)
-    const { caption, photos } = confirmed.content
-    this.texts.saveConfirmed(postId, null, caption)
-    photos.forEach(({ assetId, altText }) => this.texts.saveConfirmed(postId, assetId, altText))
+    this.saver.save(postId, confirmed)
     this.texts.endReview(postId)
     return this.publisher.publish(postId, confirmed)
   }

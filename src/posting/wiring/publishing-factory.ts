@@ -14,6 +14,7 @@ import type { PostsViewReader } from '../posts-view'
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
+  ConfirmedTextSaver,
   LostPostFinder,
   PhotoSender,
   PostPublisher,
@@ -56,7 +57,8 @@ export class PublishingFactory {
     const runner = PublishingFactory.buildRunner(parts, recorder, logger)
     const guard = new PublishGuard(viewReader, accounts, Date.now)
     const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-    return { publisher: new ConfirmedPostPublisher(guard, texts, publisher), checker }
+    const saver = new ConfirmedTextSaver(guard, texts)
+    return { publisher: new ConfirmedPostPublisher(saver, publisher, texts), checker }
   }
 
   private static buildChecker(

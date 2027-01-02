@@ -12,6 +12,7 @@ import {
 import { aFakePixelfedServer, type FakePixelfedServer } from '../../testUtils/fake-pixelfed-server'
 import { ConfirmedPost } from '../models/confirmed-post'
 import { PostContent } from '../models/post-content'
+import { PublishOrder } from '../models/publish-order'
 
 const CREATE = 'POST /api/v1/statuses'
 
@@ -26,7 +27,29 @@ describe('PostPublisher', () => {
     side = await aPublishingSide(database, server.fetchFn)
   })
 
+  const findScheduledFor = () => side.deliveries.findDelivery(1)?.attempts[0].scheduledFor
+
+  describe('start', () => {
+    it('has saved the attempt with its posting time, as publishing, when it returns', async () => {
+      const session = await side.accounts.openSession()
+      const dueAt = '2027-01-04T17:00:00.000Z'
+
+      const { finished } = side.publisher.start(new PublishOrder(1, null, dueAt), session)
+
+      expect(side.deliveries.findDelivery(1)?.state).toBe('publishing')
+      expect(findScheduledFor()).toBe(dueAt)
+      await finished
+    })
+  })
+
   describe('publish', () => {
+    it('saves no posting time', async () => {
+      const { finished } = await side.publisher.publish(1)
+
+      expect(findScheduledFor()).toBeNull()
+      await finished
+    })
+
     it('resolves before the first request, and ends published, with no page involved', async () => {
       const { finished } = await side.publisher.publish(1)
 

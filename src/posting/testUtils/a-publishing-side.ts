@@ -12,6 +12,7 @@ import {
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
+  ConfirmedTextSaver,
   LostPostFinder,
   PhotoSender,
   PostPublisher,
@@ -90,8 +91,9 @@ export async function aPublishingSide(
   const runner = new AttemptRunner(steps, deliveries, publishingLogger)
   const guard = new PublishGuard(viewReader, accounts, nowFn)
   const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-  const confirmedPublisher = new ConfirmedPostPublisher(guard, texts, publisher)
-  return { ...readers, prepareFn, logger, checker, guard, publisher, confirmedPublisher }
+  const saver = new ConfirmedTextSaver(guard, texts)
+  const confirmedPublisher = new ConfirmedPostPublisher(saver, publisher, texts)
+  return { ...readers, prepareFn, logger, checker, guard, publisher, saver, confirmedPublisher }
 }
 
 export type PublishingSide = Awaited<ReturnType<typeof aPublishingSide>>
