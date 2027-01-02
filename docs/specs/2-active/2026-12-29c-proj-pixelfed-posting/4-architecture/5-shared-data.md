@@ -1,6 +1,6 @@
 ---
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Shared Data
@@ -9,7 +9,7 @@ What two or more features of posting use, and the one package in [4-components.m
 
 | Data                                            | Kept by    | Added by                 | Also used by                                             |
 |-------------------------------------------------|------------|--------------------------|----------------------------------------------------------|
-| Pixelfed account, its access and limits         | accounts   | Connecting Pixelfed      | Groups and captions, Publishing, Queue and schedule      |
+| Pixelfed account, its access and limits         | accounts   | Connecting Pixelfed      | Every later feature                                      |
 | Album to post from                              | groups     | Groups and captions      | Ungrouped, Queue and schedule, Settings                  |
 | Groups, their photos and their text             | groups     | Groups and captions      | Every later feature                                      |
 | Prepared photos                                 | photos     | Groups and captions      | Publishing, Suggested text and Inbox                     |

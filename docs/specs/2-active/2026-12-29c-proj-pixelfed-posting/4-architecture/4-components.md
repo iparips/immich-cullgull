@@ -20,7 +20,7 @@ flowchart LR
             Settings["settings [Posting, new]<br/>Responsibility: keeps the key, tag pattern, posting times,<br/>time zone and Mistral's tick"]
             Accounts["accounts [Posting]<br/>Responsibility: signs in, and keeps the access"]
             Groups["groups [Posting]<br/>Responsibility: keeps the album choice, finds and makes groups,<br/>checks them, and keeps their text"]
-            Drafting["drafting [Posting, new]<br/>Responsibility: asks for suggested text"]
+            Drafting["drafting [Posting, new]<br/>Responsibility: asks for suggested text, and reads the trending tags"]
             Schedule["schedule [Posting, new]<br/>Responsibility: keeps the Queue, and publishes from it at set times"]
             Publishing["publishing [Posting]<br/>Responsibility: posts each group once, and keeps the history"]
             Photos["photos [Posting]<br/>sharp<br/>Responsibility: prepares each photo as it will be sent"]
@@ -44,7 +44,7 @@ flowchart LR
     Accounts --> PixelfedClient & Store
     Settings --> ImmichClient & Store
     Groups --> Settings & Accounts & Photos & ImmichClient & Drafting & Store
-    Drafting --> Settings & MistralClient & ImmichClient & Photos & Store
+    Drafting --> Settings & Accounts & PixelfedClient & MistralClient & ImmichClient & Photos & Store
     Schedule --> Settings & Groups & Publishing & Alerts & Store
     Publishing --> Accounts & Groups & Photos & Images & PixelfedClient & InstagramClient & Alerts & Store
     Photos --> ImmichClient
