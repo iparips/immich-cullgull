@@ -2,7 +2,12 @@ import type { Photo } from '../../shared/wire/models/photo'
 import type { AlbumPhotoRepository } from './album-photo-repository'
 import type { PostRepository } from './post-repository'
 
-/** Which photos of the album are in no group. */
+/**
+ * Tells which photos of the album are in no group.
+ *
+ * Externals:
+ * - Posting database: reads
+ */
 export class LoosePhotoReader {
   constructor(
     private readonly posts: PostRepository,

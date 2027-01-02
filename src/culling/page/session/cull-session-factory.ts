@@ -24,6 +24,13 @@ type SessionChanges = MoveChanges &
   AlbumChanges &
   Pick<CullSession, 'update' | 'moveOn'>
 
+/**
+ * Opens an album, and builds the session the page culls it with.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class CullSessionFactory {
   /**
    * Opens an album, passing on its session once it is read and after every change. Keeps no groups

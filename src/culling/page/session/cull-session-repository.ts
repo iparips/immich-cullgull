@@ -30,6 +30,9 @@ const GROUPS_NOT_KEPT = 'The groups could not be kept in this browser, so a relo
 /**
  * Holds the open album's session, and passes on a new copy of it after every change. Keeps its
  * groups in the browser.
+ *
+ * Externals:
+ * - Browser localStorage: reads, writes
  */
 export class CullSessionRepository {
   private contents = NOTHING_READ_YET

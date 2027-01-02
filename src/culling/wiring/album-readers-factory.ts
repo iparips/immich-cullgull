@@ -7,6 +7,12 @@ export interface AlbumReaders {
   otherAlbumsReader: OtherAlbumsReader
 }
 
+/**
+ * Builds what reads albums from Immich.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class AlbumReadersFactory {
   static build(sender: ImmichRequestSender, searcher: AssetSearcher): AlbumReaders {
     const albumReader = new AlbumReader(sender, searcher)

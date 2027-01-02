@@ -8,7 +8,13 @@ import { TaggingProblem } from './tagging-problem'
 
 type ChangeFn = (postId: number, assetIds: readonly string[]) => Promise<GroupChange>
 
-/** Making groups and changing their photos, which writes tags to Immich. */
+/**
+ * Answers requests to make groups and change their photos, which writes tags to Immich.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Posting database: reads, writes
+ */
 export class GroupingRoutes {
   readonly routes: readonly PostingRoute[]
 

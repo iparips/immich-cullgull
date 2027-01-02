@@ -15,6 +15,12 @@ interface SearchPage<T> {
   assets: { items: T[]; nextCursor: string | null }
 }
 
+/**
+ * Finds photos in Immich by a filter, across every page of its answer.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class AssetSearcher {
   constructor(private readonly sender: ImmichRequestSender) {}
 

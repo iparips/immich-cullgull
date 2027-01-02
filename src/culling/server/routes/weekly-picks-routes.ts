@@ -5,7 +5,13 @@ import type { ApiServices, Route } from './route'
 
 export const WEEKLY_PICKS_PATH = '/api/weekly-picks'
 
-/** Reading screenshots into picks. */
+/**
+ * Answers requests to read screenshots into picks.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Mistral API: reads
+ */
 export class WeeklyPicksRoutes {
   readonly routes: readonly Route[] = [
     {

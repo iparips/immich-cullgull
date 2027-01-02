@@ -11,6 +11,12 @@ interface FoundAlbum {
   createdAt: string
 }
 
+/**
+ * Lists the albums in Immich, and reads the photos of one.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class AlbumReader {
   constructor(
     private readonly sender: ImmichRequestSender,

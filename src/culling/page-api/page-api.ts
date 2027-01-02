@@ -20,7 +20,12 @@ import type { Photo } from '../../shared/wire/models/photo'
 import type { PhotoMark } from '../wire/models/photo-mark'
 import type { WeeklyPicks } from '../wire/models/weekly-picks'
 
-/** The page's own server. Every method throws with the server's message when it refuses. */
+/**
+ * Calls the page's own server. Every method throws with the server's message when it refuses.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ */
 export class PageApi {
   private readonly client: JsonClient
 

@@ -16,6 +16,12 @@ interface FoundAlbum {
   albumUsers: AlbumMember[]
 }
 
+/**
+ * Lists the albums this user may add photos to.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class AddableAlbumReader {
   constructor(private readonly sender: ImmichRequestSender) {}
 

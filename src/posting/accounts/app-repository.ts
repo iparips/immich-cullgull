@@ -11,7 +11,13 @@ interface AppRow {
   was_accepted: number
 }
 
-/** Cullgull's registration with each server, kept in the database. */
+/**
+ * Keeps Cullgull's registration with each server in the database, with its secret sealed.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ * - Key file: reads
+ */
 export class AppRepository {
   constructor(
     private readonly database: SqlDatabase,

@@ -5,7 +5,12 @@ import type { ConnectionView } from '../wire/models/connection-view'
 import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
 
-/** The page's own server. Every method throws with the server's message when it refuses. */
+/**
+ * Calls the page's own server. Every method throws with the server's message when it refuses.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ */
 export class PostsApi {
   constructor(private readonly client: JsonClient) {}
 

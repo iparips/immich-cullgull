@@ -1,5 +1,11 @@
 import type { ImmichRequestSender } from '../../shared/immich'
 
+/**
+ * Moves photos to Immich's trash and back, and says whether the trash is on.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class AssetTrasher {
   constructor(private readonly sender: ImmichRequestSender) {}
 

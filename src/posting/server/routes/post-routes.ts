@@ -6,7 +6,15 @@ import { RequestTexts } from './request-texts'
 
 const NO_CONTENT = 204
 
-/** The album, its groups and their text. */
+/**
+ * Answers requests on the album, its groups and their text.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Pixelfed API: reads
+ * - Posting database: reads, writes
+ * - Prepared pictures folder: reads, writes
+ */
 export class PostRoutes {
   readonly routes: readonly PostingRoute[] = [
     { method: 'GET', path: /^\/api\/albums$/, answerFn: () => this.listAlbums() },

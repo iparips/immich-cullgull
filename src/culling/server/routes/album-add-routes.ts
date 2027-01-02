@@ -3,7 +3,13 @@ import { BadRequest } from '../../../shared/server'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-/** Listing the albums photos can go into, and adding to one. */
+/**
+ * Answers requests to list the albums photos can go into, and to add to one.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class AlbumAddRoutes {
   readonly routes: readonly Route[] = [
     { method: 'GET', path: /^\/api\/addable-albums$/, answerFn: () => this.listAddable() },

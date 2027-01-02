@@ -12,8 +12,12 @@ interface RedrawOutcome {
 }
 
 /**
- * Immich answers an edit at once, and redraws the photo in the background. The redraw ends with
- * writing the photo's size, which moves updatedAt on too.
+ * Sends a change to a photo, then waits until Immich has redrawn it. Immich answers an edit at
+ * once, and redraws the photo in the background. The redraw ends with writing the photo's size,
+ * which moves updatedAt on too.
+ *
+ * Externals:
+ * - Immich API: reads, writes
  */
 export class RedrawWaiter {
   constructor(private readonly assetReader: AssetReader) {}

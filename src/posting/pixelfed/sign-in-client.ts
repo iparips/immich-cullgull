@@ -12,6 +12,12 @@ interface TokenAnswer {
   expires_in?: number
 }
 
+/**
+ * Builds the address to approve a sign-in at, and trades the code it gives for an access token.
+ *
+ * Externals:
+ * - Pixelfed API: reads, writes
+ */
 export class SignInClient {
   constructor(
     private readonly sender: PixelfedRequestSender,

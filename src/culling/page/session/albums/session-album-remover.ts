@@ -8,7 +8,13 @@ import { AlbumChangeBlocker } from './album-change-blocker'
 import { AlbumRemoval } from './album-removal'
 import { AlbumRemovalReport } from './album-removal-report'
 
-/** Takes photos out of an album, and puts them back. */
+/**
+ * Takes photos out of an album, and puts them back.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class SessionAlbumRemover {
   constructor(
     private readonly api: PageApi,

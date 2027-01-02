@@ -3,6 +3,13 @@ import type { AlbumAddOutcome } from '../../wire/models/album-adds/album-add-out
 import type { RecentAlbumRepository } from './recent-album-repository'
 import { PhotoAnswers } from './photo-answers'
 
+/**
+ * Adds photos to an album, new or not, and remembers it as the last one added to.
+ *
+ * Externals:
+ * - Immich API: writes
+ * - State folder: reads, writes
+ */
 export class AlbumAdder {
   constructor(
     private readonly albumWriter: AlbumWriter,

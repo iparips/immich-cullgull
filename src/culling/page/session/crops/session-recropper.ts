@@ -8,7 +8,13 @@ import type { EarlierCrop } from './earlier-crop'
 
 const BACK_TO_ORIGINAL = 'The earlier crop was undone first, so this is the original.'
 
-/** Crops an original again, in place of the photo that an earlier crop made of it. */
+/**
+ * Crops an original again, in place of the photo that an earlier crop made of it.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: reads, writes
+ */
 export class SessionRecropper {
   constructor(
     private readonly api: PageApi,

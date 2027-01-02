@@ -16,6 +16,13 @@ export interface StepUndoers {
   cropper: SessionCropper
 }
 
+/**
+ * Undoes the latest step of the open album, whatever its kind.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class SessionUndoer {
   constructor(
     private readonly sessionRepository: CullSessionRepository,

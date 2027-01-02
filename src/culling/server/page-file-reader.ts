@@ -1,5 +1,11 @@
 import type { StaticFiles } from '../../shared/server'
 
+/**
+ * Reads the culling page's files, and gives the page itself for the address of any view.
+ *
+ * Externals:
+ * - Built page files: reads
+ */
 export class PageFileReader {
   constructor(private readonly files: StaticFiles) {}
 

@@ -7,7 +7,13 @@ interface AlbumMarks {
   culledIds: string[]
 }
 
-/** Picks and culls, each a tag in Immich. Its favourites are picked too. */
+/**
+ * Reads and changes picks and culls, each a tag in Immich. Its favourites are picked too.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class MarkRepository {
   constructor(
     private readonly pickTag: TagRepository,

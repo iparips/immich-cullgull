@@ -21,6 +21,12 @@ interface PixelfedAnswer {
   json: object | null
 }
 
+/**
+ * Sends each request to a Pixelfed server, and turns a refusal into a PixelfedError.
+ *
+ * Externals:
+ * - Pixelfed API: reads, writes
+ */
 export class PixelfedRequestSender {
   constructor(private readonly fetchFn: FetchFn) {}
 

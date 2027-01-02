@@ -4,7 +4,12 @@ import type { LoosePhotoReader } from './loose-photo-reader'
 import type { Post } from './models/post'
 import type { PostRepository } from './post-repository'
 
-/** Checks a change against what the last read saved. Each method throws PostingRefusal. */
+/**
+ * Checks a change against what the last read saved. Each method throws PostingRefusal.
+ *
+ * Externals:
+ * - Posting database: reads
+ */
 export class GroupingChecker {
   constructor(
     private readonly posts: PostRepository,

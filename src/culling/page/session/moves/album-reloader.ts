@@ -1,6 +1,13 @@
 import type { PageApi } from '../../../page-api'
 import type { CullSessionRepository } from '../cull-session-repository'
 
+/**
+ * Reads the open album again, and shows it in the order it was in.
+ *
+ * Externals:
+ * - Cullgull's server: reads
+ * - Browser localStorage: writes
+ */
 export class AlbumReloader {
   constructor(
     private readonly api: PageApi,

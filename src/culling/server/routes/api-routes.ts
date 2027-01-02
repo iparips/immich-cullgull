@@ -8,6 +8,14 @@ import { PhotoRoutes } from './photo-routes'
 import type { ApiServices, Route } from './route'
 import { WeeklyPicksRoutes } from './weekly-picks-routes'
 
+/**
+ * Hands each API request of the culling page to the route that answers it.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Mistral API: reads
+ * - State folder: reads, writes
+ */
 export class ApiRoutes {
   private readonly routes: readonly Route[]
 

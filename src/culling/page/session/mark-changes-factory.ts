@@ -15,6 +15,13 @@ export type MarkChanges = Pick<
   'toggleMark' | 'cull' | 'toggleFavourite' | 'undo' | 'saveCrop' | 'forgetEarlierCrop'
 >
 
+/**
+ * Builds the session's changes to marks, favourites and crops, and undo.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class MarkChangesFactory {
   static build(
     api: PageApi,

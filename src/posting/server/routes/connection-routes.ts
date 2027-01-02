@@ -6,7 +6,14 @@ import type { PostingRoute } from './posting-route'
 const NO_CONTENT = 204
 const SEE_OTHER = 303
 
-/** Connecting the account, and telling the page about it. */
+/**
+ * Answers requests to connect the account, and tells the page about it.
+ *
+ * Externals:
+ * - Pixelfed API: reads, writes
+ * - Posting database: reads, writes
+ * - Key file: reads
+ */
 export class ConnectionRoutes {
   readonly routes: readonly PostingRoute[] = [
     { method: 'GET', path: /^\/api\/connection$/, answerFn: () => this.readConnection() },

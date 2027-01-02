@@ -1,7 +1,12 @@
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-/** Taking photos out of an album, and putting them back. */
+/**
+ * Answers requests to take photos out of an album, and to put them back.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class AlbumRemovalRoutes {
   readonly routes: readonly Route[] = [
     {

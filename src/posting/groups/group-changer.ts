@@ -6,7 +6,13 @@ import type { GroupingChecker } from './grouping-checker'
 import { GroupChange } from './models/group-change'
 import type { PostRepository } from './post-repository'
 
-/** Changes a group by its tag in Immich, then reads the album again. */
+/**
+ * Changes a group by its tag in Immich, then reads the album again.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Posting database: reads, writes
+ */
 export class GroupChanger {
   constructor(
     private readonly checker: GroupingChecker,

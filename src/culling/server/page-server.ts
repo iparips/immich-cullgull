@@ -9,7 +9,16 @@ import { MoveRefusal } from './moves/move-refusal'
 
 const CLIENT_CLOSED_REQUEST = 499
 
-/** Everything the server logs, bar its start, is logged here or by its AnswerLogger. */
+/**
+ * Answers every request to the culling page. Everything the server logs, bar its start, is logged
+ * here or by its AnswerLogger.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Mistral API: reads
+ * - State folder: reads, writes
+ * - Built page files: reads
+ */
 export class PageServer {
   private readonly answerLogger: AnswerLogger
 

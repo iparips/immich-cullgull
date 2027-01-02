@@ -5,7 +5,14 @@ import type { PostingRoute } from './posting-route'
 
 const NOT_FOUND = 404
 
-/** Each photo as it is sent. */
+/**
+ * Answers requests for each photo as it is sent.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Posting database: reads
+ * - Prepared pictures folder: reads, writes
+ */
 export class PhotoRoutes {
   readonly routes: readonly PostingRoute[] = [
     {

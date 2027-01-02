@@ -3,6 +3,13 @@ import { MistralRequestSender, type MistralSettings } from '../../shared/mistral
 import { PickMerger, ScreenshotReader, WeeklyPicksReader } from '../server'
 import type { FetchFn } from '../../shared/wire/models/fetch-fn'
 
+/**
+ * Builds what reads screenshots into picks.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Mistral API: reads
+ */
 export class WeeklyPicksReaderFactory {
   /** Null without a Mistral API key. */
   static build(

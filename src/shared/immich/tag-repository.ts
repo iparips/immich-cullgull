@@ -10,7 +10,13 @@ interface Tag {
   value: string
 }
 
-/** Photos marked with one tag in Immich. Its ID goes stale, so it is looked up on every call. */
+/**
+ * Reads, adds and removes photos marked with one tag in Immich. Its ID goes stale, so it is looked
+ * up on every call.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class TagRepository {
   private readonly tagger: PhotoTagger
 

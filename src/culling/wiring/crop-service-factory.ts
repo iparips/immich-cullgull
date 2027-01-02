@@ -29,6 +29,13 @@ export interface CropServices {
   lookedAtRepository: PhotoIdRepository
 }
 
+/**
+ * Builds CropService with all it needs.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class CropServiceFactory {
   static build(sender: ImmichRequestSender, services: CropServices): CropService {
     const assetReader = new AssetReader(sender)

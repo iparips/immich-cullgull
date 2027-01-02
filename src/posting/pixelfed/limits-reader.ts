@@ -14,6 +14,12 @@ interface ConfigAnswer {
   limits?: { media?: { max_alt_text_length?: unknown } }
 }
 
+/**
+ * Reads how much a Pixelfed server takes in one post.
+ *
+ * Externals:
+ * - Pixelfed API: reads
+ */
 export class LimitsReader {
   constructor(private readonly sender: PixelfedRequestSender) {}
 

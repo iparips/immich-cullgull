@@ -1,6 +1,13 @@
 import { type LimitsReader, PixelfedError } from '../pixelfed'
 import type { AccountRepository } from './account-repository'
 
+/**
+ * Reads the limits of the account's server again, and saves them.
+ *
+ * Externals:
+ * - Pixelfed API: reads
+ * - Posting database: reads, writes
+ */
 export class LimitsRefresher {
   constructor(
     private readonly accounts: AccountRepository,

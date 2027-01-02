@@ -3,7 +3,12 @@ import type { MarkRepository } from '../mark-repository'
 import { BatchMover } from './batch-mover'
 import { MovedPhotos } from './moved-photos'
 
-/** Archives photos, then removes the culls they no longer need. */
+/**
+ * Archives photos, then removes the culls they no longer need.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class PhotoArchiver {
   constructor(
     private readonly archiveRepository: ArchiveRepository,

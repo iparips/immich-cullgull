@@ -7,6 +7,12 @@ const CONTENT_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
 }
 
+/**
+ * Reads a built page's files from one folder, and nothing outside it.
+ *
+ * Externals:
+ * - Built page files: reads
+ */
 export class StaticFiles {
   private readonly folder: string
 

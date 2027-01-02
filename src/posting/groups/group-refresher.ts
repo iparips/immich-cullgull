@@ -4,6 +4,14 @@ import type { AlbumGroups } from '../immich/models/album-groups'
 import type { AlbumImporter } from './album-importer'
 import { RefreshOutcome } from './models/refresh-outcome'
 
+/**
+ * Reads the album again, then the server's limits.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Pixelfed API: reads
+ * - Posting database: reads, writes
+ */
 export class GroupRefresher {
   constructor(
     private readonly importer: AlbumImporter,

@@ -1,5 +1,11 @@
 import type { ImageReader } from '../../shared/immich'
 
+/**
+ * Reads a photo's full-size picture as it was before any crop.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class WholePictureReader {
   constructor(private readonly imageReader: ImageReader) {}
 

@@ -7,7 +7,12 @@ import { CropRefusal } from '../crop-refusal'
 
 const LIMIT_MS = 60_000
 
-/** The photo made of a levelled one, in Immich. */
+/**
+ * Uploads the photo made of a levelled one, reads it back, and moves it to the trash.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class NewPhotoRepository {
   constructor(
     private readonly uploader: AssetUploader,

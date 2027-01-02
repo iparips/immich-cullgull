@@ -2,8 +2,12 @@ import type { FavouriteRepository } from '../immich'
 import type { PhotoIdRepository } from '../photo-ids'
 
 /**
- * Immich's favourites, which count as picked but for those the user unpicked. These are remembered
- * on this computer, since unpicking leaves the favourite itself alone.
+ * Counts Immich's favourites as picked, but for those the user unpicked. These are remembered on
+ * this computer, since unpicking leaves the favourite itself alone.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - State folder: reads, writes
  */
 export class FavouritePickRepository {
   constructor(

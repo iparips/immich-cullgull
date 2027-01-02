@@ -7,7 +7,18 @@ import type { PostingRoutes } from './routes/posting-routes'
 /** As nginx answers it. Nobody reads the answer. */
 const CLIENT_CLOSED_REQUEST = 499
 
-/** Logs no error's message, since it can hold the words a server sent. */
+/**
+ * Answers every request to the Posts page. Logs no error's message, since it can hold the words a
+ * server sent.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Pixelfed API: reads, writes
+ * - Posting database: reads, writes
+ * - Key file: reads
+ * - Prepared pictures folder: reads, writes
+ * - Built page files: reads
+ */
 export class PostingServer {
   constructor(
     private readonly guard: RequestGuard,

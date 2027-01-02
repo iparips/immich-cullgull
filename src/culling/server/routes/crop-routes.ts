@@ -3,7 +3,13 @@ import { CropBodies } from './crop-bodies'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-/** How a crop starts, saving it, and taking it back. */
+/**
+ * Answers requests on how a crop starts, to save it, and to take it back.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class CropRoutes {
   readonly routes: readonly Route[] = [
     { method: 'GET', path: /^\/api\/crops\/([^/]+)$/, answerFn: (_, id) => this.readStart(id) },

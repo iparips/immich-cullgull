@@ -15,6 +15,12 @@ export interface CreatedAlbum {
   photoCount: number
 }
 
+/**
+ * Adds photos to an album, takes them out, and makes a new album.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class AlbumWriter {
   constructor(private readonly sender: ImmichRequestSender) {}
 

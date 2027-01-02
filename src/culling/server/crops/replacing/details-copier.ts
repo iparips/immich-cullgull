@@ -10,7 +10,13 @@ import { CropRefusal } from '../crop-refusal'
 
 const GONE_STATUSES: readonly (number | null)[] = [400, 404]
 
-/** Gives a new photo what the original has beside its file. */
+/**
+ * Gives a new photo what the original has beside its file.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class DetailsCopier {
   constructor(
     private readonly addableAlbumReader: AddableAlbumReader,

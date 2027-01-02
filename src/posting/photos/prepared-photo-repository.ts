@@ -1,7 +1,12 @@
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-/** The files as they are sent, kept in a folder under their keys. */
+/**
+ * Keeps the files as they are sent, in a folder under their keys.
+ *
+ * Externals:
+ * - Prepared pictures folder: reads, writes
+ */
 export class PreparedPhotoRepository {
   constructor(private readonly folder: string) {}
 

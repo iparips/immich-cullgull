@@ -2,6 +2,12 @@ import type { ImmichRequestSender } from '../../shared/immich'
 import type { TagPattern } from '../rules'
 import type { PostTag } from './models/post-tag'
 
+/**
+ * Lists the tags in Immich that can name a group.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class PostTagReader {
   constructor(
     private readonly sender: ImmichRequestSender,

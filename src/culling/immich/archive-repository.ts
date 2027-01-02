@@ -5,7 +5,13 @@ import {
   ScopeFilter,
 } from '../../shared/immich'
 
-/** Photos in Immich's archive, which its albums still show and this page does not. */
+/**
+ * Moves photos into Immich's archive and out of it, and lists those in it. Its albums still show
+ * them, and this page does not.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class ArchiveRepository {
   constructor(
     private readonly sender: ImmichRequestSender,

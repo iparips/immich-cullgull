@@ -19,6 +19,14 @@ import { CropServiceFactory } from './crop-service-factory'
 import { MarkRepositoryFactory } from './mark-repository-factory'
 import { WeeklyPicksReaderFactory } from './weekly-picks-reader-factory'
 
+/**
+ * Builds the services that the culling page's routes call.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Mistral API: reads
+ * - State folder: reads, writes
+ */
 export class CullingServicesFactory {
   static build(sender: ImmichRequestSender, config: ServerConfig, repoRoot: string): ApiServices {
     const searcher = new AssetSearcher(sender)

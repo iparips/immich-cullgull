@@ -1,6 +1,13 @@
 import type { PageApi } from '../../page-api'
 import type { CullSessionRepository } from './cull-session-repository'
 
+/**
+ * Moves on from a group, and saves its photos as looked at.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: writes
+ */
 export class GroupMover {
   constructor(
     private readonly api: PageApi,

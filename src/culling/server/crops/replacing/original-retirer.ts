@@ -8,7 +8,13 @@ import { UnknownOutcome } from './unknown-outcome'
 
 const GONE_STATUSES: readonly (number | null)[] = [400, 404]
 
-/** Puts an original away once another photo has taken its place, and brings it back. */
+/**
+ * Puts an original away once another photo has taken its place, and brings it back.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: writes
+ */
 export class OriginalRetirer {
   constructor(
     private readonly archiveRepository: ArchiveRepository,

@@ -7,6 +7,12 @@ export interface PixelfedProfile {
   username: string
 }
 
+/**
+ * Reads whose account an access token is for.
+ *
+ * Externals:
+ * - Pixelfed API: reads
+ */
 export class AccountReader {
   constructor(private readonly sender: PixelfedRequestSender) {}
 

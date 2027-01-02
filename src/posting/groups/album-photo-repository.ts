@@ -7,7 +7,12 @@ interface AlbumPhotoRow {
   photo: string
 }
 
-/** Every photo of the album at the last read, kept in the database. */
+/**
+ * Keeps every photo of the album at the last read, in the database.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class AlbumPhotoRepository {
   constructor(private readonly database: SqlDatabase) {}
 

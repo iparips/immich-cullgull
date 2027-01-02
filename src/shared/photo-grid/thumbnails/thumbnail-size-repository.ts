@@ -2,7 +2,12 @@ import { ThumbnailSize } from './thumbnail-size'
 
 const KEY = 'immich-keepers.thumbnail-size'
 
-/** The one size for every album, in this browser's localStorage. */
+/**
+ * Keeps the one size for every album, in this browser's localStorage.
+ *
+ * Externals:
+ * - Browser localStorage: reads, writes
+ */
 export class ThumbnailSizeRepository {
   /** SMALLEST when nothing usable is stored, or the browser refuses. */
   static read(): ThumbnailSize {

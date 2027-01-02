@@ -1,6 +1,11 @@
 import type { FetchFn } from '../wire/models/fetch-fn'
 
-/** Calls the server a page came from. */
+/**
+ * Calls the server a page came from.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ */
 export class JsonClient {
   constructor(private readonly fetchFn: FetchFn) {}
 
