@@ -1,0 +1,114 @@
+---
+created: 2027-01-02
+updated: 2027-01-02
+---
+
+# Interfaces: The Page
+
+## Calls And Hooks
+
+```typescript
+// page-api/posts-api.ts
+export class PostsApi {
+  readQueue(): Promise<QueueView> {} // the eight below are new
+  approve(postId: number, request: PublishRequest): Promise<PostsView> {}
+  takeOutOfQueue(postId: number): Promise<PostsView> {}
+  saveQueueOrder(postIds: readonly number[]): Promise<PostsView> {}
+  pauseQueue(): Promise<PostsView> {}
+  resumeQueue(): Promise<PostsView> {}
+  dismissRemoval(postId: number): Promise<PostsView> {}
+  savePostingTimes(times: NonNullable<QueueView['times']>): Promise<PostsView> {}
+}
+
+// page/hooks/queue/use-queue.ts
+export interface QueueActions {
+  isChanging: boolean
+  /** What the server refused last. */
+  refusal: string | null
+  approve: (group: GroupView, request: PublishRequest) => void
+  /** Null when there is nothing to take back. */
+  approval: ApprovalNotice | null
+  takeOut: (postId: number) => void
+  arrange: (postIds: readonly number[]) => void
+  pause: () => void
+  resume: () => void
+  dismiss: (postId: number) => void
+  saveTimes: (times: NonNullable<QueueView['times']>) => void
+}
+export interface ApprovalNotice { text: string; undo: () => void; close: () => void }
+/** Runs each change of the Queue, and shows the view it answers with. Opens the next group after an approval. */
+export function useQueue(api: PostsApi, posts: Posts, times: ZonedTimes): QueueActions {}
+
+// page/hooks/queue/use-queue-poll.ts
+/** Asks for the Queue every 15 seconds, and reads the whole view once it differs. */
+export function useQueuePoll(api: PostsApi, view: PostsView | null, showView: (view: PostsView) => void): void {}
+
+// page/hooks/queue/use-queue-order.ts
+export interface QueueOrder extends Drag {
+  /** In the order to show, which is the user's while a group is dragged. */
+  postIds: readonly number[]
+  move: (postId: number, index: number) => void
+}
+/** Saves the order when a drag ends, and after each step from the keyboard. */
+export function useQueueOrder(postIds: readonly number[], saveFn: (postIds: readonly number[]) => void): QueueOrder {}
+
+// page/hooks/reordering/use-drag.ts
+export interface DragOptions { attribute: string; onDrop?: () => void } // new
+export function useDrag(onDragOver: (draggedId: string, overId: string) => void, options: DragOptions): Drag {} // gains options
+```
+
+- useReordering passes data-asset-id to useDrag. useQueueOrder passes data-post-id, and turns the IDs into numbers.
+- usePosts calls useQueuePoll beside usePublishingPoll.
+- usePublishing gains request, what it sends on "Publish now", so that approving sends the same.
+
+## Words
+
+```typescript
+// page/queue-places.ts: which groups are queued, and when each goes out.
+export class QueuePlaces {
+  constructor(private readonly view: PostsView) {}
+  /** The groups that are not queued, as Groups lists them. */
+  listOpen(): GroupView[] {}
+  /** In the order they go out. */
+  listQueued(): GroupView[] {}
+  isQueued(postId: number): boolean {}
+  /** An ISO time. Null for a group that is not queued, and while there are no dates. */
+  findDate(postId: number): string | null {}
+  /** When a group that joins now would go out, or null. */
+  findNextDate(): string | null {}
+  /** The next one to review, or null. Goes round to the first. Leaves out those that are publishing or unknown. */
+  findNextOpen(postId: number): GroupView | null {}
+}
+
+// page/hooks/queue/queue-text.ts: every sentence of 5-pages.md about the Queue
+export class QueueText {
+  static describeTimes(times: QueueView['times'], zonedTimes: ZonedTimes): string {}
+  static describeCount(view: QueueView, times: ZonedTimes): string {}
+  static describePause(view: QueueView, account: PageAccount | null): string | null {}
+  static describeTurn(turn: TurnView, times: ZonedTimes): string | null {}
+  static describeApproval(name: string, view: QueueView, times: ZonedTimes): string {}
+  static describeJoining(view: QueueView, times: ZonedTimes): string {}
+}
+
+// page/zoned-times.ts
+export class ZonedTimes {
+  constructor(readonly timeZone: string) {} // was private
+  /** In the zone saved in Settings, or else in this one. */
+  withZoneOf(view: PostsView | null): ZonedTimes {} // new
+}
+```
+
+## Views
+
+New, in src/posting/page/views. A view's props are what its text in [5-pages.md](../5-pages.md) needs, and the builder's to choose.
+
+- queue-pages: queue-page.tsx, queue-heading.tsx, queue-list.tsx, queue-row.tsx, queue-menu.tsx and removal-list.tsx
+- settings-pages: settings-page.tsx, moved from views, and posting-times-form.tsx
+- sending/approve-row.tsx, which PublishRow (Posting) shows beside its button
+- approval-notice.tsx, at the foot of the window, above GroupingNotice (Posting) when both show
+
+Changed:
+
+- App calls useQueue, and passes ZonedTimes.withZoneOf to everything that got times from it.
+- useAddress knows #/queue. PageBar gains queuedCount, and PublishRow and GroupEditor gain queue and view.
+- CurrentPage, GroupsPage, UngroupedPage and GroupList take the groups of QueuePlaces.listOpen where they list groups. "Add to" on the Ungrouped page still offers the queued ones.
