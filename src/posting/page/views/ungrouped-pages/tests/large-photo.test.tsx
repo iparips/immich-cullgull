@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
+import { aGroupingAnswer, aGroupView } from '../../../../testUtils/a-posts-view'
+import type { GroupingAnswer } from '../../../../wire/models/grouping'
 import {
   aLooseView,
   clickPhoto,
@@ -93,11 +95,36 @@ describe('LargePhoto', () => {
     expect(screen.getAllByRole('dialog')).toHaveLength(1)
   })
 
+  it('stays closed when photos come back after the last one left the grid', async () => {
+    const fake = await renderUngrouped(aLooseView('a', { groups: [aGroupView()] }))
+    const answer = Promise.withResolvers<GroupingAnswer>()
+    fake.addPhotos.mockReturnValue(answer.promise)
+    fireEvent.contextMenu(screen.getByAltText('a.jpg'))
+    fireEvent.click(screen.getByRole('button', { name: /^Add to/ }))
+    press('Enter')
+
+    answer.resolve(aGroupingAnswer({ view: aLooseView(''), changedIds: ['a'] }))
+    await screen.findByText(/^No photo is ungrouped/)
+    press('z')
+
+    await screen.findByAltText('a.jpg')
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
   it('says so when the picture does not load', async () => {
     await openSecond()
 
     fireEvent.error(getLarge().getByRole('img'))
 
     expect(getLarge().getByText('The picture did not load. Reload the page.')).toBeDefined()
+  })
+
+  it('shows the next photo after one that did not load', async () => {
+    await openSecond()
+    fireEvent.error(getLarge().getByRole('img'))
+
+    press('ArrowRight')
+
+    expect(readLarge()).toEqual(['/api/album-photos/c/preview', '3 of 3'])
   })
 })

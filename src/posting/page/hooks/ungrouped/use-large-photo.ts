@@ -17,6 +17,8 @@ export function useLargePhoto(
 ): LargePhotoState {
   const { focusedId } = list
   const [isOpen, setIsOpen] = useState(false)
+  // Or it would open by itself once the grid has photos again.
+  if (isOpen && focusedId === null) setIsOpen(false)
   return {
     isLarge: isOpen && focusedId !== null,
     openLarge: (photoId) => {

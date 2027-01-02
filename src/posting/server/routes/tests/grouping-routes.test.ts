@@ -109,15 +109,19 @@ describe('GroupingRoutes', () => {
   })
 
   it.each([
-    ['photos', 'addPhotos'],
-    ['undo', 'undoGrouping'],
-    ['take-out', 'takeOut'],
-  ] as const)('changes the photos of the group from POST .../%s with %s', async (path, method) => {
+    ['photos', 'addPhotos', 'add'],
+    ['undo', 'undoGrouping', 'undo'],
+    ['take-out', 'takeOut', 'take out'],
+  ] as const)('changes the photos from POST .../%s with %s, logged as %s', async (...row) => {
+    const [path, method, action] = row
     fake.groupChanger[method].mockResolvedValue(made)
 
     const response = await post(`/api/posts/12/${path}`, { assetIds: ['a', 'b'] })
 
     expect(fake.groupChanger[method]).toHaveBeenCalledWith(12, ['a', 'b'])
+    expect(fake.logger.info).toHaveBeenCalledWith(
+      `Tags changed: ${action}, post 12, 2 photos, 0 refused`,
+    )
     expect(await response.json()).toMatchObject({ postId: 12, changedIds: ['a', 'b'] })
   })
 })

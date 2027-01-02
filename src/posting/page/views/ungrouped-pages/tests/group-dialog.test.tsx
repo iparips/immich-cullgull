@@ -1,7 +1,9 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
+import { aPhoto } from '../../../../../shared/testUtils/a-photo'
 import { aGroupingAnswer, aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
+import type { GroupingAnswer } from '../../../../wire/models/grouping'
 import { aLooseView, clickPhoto, press, readSelected, renderUngrouped } from './render-ungrouped'
 
 describe('GroupDialog', () => {
@@ -49,6 +51,28 @@ describe('GroupDialog', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
+  it('takes the month of the newest photo, and speaks of one photo as it', async () => {
+    const taken = (id: string, month: number) =>
+      aPhoto({ id, fileName: `${id}.jpg`, takenAt: new Date(2026, month, 1).toISOString() })
+    await renderUngrouped(aLooseView('', { loosePhotos: [taken('a', 10), taken('b', 11)] }))
+    const readHint = (title: string) => {
+      press('g')
+      fireEvent.change(screen.getByLabelText('Title'), { target: { value: title } })
+      const hint = screen.getByText(/^Tags/).textContent
+      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+      return hint
+    }
+
+    clickPhoto('a')
+    const ofOne = readHint('Boats')
+    clickPhoto('b')
+
+    expect([ofOne, readHint('Boats')]).toEqual([
+      'Tags it cullgull/2026-11/boats in Immich',
+      'Tags them cullgull/2026-12/boats in Immich',
+    ])
+  })
+
   it('asks for a slug when the title has no letter or number', async () => {
     await openDialog()
 
@@ -66,6 +90,15 @@ describe('GroupDialog', () => {
 
     expect(getDialog().getByText('A slug looks like 2026-12/lisbon-trams.')).toBeDefined()
     expect(getMainButton('Group').disabled).toBe(true)
+  })
+
+  it('gives an example when the user empties the slug of a title with letters', async () => {
+    await openDialog()
+    type('Title', 'Boats')
+
+    type('Slug', '')
+
+    expect(getDialog().getByText('A slug looks like 2026-12/lisbon-trams.')).toBeDefined()
   })
 
   it('adds to the group that has the tag already', async () => {
@@ -89,6 +122,19 @@ describe('GroupDialog', () => {
 
     expect((await getDialog().findByRole('alert')).textContent).toBe('No longer here.')
     expect(getDialog().getByLabelText<HTMLInputElement>('Title').value).toBe('Boats')
+  })
+
+  it('shows a refusal in the notice when the dialog was closed before it came', async () => {
+    const fake = await openDialog()
+    const answer = Promise.withResolvers<GroupingAnswer>()
+    fake.makeGroup.mockReturnValue(answer.promise)
+    type('Title', 'Boats')
+    fireEvent.click(getMainButton('Group'))
+
+    fireEvent.click(getMainButton('Cancel'))
+    answer.reject(new Error('No longer here.'))
+
+    expect((await screen.findByRole('alert')).textContent).toBe('No longer here.')
   })
 
   it('closes on a problem, with the photos still loose selected', async () => {

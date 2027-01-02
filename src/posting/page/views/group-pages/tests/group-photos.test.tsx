@@ -159,6 +159,27 @@ describe('GroupPhotos', () => {
       expect(readPicked()).toEqual(['Select photo 1'])
     })
 
+    it('cannot take a photo out while the album is read again', async () => {
+      const fake = await renderPhotos()
+      fake.refresh.mockReturnValue(new Promise(() => {}))
+      fireEvent.click(getPick(1))
+
+      press('Refresh')
+
+      expect(getTakeOut().disabled).toBe(true)
+    })
+
+    it('cannot read the album again while a photo is taken out', async () => {
+      const fake = await renderPhotos()
+      fake.takeOut.mockReturnValue(new Promise(() => {}))
+      fireEvent.click(getPick(1))
+
+      pressKey('u')
+
+      const refresh = screen.getByRole<HTMLButtonElement>('button', { name: 'Refresh' })
+      expect(refresh.disabled).toBe(true)
+    })
+
     it('clears the selection from Escape', async () => {
       await renderPhotos()
       fireEvent.click(getPick(1))

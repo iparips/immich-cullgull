@@ -4,6 +4,9 @@ import { PostingRefusal } from '../models/posting-refusal'
 import { PixelfedError } from '../pixelfed'
 import type { PostingRoutes } from './routes/posting-routes'
 
+/** As nginx answers it. Nobody reads the answer. */
+const CLIENT_CLOSED_REQUEST = 499
+
 /** Logs no error's message, since it can hold the words a server sent. */
 export class PostingServer {
   constructor(
@@ -29,6 +32,7 @@ export class PostingServer {
   }
 
   private answerError(request: Request, error: unknown): Response {
+    if (request.signal.aborted) return new Response(null, { status: CLIENT_CLOSED_REQUEST })
     if (error instanceof BadRequest) return this.refuse(request, 400, error.message)
     if (error instanceof PostingRefusal) return this.refuse(request, 409, error.message)
     if (error instanceof ImmichError) return this.answerFailedCall(request, 'Immich', error)
