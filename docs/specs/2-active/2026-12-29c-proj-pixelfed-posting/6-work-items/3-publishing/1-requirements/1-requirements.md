@@ -60,7 +60,7 @@ The Posts page shows each group as it will be posted, and lets the user write it
 - One post is open at the top, with its pictures, caption, time, account, number of photos and link. The newest is open at first, and the page of a group that was just published leads to its own.
 - Its pictures come from Immich, in the order they were sent. Caption and alt text are those that were sent. A photo Immich no longer has shows a note in its place.
 - The copy Cullgull makes of a photo to send it is deleted once the post is published, per [D14](3-decisions.md). One that an unpublished group still uses stays.
-- It says how many photos have the tag and were not posted, until [the Inbox](../../7-suggested-text-and-inbox/index.md) lists them.
+- It says how many photos have the tag and were not posted.
 - The History outlasts rebuilding the container.
 
 ### What joins it to other features
