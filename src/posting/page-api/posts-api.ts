@@ -2,6 +2,7 @@ import type { JsonClient } from '../../shared/page-client'
 import type { AlbumSummary, NamedAlbum } from '../../shared/wire/models/album-summary'
 import type { Photo } from '../../shared/wire/models/photo'
 import type { ConnectionView } from '../wire/models/connection-view'
+import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
 
 /** The page's own server. Every method throws with the server's message when it refuses. */
@@ -46,6 +47,22 @@ export class PostsApi {
     const body = JSON.stringify({ assetIds })
     const response = await this.client.send(`/api/posts/${postId}/order`, { method: 'PUT', body })
     return (await response.json()) as PostsView
+  }
+
+  makeGroup({ title, slug }: GroupName, assetIds: readonly string[]): Promise<GroupingAnswer> {
+    return this.client.postJson('/api/posts', { title, slug, assetIds })
+  }
+
+  addPhotos(postId: number, assetIds: readonly string[]): Promise<GroupingAnswer> {
+    return this.client.postJson(`/api/posts/${postId}/photos`, { assetIds })
+  }
+
+  undoGrouping(postId: number, assetIds: readonly string[]): Promise<GroupingAnswer> {
+    return this.client.postJson(`/api/posts/${postId}/undo`, { assetIds })
+  }
+
+  takeOut(postId: number, assetIds: readonly string[]): Promise<GroupingAnswer> {
+    return this.client.postJson(`/api/posts/${postId}/take-out`, { assetIds })
   }
 
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */

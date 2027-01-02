@@ -4,8 +4,7 @@ import { type ReadPostsView, usePostsView } from './use-posts-view'
 import { type TypedTextsState, useTypedTexts } from './use-typed-texts'
 
 /** The view has what this tab typed laid over it. */
-export interface Posts
-  extends Omit<ReadPostsView, 'replaceView' | 'showView'>, Omit<TypedTextsState, 'typed'> {
+export interface Posts extends Omit<ReadPostsView, 'replaceView'>, Omit<TypedTextsState, 'typed'> {
   chooseAlbum: (album: NamedAlbum) => void
   refresh: () => void
   /** Shows the order once saved, and throws when it was not. */
@@ -18,6 +17,7 @@ export function usePosts(api: PostsApi): Posts {
   return {
     ...reading,
     ...typing,
+    showView,
     view: view && typed.layOver(view),
     chooseAlbum: (album) => replaceView(api.chooseAlbum(album)),
     refresh: () => replaceView(api.refresh()),

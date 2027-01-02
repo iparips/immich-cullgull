@@ -1,0 +1,75 @@
+import { type ReactNode, type SubmitEvent, useState } from 'react'
+import { useModal } from '../../../../shared/photo-grid'
+import type { Photo } from '../../../../shared/wire/models/photo'
+import type { TagPattern } from '../../../rules'
+import type { GroupView } from '../../../wire/models/posts-view'
+import { GroupContents } from '../../group-contents'
+import { GroupNameHint } from '../../hooks/grouping/group-name-hint'
+import { useGroupName } from '../../hooks/grouping/use-group-name'
+import type { Grouping } from '../../hooks/grouping/use-grouping'
+import { Quantity } from '../../quantity'
+
+interface GroupDialogProps {
+  /** Oldest first, and at least one. */
+  photos: readonly Photo[]
+  groups: readonly GroupView[]
+  pattern: TagPattern
+  grouping: Grouping
+  onClose: () => void
+}
+
+/** Names a group for the photos, or adds them to the one that has its tag. */
+export function GroupDialog(props: GroupDialogProps): ReactNode {
+  const { photos, groups, pattern, grouping, onClose } = props
+  const dialogRef = useModal()
+  const name = useGroupName(pattern, photos[photos.length - 1].takenAt)
+  const [refusal, setRefusal] = useState<string | null>(null)
+  const group = groups.find(({ tagName }) => tagName === name.tagName)
+  const hint = new GroupNameHint(pattern, photos.length).describe(name, group)
+  const heading = `Group ${Quantity.write(photos.length, 'photo')}`
+  const handleSubmit = (event: SubmitEvent) => {
+    event.preventDefault()
+    setRefusal(null)
+    const assetIds = photos.map(({ id }) => id)
+    const sentName = { title: name.title.trim(), slug: name.slug.trim() }
+    const change = group
+      ? grouping.addPhotos(group, assetIds)
+      : grouping.makeGroup(sentName, assetIds)
+    void change.then(onClose, (error: Error) => setRefusal(error.message))
+  }
+  const mainLabel = group ? `Add to ${GroupContents.getTitle(group)}` : 'Group'
+  return (
+    <dialog ref={dialogRef} className="group-dialog" aria-label={heading} onClose={onClose}>
+      <form onSubmit={handleSubmit}>
+        <h2>{heading}</h2>
+        <NameField label="Title" value={name.title} onType={name.typeTitle} />
+        <NameField label="Slug" value={name.slug} onType={name.typeSlug} />
+        <p data-warns={group !== undefined}>{hint}</p>
+        {refusal !== null && <p role="alert">{refusal}</p>}
+        <div className="buttons">
+          <button type="button" onClick={onClose}>
+            Cancel
+          </button>
+          <button className="main" disabled={name.tagName === null || grouping.isChanging}>
+            {grouping.isChanging ? 'Grouping' : mainLabel}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  )
+}
+
+interface NameFieldProps {
+  label: string
+  value: string
+  onType: (text: string) => void
+}
+
+function NameField({ label, value, onType }: NameFieldProps): ReactNode {
+  return (
+    <label>
+      {label}
+      <input type="text" value={value} onChange={({ target }) => onType(target.value)} />
+    </label>
+  )
+}

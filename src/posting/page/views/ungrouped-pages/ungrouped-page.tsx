@@ -1,29 +1,30 @@
 import type { ReactNode } from 'react'
 import { ShortcutsPane } from '../../../../shared/keyboard'
-import { PhotoGrid, useThumbnailSize } from '../../../../shared/photo-grid'
+import { useThumbnailSize } from '../../../../shared/photo-grid'
+import type { TagPattern } from '../../../rules'
 import type { PostsView } from '../../../wire/models/posts-view'
+import type { Grouping } from '../../hooks/grouping/use-grouping'
 import { useUngroupedGrid } from '../../hooks/ungrouped/use-ungrouped-grid'
 import type { Posts } from '../../hooks/use-posts'
+import { GroupDialog } from './group-dialog'
 import { GroupingMenu } from './grouping-menu'
-import { LargePhoto } from './large-photo'
-import { LoosePhotoCell } from './loose-photo-cell'
+import { LoosePhotos } from './loose-photos'
 import { UngroupedToolbar } from './ungrouped-toolbar'
-
-/** The cell's own edges, since nothing is said under its picture. */
-const LABELS_HEIGHT = 16
 
 interface UngroupedPageProps {
   posts: Posts
   view: PostsView
+  grouping: Grouping
+  pattern: TagPattern
 }
 
 /** The photos of the album that are in no group. */
-export function UngroupedPage({ posts, view }: UngroupedPageProps): ReactNode {
-  const photos = view.loosePhotos
-  const { listing, grid, menu, pane, ...large } = useUngroupedGrid(photos)
+export function UngroupedPage({ posts, view, grouping, pattern }: UngroupedPageProps): ReactNode {
+  const { loosePhotos: photos, groups } = view
+  const isBusy = posts.isReading || grouping.isChanging
+  const ungrouped = useUngroupedGrid(photos, { isBusy, undoFn: grouping.undoFn })
   const thumbnails = useThumbnailSize()
-  const { list, selection } = grid
-  const index = listing.photoIds.indexOf(list.focusedId ?? '')
+  const { menu, namedPhotos, nameGroup } = ungrouped
   if (view.album === null) {
     return (
       <p>
@@ -33,38 +34,37 @@ export function UngroupedPage({ posts, view }: UngroupedPageProps): ReactNode {
   }
   return (
     <div className="ungrouped">
-      <UngroupedToolbar {...{ posts, thumbnails }} selectedCount={selection.selectedIds.size} />
+      <UngroupedToolbar
+        {...{ posts, thumbnails }}
+        selectedCount={ungrouped.grid.selection.selectedIds.size}
+        isChanging={grouping.isChanging}
+        onGroup={ungrouped.groupFn}
+      />
       {photos.length === 0 && (
         <p>No photo is ungrouped. Press &quot;Refresh&quot; to read the album again.</p>
       )}
-      <PhotoGrid
-        listRef={list.listRef}
-        listing={listing}
-        selectedIds={selection.selectedIds}
-        focusedId={list.focusedId}
-        returnPlace={grid.returnPlace}
-        thumbnailSize={thumbnails.size}
-        labelsHeight={LABELS_HEIGHT}
-        renderCellFn={(photo, cell) => <LoosePhotoCell photo={photo} {...cell} />}
-        onClick={list.buildClickHandler((photoId, _, isShifted) =>
-          isShifted ? selection.selectTo(photoId) : selection.toggle(photoId),
-        )}
-        onDoubleClick={list.buildClickHandler(large.openLarge)}
-        onContextMenu={menu.handleContextMenu}
-      />
+      <LoosePhotos photos={photos} ungrouped={ungrouped} thumbnailSize={thumbnails.size} />
       {menu.target && (
-        <GroupingMenu target={menu.target} onLookCloser={large.openLarge} onClose={menu.close} />
-      )}
-      {large.isLarge && (
-        <LargePhoto
-          photo={photos[index]}
-          position={index + 1}
-          count={photos.length}
-          onMove={large.moveLarge}
-          onClose={large.closeLarge}
+        <GroupingMenu
+          target={menu.target}
+          groups={groups}
+          isChanging={isBusy}
+          onNewGroup={nameGroup}
+          onAdd={(group, photoIds) =>
+            void grouping.addPhotos(group, photoIds).catch(grouping.showRefusal)
+          }
+          onLookCloser={ungrouped.openLarge}
+          onClose={menu.close}
         />
       )}
-      <ShortcutsPane {...pane} />
+      {namedPhotos && (
+        <GroupDialog
+          {...{ groups, pattern, grouping }}
+          photos={namedPhotos}
+          onClose={() => nameGroup(null)}
+        />
+      )}
+      <ShortcutsPane {...ungrouped.pane} />
     </div>
   )
 }

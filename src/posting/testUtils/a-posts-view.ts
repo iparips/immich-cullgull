@@ -1,3 +1,4 @@
+import type { GroupingAnswer } from '../wire/models/grouping'
 import type { GroupPhotoView, GroupView, PostsView } from '../wire/models/posts-view'
 
 export function aPhotoView(fields: Partial<GroupPhotoView> = {}): GroupPhotoView {
@@ -41,4 +42,9 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
     limitsWarning: null,
     ...fields,
   }
+}
+
+/** Of a change to post 12 that changed no photo, unless a test names some. */
+export function aGroupingAnswer(fields: Partial<GroupingAnswer> = {}): GroupingAnswer {
+  return { view: aPostsView(), postId: 12, changedIds: [], problem: null, ...fields }
 }

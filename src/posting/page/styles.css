@@ -406,3 +406,87 @@ kbd {
   height: 100%;
   object-fit: contain;
 }
+
+.groups-to-join {
+  display: grid;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.groups-to-join:empty {
+  display: none;
+}
+
+.photo-menu button {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-dialog {
+  width: 500px;
+  padding: 0;
+}
+
+.group-dialog label {
+  display: grid;
+  gap: 6px;
+}
+
+.group-dialog input {
+  background: var(--background);
+  color: var(--text);
+}
+
+/* Room for the line from the start, or the buttons would move as the user types. */
+.group-dialog form > p:not([role]) {
+  min-height: 2.6em;
+  overflow-wrap: anywhere;
+}
+
+.group-dialog form > p[data-warns='true'] {
+  color: var(--warning);
+}
+
+.buttons {
+  display: flex;
+  justify-content: end;
+  gap: 12px;
+}
+
+.grouping-notice {
+  position: fixed;
+  z-index: 2;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 760px;
+  max-width: calc(100vw - 48px);
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 10px 12px 10px 16px;
+  background: var(--surface);
+}
+
+.grouping-notice[data-warns='true'] {
+  border-color: var(--warning);
+}
+
+.grouping-notice > div {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.grouping-notice [role='alert'] {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--warning);
+}

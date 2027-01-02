@@ -102,12 +102,15 @@ describe('GroupsPage', () => {
     expect((await findAlbumBox()).selectedOptions[0].textContent).toBe('Lisbon')
   })
 
-  it('says how to tag photos when the album has no group', async () => {
+  it('says how to make a group when the album has none', async () => {
     renderPosts(anAlbumView())
 
-    await screen.findByText(
-      'No group in this album yet. Tag its photos like cullgull/2026-12/lisbon-trams, then press "Refresh".',
+    const text = await screen.findByText(/^No group in this album yet/)
+
+    expect(text.textContent).toBe(
+      'No group in this album yet. Make one under Ungrouped, or tag its photos like cullgull/2026-12/lisbon-trams and press "Refresh".',
     )
+    expect(text.querySelector('a')?.getAttribute('href')).toBe('#/ungrouped')
   })
 
   it.each([

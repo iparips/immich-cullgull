@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
+import { aGroupingAnswer, aGroupView } from '../../../../testUtils/a-posts-view'
 import {
   aLooseView,
   clickPhoto,
@@ -61,6 +62,7 @@ describe('UngroupedPage', () => {
 
     expect(readSelected()).toEqual(['b', 'c', 'd'])
     expect(screen.getByText('3 selected')).toBeDefined()
+    expect(screen.getByRole('button', { name: 'Group 3 photos G' })).toBeDefined()
   })
 
   it('selects the photo with the focus from Space, and clears it from Escape', async () => {
@@ -81,5 +83,59 @@ describe('UngroupedPage', () => {
     press('Enter')
 
     expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('opens nothing from G when no photo is selected', async () => {
+    await renderUngrouped(aLooseView('abc'))
+
+    press('g')
+
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Group G' }).disabled).toBe(true)
+  })
+
+  it('opens the dialog from G, where g is then typed', async () => {
+    await renderUngrouped(aLooseView('abc'))
+    clickPhoto('a')
+
+    press('g')
+    const wasHandled = !fireEvent.keyDown(screen.getByLabelText('Title'), { key: 'g' })
+
+    expect(wasHandled).toBe(false)
+    expect(screen.getAllByRole('dialog', { name: 'Group 1 photo' })).toHaveLength(1)
+  })
+
+  it('keeps the photos that were not grouped, and undoes from Z', async () => {
+    const fake = await renderUngrouped(aLooseView('abc'))
+    fake.makeGroup.mockResolvedValue(
+      aGroupingAnswer({ view: aLooseView('c'), changedIds: ['a', 'b'] }),
+    )
+    clickPhoto('a')
+    clickPhoto('b', { shiftKey: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Group 2 photos G' }))
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Trams' } })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Group' }))
+
+    await waitFor(() => expect(readShown()).toEqual(['c']))
+    expect(readFocused()).toEqual(['c'])
+    press('z')
+    expect(fake.undoGrouping).toHaveBeenCalledWith(12, ['a', 'b'])
+    await screen.findByRole('button', { name: 'Refresh' })
+  })
+
+  it('disables "Group" and "Refresh" while a change runs', async () => {
+    const fake = await renderUngrouped(aLooseView('abc', { groups: [aGroupView()] }))
+    fake.addPhotos.mockReturnValue(new Promise(() => {}))
+    clickPhoto('a')
+
+    fireEvent.contextMenu(screen.getByAltText('a.jpg'))
+    fireEvent.click(screen.getByRole('button', { name: /^Add to/ }))
+
+    expect(
+      ['Group 1 photo G', 'Refresh'].map(
+        (name) => screen.getByRole<HTMLButtonElement>('button', { name }).disabled,
+      ),
+    ).toEqual([true, true])
   })
 })
