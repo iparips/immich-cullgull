@@ -53,6 +53,24 @@ describe('UngroupedPage', () => {
     expect(screen.queryByText(nothing)).toBeNull()
   })
 
+  it('leads to the groups to review when no photo is loose', async () => {
+    const groups = [aGroupView({ postId: 1 }), aGroupView({ postId: 2 })]
+    await renderUngrouped(aLooseView('', { groups }))
+
+    fireEvent.click(screen.getByRole('link', { name: 'Review 2 groups' }))
+
+    expect(await screen.findByRole('link', { name: /^Groups/, current: 'page' })).toBeDefined()
+  })
+
+  it.each([
+    ['a photo is loose', aLooseView('a', { groups: [aGroupView()] })],
+    ['there is no group', aLooseView('')],
+  ])('leads to no group to review when %s', async (_, view) => {
+    await renderUngrouped(view)
+
+    expect(screen.queryByRole('link', { name: /^Review/ })).toBeNull()
+  })
+
   it('selects the range, and counts it, from a click and then Shift and a click', async () => {
     await renderUngrouped(aLooseView('abcd'))
     expect(screen.queryByText(/selected$/)).toBeNull()

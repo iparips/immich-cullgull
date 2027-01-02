@@ -6,7 +6,7 @@ import type { GroupView } from '../../../wire/models/posts-view'
 import type { PublishedPostView } from '../../../wire/models/published-post-view'
 import { GroupContents } from '../../group-contents'
 import { GroupNameHint } from '../../hooks/grouping/group-name-hint'
-import { useGroupName } from '../../hooks/grouping/use-group-name'
+import { type GroupNameState, useGroupName } from '../../hooks/grouping/use-group-name'
 import type { Grouping } from '../../hooks/grouping/use-grouping'
 import { Quantity } from '../../quantity'
 
@@ -24,7 +24,8 @@ interface GroupDialogProps {
 export function GroupDialog(props: GroupDialogProps): ReactNode {
   const { photos, groups, history, pattern, grouping, onClose } = props
   const dialogRef = useModal()
-  const name = useGroupName(pattern, photos[photos.length - 1].takenAt)
+  const takenTagNames = [...groups, ...history].map(({ tagName }) => tagName)
+  const name = useGroupName(pattern, photos[photos.length - 1].takenAt, takenTagNames)
   const [refusal, setRefusal] = useState<string | null>(null)
   const group = groups.find(({ tagName }) => tagName === name.tagName)
   const published = history.find(({ tagName }) => tagName === name.tagName)
@@ -51,7 +52,7 @@ export function GroupDialog(props: GroupDialogProps): ReactNode {
       <form onSubmit={handleSubmit}>
         <h2>{heading}</h2>
         <NameField label="Title" value={name.title} onType={name.typeTitle} />
-        <NameField label="Slug" value={name.slug} onType={name.typeSlug} />
+        <SlugField name={name} />
         <p data-warns={isClosed || group !== undefined}>{hint}</p>
         {refusal !== null && <p role="alert">{refusal}</p>}
         <div className="buttons">
@@ -70,17 +71,30 @@ export function GroupDialog(props: GroupDialogProps): ReactNode {
   )
 }
 
+function SlugField({ name }: { name: GroupNameState }): ReactNode {
+  const placeholder = name.title.trim() === '' ? 'Generated from the title' : undefined
+  return (
+    <NameField label="Slug" value={name.slug} placeholder={placeholder} onType={name.typeSlug} />
+  )
+}
+
 interface NameFieldProps {
   label: string
   value: string
+  placeholder?: string
   onType: (text: string) => void
 }
 
-function NameField({ label, value, onType }: NameFieldProps): ReactNode {
+function NameField({ label, value, placeholder, onType }: NameFieldProps): ReactNode {
   return (
     <label>
       {label}
-      <input type="text" value={value} onChange={({ target }) => onType(target.value)} />
+      <input
+        type="text"
+        value={value}
+        placeholder={placeholder}
+        onChange={({ target }) => onType(target.value)}
+      />
     </label>
   )
 }

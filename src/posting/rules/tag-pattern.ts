@@ -34,6 +34,16 @@ export class TagPattern {
     return `${takenAt.getFullYear()}-${month}/${titleSlug}`
   }
 
+  /** The slug of the title, ending in -2, -3 and so on when a tag in takenTagNames has it already. */
+  buildUntakenSlug(title: string, takenAt: Date, takenTagNames: readonly string[]): string {
+    const slug = this.buildSlug(title, takenAt)
+    const isTaken = (candidate: string) => takenTagNames.includes(this.buildTagName(candidate))
+    if (slug === '' || !isTaken(slug)) return slug
+    // One tag has the slug itself, so the others cannot fill as many numbers as there are tags.
+    const numbered = takenTagNames.map((_, index) => `${slug}-${index + 2}`)
+    return numbered.find((candidate) => !isTaken(candidate)) ?? slug
+  }
+
   /** The full name, such as cullgull/2026-12/night-market. */
   buildTagName(slug: string): string {
     return `${START}/${slug}`

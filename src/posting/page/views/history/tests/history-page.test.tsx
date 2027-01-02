@@ -58,7 +58,7 @@ describe('HistoryPage', () => {
     expect(screen.getByText('2026-12/trams')).toBeDefined()
   })
 
-  it('shows the pictures, alt texts and caption that were sent, and the link', async () => {
+  it('shows the pictures and caption that were sent, and the link', async () => {
     const link = 'https://pixelfed.example/p/ada/77'
     const altTexts = ['A tram', 'A hill']
     renderHistory([aPublishedPostView({ postId: 14, caption: 'Trams at night', altTexts, link })])
@@ -70,9 +70,28 @@ describe('HistoryPage', () => {
       ['/api/history/14/photos/1', 'A tram'],
       ['/api/history/14/photos/2', 'A hill'],
     ])
-    expect(altTexts.map((altText) => screen.getByText(altText).tagName)).toEqual(['P', 'P'])
     const anchor = screen.getByRole('link', { name: 'Open on Pixelfed' })
     expect(anchor.getAttribute('href')).toBe(link)
+  })
+
+  it('keeps each alt text closed until its "Alt text" is clicked', async () => {
+    renderHistory([aPublishedPostView({ altTexts: ['A tram', 'A hill'] })])
+    const readOpen = () =>
+      ['A tram', 'A hill'].map((altText) => screen.getByText(altText).closest('details')?.open)
+    const secondLabel = await screen.findByLabelText('Alt text of photo 2')
+    expect(readOpen()).toEqual([false, false])
+
+    fireEvent.click(secondLabel)
+
+    expect(readOpen()).toEqual([false, true])
+  })
+
+  it('says so, with nothing to open, when a photo was sent without alt text', async () => {
+    renderHistory([aPublishedPostView({ altTexts: [''] })])
+
+    await screen.findByText('No alt text')
+
+    expect(screen.queryByText('Alt text')).toBeNull()
   })
 
   it.each([

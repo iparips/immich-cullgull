@@ -9,11 +9,23 @@ export interface GroupNameState extends GroupName {
   typeSlug: (slug: string) => void
 }
 
-/** The slug follows the title until the user types one. newestTakenAt gives its year and month. */
-export function useGroupName(pattern: TagPattern, newestTakenAt: string): GroupNameState {
-  const [title, typeTitle] = useState('')
+/**
+ * The slug follows the title, and avoids takenTagNames, until the user types one. newestTakenAt gives
+ * its year and month.
+ */
+export function useGroupName(
+  pattern: TagPattern,
+  newestTakenAt: string,
+  takenTagNames: readonly string[],
+): GroupNameState {
+  const [title, setTitle] = useState('')
   const [typedSlug, typeSlug] = useState<string | null>(null)
-  const slug = typedSlug ?? pattern.buildSlug(title, new Date(newestTakenAt))
+  const slug = typedSlug ?? pattern.buildUntakenSlug(title, new Date(newestTakenAt), takenTagNames)
+  const typeTitle = (typed: string) => {
+    setTitle(typed)
+    // An emptied slug follows the title again.
+    if (typedSlug?.trim() === '') typeSlug(null)
+  }
   const tagName = pattern.buildTagName(slug.trim())
   return { title, slug, tagName: pattern.fits(tagName) ? tagName : null, typeTitle, typeSlug }
 }

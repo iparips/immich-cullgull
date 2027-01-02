@@ -70,7 +70,7 @@ The confirmation and the History name a group by its title, or by its tag withou
 The open post comes first:
 
 - Its name, then in green "Published on {moment} to @{username} on {host}, {n} photos".
-- Its pictures in the order they were sent, each with the alt text it was sent with.
+- Its pictures in the order they were sent, each with the alt text it was sent with under "Alt text", which is closed until it is clicked. Without one, it says "No alt text".
 - Its caption, as sent, and "Open on Pixelfed".
 - When photos have its tag and were not posted, in orange: "{n} more photos have this tag, and were not posted. To post them, group them under Ungrouped." For one: "1 more photo has this tag, and was not posted. To post it, group it under Ungrouped."
 

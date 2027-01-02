@@ -34,7 +34,8 @@ header + [role='alert'] {
   margin: 24px;
 }
 
-button.main {
+button.main,
+a.button.main {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--background);
@@ -352,6 +353,16 @@ a.button:hover {
   color: var(--picked);
 }
 
+.sent-alt-text summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.sent-alt-text p {
+  margin-top: 4px;
+}
+
 .sent-caption {
   white-space: pre-wrap;
 }
@@ -399,6 +410,11 @@ kbd {
 
 .ungrouped > p {
   padding: 18px 24px;
+}
+
+.ungrouped > a.button {
+  display: inline-block;
+  margin-left: 24px;
 }
 
 .toolbar {

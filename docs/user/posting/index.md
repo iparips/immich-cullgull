@@ -24,8 +24,9 @@ Anyone using this computer can open the page, since it has no login.
 1. Choose an album under Groups. Photos outside it are never shown, whatever their tags.
 2. Open Ungrouped, which shows every photo of the album that is in no group yet. Click the photos of one post, or click the first and hold Shift for the last.
 3. Press G and type a title, such as Lisbon trams. Cullgull tags the photos cullgull/2026-12/lisbon-trams in Immich.
-4. Open the group under Groups to write its caption.
+4. Open the group under Groups to write its caption. Once no photo is left under Ungrouped, "Review groups" there leads to them.
 
+- The slug, which is the end of the tag, follows the title as you type. If another group has it, Cullgull adds -2, or the next free number. Type your own slug to replace it. Typing the slug of a group there is adds the photos to that group.
 - You can also tag photos in Immich or Lightroom yourself, with cullgull, a year and month, and a title. Then press "Refresh".
 - Right-click a photo to add it to a group there is, or to look closer. Press ? to list the keys.
 - "Undo", or Z, takes the tag off again. It works for the latest grouping, until you reload the page.

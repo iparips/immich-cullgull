@@ -58,6 +58,26 @@ describe('TagPattern', () => {
     })
   })
 
+  describe('buildUntakenSlug', () => {
+    const inMarch = new Date(2026, 2, 31)
+
+    it.each([
+      ['as it is when no tag has it', ['cullgull/2026-04/trams'], '2026-03/trams'],
+      ['-2 when a tag has it', ['cullgull/2026-03/trams'], '2026-03/trams-2'],
+      [
+        'the first free number when tags have those before',
+        ['cullgull/2026-03/trams-2', 'cullgull/2026-03/trams'],
+        '2026-03/trams-3',
+      ],
+    ])('gives the slug %s', (_, takenTagNames, expected) => {
+      expect(pattern.buildUntakenSlug('Trams', inMarch, takenTagNames)).toBe(expected)
+    })
+
+    it('is empty when the title leaves nothing', () => {
+      expect(pattern.buildUntakenSlug('!!!', inMarch, ['cullgull/'])).toBe('')
+    })
+  })
+
   it('puts cullgull/ before the slug in buildTagName', () => {
     expect(pattern.buildTagName('2026-12/night-market')).toBe('cullgull/2026-12/night-market')
   })

@@ -2,7 +2,12 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
 import { aPhoto } from '../../../../../shared/testUtils/a-photo'
-import { aGroupingAnswer, aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
+import {
+  aGroupingAnswer,
+  aGroupView,
+  aPhotoView,
+  aPublishedPostView,
+} from '../../../../testUtils/a-posts-view'
 import type { GroupingAnswer } from '../../../../wire/models/grouping'
 import { aLooseView, clickPhoto, press, readSelected, renderUngrouped } from './render-ungrouped'
 
@@ -49,6 +54,16 @@ describe('GroupDialog', () => {
     expect(fake.makeGroup).toHaveBeenCalledWith(name, ['a', 'b'])
     expect(getMainButton('Grouping').disabled).toBe(true)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('says that the slug is generated until a title is typed', async () => {
+    await openDialog()
+    const readPlaceholder = () => getDialog().getByLabelText<HTMLInputElement>('Slug').placeholder
+    expect(readPlaceholder()).toBe('Generated from the title')
+
+    type('Title', 'Boats')
+
+    expect(readPlaceholder()).toBe('')
   })
 
   it('takes the month of the newest photo, and speaks of one photo as it', async () => {
@@ -101,10 +116,25 @@ describe('GroupDialog', () => {
     expect(getDialog().getByText('A slug looks like 2026-12/lisbon-trams.')).toBeDefined()
   })
 
-  it('adds to the group that has the tag already', async () => {
-    const fake = await openDialog()
+  it('numbers the slug when a group and a published post have those before', async () => {
+    const history = [aPublishedPostView({ tagName: 'cullgull/2026-12/trams-2' })]
+    const fake = await renderUngrouped(aLooseView('abc', { groups: [trams], history }))
+    clickPhoto('a')
+    clickPhoto('b')
+    press('g')
 
     type('Title', 'Trams')
+    fireEvent.click(getMainButton('Group'))
+
+    const name = { title: 'Trams', slug: '2026-12/trams-3' }
+    expect(fake.makeGroup).toHaveBeenCalledWith(name, ['a', 'b'])
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  })
+
+  it('adds to the group whose tag the user typed', async () => {
+    const fake = await openDialog()
+
+    type('Slug', '2026-12/trams')
     expect(getDialog().getByText('Trams has this tag already, with 1 photo.')).toBeDefined()
     fireEvent.click(getMainButton('Add to Trams'))
 

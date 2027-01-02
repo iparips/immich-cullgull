@@ -26,7 +26,7 @@ export function HistoryPost({ post, times }: HistoryPostProps): ReactNode {
         {altTexts.map((altText, index) => (
           <li key={index}>
             <HistoryPicture src={PostsApi.getHistoryPhotoUrl(postId, index + 1)} alt={altText} />
-            <p>{altText}</p>
+            <SentAltText altText={altText} position={index + 1} />
           </li>
         ))}
       </ol>
@@ -36,6 +36,17 @@ export function HistoryPost({ post, times }: HistoryPostProps): ReactNode {
       </a>
       {unpostedCount > 0 && <p className="notice">{describeUnposted(unpostedCount)}</p>}
     </article>
+  )
+}
+
+/** Closed at first. The picture carries the same text for a screen reader. */
+function SentAltText({ altText, position }: { altText: string; position: number }): ReactNode {
+  if (altText === '') return <p className="quiet">No alt text</p>
+  return (
+    <details className="sent-alt-text">
+      <summary aria-label={`Alt text of photo ${position}`}>Alt text</summary>
+      <p>{altText}</p>
+    </details>
   )
 }
 

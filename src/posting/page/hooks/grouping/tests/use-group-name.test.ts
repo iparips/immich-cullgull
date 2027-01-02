@@ -6,7 +6,8 @@ import { useGroupName } from '../use-group-name'
 describe('useGroupName', () => {
   const pattern = new TagPattern()
   const inMarch = new Date(2026, 2, 31).toISOString()
-  const render = () => renderHook(() => useGroupName(pattern, inMarch)).result
+  const taken = ['cullgull/2026-03/trams']
+  const render = () => renderHook(() => useGroupName(pattern, inMarch, taken)).result
 
   it('has the slug follow the title', () => {
     const name = render()
@@ -27,6 +28,32 @@ describe('useGroupName', () => {
     act(() => name.current.typeTitle('Night market'))
 
     expect(name.current.slug).toBe('2026-12/market')
+  })
+
+  it('has an emptied slug follow the title again once the title changes', () => {
+    const name = render()
+    act(() => name.current.typeSlug('2026-12/market'))
+
+    act(() => name.current.typeSlug(''))
+    act(() => name.current.typeTitle('Night market'))
+
+    expect(name.current.slug).toBe('2026-03/night-market')
+  })
+
+  it('numbers the slug of a title that is taken', () => {
+    const name = render()
+
+    act(() => name.current.typeTitle('Trams'))
+
+    expect(name.current.slug).toBe('2026-03/trams-2')
+  })
+
+  it('keeps a taken slug that the user typed', () => {
+    const name = render()
+
+    act(() => name.current.typeSlug('2026-03/trams'))
+
+    expect(name.current.slug).toBe('2026-03/trams')
   })
 
   it('leaves the spaces around the slug out of the tag', () => {

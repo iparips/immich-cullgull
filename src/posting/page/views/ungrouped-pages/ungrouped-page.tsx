@@ -12,6 +12,7 @@ import type { ZonedTimes } from '../../zoned-times'
 import { GroupDialog } from './group-dialog'
 import { GroupingMenu } from './grouping-menu'
 import { LoosePhotos } from './loose-photos'
+import { NoLoosePhotos } from './no-loose-photos'
 import { UngroupedToolbar } from './ungrouped-toolbar'
 
 interface UngroupedPageProps {
@@ -47,9 +48,7 @@ export function UngroupedPage(props: UngroupedPageProps): ReactNode {
         isChanging={grouping.isChanging}
         onGroup={ungrouped.groupFn}
       />
-      {photos.length === 0 && (
-        <p>No photo is ungrouped. Press &quot;Refresh&quot; to read the album again.</p>
-      )}
+      {photos.length === 0 && <NoLoosePhotos groupCount={groups.length} />}
       <LoosePhotos {...{ shown, ungrouped, times }} thumbnailSize={thumbnails.size} />
       {menu.target && (
         <GroupingMenu
