@@ -22,6 +22,8 @@ export interface TextState {
 /** An interface, since ESLint allows a constructor four parameters. */
 export interface Suggestion {
   readonly postId: number
+  /** Never opened, and nothing asked. Its texts can be typed all the same. */
+  readonly isNew: boolean
   readonly runId: number
   readonly state: 'idle' | 'writing' | 'failed'
   /** Only while failed. */
@@ -35,7 +37,7 @@ export class SuggestionRun { // models/suggestion-run.ts
 }
 export class SuggestionRepository { // suggestion-repository.ts
   constructor(database: SqlDatabase) {}
-  /** Null for a new post: never opened, and nothing asked. */
+  /** Null for a new post with no text typed. */
   find(postId: number): Suggestion | null {}
   listSuggestions(): Suggestion[] {}
   /** Keeps those without a row as untouched, and the post as no longer new. */
@@ -70,5 +72,5 @@ export class TextRepository { // text-repository.ts
 
 - SuggestionRepository.begin, beginAgain, addAwaited and markSeen insert the rows that are missing. Each runs in one SqlTransaction.
 - TextRepository calls PostRepository.saveCaption and PostRepository.saveAltText inside its own SqlTransaction. SqlTransaction does not nest, and neither of them opens one.
-- TextRepository.saveTyped on a new post inserts the text's row alone. The post stays new, so opening it still asks for the other texts.
+- TextRepository.saveTyped on a new post inserts the text's row alone. The post stays new, so opening it still asks for the other texts. SuggestionRepository.find then gives a Suggestion with isNew, or DraftPlan could not tell that the text is the user's.
 - A file over 120 lines splits by what it writes: what reads the rows goes to suggestion-rows.ts, as delivery-rows.ts did.

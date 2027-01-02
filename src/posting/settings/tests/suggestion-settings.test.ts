@@ -18,13 +18,13 @@ describe('SuggestionSettings', () => {
     })
 
     it('is off when it was turned off', () => {
-      database.exec("INSERT INTO setting VALUES ('suggests-for-new-groups', 'no')")
+      buildViewStores(database, true).suggestionSettings.saveIsOn(false)
 
       expect(readWith(true)).toEqual({ hasKey: true, isOn: false })
     })
 
     it('is off when there is no key, whatever was saved', () => {
-      database.exec("INSERT INTO setting VALUES ('suggests-for-new-groups', 'yes')")
+      buildViewStores(database, true).suggestionSettings.saveIsOn(true)
 
       expect(readWith(false)).toEqual({ hasKey: false, isOn: false })
     })

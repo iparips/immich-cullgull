@@ -1,5 +1,7 @@
 /*
- * SuggestionRepository --> SuggestionRows --> [Posting database]
+ * SuggestionRepository
+ *   +--> SuggestionRows --> [Posting database]
+ *   +--> store.SqlTransaction, [Posting database]
  * TextRepository
  *   +--> store.SqlTransaction, [Posting database]
  *   +--> groups.PostRepository --> [Posting database]

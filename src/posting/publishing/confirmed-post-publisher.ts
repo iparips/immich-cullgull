@@ -21,12 +21,16 @@ export class ConfirmedPostPublisher {
     private readonly publisher: PostPublisher,
   ) {}
 
-  /** Saves the texts that were confirmed, then publishes. Throws as PostPublisher.publish does. */
+  /**
+   * Saves the texts and ends their review, then publishes. Nothing may be awaited before that end, or
+   * Mistral's answer could slip in. Throws as PostPublisher.publish does.
+   */
   async publish(postId: number, confirmed: ConfirmedPost): Promise<PublishStarted> {
     this.guard.refuseOtherPhotos(postId, confirmed)
     const { caption, photos } = confirmed.content
-    this.texts.saveTyped(postId, null, caption)
-    photos.forEach(({ assetId, altText }) => this.texts.saveTyped(postId, assetId, altText))
+    this.texts.saveConfirmed(postId, null, caption)
+    photos.forEach(({ assetId, altText }) => this.texts.saveConfirmed(postId, assetId, altText))
+    this.texts.endReview(postId)
     return this.publisher.publish(postId, confirmed)
   }
 }

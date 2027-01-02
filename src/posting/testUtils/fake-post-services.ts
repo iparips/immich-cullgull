@@ -1,12 +1,14 @@
 import { vi } from 'vitest'
 import type { AlbumReader, ImageReader } from '../../shared/immich'
 import type { DeliveryRepository } from '../deliveries'
+import type { GroupDrafter } from '../drafting'
 import type { AlbumPhotoRepository, GroupChanger, GroupRefresher, PostRepository } from '../groups'
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import type { PostsViewReader } from '../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../publishing'
 import type { PostServices } from '../server'
-import type { TextRepository } from '../suggestions'
+import type { SuggestionSettings } from '../settings'
+import type { SuggestionRepository, TextRepository } from '../suggestions'
 
 const buildReaders = () => ({
   albumReader: { listAlbums: vi.fn<AlbumReader['listAlbums']>() },
@@ -37,6 +39,22 @@ const buildPublishing = () => ({
   checker: { check: vi.fn<UnknownPostChecker['check']>() },
 })
 
+const buildSuggesting = () => ({
+  texts: {
+    saveTyped: vi.fn<TextRepository['saveTyped']>(),
+    undo: vi.fn<TextRepository['undo']>(),
+  },
+  suggestions: { listSuggestions: vi.fn<SuggestionRepository['listSuggestions']>() },
+  suggestionSettings: { saveIsOn: vi.fn<SuggestionSettings['saveIsOn']>() },
+  drafter: {
+    draftMade: vi.fn<GroupDrafter['draftMade']>(),
+    draftAdded: vi.fn<GroupDrafter['draftAdded']>(),
+    draftOpened: vi.fn<GroupDrafter['draftOpened']>(),
+    draftAnother: vi.fn<GroupDrafter['draftAnother']>(),
+    draftAgain: vi.fn<GroupDrafter['draftAgain']>(),
+  },
+})
+
 /** Each service the controllers call, as mocks. No post is locked. */
 export function aFakePostServices() {
   const mocks = {
@@ -48,7 +66,7 @@ export function aFakePostServices() {
       refresh: vi.fn<GroupRefresher['refresh']>(),
     },
     posts: { saveOrder: vi.fn<PostRepository['saveOrder']>() },
-    texts: { saveTyped: vi.fn<TextRepository['saveTyped']>() },
+    ...buildSuggesting(),
     preparedRepository: { deleteAllBut: vi.fn<PreparedPhotoRepository['deleteAllBut']>() },
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   }

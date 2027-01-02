@@ -9,11 +9,16 @@ import { TaggingProblem } from './tagging-problem'
 type ChangeFn = (postId: number, assetIds: readonly string[]) => Promise<GroupChange>
 
 /**
- * Answers requests to make groups and change their photos, which writes tags to Immich.
+ * Answers requests to make groups and change their photos, which writes tags to Immich. Mistral then
+ * writes for what is new, without the page waiting.
  *
  * Externals:
  * - Immich API: reads, writes
+ * - Mistral API: reads
+ * - Pixelfed API: reads
  * - Posting database: reads, writes
+ * - Key file: reads
+ * - Prepared pictures folder: reads, writes
  */
 export class GroupingController {
   readonly routes: readonly PostingRoute[]
@@ -27,7 +32,7 @@ export class GroupingController {
         answerFn: (request) => this.makeGroup(request),
       },
       this.buildRoute(/^\/api\/posts\/(\d+)\/photos$/, 'add', (postId, assetIds) =>
-        groupChanger.addPhotos(postId, assetIds),
+        this.addPhotos(postId, assetIds),
       ),
       this.buildRoute(/^\/api\/posts\/(\d+)\/undo$/, 'undo', (postId, assetIds) =>
         groupChanger.undoGrouping(postId, assetIds),
@@ -53,10 +58,18 @@ export class GroupingController {
     // A body can be read once.
     const { title, slug } = await RequestTexts.read(request.clone(), 'title', 'slug')
     const assetIds = await GroupingController.readAssetIds(request)
-    return this.answer(
-      'make',
-      await this.services.groupChanger.makeGroup({ title, slug }, assetIds),
-    )
+    const { groupChanger, drafter } = this.services
+    const change = await groupChanger.makeGroup({ title, slug }, assetIds)
+    if (change.outcome.failure === null) void drafter.draftMade(change.postId)
+    return this.answer('make', change)
+  }
+
+  private async addPhotos(postId: number, assetIds: readonly string[]): Promise<GroupChange> {
+    const { groupChanger, drafter } = this.services
+    const change = await groupChanger.addPhotos(postId, assetIds)
+    const { failure, tagChange } = change.outcome
+    if (failure === null) void drafter.draftAdded(postId, tagChange.changedIds)
+    return change
   }
 
   /** 200 even when Immich failed, since the page needs the new view either way. */

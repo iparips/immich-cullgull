@@ -15,6 +15,8 @@ export interface TextState {
 /** An interface, since ESLint allows a constructor four parameters. */
 export interface Suggestion {
   readonly postId: number
+  /** Never opened, and nothing asked. Its texts can be typed all the same. */
+  readonly isNew: boolean
   readonly runId: number
   readonly state: 'idle' | 'writing' | 'failed'
   /** Only while failed. */

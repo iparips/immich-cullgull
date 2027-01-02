@@ -35,15 +35,15 @@ export class PostChecker {
 
 ```typescript
 export class DraftPlan { // models/draft-plan.ts
-  constructor(
-    readonly post: Post,
-    readonly sentPhotos: readonly PostPhoto[],
-    readonly limits: ServerLimits,
-    /** Null for a new post. */
-    readonly suggestion: Suggestion | null,
-  ) {}
+  /** suggestion is null for a new post with no text typed. All four are readonly. */
+  constructor(post: Post, sentPhotos: readonly PostPhoto[], limits: ServerLimits, suggestion: Suggestion | null) {}
   /** The post's own title, or the last part of its tag. */
   getTitle(): string {}
+  isNew(): boolean {}
+  isDrafted(): boolean {} // whether Mistral was ever asked about it
+  isWriting(): boolean {}
+  isWrittenBy(run: SuggestionRun): boolean {} // the post's last run, and not over
+  listKeys(): TextKey[] {} // the caption and every photo that will be sent
   /** Whether that text is still to be written, by that run. */
   isAwaiting(run: SuggestionRun, key: TextKey): boolean {}
   findAwaitedPhoto(run: SuggestionRun): PostPhoto | null {}
@@ -93,6 +93,8 @@ export class TrendingTagFinder { // trending-tag-finder.ts
 export class DraftFailure { // draft-failure.ts, static
   static readonly interrupted: string
   static describe(error: unknown): string {}
+  /** The error's name and status, and never its message. */
+  static describeForLog(error: unknown): string {}
 }
 export interface DraftWriters { altTexts: AltTextWriter; captions: CaptionWriter } // draft-runner.ts
 export interface DraftKeepers { suggestions: SuggestionRepository; texts: TextRepository }

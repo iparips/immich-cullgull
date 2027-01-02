@@ -16,6 +16,7 @@ export function aTextState(fields: Partial<TextState> = {}): TextState {
 export function aSuggestion(fields: Partial<Suggestion> = {}): Suggestion {
   return {
     postId: 12,
+    isNew: false,
     runId: 0,
     state: 'idle',
     failure: null,

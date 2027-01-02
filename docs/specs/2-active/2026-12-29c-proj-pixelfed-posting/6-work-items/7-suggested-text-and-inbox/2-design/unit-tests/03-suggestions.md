@@ -47,6 +47,7 @@ failed post: keeps what is awaited and what undo would bring back, and counts th
 ```text
 last run: the post is idle, and nothing is awaited
   untouched text not written: has no row any more
+  text Mistral wrote once, and undone: keeps its row, with the last suggestion
 earlier run: changes nothing
 ```
 

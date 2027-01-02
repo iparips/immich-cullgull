@@ -14,4 +14,8 @@ export class SettingRepository {
     const row = this.database.prepare('SELECT value FROM setting WHERE name = ?').get(name)
     return (row as { value: string } | null | undefined)?.value ?? null
   }
+
+  saveValue(name: string, value: string): void {
+    this.database.prepare('INSERT OR REPLACE INTO setting VALUES (?, ?)').run(name, value)
+  }
 }

@@ -1,9 +1,13 @@
 import type { SqlDatabase } from '../store'
 import type { Suggestion, TextOrigin, TextState } from './models/suggestion'
 
-// A null post ID compares each row with itself, and so reads them all.
-const LIST_SUGGESTIONS = `SELECT * FROM suggestion
-  WHERE post_id = coalesce(?, post_id) ORDER BY post_id`
+// A null post ID compares each row with itself, and so reads them all. A new post has no row of its
+// own, but the texts typed for it have.
+const LIST_SUGGESTIONS = `SELECT * FROM (
+  SELECT post_id, run_id, state, failure, has_written, is_to_review, 0 AS is_new FROM suggestion
+  UNION ALL SELECT DISTINCT post_id, 0, 'idle', NULL, 0, 0, 1 FROM suggested_text
+  WHERE post_id NOT IN (SELECT post_id FROM suggestion)
+) WHERE post_id = coalesce(?, post_id) ORDER BY post_id`
 const LIST_TEXTS = `SELECT * FROM suggested_text
   WHERE post_id = coalesce(?, post_id) ORDER BY post_id, asset_id`
 
@@ -14,6 +18,7 @@ interface SuggestionRow {
   failure: string | null
   has_written: number
   is_to_review: number
+  is_new: number
 }
 
 interface TextRow {
@@ -52,6 +57,7 @@ export class SuggestionRows {
   ): Suggestion {
     return {
       postId: row.post_id,
+      isNew: row.is_new === 1,
       runId: row.run_id,
       state: row.state,
       failure: row.failure,

@@ -6,6 +6,7 @@
  * PostingRouter
  *   +--> ConnectionController, PostController, GroupingController, PublishController
  *   +--> PhotoController, AlbumPhotoController, HistoryPhotoController
+ *   +--> SuggestionController, SettingsController
  * ConnectionController
  *   +--> accounts.AccountConnector --> [Pixelfed API], [Posting database], [Key file]
  *   +--> accounts.AccountStatusReader --> [Posting database], [Key file]
@@ -18,6 +19,9 @@
  *   +--> shared/immich.AlbumReader --> [Immich API]
  * GroupingController
  *   +--> groups.GroupChanger --> [Immich API], [Posting database]
+ *   +--> drafting.GroupDrafter
+ *          --> [Immich API], [Mistral API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader, groups.AlbumPhotoRepository --> [Posting database]
  * PublishController
  *   +--> publishing.ConfirmedPostPublisher
@@ -26,6 +30,14 @@
  *   +--> publishing.UnknownPostChecker
  *          --> [Pixelfed API], [Posting database], [Key file], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader, deliveries.DeliveryRepository --> [Posting database]
+ * SuggestionController
+ *   +--> drafting.GroupDrafter
+ *          --> [Immich API], [Mistral API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
+ *   +--> suggestions.TextRepository, suggestions.SuggestionRepository --> [Posting database]
+ *   +--> posts-view.PostsViewReader, deliveries.DeliveryRepository --> [Posting database]
+ * SettingsController
+ *   +--> settings.SuggestionSettings, posts-view.PostsViewReader --> [Posting database]
  * PhotoController
  *   +--> posts-view.PostsViewReader --> [Posting database]
  *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
@@ -47,3 +59,5 @@ export { PostingConfig } from './posting-config'
 export { PostingRouter } from './controllers/posting-router'
 export { PostingServer } from './posting-server'
 export { PublishController } from './controllers/sending/publish-controller'
+export { SettingsController } from './controllers/settings-controller'
+export { SuggestionController } from './controllers/suggesting/suggestion-controller'

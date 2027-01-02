@@ -5,14 +5,19 @@
  *   +--> secrets.TokenCipher --> [Key file]
  *   +--> accounts.AccountConnector --> [Pixelfed API], [Posting database], [Key file]
  *   +--> server.PostingServer
- *          --> [Immich API], [Pixelfed API], [Posting database]
+ *          --> [Immich API], [Mistral API], [Pixelfed API], [Posting database]
  *          --> [Key file], [Prepared pictures folder], [Built page files]
  * PostServicesFactory
  *   +--> groups.GroupChanger --> [Immich API], [Posting database]
  *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
  *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader --> [Posting database]
- *   +--> PublishingFactory
+ *   +--> StoresFactory --> [Posting database]
+ *   +--> PublishingFactory, DraftingFactory
+ * DraftingFactory
+ *   +--> drafting.GroupDrafter
+ *          --> [Immich API], [Mistral API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
  * PublishingFactory
  *   +--> publishing.ConfirmedPostPublisher
  *          --> [Immich API], [Pixelfed API], [Posting database]

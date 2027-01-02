@@ -7,9 +7,12 @@ const SENT_IDS = ['a', 'b']
 
 describe('SuggestionViewBuilder', () => {
   describe('build', () => {
-    it('gives null when the post is new', () => {
-      expect(SuggestionViewBuilder.build(SENT_IDS, null)).toBeNull()
-    })
+    it.each([null, aSuggestion({ isNew: true })])(
+      'gives null when the post is new',
+      (suggestion) => {
+        expect(SuggestionViewBuilder.build(SENT_IDS, suggestion)).toBeNull()
+      },
+    )
 
     it('counts every awaited text, and names those that will be sent', () => {
       const texts = [

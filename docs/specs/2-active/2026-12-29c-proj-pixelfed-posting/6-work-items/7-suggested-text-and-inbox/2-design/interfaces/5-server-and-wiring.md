@@ -31,9 +31,7 @@ export interface SuggestionRequest { // suggestion-request.ts
 export interface GroupPhotoView { isSuggested: boolean } // gains it
 export interface GroupView { suggestion: SuggestionView | null } // gains it. Null for a new group
 export interface PostsView { mistral: MistralView } // gains it
-```
 
-```typescript
 // src/posting/posts-view
 export interface ViewStores extends GroupStores { // posts-view-reader.ts
   deliveries: DeliveryRepository
@@ -62,10 +60,12 @@ A ViewStores is built in four places. Each takes new SuggestionRepository(databa
 
 | Site                                                      | hasKey                        |
 |-----------------------------------------------------------|-------------------------------|
-| PostServicesFactory.buildStores                           | parts.config.mistral !== null |
-| src/posting/testUtils/a-view-reader.ts:17                 | false                         |
-| src/posting/testUtils/a-publishing-side.ts:54             | false                         |
+| StoresFactory.buildStores                                 | parts.config.mistral !== null |
+| src/posting/testUtils/a-view-reader.ts                    | false                         |
+| src/posting/testUtils/a-publishing-side.ts                | false                         |
 | src/posting/posts-view/tests/posts-view-reader.test.ts:66 | true                          |
+
+Those in tests go through buildViewStores (new, src/posting/testUtils/view-stores.ts).
 
 ## Publishing
 
@@ -115,6 +115,7 @@ export class SettingsController { // settings-controller.ts, new
 
 ## Wiring
 
+- StoresFactory (new, src/posting/wiring/stores-factory.ts) has static buildStores(parts: PostingParts): ViewStores and buildKeepers, taken out of PostServicesFactory to keep it under 120 lines.
 - DraftingFactory (new, src/posting/wiring/drafting-factory.ts) has static build(parts: DraftingParts): GroupDrafter. Its runner is null when PostingConfig.mistral is.
 - DraftingParts holds config, fetchFn and logger of PostingParts, the ViewStores, the accounts, the PreparedPhotoReader, the PixelfedRequestSender, and texts.
 - PostingSide gains drafter. main.ts calls postingSide?.drafter.recover() right after Bun.serve, before the checker's recover, so no request can start a run first.

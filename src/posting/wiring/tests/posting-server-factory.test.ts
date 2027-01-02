@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
+import { MistralSettings } from '../../../shared/mistral'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
 import { AccountRepository } from '../../accounts'
 import { DeliveryRepository } from '../../deliveries'
@@ -9,6 +10,8 @@ import { PostingConfig, type PostingServer } from '../../server'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 import type { SqlDatabase } from '../../store'
+import { SuggestionRepository, TextRepository } from '../../suggestions'
+import { aFoundGroup } from '../../testUtils/a-found-photo'
 import { openEmptyDatabase } from '../../testUtils/open-test-database'
 import { PostingServerFactory } from '../posting-server-factory'
 
@@ -54,9 +57,9 @@ function answerWith(answers: Answers): FetchFn {
 describe('PostingServerFactory', () => {
   describe('build', () => {
     const fetchFn = vi.fn<FetchFn>()
-    const buildSide = (database = openEmptyDatabase()) =>
+    const buildSide = (database = openEmptyDatabase(), mistral: MistralSettings | null = null) =>
       PostingServerFactory.build({
-        config: new PostingConfig('http://immich.test', 'a-key', 'posts.test', null),
+        config: new PostingConfig('http://immich.test', 'a-key', 'posts.test', mistral),
         database,
         repoRoot: '/nowhere',
         fetchFn,
@@ -124,6 +127,51 @@ describe('PostingServerFactory', () => {
 
       expect(await send(server, '/api/posts/7/publish', 'POST', body)).toEqual({
         message: 'This photo or group is no longer here. Reload the page.',
+      })
+    })
+
+    const saveTrams = async (database: SqlDatabase) => {
+      await connect(database, 'ada')
+      new PostRepository(database).saveFound([aFoundGroup({ tagName: TRAMS })])
+    }
+
+    it("asks Mistral for a group's text with the key of its config", async () => {
+      const database = openEmptyDatabase()
+      const { server } = buildSide(database, new MistralSettings('mistral-key', 'a-model'))
+      await saveTrams(database)
+      new TextRepository(database, new PostRepository(database)).saveTyped(1, 'photo-1', 'Trams')
+      fetchFn.mockReset().mockImplementation(() => Promise.resolve(Response.json({})))
+
+      await send(server, '/api/posts/1/suggestions', 'POST', { isAgain: false, unsaved: [] })
+
+      await vi.waitFor(() =>
+        expect(fetchFn).toHaveBeenCalledWith(
+          'https://api.mistral.ai/v1/chat/completions',
+          expect.objectContaining({
+            headers: expect.objectContaining({ authorization: 'Bearer mistral-key' }),
+          }),
+        ),
+      )
+    })
+
+    it('refuses to ask Mistral without a key, naming it', async () => {
+      const request = { isAgain: false, unsaved: [] }
+
+      expect(await send(buildServer(), '/api/posts/1/suggestions', 'POST', request)).toEqual({
+        message: 'Add MISTRAL_API_KEY to .env to use this.',
+      })
+    })
+
+    it('shows a group cut off while being written as failed once recover has run', async () => {
+      const database = openEmptyDatabase()
+      const { server, drafter } = buildSide(database)
+      await saveTrams(database)
+      new SuggestionRepository(database).begin(1, [null])
+
+      drafter.recover()
+
+      expect(await send(server, '/api/posts')).toMatchObject({
+        groups: [{ suggestion: { state: 'failed' } }],
       })
     })
 

@@ -49,7 +49,7 @@ INSERT INTO suggestion (post_id) SELECT DISTINCT post_id FROM suggested_text;
 ```
 
 - The texts stay in post.caption and photo.alt_text. The new tables only say where each came from.
-- A post with no row in suggestion is new: nobody opened it, and Mistral was not asked. So a group from before with any text is not new, and one with none is, as [D19](../1-requirements/3-decisions.md) wants.
+- A post with no row in suggestion is new: nobody opened it, and Mistral was not asked. Text typed for it has its row in suggested_text all the same, so the first opening leaves that text alone. So a group from before with any text is not new, and one with none is, as [D19](../1-requirements/3-decisions.md) wants.
 - A photo with no row in suggested_text is one the group has not seen.
 
 ## What Each Origin Means
@@ -72,7 +72,7 @@ Every save goes through TextRepository, in one transaction with its origin.
 
 DraftRunner calls TextRepository.saveSuggested only right after DraftPlan.isAwaiting said yes on a plan it has just read. Nothing is awaited between the two, so no request can come in between.
 
-SuggestionRepository.finish and SuggestionRepository.begin delete the row of an untouched text they stop waiting for. So a photo taken out before its turn counts as new when it comes back.
+SuggestionRepository.finish and SuggestionRepository.begin delete the row of an untouched text they stop waiting for, unless Mistral wrote it once: last_suggestion would go with the row. So a photo taken out before its turn counts as new when it comes back.
 
 ## Races
 

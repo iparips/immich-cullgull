@@ -6,8 +6,9 @@
  * GroupTagger
  *   +--> PostTagReader
  *   +--> shared/immich.PhotoTagger --> [Immich API]
- * PostTagReader --> shared/immich.ImmichRequestSender --> [Immich API]
+ * DescriptionReader, PostTagReader --> shared/immich.ImmichRequestSender --> [Immich API]
  */
+export { DescriptionReader } from './description-reader'
 export { GroupReader } from './group-reader'
 export { GroupTagger } from './group-tagger'
 export { PostTagReader } from './post-tag-reader'

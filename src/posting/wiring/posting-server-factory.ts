@@ -27,6 +27,8 @@ import {
   PostController,
   type PostServices,
   PublishController,
+  SettingsController,
+  SuggestionController,
 } from '../server'
 import { PostingSchema } from '../store'
 import { PostServicesFactory } from './post-services-factory'
@@ -44,6 +46,7 @@ interface ConnectorParts {
  *
  * Externals:
  * - Immich API: reads, writes
+ * - Mistral API: reads
  * - Pixelfed API: reads, writes
  * - Posting database: reads, writes
  * - Key file: reads
@@ -68,7 +71,7 @@ export class PostingServerFactory {
     const guard = new RequestGuard([config.host], 'the Posts page')
     const files = new StaticFiles(`${repoRoot}/dist/posting`)
     const server = new PostingServer(guard, new PostingRouter(routes), files, logger)
-    return { server, checker: services.checker }
+    return { server, checker: services.checker, drafter: services.drafter }
   }
 
   private static buildConnectionController(
@@ -89,6 +92,8 @@ export class PostingServerFactory {
       new AlbumPhotoController(services),
       new PublishController(services),
       new HistoryPhotoController(services),
+      new SuggestionController(services),
+      new SettingsController(services),
     ].flatMap(({ routes }) => routes)
   }
 

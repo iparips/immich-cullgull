@@ -4,7 +4,7 @@ import type { SuggestionView } from '../wire/models/suggestion-view'
 export class SuggestionViewBuilder {
   /** Null for a new group. One that failed is idle when nothing that will be sent is awaited. */
   static build(sentIds: readonly string[], suggestion: Suggestion | null): SuggestionView | null {
-    if (suggestion === null) return null
+    if (suggestion === null || suggestion.isNew) return null
     const { hasWritten, isToReview, texts } = suggestion
     const awaited = texts.filter(({ isAwaited }) => isAwaited)
     const awaitedKeys = awaited

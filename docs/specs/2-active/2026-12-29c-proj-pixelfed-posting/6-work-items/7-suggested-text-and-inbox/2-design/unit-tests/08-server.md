@@ -21,7 +21,7 @@ updated: 2027-01-02
 Test file: src/posting/posts-view/tests/suggestion-view-builder.test.ts
 
 ```text
-new post: gives null
+new post, with a typed text or none: gives null
 awaited texts, one of a photo that is gone and one past the limit: counts them all, and names only the others
 failed with only a photo that is gone awaited: is idle
 suggested caption and alt text: both are marked

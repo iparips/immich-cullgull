@@ -25,6 +25,7 @@ tick off: asks nothing, and the group stays new
 ```text
 new group
   tick on: writes all its texts
+  caption typed before it was opened: writes its alt texts alone
   tick off: asks nothing, now or when it is opened again with the tick on
 group with typed text from before the feature: asks nothing
 group written before

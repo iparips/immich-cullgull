@@ -46,9 +46,9 @@ export function aDatabaseWithTrams(): SqlDatabase {
 async function buildReaders(database: SqlDatabase, nowFn: () => number) {
   const stores = buildViewStores(database, false, nowFn)
   const { accounts, viewReader } = await aConnectedReader(database, stores)
-  const { posts, deliveries } = stores
+  const { posts, deliveries, suggestions } = stores
   const texts = new TextRepository(database, posts)
-  return { accounts, viewReader, posts, texts, deliveries, nowFn }
+  return { accounts, viewReader, posts, texts, suggestions, deliveries, nowFn }
 }
 
 type Readers = Awaited<ReturnType<typeof buildReaders>>
