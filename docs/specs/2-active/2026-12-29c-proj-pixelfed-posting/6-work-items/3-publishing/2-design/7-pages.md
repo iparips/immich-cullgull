@@ -73,7 +73,7 @@ A row for each other post follows, with its name as a link, and "{n} photos, {da
 
 - With nothing published it says "Nothing published yet."
 - An address whose post is not in the History says "This post is not in the History." above the rows.
-- A picture whose file is gone says "This picture is no longer kept here. Open the post on Pixelfed to see it."
+- A picture that does not load says "Immich did not give this picture. Open the post on Pixelfed to see it."
 
 ## Settings
 

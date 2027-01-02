@@ -36,22 +36,22 @@ It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md) and [Gr
 3. PostPublisher (Posting, new) publishes the group as the database holds it. PublishGuard (Posting, new) refuses when PostChecker (Posting) finds a problem, or the access has expired or cannot be read. It also refuses when what was confirmed changed in the meantime.
 4. In the same step, with nothing able to run in between, the post is saved as publishing. The server answers 202, and the rest goes on without the page.
 5. AttemptRunner (Posting, new) has every picture prepared, reads the account, uploads each photo, then makes the post.
-6. The post ends as published, failed or unknown. When it is unknown, UnknownPostChecker (Posting, new) looks for it at once.
+6. The post ends as published, failed or unknown. Once it is published, the prepared files that no group uses are deleted. When it is unknown, UnknownPostChecker (Posting, new) looks for it at once.
 
 Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation, and [the schedule will use them](2-double-posts.md#what-the-schedule-will-use).
 
 ## Behaviour Change
 
-| Concern              | After Groups and captions    | New                                                                  |
-|----------------------|------------------------------|----------------------------------------------------------------------|
-| Outcome for a group  | Shown only                   | Published, failed or unknown                                         |
-| Requests to Pixelfed | Connecting, and the limits   | Also uploads, the post, and reads of the account's posts and uploads |
-| Groups               | Every group in the album     | Without the published ones, and with every publishing or unknown one |
-| A second group's tag | Always stops a group         | Only when that group is not published                                |
-| Text and order       | Can always be changed        | Refused while a post is publishing or unknown                        |
-| Prepared files       | Kept while a group uses them | Also kept for what was sent, unless it failed                        |
-| The bar              | Groups                       | Groups, History, Settings                                            |
-| At start             | Opens the database           | Also marks interrupted posts unknown, then looks for each            |
+| Concern              | After Groups and captions                           | New                                                                  |
+|----------------------|-----------------------------------------------------|----------------------------------------------------------------------|
+| Outcome for a group  | Shown only                                          | Published, failed or unknown                                         |
+| Requests to Pixelfed | Connecting, and the limits                          | Also uploads, the post, and reads of the account's posts and uploads |
+| Groups               | Every group in the album                            | Without the published ones, and with every publishing or unknown one |
+| A second group's tag | Always stops a group                                | Only when that group is not published                                |
+| Text and order       | Can always be changed                               | Refused while a post is publishing or unknown                        |
+| Prepared files       | Deleted by the next refresh once no group uses them | Also deleted as soon as their post is published                      |
+| The bar              | Groups                                              | Groups, History, Settings                                            |
+| At start             | Opens the database                                  | Also marks interrupted posts unknown, then looks for each            |
 
 ## Behaviour Sequence
 
@@ -87,6 +87,7 @@ sequenceDiagram
         alt Post made
             rect rgba(46, 160, 67, 0.35)
                 Runner->>Store: markPublished
+                Note over Runner: deletes the prepared files no group uses
             end
         else Refused
             rect rgba(46, 160, 67, 0.35)

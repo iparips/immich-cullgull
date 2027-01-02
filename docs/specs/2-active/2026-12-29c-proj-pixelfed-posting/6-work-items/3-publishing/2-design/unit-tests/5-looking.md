@@ -58,3 +58,13 @@ Test file: publishing-logger.test.ts
 each method: writes its line at its level
 none: holds a caption, an address, a username or the server's words
 ```
+
+## PublishedRecorder.record
+
+Test file: published-recorder.test.ts, with a real PreparedPhotoRepository over a folder of its own
+
+```text
+post published: its files are deleted, and those of an unpublished group stay, one of them for a photo in both
+files cannot be deleted: the post is published, and the log says so
+state cannot be saved: throws, and deletes nothing
+```

@@ -47,7 +47,7 @@ post in publishing, unknown or published
 Test file: src/posting/deliveries/tests/delivery-repository.test.ts
 
 ```text
-upload saved: findDelivery returns it on its attempt, with its picture key and the time
+upload saved: findDelivery returns it on its attempt, with the time, and whether it is edited
 create marked as sent: the attempt has the time
 create marked on an old attempt, or on a post no longer publishing: throws
 published: has the link, the server's time and the attempt that uploaded its media

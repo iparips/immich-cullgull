@@ -23,7 +23,7 @@ Each save is a committed transaction with full syncs, and the next request waits
 | Step                                 | Saved before it                                                                                         | Saved after it                                                            |
 |--------------------------------------|---------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | Prepare the photos, read the account | State publishing. A new attempt: its time, account, caption. The post's Idempotency-Key, made only once | Nothing                                                                   |
-| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, picture key, alt text and time                    |
+| Upload each photo                    | Nothing more                                                                                            | Its media ID, asset ID, alt text, time, and if it is edited               |
 | Make the post, POST /api/v1/statuses | create_sent_at on the attempt                                                                           | State published, with the post's ID, link and time. Or failed, or unknown |
 
 The move to publishing is one SQL statement that succeeds only from no state or from failed. A double click, a second tab, or the schedule at the same moment therefore finds nothing to start.

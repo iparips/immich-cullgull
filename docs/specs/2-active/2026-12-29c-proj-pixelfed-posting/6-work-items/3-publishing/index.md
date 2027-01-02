@@ -21,7 +21,7 @@ What needs both this and [Ungrouped](../5-ungrouped/index.md) is [not designed y
 
 - [1-requirements.md](1-requirements/1-requirements.md) - what it does
 - [2-acceptance-criteria.md](1-requirements/2-acceptance-criteria.md) - the checks to run by hand
-- [3-decisions.md](1-requirements/3-decisions.md) - two assumptions
+- [3-decisions.md](1-requirements/3-decisions.md) - one settled decision, on how long copies of photos are kept, and two assumptions
 - [4-review.md](1-requirements/4-review.md) - what the requirements review found and how each finding was settled
 - [1-design.md](2-design/1-design.md) - from the button to the post, what changes, and what waits for Ungrouped
 - [2-double-posts.md](2-design/2-double-posts.md) - what is saved around each request, and what each state means after a crash

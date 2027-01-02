@@ -63,7 +63,7 @@ Test file: history-builder.test.ts
 
 ```text
 post published, with its text and photos changed since
-  has the caption, the pictures, the alt text and the account of the attempt that made it
+  has the caption, the alt texts and the account of the attempt that made it
 two photos in the album with its tag, one of them never uploaded
   counts one not posted
 ```
@@ -72,14 +72,12 @@ two photos in the album with its tag, one of them never uploaded
 
 Test file: posts-view-reader.test.ts. Its existing cases gain a DeliveryRepository with nothing in it.
 
-### read, findSentPicture and listKeys
+### read, findPhoto and listKeys
 
 ```text
 unknown post whose photos all left the album: is among the groups
 no account: has no history
 published post: is in the history and not in the groups
 findPhoto with the key of a published post's photo: null
-findSentPicture with the key of a published upload: gives its group and position
-findSentPicture with that of a failed or unknown one: null
-listKeys: holds what was sent for publishing, unknown and published posts, and not for a failed one
+listKeys: holds the photos of failed and unknown posts, and not those of a published one
 ```

@@ -43,7 +43,7 @@ export class PublishGuard { // publish-guard.ts
   check(postId: number, session: PixelfedSession | null, confirmed: ConfirmedPost | null): PublishPlan {}
 }
 export class PreparedFile { // models/prepared-file.ts
-  constructor(readonly photo: ContentPhoto, readonly upload: UploadFile) {}
+  constructor(readonly photo: PlannedPhoto, readonly upload: UploadFile) {}
 }
 export class PreparedFileReader { // prepared-file-reader.ts
   constructor(private readonly preparedReader: PreparedPhotoReader) {}
@@ -62,6 +62,7 @@ export interface AttemptSteps { // attempt-runner.ts
   accounts: AccountReader
   uploader: MediaUploader
   creator: PostCreator
+  recorder: PublishedRecorder // in 5-looking.md
 }
 export class AttemptRunner {
   constructor(steps: AttemptSteps, deliveries: DeliveryRepository, logger: PublishingLogger) {}
@@ -98,8 +99,7 @@ export class ConfirmedPostPublisher { // confirmed-post-publisher.ts
 - PostPublisher.publish (Posting, new) awaits AccountRepository.openSession (Posting) first, and nothing else. PublishGuard.check and DeliveryRepository.begin (Posting, new) then run with no await between them, so nothing can change the group after the last look at it.
 - The text is locked from then on, and the plan holds the photos. A refresh during the attempt changes neither.
 - Something can change while the session is opened, after the texts were saved. So PublishGuard.check compares the whole content and the account with what was confirmed.
-- The route ignores PublishStarted.finished (Posting, new), and tests await it.
-- The name of an uploaded file is photo-{position}.jpg.
+- The route ignores PublishStarted.finished (Posting, new), and tests await it. An uploaded file is named photo-{position}.jpg.
 
 When the token turns out to belong to another account, the attempt fails before any upload with "{host} says this access is for another account. Connect yours again."
 

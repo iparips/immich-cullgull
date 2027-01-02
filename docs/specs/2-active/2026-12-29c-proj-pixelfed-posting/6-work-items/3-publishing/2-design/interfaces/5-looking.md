@@ -26,13 +26,23 @@ export class LostPostFinder { // lost-post-finder.ts
   /** Never throws. session belongs to the last attempt's account. */
   find(delivery: Delivery, session: PixelfedSession): Promise<LookOutcome> {}
 }
-export class UnknownPostChecker { // unknown-post-checker.ts
+export class PublishedRecorder { // published-recorder.ts
   constructor(
     deliveries: DeliveryRepository,
-    accounts: AccountRepository,
-    finder: LostPostFinder,
+    viewReader: PostsViewReader,
+    preparedRepository: PreparedPhotoRepository,
     logger: PublishingLogger,
   ) {}
+  /** DeliveryRepository.markPublished, then deletes the prepared files no group uses. Throws only when it cannot save. */
+  record(postId: number, attemptId: number, post: RemotePost): Promise<void> {}
+}
+export interface LookSteps { // unknown-post-checker.ts
+  accounts: AccountRepository
+  finder: LostPostFinder
+  recorder: PublishedRecorder
+}
+export class UnknownPostChecker {
+  constructor(steps: LookSteps, deliveries: DeliveryRepository, logger: PublishingLogger) {}
   /** Looks, and saves what it found. Throws PostingRefusal when the post is not unknown. */
   check(postId: number): Promise<void> {}
   /** For the start: DeliveryRepository.interruptAll, then a check of each in turn. Logs an error, and never throws. */
@@ -46,6 +56,7 @@ export class PublishingLogger { // publishing-logger.ts
   logFailed(postId: number, step: PublishStep, cause: string): void {}
   logUnknown(postId: number, cause: string): void {}
   logLook(postId: number, outcome: LookOutcome): void {}
+  logFilesKept(postId: number, cause: string): void {}
 }
 export type PublishStep = 'prepare' | 'verify' | 'upload' | 'create'
 ```
@@ -53,6 +64,7 @@ export type PublishStep = 'prepare' | 'verify' | 'upload' | 'create'
 - UnknownPostChecker.check (Posting, new) opens the session first. It then compares the stored account's server and ID, and the session's server, with the last attempt's, before it asks LostPostFinder.find (Posting, new). An account replaced meanwhile could otherwise make a post look absent.
 - UnknownPostChecker.check refuses a post that is not unknown with "This post is settled already. Reload the page."
 - UnknownPostChecker.recover calls DeliveryRepository.interruptAll (Posting, new) before its first await.
+- PublishedRecorder.record passes PostsViewReader.listKeys to PreparedPhotoRepository.deleteAllBut (Posting), as the refresh does. It logs an error of deleting and does not throw it, so it cannot turn a published post into an unknown one.
 - LOOK_WAIT_MS is 10 minutes, UPLOAD_PROOF_MS 110 minutes, CLOCK_MARGIN_MS one day and MAX_PAGES 25, all constants in lost-post-finder.ts.
 
 ## Logging
@@ -63,6 +75,7 @@ export type PublishStep = 'prepare' | 'verify' | 'upload' | 'create'
 | 1        | PublishingLogger, failed    | ERROR | Publish failed: post {id}, at {prepare, verify, upload or create}, {cause} |
 | 1        | PublishingLogger, look      | WARN  | Looked for post {id}: {found, absent or not sure}, {cause}                 |
 | 2        | PublishingLogger, published | INFO  | Published: post {id}, Pixelfed post {remote ID}                            |
+| 2        | PublishingLogger, files     | WARN  | Prepared files not deleted: post {id}, {cause}                             |
 | 3        | PublishingLogger, begun     | INFO  | Publishing: post {id}, attempt {attempt ID}, {n} photos                    |
 
 PostingServer (Posting) still logs each refusal, as it does for every route. Post IDs are the database's own. A cause is a status, "no answer", or the name of an unexpected error, such as a full disk's.

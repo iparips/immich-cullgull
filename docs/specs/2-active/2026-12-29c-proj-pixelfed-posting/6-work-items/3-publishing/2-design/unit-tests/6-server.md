@@ -25,14 +25,13 @@ Test file: src/posting/server/routes/tests/post-routes.test.ts
 PUT caption, alt text or order of a locked post: throws PostingRefusal, and saves nothing
 ```
 
-## PhotoRoutes.routes
+## HistoryPhotoRoutes.routes
 
-Test file: src/posting/server/routes/tests/photo-routes.test.ts
+Test file: src/posting/server/routes/tests/history-photo-routes.test.ts
 
 ```text
-key of a published post's picture: returns the file, named after its group and position
-key of one whose file is gone: answers 404, saying it is no longer kept
-key that neither knows: answers 404, and reads no file
+second photo of a published post, edited when it was sent: asks Immich for the edited preview of it, and passes on its type and cache time
+position the post lacks, or a post not published: answers 404, and asks Immich nothing
 ```
 
 ## PublishingFactory.build, PostServicesFactory.build and PostingServerFactory.build

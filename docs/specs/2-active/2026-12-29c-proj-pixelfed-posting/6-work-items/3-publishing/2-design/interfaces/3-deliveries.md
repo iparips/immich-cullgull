@@ -27,7 +27,7 @@ CREATE TABLE attempt (
 );
 CREATE TABLE upload (
   attempt_id INTEGER NOT NULL REFERENCES attempt(id), position INTEGER NOT NULL,
-  asset_id TEXT NOT NULL, prepared_key TEXT NOT NULL, alt_text TEXT NOT NULL,
+  asset_id TEXT NOT NULL, is_edited INTEGER NOT NULL, alt_text TEXT NOT NULL,
   media_id TEXT NOT NULL, uploaded_at TEXT NOT NULL,
   PRIMARY KEY (attempt_id, position)
 );
@@ -41,7 +41,8 @@ export interface NewUpload { // models/upload.ts
   /** In the post, from 1. */
   readonly position: number
   readonly assetId: string
-  readonly preparedKey: string
+  /** Whether the photo was edited in Immich when it was sent. */
+  readonly isEdited: boolean
   readonly altText: string
   readonly mediaId: string
 }

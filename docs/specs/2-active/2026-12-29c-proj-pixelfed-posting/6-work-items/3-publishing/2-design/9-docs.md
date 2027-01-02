@@ -22,7 +22,7 @@ On a group's page, press "Publish now". Check the account and the number of phot
 
 ## The History
 
-It holds every published post, with its pictures and caption as they were sent, and a link to it on Pixelfed.
+It holds every published post, with its caption as it was sent, and a link to it on Pixelfed. Its pictures come from Immich, so a photo you delete there is missing here.
 
 ## When Publishing Goes Wrong
 
@@ -38,10 +38,10 @@ Under "Choosing What to Post", the line on a photo in two groups becomes: "A gro
 
 Under "What Is Kept", two rows change:
 
-| File                         | Holds                                                                               | If you delete it                                                                    |
-|------------------------------|-------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, your captions and alt text, and the History | You connect again, and published groups show as new. Do not publish them twice      |
-| state/posting/prepared/      | The pictures shown on the page                                                      | Those of groups are made again. The History loses its pictures, and keeps its links |
+| File                         | Holds                                                                               | If you delete it                                                               |
+|------------------------------|-------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your captions and alt text, and the History | You connect again, and published groups show as new. Do not publish them twice |
+| state/posting/prepared/      | The JPEGs to send, until their post is published                                    | They are made again when needed                                                |
 
 In "Connecting Your Account", the warning on deleting the database gains: "Published groups then show as new, so do not publish them twice."
 

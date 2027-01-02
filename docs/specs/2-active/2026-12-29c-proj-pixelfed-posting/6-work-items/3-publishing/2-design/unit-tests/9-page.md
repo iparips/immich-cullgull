@@ -12,6 +12,7 @@ Test file: src/posting/page-api/tests/posts-api.test.ts
 ```text
 publish: posts the account, the caption, the alt texts and the keys
 checkAgain: posts to the group's check route
+getHistoryPhotoUrl: names the post and the position
 ```
 
 ## Hooks
@@ -95,6 +96,6 @@ history of an older post: opens it, with the others under "Other posts"
 open post: shows the moment with its zone, the account, the pictures with their alt text, the caption and the link
 photos with its tag that were not posted: says how many
 nothing published, or a post that is not there: says so
-picture whose file is gone: says so in its place
+picture that does not load: says so in its place
 settings: says there is nothing to set yet
 ```
