@@ -14,7 +14,7 @@ export interface QueueActions {
   /** What the server refused last on this page. */
   refusal: string | null
   approve: (group: GroupView, request: PublishRequest) => void
-  /** Null when there is nothing to take back. */
+  /** Null when there is nothing to take back, also once the group has left the Queue. */
   approval: LatestApproval | null
   takeOut: (postId: number) => void
   /** Done once the order is shown, or was refused. */
@@ -39,7 +39,7 @@ export function useQueue(api: PostsApi, posts: Posts, times: ZonedTimes): QueueA
   return {
     isChanging,
     refusal,
-    ...useApproving(api, changes, times),
+    ...useApproving(api, changes, { view: posts.view, times }),
     takeOut: (postId) => void run(api.queue.takeOutOfQueue(postId)),
     arrange: (postIds) => run(api.queue.saveQueueOrder(postIds)),
     pause: () => void run(api.queue.pauseQueue()),
@@ -51,7 +51,13 @@ export function useQueue(api: PostsApi, posts: Posts, times: ZonedTimes): QueueA
 
 type Changes = ReturnType<typeof useChanging>
 
-function useApproving(api: PostsApi, changes: Changes, times: ZonedTimes) {
+interface ApprovalScope {
+  /** Null until it is read. */
+  view: PostsView | null
+  times: ZonedTimes
+}
+
+function useApproving(api: PostsApi, changes: Changes, { view, times }: ApprovalScope) {
   const [latest, setLatest] = useState<{ postId: number; text: string } | null>(null)
   const close = () => setLatest(null)
   const undo = (postId: number) =>
@@ -61,12 +67,13 @@ function useApproving(api: PostsApi, changes: Changes, times: ZonedTimes) {
   const approve = (group: GroupView, request: PublishRequest) => {
     const { postId } = group
     const name = GroupContents.getTitle(group)
-    void changes.run(api.queue.approve(postId, request), (view) => {
-      setLatest({ postId, text: QueueText.describeApproval(name, view.queue, times) })
-      openNext(view, postId)
+    void changes.run(api.queue.approve(postId, request), (answer) => {
+      setLatest({ postId, text: QueueText.describeApproval(name, answer.queue, times) })
+      openNext(answer, postId)
     })
   }
-  const approval = latest && { text: latest.text, undo: () => undo(latest.postId), close }
+  const isQueued = latest !== null && Boolean(view?.queue.postIds.includes(latest.postId))
+  const approval = isQueued ? { text: latest.text, undo: () => undo(latest.postId), close } : null
   return { approve, approval }
 }
 

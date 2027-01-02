@@ -76,6 +76,19 @@ describe('approving on the page of a group', () => {
     expect(fake.takeOutOfQueue).toHaveBeenCalledTimes(count)
   })
 
+  it('puts the notice away once the group has left the Queue some other way', async () => {
+    const fake = await openTrams()
+    fake.approve.mockResolvedValue(aTwoGroupView({ postIds: [12] }))
+    fake.takeOutOfQueue.mockResolvedValue(aTwoGroupView())
+    press('Approve for publication')
+    await screen.findByRole('heading', { name: 'Boats' })
+    window.location.hash = '#/groups/12'
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Take out of the Queue' }))
+
+    await waitFor(() => expect(screen.queryByText(/^Trams goes out/)).toBeNull())
+  })
+
   it('opens the next group to review, and this one is no longer to review', async () => {
     const toReview = aSuggestionView({ isToReview: true, isCaptionSuggested: true })
     const figs = aGroupView({ postId: 14, title: 'Figs', suggestion: toReview })
