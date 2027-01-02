@@ -5,38 +5,6 @@ updated: 2027-01-02
 
 # Decisions: The Queue and Its Schedule
 
-## D15: When Pixelfed's answer to a scheduled post is lost, does Cullgull wait for you, or sort it out by itself? [open, blocking]
-
-Blocks the design of a posting time and its retries.
-
-### Problem
-
-Harbour fog goes out at 18:00, and the connection drops before Pixelfed answers. The post may exist. Cullgull looks for it at once, but in the first ten minutes "not there" proves nothing, since Pixelfed may still be making it. With "Publish now", you then press "Check again" later. At a posting time nobody may be at the page for days.
-
-### Option 1: Wait For You
-
-Harbour fog leaves the Queue and shows in Groups as unknown. You press "Check again", and publish or approve it again if it is not on Pixelfed.
-
-Pros
-- Nothing is sent a second time without you.
-
-Cons
-- A post that was made after all stays out of the History until you look.
-
-### Option 2: Look Again, And Send Again Once It Is Surely Absent
-
-Harbour fog keeps its place. Cullgull looks again later the same evening, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again. Still unsure after the last look, it goes to Groups as unknown.
-
-Pros
-- Most lost answers settle themselves while you are away.
-
-Cons
-- Two posts could follow if Pixelfed took more than ten minutes over the first request. Publishing again by hand has the same gap.
-
-### Recommendation
-
-Option 2: it follows the rules you already rely on, and a Queue meant to run for weeks should not need you for a dropped connection.
-
 ## D16: When Immich or Pixelfed is still out of reach after the last try, does the group leave the Queue, or keep its place? [open, blocking]
 
 Blocks the design of the retries.
@@ -98,6 +66,40 @@ Cons
 ### Recommendation
 
 Option 2: a few minutes matter less than a broken caption nobody can correct.
+
+## D15: When Pixelfed's answer to a scheduled post is lost, does Cullgull wait for you, or sort it out by itself? [resolved 2027-01-02]
+
+### Decision
+
+Option 2. The user: "go with the recommendation".
+
+### Problem
+
+Harbour fog goes out at 18:00, and the connection drops before Pixelfed answers. The post may exist. Cullgull looks for it at once, but in the first ten minutes "not there" proves nothing, since Pixelfed may still be making it. With "Publish now", you then press "Check again" later. At a posting time nobody may be at the page for days.
+
+### Option 1: Wait For You
+
+Harbour fog leaves the Queue and shows in Groups as unknown. You press "Check again", and publish or approve it again if it is not on Pixelfed.
+
+Pros
+- Nothing is sent a second time without you.
+
+Cons
+- A post that was made after all stays out of the History until you look.
+
+### Option 2: Look Again, And Send Again Once It Is Surely Absent
+
+Harbour fog keeps its place. Cullgull looks again later the same evening, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again. Still unsure after the last look, it goes to Groups as unknown.
+
+Pros
+- Most lost answers settle themselves while you are away.
+
+Cons
+- Two posts could follow if Pixelfed took more than ten minutes over the first request. Publishing again by hand has the same gap.
+
+### Recommendation
+
+Option 2: it follows the rules you already rely on, and a Queue meant to run for weeks should not need you for a dropped connection.
 
 ## Assumptions
 

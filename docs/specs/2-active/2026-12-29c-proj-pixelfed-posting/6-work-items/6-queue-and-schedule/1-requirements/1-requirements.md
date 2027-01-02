@@ -65,7 +65,7 @@ One posting time publishes one group at most. That holds through a restart at an
 - Pixelfed or Immich cannot be reached, and it is certain that nothing was posted: Cullgull tries again after 5 minutes, 30 minutes and 2 hours. [D16](3-decisions.md) asks what follows the last try.
 - Cullgull stopped before the final request: nothing was posted, so the group is tried again in the same way.
 - The server refuses the post: the group goes back to Groups as failed. Nothing else goes out at that time, and the others keep theirs.
-- The answer to the final request is lost: [D15](3-decisions.md) asks what happens next.
+- The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post again later, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again. Still unsure after the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
 - Access to Pixelfed has expired, was withdrawn or cannot be read: the Queue pauses itself and keeps its order. It starts again when the user connects the same account, unless the user had pressed "Pause".
 - The user connects another account: the Queue stays paused until "Resume", so that nothing goes to that account unasked.
 
