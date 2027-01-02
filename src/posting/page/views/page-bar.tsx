@@ -1,16 +1,24 @@
 import type { ReactNode } from 'react'
+import type { PageAddress } from '../hooks/use-address'
+import { Quantity } from '../quantity'
 
-const PAGES = [{ name: 'Groups', href: '#/groups' }]
+interface PageBarProps {
+  address: PageAddress
+  /** Of the photos in no group. */
+  looseCount: number
+}
 
-/** A link to each page. Every address leads to the one there is, so it is always the current one. */
-export function PageBar(): ReactNode {
+/** A link to each page, with the current one marked. The page of a group counts as Groups. */
+export function PageBar({ address, looseCount }: PageBarProps): ReactNode {
+  const isUngrouped = address.page === 'ungrouped'
   return (
     <nav aria-label="Pages">
-      {PAGES.map(({ name, href }) => (
-        <a key={href} href={href} aria-current="page">
-          {name}
-        </a>
-      ))}
+      <a href="#/ungrouped" aria-current={isUngrouped ? 'page' : undefined}>
+        {`Ungrouped ${Quantity.writeNumber(looseCount)}`}
+      </a>
+      <a href="#/groups" aria-current={isUngrouped ? undefined : 'page'}>
+        Groups
+      </a>
     </nav>
   )
 }

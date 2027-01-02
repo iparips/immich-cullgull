@@ -7,6 +7,7 @@ const goTo = (hash: string) => window.history.replaceState(null, '', `/${hash}`)
 describe('useAddress', () => {
   it.each([
     ['#/groups/12', { page: 'group', postId: 12 }],
+    ['#/ungrouped', { page: 'ungrouped' }],
     ['#/groups', { page: 'groups' }],
     ['', { page: 'groups' }],
     ['#/groups/trams', { page: 'groups' }],

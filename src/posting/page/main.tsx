@@ -4,6 +4,7 @@ import { PostsApi } from '../page-api'
 import { App } from './views/app'
 import { ZonedTimes } from './zoned-times'
 import '../../shared/base.css'
+import '../../shared/grid.css'
 import './styles.css'
 
 const api = new PostsApi(new JsonClient(window.fetch.bind(window)))

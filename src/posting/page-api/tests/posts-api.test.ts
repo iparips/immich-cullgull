@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { JsonClient } from '../../../shared/page-client'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
+import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { aPostsView } from '../../testUtils/a-posts-view'
 import { PostsApi } from '../posts-api'
 
@@ -103,6 +104,17 @@ describe('PostsApi', () => {
 
     it("gives the picture's path, with its position, from getPhotoUrl", () => {
       expect(PostsApi.getPhotoUrl('key-1', 2)).toBe('/api/photos/key-1?position=2')
+    })
+
+    it('gives the path of a photo of the album, with the version of an edited one', () => {
+      const edited = aPhoto({ id: 'b', pictureVersion: 'A+ 1' })
+
+      expect(PostsApi.getAlbumPhotoUrl(aPhoto({ id: 'a' }), 'thumbnail')).toBe(
+        '/api/album-photos/a/thumbnail',
+      )
+      expect(PostsApi.getAlbumPhotoUrl(edited, 'preview')).toBe(
+        '/api/album-photos/b/preview?v=A%2B+1',
+      )
     })
 
     it("gives the server's message from readPhotoFailure when it refuses the picture", async () => {

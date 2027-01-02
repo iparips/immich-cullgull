@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
@@ -14,16 +14,10 @@ describe('GroupsPage', () => {
 
   afterEach(cleanup)
 
-  it('has a bar that links to Groups, as the current page', async () => {
+  it('is the current page when the address names none', async () => {
     renderPosts(anAlbumView())
 
-    const link = await within(await screen.findByRole('navigation')).findByRole('link')
-
-    expect([
-      link.textContent,
-      link.getAttribute('href'),
-      link.getAttribute('aria-current'),
-    ]).toEqual(['Groups', '#/groups', 'page'])
+    expect((await screen.findByRole('link', { current: 'page' })).textContent).toBe('Groups')
   })
 
   it('asks for an album, and disables "Refresh", when none is chosen', async () => {

@@ -12,6 +12,8 @@ export class GridScreen {
     /** Of the window, from the top of the first row. */
     readonly top: number,
     readonly height: number,
+    /** At the top of the window, by what the page keeps there while the grid scrolls. */
+    private readonly coveredHeight: number,
   ) {}
 
   static measure(list: HTMLElement, listing: GridListing): GridScreen {
@@ -23,6 +25,7 @@ export class GridScreen {
       new GridRows(listing.photoIds.length, columnCount, listing.monthStarts, cellHeight),
       -list.getBoundingClientRect().top,
       window.innerHeight,
+      parseFloat(style.getPropertyValue('--covered-height')) || 0,
     )
   }
 
@@ -42,7 +45,7 @@ export class GridScreen {
 
   isWhollyShown(index: number): boolean {
     const offset = this.getOffset(index)
-    return offset >= 0 && offset + this.rows.cellHeight <= this.height
+    return offset >= this.coveredHeight && offset + this.rows.cellHeight <= this.height
   }
 
   /** Whether any of the photo's cell would be in the window once scrolled that far. */
@@ -56,7 +59,7 @@ export class GridScreen {
    * headingHeight is room to leave above the cell.
    */
   getScrollTo(offset: number, headingHeight = 0): number {
-    const pastTop = offset - headingHeight - SPACE_ABOVE
+    const pastTop = offset - headingHeight - SPACE_ABOVE - this.coveredHeight
     const pastBottom = offset + this.rows.cellHeight + SPACE_BELOW - this.height
     return Math.min(pastTop, Math.max(pastBottom, 0))
   }
