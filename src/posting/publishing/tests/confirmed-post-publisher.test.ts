@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { PostingRefusal } from '../../models/posting-refusal'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
 import {
   aDatabaseWithTrams,
@@ -96,7 +97,7 @@ describe('ConfirmedPostPublisher', () => {
     })
 
     it('leaves the caption of a post that is publishing', async () => {
-      side.deliveries.begin(1, aPixelfedAccount(), 'Trams at night', 2)
+      side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt())
 
       await expect(side.confirmedPublisher.publish(1, confirm())).rejects.toThrow(
         PostingRefusal.locked(),

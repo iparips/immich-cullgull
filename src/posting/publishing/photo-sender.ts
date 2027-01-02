@@ -1,7 +1,7 @@
 import { AttemptFinder, type DeliveryRepository } from '../deliveries'
 import type { AccountReader, MediaUploader } from '../pixelfed'
 import { NewPost } from '../pixelfed/posts/models/new-post'
-import { ErrorCause, FailureMessages } from './failures'
+import { AttemptFaults, ErrorCause, FailureMessages } from './failures'
 import { AttemptFailure } from './models/attempt-failure'
 import type { PreparedFile } from './models/prepared-file'
 import type { PublishJob } from './models/publish-job'
@@ -51,7 +51,7 @@ export class PhotoSender {
     })
     if (profile.id === AttemptFinder.getLast(delivery).account.id) return
     const message = FailureMessages.describeOtherAccount(server)
-    throw new AttemptFailure('verify', message, 'another account')
+    throw new AttemptFailure('verify', message, 'another account', 'access')
   }
 
   private async upload(
@@ -68,7 +68,8 @@ export class PhotoSender {
       return mediaId
     } catch (error) {
       const message = FailureMessages.describePhoto(position, error, session.server)
-      throw new AttemptFailure('upload', message, ErrorCause.describe(error))
+      const fault = AttemptFaults.find('upload', error)
+      throw new AttemptFailure('upload', message, ErrorCause.describe(error), fault)
     }
   }
 }

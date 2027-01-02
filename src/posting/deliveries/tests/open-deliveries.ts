@@ -1,3 +1,4 @@
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { openTestDatabase } from '../../testUtils/open-test-database'
 import { RemotePost } from '../../pixelfed/posts/models/remote-post'
 import { DeliveryRepository } from '../delivery-repository'
@@ -14,8 +15,12 @@ export function openDeliveries(): DeliveryRepository {
 }
 
 /** Begins the post, and returns the ID of its attempt. */
-export function beginPost(deliveries: DeliveryRepository, postId = 1): number {
-  const { attempts } = deliveries.begin(postId, ADA, 'Trams at night', 2)
+export function beginPost(
+  deliveries: DeliveryRepository,
+  postId = 1,
+  scheduledFor: string | null = null,
+): number {
+  const { attempts } = deliveries.begin(postId, ADA, aNewAttempt({ scheduledFor }))
   return attempts[attempts.length - 1].id
 }
 

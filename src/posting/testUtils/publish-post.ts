@@ -1,5 +1,5 @@
 import type { DeliveryRepository } from '../deliveries'
-import { aNewUpload } from './a-delivery'
+import { aNewAttempt, aNewUpload } from './a-delivery'
 
 /** Begins an attempt that uploads those photos. Gives its ID. */
 export function sendPhotos(
@@ -8,7 +8,11 @@ export function sendPhotos(
   assetIds: readonly string[],
 ): number {
   const account = { server: 'https://pixelfed.example', id: '1', username: 'ada' }
-  const { attempts } = deliveries.begin(postId, account, 'Trams at night', assetIds.length)
+  const { attempts } = deliveries.begin(
+    postId,
+    account,
+    aNewAttempt({ photoCount: assetIds.length }),
+  )
   const attemptId = attempts[attempts.length - 1].id
   assetIds.forEach((assetId, index) =>
     deliveries.saveUpload(attemptId, aNewUpload({ position: index + 1, assetId })),

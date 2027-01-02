@@ -7,6 +7,7 @@ import { DeliveryRepository } from '../../deliveries'
 import { PostRepository } from '../../groups'
 import { TokenCipher } from '../../secrets'
 import { PostingConfig, type PostingServer } from '../../server'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 import type { SqlDatabase } from '../../store'
@@ -108,7 +109,7 @@ describe('PostingServerFactory', () => {
       await connect(database, 'eve')
       const postId = new PostRepository(database).savePost(TRAMS, 'Trams')
       const ada = { server: 'https://pixelfed.example', id: '2', username: 'ada' }
-      new DeliveryRepository(database, Date.now).begin(postId, ada, 'Trams at night', 1)
+      new DeliveryRepository(database, Date.now).begin(postId, ada, aNewAttempt())
 
       await checker.recover()
 

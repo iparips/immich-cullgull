@@ -117,6 +117,24 @@ describe('DeliveryRepository', () => {
     })
   })
 
+  describe('the fault of a failure', () => {
+    const findFault = () => deliveries.findDelivery(1)?.fault
+
+    beforeEach(() => {
+      deliveries.markFailed(1, attemptId, 'No', 'server')
+    })
+
+    it('is kept with the failure', () => {
+      expect(findFault()).toBe('server')
+    })
+
+    it('is cleared when the post is begun again', () => {
+      beginPost(deliveries)
+
+      expect(findFault()).toBeNull()
+    })
+  })
+
   describe('markUnknown', () => {
     it('keeps the doubt', () => {
       deliveries.markUnknown(1, attemptId, doubt)

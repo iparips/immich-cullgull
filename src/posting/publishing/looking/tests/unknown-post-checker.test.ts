@@ -5,6 +5,7 @@ import { DeliveryRepository } from '../../../deliveries'
 import { PixelfedSession } from '../../../pixelfed/models/pixelfed-session'
 import { RemotePost } from '../../../pixelfed/posts/models/remote-post'
 import type { SqlDatabase } from '../../../store'
+import { aNewAttempt } from '../../../testUtils/a-delivery'
 import { aPixelfedAccount } from '../../../testUtils/a-pixelfed-account'
 import { openTestDatabase } from '../../../testUtils/open-test-database'
 import type { PublishedRecorder } from '../../published-recorder'
@@ -40,7 +41,7 @@ describe('UnknownPostChecker', () => {
     >[0]
     return new UnknownPostChecker(steps, deliveries, new PublishingLogger(logger))
   }
-  const begin = (postId: number) => deliveries.begin(postId, ADA, 'Trams', 1).attempts.at(-1)!.id
+  const begin = (postId: number) => deliveries.begin(postId, ADA, aNewAttempt()).attempts.at(-1)!.id
 
   /** Post 1 is unknown, and its account is connected. */
   beforeEach(() => {
@@ -75,6 +76,7 @@ describe('UnknownPostChecker', () => {
       expect(deliveries.findDelivery(1)).toMatchObject({
         state: 'failed',
         failure: 'Pixelfed does not have this post. You can publish it again.',
+        fault: 'absent',
       })
     })
 

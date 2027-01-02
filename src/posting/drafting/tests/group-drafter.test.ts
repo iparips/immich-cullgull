@@ -8,6 +8,7 @@ import {
   type DraftingSide,
   saveGroup,
 } from '../../testUtils/a-drafting-side'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 
 describe('GroupDrafter', () => {
@@ -130,7 +131,7 @@ describe('GroupDrafter', () => {
     })
 
     it('asks nothing when the group is locked', async () => {
-      side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 2)
+      side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt())
 
       await side.drafter.draftOpened(1)
 

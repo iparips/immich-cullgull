@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { ImmichError } from '../../../shared/immich'
 import type { SqlDatabase } from '../../store'
-import { aNewUpload } from '../../testUtils/a-delivery'
+import { aNewAttempt, aNewUpload } from '../../testUtils/a-delivery'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 import {
   aDatabaseWithTrams,
@@ -105,7 +105,11 @@ describe('AttemptRunner', () => {
       await publish()
 
       expect(server.routes).toEqual([])
-      expect(findPost()).toMatchObject({ state: 'failed', failure: 'Could not reach Immich.' })
+      expect(findPost()).toMatchObject({
+        state: 'failed',
+        failure: 'Could not reach Immich.',
+        fault: 'server',
+      })
       expect(side.logger.error).toHaveBeenCalledWith(
         'Publish failed: post 1, at prepare, no answer',
       )
@@ -117,9 +121,10 @@ describe('AttemptRunner', () => {
       await publish()
 
       expect(server.routes).toEqual([VERIFY])
-      expect(findPost()?.failure).toBe(
-        'pixelfed.example says this access is for another account. Connect yours again.',
-      )
+      expect(findPost()).toMatchObject({
+        failure: 'pixelfed.example says this access is for another account. Connect yours again.',
+        fault: 'access',
+      })
     })
 
     it('fails before any upload when the token is refused', async () => {
@@ -143,6 +148,7 @@ describe('AttemptRunner', () => {
       expect(findPost()).toMatchObject({
         state: 'failed',
         failure: 'Photo 2 was not sent. pixelfed.example said: Storage is full.',
+        fault: 'group',
       })
     })
 
@@ -219,7 +225,7 @@ describe('AttemptRunner', () => {
   })
 
   it('is published under the earlier attempt whose media the post holds', async () => {
-    const attemptId = side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 2).attempts[0].id
+    const attemptId = side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt()).attempts[0].id
     side.deliveries.saveUpload(attemptId, aNewUpload({ mediaId: '5' }))
     side.deliveries.markFailed(1, attemptId, 'No')
     server.answerNext(CREATE, () => Response.json({ id: '77', media_attachments: [{ id: '5' }] }))

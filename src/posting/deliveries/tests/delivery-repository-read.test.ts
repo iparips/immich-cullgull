@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aNewUpload } from '../../testUtils/a-delivery'
 import type { DeliveryRepository } from '../delivery-repository'
-import { beginOneInEachState, beginPost, openDeliveries } from './open-deliveries'
+import { aRemotePost, beginOneInEachState, beginPost, openDeliveries } from './open-deliveries'
 
 describe('DeliveryRepository', () => {
   let deliveries: DeliveryRepository
@@ -36,6 +36,38 @@ describe('DeliveryRepository', () => {
         { postId: 1, media: [[]] },
         { postId: 2, media: [['5', '6'], ['7']] },
       ])
+    })
+  })
+
+  describe('findByPostingTime', () => {
+    const SIX = '2027-01-02T17:00:00.000Z'
+    const findPostId = () => deliveries.findByPostingTime(SIX)?.postId ?? null
+
+    it('gives null when no attempt serves it', () => {
+      beginPost(deliveries, 1, '2027-01-03T17:00:00.000Z')
+
+      expect(findPostId()).toBeNull()
+    })
+
+    it('gives the published one when another failed for it', () => {
+      deliveries.markFailed(2, beginPost(deliveries, 2, SIX), 'No')
+      deliveries.markPublished(1, beginPost(deliveries, 1, SIX), aRemotePost())
+
+      expect(findPostId()).toBe(1)
+    })
+
+    it('gives null when the post that served it was then sent by hand', () => {
+      deliveries.markFailed(1, beginPost(deliveries, 1, SIX), 'No')
+      beginPost(deliveries, 1)
+
+      expect(findPostId()).toBeNull()
+    })
+
+    it('gives the one sent last when two failed for it', () => {
+      deliveries.markFailed(2, beginPost(deliveries, 2, SIX), 'No')
+      deliveries.markFailed(1, beginPost(deliveries, 1, SIX), 'No')
+
+      expect(findPostId()).toBe(1)
     })
   })
 

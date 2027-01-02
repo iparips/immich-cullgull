@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { PixelfedSession } from '../../pixelfed/models/pixelfed-session'
 import { RemotePost } from '../../pixelfed/posts/models/remote-post'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
 import {
   aDatabaseWithTrams,
@@ -27,7 +28,7 @@ describe('PublishGuard', () => {
     const { caption, photos } = { ...content, ...fields }
     return new ConfirmedPost(username, 'pixelfed.example', new PostContent(caption, photos))
   }
-  const begin = () => side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 2).attempts[0].id
+  const begin = () => side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt()).attempts[0].id
   const publish = () =>
     side.deliveries.markPublished(1, begin(), new RemotePost('7', 'https://x.test', null, null))
 

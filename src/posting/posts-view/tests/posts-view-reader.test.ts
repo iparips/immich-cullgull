@@ -8,7 +8,7 @@ import { PhotoRecipe } from '../../photos'
 import { TagPattern } from '../../rules'
 import { TokenCipher } from '../../secrets'
 import type { SqlDatabase } from '../../store'
-import { aNewUpload } from '../../testUtils/a-delivery'
+import { aNewAttempt, aNewUpload } from '../../testUtils/a-delivery'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
@@ -48,7 +48,7 @@ describe('PostsViewReader', () => {
 
   const beginTrams = () => {
     const account = { server: 'https://pixelfed.example', id: '1', username: 'ada' }
-    return stores.deliveries.begin(1, account, 'Trams at night', 2).attempts[0].id
+    return stores.deliveries.begin(1, account, aNewAttempt()).attempts[0].id
   }
   const publishTrams = () =>
     stores.deliveries.markPublished(1, beginTrams(), {

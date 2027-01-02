@@ -1,5 +1,6 @@
 import type { AccountRepository } from '../accounts'
 import type { DeliveryRepository } from '../deliveries'
+import { NewAttempt } from '../deliveries/models/new-attempt'
 import type { AttemptRunner } from './attempt-runner'
 import type { UnknownPostChecker } from './looking'
 import type { ConfirmedPost } from './models/confirmed-post'
@@ -38,7 +39,11 @@ export class PostPublisher {
     const openedSession = await this.accounts.openSession()
     const plan = this.steps.guard.check(postId, openedSession, confirmed ?? null)
     const { account, session, caption, photos } = plan
-    const delivery = this.deliveries.begin(postId, account, caption, photos.length)
+    const delivery = this.deliveries.begin(
+      postId,
+      account,
+      new NewAttempt(caption, photos.length, null),
+    )
     return new PublishStarted(this.finish(new PublishJob(delivery, session, photos)))
   }
 

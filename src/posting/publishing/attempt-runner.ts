@@ -77,11 +77,11 @@ export class AttemptRunner {
     }
   }
 
-  private fail(job: PublishJob, { step, message, loggedCause }: AttemptFailure): void {
+  private fail(job: PublishJob, { step, message, loggedCause, fault }: AttemptFailure): void {
     const { postId } = job.delivery
     this.logger.logFailed(postId, step, loggedCause)
     this.saveEnd(postId, () =>
-      this.deliveries.markFailed(postId, AttemptRunner.getAttemptId(job), message),
+      this.deliveries.markFailed(postId, AttemptRunner.getAttemptId(job), message, fault),
     )
   }
 

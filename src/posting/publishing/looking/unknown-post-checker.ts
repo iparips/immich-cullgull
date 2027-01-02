@@ -98,6 +98,7 @@ export class UnknownPostChecker {
           postId,
           attemptId,
           'Pixelfed does not have this post. You can publish it again.',
+          'absent',
         )
       case 'unsure':
         return this.deliveries.markUnknown(postId, attemptId, outcome.doubt)
