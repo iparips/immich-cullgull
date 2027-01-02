@@ -9,11 +9,11 @@ updated: 2027-01-02
 
 Active.
 
-| Stage        | Reviewed   | Findings     |
-|--------------|------------|--------------|
-| Requirements | 2027-01-02 | 10: 10 fixed |
-| Design       | 2027-01-02 | 14: 14 fixed |
-| Build        | no         |              |
+| Stage        | Reviewed   | Findings               |
+|--------------|------------|------------------------|
+| Requirements | 2027-01-02 | 10: 10 fixed           |
+| Design       | 2027-01-02 | 14: 14 fixed           |
+| Build        | 2027-01-02 | 6: 3 fixed, 3 rejected |
 
 Mistral writes a caption, hashtags and alt text for each group, and the user reviews them. The Inbox lists what needs the user. Part of [posting to Pixelfed](../../index.md).
 
@@ -36,5 +36,8 @@ Mistral writes a caption, hashtags and alt text for each group, and the user rev
 - [9-review.md](2-design/9-review.md) - what the review of the design found
 - [1-prompt.md](2-design/1-prompt.md) - spent: it started the session that reviewed the requirements and wrote the design
 - [1-prompt.md](3-build/1-prompt.md) - spent: it started the build
-- [2-review-prompt.md](3-build/2-review-prompt.md) - starts the review of the build
+- [2-review-prompt.md](3-build/2-review-prompt.md) - spent: it started the review of the build
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build changed from the design, and what it checked
+- [4-review.md](3-build/4-review.md) - what the review of the build found and how each finding was settled
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, and the gaps
+- [6-pr-description.md](3-build/6-pr-description.md) - the text of the pull request

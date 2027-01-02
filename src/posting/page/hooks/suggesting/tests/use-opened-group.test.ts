@@ -33,11 +33,21 @@ describe('useOpenedGroup', () => {
     expect(openGroup.mock.calls).toEqual([[12], [12]])
   })
 
-  it('tells nothing of a locked group', () => {
+  describe('when the group is locked', () => {
     const delivery = { state: 'unknown', reason: null, checkAfter: null, progress: null } as const
 
-    const { openGroup } = renderOpened(aGroupOf(['a'], delivery))
+    it('tells nothing', () => {
+      const { openGroup } = renderOpened(aGroupOf(['a'], delivery))
 
-    expect(openGroup).not.toHaveBeenCalled()
+      expect(openGroup).not.toHaveBeenCalled()
+    })
+
+    it('tells the server once the lock goes', () => {
+      const { openGroup, rerender } = renderOpened(aGroupOf(['a'], delivery))
+
+      rerender(aGroupOf(['a'], { ...delivery, state: 'failed' }))
+
+      expect(openGroup.mock.calls).toEqual([[12]])
+    })
   })
 })

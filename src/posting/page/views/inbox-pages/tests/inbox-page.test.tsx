@@ -33,6 +33,14 @@ describe('InboxPage', () => {
     expect(link.className).toBe('button main')
   })
 
+  it('shows the first photo of a group, and its reason as a warning', async () => {
+    await renderInbox(anAlbumView({ groups }))
+    const [line] = within(screen.getByRole('main')).getAllByRole('listitem')
+
+    expect(line.querySelector('img')?.getAttribute('src')).toBe('/api/photos/key-1?position=1')
+    expect(within(line).getByText('Write a caption.').dataset.warns).toBe('true')
+  })
+
   it('connects to the same server from the line on access', async () => {
     const fake = await renderInbox(anAlbumView({ groups }), anAccountView({ state: 'expired' }))
     const [line] = within(screen.getByRole('main')).getAllByRole('listitem')

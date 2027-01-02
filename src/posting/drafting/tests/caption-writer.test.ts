@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PostPhoto } from '../../groups/models/post-photo'
 import { buildWriters } from '../../testUtils/a-drafting-side'
 import { aFoundPhoto } from '../../testUtils/a-found-photo'
@@ -10,6 +10,8 @@ import { DraftPlan } from '../models/draft-plan'
 
 describe('CaptionWriter', () => {
   describe('write', () => {
+    afterEach(() => vi.restoreAllMocks())
+
     const photos = ['a', 'b', 'past-the-limit'].map(
       (assetId) => new PostPhoto(aFoundPhoto({ assetId }), `Text of ${assetId}`),
     )
@@ -49,6 +51,14 @@ describe('CaptionWriter', () => {
 
       expect(mistral.questions[0].facts.lastText).toBe('Trams go by.')
       expect(JSON.stringify(mistral.questions)).not.toContain('Typed by me')
+    })
+
+    it('gives Mistral two minutes to answer', async () => {
+      const timeout = vi.spyOn(AbortSignal, 'timeout')
+
+      await buildWriters().writers.captions.write(buildPlan(null))
+
+      expect(timeout.mock.calls).toEqual([[120_000]])
     })
   })
 })

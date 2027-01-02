@@ -163,6 +163,16 @@ describe('GroupDrafter', () => {
       expect(side.readTexts()[2]).toBe('Alt text 3')
     })
 
+    it('leaves the other texts empty when their suggestions were undone', async () => {
+      await writeGroup()
+      side.texts.undo(1)
+      saveGroup(database, ['a', 'b', 'c'])
+
+      await side.drafter.draftAdded(1, ['c'])
+
+      expect(side.readTexts()).toEqual(['', '', '', 'Alt text 4'])
+    })
+
     it('asks nothing when the group was never drafted', async () => {
       await side.drafter.draftAdded(1, ['b'])
 

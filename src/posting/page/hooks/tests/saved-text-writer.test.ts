@@ -11,21 +11,27 @@ describe('SavedTextWriter.write', () => {
 
   it('puts another caption in the view, without its mark and no longer awaited', () => {
     const suggestion = aSuggestionView({ isCaptionSuggested: true, awaitedKeys: [null, 'a'] })
+    const before = aViewOf({ suggestion })
 
-    const view = SavedTextWriter.write(aViewOf({ suggestion }), 1, null, 'Typed')
+    const view = SavedTextWriter.write(before, 1, null, 'Typed')
 
-    const left = aSuggestionView({ awaitedKeys: ['a'] })
-    expect(view).toEqual(aViewOf({ caption: 'Typed', suggestion: left }))
+    const [group, otherGroup] = before.groups
+    const left = { ...suggestion, isCaptionSuggested: false, awaitedKeys: ['a'], awaitedCount: 1 }
+    const changed = { ...group, caption: 'Typed', suggestion: left }
+    expect(view).toEqual({ ...before, groups: [changed, otherGroup] })
   })
 
   it('puts another alt text on that photo alone, without its mark and no longer awaited', () => {
     const suggestion = aSuggestionView({ isCaptionSuggested: true, awaitedKeys: [null, 'a'] })
+    const before = aViewOf({ suggestion })
 
-    const view = SavedTextWriter.write(aViewOf({ suggestion }), 1, 'a', 'A tram')
+    const view = SavedTextWriter.write(before, 1, 'a', 'A tram')
 
-    const changed = { ...photos[0], altText: 'A tram', isSuggested: false }
-    const left = aSuggestionView({ isCaptionSuggested: true, awaitedKeys: [null] })
-    expect(view).toEqual(aViewOf({ photos: [changed, photos[1]], suggestion: left }))
+    const [group, otherGroup] = before.groups
+    const photo = { ...photos[0], altText: 'A tram', isSuggested: false }
+    const left = { ...suggestion, awaitedKeys: [null], awaitedCount: 1 }
+    const changed = { ...group, photos: [photo, photos[1]], suggestion: left }
+    expect(view).toEqual({ ...before, groups: [changed, otherGroup] })
   })
 
   it.each([

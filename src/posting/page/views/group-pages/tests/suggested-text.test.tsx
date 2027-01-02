@@ -38,6 +38,12 @@ describe('the suggested text of a group', () => {
     expect(fake.undoSuggestion).toHaveBeenCalledWith(12)
   })
 
+  it('has no mark beside Caption once it is reviewed', async () => {
+    await renderGroup({ suggestion: aSuggestionView({ isToReview: false }) })
+
+    expect(screen.queryByText('Suggested by Mistral. Not reviewed yet.')).toBeNull()
+  })
+
   it.each([
     [[null, 'a'], 'Mistral is writing. 2 texts to go.'],
     [[], 'Mistral is writing.'],
@@ -46,7 +52,7 @@ describe('the suggested text of a group', () => {
 
     await renderGroup({ suggestion })
 
-    expect(screen.getByText(line)).toBeDefined()
+    expect(screen.getByText(line).dataset.warns).toBe('false')
     expect(getButton('Suggest another').disabled).toBe(true)
     expect(screen.queryByRole('button', { name: 'Undo suggestion' })).toBeNull()
   })

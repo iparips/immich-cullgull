@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DraftPlan } from '../models/draft-plan'
 import { buildWriters } from '../../testUtils/a-drafting-side'
 import { aServerLimits } from '../../testUtils/a-pixelfed-account'
@@ -8,6 +8,8 @@ import { aSuggestion, aTextState } from '../../testUtils/a-suggestion'
 
 describe('AltTextWriter', () => {
   describe('write', () => {
+    afterEach(() => vi.restoreAllMocks())
+
     const photo = aPostPhoto('a')
     const limits = aServerLimits({ maxAltCharacters: 300, maxPhotoBytes: 9000 })
     const buildPlan = (lastSuggestion: string | null) => {
@@ -41,6 +43,14 @@ describe('AltTextWriter', () => {
       expect(mistral.questions.map(({ facts }) => facts)).toEqual([
         { title: 'Trams', longestText: 300, lastText: 'A tram' },
       ])
+    })
+
+    it('gives Mistral two minutes to answer', async () => {
+      const timeout = vi.spyOn(AbortSignal, 'timeout')
+
+      await buildWriters().writers.altTexts.write(buildPlan(null), photo)
+
+      expect(timeout.mock.calls).toEqual([[120_000]])
     })
   })
 })
