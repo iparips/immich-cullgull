@@ -57,7 +57,13 @@ function mockSuggesting(api: PostsApi, postsView: PostsView) {
 
 function mockQueue(api: PostsApi, postsView: PostsView) {
   return {
-    savePostingTimes: vi.spyOn(api, 'savePostingTimes').mockResolvedValue(postsView),
+    readQueue: vi.spyOn(api.queue, 'readQueue').mockResolvedValue(postsView.queue),
+    takeOutOfQueue: vi.spyOn(api.queue, 'takeOutOfQueue').mockResolvedValue(postsView),
+    saveQueueOrder: vi.spyOn(api.queue, 'saveQueueOrder').mockResolvedValue(postsView),
+    pauseQueue: vi.spyOn(api.queue, 'pauseQueue').mockResolvedValue(postsView),
+    resumeQueue: vi.spyOn(api.queue, 'resumeQueue').mockResolvedValue(postsView),
+    dismissRemoval: vi.spyOn(api.queue, 'dismissRemoval').mockResolvedValue(postsView),
+    savePostingTimes: vi.spyOn(api.queue, 'savePostingTimes').mockResolvedValue(postsView),
   }
 }
 

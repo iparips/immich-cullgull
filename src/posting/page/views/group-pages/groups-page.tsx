@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { PostsView } from '../../../wire/models/posts-view'
+import { QueuePlaces } from '../../queue-places'
 import { AlbumBar, type AlbumBarProps } from './album-bar'
 import { GroupList } from './group-list'
 
@@ -19,6 +20,8 @@ function describeStrays({ tagName, photoCount }: StrayTag, { tagPattern }: Posts
 export function GroupsPage(props: AlbumBarProps): ReactNode {
   const { view } = props
   const { album, groups, strayTags, tagPattern, limitsWarning } = view
+  const places = new QueuePlaces(view)
+  const openGroups = places.listOpen()
   return (
     <>
       <AlbumBar {...props} />
@@ -35,7 +38,15 @@ export function GroupsPage(props: AlbumBarProps): ReactNode {
           {`, or tag its photos like ${tagPattern.example} and press "Refresh".`}
         </p>
       )}
-      <GroupList groups={groups} />
+      {groups.length > 0 && openGroups.length === 0 && (
+        <p>
+          Every group is in the Queue.{' '}
+          <a className="button main" href="#/queue">
+            Open Queue
+          </a>
+        </p>
+      )}
+      <GroupList groups={openGroups} places={places} />
     </>
   )
 }

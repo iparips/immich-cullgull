@@ -742,3 +742,98 @@ kbd {
   gap: 8px;
   color: var(--text);
 }
+
+.queue {
+  display: grid;
+  gap: 10px;
+}
+
+.queue > .notice[data-warns='true'] {
+  border-left-color: var(--warning);
+}
+
+.removal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-left-color: var(--muted);
+}
+
+.queued {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.queued li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+}
+
+.queued li[data-dragged='true'] {
+  border-color: var(--accent);
+}
+
+/* Else dragging over a name selects it. */
+.queued:has([data-dragged='true']) {
+  user-select: none;
+}
+
+.queued:has([data-dragged='true']) .handle {
+  cursor: grabbing;
+}
+
+.queued .handle,
+.queued .more {
+  position: static;
+  border-color: transparent;
+  padding: 0 6px;
+  background: none;
+}
+
+.queued-name {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* In line with the others while it has no handle. */
+.queued-name:first-child {
+  padding-left: 42px;
+}
+
+.queued-name a {
+  justify-self: start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.queued-name a:hover {
+  text-decoration: underline;
+}
+
+.queued-name span {
+  font-size: 12px;
+}
+
+.queue-menu {
+  display: grid;
+  gap: 10px;
+}
+
+/* So low that it can open at its button. */
+.photo-menu:has(.queue-menu) {
+  --menu-width: 240px;
+  --menu-height: min(230px, 100vh - 16px);
+}

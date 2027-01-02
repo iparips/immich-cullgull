@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react'
-import type { AccountState } from '../../../wire/models/connection-view'
 import type { GroupView } from '../../../wire/models/posts-view'
+import { PageAccess } from '../../hooks/sending/page-access'
 import type { PageAccount, Publishing } from '../../hooks/sending/use-publishing'
 import type { ZonedTimes } from '../../zoned-times'
 import { DeliveryLine } from './delivery-line'
-
-const STATES_WITH_ACCESS: readonly (AccountState | undefined)[] = ['connected', 'expiring']
 
 interface PublishRowProps {
   group: GroupView
@@ -43,7 +41,7 @@ export function PublishRow(props: PublishRowProps): ReactNode {
 }
 
 function isReady({ account, hasProblem, isReordering }: PublishRowProps): boolean {
-  return !hasProblem && !isReordering && STATES_WITH_ACCESS.includes(account?.state)
+  return !hasProblem && !isReordering && PageAccess.isGranted(account)
 }
 
 function CheckButton({ publishing }: Pick<PublishRowProps, 'publishing'>): ReactNode {

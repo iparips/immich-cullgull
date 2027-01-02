@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { anAccountView } from '../../../../testUtils/a-pixelfed-account'
 import { aQueueView } from '../../../../testUtils/a-posts-view'
 import { ZonedTimes } from '../../../zoned-times'
 import { QueueText } from '../queue-text'
@@ -9,6 +10,100 @@ const TUESDAY = '2027-01-05T17:00:00.000Z'
 const WEDNESDAY = '2027-01-06T17:00:00.000Z'
 
 describe('QueueText', () => {
+  describe('describeTimes', () => {
+    it.each([
+      [[5, 1, 3], 'Monday, Wednesday and Friday at 18:00 Europe/Paris'],
+      [[0], 'Sunday at 18:00 Europe/Paris'],
+      [[0, 1, 2, 3, 4, 5, 6], 'Every day at 18:00 Europe/Paris'],
+      [[], 'No posting times yet.'],
+    ])('names the days %j from Monday', (weekdays, expected) => {
+      const saved = { weekdays, clockTime: '18:00', timeZone: 'Europe/Paris' }
+
+      expect(QueueText.describeTimes(saved)).toBe(expected)
+    })
+
+    it('says so when nothing was ever saved', () => {
+      expect(QueueText.describeTimes(null)).toBe('No posting times yet.')
+    })
+  })
+
+  describe('describeCount', () => {
+    it('counts the groups, and says when the last goes out', () => {
+      const view = aQueueView({ postIds: [1, 2], dates: [MONDAY, TUESDAY, WEDNESDAY] })
+
+      expect(QueueText.describeCount(view, times)).toBe(
+        '2 groups. The last goes out on Tue 5 January 2027, 18:00 Europe/Paris (UTC+1).',
+      )
+    })
+
+    it('only counts them while there are no dates', () => {
+      expect(QueueText.describeCount(aQueueView({ postIds: [1] }), times)).toBe('1 group.')
+    })
+
+    it('says how to queue one when there is none', () => {
+      expect(QueueText.describeCount(aQueueView({ dates: [MONDAY] }), times)).toBe(
+        'No group is queued. Approve one on its page, under Groups.',
+      )
+    })
+  })
+
+  describe('describePause', () => {
+    it.each([
+      [null, null],
+      ['user', 'Paused. Nothing goes out.'],
+      [
+        'access',
+        'Paused, since Cullgull has lost its access to Pixelfed. Connect again, and the Queue goes on.',
+      ],
+      [
+        'account',
+        'Paused, since another account is connected. Press "Resume" to post these groups to @ada on pixelfed.example.',
+      ],
+    ] as const)('says why when it is paused by %s', (pausedBy, expected) => {
+      expect(QueueText.describePause(aQueueView({ pausedBy }), anAccountView())).toBe(expected)
+    })
+
+    it('leaves the account out until it is read', () => {
+      expect(QueueText.describePause(aQueueView({ pausedBy: 'account' }), null)).toBe(
+        'Paused, since another account is connected. Press "Resume" to post these groups to it.',
+      )
+    })
+  })
+
+  describe('describeExpiry', () => {
+    const view = aQueueView({ postIds: [1, 2], dates: [MONDAY, TUESDAY, WEDNESDAY] })
+
+    it('warns when access ends before the last queued group goes out', () => {
+      const account = anAccountView({ expiresAt: '2027-01-05T10:00:00.000Z' })
+
+      expect(QueueText.describeExpiry(view, account, times)).toBe(
+        'Access to Pixelfed expires on 5 January 2027 Europe/Paris. Connect again before then, or the groups after it wait.',
+      )
+    })
+
+    it('says nothing when it ends later', () => {
+      const account = anAccountView({ expiresAt: '2027-01-06T10:00:00.000Z' })
+
+      expect(QueueText.describeExpiry(view, account, times)).toBeNull()
+    })
+
+    it('says nothing while there are no dates', () => {
+      expect(QueueText.describeExpiry(aQueueView({ postIds: [1] }), anAccountView(), times)).toBe(
+        null,
+      )
+    })
+  })
+
+  describe('describeRemoval', () => {
+    it('says when the group left, and why', () => {
+      const removal = { postId: 1, name: 'Trams', reason: 'A photo was edited.', removedAt: MONDAY }
+
+      expect(QueueText.describeRemoval(removal, 'It', times)).toBe(
+        'It left the Queue on Mon 4 January 2027, 18:00 Europe/Paris (UTC+1). A photo was edited.',
+      )
+    })
+  })
+
   describe('listUpcoming', () => {
     it('says when the next and the last of the queued groups go out', () => {
       const view = aQueueView({ postIds: [1, 2], dates: [MONDAY, TUESDAY, WEDNESDAY] })

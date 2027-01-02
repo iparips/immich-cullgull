@@ -8,15 +8,21 @@ interface PageBarProps {
   inboxCount: number
   /** Of the photos in no group. */
   looseCount: number
+  queuedCount: number
+  /** Whether the group that is open is queued. */
+  isOpenQueued: boolean
 }
 
-/** A link to each page, with the current one marked. The page of a group counts as Groups. */
-export function PageBar({ address, inboxCount, looseCount }: PageBarProps): ReactNode {
-  const current = address.page === 'group' ? 'groups' : address.page
+/** A link to each page, with the current one marked. The page of a group counts as Queue or Groups. */
+export function PageBar(props: PageBarProps): ReactNode {
+  const { address, inboxCount, looseCount, queuedCount, isOpenQueued } = props
+  const groupPage = isOpenQueued ? 'queue' : 'groups'
+  const current = address.page === 'group' ? groupPage : address.page
   const links = [
     { page: 'inbox', label: `Inbox ${Quantity.writeNumber(inboxCount)}` },
     { page: 'ungrouped', label: `Ungrouped ${Quantity.writeNumber(looseCount)}` },
     { page: 'groups', label: 'Groups' },
+    { page: 'queue', label: `Queue ${Quantity.writeNumber(queuedCount)}` },
     { page: 'history', label: 'History' },
     { page: 'settings', label: 'Settings' },
   ]

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import type { PostsApi } from '../../page-api'
+import type { PostsView } from '../../wire/models/posts-view'
 import { useGrouping } from '../hooks/grouping/use-grouping'
 import { useQueue } from '../hooks/queueing/use-queue'
 import { useMoveToHistory } from '../hooks/sending/use-move-to-history'
-import { useAddress } from '../hooks/use-address'
+import { type PageAddress, useAddress } from '../hooks/use-address'
 import { useConnection } from '../hooks/use-connection'
 import { usePosts } from '../hooks/use-posts'
 import { InboxLister } from '../inbox/inbox-lister'
+import { QueuePlaces } from '../queue-places'
 import type { ZonedTimes } from '../zoned-times'
 import { ConnectionPanel } from './connection-panel'
 import { CurrentPage } from './current-page'
@@ -37,15 +39,7 @@ export function App({ api, onApprove, times: browserTimes }: AppProps): ReactNod
       <ConnectionPanel
         connection={connection}
         times={times}
-        bar={
-          limits && (
-            <PageBar
-              address={address}
-              inboxCount={lines.length}
-              looseCount={view.loosePhotos.length}
-            />
-          )
-        }
+        bar={limits && <AppBar address={address} view={view} inboxCount={lines.length} />}
       />
       <main>
         {failure !== null && <p role="alert">{failure}</p>}
@@ -58,5 +52,22 @@ export function App({ api, onApprove, times: browserTimes }: AppProps): ReactNod
       </main>
       <GroupingNotice grouping={grouping} />
     </>
+  )
+}
+
+interface AppBarProps {
+  address: PageAddress
+  view: PostsView
+  inboxCount: number
+}
+
+function AppBar({ address, view, inboxCount }: AppBarProps): ReactNode {
+  const isOpenQueued = address.page === 'group' && new QueuePlaces(view).isQueued(address.postId)
+  return (
+    <PageBar
+      {...{ address, inboxCount, isOpenQueued }}
+      looseCount={view.loosePhotos.length}
+      queuedCount={view.queue.postIds.length}
+    />
   )
 }

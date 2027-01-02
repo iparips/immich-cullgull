@@ -15,7 +15,8 @@ describe('useAddress', () => {
     ['#/inbox', { page: 'inbox' }],
     ['', { page: 'inbox' }],
     ['#/groups/trams', { page: 'inbox' }],
-    ['#/queue', { page: 'inbox' }],
+    ['#/outbox', { page: 'inbox' }],
+    ['#/queue', { page: 'queue' }],
   ])('reads "%s" as %j', (hash, expected) => {
     goTo(hash)
 

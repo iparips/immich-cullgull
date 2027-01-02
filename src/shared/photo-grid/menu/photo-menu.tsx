@@ -5,7 +5,8 @@ import { useModal } from './use-modal'
 interface PhotoMenuProps {
   /** Names the photos it acts on, as its heading and for screen readers. */
   heading: string
-  target: PhotoMenuTarget
+  /** Where it opens. */
+  target: Pick<PhotoMenuTarget, 'x' | 'y'>
   onClose: () => void
   /** What the page offers to do with the photos. */
   children: ReactNode

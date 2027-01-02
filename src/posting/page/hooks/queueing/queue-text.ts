@@ -1,17 +1,84 @@
 import type { QueueView } from '../../../wire/models/queue-view'
 import { Quantity } from '../../quantity'
 import type { ZonedTimes } from '../../zoned-times'
+import type { PageAccount } from '../sending/use-publishing'
 
-/** What the pages say of the Queue. */
+/** From Monday. A weekday is 0 for Sunday, as the server has it. */
+const WEEK = [1, 2, 3, 4, 5, 6, 0]
+const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const DAY_LIST = new Intl.ListFormat('en-AU', { type: 'conjunction' })
+
+/** What the pages say of the Queue. TurnText says what the latest posting time did. */
 export class QueueText {
+  /** Such as Monday, Wednesday and Friday at 18:00 Europe/Paris. */
+  static describeTimes(times: QueueView['times']): string {
+    if (times === null || times.weekdays.length === 0) return 'No posting times yet.'
+    const { weekdays, clockTime, timeZone } = times
+    const names = WEEK.filter((day) => weekdays.includes(day)).map((day) => DAY_NAMES[day])
+    const days = names.length === WEEK.length ? 'Every day' : DAY_LIST.format(names)
+    return `${days} at ${clockTime} ${timeZone}`
+  }
+
+  static describeCount(view: QueueView, times: ZonedTimes): string {
+    const { length } = view.postIds
+    if (length === 0) return 'No group is queued. Approve one on its page, under Groups.'
+    const last = QueueText.findLastDate(view)
+    const count = `${Quantity.write(length, 'group')}.`
+    return last === null ? count : `${count} The last goes out on ${times.writeMoment(last)}.`
+  }
+
+  /** Null while it runs. */
+  static describePause({ pausedBy }: QueueView, account: PageAccount | null): string | null {
+    switch (pausedBy) {
+      case null:
+        return null
+      case 'user':
+        return 'Paused. Nothing goes out.'
+      case 'access':
+        return 'Paused, since Cullgull has lost its access to Pixelfed. Connect again, and the Queue goes on.'
+      case 'account': {
+        const place = account ? `@${account.username} on ${account.server}` : 'it'
+        return `Paused, since another account is connected. Press "Resume" to post these groups to ${place}.`
+      }
+    }
+  }
+
+  /** That access expires before the last date. Null when it does not. */
+  static describeExpiry(
+    view: QueueView,
+    account: PageAccount | null,
+    times: ZonedTimes,
+  ): string | null {
+    const last = QueueText.findLastDate(view)
+    if (last === null || account === null) return null
+    if (Date.parse(last) <= Date.parse(account.expiresAt)) return null
+    const day = times.writeDay(account.expiresAt)
+    return `Access to Pixelfed expires on ${day}. Connect again before then, or the groups after it wait.`
+  }
+
+  /** subject is the group's name, or It on its own page. */
+  static describeRemoval(
+    { reason, removedAt }: QueueView['removals'][number],
+    subject: string,
+    times: ZonedTimes,
+  ): string {
+    return `${subject} left the Queue on ${times.writeMoment(removedAt)}. ${reason}`
+  }
+
   /** The lines under the posting times in Settings. */
-  static listUpcoming({ pausedBy, postIds, dates }: QueueView, times: ZonedTimes): string[] {
+  static listUpcoming(view: QueueView, times: ZonedTimes): string[] {
+    const { pausedBy, postIds, dates } = view
     if (pausedBy !== null) return ['The Queue is paused.']
     if (dates.length === 0) return []
     const next = `One group goes out each time. Next: ${times.writeMoment(dates[0])}.`
-    if (postIds.length === 0) return [next]
+    const last = QueueText.findLastDate(view)
+    if (last === null) return [next]
     const groups = Quantity.write(postIds.length, 'group')
-    const last = times.writeMoment(dates[postIds.length - 1])
-    return [next, `With ${groups} queued, the last goes out on ${last}.`]
+    return [next, `With ${groups} queued, the last goes out on ${times.writeMoment(last)}.`]
+  }
+
+  /** Of the queued groups. Null without one, and without dates. */
+  private static findLastDate({ postIds, dates }: QueueView): string | null {
+    return dates[postIds.length - 1] ?? null
   }
 }

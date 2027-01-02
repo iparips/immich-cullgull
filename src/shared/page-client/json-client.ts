@@ -19,6 +19,11 @@ export class JsonClient {
     return (await response.json()) as T
   }
 
+  async putJson<T>(path: string, body: object): Promise<T> {
+    const response = await this.send(path, { method: 'PUT', body: JSON.stringify(body) })
+    return (await response.json()) as T
+  }
+
   /** Throws with the server's message when it refuses. */
   async send(path: string, init: RequestInit): Promise<Response> {
     const response = await this.fetchFn(path, init)

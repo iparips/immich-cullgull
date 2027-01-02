@@ -30,6 +30,13 @@ describe('JsonClient', () => {
     expect(answer).toEqual({ name: 'Trams' })
   })
 
+  it('sends the body as JSON by PUT from putJson', async () => {
+    const answer = await client.putJson('/api/things', { count: 2 })
+
+    expect(fetchFn).toHaveBeenCalledWith('/api/things', { method: 'PUT', body: '{"count":2}' })
+    expect(answer).toEqual({ name: 'Trams' })
+  })
+
   it("throws the server's message when it refuses", async () => {
     fetchFn.mockResolvedValue(Response.json({ message: 'Not now.' }, { status: 409 }))
 

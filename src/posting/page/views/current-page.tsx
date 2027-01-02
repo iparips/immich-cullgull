@@ -15,6 +15,7 @@ import { GroupPage } from './group-pages/group-page'
 import { GroupsPage } from './group-pages/groups-page'
 import { HistoryPage } from './history/history-page'
 import { InboxPage } from './inbox-pages/inbox-page'
+import { QueuePage } from './queue-pages/queue-page'
 import { SettingsPage } from './settings-pages/settings-page'
 import { UngroupedPage } from './ungrouped-pages/ungrouped-page'
 
@@ -38,16 +39,18 @@ interface CurrentPageProps {
 
 /** The page that the address names. */
 export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode {
-  const { api, posts, view, grouping, queue, times, connection, lines } = props
+  const { api, posts, view, limits, account, grouping, queue, times } = props
   switch (address.page) {
     case 'inbox':
-      return <InboxPage {...{ posts, view, connection, lines }} />
+      return <InboxPage {...props} />
     case 'groups':
       return <GroupsPage {...{ api, posts, view, times }} />
     case 'ungrouped':
       return <UngroupedPage {...{ posts, view, grouping, pattern, times }} />
     case 'history':
       return <HistoryPage history={view.history} openId={address.postId} times={times} />
+    case 'queue':
+      return <QueuePage {...{ posts, view, limits, account, queue, times }} />
     case 'settings':
       return (
         <SettingsPage

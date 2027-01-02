@@ -25,7 +25,9 @@ export function useReordering(
   const shown = PhotoOrder.buildFrom(photos)
   const { run, ...saving } = useSaving()
   const move = (assetId: string, index: number) => setOrder(shown.move(assetId, index))
-  const drag = useDrag((draggedId, overId) => move(draggedId, shown.assetIds.indexOf(overId)))
+  const drag = useDrag((draggedId, overId) => move(draggedId, shown.assetIds.indexOf(overId)), {
+    attribute: 'data-asset-id',
+  })
   const save = () => {
     // An order nobody changed stays by time, so that a later photo finds its place in it.
     const isChanged = !shown.isSameAs(PhotoOrder.buildFrom(savedPhotos))
