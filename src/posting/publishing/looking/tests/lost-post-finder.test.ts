@@ -69,6 +69,14 @@ describe('LostPostFinder', () => {
     expect(server.countRequests(LIST)).toBe(1)
   })
 
+  it('reads on past posts from less than a day before, for a server whose clock is behind', async () => {
+    const hourBehindMs = START_MS - 60 * MINUTE_MS
+    const { id } = server.addPost(hourBehindMs, ['5'])
+    Array.from({ length: 40 }, () => server.addPost(hourBehindMs))
+
+    expect(await find()).toMatchObject({ kind: 'found', post: { id } })
+  })
+
   it('is unsure after 25 pages without an end', async () => {
     Array.from({ length: 25 * 40 }, () => server.addPost(START_MS))
 

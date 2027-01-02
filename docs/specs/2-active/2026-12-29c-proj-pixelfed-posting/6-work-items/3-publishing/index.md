@@ -13,7 +13,7 @@ Active.
 |--------------|------------|------------------------------|
 | Requirements | 2027-01-02 | 12: 12 fixed                 |
 | Design       | 2027-01-02 | 40 in three rounds: 40 fixed |
-| Build        | no         |                              |
+| Build        | 2027-01-02 | 3: 2 fixed, 1 rejected       |
 
 "Publish now" sends a group to Pixelfed and never makes a second post of it. The history keeps the result. Part of [posting to Pixelfed](../../index.md), whose requirements it follows.
 
@@ -39,3 +39,5 @@ Active.
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build changed from the design, and what was checked
+- [4-review.md](3-build/4-review.md) - what the build review found and how each finding was settled
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, and the gaps

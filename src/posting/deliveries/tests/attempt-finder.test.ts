@@ -15,6 +15,13 @@ describe('AttemptFinder', () => {
     it('returns null when no attempt uploaded any', () => {
       expect(AttemptFinder.findByMedia(delivery, ['4'])).toBeNull()
     })
+
+    it('passes over an attempt on another server than the last, where the same ID is another photo', () => {
+      const account = { server: 'https://other.example', id: '1', username: 'ada' }
+      const moved = aDelivery({ attempts: [first, { ...second, account }] })
+
+      expect(AttemptFinder.findByMedia(moved, ['5'])).toBeNull()
+    })
   })
 
   describe('getLast', () => {
