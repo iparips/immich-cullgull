@@ -1,6 +1,11 @@
-import type { AlbumReader } from '../../../shared/immich'
+import type { AlbumReader, ImageReader } from '../../../shared/immich'
 import type { Logger } from '../../../shared/server'
-import type { GroupRefresher, PostRepository } from '../../groups'
+import type {
+  AlbumPhotoRepository,
+  GroupChanger,
+  GroupRefresher,
+  PostRepository,
+} from '../../groups'
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../../photos'
 import type { PostsViewReader } from '../../posts-view'
 
@@ -13,4 +18,7 @@ export interface PostServices {
   preparedReader: PreparedPhotoReader
   preparedRepository: PreparedPhotoRepository
   logger: Logger
+  groupChanger: GroupChanger
+  albumPhotos: AlbumPhotoRepository
+  imageReader: ImageReader
 }

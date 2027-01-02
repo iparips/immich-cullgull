@@ -1,4 +1,6 @@
+export { AlbumPhotoRoutes } from './routes/album-photo-routes'
 export { ConnectionRoutes } from './routes/connection-routes'
+export { GroupingRoutes } from './routes/grouping-routes'
 export { PhotoRoutes } from './routes/photo-routes'
 export { PostRoutes } from './routes/post-routes'
 export type { PostServices } from './routes/post-services'
