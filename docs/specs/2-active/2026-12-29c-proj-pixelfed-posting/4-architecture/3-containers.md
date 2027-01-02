@@ -66,7 +66,7 @@ Arrows: uses-relationship (client to supplier), labelled with the technology.
 
 Colours: Green: built, at least in part. Purple: a later milestone. Grey: a person, or an outside system. The pale boxes only show where things run or are kept.
 
-- Partly built: the Posts page and the database hold the Pixelfed account, the album with its photos, and the groups with their titles and text, and the History.
+- Partly built: the Posts page and the database hold the Pixelfed account, the album with its photos, the groups with their titles and text, the Queue, the posting times, and the History.
 - Each page keeps its own browser storage, since the browser keeps them apart by address.
 - Culling and posting run in one process, with an Immich key each. The posting album is the only link between them.
 - The key file stays outside the state folder, so a copy of the database alone gives no secrets away.

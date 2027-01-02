@@ -7,7 +7,7 @@ export function GroupingNotice({ grouping }: { grouping: Grouping }): ReactNode 
   if (report === null) return null
   const { text, problem } = report
   return (
-    <div className="grouping-notice" data-warns={problem !== null}>
+    <div className="foot-notice" data-warns={problem !== null}>
       <div>
         {text !== null && <p role="status">{text}</p>}
         {problem !== null && <p role="alert">{problem}</p>}

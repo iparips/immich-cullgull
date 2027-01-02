@@ -38,7 +38,7 @@ It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md), [Group
 5. AttemptRunner (Posting, new) has every picture prepared, reads the account, uploads each photo, then makes the post.
 6. The post ends as published, failed or unknown. Once it is published, the prepared files that no group uses are deleted. When it is unknown, UnknownPostChecker (Posting, new) looks for it at once.
 
-Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation, and [the schedule will use them](02-double-posts.md#what-the-schedule-will-use).
+Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation, and [the schedule uses them](02-double-posts.md#what-the-schedule-uses).
 
 ## Behaviour Change
 

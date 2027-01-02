@@ -18,7 +18,7 @@ What two or more features of posting use, and the one package in [4-components.m
 | Which text Mistral wrote, and what was reviewed | suggestions | Suggested text and Inbox | Queue and schedule                                       |
 | Whether Mistral fills in new groups             | settings    | Suggested text and Inbox | Settings                                                 |
 | Posting days, time and time zone                | settings    | Queue and schedule       | Every page that shows a time                             |
-| Approved groups and their order                 | schedule    | Queue and schedule       | Suggested text and Inbox                                 |
+| Approved groups and their order                 | queue       | Queue and schedule       | Suggested text and Inbox                                 |
 | Immich key and tag pattern                      | settings    | Settings                 | Groups and captions, Ungrouped, Queue and schedule       |
 
 - Until Settings is built, the key comes from .env and the tag pattern is fixed in groups.

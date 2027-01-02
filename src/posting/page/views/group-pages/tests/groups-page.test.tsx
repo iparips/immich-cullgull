@@ -1,14 +1,14 @@
 import { cleanup, fireEvent, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
-import { aGroupView, aPhotoView } from '../../../../testUtils/a-posts-view'
+import { aGroupView, aPhotoView, aQueueView } from '../../../../testUtils/a-posts-view'
 import { anAlbumView, renderPosts } from './render-posts'
 import type { DeliveryView } from '../../../../wire/models/delivery-view'
 import type { GroupView } from '../../../../wire/models/posts-view'
 
 const anAlbum = (id: string, name: string) => ({ id, name, photoCount: 1, createdAt: '2026-05-01' })
 const tagged = (assetId: string) => aPhotoView({ assetId, otherTags: ['cullgull/2026-12/boats'] })
-const settled = { reason: null, checkAfter: null, progress: null }
+const settled = { reason: null, fault: null, checkAfter: null, progress: null }
 const aProgress = (sentPhotos: number, isCreating: boolean): DeliveryView => ({
   ...settled,
   state: 'publishing',
@@ -180,5 +180,41 @@ describe('GroupsPage', () => {
 
     expect(text.dataset.warns).toBe(warns)
     expect(text.closest('a')?.getAttribute('href')).toBe('#/groups/12')
+  })
+
+  describe('with a Queue', () => {
+    const groups = [1, 2].map((postId) => aGroupView({ postId, title: `Group ${postId}` }))
+
+    it('leaves the queued groups out', async () => {
+      renderPosts(anAlbumView({ groups, queue: aQueueView({ postIds: [1] }) }), '#/groups')
+
+      await screen.findByText('Group 2')
+
+      expect(screen.queryByText('Group 1')).toBeNull()
+      expect(screen.queryByRole('link', { name: 'Open Queue' })).toBeNull()
+    })
+
+    it('marks one that left by itself', async () => {
+      const removal = {
+        postId: 2,
+        name: 'Group 2',
+        reason: 'No',
+        removedAt: '2027-01-01T09:42:00Z',
+      }
+      renderPosts(anAlbumView({ groups, queue: aQueueView({ removals: [removal] }) }), '#/groups')
+
+      const text = await screen.findByText(', left the Queue')
+
+      expect(text.dataset.warns).toBe('true')
+      expect(text.closest('a')?.getAttribute('href')).toBe('#/groups/2')
+    })
+
+    it('leads to the Queue when every group is in it', async () => {
+      renderPosts(anAlbumView({ groups, queue: aQueueView({ postIds: [1, 2] }) }), '#/groups')
+
+      await screen.findByText('Every group is in the Queue.')
+
+      expect(screen.getByRole('link', { name: 'Open Queue' }).getAttribute('href')).toBe('#/queue')
+    })
   })
 })

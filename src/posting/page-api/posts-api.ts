@@ -8,6 +8,7 @@ import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
 import type { PublishRequest } from '../wire/models/publish-request'
 import type { SuggestionRequest } from '../wire/models/suggestion-request'
+import { QueueApi } from './queue-api'
 
 /**
  * Calls the page's own server. Every method throws with the server's message when it refuses.
@@ -16,7 +17,11 @@ import type { SuggestionRequest } from '../wire/models/suggestion-request'
  * - Cullgull's server: reads, writes
  */
 export class PostsApi {
-  constructor(private readonly client: JsonClient) {}
+  readonly queue: QueueApi
+
+  constructor(private readonly client: JsonClient) {
+    this.queue = new QueueApi(client)
+  }
 
   readConnection(): Promise<ConnectionView> {
     return this.client.readJson('/api/connection')
@@ -34,10 +39,8 @@ export class PostsApi {
     return this.client.readJson('/api/posts')
   }
 
-  async chooseAlbum({ id, name }: NamedAlbum): Promise<PostsView> {
-    const body = JSON.stringify({ id, name })
-    const response = await this.client.send('/api/album', { method: 'PUT', body })
-    return (await response.json()) as PostsView
+  chooseAlbum({ id, name }: NamedAlbum): Promise<PostsView> {
+    return this.client.putJson('/api/album', { id, name })
   }
 
   refresh(): Promise<PostsView> {
@@ -52,10 +55,8 @@ export class PostsApi {
     return this.saveText(`/api/posts/${postId}/photos/${assetId}/alt-text`, { altText })
   }
 
-  async saveOrder(postId: number, assetIds: readonly string[]): Promise<PostsView> {
-    const body = JSON.stringify({ assetIds })
-    const response = await this.client.send(`/api/posts/${postId}/order`, { method: 'PUT', body })
-    return (await response.json()) as PostsView
+  saveOrder(postId: number, assetIds: readonly string[]): Promise<PostsView> {
+    return this.client.putJson(`/api/posts/${postId}/order`, { assetIds })
   }
 
   makeGroup({ title, slug }: GroupName, assetIds: readonly string[]): Promise<GroupingAnswer> {

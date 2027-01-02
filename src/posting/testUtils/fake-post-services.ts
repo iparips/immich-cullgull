@@ -6,8 +6,10 @@ import type { AlbumPhotoRepository, GroupChanger, GroupRefresher, PostRepository
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import type { PostsViewReader } from '../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../publishing'
+import type { QueueRepository, QueueSwitch, QueueViewReader } from '../queue'
+import type { QueueApprover } from '../schedule'
 import type { PostServices } from '../server'
-import type { SuggestionSettings } from '../settings'
+import type { PostingTimesRepository, SuggestionSettings } from '../settings'
 import type { SuggestionRepository, TextRepository } from '../suggestions'
 
 const buildReaders = () => ({
@@ -55,11 +57,30 @@ const buildSuggesting = () => ({
   },
 })
 
+const buildQueue = () => ({
+  queue: {
+    arrange: vi.fn<QueueRepository['arrange']>(),
+    remove: vi.fn<QueueRepository['remove']>(),
+    isQueued: vi.fn<QueueRepository['isQueued']>().mockReturnValue(false),
+    markEdited: vi.fn<QueueRepository['markEdited']>(),
+    dismiss: vi.fn<QueueRepository['dismiss']>(),
+  },
+  queueSwitch: {
+    pause: vi.fn<QueueSwitch['pause']>(),
+    resume: vi.fn<QueueSwitch['resume']>(),
+    restart: vi.fn<QueueSwitch['restart']>(),
+  },
+  queueView: { read: vi.fn<QueueViewReader['read']>() },
+  approver: { approve: vi.fn<QueueApprover['approve']>() },
+  postingTimes: { save: vi.fn<PostingTimesRepository['save']>() },
+})
+
 /** Each service the controllers call, as mocks. No post is locked. */
 export function aFakePostServices() {
   const mocks = {
     ...buildReaders(),
     ...buildPublishing(),
+    ...buildQueue(),
     groupChanger: buildGroupChanger(),
     refresher: {
       choose: vi.fn<GroupRefresher['choose']>(),

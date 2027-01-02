@@ -1,10 +1,16 @@
 import { BadRequest, type Logger } from '../../../shared/server'
 import type { AccountConnector, AccountStatusReader, SignInRepository } from '../../accounts'
+import type { QueueSwitch } from '../../queue'
 import type { ConnectionView } from '../../wire/models/connection-view'
 import type { PostingRoute } from './posting-route'
 
 const NO_CONTENT = 204
 const SEE_OTHER = 303
+
+export interface AfterSignIn {
+  logger: Logger
+  queueSwitch: QueueSwitch
+}
 
 /**
  * Answers requests to connect the account, and tells the page about it.
@@ -30,7 +36,7 @@ export class ConnectionController {
     private readonly connector: AccountConnector,
     private readonly statusReader: AccountStatusReader,
     private readonly signIns: SignInRepository,
-    private readonly logger: Logger,
+    private readonly after: AfterSignIn,
   ) {}
 
   private async readConnection(): Promise<Response> {
@@ -51,8 +57,13 @@ export class ConnectionController {
 
   private async finishSignIn(request: Request): Promise<Response> {
     const account = await this.connector.finish(new URL(request.url).searchParams)
-    if (account !== null) this.logger.info(`Pixelfed connected: account ${account.id}`)
+    if (account !== null) this.handleConnected(account.id)
     return ConnectionController.buildRedirect('/')
+  }
+
+  private handleConnected(accountId: string): void {
+    this.after.logger.info(`Pixelfed connected: account ${accountId}`)
+    this.after.queueSwitch.handleSignIn()
   }
 
   private static buildRedirect(location: string): Response {

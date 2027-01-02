@@ -76,6 +76,7 @@ describe('UngroupedPage, with published photos and closed groups', () => {
   const aDelivery = (state: DeliveryView['state']): DeliveryView => ({
     state,
     reason: null,
+    fault: null,
     checkAfter: null,
     progress: null,
   })

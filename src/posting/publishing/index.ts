@@ -1,6 +1,9 @@
 /*
  * ConfirmedPostPublisher
- *   +--> PublishGuard, PostPublisher
+ *   +--> ConfirmedTextSaver, PostPublisher
+ *   +--> suggestions.TextRepository --> [Posting database]
+ * ConfirmedTextSaver
+ *   +--> PublishGuard
  *   +--> suggestions.TextRepository --> [Posting database]
  * PostPublisher
  *   +--> PublishGuard, AttemptRunner, looking.UnknownPostChecker
@@ -24,6 +27,8 @@
  */
 export { AttemptRunner } from './attempt-runner'
 export { ConfirmedPostPublisher } from './confirmed-post-publisher'
+export { ConfirmedTextSaver } from './confirmed-text-saver'
+export { ErrorCause } from './failures'
 export { LostPostFinder, UnknownPostChecker } from './looking'
 export { PhotoSender } from './photo-sender'
 export { PostPublisher } from './post-publisher'

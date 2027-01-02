@@ -58,7 +58,7 @@ It lists the approved groups in the order they go out, each with its date and ti
 
 1. Cullgull reads the album again, and takes the first group in the Queue.
 2. A group that something stops goes back to Groups with the reason, and the next one is tried.
-3. A group whose text or order was changed in the last five minutes waits until five minutes after the last change, per [D17](3-decisions.md).
+3. A group whose text or order was changed after its approval, and in the last five minutes, waits until five minutes after the last change, per [D17](3-decisions.md).
 4. The group is published as "Publish now" would, with the same protection against double posts, and moves to the History.
 
 One posting time publishes one group at most. That holds through a restart at any moment, a sleeping computer, a clock change, a retry, and "Publish now" pressed at the same moment. The page need not be open, but the computer must be awake and Cullgull running.
@@ -69,7 +69,7 @@ One posting time publishes one group at most. That holds through a restart at an
 - A server is at fault, and it is certain that nothing was posted: Cullgull tries again 5 minutes, 30 minutes and 2 hours after the first try. That covers a server that cannot be reached or reports an error of its own, and an Immich that rejects the key. It also covers a stop of Cullgull before the final request.
 - After the last try the group stays first in the Queue as unsent, and goes out at the next posting time. The Queue says what was wrong and since when, per [D16](3-decisions.md).
 - The group is at fault: it goes back to Groups as failed. That covers a post the server refuses, and a photo that cannot be prepared. Nothing else goes out at that time, and the others keep theirs.
-- The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post at the same three times, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again at once. Still unsure at the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
+- The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post at the same three times, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again at once, or at the next of those times when Cullgull had been stopped meanwhile. Still unsure at the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
 - The next posting time comes before the last try, say after a long sleep: it starts afresh. A lost post is looked for first.
 - Access to Pixelfed has expired, was withdrawn or cannot be read: the Queue pauses itself and keeps its order. It starts again when the user connects the same account, unless the user had pressed "Pause".
 - The user connects another account while groups are queued: the Queue pauses until "Resume", so that nothing goes to that account unasked.

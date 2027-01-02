@@ -5,14 +5,16 @@ import { LoosePhotoReader } from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
 import { PhotoRecipe } from '../../photos'
+import { ApprovedPhotos } from '../../queue'
 import { TagPattern } from '../../rules'
 import { TokenCipher } from '../../secrets'
 import type { SqlDatabase } from '../../store'
-import { aNewUpload } from '../../testUtils/a-delivery'
+import { aNewAttempt, aNewUpload } from '../../testUtils/a-delivery'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
 import { openTestDatabase } from '../../testUtils/open-test-database'
+import { buildQueueParts, type TestQueueParts } from '../../testUtils/queue-parts'
 import { buildViewStores } from '../../testUtils/view-stores'
 import { PostsViewReader, type ViewStores } from '../posts-view-reader'
 
@@ -28,11 +30,21 @@ const tagPattern = {
   example: 'cullgull/2026-12/lisbon-trams',
 }
 
+const NO_QUEUE = {
+  postIds: [],
+  dates: [],
+  times: null,
+  pausedBy: null,
+  removals: [],
+  turn: null,
+}
+
 describe('PostsViewReader', () => {
   let database: SqlDatabase
   let accounts: AccountRepository
   let stores: ViewStores
   let reader: PostsViewReader
+  let queueParts: TestQueueParts
   const saveAlbum = () => {
     stores.posts.savePost(TRAMS, 'Trams')
     stores.posts.saveFound([aFoundGroup({ tagName: TRAMS, photos: [a, b], videoCount: 2 })])
@@ -48,7 +60,7 @@ describe('PostsViewReader', () => {
 
   const beginTrams = () => {
     const account = { server: 'https://pixelfed.example', id: '1', username: 'ada' }
-    return stores.deliveries.begin(1, account, 'Trams at night', 2).attempts[0].id
+    return stores.deliveries.begin(1, account, aNewAttempt()).attempts[0].id
   }
   const publishTrams = () =>
     stores.deliveries.markPublished(1, beginTrams(), {
@@ -62,6 +74,7 @@ describe('PostsViewReader', () => {
     database = openTestDatabase()
     accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
     stores = buildViewStores(database, true)
+    queueParts = buildQueueParts({ database, accounts, ...stores }, Date.now)
     const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     reader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   })
@@ -88,6 +101,7 @@ describe('PostsViewReader', () => {
         limitsWarning: null,
         history: [],
         mistral: { hasKey: true, isOn: true },
+        queue: NO_QUEUE,
       })
     })
 
@@ -114,6 +128,7 @@ describe('PostsViewReader', () => {
         limitsWarning: null,
         history: [],
         mistral: { hasKey: true, isOn: true },
+        queue: NO_QUEUE,
       })
     })
 
@@ -128,6 +143,15 @@ describe('PostsViewReader', () => {
           readAt: '2027-01-01T10:00:00.000Z',
           strayTags: [{ tagName: 'cullgull/trams', photoCount: 3 }],
         })
+      })
+
+      it('has a queued group in the Queue, and still among the groups', () => {
+        queueParts.queue.add(1, new ApprovedPhotos({ a: 'AAAA', b: 'AAAA' }), null)
+
+        const { groups, queue } = reader.read()
+
+        expect(queue.postIds).toEqual([1])
+        expect(groups.map(({ postId }) => postId)).toEqual([1])
       })
 
       it('reads each group with its names, its text and a key for each photo', () => {

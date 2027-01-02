@@ -2,7 +2,7 @@ import { AttemptFinder, type DeliveryRepository } from '../deliveries'
 import { type PostCreator, ServerAddress } from '../pixelfed'
 import type { NewPost } from '../pixelfed/posts/models/new-post'
 import type { RemotePost } from '../pixelfed/posts/models/remote-post'
-import { ErrorCause } from './error-cause'
+import { ErrorCause } from './failures'
 import { AttemptFailure } from './models/attempt-failure'
 import type { PublishJob } from './models/publish-job'
 import type { PhotoSender } from './photo-sender'
@@ -77,11 +77,11 @@ export class AttemptRunner {
     }
   }
 
-  private fail(job: PublishJob, { step, message, loggedCause }: AttemptFailure): void {
+  private fail(job: PublishJob, { step, message, loggedCause, fault }: AttemptFailure): void {
     const { postId } = job.delivery
     this.logger.logFailed(postId, step, loggedCause)
     this.saveEnd(postId, () =>
-      this.deliveries.markFailed(postId, AttemptRunner.getAttemptId(job), message),
+      this.deliveries.markFailed(postId, AttemptRunner.getAttemptId(job), message, fault),
     )
   }
 

@@ -4,27 +4,30 @@ import { AccessLine } from '../access-line'
 import { GroupContents } from '../group-contents'
 import type { PageAccount } from '../hooks/sending/use-publishing'
 import { Quantity } from '../quantity'
+import { QueuePlaces } from '../queue-places'
 import type { ZonedTimes } from '../zoned-times'
 import { GroupReasonFinder } from './group-reason-finder'
+import type { GroupReason } from './group-reason'
 import { InboxLine } from './inbox-line'
+import { QueueLines } from './queue-lines'
 
 /** Lists everything that needs the user. */
 export class InboxLister {
-  private readonly finder: GroupReasonFinder
-
   constructor(
-    limits: ServerLimits,
+    private readonly limits: ServerLimits,
     private readonly times: ZonedTimes,
-  ) {
-    this.finder = new GroupReasonFinder(limits)
-  }
+  ) {}
 
   /** account is null until it is read. */
   listLines(view: PostsView, account: PageAccount | null): InboxLine[] {
+    const queueLines = new QueueLines(view, this.times)
+    const finder = new GroupReasonFinder(this.limits, new QueuePlaces(view))
     return [
       ...this.listAccess(account),
+      ...queueLines.listUrgent(),
       ...InboxLister.listLoose(view),
-      ...view.groups.flatMap((group) => this.listGroup(group)),
+      ...queueLines.listOther(),
+      ...view.groups.flatMap((group) => InboxLister.listGroup(group, finder.find(group))),
     ]
   }
 
@@ -52,8 +55,7 @@ export class InboxLister {
     return `${Quantity.writeNumber(count)} ${verb} a tag that fits no group.`
   }
 
-  private listGroup(group: GroupView): InboxLine[] {
-    const reason = this.finder.find(group)
+  private static listGroup(group: GroupView, reason: GroupReason | null): InboxLine[] {
     if (reason === null) return []
     const step = { label: reason.isReview ? 'Review' : 'Open', href: `#/groups/${group.postId}` }
     const pictureKey = group.photos[0]?.preparedKey ?? null

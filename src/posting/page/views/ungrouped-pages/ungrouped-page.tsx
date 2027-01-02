@@ -8,6 +8,7 @@ import type { Grouping } from '../../hooks/grouping/use-grouping'
 import { useShownPhotos } from '../../hooks/ungrouped/use-shown-photos'
 import { useUngroupedGrid } from '../../hooks/ungrouped/use-ungrouped-grid'
 import type { Posts } from '../../hooks/use-posts'
+import { QueuePlaces } from '../../queue-places'
 import type { ZonedTimes } from '../../zoned-times'
 import { GroupDialog } from './group-dialog'
 import { GroupingMenu } from './grouping-menu'
@@ -48,7 +49,9 @@ export function UngroupedPage(props: UngroupedPageProps): ReactNode {
         isChanging={grouping.isChanging}
         onGroup={ungrouped.groupFn}
       />
-      {photos.length === 0 && <NoLoosePhotos groupCount={groups.length} />}
+      {photos.length === 0 && (
+        <NoLoosePhotos groupCount={new QueuePlaces(view).listOpen().length} />
+      )}
       <LoosePhotos {...{ shown, ungrouped, times }} thumbnailSize={thumbnails.size} />
       {menu.target && (
         <GroupingMenu

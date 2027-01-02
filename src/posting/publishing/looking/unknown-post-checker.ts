@@ -3,7 +3,7 @@ import { AttemptFinder, type DeliveryRepository } from '../../deliveries'
 import type { AttemptAccount } from '../../deliveries/models/attempt-account'
 import type { Delivery } from '../../deliveries/models/delivery'
 import { PostingRefusal } from '../../models/posting-refusal'
-import { ErrorCause } from '../error-cause'
+import { ErrorCause } from '../failures'
 import type { PublishedRecorder } from '../published-recorder'
 import type { PublishingLogger } from '../publishing-logger'
 import { LookDoubts } from './look-doubts'
@@ -98,6 +98,7 @@ export class UnknownPostChecker {
           postId,
           attemptId,
           'Pixelfed does not have this post. You can publish it again.',
+          'absent',
         )
       case 'unsure':
         return this.deliveries.markUnknown(postId, attemptId, outcome.doubt)

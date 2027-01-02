@@ -2,7 +2,7 @@ import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { anAccountView } from '../../../../testUtils/a-pixelfed-account'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
-import { aGroupView } from '../../../../testUtils/a-posts-view'
+import { aGroupView, aQueueView } from '../../../../testUtils/a-posts-view'
 import type { PostsView } from '../../../../wire/models/posts-view'
 import { anAlbumView, renderPosts } from '../../group-pages/tests/render-posts'
 
@@ -55,6 +55,16 @@ describe('InboxPage', () => {
     await renderInbox(anAlbumView())
 
     expect(screen.getByText('Nothing needs you.')).toBeDefined()
+    expect(screen.queryByRole('link', { name: 'Open Queue' })).toBeNull()
+  })
+
+  it('says how many are queued when nothing needs the user, and leads to the Queue', async () => {
+    await renderInbox(anAlbumView({ groups: [aGroupView()], queue: aQueueView({ postIds: [12] }) }))
+
+    expect(screen.getByText('Nothing needs you.')).toBeDefined()
+    expect(screen.getByText('1 group is queued.')).toBeDefined()
+    const link = screen.getByRole('link', { name: 'Open Queue' })
+    expect(link.getAttribute('href')).toBe('#/queue')
   })
 
   it('leads to Groups to choose an album when there is none', async () => {

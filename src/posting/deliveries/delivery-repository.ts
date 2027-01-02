@@ -3,40 +3,25 @@ import type { RemotePost } from '../pixelfed/posts/models/remote-post'
 import { type SqlDatabase, SqlTransaction, type SqlValue } from '../store'
 import { AttemptFinder } from './attempt-finder'
 import { DeliveryRows } from './delivery-rows'
+import {
+  ADD_ATTEMPT,
+  ADD_UPLOAD,
+  BEGIN,
+  INTERRUPT,
+  LIST_UNKNOWN,
+  MARK_CREATE_SENT,
+  SAVE_PUBLISHED,
+  SETTLE,
+  PLATFORM,
+} from './delivery-statements'
 import type { AttemptAccount } from './models/attempt-account'
 import type { Delivery } from './models/delivery'
 import type { Doubt } from './models/doubt'
+import type { Fault } from './models/fault'
+import type { NewAttempt } from './models/new-attempt'
 import type { NewUpload } from './models/upload'
 
-const PLATFORM = 'pixelfed'
 const INTERRUPTED = 'Cullgull stopped while publishing.'
-
-// No row comes back when the post is in any state but failed.
-const BEGIN = `INSERT INTO delivery (post_id, platform, state, idempotency_key)
-  VALUES (?, '${PLATFORM}', 'publishing', ?)
-  ON CONFLICT (post_id, platform) DO UPDATE SET state = 'publishing', failure = NULL
-  WHERE delivery.state = 'failed' RETURNING post_id`
-const ADD_ATTEMPT = `INSERT INTO attempt
-  (post_id, platform, server, account_id, username, caption, photo_count, started_at)
-  VALUES (?, '${PLATFORM}', ?, ?, ?, ?, ?, ?)`
-const ADD_UPLOAD = `INSERT INTO upload
-  (attempt_id, position, asset_id, is_edited, alt_text, media_id, uploaded_at)
-  VALUES (?, ?, ?, ?, ?, ?, ?)`
-const IS_LAST_ATTEMPT = `? = (SELECT max(id) FROM attempt
-  WHERE attempt.post_id = delivery.post_id AND attempt.platform = delivery.platform)`
-const MARK_CREATE_SENT = `UPDATE attempt SET create_sent_at = ? WHERE id = (
-  SELECT ? FROM delivery WHERE post_id = ? AND platform = '${PLATFORM}' AND state = 'publishing'
-  AND ${IS_LAST_ATTEMPT}) RETURNING id`
-const SETTLE = `UPDATE delivery SET state = ?, failure = ?, doubt = ?, check_after = ?
-  WHERE post_id = ? AND platform = '${PLATFORM}' AND state IN ('publishing', 'unknown')
-  AND ${IS_LAST_ATTEMPT} RETURNING post_id`
-const SAVE_PUBLISHED = `UPDATE delivery
-  SET remote_id = ?, link = ?, published_at = ?, published_attempt_id = ?
-  WHERE post_id = ? AND platform = '${PLATFORM}'`
-const INTERRUPT = `UPDATE delivery SET state = 'unknown', doubt = ?
-  WHERE platform = '${PLATFORM}' AND state = 'publishing'`
-const LIST_UNKNOWN = `SELECT post_id FROM delivery
-  WHERE platform = '${PLATFORM}' AND state = 'unknown' ORDER BY post_id`
 
 /**
  * Keeps how far each post has come on Pixelfed, in the database. Each change is committed when its
@@ -70,14 +55,24 @@ export class DeliveryRepository {
     return delivery !== null && delivery.state !== 'failed'
   }
 
-  /** Throws PostingRefusal unless the post has no state or has failed. */
-  begin(postId: number, account: AttemptAccount, caption: string, photoCount: number): Delivery {
+  /** The post whose last attempt serves that posting time. One that has not failed comes first, then the latest attempt. */
+  findByPostingTime(scheduledFor: string): Delivery | null {
+    return AttemptFinder.findByPostingTime(this.listDeliveries(), scheduledFor)
+  }
+
+  /**
+   * Throws PostingRefusal unless the post has no state or has failed, and when another post that
+   * has not failed served the same posting time last.
+   */
+  begin(postId: number, account: AttemptAccount, attempt: NewAttempt): Delivery {
     const { server, id, username } = account
+    const { caption, photoCount, scheduledFor } = attempt
     SqlTransaction.run(this.database, () => {
+      if (this.isServedByOther(postId, scheduledFor)) throw PostingRefusal.locked()
       if (!this.change(BEGIN, postId, crypto.randomUUID())) throw PostingRefusal.locked()
       this.database
         .prepare(ADD_ATTEMPT)
-        .run(postId, server, id, username, caption, photoCount, this.readTime())
+        .run(postId, server, id, username, caption, photoCount, scheduledFor, this.readTime())
     })
     return this.rows.list(postId)[0]
   }
@@ -105,7 +100,7 @@ export class DeliveryRepository {
    */
   markPublished(postId: number, attemptId: number, post: RemotePost): void {
     SqlTransaction.run(this.database, () => {
-      if (!this.change(SETTLE, 'published', null, null, null, postId, attemptId)) return
+      if (!this.change(SETTLE, 'published', null, null, null, null, postId, attemptId)) return
       const [delivery] = this.rows.list(postId)
       const madeBy = AttemptFinder.findByMedia(delivery, post.mediaIds ?? [])?.id ?? attemptId
       const publishedAt = post.createdAt ?? this.readTime()
@@ -113,15 +108,15 @@ export class DeliveryRepository {
     })
   }
 
-  markFailed(postId: number, attemptId: number, failure: string): void {
+  markFailed(postId: number, attemptId: number, failure: string, fault: Fault | null = null): void {
     SqlTransaction.run(this.database, () =>
-      this.change(SETTLE, 'failed', failure, null, null, postId, attemptId),
+      this.change(SETTLE, 'failed', failure, fault, null, null, postId, attemptId),
     )
   }
 
   markUnknown(postId: number, attemptId: number, { reason, checkAfter }: Doubt): void {
     SqlTransaction.run(this.database, () =>
-      this.change(SETTLE, 'unknown', null, reason, checkAfter, postId, attemptId),
+      this.change(SETTLE, 'unknown', null, null, reason, checkAfter, postId, attemptId),
     )
   }
 
@@ -132,6 +127,11 @@ export class DeliveryRepository {
       const rows = this.database.prepare(LIST_UNKNOWN).all() as { post_id: number }[]
       return rows.map(({ post_id }) => post_id)
     })
+  }
+
+  private isServedByOther(postId: number, scheduledFor: string | null): boolean {
+    const served = scheduledFor === null ? null : this.findByPostingTime(scheduledFor)
+    return served !== null && served.postId !== postId && served.state !== 'failed'
   }
 
   /** Whether the statement changed a row, which it has to return. */

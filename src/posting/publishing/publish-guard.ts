@@ -10,6 +10,7 @@ import type { ContentPhoto } from './models/content-photo'
 import { PlannedPhoto } from './models/planned-photo'
 import { PostContent } from './models/post-content'
 import { PublishPlan } from './models/publish-plan'
+import { PublishRefusal } from './models/publish-refusal'
 
 const OTHER_ACCOUNT = 'Another account is connected now. Reload the page, then publish again.'
 const OTHER_PHOTOS =
@@ -39,7 +40,20 @@ export class PublishGuard {
     if (!content.hasPhotosOf(confirmed.content)) throw new PostingRefusal(OTHER_PHOTOS)
   }
 
-  /** Null for confirmed when nobody is at the page. */
+  /**
+   * Throws PostingRefusal when it is locked, and PublishRefusal when a problem stops it. Asks
+   * nothing of the access.
+   */
+  refuseUnready(postId: number): void {
+    const group = this.findOpenGroup(postId)
+    const account = this.accounts.find()
+    if (account !== null) PublishGuard.refuseProblem(group, account)
+  }
+
+  /**
+   * A refusal for the access or a problem is a PublishRefusal. Null for confirmed when nobody is at
+   * the page.
+   */
   check(
     postId: number,
     session: PixelfedSession | null,
@@ -47,15 +61,14 @@ export class PublishGuard {
   ): PublishPlan {
     const account = this.accounts.find()
     if (account === null || session === null || this.isExpired(account)) {
-      throw new PostingRefusal(NO_ACCESS)
+      throw new PublishRefusal('access', NO_ACCESS)
     }
     if (session.server !== account.server || confirmed?.isFor(account) === false) {
-      throw new PostingRefusal(OTHER_ACCOUNT)
+      throw new PublishRefusal('access', OTHER_ACCOUNT)
     }
     const group = this.findOpenGroup(postId)
     const content = PostContent.buildFrom(group, account.limits)
-    const [problem] = new PostChecker(account.limits).findProblems(group)
-    if (problem) throw new PostingRefusal(problem)
+    PublishGuard.refuseProblem(group, account)
     if (confirmed?.content.isSameAs(content) === false) throw new PostingRefusal(OTHER_TEXT)
     const photos = content.photos.map((photo) => this.planPhoto(photo))
     return new PublishPlan(account, session, content.caption, photos)
@@ -76,5 +89,10 @@ export class PublishGuard {
     const photo = this.viewReader.findPhoto(content.preparedKey)
     if (photo === null) throw PostingRefusal.notHere()
     return new PlannedPhoto(content, photo.found, photo.maxBytes)
+  }
+
+  private static refuseProblem(group: GroupView, { limits }: PixelfedAccount): void {
+    const [problem] = new PostChecker(limits).findProblems(group)
+    if (problem) throw new PublishRefusal('group', problem)
   }
 }

@@ -2,6 +2,7 @@ import { useCallback } from 'react'
 import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
 import type { PostsApi } from '../../page-api'
 import type { PublishRequest } from '../../wire/models/publish-request'
+import { useQueuePoll } from './queueing/use-queue-poll'
 import { useProgressPoll } from './sending/use-progress-poll'
 import { type GroupTexts, useGroupTexts } from './use-group-texts'
 import { type ReadPostsView, usePostsView } from './use-posts-view'
@@ -27,6 +28,7 @@ export function usePosts(api: PostsApi): Posts {
   const { view, replaceView, showView, updateView, ...reading } = usePostsView(api)
   const { typed, ...texts } = useGroupTexts(api, { showView, updateView })
   useProgressPoll(api, view, { showView, updateView })
+  useQueuePoll(api, view, showView)
   return {
     ...reading,
     ...texts,

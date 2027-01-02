@@ -7,6 +7,7 @@ import {
   type DraftingSide,
   saveGroup,
 } from '../../testUtils/a-drafting-side'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 
 /** Questions 1 and 2 are on photos a and b, and 3 is on the caption, unless a race changes it. */
@@ -130,7 +131,7 @@ describe('a change while Mistral writes', () => {
   })
 
   it('drops the text when the post is locked meanwhile', async () => {
-    await changeDuring(1, () => side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 2))
+    await changeDuring(1, () => side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt()))
 
     expect(side.readTexts()).toEqual(['', '', ''])
     expect(readSuggestion()?.state).toBe('idle')

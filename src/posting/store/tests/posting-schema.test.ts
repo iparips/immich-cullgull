@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { openEmptyDatabase, openTestDatabase } from '../../testUtils/open-test-database'
 import { PostingSchema } from '../posting-schema'
+import { SIXTH_MIGRATION } from '../sixth-migration'
 import type { SqlDatabase } from '../sql-database'
 
 // As version 1 was released, with an account in it.
@@ -76,6 +77,18 @@ CREATE TABLE upload (
 );
 PRAGMA user_version = 5;`
 
+// As version 6 was released, with a suggestion and a failed attempt in it.
+const VERSION_6 = `${VERSION_5}
+${SIXTH_MIGRATION.join(';\n')};
+INSERT INTO suggestion (post_id, run_id) VALUES (1, 3) ON CONFLICT DO UPDATE SET run_id = 3;
+INSERT INTO delivery (post_id, platform, state, idempotency_key, failure)
+  VALUES (1, 'pixelfed', 'failed', 'key-1', 'No');
+INSERT INTO attempt (
+  post_id, platform, server, account_id, username, caption, photo_count, started_at
+) VALUES (1, 'pixelfed', 'https://pixelfed.example', '1', 'ada', 'Trams at night', 1,
+  '2027-01-02T10:00:00.000Z');
+PRAGMA user_version = 6;`
+
 const TABLES = [
   'account',
   'album_choice',
@@ -85,9 +98,14 @@ const TABLES = [
   'delivery',
   'photo',
   'post',
+  'posting_times',
+  'queue_entry',
+  'queue_removal',
+  'queue_state',
   'setting',
   'suggested_text',
   'suggestion',
+  'turn',
   'upload',
 ]
 
@@ -120,7 +138,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(6)
+      expect(readVersion(database)).toBe(7)
     })
 
     it('keeps the account when the database was migrated before', () => {
@@ -142,7 +160,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(6)
+      expect(readVersion(database)).toBe(7)
       const row = database.prepare('SELECT username FROM account').get() as { username: string }
       expect(row.username).toBe('ada')
     })
@@ -205,6 +223,28 @@ describe('PostingSchema', () => {
 
       it('keeps a post with no text as new', () => {
         expect(migrateWith('', '')).toEqual({ texts: [], posts: [] })
+      })
+    })
+
+    it('adds the tables of the Queue, and keeps a suggestion, and an attempt with no posting time and no fault, when the database is at version 6', () => {
+      const database = openEmptyDatabase()
+      database.exec(VERSION_6)
+
+      PostingSchema.migrate(database)
+
+      expect(readTables(database)).toEqual(TABLES)
+      const row = database
+        .prepare(
+          'SELECT run_id, delivery.state, delivery.failure, fault, caption, scheduled_for FROM delivery JOIN attempt USING (post_id) JOIN suggestion USING (post_id)',
+        )
+        .get() as object
+      expect({ ...row }).toEqual({
+        run_id: 3,
+        state: 'failed',
+        failure: 'No',
+        fault: null,
+        caption: 'Trams at night',
+        scheduled_for: null,
       })
     })
 

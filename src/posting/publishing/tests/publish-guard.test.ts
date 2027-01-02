@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { PostingRefusal } from '../../models/posting-refusal'
 import { PixelfedSession } from '../../pixelfed/models/pixelfed-session'
 import { RemotePost } from '../../pixelfed/posts/models/remote-post'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
 import {
   aDatabaseWithTrams,
@@ -10,6 +12,7 @@ import {
 } from '../../testUtils/a-publishing-side'
 import { ConfirmedPost } from '../models/confirmed-post'
 import { PostContent } from '../models/post-content'
+import { PublishRefusal } from '../models/publish-refusal'
 
 const NOW_MS = Date.parse('2027-04-30T10:00:00.000Z')
 const OTHER_ACCOUNT = 'Another account is connected now. Reload the page, then publish again.'
@@ -19,6 +22,15 @@ const LOCKED = 'This post can no longer be changed here.'
 const NOT_HERE = 'This photo or group is no longer here. Reload the page.'
 const session = new PixelfedSession('https://pixelfed.example', 'a-token')
 
+function catchRefusal(checkFn: () => unknown): Partial<PublishRefusal> {
+  try {
+    checkFn()
+  } catch (error) {
+    return error as PublishRefusal
+  }
+  throw new Error('Nothing was refused.')
+}
+
 /** The access of the account expires in a day. */
 describe('PublishGuard', () => {
   let side: PublishingSide
@@ -27,7 +39,7 @@ describe('PublishGuard', () => {
     const { caption, photos } = { ...content, ...fields }
     return new ConfirmedPost(username, 'pixelfed.example', new PostContent(caption, photos))
   }
-  const begin = () => side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 2).attempts[0].id
+  const begin = () => side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt()).attempts[0].id
   const publish = () =>
     side.deliveries.markPublished(1, begin(), new RemotePost('7', 'https://x.test', null, null))
 
@@ -74,7 +86,57 @@ describe('PublishGuard', () => {
     })
   })
 
+  describe('refuseUnready', () => {
+    it('passes when the access has expired', () => {
+      const account = aPixelfedAccount({ expiresAt: '2027-04-30T09:00:00.000Z' })
+      vi.spyOn(side.accounts, 'find').mockReturnValue(account)
+
+      expect(() => side.guard.refuseUnready(1)).not.toThrow()
+    })
+
+    it("throws the group's first problem", () => {
+      side.posts.saveCaption(1, '')
+
+      expect(() => side.guard.refuseUnready(1)).toThrow(
+        new PublishRefusal('group', 'Write a caption.'),
+      )
+    })
+
+    it('throws when the post is publishing', () => {
+      begin()
+
+      expect(() => side.guard.refuseUnready(1)).toThrow(PostingRefusal.locked())
+    })
+  })
+
   describe('check', () => {
+    it.each([
+      ['access', 'the access cannot be read', () => side.guard.check(1, null, null)],
+      [
+        'access',
+        'another account is confirmed',
+        () => side.guard.check(1, session, confirm({}, 'eve')),
+      ],
+      [
+        'group',
+        'the group has a problem',
+        () => {
+          side.posts.saveCaption(1, '')
+          side.guard.check(1, session, null)
+        },
+      ],
+      [
+        undefined,
+        'the post is publishing',
+        () => {
+          begin()
+          side.guard.check(1, session, null)
+        },
+      ],
+    ])('throws a refusal of the kind %s when %s', (kind, _, checkFn) => {
+      expect(catchRefusal(checkFn).kind).toBe(kind)
+    })
+
     it('gives the account, the caption and the photos that go, with nobody at the page', () => {
       const plan = side.guard.check(1, session, null)
 

@@ -7,6 +7,7 @@ import { DeliveryRepository } from '../../deliveries'
 import { PhotoRecipe, PreparedPhotoRepository } from '../../photos'
 import { RemotePost } from '../../pixelfed/posts/models/remote-post'
 import type { SqlDatabase } from '../../store'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
@@ -36,7 +37,7 @@ describe('PublishedRecorder', () => {
       aFoundGroup({ tagName: 'cullgull/2026-12/trams', photos: [a, b] }),
     ])
     deliveries = new DeliveryRepository(database, Date.now)
-    deliveries.begin(2, ADA, 'Trams at night', 2)
+    deliveries.begin(2, ADA, aNewAttempt())
     folder = await mkdtemp(join(tmpdir(), 'cullgull-recorder-'))
     files = new PreparedPhotoRepository(folder)
     await Promise.all([a, b, c].map((photo) => files.save(keyOf(photo), Buffer.from('a picture'))))

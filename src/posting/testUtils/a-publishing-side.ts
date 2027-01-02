@@ -12,6 +12,7 @@ import {
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
+  ConfirmedTextSaver,
   LostPostFinder,
   PhotoSender,
   PostPublisher,
@@ -27,6 +28,7 @@ import { aFoundGroup, aFoundPhoto } from './a-found-photo'
 import { aConnectedReader } from './a-view-reader'
 import { buildGroupStores } from './group-stores'
 import { openTestDatabase } from './open-test-database'
+import { buildQueueParts } from './queue-parts'
 import { buildViewStores } from './view-stores'
 
 /** Holds post 1, trams, with photos a and b and a caption. */
@@ -48,7 +50,9 @@ async function buildReaders(database: SqlDatabase, nowFn: () => number) {
   const { accounts, viewReader } = await aConnectedReader(database, stores)
   const { posts, deliveries, suggestions } = stores
   const texts = new TextRepository(database, posts)
-  return { accounts, viewReader, posts, texts, suggestions, deliveries, nowFn }
+  const queueParts = buildQueueParts({ database, accounts, posts, deliveries }, nowFn)
+  const kept = { posts, texts, suggestions, deliveries }
+  return { accounts, viewReader, ...kept, stores, queueParts, nowFn }
 }
 
 type Readers = Awaited<ReturnType<typeof buildReaders>>
@@ -90,8 +94,9 @@ export async function aPublishingSide(
   const runner = new AttemptRunner(steps, deliveries, publishingLogger)
   const guard = new PublishGuard(viewReader, accounts, nowFn)
   const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-  const confirmedPublisher = new ConfirmedPostPublisher(guard, texts, publisher)
-  return { ...readers, prepareFn, logger, checker, guard, publisher, confirmedPublisher }
+  const saver = new ConfirmedTextSaver(guard, texts)
+  const confirmedPublisher = new ConfirmedPostPublisher(saver, publisher, texts)
+  return { ...readers, prepareFn, logger, checker, guard, publisher, saver, confirmedPublisher }
 }
 
 export type PublishingSide = Awaited<ReturnType<typeof aPublishingSide>>

@@ -41,17 +41,23 @@ export class SuggestionController {
 
   constructor(private readonly services: PostServices) {}
 
+  /** Nothing is written for a queued group, or text that nobody has read could go out. */
   private open(postId: number): Promise<Response> {
-    void this.services.drafter.draftOpened(postId)
+    const { queue, drafter } = this.services
+    if (!queue.isQueued(postId)) void drafter.draftOpened(postId)
     return Promise.resolve(this.answerView())
   }
 
-  /** From the lock to the start of the run nothing may be awaited, or a publish could begin. */
+  /**
+   * Takes the group out of the Queue, since nobody has read the new text. From the lock to the start
+   * of the run nothing may be awaited, or a publish could begin.
+   */
   private async suggest(request: Request, postId: number): Promise<Response> {
     const { isAgain, unsaved } = await SuggestionRequestReader.read(request)
     this.refuseLocked(postId)
-    const { texts, drafter } = this.services
+    const { texts, drafter, queue } = this.services
     unsaved.forEach(({ key, text }) => texts.saveTyped(postId, key, text))
+    queue.remove(postId)
     void (isAgain ? drafter.draftAgain(postId) : drafter.draftAnother(postId))
     return this.answerView(ACCEPTED)
   }

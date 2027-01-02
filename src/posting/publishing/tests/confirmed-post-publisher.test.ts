@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { PostingRefusal } from '../../models/posting-refusal'
-import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
+import { aServerLimits } from '../../testUtils/a-pixelfed-account'
 import {
   aDatabaseWithTrams,
   aPublishingSide,
@@ -16,9 +16,8 @@ describe('ConfirmedPostPublisher', () => {
   let server: FakePixelfedServer
   let side: PublishingSide
   let photos: readonly ContentPhoto[]
-  const confirm = (sent = photos, username = 'ada') =>
-    new ConfirmedPost(username, 'pixelfed.example', new PostContent('New caption', sent))
-  const readCaption = () => side.posts.findPost(1)?.caption
+  const confirm = (sent = photos) =>
+    new ConfirmedPost('ada', 'pixelfed.example', new PostContent('New caption', sent))
 
   /** The user typed new texts, which the database does not hold yet. */
   beforeEach(async () => {
@@ -46,16 +45,6 @@ describe('ConfirmedPostPublisher', () => {
       expect([...server.uploads.values()].map(({ altText }) => altText)).toEqual(['New a', 'New b'])
     })
 
-    it.each([
-      ['the photos are others', () => confirm([...photos].reverse())],
-      ['the account is another', () => confirm(photos, 'eve')],
-    ])('saves nothing when %s', async (_, confirmFn) => {
-      await expect(side.confirmedPublisher.publish(1, confirmFn())).rejects.toThrow(PostingRefusal)
-
-      expect(readCaption()).toBe('Trams at night')
-      expect(side.deliveries.findDelivery(1)).toBeNull()
-    })
-
     describe('when Mistral wrote for the post', () => {
       const findSuggestion = () => side.suggestions.find(1)
       const findOrigins = () => findSuggestion()?.texts.map(({ origin }) => origin)
@@ -73,6 +62,15 @@ describe('ConfirmedPostPublisher', () => {
 
         expect(server.posts.map(({ caption }) => caption)).toEqual(['New caption'])
         expect(findOrigins()).toEqual(['typed', 'reviewed', 'typed'])
+      })
+
+      it('ends the review before it opens the session', async () => {
+        const publishing = side.confirmedPublisher.publish(1, confirm())
+
+        expect(findSuggestion()).toMatchObject({ state: 'idle', isToReview: false })
+        await (
+          await publishing
+        ).finished
       })
 
       it('ends the review and the writing, also when the publish then fails', async () => {
@@ -93,16 +91,6 @@ describe('ConfirmedPostPublisher', () => {
 
         expect(findSuggestion()).toMatchObject({ state: 'writing', isToReview: true })
       })
-    })
-
-    it('leaves the caption of a post that is publishing', async () => {
-      side.deliveries.begin(1, aPixelfedAccount(), 'Trams at night', 2)
-
-      await expect(side.confirmedPublisher.publish(1, confirm())).rejects.toThrow(
-        PostingRefusal.locked(),
-      )
-
-      expect(readCaption()).toBe('Trams at night')
     })
   })
 })

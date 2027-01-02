@@ -9,13 +9,14 @@ interface SuggestionRowProps {
   posts: Posts
   group: GroupView
   hasKey: boolean
+  isQueued: boolean
   /** While the group is locked, reordered or empty. */
   isDisabled: boolean
 }
 
 /** How far Mistral is with a group's text, with what asks it and what takes it back. */
 export function SuggestionRow({ posts, group, ...rest }: SuggestionRowProps): ReactNode {
-  const { hasKey, isDisabled } = rest
+  const { hasKey, isQueued, isDisabled } = rest
   const { suggestion } = group
   const { isSending, refusal, suggest, undo } = useSuggesting(posts, group)
   const isWriting = suggestion?.state === 'writing'
@@ -29,6 +30,7 @@ export function SuggestionRow({ posts, group, ...rest }: SuggestionRowProps): Re
           Undo suggestion
         </button>
       )}
+      <QueueNote isShown={isQueued && hasKey} />
       <button disabled={isOff || !hasKey} onClick={suggest}>
         {nameButton(suggestion)}
       </button>
@@ -43,6 +45,10 @@ function SuggestionLine(props: { suggestion: SuggestionView | null; hasKey: bool
       {hasKey ? MistralLine.describe(suggestion) : MistralLine.noKey}
     </span>
   )
+}
+
+function QueueNote({ isShown }: { isShown: boolean }): ReactNode {
+  return isShown && <span>This takes it out of the Queue.</span>
 }
 
 function nameButton(suggestion: SuggestionView | null): string {

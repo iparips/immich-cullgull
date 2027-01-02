@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680" font-family="system-ui, sans-serif">
+<rect width="1280" height="680" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="216" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Ungrouped 212</text>
+<text x="336" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<rect x="336" y="71" width="46" height="3" fill="#7db4ff"/>
+<text x="406" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Queue 13</text>
+<text x="488" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">History</text>
+<text x="562" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Settings</text>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1156.0" y="43" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="118" fill="#e8eaed" font-size="20" text-anchor="start" font-weight="700">Harbour walk</text>
+<text x="24" y="140" fill="#a3abb5" font-size="13" text-anchor="start" font-weight="400">2026-12/harbour-walk, 2 photos</text>
+<rect x="958" y="96" width="196" height="32" rx="6" fill="none" stroke="#454c55" stroke-dasharray="4 3"/>
+<text x="1056.0" y="117" fill="#a3abb5" font-size="14" text-anchor="middle" font-weight="400">Take out of the group  U</text>
+<rect x="1166" y="96" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1211.0" y="117" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect x="24" y="156" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="69.0" y="177" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Reorder</text>
+<rect x="24" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M24 204L248 354M248 204L24 354" stroke="#454c55"/>
+<rect x="30" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="42" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<rect x="24" y="362" width="224" height="36" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="34" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">Boats on mud</text>
+<rect x="270" y="204" width="224" height="150" fill="#2d3238" stroke="#454c55"/><path d="M270 204L494 354M494 204L270 354" stroke="#454c55"/>
+<rect x="276" y="210" width="24" height="22" rx="6" fill="#16181b" stroke="#454c55"/>
+<text x="288" y="226" fill="#e8eaed" font-size="13" text-anchor="middle" font-weight="400">2</text>
+<rect x="270" y="362" width="224" height="36" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="280" y="385" fill="#e8eaed" font-size="12" text-anchor="start" font-weight="400">A closed kiosk</text>
+<text x="24" y="430" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Caption</text>
+<rect x="24" y="440" width="1232" height="50" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="36" y="470" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Low tide, and nobody about. #harbour</text>
+<rect x="24" y="514" width="210" height="32" rx="6" fill="#7db4ff" stroke="#7db4ff"/>
+<text x="129.0" y="535" fill="#16181b" font-size="14" text-anchor="middle" font-weight="600">Approve for publication</text>
+<rect x="246" y="514" width="120" height="32" rx="6" fill="#7db4ff" stroke="#7db4ff"/>
+<text x="306.0" y="535" fill="#16181b" font-size="14" text-anchor="middle" font-weight="600">Publish now</text>
+<text x="382" y="535" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="400">Would go out on Mon 1 February 2027, 18:00 Europe/Paris (UTC+1)</text>
+<rect x="300" y="600" width="680" height="52" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="320" y="631" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="400">Market day goes out on Fri 29 January 2027, 18:00 Europe/Paris (UTC+1)</text>
+<rect x="816" y="610" width="66" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="849.0" y="631" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Undo</text>
+<rect x="894" y="610" width="70" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="929.0" y="631" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Close</text>
+</svg>

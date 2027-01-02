@@ -6,8 +6,8 @@ import type { GroupView } from '../../../wire/models/posts-view'
 import type { GroupPhotosState } from '../../hooks/use-group-photos'
 import type { Posts } from '../../hooks/use-posts'
 import type { ZonedTimes } from '../../zoned-times'
+import { DragHandle } from '../drag-handle'
 import { PhotoCard } from './photo-card'
-import { PhotoHandle } from './photo-handle'
 import { ReorderButton } from './reorder-button'
 
 interface GroupPhotosProps extends GroupPhotosState {
@@ -53,8 +53,8 @@ export function GroupPhotos(props: GroupPhotosProps): ReactNode {
             }
             handle={
               isReordering && (
-                <PhotoHandle
-                  position={index + 1}
+                <DragHandle
+                  label={`Move photo ${index + 1}`}
                   isDisabled={isSaving}
                   onGrab={() => startDrag(photo.assetId)}
                   onStep={(step) => move(photo.assetId, index + step)}

@@ -32,7 +32,24 @@ describe('SuggestionController', () => {
     expect(await response.json()).toEqual(view)
   })
 
+  it('drafts nothing for a queued group from POST .../opened, and answers with the view', async () => {
+    fake.queue.isQueued.mockReturnValue(true)
+
+    const response = await send('POST', '/api/posts/12/opened')
+
+    expect(fake.queue.isQueued).toHaveBeenCalledWith(12)
+    expect(fake.drafter.draftOpened).not.toHaveBeenCalled()
+    expect(await response.json()).toEqual(view)
+  })
+
   describe('POST .../suggestions', () => {
+    it('takes the group out of the Queue with no reason, before the run starts', async () => {
+      await suggest({ isAgain: false, unsaved: [] })
+
+      expect(fake.queue.remove).toHaveBeenCalledExactlyOnceWith(12)
+      expect(fake.queue.remove).toHaveBeenCalledBefore(fake.drafter.draftAnother)
+    })
+
     it('saves each unsaved text, then asks for another, and answers before it is written', async () => {
       const unsaved = [
         { key: null, text: 'Boats' },
@@ -66,6 +83,7 @@ describe('SuggestionController', () => {
       ).rejects.toThrow(PostingRefusal.locked())
 
       expect(fake.texts.saveTyped).not.toHaveBeenCalled()
+      expect(fake.queue.remove).not.toHaveBeenCalled()
       expect(fake.drafter.draftAnother).not.toHaveBeenCalled()
     })
 

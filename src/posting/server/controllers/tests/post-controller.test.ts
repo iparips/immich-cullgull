@@ -88,6 +88,7 @@ describe('PostController', () => {
       const response = await send('PUT', '/api/posts/12/caption', '{"caption":""}')
 
       expect(fake.texts.saveTyped).toHaveBeenCalledWith(12, null, '')
+      expect(fake.queue.markEdited).toHaveBeenCalledExactlyOnceWith(12)
       expect(response.status).toBe(204)
     })
 
@@ -97,6 +98,7 @@ describe('PostController', () => {
       const response = await send('PUT', path, '{"altText":"A tram"}')
 
       expect(fake.texts.saveTyped).toHaveBeenCalledWith(12, 'photo-1', 'A tram')
+      expect(fake.queue.markEdited).toHaveBeenCalledExactlyOnceWith(12)
       expect(response.status).toBe(204)
     })
 
@@ -123,6 +125,7 @@ describe('PostController', () => {
       expect(fake.deliveries.isLocked).toHaveBeenCalledWith(12)
       expect(fake.texts.saveTyped).not.toHaveBeenCalled()
       expect(fake.posts.saveOrder).not.toHaveBeenCalled()
+      expect(fake.queue.markEdited).not.toHaveBeenCalled()
     })
   })
 
@@ -131,6 +134,7 @@ describe('PostController', () => {
       const response = await send('PUT', '/api/posts/12/order', '{"assetIds":["b","a"]}')
 
       expect(fake.posts.saveOrder).toHaveBeenCalledWith(12, ['b', 'a'])
+      expect(fake.queue.markEdited).toHaveBeenCalledExactlyOnceWith(12)
       expect(await response.json()).toEqual(view)
     })
 

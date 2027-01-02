@@ -11,6 +11,7 @@ import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
 import { AlbumImporter } from '../album-importer'
 import type { GroupStores } from '../models/group-stores'
+import type { ImportListener } from '../models/import-listener'
 
 const TRAMS = 'cullgull/2026-12/trams'
 const album = { id: 'album-1', name: 'Lisbon' }
@@ -21,6 +22,7 @@ const nothing = new AlbumGroups([], strays(2), [])
 describe('AlbumImporter', () => {
   const reader = { readGroups: vi.fn<GroupReader['readGroups']>() }
   const nowFn = vi.fn<() => number>()
+  const listener = { handleImported: vi.fn<ImportListener['handleImported']>() }
   let stores: GroupStores
   let importer: AlbumImporter
   const readSaved = () => ({
@@ -38,7 +40,7 @@ describe('AlbumImporter', () => {
     vi.resetAllMocks()
     nowFn.mockReturnValue(Date.parse('2027-01-01T10:00:00.000Z'))
     stores = buildGroupStores(openTestDatabase())
-    importer = new AlbumImporter(reader as unknown as GroupReader, stores, nowFn)
+    importer = new AlbumImporter(reader as unknown as GroupReader, stores, nowFn, listener)
   })
 
   it('throws PostingRefusal from importChosen when no album is chosen', async () => {
@@ -56,6 +58,24 @@ describe('AlbumImporter', () => {
     it('has saved the groups, the photos, the strays, the choice and the time', () => {
       expect(reader.readGroups).toHaveBeenCalledWith('album-1')
       expect(readSaved()).toEqual(tramsSaved)
+    })
+
+    it('tells the listener once, after everything is saved', async () => {
+      const savedThen: unknown[] = []
+      listener.handleImported.mockImplementation(() => savedThen.push(readSaved()))
+
+      await importer.importChosen()
+
+      expect(savedThen).toEqual([tramsSaved])
+    })
+
+    it('does not tell the listener when Immich failed', async () => {
+      listener.handleImported.mockClear()
+      reader.readGroups.mockRejectedValue(new ImmichError('Could not reach Immich.', null))
+
+      await expect(importer.importChosen()).rejects.toThrow(ImmichError)
+
+      expect(listener.handleImported).not.toHaveBeenCalled()
     })
 
     it('replaces and returns what was found when importChosen reads it again', async () => {

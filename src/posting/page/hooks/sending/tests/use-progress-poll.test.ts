@@ -11,6 +11,7 @@ describe('usePosts, as it follows what is published', () => {
   const sending = (sentPhotos: number): DeliveryView => ({
     state: 'publishing',
     reason: null,
+    fault: null,
     checkAfter: null,
     progress: { sentPhotos, totalPhotos: 4, isCreating: false },
   })

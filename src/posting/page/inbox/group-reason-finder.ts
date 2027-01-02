@@ -2,6 +2,8 @@ import type { ServerLimits } from '../../pixelfed/models/server-limits'
 import { PostChecker, PostProblems } from '../../rules'
 import type { TextKey } from '../../suggestions/models/suggestion'
 import type { GroupView } from '../../wire/models/posts-view'
+import { QueueText } from '../hooks/queueing/queue-text'
+import type { QueuePlaces } from '../queue-places'
 import { DeliveryLine } from '../views/sending/delivery-line'
 import { GroupReason } from './group-reason'
 
@@ -10,7 +12,10 @@ const REVIEW = 'Review the suggested text'
 export class GroupReasonFinder {
   private readonly checker: PostChecker
 
-  constructor(limits: ServerLimits) {
+  constructor(
+    limits: ServerLimits,
+    private readonly places: QueuePlaces,
+  ) {
     this.checker = new PostChecker(limits)
   }
 
@@ -18,18 +23,25 @@ export class GroupReasonFinder {
   find(group: GroupView): GroupReason | null {
     const { delivery, suggestion } = group
     if (delivery?.state === 'publishing') return null
-    const text = GroupReasonFinder.describeDelivery(group) ?? this.describeText(group)
+    const text =
+      this.describeDelivery(group) ?? this.describeRemoval(group) ?? this.describeText(group)
     if (text !== null) return new GroupReason(text, false)
     const isToReview = suggestion?.isToReview && suggestion.state !== 'writing'
     return isToReview ? new GroupReason(REVIEW, true) : null
   }
 
-  private static describeDelivery({ delivery }: GroupView): string | null {
-    if (delivery === null) return null
+  /** Null while it is queued, since the Queue sends it again, or looks for it. */
+  private describeDelivery({ postId, delivery }: GroupView): string | null {
+    if (delivery === null || this.places.isQueued(postId)) return null
     const { state, reason } = delivery
     return state === 'failed'
       ? DeliveryLine.describeFailure(reason)
       : DeliveryLine.describeShortly(delivery)
+  }
+
+  private describeRemoval({ postId }: GroupView): string | null {
+    const removal = this.places.findRemoval(postId)
+    return removal && QueueText.describeLeaving(removal.reason)
   }
 
   private describeText(group: GroupView): string | null {

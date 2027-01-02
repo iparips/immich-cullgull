@@ -5,6 +5,7 @@ import type { GroupStores, LoosePhotoReader } from '../groups'
 import { PhotoRecipe } from '../photos'
 import { ServerAddress } from '../pixelfed'
 import type { ServerLimits } from '../pixelfed/models/server-limits'
+import type { QueueViewReader } from '../queue'
 import type { TagPattern } from '../rules'
 import type { SuggestionSettings } from '../settings'
 import type { SuggestionRepository } from '../suggestions'
@@ -29,6 +30,7 @@ export interface ViewStores extends GroupStores {
   deliveries: DeliveryRepository
   suggestions: SuggestionRepository
   suggestionSettings: SuggestionSettings
+  queueView: QueueViewReader
 }
 
 /**
@@ -53,6 +55,7 @@ export class PostsViewReader {
       ...this.readGroups(areLimitsOld),
       tagPattern: { shape, example },
       mistral: this.stores.suggestionSettings.read(),
+      queue: this.stores.queueView.read(),
     }
   }
 
@@ -90,7 +93,7 @@ export class PostsViewReader {
 
   private readGroups(
     areLimitsOld: boolean,
-  ): Omit<PostsView, AlbumField | 'tagPattern' | 'mistral'> {
+  ): Omit<PostsView, AlbumField | 'tagPattern' | 'mistral' | 'queue'> {
     const account = this.accounts.find()
     if (account === null) return NO_GROUPS
     const { limits } = account

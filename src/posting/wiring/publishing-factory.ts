@@ -14,6 +14,7 @@ import type { PostsViewReader } from '../posts-view'
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
+  ConfirmedTextSaver,
   LostPostFinder,
   PhotoSender,
   PostPublisher,
@@ -37,6 +38,12 @@ export interface PublishingParts {
   logger: Logger
 }
 
+export interface PublishingServices extends Pick<PostServices, 'publisher' | 'checker'> {
+  postPublisher: PostPublisher
+  guard: PublishGuard
+  saver: ConfirmedTextSaver
+}
+
 /**
  * Builds what publishes a group, and what looks for a lost post.
  *
@@ -48,15 +55,17 @@ export interface PublishingParts {
  * - Prepared pictures folder: reads, writes
  */
 export class PublishingFactory {
-  static build(parts: PublishingParts): Pick<PostServices, 'publisher' | 'checker'> {
+  static build(parts: PublishingParts): PublishingServices {
     const { accounts, texts, deliveries, viewReader, preparedRepository } = parts
     const logger = new PublishingLogger(parts.logger)
     const recorder = new PublishedRecorder(deliveries, viewReader, preparedRepository, logger)
     const checker = PublishingFactory.buildChecker(parts, recorder, logger)
     const runner = PublishingFactory.buildRunner(parts, recorder, logger)
     const guard = new PublishGuard(viewReader, accounts, Date.now)
-    const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-    return { publisher: new ConfirmedPostPublisher(guard, texts, publisher), checker }
+    const postPublisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
+    const saver = new ConfirmedTextSaver(guard, texts)
+    const publisher = new ConfirmedPostPublisher(saver, postPublisher, texts)
+    return { publisher, checker, postPublisher, guard, saver }
   }
 
   private static buildChecker(

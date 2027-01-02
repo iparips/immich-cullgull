@@ -26,7 +26,8 @@ export function aViewOf(fields: Partial<GroupView>, limits = aServerLimits()) {
 
 /** In none of its details, unless given. */
 export function aDeliveryView(fields: Partial<DeliveryView> = {}): DeliveryView {
-  return { state: 'unknown', reason: null, checkAfter: null, progress: null, ...fields }
+  const settled = { reason: null, fault: null, checkAfter: null, progress: null }
+  return { state: 'unknown', ...settled, ...fields }
 }
 
 export function getButton(name: string): HTMLButtonElement {

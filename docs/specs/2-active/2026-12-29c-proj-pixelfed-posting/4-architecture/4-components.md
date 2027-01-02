@@ -21,7 +21,8 @@ flowchart LR
             Accounts["accounts [Posting]<br/>Responsibility: signs in, and keeps the access"]
             Groups["groups [Posting]<br/>Responsibility: keeps the album choice, finds and makes groups,<br/>checks them, and keeps their text"]
             Drafting["drafting [Posting]<br/>Responsibility: asks for suggested text, and reads the trending tags"]
-            Schedule["schedule [Posting, new]<br/>Responsibility: keeps the Queue, and publishes from it at set times"]
+            Queue["queue [Posting]<br/>Responsibility: keeps the approved groups, their order and the pause"]
+            Schedule["schedule [Posting]<br/>Responsibility: approves groups, and publishes one<br/>at each posting time"]
             Publishing["publishing [Posting]<br/>Responsibility: posts each group once, and keeps the history"]
             Photos["photos [Posting]<br/>sharp<br/>Responsibility: prepares each photo as it will be sent"]
             Images["images [Posting, new]<br/>Responsibility: serves photos at temporary addresses"]
@@ -39,34 +40,33 @@ flowchart LR
     CullingPage --> Culling
     PostsPage --> Routes
     CullingPage & PostsPage --> Grid
-    Routes --> Settings & Accounts & Groups & Drafting & Schedule & Publishing & Photos
+    Routes --> Settings & Accounts & Groups & Drafting & Queue & Schedule & Publishing & Photos
     Culling --> ImmichClient & MistralClient
     Accounts --> PixelfedClient & Store
     Settings --> ImmichClient & Store
-    Groups --> Settings & Accounts & Photos & ImmichClient & Drafting & Store
+    Groups --> Settings & Accounts & Photos & ImmichClient & Drafting & Queue & Store
     Drafting --> Settings & Accounts & PixelfedClient & MistralClient & ImmichClient & Photos & Store
-    Schedule --> Settings & Groups & Publishing & Alerts & Store
+    Queue --> Settings & Groups & Accounts & Publishing & Store
+    Schedule --> Queue & Settings & Groups & Accounts & Drafting & Publishing & Alerts
     Publishing --> Accounts & Groups & Photos & Images & PixelfedClient & InstagramClient & Alerts & Store
     Photos --> ImmichClient
     Images --> Photos
 
     classDef built fill:#1b5e20,stroke:#81c784,color:#ffffff
-    classDef proposed fill:#8a3b00,stroke:#ffb74d,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
-    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid,Groups,Photos,Publishing,Settings,Drafting built
-    class Schedule proposed
+    class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid,Groups,Photos,Publishing,Settings,Drafting,Queue,Schedule built
     class Images,InstagramClient,Alerts later
 ```
 
 Arrows: uses-relationship (client to supplier).
 
-Colours: Green: built, at least in part. Orange: required, not designed. Purple: a later milestone. The pale boxes only show which folder a package is in.
+Colours: Green: built, at least in part. Purple: a later milestone. The pale boxes only show which folder a package is in.
 
-- Only key packages are drawn. The names of the orange and purple ones are suggestions, which their features' designs settle.
+- Only key packages are drawn. The names of the purple ones are suggestions, which their features' designs settle.
 - "photo-grid and keyboard" are two packages. photo-grid draws the grid, its selection and its right-click menu, and keyboard runs a page's shortcuts. [Shared grid](../6-work-items/8-shared-grid/1-design/2-design.md) designs both.
 - "groups" stands for groups, rules, posts-view and posting's own immich package, and "publishing" for publishing and deliveries, as the designs name them. posts-view and groups also read deliveries, to tell which groups and photos were published. The diagram leaves that arrow out. drafting stands for suggestions and drafting, and posts-view and publishing read suggestions too.
 - Grouping from the Ungrouped page adds writing tags to groups, as [its design](../6-work-items/5-ungrouped/2-design/3-tagging.md) says.
-- The Inbox has no package of its own. It lists what groups, drafting, schedule, publishing and accounts report.
+- The Inbox has no package of its own. It lists what groups, drafting, queue, publishing and accounts report.
 - "Publish now" and the schedule both go through publishing, so the protection against double posts covers both.
 - Every time the Posts page shows is written in one place in that page, with its zone.
 - Posting and culling never import each other, and the build fails if they do. What both need is in Shared.

@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import { aDatabaseWithGroup, aDraftingSide, saveGroup } from '../../testUtils/a-drafting-side'
+import { aNewAttempt } from '../../testUtils/a-delivery'
 import { aPixelfedAccount } from '../../testUtils/a-pixelfed-account'
 
 describe('DraftPlanReader', () => {
@@ -15,7 +16,7 @@ describe('DraftPlanReader', () => {
 
     it('gives null when the post is locked', async () => {
       const side = await aDraftingSide(aDatabaseWithGroup('a'))
-      side.deliveries.begin(1, aPixelfedAccount(), 'Trams', 1)
+      side.deliveries.begin(1, aPixelfedAccount(), aNewAttempt())
 
       expect(side.reader.read(1)).toBeNull()
     })

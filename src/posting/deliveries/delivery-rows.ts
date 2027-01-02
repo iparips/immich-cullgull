@@ -2,6 +2,7 @@ import type { SqlDatabase } from '../store'
 import type { Attempt } from './models/attempt'
 import type { Delivery } from './models/delivery'
 import type { DeliveryState } from './models/delivery-state'
+import type { Fault } from './models/fault'
 import type { Upload } from './models/upload'
 
 // A null post ID compares each row with itself, and so reads them all.
@@ -18,6 +19,7 @@ interface DeliveryRow {
   state: DeliveryState
   idempotency_key: string
   failure: string | null
+  fault: Fault | null
   doubt: string | null
   check_after: string | null
   link: string | null
@@ -33,6 +35,7 @@ interface AttemptRow {
   username: string
   caption: string
   photo_count: number
+  scheduled_for: string | null
   started_at: string
   create_sent_at: string | null
 }
@@ -84,6 +87,7 @@ export class DeliveryRows {
       state: row.state,
       idempotencyKey: row.idempotency_key,
       failure: row.failure,
+      fault: row.fault,
       doubt: row.doubt === null ? null : { reason: row.doubt, checkAfter: row.check_after },
       attempts,
       published: isPublished ? { link, at, attemptId } : null,
@@ -96,6 +100,7 @@ export class DeliveryRows {
       account: { server: row.server, id: row.account_id, username: row.username },
       caption: row.caption,
       photoCount: row.photo_count,
+      scheduledFor: row.scheduled_for,
       startedAt: row.started_at,
       createSentAt: row.create_sent_at,
       uploads: uploadRows.map((upload) => DeliveryRows.buildUpload(upload)),

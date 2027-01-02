@@ -2,7 +2,12 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aServerLimits } from '../../../testUtils/a-pixelfed-account'
 import { aPostsApi } from '../../../testUtils/a-posts-api'
-import { aGroupView, aPostsView, aPublishedPostView } from '../../../testUtils/a-posts-view'
+import {
+  aGroupView,
+  aPostsView,
+  aPublishedPostView,
+  aQueueView,
+} from '../../../testUtils/a-posts-view'
 import type { AccountState } from '../../../wire/models/connection-view'
 import { ZonedTimes } from '../../zoned-times'
 import { App } from '../app'
@@ -112,5 +117,13 @@ describe('App', () => {
 
     await screen.findByRole('link', { name: 'Open on Pixelfed' })
     expect(window.location.hash).toBe('#/history/12')
+  })
+
+  it('writes times in the zone that is saved in Settings', async () => {
+    const times = { weekdays: [1], clockTime: '18:00', timeZone: 'Asia/Tokyo' }
+    const view = aPostsView({ limits: aServerLimits(), queue: aQueueView({ times }) })
+    renderApp(aPostsApi({ account: anAccount('connected') }, view))
+
+    await screen.findByText('Access expires on 12 January 2027 Asia/Tokyo')
   })
 })

@@ -18,6 +18,7 @@ export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPosts
     ...mockGrouping(api, postsView),
     ...mockPublishing(api, postsView),
     ...mockSuggesting(api, postsView),
+    ...mockQueue(api, postsView),
   }
 }
 
@@ -51,6 +52,19 @@ function mockSuggesting(api: PostsApi, postsView: PostsView) {
     undoSuggestion: vi.spyOn(api, 'undoSuggestion').mockResolvedValue(postsView),
     saveSuggests: vi.spyOn(api, 'saveSuggests').mockResolvedValue(postsView),
     readSuggestions: vi.spyOn(api, 'readSuggestions').mockResolvedValue([]),
+  }
+}
+
+function mockQueue(api: PostsApi, postsView: PostsView) {
+  return {
+    readQueue: vi.spyOn(api.queue, 'readQueue').mockResolvedValue(postsView.queue),
+    approve: vi.spyOn(api.queue, 'approve').mockResolvedValue(postsView),
+    takeOutOfQueue: vi.spyOn(api.queue, 'takeOutOfQueue').mockResolvedValue(postsView),
+    saveQueueOrder: vi.spyOn(api.queue, 'saveQueueOrder').mockResolvedValue(postsView),
+    pauseQueue: vi.spyOn(api.queue, 'pauseQueue').mockResolvedValue(postsView),
+    resumeQueue: vi.spyOn(api.queue, 'resumeQueue').mockResolvedValue(postsView),
+    dismissRemoval: vi.spyOn(api.queue, 'dismissRemoval').mockResolvedValue(postsView),
+    savePostingTimes: vi.spyOn(api.queue, 'savePostingTimes').mockResolvedValue(postsView),
   }
 }
 

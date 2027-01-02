@@ -7,6 +7,7 @@ import type { AlbumGroups } from '../immich/models/album-groups'
 import { PostingRefusal } from '../models/posting-refusal'
 import { AlbumChoice } from './models/album-choice'
 import type { GroupStores } from './models/group-stores'
+import type { ImportListener } from './models/import-listener'
 import { ImportAfterChange } from './models/import-after-change'
 
 /**
@@ -25,6 +26,7 @@ export class AlbumImporter {
     private readonly reader: GroupReader,
     private readonly stores: GroupStores,
     private readonly nowFn: () => number,
+    private readonly listener: ImportListener,
   ) {}
 
   /** Chooses the album, once Immich has been read. */
@@ -55,12 +57,14 @@ export class AlbumImporter {
     return this.readAndSave(choice.album)
   }
 
+  /** Nothing is awaited once the saving has begun, or a publish could begin in between. */
   private async readAndSave(album: NamedAlbum): Promise<AlbumGroups> {
     const albumGroups = await this.reader.readGroups(album.id)
     const readAt = new Date(this.nowFn()).toISOString()
     this.stores.posts.saveFound(albumGroups.groups)
     this.stores.albumPhotos.save(albumGroups.photos)
     this.stores.choices.save(new AlbumChoice(album, readAt, albumGroups.strayTags))
+    this.listener.handleImported()
     return albumGroups
   }
 

@@ -1,5 +1,6 @@
 import type { Attempt } from '../deliveries/models/attempt'
 import type { Delivery } from '../deliveries/models/delivery'
+import { NewAttempt } from '../deliveries/models/new-attempt'
 import type { NewUpload, Upload } from '../deliveries/models/upload'
 
 export function aNewUpload(fields: Partial<NewUpload> = {}): NewUpload {
@@ -17,6 +18,12 @@ export function anUpload(fields: Partial<Upload> = {}): Upload {
   return { ...aNewUpload(), uploadedAt: '2027-01-02T10:00:01.000Z', ...fields }
 }
 
+/** Of two photos, and by hand. */
+export function aNewAttempt(fields: Partial<NewAttempt> = {}): NewAttempt {
+  const { caption = 'Trams at night', photoCount = 2, scheduledFor = null } = fields
+  return new NewAttempt(caption, photoCount, scheduledFor)
+}
+
 /** Of one photo, with its final request sent. */
 export function anAttempt(fields: Partial<Attempt> = {}): Attempt {
   return {
@@ -24,6 +31,7 @@ export function anAttempt(fields: Partial<Attempt> = {}): Attempt {
     account: { server: 'https://pixelfed.example', id: '1', username: 'ada' },
     caption: 'Trams at night',
     photoCount: 1,
+    scheduledFor: null,
     startedAt: '2027-01-02T10:00:00.000Z',
     createSentAt: '2027-01-02T10:00:02.000Z',
     uploads: [anUpload()],
@@ -38,6 +46,7 @@ export function aDelivery(fields: Partial<Delivery> = {}): Delivery {
     state: 'unknown',
     idempotencyKey: 'key-1',
     failure: null,
+    fault: null,
     doubt: null,
     attempts: [anAttempt()],
     published: null,

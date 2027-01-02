@@ -14,7 +14,7 @@ Only one request can make a post: POST /api/v1/statuses. Every rule here is abou
 3. [What An Answer To The Final Request Means](#what-an-answer-to-the-final-request-means)
 4. [Looking For A Lost Post](#looking-for-a-lost-post)
 5. [Why Publishing Again Is Safe](#why-publishing-again-is-safe)
-6. [What The Schedule Will Use](#what-the-schedule-will-use)
+6. [What The Schedule Uses](#what-the-schedule-uses)
 
 ## What Is Saved Around Each Request
 
@@ -59,7 +59,7 @@ Before the final request, any failure gives failed. An uncertain upload does no 
 
 ## Looking For A Lost Post
 
-UnknownPostChecker (Posting, new) looks once when a post becomes unknown, once at each start, and on "Check again". It takes step 1, and LostPostFinder (Posting, new) the rest.
+UnknownPostChecker (Posting, new) looks once when a post becomes unknown, once at each start, on "Check again", and at each retry of a posting time. It takes step 1, and LostPostFinder (Posting, new) the rest.
 
 1. The account connected must be the one the last attempt used, by its server and its ID. Otherwise the look cannot be made.
 2. Read the account's posts, newest first, 40 at a time. A post holding any media ID that any attempt uploaded is the one: published.
@@ -98,13 +98,13 @@ The key is a third guard, never the only one. A server older than the versions c
 
 Pixelfed remembers a running request's key for 60 seconds, and the finished post's for an hour. A request that runs longer than a minute is therefore not covered by the key until it ends.
 
-The ten minutes' wait covers it instead. Two posts could follow only if Pixelfed spent more than ten minutes on one request, had not yet attached a photo when Cullgull looked, and the user then published again. That request only writes a few rows and queues the rest, so it normally takes seconds. The price of the wait is that a post Pixelfed never made can be published again ten minutes later, not at once.
+The ten minutes' wait covers it instead. Two posts could follow only if Pixelfed spent more than ten minutes on one request, had not yet attached a photo when Cullgull looked, and the user or the schedule then published again. That request only writes a few rows and queues the rest, so it normally takes seconds. The price of the wait is that a post Pixelfed never made can be published again ten minutes later, not at once.
 
-## What The Schedule Will Use
+## What The Schedule Uses
 
-[Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.publish (Posting, new) with a post's ID, after reading the album again.
+[Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.start (Posting) with a post's ID and the posting time, after reading the album again.
 
-- It throws PostingRefusal (Posting) when the group cannot go. Nothing was sent, and no state is saved.
-- A picture that cannot be made, say because Immich is out of reach, ends the attempt as failed, like anything else before the final request.
-- PublishStarted.finished (Posting, new) settles once the attempt is over, and the look after it. The post's state then says how it ended.
-- It cannot tell a server that was out of reach from one that refused, other than by the text. That feature adds what its retries need.
+- It throws PostingRefusal (Posting) when the group cannot go. Nothing was sent, and no state is saved. PublishRefusal (Posting) says whether the access or the group is why.
+- DeliveryRepository.begin (Posting) refuses a second group for one posting time. [One Group For Each Posting Time](../../6-queue-and-schedule/2-design/03-one-group-per-time.md) says what else rests on it.
+- A failed post keeps whose fault it was, which decides if the schedule tries again.
+- PublishStarted.finished (Posting) settles once the attempt is over, and the look after it. The post's state then says how it ended.

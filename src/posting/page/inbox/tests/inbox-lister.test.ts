@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { aPhoto } from '../../../../shared/testUtils/a-photo'
 import { anAccountView, aServerLimits } from '../../../testUtils/a-pixelfed-account'
-import { aGroupView, aPhotoView, aPostsView } from '../../../testUtils/a-posts-view'
+import { aGroupView, aPhotoView, aPostsView, aQueueView } from '../../../testUtils/a-posts-view'
 import { aSuggestionView } from '../../../testUtils/a-suggestion'
+import { aTurnView } from '../../../testUtils/a-turn-view'
 import type { PostsView } from '../../../wire/models/posts-view'
+import type { QueueView } from '../../../wire/models/queue-view'
 import { ZonedTimes } from '../../zoned-times'
 import { InboxLister } from '../inbox-lister'
 
@@ -55,6 +57,30 @@ describe('InboxLister.listLines', () => {
         step: { label: 'Group them', href: '#/ungrouped' },
         pictureKey: null,
       },
+    ])
+  })
+
+  it.each<[string, Partial<QueueView>, string[], string[]]>([
+    ['unsent', { postIds: [1], turn: aTurnView({ outcome: 'unsent' }) }, ['Trams'], []],
+    ['paused', { pausedBy: 'access' }, ['The Queue is paused'], []],
+    ['empty', { dates: ['2027-01-04T17:00:00.000Z'] }, [], ['The Queue is empty']],
+  ])('puts the lines of a Queue that is %s around the loose photos', (_, queue, before, after) => {
+    const groups = [aGroupView({ postId: 1, title: 'Trams', caption: '' })]
+    const removals = [{ postId: 9, name: 'Figs', reason: 'Gone.', removedAt: '2027-01-01' }]
+
+    const lines = listLines(
+      { loosePhotos, groups, queue: aQueueView({ removals, ...queue }) },
+      anAccountView({ state: 'expired' }),
+    )
+
+    const loose = '3 photos in no group'
+    expect(lines.map(({ title }) => title)).toEqual([
+      'Access to pixelfed.example',
+      ...before,
+      loose,
+      ...after,
+      'Figs',
+      'Trams',
     ])
   })
 
