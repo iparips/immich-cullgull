@@ -151,8 +151,11 @@ describe('QueueSwitch', () => {
       expect(states.find().pausedBy).toBeNull()
     })
 
-    it('gives true and pauses when another is connected', () => {
-      connectEve()
+    it.each([
+      ['with another ID', EVE],
+      ['with the same ID on another server', { ...ADA, server: 'https://other.example' }],
+    ])('gives true and pauses when one %s is connected', (_, account) => {
+      findAccountFn.mockReturnValue(aPixelfedAccount(account))
 
       expect(queueSwitch.pauseForOtherAccount()).toBe(true)
 

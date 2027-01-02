@@ -7,8 +7,9 @@ import type { EndStep } from './models/turn-step'
 export class ScheduleLogger {
   constructor(private readonly logger: Logger) {}
 
-  logOpened({ dueAt }: Turn): void {
-    this.logger.info(`Posting time ${dueAt}: begun`)
+  logOpened({ dueAt, openedAt }: Turn): void {
+    const lateSeconds = Math.round((Date.parse(openedAt) - Date.parse(dueAt)) / 1000)
+    this.logger.info(`Posting time ${dueAt}: opened ${lateSeconds} s later`)
   }
 
   logEnded({ dueAt }: Turn, { outcome, postId }: EndStep): void {

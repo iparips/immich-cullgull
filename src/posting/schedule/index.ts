@@ -12,13 +12,15 @@
  *   +--> settings.PostingCalendar
  * TurnRunner
  *   +--> TurnPlanner, TurnTrier, TurnRecorder
- *   +--> publishing.UnknownPostChecker --> [Pixelfed API], [Posting database]
+ *   +--> publishing.UnknownPostChecker
+ *          --> [Pixelfed API], [Posting database], [Key file], [Prepared pictures folder]
  * TurnTrier
  *   +--> TurnRecorder, ScheduleLogger
  *   +--> groups.AlbumImporter --> [Immich API], [Posting database]
  *   +--> accounts.AccountRepository --> [Posting database], [Key file]
  *   +--> publishing.PostPublisher
  *          --> [Immich API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
  * TurnRecorder
  *   +--> RetryTimes, ScheduleLogger
  *   +--> queue.QueueRepository, queue.TurnRepository, queue.QueueSwitch --> [Posting database]

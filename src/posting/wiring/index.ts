@@ -30,6 +30,7 @@
  *   +--> schedule.QueueApprover --> [Posting database]
  *   +--> schedule.SchedulePulse
  *          --> [Immich API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
  * PublishingFactory
  *   +--> publishing.ConfirmedPostPublisher
  *          --> [Immich API], [Pixelfed API], [Posting database]

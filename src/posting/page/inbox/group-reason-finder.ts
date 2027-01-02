@@ -30,19 +30,13 @@ export class GroupReasonFinder {
     return isToReview ? new GroupReason(REVIEW, true) : null
   }
 
-  private describeDelivery(group: GroupView): string | null {
-    const { delivery } = group
-    if (delivery === null || this.isLeftToQueue(group)) return null
+  /** Null while it is queued, since the Queue sends it again, or looks for it. */
+  private describeDelivery({ postId, delivery }: GroupView): string | null {
+    if (delivery === null || this.places.isQueued(postId)) return null
     const { state, reason } = delivery
     return state === 'failed'
       ? DeliveryLine.describeFailure(reason)
       : DeliveryLine.describeShortly(delivery)
-  }
-
-  /** The Queue sends it again, or looks for it, so nobody is needed yet. */
-  private isLeftToQueue(group: GroupView): boolean {
-    const isUnknown = group.delivery?.state === 'unknown'
-    return this.places.isRetried(group) || (isUnknown && this.places.isQueued(group.postId))
   }
 
   private describeRemoval({ postId }: GroupView): string | null {

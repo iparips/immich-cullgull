@@ -13,6 +13,7 @@
  * AlbumImporter
  *   +--> AlbumChoiceRepository, AlbumPhotoRepository, PostRepository
  *   +--> immich.GroupReader --> [Immich API]
+ *   +--> ImportListener, as queue.QueueReconciler --> [Posting database]
  * GroupingChecker
  *   +--> LoosePhotoReader, PostRepository
  *   +--> deliveries.DeliveryRepository --> [Posting database]

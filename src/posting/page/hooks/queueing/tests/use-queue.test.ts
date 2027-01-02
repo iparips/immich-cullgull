@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aGroupView, aPostsView, aQueueView } from '../../../../testUtils/a-posts-view'
 import { ZonedTimes } from '../../../zoned-times'
@@ -56,9 +56,12 @@ describe('useQueue', () => {
       return rendered
     }
 
-    it('opens the next group, and says when this one goes out', async () => {
+    it('opens the next group at its top, and says when this one goes out', async () => {
+      const scrollSpy = vi.spyOn(window, 'scrollTo').mockReturnValue()
+
       const { fake, result } = await approve()
 
+      expect(scrollSpy).toHaveBeenCalledExactlyOnceWith(0, 0)
       expect(fake.approve).toHaveBeenCalledExactlyOnceWith(12, request)
       expect(window.location.hash).toBe('#/groups/13')
       expect(result.current.approval?.text).toBe(

@@ -9,11 +9,11 @@ updated: 2027-01-02
 
 Active.
 
-| Stage        | Reviewed   | Findings         |
-|--------------|------------|------------------|
-| Requirements | 2027-01-02 | 14, all 14 fixed |
-| Design       | 2027-01-02 | 21, all 21 fixed |
-| Build        | no         |                  |
+| Stage        | Reviewed   | Findings               |
+|--------------|------------|------------------------|
+| Requirements | 2027-01-02 | 14, all 14 fixed       |
+| Design       | 2027-01-02 | 21, all 21 fixed       |
+| Build        | 2027-01-02 | 7: 5 fixed, 2 rejected |
 
 "Approve for publication" puts a group in the Queue, and one group goes out at each posting time. It publishes through what [Publishing](../3-publishing/index.md) built, where "Publish now" is the only button. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. It merges after [Suggested text and Inbox](../7-suggested-text-and-inbox/index.md), and joins the two.
 
@@ -38,3 +38,5 @@ Active.
 - [1-prompt.md](3-build/1-prompt.md) - starts the build
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the review of the build
 - [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did apart from the design, and what its trial showed
+- [4-review.md](3-build/4-review.md) - what the review of the build found and how each finding was settled
+- [5-review-test-coverage.md](3-build/5-review-test-coverage.md) - which branches the tests reach, and the gaps

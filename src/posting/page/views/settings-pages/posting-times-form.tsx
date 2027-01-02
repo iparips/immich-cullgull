@@ -2,7 +2,7 @@ import { type ReactNode, useState } from 'react'
 import type { QueueView } from '../../../wire/models/queue-view'
 import { QueueText } from '../../hooks/queueing/queue-text'
 import type { QueueActions } from '../../hooks/queueing/use-queue'
-import type { ZonedTimes } from '../../zoned-times'
+import { ZonedTimes } from '../../zoned-times'
 
 type PostingTimes = NonNullable<QueueView['times']>
 
@@ -54,7 +54,7 @@ export function PostingTimesForm({ view, queue, times }: PostingTimesFormProps):
           value={shown.timeZone}
           onChange={({ target }) => change({ timeZone: target.value })}
         >
-          {listZones(shown.timeZone, times.timeZone).map((timeZone) => (
+          {listZones(saved.timeZone, ZonedTimes.buildForBrowser().timeZone).map((timeZone) => (
             <option key={timeZone}>{timeZone}</option>
           ))}
         </select>
@@ -105,7 +105,7 @@ function SaveResult({ refusal }: { refusal: string | null }): ReactNode {
   )
 }
 
-/** A browser can leave its own zone out of those it lists. */
+/** With the saved zone and the browser's own, which a browser can leave out of those it lists. */
 function listZones(...others: readonly string[]): string[] {
   return [...new Set([...Intl.supportedValuesOf('timeZone'), ...others])].sort()
 }

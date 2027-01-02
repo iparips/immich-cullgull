@@ -47,7 +47,7 @@ describe('ScheduleRunner', () => {
     })
 
     it('sends the first group at the posting time, and logs no text or name of it', async () => {
-      await runDue()
+      await runAfter(0.25)
 
       expect(server.posts).toMatchObject([{ caption: 'A secret caption' }])
       expect(findTurn()).toMatchObject({ outcome: 'published', postId: 1 })
@@ -55,7 +55,7 @@ describe('ScheduleRunner', () => {
       const { info, warn, error } = schedule.logger
       const lines = [info, warn, error].flatMap(({ mock }) => mock.calls.flat() as string[])
       expect(lines.filter((line) => line.startsWith('Posting time'))).toEqual([
-        `Posting time ${DUE_AT}: begun`,
+        `Posting time ${DUE_AT}: opened 15 s later`,
         `Posting time ${DUE_AT}: ended as published, post 1`,
       ])
       expect(lines.join()).not.toMatch(/secret|trams/)
@@ -195,6 +195,7 @@ describe('ScheduleRunner', () => {
       expect([findState(1), findState(2)]).toEqual(['published', 'published'])
       expect(findTurn()).toMatchObject({ outcome: 'published', postId: 2 })
       expect(server.posts).toHaveLength(2)
+      expect(listQueued()).toEqual([])
     })
 
     it('closes a turn that waits when new posting times are saved', async () => {

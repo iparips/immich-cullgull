@@ -177,6 +177,19 @@ describe('TurnTrier', () => {
       })
     })
 
+    it('ends as refused, and lets the second leave, when both failed at one time', async () => {
+      server.refuseNext('POST /api/v2/media', 503, 'Down for repairs')
+      await tryNext()
+      schedule.queue.arrange([2, 1, 3])
+      server.refuseNext('POST /api/v1/statuses', 422, 'Invalid media')
+
+      await tryNext()
+      await schedule.runner.runDue()
+
+      expect(findTurn()).toMatchObject({ outcome: 'refused', postId: 2 })
+      expect(listQueued()).toEqual([1, 3])
+    })
+
     it('passes on an error that is no refusal, and keeps the next try', async () => {
       database.exec(`CREATE TRIGGER no_attempt BEFORE INSERT ON attempt
         BEGIN SELECT RAISE(ABORT, 'Disk full'); END`)

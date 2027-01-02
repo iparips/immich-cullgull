@@ -107,12 +107,14 @@ describe('GroupReasonFinder.find', () => {
   describe('while it is queued', () => {
     const queue = { postIds: [12] }
 
-    it.each([aDelivery({ fault: 'server' }), aDelivery({ state: 'unknown' })])(
-      'gives null for what the Queue settles: %j',
-      (delivery) => {
-        expect(find({ delivery }, queue)).toBeNull()
-      },
-    )
+    it.each([
+      aDelivery({ fault: 'server' }),
+      aDelivery({ fault: 'access' }),
+      aDelivery({ fault: 'group' }),
+      aDelivery({ state: 'unknown' }),
+    ])('gives null for what the Queue settles: %j', (delivery) => {
+      expect(find({ delivery }, queue)).toBeNull()
+    })
 
     it('gives a problem that would stop it', () => {
       expect(find({ caption: '' }, queue)?.text).toBe('Write a caption.')

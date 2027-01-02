@@ -1,7 +1,8 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aQueueView } from '../../../../testUtils/a-posts-view'
+import { ZonedTimes } from '../../../zoned-times'
 import { anAlbumView, renderPosts } from '../../group-pages/tests/render-posts'
 
 const MONDAYS = { weekdays: [1], clockTime: '18:00', timeZone: 'Europe/Paris' }
@@ -66,6 +67,19 @@ describe('PostingTimesForm', () => {
       ...MONDAYS,
       timeZone: 'Asia/Tokyo',
     })
+  })
+
+  it("still offers the browser's zone once another is saved", async () => {
+    const buildSpy = vi.spyOn(ZonedTimes, 'buildForBrowser')
+    buildSpy.mockReturnValue(new ZonedTimes('Mars/Base'))
+
+    await openSettings(savedView)
+
+    const zones = [...screen.getByLabelText<HTMLSelectElement>('Time zone').options]
+    expect(zones.map(({ value }) => value)).toEqual(
+      expect.arrayContaining(['Mars/Base', 'Europe/Paris']),
+    )
+    buildSpy.mockRestore()
   })
 
   it('saves nothing while the time box is empty, and then the time typed', async () => {
