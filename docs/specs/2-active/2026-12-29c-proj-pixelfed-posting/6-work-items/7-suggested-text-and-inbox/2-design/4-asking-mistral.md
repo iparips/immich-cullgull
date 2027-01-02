@@ -22,18 +22,19 @@ When GroupDrafter (Posting, new) asks, what the questions say, and what a failur
 
 Each method reads a DraftPlan (Posting, new) first. That is null for a post that is locked, has no photo, or has no account to give limits, and then nothing is asked.
 
-| Call                     | From                                  | Texts it asks for                                                                         |
-|--------------------------|---------------------------------------|-------------------------------------------------------------------------------------------|
-| GroupDrafter.draftMade   | POST /api/posts, once Immich answered | The caption and alt texts with no row, or untouched                                       |
-| GroupDrafter.draftOpened | POST /api/posts/{id}/opened           | For a new post, the same. For one drafted before, the alt texts of photos it has not seen |
-| GroupDrafter.draftAdded  | POST /api/posts/{id}/photos           | For a post drafted before, the alt texts of photos it has not seen                        |
-| GroupDrafter.draftAsked  | POST /api/posts/{id}/suggestions      | The caption, and every alt text that is not typed. After a failure, what is still awaited |
+| Call                      | From                                  | Texts it asks for                                                                                       |
+|---------------------------|---------------------------------------|---------------------------------------------------------------------------------------------------------|
+| GroupDrafter.draftMade    | POST /api/posts, once Immich answered | The caption and alt texts with no row, or untouched                                                     |
+| GroupDrafter.draftOpened  | POST /api/posts/{id}/opened           | For a new post, the same. For one drafted before, the alt texts of photos it has not seen               |
+| GroupDrafter.draftAdded   | POST /api/posts/{id}/photos           | For a post drafted before, the alt texts of the photos just added that have no row, or are untouched    |
+| GroupDrafter.draftAnother | POST /api/posts/{id}/suggestions      | The caption, and every alt text that is not typed                                                       |
+| GroupDrafter.draftAgain   | The same, from "Try again"            | What is still awaited. Nothing when the post is not failed, as when its texts were typed in another tab |
 
 - Drafted before means that has_written is set, or that the state is not idle.
 - The first three ask only with the tick on and a key set. GroupDrafter.draftOpened still marks every text it found as seen, so turning the tick on later sends nothing that was opened.
-- The first three never start anything for a failed post. They add their texts to what "Try again" asks for.
+- The first three never start anything for a failed post with a text still awaited. They add their texts to what "Try again" asks for.
 - For a post being written, they add their texts to the run that is under way.
-- GroupDrafter.draftAsked throws PostingRefusal.noMistral (Posting, new) without a key.
+- GroupDrafter.draftAnother and GroupDrafter.draftAgain throw PostingRefusal.noMistral (Posting, new) without a key.
 
 ## One Text In A Question
 
@@ -81,7 +82,7 @@ The answer is {caption: string, hashtags: string[]}. HashtagLine.build (Posting,
 
 - title: the group's own, or the last part of its tag.
 - description: DescriptionReader.readDescription (Posting, new), read anew for each question.
-- lastText: the text now there, when Mistral wrote it. This makes "Suggest another" differ, since MistralRequestSender (Shared) fixes the temperature at 0. Text the user typed is not sent as lastText. Alt text they typed goes to the caption's question.
+- lastText: last_suggestion, also when it was undone or changed since. This makes "Suggest another" differ, since MistralRequestSender (Shared) fixes the temperature at 0. Text the user typed is not sent as lastText. Alt text they typed goes to the caption's question.
 
 ## Trending Tags
 
@@ -101,7 +102,7 @@ An answer that is null, lacks a field or is blank counts as a failure. Text over
 | Cullgull stopped                               | Cullgull stopped while Mistral was writing. Try again, or type it.     |
 | Anything else                                  | Something went wrong. The server log names the error.                  |
 
-The run ends at the first failure, and the texts not written stay awaited.
+The run ends at the first failure on a text still awaited, and the texts not written stay awaited.
 
 ## Logging
 

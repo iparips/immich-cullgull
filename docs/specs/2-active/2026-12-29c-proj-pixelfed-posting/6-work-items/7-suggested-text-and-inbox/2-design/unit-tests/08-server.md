@@ -22,8 +22,8 @@ Test file: src/posting/posts-view/tests/suggestion-view-builder.test.ts
 
 ```text
 new post: gives null
-failed with an empty text awaited: says a text is missing, and how many are awaited
-failed with every awaited text filled: says none is missing
+awaited texts, one of a photo that is gone and one past the limit: counts them all, and names only the others
+failed with only a photo that is gone awaited: is idle
 suggested caption and alt text: both are marked
 reviewed or typed text: is not marked
 one text that can go back: can be undone
@@ -38,7 +38,7 @@ group written by Mistral: holds its suggestion, and marks its photo
 any view: says whether there is a key, and whether the tick is on
 ```
 
-The expected views of today gain suggestion, isSuggested and mistral.
+The expected views of today gain suggestion, isSuggested and mistral. group-view-builder.test.ts:21 passes the limits and an empty map.
 
 ## PostController
 
@@ -61,13 +61,14 @@ Test file: src/posting/server/controllers/tests/suggestion-controller.test.ts
 ```text
 POST opened: drafts, and answers with the view
 POST suggestions
-  saves each text of the request, then asks, and answers 202 with the view before the writing ends
+  saves each unsaved text, then asks for another, and answers 202 with the view before the writing ends
+  isAgain: asks again instead
   locked post: throws PostingRefusal, and saves nothing
   field missing or no text: throws BadRequest
 POST suggestions/undo
   brings the texts back, and answers with the view
   locked post: throws PostingRefusal
-GET suggestions: gives each post being written, with the number of texts to go
+GET suggestions: gives each post being written, with the number of texts awaited
 ```
 
 SuggestionRequestReader.read is covered by these.

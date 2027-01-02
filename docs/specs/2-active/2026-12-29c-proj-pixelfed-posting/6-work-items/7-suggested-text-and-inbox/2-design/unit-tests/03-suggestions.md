@@ -46,6 +46,7 @@ failed post: keeps what is awaited and what undo would bring back, and counts th
 
 ```text
 last run: the post is idle, and nothing is awaited
+  untouched text not written: has no row any more
 earlier run: changes nothing
 ```
 
@@ -77,6 +78,13 @@ last awaited text of a post being written: the post stays writing
 photo not in the post: throws PostingRefusal, and keeps no origin
 ```
 
+### saveConfirmed
+
+```text
+blank text over a suggestion: counts as untouched
+any other text that differs: counts as typed
+```
+
 ### saveSuggested
 
 ```text
@@ -89,6 +97,7 @@ saves the text as suggested, keeps the one before, and the post is to review
 caption and alt text written by the last run: both come back, with their origins
   post not to review before the run: is not to review
   post to review before the run: still is
+  its last suggestion: is still known
 one of them typed since: it stays, the other comes back, and the post is still to review
 post being written: changes nothing
 ```

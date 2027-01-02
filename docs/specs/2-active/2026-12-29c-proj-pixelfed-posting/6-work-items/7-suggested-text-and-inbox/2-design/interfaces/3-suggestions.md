@@ -16,6 +16,8 @@ export interface TextState {
   readonly origin: TextOrigin
   readonly isAwaited: boolean
   readonly canUndo: boolean
+  /** What Mistral wrote last, whatever became of it. */
+  readonly lastSuggestion: string | null
 }
 /** An interface, since ESLint allows a constructor four parameters. */
 export interface Suggestion {
@@ -40,7 +42,7 @@ export class SuggestionRepository { // suggestion-repository.ts
   markSeen(postId: number, keys: readonly TextKey[]): void {}
   /** Adds to what a run, or "Try again", writes. */
   addAwaited(postId: number, keys: readonly TextKey[]): void {}
-  /** Starts a run for those texts. What undo would bring back goes. */
+  /** Starts a run for those texts alone. What undo would bring back goes. */
   begin(postId: number, keys: readonly TextKey[]): SuggestionRun {}
   /** Starts a run for what is still awaited, and keeps what undo would bring back. */
   beginAgain(postId: number): SuggestionRun {}
@@ -55,6 +57,8 @@ export class TextRepository { // text-repository.ts
   constructor(database: SqlDatabase, posts: PostRepository) {}
   /** Throws PostingRefusal as PostRepository.saveCaption and saveAltText do. */
   saveTyped(postId: number, key: TextKey, text: string): void {}
+  /** As saveTyped, but blank text over a suggestion counts as untouched. */
+  saveConfirmed(postId: number, key: TextKey, text: string): void {}
   /** The caller has checked that the text is still awaited. */
   saveSuggested(postId: number, key: TextKey, text: string): void {}
   /** Does nothing while the post is being written. */

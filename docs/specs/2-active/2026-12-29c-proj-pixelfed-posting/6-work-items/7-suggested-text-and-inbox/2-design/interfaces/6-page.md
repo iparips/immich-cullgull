@@ -9,7 +9,7 @@ updated: 2027-01-02
 // src/posting/page-api/posts-api.ts
 export class PostsApi { // all new
   openGroup(postId: number): Promise<PostsView> {}
-  suggest(postId: number, texts: SuggestionRequest): Promise<PostsView> {}
+  suggest(postId: number, request: SuggestionRequest): Promise<PostsView> {}
   undoSuggestion(postId: number): Promise<PostsView> {}
   readSuggestions(): Promise<GroupProgress[]> {}
   saveSuggests(isOn: boolean): Promise<PostsView> {}
@@ -27,7 +27,6 @@ export class InboxLine {
     /** Null when the title says it all. */
     readonly reason: string | null,
     readonly step: InboxStep,
-    /** The photo to show, for a group. */
     readonly pictureKey: string | null = null,
   ) {}
 }
@@ -35,7 +34,7 @@ export class GroupReason { // group-reason.ts
   constructor(readonly text: string, readonly isReview: boolean) {}
 }
 export class GroupReasonFinder { // group-reason-finder.ts
-  constructor(limits: ServerLimits) {}
+  constructor(limits: ServerLimits) {} // the rules index exports PostProblems for it
   /** The first thing that needs the user. Null when nothing does. */
   find(group: GroupView): GroupReason | null {}
 }
@@ -45,8 +44,6 @@ export class InboxLister { // inbox-lister.ts
   listLines(view: PostsView, account: PageAccount | null): InboxLine[] {}
 }
 ```
-
-The rules index exports PostProblems, for GroupReasonFinder.
 
 ## src/posting/page
 
@@ -64,13 +61,20 @@ export class AccessLine { // access-line.ts, static. Takes STATUS_LINES out of a
 
 ```typescript
 export class TypedTexts { // typed-texts.ts
-  /** Drops each typed text of the post that equals the one sent. */
-  forget(postId: number, sent: SuggestionRequest): TypedTexts {} // new
+  /** Drops the typed text when it still equals the one saved. */
+  forget(postId: number, key: TextKey, saved: string): TypedTexts {} // new
+  /** What is typed for that post and not saved. */
+  listUnsaved(postId: number): SuggestionRequest['unsaved'] {} // new
 }
-export interface TypedTextsState { forget: (postId: number, sent: SuggestionRequest) => void } // gains it
+export interface TypedTextsState { forget: (postId: number, key: TextKey, saved: string) => void } // gains it
+export class SavedTextWriter { // saved-text-writer.ts, static
+  /** The view as the server has it once the text is saved. */
+  static write(view: PostsView, postId: number, key: TextKey, text: string): PostsView {}
+}
 export interface Posts { // use-posts.ts, gains
-  /** Sends the texts on the screen. Throws when the server refuses. */
-  suggest: (group: GroupView) => Promise<void>
+  /** Saves, then shows it as saved. Throws when it was not. */
+  saveText: (postId: number, key: TextKey, text: string) => Promise<void>
+  suggest: (postId: number, isAgain: boolean) => Promise<void>
   undoSuggestion: (postId: number) => Promise<void>
   /** Shows what the server did. Never throws. */
   openGroup: (postId: number) => void
@@ -104,12 +108,13 @@ interface SuggestionRowProps { posts: Posts; group: GroupView; hasKey: boolean; 
 export function SettingsPage(props: { posts: Posts; mistral: MistralView }): ReactNode {} // gains both
 ```
 
-| Changed      | Gains                                                                      |
-|--------------|----------------------------------------------------------------------------|
-| App          | Builds the lines with InboxLister, for PageBar and CurrentPage             |
-| PageBar      | inboxCount: number                                                         |
-| CurrentPage  | lines and connection, and the cases inbox and settings                     |
-| GroupEditor  | view: PostsView, for ReviewPlace and hasKey. CurrentPage already passes it |
-| GroupHeading | reviewPlace: string or null                                                |
-| CaptionBox   | mistral: MistralView and isReordering: boolean, for SuggestionRow          |
-| SavedTextBox | isSuggested: boolean, from CaptionBox and PhotoCard                        |
+| Changed      | Gains                                                                                        |
+|--------------|----------------------------------------------------------------------------------------------|
+| App          | Builds the lines with InboxLister, for PageBar and CurrentPage                               |
+| PageBar      | inboxCount: number                                                                           |
+| CurrentPage  | lines and connection, and the cases inbox and settings                                       |
+| GroupEditor  | view: PostsView, for ReviewPlace and hasKey. CurrentPage already passes it                   |
+| GroupHeading | reviewPlace: string or null                                                                  |
+| CaptionBox   | mistral: MistralView and isReordering: boolean, for SuggestionRow. Saves with Posts.saveText |
+| PhotoCard    | Saves with Posts.saveText                                                                    |
+| SavedTextBox | isSuggested: boolean, from CaptionBox and PhotoCard                                          |

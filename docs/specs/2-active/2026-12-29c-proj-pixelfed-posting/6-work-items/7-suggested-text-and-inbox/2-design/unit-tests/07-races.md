@@ -10,6 +10,10 @@ Test file: src/posting/drafting/tests/drafting-races.test.ts, against aDraftingS
 ```text
 caption typed while it is being written
   stays, and the alt texts are still written
+caption typed as the last text awaited, and Mistral then fails
+  the post is idle, with no failure
+photo taken out, and the question on it then fails
+  the other texts are still written
 late save that repeats the stored caption
   the suggested caption is saved
 photo taken out while its text is being written

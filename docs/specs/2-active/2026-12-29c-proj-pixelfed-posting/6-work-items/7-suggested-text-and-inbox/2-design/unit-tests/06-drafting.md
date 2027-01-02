@@ -37,18 +37,28 @@ locked group: asks nothing
 ### draftAdded
 
 ```text
-group written before: writes the alt text of the new photo alone
+group written before
+  new photo: writes its alt text alone
+  photo taken out before its text was written, and added again: writes it
 group never drafted: asks nothing
 ```
 
-### draftAsked
+### draftAnother
 
 ```text
 group with a typed caption and one typed alt text: writes the caption and the other alt text
-failed group: writes what was not written, and no more
+suggestion undone before: sends it as lastText
 group being written: starts nothing
 no key: throws PostingRefusal.noMistral
 group with no photo: throws PostingRefusal.notHere
+```
+
+### draftAgain
+
+```text
+failed group: writes what was not written, and no more
+group whose missing text was typed since: asks nothing, and the typed text stays
+no key: throws PostingRefusal.noMistral
 ```
 
 ### recover

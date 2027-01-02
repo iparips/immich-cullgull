@@ -15,9 +15,9 @@ All paths are in src/posting/page, but the first.
 4. [ReviewPlace.describe](#reviewplacedescribe)
 5. [AccessLine.describe](#accesslinedescribe)
 6. [TypedTexts](#typedtexts)
-7. [useAddress](#useaddress)
-8. [usePosts](#useposts)
-9. [GroupSuggestions.hasProgressOf and useProgressPoll](#groupsuggestionshasprogressof-and-useprogresspoll)
+7. [SavedTextWriter.write](#savedtextwriterwrite)
+8. [useAddress](#useaddress)
+9. [usePosts](#useposts)
 
 ## PostsApi
 
@@ -78,8 +78,21 @@ The tests of AccountSummary in views/tests/app.test.tsx cover it, as today.
 Test file: hooks/tests/typed-texts.test.ts
 
 ```text
-forget: drops the texts that equal those sent, and keeps one typed since, and another post's
-layOver: takes the mark off a text it covers, and off no other
+forget: drops a text that equals the one saved, and keeps one typed since
+listUnsaved: gives the caption and alt texts typed for that post, and no other post's
+layOver
+  text that differs: takes its mark off, and it is no longer awaited
+  text equal to the view's: changes nothing
+```
+
+## SavedTextWriter.write
+
+Test file: hooks/tests/saved-text-writer.test.ts
+
+```text
+other text: is in the view, without its mark, and no longer awaited
+  last awaited text of a failed group: the group is idle, with no failure
+same text: changes nothing
 ```
 
 ## useAddress
@@ -96,18 +109,11 @@ Test file: hooks/tests/use-address.test.ts
 Test file: hooks/tests/use-posts.test.ts
 
 ```text
-suggest: sends the texts on the screen, then shows the answer with the new caption
+saveText: shows the text as saved, and a suggestion that comes later replaces it
+  character typed and deleted while Mistral writes: the suggestion shows when it comes
+  save that failed: the typed text stays
+suggest: sends what is not saved, and nothing else on the screen
 suggest refused: throws, and the typed text stays
 openGroup that fails: shows no failure
 undoSuggestion, saveSuggests: show the answer
-```
-
-## GroupSuggestions.hasProgressOf and useProgressPoll
-
-Test file: hooks/sending/tests/use-progress-poll.test.ts, renamed with its tests of today
-
-```text
-group being written: reads after two seconds, and not the view while the number stays
-number of texts to go changed, or the writing ended: reads the view
-one group publishing and another being written: reads each second
 ```

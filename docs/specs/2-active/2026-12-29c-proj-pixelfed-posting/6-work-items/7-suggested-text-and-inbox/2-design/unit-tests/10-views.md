@@ -7,6 +7,16 @@ updated: 2027-01-02
 
 All paths are in src/posting/page.
 
+## GroupSuggestions.hasProgressOf and useProgressPoll
+
+Test file: hooks/sending/tests/use-progress-poll.test.ts, renamed with its tests of today
+
+```text
+group being written: reads after two seconds, and not the view while the number stays
+number of texts to go changed, or the writing ended: reads the view
+one group publishing and another being written: reads each second
+```
+
 ## useOpenedGroup
 
 Test file: hooks/suggesting/tests/use-opened-group.test.ts

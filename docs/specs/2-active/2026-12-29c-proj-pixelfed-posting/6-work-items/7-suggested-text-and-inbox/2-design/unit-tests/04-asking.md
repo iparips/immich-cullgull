@@ -40,7 +40,7 @@ answer that is no list: throws PixelfedError
 
 ## PostingRefusal.noMistral and PostChecker.listSentPhotos
 
-The first is covered by GroupDrafter.draftAsked below. The second changes its type alone, and its tests stay.
+The first is covered by GroupDrafter.draftAnother in [06-drafting.md](06-drafting.md). The second changes its type alone, and its tests stay.
 
 ## DraftAnswer.readAltText, readCaption
 
@@ -81,7 +81,7 @@ Test file: caption-writer.test.ts
 
 ```text
 sends the title, each sent photo's description and alt text in order, the trending tags and the limit, and no picture
-caption the user typed: is not sent
+caption the user typed: is not sent, and Mistral's last one is
 ```
 
 ## TrendingTagFinder.findTags

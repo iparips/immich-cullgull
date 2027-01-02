@@ -14,8 +14,8 @@ Every test the change adds, by the production method it covers. Tests run in Nod
 - [06-drafting.md](06-drafting.md) - when Mistral is asked
 - [07-races.md](07-races.md) - typing, publishing and stopping while Mistral writes
 - [08-server.md](08-server.md) - the view, the routes, publishing and the wiring
-- [09-page.md](09-page.md) - the Inbox's lines, and what the page keeps and reads
-- [10-views.md](10-views.md) - what the page shows
+- [09-page.md](09-page.md) - the Inbox's lines, and what the page keeps
+- [10-views.md](10-views.md) - the poll, and what the page shows
 
 ## What They Share
 

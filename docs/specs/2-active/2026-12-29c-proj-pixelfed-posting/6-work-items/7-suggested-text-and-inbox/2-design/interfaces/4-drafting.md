@@ -31,8 +31,6 @@ export class PostChecker {
 }
 ```
 
-Every call of PostChecker.listSentPhotos (Posting) still compiles.
-
 ## src/posting/drafting
 
 ```typescript
@@ -48,13 +46,13 @@ export class DraftPlan { // models/draft-plan.ts
   getTitle(): string {}
   /** Whether that text is still to be written, by that run. */
   isAwaiting(run: SuggestionRun, key: TextKey): boolean {}
-  /** The first photo awaited, in order. Null when none is. */
   findAwaitedPhoto(run: SuggestionRun): PostPhoto | null {}
   listUntouched(): TextKey[] {}
   listUnseen(): TextKey[] {}
+  /** Failed, with a text of a sent photo or the caption still awaited. */
+  hasFailed(): boolean {}
   listReplaceable(): TextKey[] {}
-  /** The text now there, when Mistral wrote it. */
-  findLastText(key: TextKey): string | null {}
+  findLastSuggestion(key: TextKey): string | null {}
 }
 export interface DraftStores { // draft-plan-reader.ts
   posts: PostRepository
@@ -107,9 +105,11 @@ export class GroupDrafter { // group-drafter.ts
   constructor(reader: DraftPlanReader, suggestions: SuggestionRepository, settings: SuggestionSettings, drafting: Drafting) {}
   draftMade(postId: number): Promise<void> {}
   draftOpened(postId: number): Promise<void> {}
-  draftAdded(postId: number): Promise<void> {}
+  draftAdded(postId: number, assetIds: readonly string[]): Promise<void> {}
   /** Throws PostingRefusal at once without a key, or for a post that cannot be drafted. */
-  draftAsked(postId: number): Promise<void> {}
+  draftAnother(postId: number): Promise<void> {}
+  /** Throws as draftAnother does. Does nothing for a post that is not failed. */
+  draftAgain(postId: number): Promise<void> {}
   /** Runs once, after the server has its port. */
   recover(): void {}
 }

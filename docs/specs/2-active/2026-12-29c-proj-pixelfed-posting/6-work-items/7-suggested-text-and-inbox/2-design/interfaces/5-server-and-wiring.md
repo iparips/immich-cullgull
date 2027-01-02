@@ -12,20 +12,21 @@ updated: 2027-01-02
 export interface SuggestionView {
   state: 'idle' | 'writing' | 'failed'
   failure: string | null
-  /** The texts still to be written. */
-  remainingCount: number
-  /** Whether one of those is empty. */
-  isTextMissing: boolean
+  /** Every row awaited, as GroupProgress counts them. */
+  awaitedCount: number
+  /** Those of the caption and the photos that will be sent. */
+  awaitedKeys: readonly TextKey[]
   isCaptionSuggested: boolean
   isToReview: boolean
   hasWritten: boolean
   canUndo: boolean
 }
-// src/posting/wire/models/group-progress.ts
-export interface GroupProgress { postId: number; remainingCount: number }
-// src/posting/wire/models/suggestion-request.ts
-/** The texts on the screen when the user asked. */
-export interface SuggestionRequest { caption: string; photos: readonly { assetId: string; altText: string }[] }
+export interface GroupProgress { postId: number; awaitedCount: number } // group-progress.ts
+export interface SuggestionRequest { // suggestion-request.ts
+  isAgain: boolean // true for "Try again"
+  /** What this tab typed and has not saved. key is null for the caption. */
+  unsaved: readonly { key: TextKey; text: string }[]
+}
 // src/posting/wire/models/posts-view.ts
 export interface GroupPhotoView { isSuggested: boolean } // gains it
 export interface GroupView { suggestion: SuggestionView | null } // gains it. Null for a new group
@@ -42,19 +43,20 @@ export interface ViewStores extends GroupStores { // posts-view-reader.ts
 export class GroupViewBuilder { // group-view-builder.ts
   constructor(
     pattern: TagPattern,
-    maxBytes: number,
+    limits: ServerLimits, // in place of maxBytes
     published: readonly PublishedPost[],
     suggestions: ReadonlyMap<number, Suggestion>, // new, by post ID
   ) {}
 }
 export class SuggestionViewBuilder { // suggestion-view-builder.ts, static, new
-  static build(post: Post, suggestion: Suggestion | null): SuggestionView | null {}
+  /** Idle when it failed and awaitedKeys is empty. */
+  static build(sentIds: readonly string[], suggestion: Suggestion | null): SuggestionView | null {}
   /** Whether that photo's text is Mistral's, and not reviewed. */
   static isSuggested(suggestion: Suggestion | null, key: TextKey): boolean {}
 }
 ```
 
-PostsViewReader.readPosts, the one place that builds a GroupViewBuilder, makes the map from SuggestionRepository.listSuggestions.
+PostsViewReader.readPosts builds the GroupViewBuilder, with the map from SuggestionRepository.listSuggestions. group-view-builder.test.ts:21 builds one too, with an empty map.
 
 A ViewStores is built in four places. Each takes new SuggestionRepository(database) and new SuggestionSettings(new SettingRepository(database), hasKey):
 
@@ -73,7 +75,7 @@ export class ConfirmedPostPublisher { // src/posting/publishing/confirmed-post-p
 }
 ```
 
-Built in PublishingFactory.build and in a-publishing-side.ts:102. PublishingParts takes texts in place of posts.
+Built in PublishingFactory.build, whose PublishingParts takes texts in place of posts, and in a-publishing-side.ts:102.
 
 ## Controllers
 
@@ -84,11 +86,11 @@ export interface PostServices { // post-services.ts, gains
   suggestionSettings: SuggestionSettings
   drafter: GroupDrafter
 }
-export class SuggestionController { // suggestions/suggestion-controller.ts, new
+export class SuggestionController { // suggesting/suggestion-controller.ts, new
   constructor(services: PostServices) {}
   readonly routes: readonly PostingRoute[]
 }
-export class SuggestionRequestReader { // suggestions/suggestion-request-reader.ts, static, new
+export class SuggestionRequestReader { // suggesting/suggestion-request-reader.ts, static, new
   /** Throws BadRequest when a field is missing or is not text. */
   static read(request: Request): Promise<SuggestionRequest> {}
 }
@@ -98,16 +100,17 @@ export class SettingsController { // settings-controller.ts, new
 }
 ```
 
-| Route                                 | Answer          | Does                                                                                               |
-|---------------------------------------|-----------------|----------------------------------------------------------------------------------------------------|
-| POST /api/posts/{id}/opened           | PostsView       | GroupDrafter.draftOpened                                                                           |
-| POST /api/posts/{id}/suggestions      | PostsView, 202  | SuggestionController.suggest: refuses a locked post, saves the texts, then GroupDrafter.draftAsked |
-| POST /api/posts/{id}/suggestions/undo | PostsView       | Refuses a locked post, then TextRepository.undo                                                    |
-| GET /api/suggestions                  | GroupProgress[] | One for each post being written                                                                    |
-| PUT /api/settings/suggestions         | PostsView       | SuggestionSettings.saveIsOn, from {isOn: boolean}                                                  |
+| Route                                 | Answer          | Does                                                                                                                      |
+|---------------------------------------|-----------------|---------------------------------------------------------------------------------------------------------------------------|
+| POST /api/posts/{id}/opened           | PostsView       | GroupDrafter.draftOpened                                                                                                  |
+| POST /api/posts/{id}/suggestions      | PostsView, 202  | SuggestionController.suggest: refuses a locked post, saves what was unsaved, then GroupDrafter.draftAgain or draftAnother |
+| POST /api/posts/{id}/suggestions/undo | PostsView       | Refuses a locked post, then TextRepository.undo                                                                           |
+| GET /api/suggestions                  | GroupProgress[] | One for each post being written                                                                                           |
+| PUT /api/settings/suggestions         | PostsView       | SuggestionSettings.saveIsOn, from {isOn: boolean}                                                                         |
 
-- SuggestionController.suggest awaits only the body. From the lock to GroupDrafter.draftAsked nothing is awaited.
+- SuggestionController.suggest awaits only the body. From the lock to the run's start nothing is awaited.
 - PostController.saveCaption and PostController.saveAltText call TextRepository.saveTyped.
+- The folder is suggesting, since the lint rule on imports takes any folder named suggestions for the package.
 - GroupingController calls GroupDrafter.draftMade and GroupDrafter.draftAdded when the change did not fail, before it reads the view.
 
 ## Wiring

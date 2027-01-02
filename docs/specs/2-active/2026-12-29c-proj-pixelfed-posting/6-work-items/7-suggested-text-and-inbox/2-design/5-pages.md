@@ -22,7 +22,7 @@ GroupReasonFinder.find (new) gives a group's reason, or null:
 1. Failed: "Not published." with the reason. Unknown: what DeliveryLine.describeShortly says, with "Check again" on its page.
 2. Publishing: null.
 3. Writing: the first problem other than PostProblems.noCaption, or null.
-4. Mistral failed and a text it was to write is still empty: the failure.
+4. Mistral failed and one of awaitedKeys is still empty: the failure.
 5. The first problem of PostChecker.findProblems.
 6. To review: "Review the suggested text", with the step "Review".
 
@@ -46,22 +46,27 @@ GroupReasonFinder.find (new) gives a group's reason, or null:
 
 ## Typed Text And New Suggestions
 
-TypedTexts lays what this tab typed over the server's view until the page reloads. That would hide a new caption.
+Today TypedTexts keeps all this tab typed until the page reloads, and lays it over the server's view. That would hide a new suggestion, and could send old text over a newer one. From now on it holds only what is not saved yet.
 
-- "Suggest" sends every text on the screen along, so that a save still waiting is not lost. The server saves them before it asks.
-- Once the server answers, TypedTexts.forget (new) drops each typed text that equals the one sent. Text typed since then stays, and its own save tells the server.
-- TypedTexts.layOver takes the mark off a text it covers.
+- usePosts.saveText (new) saves a text. Once the server has it, SavedTextWriter.write (new) puts it into the view, and TypedTexts.forget (new) drops the typed one, unless the user has typed on.
+- SavedTextWriter.write does to the view what TextRepository.saveTyped did on the server. A text equal to the view's changes nothing. Any other takes its mark off and is no longer awaited. A failed group with nothing awaited any more becomes idle, so the failure goes from its page and the Inbox.
+- TypedTexts.layOver does the same for text not saved yet.
+- "Suggest" sends this tab's unsaved texts of the group along, and no other. The server saves them before it asks, and the page forgets them once it answers. So a tab showing old text cannot put it back.
 - "Undo suggestion" needs nothing more. Text typed since is the user's on the server too.
 
-One gap is left. When a save fails, the button is pressed, and the save is repeated on leaving the box, the old text can come back over a suggestion. It is the user's own text, so this is accepted.
+Three gaps are left, each a moment long and each keeping text from a person over Mistral's:
+
+- A save failed, and "Suggest another" then saved the same text. Leaving the box repeats the save, and can put it back over the suggestion.
+- The user types and deletes a character just as a suggestion arrives that the page does not show yet. The box counts as emptied by the user.
+- A view that left the server just before a save can arrive just after it, and show the older text until the next view.
 
 ## Following The Writing
 
 usePublishingPoll becomes useProgressPoll, one timer for both, since two would restart each other at each new view.
 
 - It waits 1 second while a group is publishing, 2 while one is written, and 5 while one is unknown. The shortest wins.
-- It reads GET /api/deliveries and GET /api/suggestions together. The second gives each group being written, with the number of texts to go.
-- GroupSuggestions.hasProgressOf (new) compares that with the view. On any difference the whole view is read again, as for a changed delivery.
+- It reads GET /api/deliveries and GET /api/suggestions together. The second gives each group being written, with the number of its rows that are awaited.
+- GroupSuggestions.hasProgressOf (new) compares that with awaitedCount of the view usePosts keeps, before unsaved text is laid over it. Both count the same rows, and on any difference the whole view is read again. "3 texts to go" counts awaitedKeys instead, which leaves out photos that are gone or past the limit.
 
 ## Settings
 

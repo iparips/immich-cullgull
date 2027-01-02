@@ -38,6 +38,7 @@ CREATE TABLE suggested_text (
   origin TEXT NOT NULL CHECK (origin IN ('untouched', 'suggested', 'reviewed', 'typed')),
   is_awaited INTEGER NOT NULL DEFAULT 0,
   previous_text TEXT, previous_origin TEXT, -- before the last run, or NULL with nothing to undo
+  last_suggestion TEXT, -- what Mistral wrote last, whatever became of it
   PRIMARY KEY (post_id, asset_id)
 );
 INSERT INTO suggested_text (post_id, asset_id, origin)
@@ -66,32 +67,37 @@ INSERT INTO suggestion (post_id) SELECT DISTINCT post_id FROM suggested_text;
 Every save goes through TextRepository, in one transaction with its origin.
 
 - TextRepository.saveTyped does nothing when the text equals the stored one. Otherwise it saves it, sets typed and clears is_awaited. When that was the last awaited text of a failed post, the post becomes idle.
-- TextRepository.saveSuggested keeps the text and origin it replaces as the previous ones. It saves the new text, sets suggested, clears is_awaited, and sets has_written and is_to_review.
+- TextRepository.saveConfirmed is for what "Publish now" confirmed. It does the same, but a blank text over one Mistral wrote counts as untouched, since the page may not have shown it yet.
+- TextRepository.saveSuggested keeps the text and origin it replaces as the previous ones. It saves the new text, also as last_suggestion, sets suggested, clears is_awaited, and sets has_written and is_to_review.
 
 DraftRunner calls TextRepository.saveSuggested only right after DraftPlan.isAwaiting said yes on a plan it has just read. Nothing is awaited between the two, so no request can come in between.
 
+SuggestionRepository.finish and SuggestionRepository.begin delete the row of an untouched text they stop waiting for. So a photo taken out before its turn counts as new when it comes back.
+
 ## Races
 
-| While Mistral writes                          | What happens                                                                       |
-|-----------------------------------------------|------------------------------------------------------------------------------------|
-| The user types in a box                       | Its is_awaited goes. The answer is dropped, and the other texts go on              |
-| A late save repeats the stored text           | Nothing changes, so the caption stays awaited                                      |
-| A photo is taken out, or moved past the limit | It is no longer in DraftPlan.sentPhotos, so its answer is dropped                  |
-| The group is left with no photo               | DraftPlanReader.read gives null, and the run ends                                  |
-| Photos are added                              | They become awaited, and the same run takes them                                   |
-| "Publish now" is confirmed                    | TextRepository.endReview makes the post idle and counts run_id up, so the run ends |
-| A publish fails, and the user asks again      | The new run has another run_id. The old one ends at its next step                  |
-| The user asks between that and the lock       | DeliveryRepository.isLocked is true by the time an answer comes, so the run ends   |
-| Cullgull stops                                | At the next start GroupDrafter.recover makes the post failed. Nothing is sent      |
-| Two tabs press the button                     | The second finds the post writing, saves its texts and starts nothing              |
+| While Mistral writes                          | What happens                                                                                        |
+|-----------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| The user types in a box                       | Its is_awaited goes. The answer is dropped, and the other texts go on                               |
+| A late save repeats the stored text           | Nothing changes, so the caption stays awaited                                                       |
+| A photo is taken out, or moved past the limit | It is no longer in DraftPlan.sentPhotos, so its answer is dropped                                   |
+| The group is left with no photo               | DraftPlanReader.read gives null, and the run ends                                                   |
+| Photos are added                              | They become awaited, and the same run takes them                                                    |
+| "Publish now" is confirmed                    | TextRepository.endReview makes the post idle and counts run_id up, so the run ends                  |
+| A publish fails, and the user asks again      | The new run has another run_id. The old one ends at its next step                                   |
+| The user asks between that and the lock       | DeliveryRepository.isLocked is true by the time an answer comes, so the run ends                    |
+| Cullgull stops                                | At the next start GroupDrafter.recover makes the post failed. Nothing is sent                       |
+| Two tabs press the button                     | The second finds the post writing, saves what was typed there and not saved yet, and starts nothing |
 
-A run that ends this way clears what is still awaited. It changes nothing when its run_id is no longer the post's.
+An error is treated as an answer is: when its text is no longer awaited, it is dropped and the run goes on. Only an error on a text still awaited fails the post.
+
+SuggestionRepository.finish clears what is still awaited. It changes nothing when its run_id is no longer the post's.
 
 If a save fails, say on a full disk, the run tries to mark the post failed. If that fails too, the post stays writing until the next start.
 
 ## Publishing
 
-ConfirmedPostPublisher.publish (Posting) first refuses other photos, as today. Then it calls TextRepository.saveTyped for each confirmed text, and TextRepository.endReview. All of this runs with no await, so no answer can slip in.
+ConfirmedPostPublisher.publish (Posting) first refuses other photos, as today. Then it calls TextRepository.saveConfirmed for each confirmed text, and TextRepository.endReview. All of this runs with no await, so no answer can slip in.
 
 - A confirmed text that differs from the stored one counts as typed. So a suggestion that came after the page was drawn is replaced by what the user saw.
 - TextRepository.endReview turns suggested into reviewed, clears is_awaited, the review and what undo would bring back, and makes the post idle.
@@ -106,5 +112,5 @@ TextRepository.undo takes each text that is still suggested and has a previous o
 ## What The Queue Joins Onto
 
 - Approving calls TextRepository.endReview, in one go with putting the group in the Queue.
-- "Suggest another" arrives at SuggestionController.suggest, the one place that would take an approval back.
+- "Suggest another" and "Try again" arrive at SuggestionController.suggest, the one place that would take an approval back.
 - Posting times are two more names in the setting table, so they need no migration.

@@ -36,11 +36,18 @@ photos with no row, untouched, suggested, reviewed and typed
   listReplaceable gives all but the typed one, and the caption even when typed
 ```
 
-### findLastText
+### findLastSuggestion
 
 ```text
-suggested or reviewed: gives the text
-typed or untouched: gives null
+text undone or typed over since: gives what Mistral wrote
+text Mistral never wrote: gives null
+```
+
+### hasFailed
+
+```text
+failed with a sent photo awaited: yes
+failed with only a photo that is gone awaited: no
 ```
 
 ## DraftPlanReader.read

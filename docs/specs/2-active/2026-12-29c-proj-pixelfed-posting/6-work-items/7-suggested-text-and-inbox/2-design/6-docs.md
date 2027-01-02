@@ -21,7 +21,7 @@ The text each doc gains.
 
 The first paragraph becomes: "The Posts page publishes groups of your photos to Pixelfed, when you press a button. Mistral can write their text for you to correct. It is optional, and works only on the computer Cullgull runs on."
 
-Under "Choosing What to Post", step 4 becomes: "Open the group from the Inbox or under Groups to write its text, or to correct what Mistral wrote."
+Under "Choosing What to Post", step 4 becomes: "Open the group from the Inbox or under Groups to write its text, or to correct what Mistral wrote. Once no photo is left under Ungrouped, "Review groups" there leads to them."
 
 Before "Choosing What to Post":
 
@@ -91,5 +91,5 @@ The comment on MISTRAL_API_KEY becomes:
 In a commit of their own, in docs/specs/2-active/2026-12-29c-proj-pixelfed-posting:
 
 - 4-architecture/1-architecture.md:49: "Mistral so far only summarises screenshots, for culling." becomes "Mistral writes their text, and summarises screenshots for culling."
-- 4-architecture/4-components.md: Settings and Drafting move to the class built. The bullet on "groups" gains: "drafting stands for suggestions and drafting, and posts-view and publishing read suggestions too."
+- 4-architecture/4-components.md: Settings and Drafting move to the class built. Routes gains an arrow to Drafting. The bullet on "groups" gains: "drafting stands for suggestions and drafting, and posts-view and publishing read suggestions too."
 - 4-architecture/5-shared-data.md: the texts Mistral wrote are kept by suggestions, not drafting.
