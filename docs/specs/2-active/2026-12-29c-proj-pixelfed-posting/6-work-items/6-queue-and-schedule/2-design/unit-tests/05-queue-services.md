@@ -9,7 +9,7 @@ updated: 2027-01-02
 
 queue/tests/queue-switch.test.ts
 
-One test for each filled cell of the table in [4-queue.md](../4-queue.md#pausing), and:
+One test for each filled cell of the table in [04-queue.md](../04-queue.md#pausing), and:
 
 ```text
 resume without an account
@@ -48,7 +48,11 @@ published
   takes it out, with no reason
 publishing or unknown by hand
   takes it out
-unknown for a posting time, or failed by hand before it was approved
+failed at a posting time by its own fault, after "Pause" closed the turn
+  takes it out
+the same, and then approved again
+  keeps it
+unknown for a posting time, failed by a server, or failed before it was approved
   keeps it
 ```
 

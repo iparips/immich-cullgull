@@ -20,7 +20,7 @@ export class PostsApi {
   savePostingTimes(times: NonNullable<QueueView['times']>): Promise<PostsView> {}
 }
 
-// page/hooks/queue/use-queue.ts
+// page/hooks/queueing/use-queue.ts
 export interface QueueActions {
   isChanging: boolean
   /** What the server refused last. */
@@ -36,14 +36,14 @@ export interface QueueActions {
   saveTimes: (times: NonNullable<QueueView['times']>) => void
 }
 export interface ApprovalNotice { text: string; undo: () => void; close: () => void }
-/** Runs each change of the Queue, and shows the view it answers with. Opens the next group after an approval. */
+/** Shows the view each change answers with. Opens the next group after an approval. */
 export function useQueue(api: PostsApi, posts: Posts, times: ZonedTimes): QueueActions {}
 
-// page/hooks/queue/use-queue-poll.ts
+// page/hooks/queueing/use-queue-poll.ts
 /** Asks for the Queue every 15 seconds, and reads the whole view once it differs. */
 export function useQueuePoll(api: PostsApi, view: PostsView | null, showView: (view: PostsView) => void): void {}
 
-// page/hooks/queue/use-queue-order.ts
+// page/hooks/queueing/use-queue-order.ts
 export interface QueueOrder extends Drag {
   /** In the order to show, which is the user's while a group is dragged. */
   postIds: readonly number[]
@@ -58,12 +58,15 @@ export function useDrag(onDragOver: (draggedId: string, overId: string) => void,
 ```
 
 - useReordering passes data-asset-id to useDrag. useQueueOrder passes data-post-id, and turns the IDs into numbers.
-- usePosts calls useQueuePoll beside usePublishingPoll.
-- usePublishing gains request, what it sends on "Publish now", so that approving sends the same.
+- usePosts calls useQueuePoll beside usePublishingPoll. Its timer does not start anew at a new view, or frequent ones would keep it from ever asking.
+- Publishing (Posting) gains buildRequest: (account: PageAccount) => PublishRequest. Its confirm and the approval both send what that gives.
+- The folder is queueing, for the reason [the server's](7-server.md) is.
 
 ## Words
 
-```typescript
+```typescript// wire/models/delivery-view.ts, built in DeliveryViewBuilder
+export interface DeliveryView { fault: Fault | null } // gains it
+
 // page/queue-places.ts: which groups are queued, and when each goes out.
 export class QueuePlaces {
   constructor(private readonly view: PostsView) {}
@@ -72,6 +75,8 @@ export class QueuePlaces {
   /** In the order they go out. */
   listQueued(): GroupView[] {}
   isQueued(postId: number): boolean {}
+  /** Why it left the Queue by itself, or null. */
+  findRemoval(postId: number): QueueView['removals'][number] | null {}
   /** An ISO time. Null for a group that is not queued, and while there are no dates. */
   findDate(postId: number): string | null {}
   /** When a group that joins now would go out, or null. */
@@ -80,7 +85,7 @@ export class QueuePlaces {
   findNextOpen(postId: number): GroupView | null {}
 }
 
-// page/hooks/queue/queue-text.ts: every sentence of 5-pages.md about the Queue
+// page/hooks/queueing/queue-text.ts: every sentence of 05-pages.md about the Queue
 export class QueueText {
   static describeTimes(times: QueueView['times'], zonedTimes: ZonedTimes): string {}
   static describeCount(view: QueueView, times: ZonedTimes): string {}
@@ -100,7 +105,7 @@ export class ZonedTimes {
 
 ## Views
 
-New, in src/posting/page/views. A view's props are what its text in [5-pages.md](../5-pages.md) needs, and the builder's to choose.
+New, in src/posting/page/views. The builder chooses the props, from what [05-pages.md](../05-pages.md) shows.
 
 - queue-pages: queue-page.tsx, queue-heading.tsx, queue-list.tsx, queue-row.tsx, queue-menu.tsx and removal-list.tsx
 - settings-pages: settings-page.tsx, moved from views, and posting-times-form.tsx
@@ -110,5 +115,5 @@ New, in src/posting/page/views. A view's props are what its text in [5-pages.md]
 Changed:
 
 - App calls useQueue, and passes ZonedTimes.withZoneOf to everything that got times from it.
-- useAddress knows #/queue. PageBar gains queuedCount, and PublishRow and GroupEditor gain queue and view.
+- useAddress knows #/queue. PageBar gains queuedCount, and isOpenQueued: whether the group that is open is queued. PublishRow and GroupEditor gain queue and view.
 - CurrentPage, GroupsPage, UngroupedPage and GroupList take the groups of QueuePlaces.listOpen where they list groups. "Add to" on the Ungrouped page still offers the queued ones.

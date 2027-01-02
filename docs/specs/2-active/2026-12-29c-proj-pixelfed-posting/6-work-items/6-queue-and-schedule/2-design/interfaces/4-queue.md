@@ -19,6 +19,8 @@ export class QueueEntry { // models/queue-entry.ts
   constructor(
     readonly postId: number,
     readonly photos: ApprovedPhotos,
+    /** Its last attempt when it was approved, or null. A later one was made while it was queued. */
+    readonly lastAttemptId: number | null,
     /** When its text or order last changed since the approval, or null. */
     readonly editedAt: string | null,
   ) {}
@@ -66,7 +68,7 @@ export class QueueRepository { // queue-repository.ts
   /** In the order they go out. */
   list(): QueueEntry[] {}
   /** At the end. One that is queued keeps its place. Deletes the reason it left for before. */
-  add(postId: number, photos: ApprovedPhotos): void {}
+  add(postId: number, photos: ApprovedPhotos, lastAttemptId: number | null): void {}
   /** With a reason, the page shows why. */
   remove(postId: number, reason: string | null = null): void {}
   /** Those it does not name go last, and those not queued are ignored. */
@@ -84,9 +86,10 @@ export class TurnRepository { // turn-repository.ts
   /** Replaces the latest, and counts from now, in one transaction. */
   open(dueAt: string): Turn {}
   /** The five below change nothing unless the open turn has that posting time. */
+  /** Waits for nothing any more, until TurnRepository.saveNextTry or saveTrouble says so. */
   saveTry(dueAt: string, firstTryAt: string, nextTryAt: string | null): void {}
   saveNextTry(dueAt: string, nextTryAt: string, waitsFor: Turn['waitsFor']): void {}
-  /** Keeps the time of the first trouble. */
+  /** Waits for the server. Keeps the time of the first trouble. */
   saveTrouble(dueAt: string, trouble: string): void {}
   isOpen(dueAt: string): boolean {}
   end(dueAt: string, outcome: TurnOutcome, postId: number | null): void {}

@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Interfaces: What Works On The Queue
 
-In src/posting/queue/ too, over the repositories of [4-queue.md](4-queue.md).
+In src/posting/queue/ too, over the repositories of [04-queue.md](4-queue.md).
 
 ```typescript
 export class QueueSwitch { // queue-switch.ts: starts and stops the Queue.
@@ -35,7 +35,7 @@ export class QueueReconciler implements ImportListener { // queue-reconciler.ts
   ) {}
   /** Takes out each group whose photos changed, and says why. */
   handleImported(): void {}
-  /** Takes out each group that was published, or sent by hand and not failed. */
+  /** Takes out each group that an attempt since its approval settled. */
   dropSent(): void {}
 }
 

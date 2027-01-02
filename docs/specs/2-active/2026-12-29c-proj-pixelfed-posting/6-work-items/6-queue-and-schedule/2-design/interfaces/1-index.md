@@ -7,13 +7,14 @@ updated: 2027-01-02
 
 What this work item adds and changes, in build order. Everything here is Posting's.
 
-- [2-settings.md](2-settings.md) - the posting times, and the moments they give
+- [02-settings.md](2-settings.md) - the posting times, and the moments they give
 - [3-deliveries-and-publishing.md](3-deliveries-and-publishing.md) - the fault of a failure, the posting time of an attempt, and publishing with nobody at the page
-- [4-queue.md](4-queue.md) - the approved groups, the latest turn and the state of the Queue
-- [5-queue-services.md](5-queue-services.md) - starting, stopping and checking the Queue, and its place in the view
+- [04-queue.md](4-queue.md) - the approved groups, the latest turn and the state of the Queue
+- [05-queue-services.md](5-queue-services.md) - starting, stopping and checking the Queue, and its place in the view
 - [6-schedule.md](6-schedule.md) - approving, and what runs at a posting time
 - [7-server.md](7-server.md) - the routes, the wiring, the start and the test utilities
 - [8-page.md](8-page.md) - the page's hooks, words and views
+- [9-joining.md](9-joining.md) - what joins Suggested text and Inbox
 
 ## Headers And Diagrams
 

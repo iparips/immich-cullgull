@@ -74,9 +74,9 @@ It ends in "Approve for publication" and "Publish now", both blue, then one line
 | Queued                      | Goes out on {moment}, or Queued without dates. "Take out of the Queue" replaces the first button         |
 | It left the Queue by itself | Above the buttons, in orange: It left the Queue on {moment}. {reason} Approve it again when it is right. |
 
-- "Approve for publication" is off while a problem is listed, the photos are being reordered, or a request runs. It stays on without access.
+- "Approve for publication" is off while a problem is listed, the photos are being reordered, or a request runs. It stays on when access has expired, but is off while no account was ever connected.
 - While the group is publishing or unknown, neither "Approve for publication" nor "Take out of the Queue" shows, but for an unknown one that is queued.
-- A queued group that failed by a server's fault does not show "Not published." The Queue page says what goes on.
+- A queued group that failed by a server's fault does not show "Not published.", by DeliveryView.fault. The Queue page says what goes on.
 - Approving opens the next group of Groups, round to the first, and the Queue after the last. The notice at the foot says "{name} goes out on {moment}" with "Undo" and "Close". Without dates it says "{name} is in the Queue".
 - "Undo" stays until it is closed, another group is approved, or the page is reloaded.
 
@@ -89,7 +89,7 @@ Queued groups are left out. A group that left the Queue by itself has "left the 
 Under "Schedule": "Post on" with a tick box for each day from Monday, "At" with a time box, and "Time zone" with a list.
 
 - Each change is saved at once, and "Saved" or "Not saved. {reason}" shows below.
-- Before the first save, no day is ticked, the time is 18:00, and the zone is the browser's. The list holds the zones the browser knows, and the saved one.
+- Before the first save, no day is ticked, the time is 18:00, and the zone is the browser's. The list holds the zones the browser knows, its own and the saved one, since a browser can leave its own out.
 - An empty time box saves nothing.
 - Below, with a day chosen: "One group goes out each time. Next: {moment}." With groups queued also "With 12 groups queued, the last goes out on {moment}."
 - While paused: "The Queue is paused."

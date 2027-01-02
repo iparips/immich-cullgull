@@ -56,4 +56,6 @@ one failed and another was published for it
   gives the published one
 a post that served it and was then sent by hand
   gives null
+two failed for it
+  gives the one sent last
 ```

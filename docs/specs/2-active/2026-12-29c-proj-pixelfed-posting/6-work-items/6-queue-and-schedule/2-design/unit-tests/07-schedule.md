@@ -11,7 +11,7 @@ updated: 2027-01-02
 
 schedule/tests/turn-planner.test.ts
 
-One case for each rule of the table in [3-one-group-per-time.md](../3-one-group-per-time.md#what-a-turn-does-next), and where two fit:
+One case for each rule of the table in [03-one-group-per-time.md](../03-one-group-per-time.md#what-a-turn-does-next), and where two fit:
 
 ```text
 published, and its next try is ahead
@@ -24,6 +24,8 @@ unknown, after the last try
   ends as unknown, with the post
 failed by a server, after the last try
   ends as unsent
+still publishing, and its next try is due
+  waits
 no try yet, and no next one
   tries
 ```
@@ -55,6 +57,10 @@ access has expired
   pauses, and the group stays first
 "Publish now" began the first while the album was read
   sends the second
+the first is still publishing since its end could not be saved
+  sends the second, and keeps the first in the Queue
+two groups failed at one posting time, the second by its own fault
+  ends as refused, and the second leaves the Queue
 ```
 
 ## TurnRunner And ScheduleRunner
@@ -91,6 +97,8 @@ unknown, and the next posting time comes
   looks for it first, and sends the next group when it is found
 new posting times while a turn waits
   closes the turn
+"Pause" while the group is sent, and the server refuses it
+  the group leaves the Queue
 ```
 
 ## SchedulePulse
@@ -107,3 +115,5 @@ a run that takes a minute
 a run that fails
   logs the error's name, and runs again
 ```
+
+ScheduleLogger has no test of its own. schedule-runner.test.ts checks each line it logs once, and that no title, caption or photo name is among them.

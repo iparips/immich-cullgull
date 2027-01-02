@@ -55,6 +55,17 @@ In the table of What Is Kept, the first row also holds "the Queue and your posti
 
 The list of what runs in Bun gains, for src/posting: settings, queue and schedule.
 
+## How Double Posts Are Prevented
+
+In 3-publishing/2-design/02-double-posts.md, "What The Schedule Will Use" becomes "What The Schedule Uses":
+
+> [Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.start with a post's ID and the posting time, after reading the album again.
+>
+> - It throws PostingRefusal when the group cannot go. Nothing was sent, and no state is saved. PublishRefusal says whether the access or the group is why.
+> - DeliveryRepository.begin refuses a second group for one posting time. [One Group For Each Posting Time](../../6-queue-and-schedule/2-design/03-one-group-per-time.md) says what else rests on it.
+> - A failed post keeps whose fault it was, which decides if the schedule tries again.
+> - PublishStarted.finished settles once the attempt is over, and the look after it. The post's state then says how it ended.
+
 ## The Project's Sections
 
 In 4-architecture/4-components.md:

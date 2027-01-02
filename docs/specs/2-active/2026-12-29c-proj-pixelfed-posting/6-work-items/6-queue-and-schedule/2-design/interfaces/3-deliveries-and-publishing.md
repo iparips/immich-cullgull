@@ -36,21 +36,22 @@ export interface Delivery {
 export class DeliveryRepository {
   /** Also throws when another post that has not failed served the same posting time last. */
   begin(postId: number, account: AttemptAccount, attempt: NewAttempt): Delivery {} // was caption, photoCount
-  /** The post whose last attempt serves that posting time. One that has not failed comes first. */
+  /** The post whose last attempt serves that posting time. One that has not failed comes first, then the latest attempt. */
   findByPostingTime(scheduledFor: string): Delivery | null {} // new
   markFailed(postId: number, attemptId: number, failure: string, fault: Fault | null = null): void {} // gains fault
 }
 ```
 
 - DeliveryRows (Posting) reads both new columns.
-- begin clears fault as it clears failure, and so does every change of state but to failed.
-- PostPublisher (Posting) alone calls begin. The tests that call it, listed in the [tasks](../6-tasks.md), pass aNewAttempt (testUtils, new), by hand unless told otherwise. aDelivery and anAttempt gain the new fields as null.
+- DeliveryRepository.begin clears fault as it clears failure, and so does every change of state but to failed.
+- PostPublisher (Posting) alone calls DeliveryRepository.begin. The tests that call it, listed in the [tasks](../06-tasks.md), pass aNewAttempt (testUtils, new), by hand unless told otherwise. aDelivery and anAttempt gain the new fields as null.
 
 ## Publishing
 
 ```typescript
 // publishing/failures/attempt-faults.ts. ErrorCause and FailureMessages move there first, or publishing has over ten files
 export class AttemptFaults {
+  /** In the prepare step an error without a code means a picture that cannot be made: the group's. */
   static find(step: PublishStep, error: unknown): Fault {}
 }
 
@@ -70,16 +71,16 @@ Of its two other construction sites, both in PhotoSender (Posting), the one for 
 
 ```typescript
 // publishing/models/publish-refusal.ts: why a group cannot go out now.
-export type RefusalKind = 'access' | 'group' | 'locked'
+export type RefusalKind = 'access' | 'group'
 export class PublishRefusal extends PostingRefusal {
   constructor(readonly kind: RefusalKind, message: string) {}
 }
 
 // publishing/publish-guard.ts
 export class PublishGuard {
-  /** As before, but each refusal is a PublishRefusal. */
+  /** As before, but a refusal for the access or the group is a PublishRefusal. */
   check(postId: number, session: PixelfedSession | null, confirmed: ConfirmedPost | null): PublishPlan {}
-  /** Throws PublishRefusal when it is closed, or a problem stops it. Asks nothing of the access. */
+  /** Throws PostingRefusal when it is locked, and PublishRefusal when a problem stops it. Asks nothing of the access. */
   refuseUnready(postId: number): void {} // new
 }
 
@@ -96,9 +97,9 @@ export class PublishOrder {
 
 // publishing/post-publisher.ts
 export class PostPublisher {
-  /** As before. Opens the session, then calls start. */
+  /** As before. Opens the session, then calls PostPublisher.start. */
   publish(postId: number, confirmed?: ConfirmedPost): Promise<PublishStarted> {}
-  /** Saves the attempt before it returns. Throws PublishRefusal. */
+  /** Saves the attempt before it returns. Throws PostingRefusal, which is a PublishRefusal unless the group is locked. */
   start(order: PublishOrder, session: PixelfedSession | null): PublishStarted {} // new
 }
 
@@ -112,6 +113,6 @@ export class ConfirmedPostPublisher {
 }
 ```
 
-- PublishGuard.check gives access for no access, expired access and another account, locked for a closed group, and group for the rest. The messages stay as they are.
+- PublishGuard.check gives access for no access, expired access and another account, and group for a problem. A locked group, one that is not there and another text stay a plain PostingRefusal. The messages stay as they are.
 - ConfirmedPostPublisher is built in PublishingFactory.build and in aPublishingSide (testUtils).
 - UnknownPostChecker.check (Posting) passes absent to markFailed. AttemptRunner (Posting) passes AttemptFailure.fault.

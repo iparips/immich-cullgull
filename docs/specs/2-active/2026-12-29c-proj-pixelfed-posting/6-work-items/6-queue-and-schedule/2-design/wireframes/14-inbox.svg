@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" font-family="system-ui, sans-serif">
+<rect width="1280" height="480" fill="#16181b"/>
+<text x="24" y="44" fill="#e8eaed" font-size="24" text-anchor="start" font-weight="700">Cullgull Posts</text>
+<text x="216" y="43" fill="#e8eaed" font-size="14" text-anchor="start" font-weight="600">Inbox 4</text>
+<rect x="216" y="71" width="60" height="3" fill="#7db4ff"/>
+<text x="300" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Ungrouped 212</text>
+<text x="420" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Groups</text>
+<text x="490" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Queue 12</text>
+<text x="572" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">History</text>
+<text x="646" y="43" fill="#a3abb5" font-size="14" text-anchor="start" font-weight="600">Settings</text>
+<text x="1040" y="32" fill="#e8eaed" font-size="14" text-anchor="end" font-weight="400">coastal_walks on pixelfed.example</text>
+<text x="1040" y="52" fill="#a3abb5" font-size="13" text-anchor="end" font-weight="400">Access expires on 3 August 2027 Europe/Paris</text>
+<rect x="1056" y="22" width="200" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1156.0" y="43" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Connect another account</text>
+<path d="M0 74H1280" stroke="#454c55"/>
+<text x="24" y="118" fill="#e8eaed" font-size="20" text-anchor="start" font-weight="700">What needs you</text>
+<rect x="1166" y="96" width="90" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1211.0" y="117" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Refresh</text>
+<rect x="24" y="144" width="1232" height="68" rx="6" fill="#22262b" stroke="#454c55"/>
+<rect x="34" y="153" width="67" height="50" fill="#2d3238" stroke="#454c55"/><path d="M34 153L101 203M101 153L34 203" stroke="#454c55"/>
+<text x="116" y="173" fill="#e8eaed" font-size="15" text-anchor="start" font-weight="600">Harbour fog</text>
+<text x="116" y="194" fill="#ffb74d" font-size="13" text-anchor="start" font-weight="400">Not sent yet. Could not reach pixelfed.example. It goes out at the next posting time.</text>
+<rect x="1118" y="162" width="124" height="32" rx="6" fill="#7db4ff" stroke="#7db4ff"/>
+<text x="1180.0" y="183" fill="#16181b" font-size="14" text-anchor="middle" font-weight="600">Open Queue</text>
+<rect x="24" y="222" width="1232" height="68" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="116" y="251" fill="#e8eaed" font-size="15" text-anchor="start" font-weight="600">212 photos in no group</text>
+<text x="116" y="272" fill="#ffb74d" font-size="13" text-anchor="start" font-weight="400">3 have a tag that fits no group.</text>
+<rect x="1118" y="240" width="124" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1180.0" y="261" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Group them</text>
+<rect x="24" y="300" width="1232" height="68" rx="6" fill="#22262b" stroke="#454c55"/>
+<rect x="34" y="309" width="67" height="50" fill="#2d3238" stroke="#454c55"/><path d="M34 309L101 359M101 309L34 359" stroke="#454c55"/>
+<text x="116" y="329" fill="#e8eaed" font-size="15" text-anchor="start" font-weight="600">Market day</text>
+<text x="116" y="350" fill="#ffb74d" font-size="13" text-anchor="start" font-weight="400">It left the Queue. A photo was edited.</text>
+<rect x="1118" y="318" width="124" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1180.0" y="339" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Open</text>
+<rect x="24" y="378" width="1232" height="68" rx="6" fill="#22262b" stroke="#454c55"/>
+<rect x="34" y="387" width="67" height="50" fill="#2d3238" stroke="#454c55"/><path d="M34 387L101 437M101 387L34 437" stroke="#454c55"/>
+<text x="116" y="407" fill="#e8eaed" font-size="15" text-anchor="start" font-weight="600">Night ferry</text>
+<text x="116" y="428" fill="#ffb74d" font-size="13" text-anchor="start" font-weight="400">Review the suggested text</text>
+<rect x="1118" y="396" width="124" height="32" rx="6" fill="#22262b" stroke="#454c55"/>
+<text x="1180.0" y="417" fill="#e8eaed" font-size="14" text-anchor="middle" font-weight="400">Review</text>
+</svg>

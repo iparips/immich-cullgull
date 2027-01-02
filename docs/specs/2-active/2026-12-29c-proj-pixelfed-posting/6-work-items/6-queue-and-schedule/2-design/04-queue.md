@@ -11,8 +11,9 @@ updated: 2027-01-02
 2. [Leaving The Queue](#leaving-the-queue)
 3. [Pausing](#pausing)
 4. [Dates](#dates)
-5. [The Tables](#the-tables)
-6. [The Requests](#the-requests)
+5. [Clock Changes](#clock-changes)
+6. [The Tables](#the-tables)
+7. [The Requests](#the-requests)
 
 ## Approving
 
@@ -22,7 +23,7 @@ The page sends what "Publish now" sends: the account, the caption, and each phot
 2. PublishGuard.refuseUnready (Posting, new) refuses a group that is publishing, unknown or published, and one that a problem stops. Expired access is no reason.
 3. The group joins the end of the Queue, with its approved photos. Any reason it left for before is deleted.
 
-Approving a queued group again changes nothing but its approved photos.
+Approving a queued group again keeps its place. It takes the photos anew, and counts as done with the text.
 
 ## Leaving The Queue
 
@@ -40,7 +41,7 @@ Approving a queued group again changes nothing but its approved photos.
 - The approved photos are the ID and the picture version of each photo in the group, in no order. A change of order, text, title, camera details or server limits is not among them.
 - QueueReconciler (Posting, new) compares them at the end of every reading of the album, inside AlbumImporter (Posting). So "Refresh", another album, a changed group and a posting time all pass through it.
 - It leaves a group that is publishing or unknown alone. The first reading after that is settled compares it.
-- It also takes out a group that is published, and one whose last attempt was by hand and has not failed. That covers a stop between "Publish now" and the removal. ScheduleRunner.runDue calls this part each time.
+- QueueReconciler.dropSent looks at each group that was sent after its approval. It takes out one that is published, one sent by hand that has not failed, and one that failed by its own fault at a posting time. That covers a stop before the removal, and an attempt that ended after "Pause". ScheduleRunner.runDue calls it first each time, paused or not.
 - A reason is shown until the group is approved again or published, or "Dismiss" is pressed.
 
 PostController (Posting) tells the Queue after it saves a caption, an alt text or an order. Only a change after the approval counts for [D17](../1-requirements/3-decisions.md), since approving says that the text is done.
@@ -70,6 +71,16 @@ QueueViewReader (Posting, new) works out a date for each place, and one more for
 - Without posting times, and while paused, there are no dates.
 - Dates belong to places, so the page can show them as a group is dragged without asking the server.
 
+## Clock Changes
+
+PostingCalendar (Posting, new) turns a day and a clock time in the saved zone into a moment, with Intl alone. The container's own zone plays no part.
+
+- It reads the zone's offset a day before and a day after, and keeps the moment that shows the wanted clock time. Where two do, as when clocks go back, it takes the earlier.
+- Where none does, as when clocks go forward, it takes the minute of the jump.
+- Each day gives one moment, and only moments after count-from are due. So a repeated hour sends nothing the second time.
+
+A trial on 2 January 2027 gave the right moments in Node 22 and Bun 1.3, for Europe/Paris in both directions and for Australia/Lord_Howe, which moves by half an hour. 300 dates took under 40 ms.
+
 ## The Tables
 
 The sixth migration, or the next free number once the other work item is merged.
@@ -77,7 +88,7 @@ The sixth migration, or the next free number once the other work item is merged.
 | Table or column       | Holds                                                                                                                                                  |
 |-----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | posting_times         | One row: weekdays as JSON with 0 for Sunday, clock_time such as 18:00, time_zone                                                                       |
-| queue_entry           | post_id, position, approved_photos as JSON, edited_at, null until text or order changes after the approval                                             |
+| queue_entry           | post_id, position, approved_photos as JSON, last_attempt_id at the approval or null, edited_at, null until text or order changes after the approval    |
 | queue_removal         | post_id, reason, removed_at                                                                                                                            |
 | queue_state           | One row: paused_by, count_from, account_server, account_id                                                                                             |
 | turn                  | One row: due_at, opened_at, first_try_at, next_try_at, waits_for, trouble, trouble_since, outcome, post_id, ended_at. outcome is null while it is open |

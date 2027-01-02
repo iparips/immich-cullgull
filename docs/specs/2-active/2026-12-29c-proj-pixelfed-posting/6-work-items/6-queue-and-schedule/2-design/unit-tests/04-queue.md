@@ -41,6 +41,8 @@ removed without one
   lists none
 removed when it is not queued
   saves no reason
+failed before, and then added
+  keeps the ID of that attempt
 ```
 
 ### QueueRepository.arrange
@@ -90,6 +92,20 @@ the database refuses the second statement
 the turn is open
   each saves its fields
   saveTrouble keeps the first time, and takes the newest words
+  saveTry clears what the turn waited for
 the turn has ended, or is for another posting time
   none changes anything, and isOpen is false
+```
+
+## QueueStateRepository
+
+### QueueStateRepository.find and QueueStateRepository.save
+
+queue/tests/queue-state-repository.test.ts
+
+```text
+nothing saved
+  gives a Queue that runs, with nothing counted and no account
+saved twice
+  gives the second
 ```

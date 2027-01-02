@@ -18,16 +18,17 @@ updated: 2027-01-02
 
 Approved groups wait in a Queue, and one goes to Pixelfed at each posting time with no page open. A posting time never sends two groups, and no group is sent twice.
 
-- [3-one-group-per-time.md](3-one-group-per-time.md) - what is saved around a posting time, and why that holds through a restart, sleep, a clock change, a retry and "Publish now". Read this first
-- [4-queue.md](4-queue.md) - approving, what takes a group out, pausing, and the tables
-- [5-pages.md](5-pages.md) - what each page shows and says
+- [03-one-group-per-time.md](03-one-group-per-time.md) - what is saved around a posting time, and why that holds through a restart, sleep, a clock change, a retry and "Publish now". Read this first
+- [04-queue.md](04-queue.md) - approving, what takes a group out, pausing, and the tables
+- [05-pages.md](05-pages.md) - what each page shows and says
 - [interfaces](interfaces/1-index.md) - every class, type and changed signature
-- [unit-tests](unit-tests/1-index.md) - the test plan
-- [6-tasks.md](6-tasks.md) and [7-docs.md](7-docs.md) - the commits with their source lines, and the text of the docs
-- [8-decisions.md](8-decisions.md) - assumptions only
-- [wireframes](wireframes/01-index.md) - the Queue, a group's page and the posting times
+- [unit-tests](unit-tests/01-index.md) - the test plan
+- [06-tasks.md](06-tasks.md) and [07-docs.md](07-docs.md) - the commits with their source lines, and the text of the docs
+- [08-decisions.md](08-decisions.md) - assumptions only
+- [09-joining.md](09-joining.md) - what joins it to Suggested text and Inbox, built last
+- [wireframes](wireframes/01-index.md) - each page that changes
 
-It builds on [Publishing](../../3-publishing/index.md), which is built. What joins it to [Suggested text and Inbox](../../7-suggested-text-and-inbox/index.md) is not designed yet, as that design is not on main.
+It builds on [Publishing](../../3-publishing/index.md), which is built. [Suggested text and Inbox](../../7-suggested-text-and-inbox/index.md) merges first.
 
 ## The Parts
 
@@ -78,7 +79,7 @@ sequenceDiagram
             Try->>Turns: saveTry
             Note over Turns: saves the next try before this one begins
             Try->>Importer: importChosen
-            Note over Try: nothing is awaited from here to the save in begin
+            Note over Try: nothing is awaited from here to the save in DeliveryRepository.begin
             Try->>Publisher: start
             Publisher->>Store: begin
             Note over Store: the attempt holds the posting time, in one transaction
@@ -115,6 +116,5 @@ PublishingLogger (Posting) already logs each attempt and each look.
 
 ## Out Of Scope
 
-- Joining the Inbox and suggested text, until their design is on main.
 - Alerts on the phone.
 - More than one time a day, and a time for one group alone.

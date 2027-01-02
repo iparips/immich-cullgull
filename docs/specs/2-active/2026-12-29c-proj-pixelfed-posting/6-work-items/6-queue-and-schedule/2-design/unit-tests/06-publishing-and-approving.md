@@ -20,9 +20,9 @@ updated: 2027-01-02
 
 publishing/failures/tests/attempt-faults.test.ts
 
-One case for each entry of the table in [3-one-group-per-time.md](../3-one-group-per-time.md#whose-fault-a-failure-is): each status it names, for Immich and for Pixelfed, and each other kind of error.
+One case for each entry of the table in [03-one-group-per-time.md](../03-one-group-per-time.md#whose-fault-a-failure-is): each status it names, for Immich and for Pixelfed, and each other kind of error. In the prepare step that is one with a code, such as ENOENT, and one without, as sharp throws.
 
-AttemptRunner.run and PhotoSender.send gain one case each in attempt-runner.test.ts: a failure saves its fault, for another account access. UnknownPostChecker.check gains one in its test: absent is saved as the fault.
+AttemptRunner.run and PhotoSender.send gain one case each in attempt-runner.test.ts: a failure saves its fault, for another account access. AttemptFailure.buildFrom is covered there. UnknownPostChecker.check gains one in its test: absent is saved as the fault.
 
 ## PublishGuard
 
@@ -32,7 +32,9 @@ publishing/tests/publish-guard.test.ts
 
 ```text
 each refusal
-  has its kind: access, locked or group
+  has its kind: access or group
+a locked group
+  throws a PostingRefusal with no kind
 ```
 
 ### PublishGuard.refuseUnready
@@ -64,7 +66,7 @@ PostPublisher.publish
 
 ### ConfirmedTextSaver.save
 
-publishing/tests/confirmed-text-saver.test.ts takes over the cases on saving and on other photos from confirmed-post-publisher.test.ts.
+publishing/tests/confirmed-text-saver.test.ts takes over the cases on saving and on other photos from confirmed-post-publisher.test.ts. That one keeps one case for ConfirmedPostPublisher.publish: it saves, then publishes what was confirmed.
 
 ## QueueApprover
 

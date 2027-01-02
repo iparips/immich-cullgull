@@ -13,7 +13,7 @@ export class QueueApprover { // queue-approver.ts
     private readonly saver: ConfirmedTextSaver,
     private readonly guard: PublishGuard,
     private readonly posts: PostRepository,
-    private readonly parts: { queue: QueueRepository; queueSwitch: QueueSwitch },
+    private readonly parts: { queue: QueueRepository; queueSwitch: QueueSwitch; deliveries: DeliveryRepository },
   ) {}
   /** Awaits nothing. Throws PostingRefusal. */
   approve(postId: number, confirmed: ConfirmedPost): void {}
@@ -25,17 +25,16 @@ export class RetryTimes { // retry-times.ts
 }
 
 // models/turn-step.ts: what a turn does next
-export class EndTurn {
-  readonly kind = 'end' as const
-  constructor(readonly outcome: TurnOutcome, readonly postId: number | null) {}
+export type TurnStep =
+  | { readonly kind: 'wait' }
+  | { readonly kind: 'try' }
+  | { readonly kind: 'look'; readonly postId: number }
+  | EndStep
+export interface EndStep {
+  readonly kind: 'end'
+  readonly outcome: TurnOutcome
+  readonly postId: number | null
 }
-export class WaitForTry { readonly kind = 'wait' as const }
-export class LookForPost {
-  readonly kind = 'look' as const
-  constructor(readonly postId: number) {}
-}
-export class TryNext { readonly kind = 'try' as const }
-export type TurnStep = EndTurn | WaitForTry | LookForPost | TryNext
 
 // models/turn-facts.ts: what is saved when a turn is planned
 export class TurnFacts {
@@ -107,7 +106,7 @@ export class SchedulePulse { // schedule-pulse.ts
 export class ScheduleLogger { // schedule-logger.ts
   constructor(private readonly logger: Logger) {}
   logOpened(turn: Turn): void {}
-  logEnded(turn: Turn, step: EndTurn): void {}
+  logEnded(turn: Turn, step: EndStep): void {}
   logAlbumNotRead(dueAt: string, cause: string): void {}
   logStopped(postId: number): void {}
   logFailed(error: unknown): void {}
@@ -118,3 +117,4 @@ export class ScheduleLogger { // schedule-logger.ts
 - TurnRunner.run stops after 20 steps and throws, so that a mistake in the rules shows in the log and cannot hold up the server.
 - publishing/index.ts also exports ErrorCause (Posting), for the cause in the log, and ConfirmedTextSaver.
 - An error of the album that is not ImmichError, say a full disk, counts as trouble too: "Something went wrong. The server log names the error."
+- TurnTrier.tryNext handles PublishRefusal alone. Any other error of PostPublisher.start reaches SchedulePulse, which logs it. The saved next try still holds.
