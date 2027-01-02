@@ -53,6 +53,15 @@ describe('usePosts', () => {
     ])
   })
 
+  it('shows the view given to showView, with what was typed laid over it', async () => {
+    const { result } = await renderPosts(aPostsView({ groups: [aGroupView()] }))
+    act(() => result.current.typeCaption(12, 'Typed'))
+
+    act(() => result.current.showView(aPostsView({ groups: [aGroupView({ name: 'changed' })] })))
+
+    expect(result.current.view?.groups).toEqual([aGroupView({ name: 'changed', caption: 'Typed' })])
+  })
+
   it('keeps the groups and says why when a refresh fails, until the next one', async () => {
     const view = aPostsView({ groups: [aGroupView()] })
     const { fake, result } = await renderPosts(view)

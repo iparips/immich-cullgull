@@ -1,7 +1,14 @@
 import { cleanup, fireEvent, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { stubGridLayout } from '../../../../../shared/testUtils/fake-grid-layout'
-import { aLooseView, press, readFocused, readSelected, renderUngrouped } from './render-ungrouped'
+import {
+  aLooseView,
+  clickPhoto,
+  press,
+  readFocused,
+  readSelected,
+  renderUngrouped,
+} from './render-ungrouped'
 
 describe('LargePhoto', () => {
   let removeLayout: () => void
@@ -75,11 +82,15 @@ describe('LargePhoto', () => {
   })
 
   it('leaves the keys of the grid without effect', async () => {
-    await openSecond()
+    await renderUngrouped(aLooseView('abc'))
+    clickPhoto('b')
+    press('Enter')
 
     press(' ')
+    press('g')
 
-    expect(readSelected()).toEqual([])
+    expect(readSelected()).toEqual(['b'])
+    expect(screen.getAllByRole('dialog')).toHaveLength(1)
   })
 
   it('says so when the picture does not load', async () => {

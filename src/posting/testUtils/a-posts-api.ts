@@ -3,7 +3,7 @@ import { JsonClient } from '../../shared/page-client'
 import { PostsApi } from '../page-api'
 import type { ConnectionView } from '../wire/models/connection-view'
 import type { PostsView } from '../wire/models/posts-view'
-import { aPostsView } from './a-posts-view'
+import { aGroupingAnswer, aPostsView } from './a-posts-view'
 
 /** An API whose every method is a mock, reading the views given. */
 export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPostsView()) {
@@ -15,6 +15,7 @@ export function aPostsApi(view: Partial<ConnectionView> = {}, postsView = aPosts
       .mockResolvedValue({ account: null, signInFailure: null, ...view }),
     startSignIn: vi.spyOn(api, 'startSignIn').mockResolvedValue(),
     ...mockPosts(api, postsView),
+    ...mockGrouping(api, postsView),
   }
 }
 
@@ -29,5 +30,15 @@ function mockPosts(api: PostsApi, postsView: PostsView) {
     saveAltText: vi.spyOn(api, 'saveAltText').mockResolvedValue(),
     saveOrder: vi.spyOn(api, 'saveOrder').mockResolvedValue(postsView),
     readPhotoFailure: vi.spyOn(api, 'readPhotoFailure').mockResolvedValue(null),
+  }
+}
+
+function mockGrouping(api: PostsApi, postsView: PostsView) {
+  const answer = aGroupingAnswer({ view: postsView })
+  return {
+    makeGroup: vi.spyOn(api, 'makeGroup').mockResolvedValue(answer),
+    addPhotos: vi.spyOn(api, 'addPhotos').mockResolvedValue(answer),
+    undoGrouping: vi.spyOn(api, 'undoGrouping').mockResolvedValue(answer),
+    takeOut: vi.spyOn(api, 'takeOut').mockResolvedValue(answer),
   }
 }

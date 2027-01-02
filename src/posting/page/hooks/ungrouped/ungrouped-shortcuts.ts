@@ -4,6 +4,8 @@ interface GridActions {
   select: () => void
   lookCloser: () => void
   clear: () => void
+  group: () => void
+  undo: () => void
 }
 
 interface LargeActions {
@@ -18,6 +20,8 @@ export class UngroupedShortcuts {
     return [
       new Shortcut('Select', { ' ': actions.select }),
       new Shortcut('Look closer', { Enter: actions.lookCloser }),
+      new Shortcut('Group the selected', { g: actions.group }),
+      new Shortcut('Undo the latest grouping', { z: actions.undo }),
       new Shortcut('Clear the selection', { Escape: actions.clear }),
     ]
   }

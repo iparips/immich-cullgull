@@ -19,7 +19,6 @@ function describeStrays({ tagName, photoCount }: StrayTag, { tagPattern }: Posts
 export function GroupsPage(props: AlbumBarProps): ReactNode {
   const { view } = props
   const { album, groups, strayTags, tagPattern, limitsWarning } = view
-  const noGroup = `No group in this album yet. Tag its photos like ${tagPattern.example}, then press "Refresh".`
   return (
     <>
       <AlbumBar {...props} />
@@ -30,7 +29,12 @@ export function GroupsPage(props: AlbumBarProps): ReactNode {
           {describeStrays(stray, view)}
         </p>
       ))}
-      {album !== null && groups.length === 0 && <p className="quiet">{noGroup}</p>}
+      {album !== null && groups.length === 0 && (
+        <p className="quiet">
+          No group in this album yet. Make one under <a href="#/ungrouped">Ungrouped</a>
+          {`, or tag its photos like ${tagPattern.example} and press "Refresh".`}
+        </p>
+      )}
       <GroupList groups={groups} />
     </>
   )

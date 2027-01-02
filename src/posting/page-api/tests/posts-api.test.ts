@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { JsonClient } from '../../../shared/page-client'
 import type { FetchFn } from '../../../shared/wire/models/fetch-fn'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
-import { aPostsView } from '../../testUtils/a-posts-view'
+import { aGroupingAnswer, aPostsView } from '../../testUtils/a-posts-view'
 import { PostsApi } from '../posts-api'
 
 describe('PostsApi', () => {
@@ -100,6 +100,26 @@ describe('PostsApi', () => {
         body: '{"assetIds":["b","a"]}',
       })
       expect(answer).toEqual(view)
+    })
+
+    it.each([
+      ['/api/posts', { title: 'Trams', slug: '2026-12/trams' }, 'makeGroup'],
+      ['/api/posts/12/photos', {}, 'addPhotos'],
+      ['/api/posts/12/undo', {}, 'undoGrouping'],
+      ['/api/posts/12/take-out', {}, 'takeOut'],
+    ] as const)('posts to %s, with %j and the photos, from %s', async (path, name, method) => {
+      const answer = aGroupingAnswer({ changedIds: ['a'] })
+      fetchFn.mockResolvedValue(Response.json(answer))
+
+      const answered =
+        method === 'makeGroup'
+          ? await api.makeGroup({ title: name.title, slug: name.slug }, ['a'])
+          : await api[method](12, ['a'])
+
+      const [[calledPath, init]] = fetchFn.mock.calls
+      expect([calledPath, init.method]).toEqual([path, 'POST'])
+      expect(JSON.parse(init.body as string)).toEqual({ ...name, assetIds: ['a'] })
+      expect(answered).toEqual(answer)
     })
 
     it("gives the picture's path, with its position, from getPhotoUrl", () => {
