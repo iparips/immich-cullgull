@@ -1,4 +1,5 @@
 import type { RefreshOutcome } from '../../groups/models/refresh-outcome'
+import { PostingRefusal } from '../../models/posting-refusal'
 import type { PostsView } from '../../wire/models/posts-view'
 import type { PostServices } from './post-services'
 import type { PostingRoute } from './posting-route'
@@ -68,18 +69,27 @@ export class PostRoutes {
 
   private async saveCaption(request: Request, postId: number): Promise<Response> {
     const { caption } = await RequestTexts.read(request, 'caption')
+    this.refuseLocked(postId)
     this.services.posts.saveCaption(postId, caption)
     return new Response(null, { status: NO_CONTENT })
   }
 
   private async saveAltText(request: Request, postId: number, assetId: string): Promise<Response> {
     const { altText } = await RequestTexts.read(request, 'altText')
+    this.refuseLocked(postId)
     this.services.posts.saveAltText(postId, assetId, altText)
     return new Response(null, { status: NO_CONTENT })
   }
 
   private async saveOrder(request: Request, postId: number): Promise<Response> {
-    this.services.posts.saveOrder(postId, await RequestTexts.readList(request, 'assetIds'))
+    const assetIds = await RequestTexts.readList(request, 'assetIds')
+    this.refuseLocked(postId)
+    this.services.posts.saveOrder(postId, assetIds)
     return this.readPosts()
+  }
+
+  /** Nothing may be awaited between this and the save, or a publish could begin in between. */
+  private refuseLocked(postId: number): void {
+    if (this.services.deliveries.isLocked(postId)) throw PostingRefusal.locked()
   }
 }

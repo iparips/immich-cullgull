@@ -7,4 +7,5 @@
  *   +--> PostSorter, HistoryBuilder
  *   +--> GroupViewBuilder --> DeliveryViewBuilder, photos.PhotoRecipe
  */
+export { DeliveryViewBuilder } from './delivery-view-builder'
 export { PostsViewReader } from './posts-view-reader'

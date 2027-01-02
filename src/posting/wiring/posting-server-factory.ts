@@ -1,5 +1,4 @@
 import { type Logger, RequestGuard, StaticFiles } from '../../shared/server'
-import type { FetchFn } from '../../shared/wire/models/fetch-fn'
 import {
   AccountConnector,
   AccountRepository,
@@ -20,16 +19,19 @@ import {
   AlbumPhotoRoutes,
   ConnectionRoutes,
   GroupingRoutes,
+  HistoryPhotoRoutes,
   PhotoRoutes,
   type PostingConfig,
   PostingRoutes,
   PostingServer,
   PostRoutes,
   type PostServices,
+  PublishRoutes,
 } from '../server'
 import { PostingSchema } from '../store'
 import { PostServicesFactory } from './post-services-factory'
 import type { PostingParts } from './posting-parts'
+import type { PostingSide } from './posting-side'
 
 interface ConnectorParts {
   clients: PixelfedClients
@@ -38,7 +40,7 @@ interface ConnectorParts {
 }
 
 /**
- * Builds the Posts page's server with all it needs, and brings the database up to date.
+ * Builds the Posts page's server and the checker of unknown posts with all they need, and brings the database up to date.
  *
  * Externals:
  * - Immich API: reads, writes
@@ -50,21 +52,23 @@ interface ConnectorParts {
  */
 export class PostingServerFactory {
   /** Runs PostingSchema.migrate first. */
-  static build(parts: PostingParts): PostingServer {
+  static build(parts: PostingParts): PostingSide {
     const { config, database, repoRoot, fetchFn, logger } = parts
     PostingSchema.migrate(database)
     const cipher = new TokenCipher(`${repoRoot}/secrets/posting.key`)
     const accounts = new AccountRepository(database, cipher)
-    const clients = PostingServerFactory.buildClients(config, fetchFn)
+    const sender = new PixelfedRequestSender(fetchFn)
+    const clients = PostingServerFactory.buildClients(config, sender)
     const connector = { clients, apps: new AppRepository(database, cipher), accounts }
-    const services = PostServicesFactory.build(parts, accounts, clients.limits)
+    const services = PostServicesFactory.build(parts, accounts, sender)
     const routes = [
       ...PostingServerFactory.buildConnectionRoutes(connector, logger).routes,
       ...PostingServerFactory.buildPostRoutes(services),
     ]
     const guard = new RequestGuard([config.host], 'the Posts page')
     const files = new StaticFiles(`${repoRoot}/dist/posting`)
-    return new PostingServer(guard, new PostingRoutes(routes), files, logger)
+    const server = new PostingServer(guard, new PostingRoutes(routes), files, logger)
+    return { server, checker: services.checker }
   }
 
   private static buildConnectionRoutes(
@@ -83,11 +87,15 @@ export class PostingServerFactory {
       new GroupingRoutes(services),
       new PhotoRoutes(services),
       new AlbumPhotoRoutes(services),
+      new PublishRoutes(services),
+      new HistoryPhotoRoutes(services),
     ].flatMap(({ routes }) => routes)
   }
 
-  private static buildClients(config: PostingConfig, fetchFn: FetchFn): PixelfedClients {
-    const sender = new PixelfedRequestSender(fetchFn)
+  private static buildClients(
+    config: PostingConfig,
+    sender: PixelfedRequestSender,
+  ): PixelfedClients {
     const callbackUrl = `http://${config.host}/pixelfed/callback`
     return {
       registrar: new AppRegistrar(sender, callbackUrl),

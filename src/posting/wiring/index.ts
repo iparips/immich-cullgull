@@ -12,5 +12,13 @@
  *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
  *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader --> [Posting database]
+ *   +--> PublishingFactory
+ * PublishingFactory
+ *   +--> publishing.ConfirmedPostPublisher
+ *          --> [Immich API], [Pixelfed API], [Posting database]
+ *          --> [Key file], [Prepared pictures folder]
+ *   +--> publishing.UnknownPostChecker
+ *          --> [Pixelfed API], [Posting database], [Key file], [Prepared pictures folder]
  */
 export { PostingServerFactory } from './posting-server-factory'
+export type { PostingSide } from './posting-side'

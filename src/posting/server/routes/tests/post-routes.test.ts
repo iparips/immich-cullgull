@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { BadRequest } from '../../../../shared/server'
+import { PostingRefusal } from '../../../models/posting-refusal'
 import { RefreshOutcome } from '../../../groups/models/refresh-outcome'
 import { PixelfedError } from '../../../pixelfed'
 import { aPostsView } from '../../../testUtils/a-posts-view'
@@ -105,6 +106,23 @@ describe('PostRoutes', () => {
         await expect(send('PUT', path, '{"caption":1,"altText":null}')).rejects.toThrow(BadRequest)
       },
     )
+  })
+
+  describe('when the post is locked', () => {
+    it.each([
+      ['caption', '{"caption":"Boats"}'],
+      ['photos/photo-1/alt-text', '{"altText":"A boat"}'],
+      ['order', '{"assetIds":["b","a"]}'],
+    ])('throws and saves nothing from PUT %s', async (path, body) => {
+      fake.deliveries.isLocked.mockReturnValue(true)
+
+      await expect(send('PUT', `/api/posts/12/${path}`, body)).rejects.toThrow(
+        PostingRefusal.locked(),
+      )
+
+      expect(fake.deliveries.isLocked).toHaveBeenCalledWith(12)
+      Object.values(fake.posts).forEach((saveFn) => expect(saveFn).not.toHaveBeenCalled())
+    })
   })
 
   describe('PUT /api/posts/{id}/order', () => {
