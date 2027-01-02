@@ -20,6 +20,7 @@ export interface Posts
   /** Shows what the server did. Never throws. */
   openGroup: (postId: number) => void
   undoSuggestion: (postId: number) => Promise<void>
+  saveSuggests: (isOn: boolean) => Promise<void>
 }
 
 export function usePosts(api: PostsApi): Posts {
@@ -38,6 +39,7 @@ export function usePosts(api: PostsApi): Posts {
     checkAgain: (postId) => api.checkAgain(postId).then(showView),
     openGroup: useOpenGroup(api, { showView }),
     undoSuggestion: (postId) => api.undoSuggestion(postId).then(showView),
+    saveSuggests: (isOn) => api.saveSuggests(isOn).then(showView),
   }
 }
 

@@ -108,6 +108,13 @@ export class PostsApi {
     return this.client.readJson('/api/suggestions')
   }
 
+  /** Whether Mistral writes for new groups without being asked. */
+  async saveSuggests(isOn: boolean): Promise<PostsView> {
+    const body = JSON.stringify({ isOn })
+    const response = await this.client.send('/api/settings/suggestions', { method: 'PUT', body })
+    return (await response.json()) as PostsView
+  }
+
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */
   static getPhotoUrl(preparedKey: string, position: number): string {
     return `/api/photos/${preparedKey}?position=${position}`

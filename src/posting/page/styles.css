@@ -407,6 +407,22 @@ a.button:hover {
   color: var(--accent);
 }
 
+.setting {
+  display: grid;
+  gap: 8px;
+}
+
+.setting label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+
+.setting .quiet {
+  margin-left: 26px;
+}
+
 /* A shadow, since a wider border would move the text. */
 textarea[data-suggested='true'] {
   border-color: var(--accent);

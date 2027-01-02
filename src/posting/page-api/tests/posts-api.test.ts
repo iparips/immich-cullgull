@@ -164,6 +164,16 @@ describe('PostsApi', () => {
       expect(answer).toEqual(view)
     })
 
+    it('puts the choice from saveSuggests, and returns the view', async () => {
+      const answer = await api.saveSuggests(false)
+
+      expect(fetchFn).toHaveBeenCalledWith('/api/settings/suggestions', {
+        method: 'PUT',
+        body: '{"isOn":false}',
+      })
+      expect(answer).toEqual(view)
+    })
+
     it('reads how far Mistral is from readSuggestions', async () => {
       fetchFn.mockResolvedValue(Response.json([]))
 

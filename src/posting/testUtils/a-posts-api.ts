@@ -49,6 +49,7 @@ function mockSuggesting(api: PostsApi, postsView: PostsView) {
     openGroup: vi.spyOn(api, 'openGroup').mockReturnValue(new Promise(() => {})),
     suggest: vi.spyOn(api, 'suggest').mockResolvedValue(postsView),
     undoSuggestion: vi.spyOn(api, 'undoSuggestion').mockResolvedValue(postsView),
+    saveSuggests: vi.spyOn(api, 'saveSuggests').mockResolvedValue(postsView),
     readSuggestions: vi.spyOn(api, 'readSuggestions').mockResolvedValue([]),
   }
 }

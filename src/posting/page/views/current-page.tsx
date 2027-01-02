@@ -39,7 +39,7 @@ export function CurrentPage({ address, ...props }: CurrentPageProps): ReactNode 
     case 'history':
       return <HistoryPage history={view.history} openId={address.postId} times={times} />
     case 'settings':
-      return <SettingsPage />
+      return <SettingsPage posts={posts} mistral={view.mistral} />
     case 'group': {
       const group = view.groups.find(({ postId }) => postId === address.postId)
       return <GroupPage key={address.postId} {...props} group={group} />
