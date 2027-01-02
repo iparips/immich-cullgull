@@ -17,12 +17,15 @@ import {
 } from '../pixelfed'
 import { TokenCipher } from '../secrets'
 import {
+  AlbumPhotoRoutes,
   ConnectionRoutes,
+  GroupingRoutes,
   PhotoRoutes,
   type PostingConfig,
   PostingRoutes,
   PostingServer,
   PostRoutes,
+  type PostServices,
 } from '../server'
 import { PostingSchema } from '../store'
 import { PostServicesFactory } from './post-services-factory'
@@ -46,8 +49,7 @@ export class PostingServerFactory {
     const services = PostServicesFactory.build(parts, accounts, clients.limits)
     const routes = [
       ...PostingServerFactory.buildConnectionRoutes(connector, logger).routes,
-      ...new PostRoutes(services).routes,
-      ...new PhotoRoutes(services).routes,
+      ...PostingServerFactory.buildPostRoutes(services),
     ]
     const guard = new RequestGuard([config.host], 'the Posts page')
     const files = new StaticFiles(`${repoRoot}/dist/posting`)
@@ -62,6 +64,15 @@ export class PostingServerFactory {
     const connector = new AccountConnector(clients, apps, accounts, signIns)
     const statusReader = new AccountStatusReader(accounts, signIns, Date.now)
     return new ConnectionRoutes(connector, statusReader, signIns, logger)
+  }
+
+  private static buildPostRoutes(services: PostServices) {
+    return [
+      new PostRoutes(services),
+      new GroupingRoutes(services),
+      new PhotoRoutes(services),
+      new AlbumPhotoRoutes(services),
+    ].flatMap(({ routes }) => routes)
   }
 
   private static buildClients(config: PostingConfig, fetchFn: FetchFn): PixelfedClients {
