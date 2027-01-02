@@ -24,7 +24,7 @@ Active.
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
 | 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
 | 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | 2027-01-02   | 2027-01-02 | no         | Built, review owed    |
-| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | 2027-01-02   | no         | no         | Being designed        |
+| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | 2027-01-02   | 2027-01-02 | no         | Designed              |
 | 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".
