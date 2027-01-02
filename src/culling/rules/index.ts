@@ -1,3 +1,18 @@
+/*
+ * CullState
+ *   +--> CullAlbum
+ *   +--> TimeGrouper
+ *   +--> PhotoGroup
+ * CullAlbum
+ *   +--> PhotoMarks
+ *   +--> PhotoFilter --> PhotoSorter
+ *   +--> PhotoSorter
+ * TimeGrouper
+ *   +--> LookGrouper --> PhotoLook
+ *   +--> PhotoGroup
+ * PhotoReplacement --> CullState, CullAlbum, PhotoGroup, PhotoMarks
+ * GroupRest --> CullAlbum
+ */
 export { CullAlbum } from './cull-album'
 export { CullState } from './cull-state'
 export { GroupRest } from './group-rest'

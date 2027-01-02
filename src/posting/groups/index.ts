@@ -1,3 +1,18 @@
+/*
+ * GroupChanger
+ *   +--> GroupingChecker, AlbumImporter, PostRepository
+ *   +--> immich.GroupTagger --> [Immich API]
+ * GroupRefresher
+ *   +--> AlbumImporter
+ *   +--> accounts.LimitsRefresher --> [Pixelfed API], [Posting database]
+ * AlbumImporter
+ *   +--> AlbumChoiceRepository, AlbumPhotoRepository, PostRepository
+ *   +--> immich.GroupReader --> [Immich API]
+ * GroupingChecker --> LoosePhotoReader, PostRepository
+ * LoosePhotoReader --> AlbumPhotoRepository, PostRepository
+ * PostRepository --> FoundGroupWriter, [Posting database]
+ * AlbumChoiceRepository, AlbumPhotoRepository, FoundGroupWriter --> [Posting database]
+ */
 export { AlbumChoiceRepository } from './album-choice-repository'
 export { AlbumImporter } from './album-importer'
 export { AlbumPhotoRepository } from './album-photo-repository'

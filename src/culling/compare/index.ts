@@ -1,3 +1,13 @@
+/*
+ * FullSizeLoader
+ *   +--> FullSizePhoto --> DecodedPhoto
+ *   +--> PixelBudget
+ *   +--> [Cullgull's server]
+ * PhotoDecoder --> DecodedPhoto
+ * TileGrid --> PhotoPlacement
+ * LayerChooser
+ * Viewport
+ */
 export { DecodedPhoto } from './decoded-photo'
 export { FullSizeLoader } from './full-size-loader'
 export { LayerChooser } from './layer-chooser'
