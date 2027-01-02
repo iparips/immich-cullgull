@@ -4,14 +4,17 @@ import { Quantity } from '../quantity'
 
 interface PageBarProps {
   address: PageAddress
+  /** Of the lines in the Inbox. */
+  inboxCount: number
   /** Of the photos in no group. */
   looseCount: number
 }
 
 /** A link to each page, with the current one marked. The page of a group counts as Groups. */
-export function PageBar({ address, looseCount }: PageBarProps): ReactNode {
+export function PageBar({ address, inboxCount, looseCount }: PageBarProps): ReactNode {
   const current = address.page === 'group' ? 'groups' : address.page
   const links = [
+    { page: 'inbox', label: `Inbox ${Quantity.writeNumber(inboxCount)}` },
     { page: 'ungrouped', label: `Ungrouped ${Quantity.writeNumber(looseCount)}` },
     { page: 'groups', label: 'Groups' },
     { page: 'history', label: 'History' },

@@ -423,6 +423,37 @@ a.button:hover {
   margin-left: 26px;
 }
 
+.inbox {
+  display: grid;
+  gap: 10px;
+}
+
+.inbox li {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 68px;
+  border: 1px solid #454c55;
+  border-radius: 6px;
+  padding: 8px 14px 8px 10px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.inbox .button,
+.inbox button {
+  min-width: 124px;
+  text-align: center;
+}
+
+.inbox-picture img {
+  display: block;
+  width: 67px;
+  height: 50px;
+  object-fit: cover;
+}
+
 /* A shadow, since a wider border would move the text. */
 textarea[data-suggested='true'] {
   border-color: var(--accent);

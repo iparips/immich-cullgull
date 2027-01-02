@@ -22,13 +22,8 @@ export class PostsApi { // all new
 /** href is null for the line that connects again. */
 export interface InboxStep { label: string; href: string | null } // inbox-line.ts
 export class InboxLine {
-  constructor(
-    readonly title: string,
-    /** Null when the title says it all. */
-    readonly reason: string | null,
-    readonly step: InboxStep,
-    readonly pictureKey: string | null = null,
-  ) {}
+  /** All readonly. reason is null when the title says it all. */
+  constructor(title: string, reason: string | null, step: InboxStep, pictureKey: string | null = null) {}
 }
 export class GroupReason { // group-reason.ts
   constructor(readonly text: string, readonly isReview: boolean) {}
@@ -105,6 +100,7 @@ export function useSuggesting(posts: Posts, group: GroupView): Suggesting {}
 ```typescript
 export function InboxPage(props: InboxPageProps): ReactNode {} // inbox-pages/inbox-page.tsx
 interface InboxPageProps { posts: Posts; view: PostsView; connection: Connection; lines: readonly InboxLine[] }
+export function InboxRow(props: InboxRowProps): ReactNode {} // inbox-pages/inbox-row.tsx, one line and its button
 export function SuggestionRow(props: SuggestionRowProps): ReactNode {} // suggesting/suggestion-row.tsx
 interface SuggestionRowProps { posts: Posts; group: GroupView; hasKey: boolean; isDisabled: boolean }
 export function SettingsPage(props: { posts: Posts; mistral: MistralView }): ReactNode {} // gains both
@@ -119,4 +115,5 @@ export function SettingsPage(props: { posts: Posts; mistral: MistralView }): Rea
 | GroupHeading | reviewPlace: string or null                                                                  |
 | CaptionBox   | mistral: MistralView and isReordering: boolean, for SuggestionRow. Saves with Posts.saveText |
 | PhotoCard    | Saves with Posts.saveText                                                                    |
+| DeliveryLine | describeFailure, for GroupReasonFinder too                                                    |
 | SavedTextBox | isSuggested: boolean, from CaptionBox and PhotoCard                                          |

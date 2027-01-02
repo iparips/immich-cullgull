@@ -9,9 +9,13 @@ export class DeliveryLine {
   static describe(delivery: DeliveryView, times: ZonedTimes): string {
     const { state, reason, checkAfter } = delivery
     if (state === 'publishing') return DeliveryLine.describeProgress(delivery)
-    if (state === 'failed') return DeliveryLine.join(['Not published.', reason], ' ')
+    if (state === 'failed') return DeliveryLine.describeFailure(reason)
     const wait = checkAfter && `Check again after ${times.writeMoment(checkAfter)}.`
     return DeliveryLine.join([UNKNOWN, DeliveryLine.join([reason, wait], ' ')], '\n')
+  }
+
+  static describeFailure(reason: string | null): string {
+    return DeliveryLine.join(['Not published.', reason], ' ')
   }
 
   /** For its row in Groups. */
