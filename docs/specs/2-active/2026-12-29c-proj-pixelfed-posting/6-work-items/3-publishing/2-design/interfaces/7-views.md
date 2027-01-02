@@ -32,6 +32,9 @@ export interface GroupView {
 export interface PublishedPostView { // published-post-view.ts, new
   postId: number
   name: string
+  tagName: string
+  /** Null when it shows its name instead. */
+  title: string | null
   /** As sent, like the alt texts. */
   caption: string
   /** One for each photo, in order. */
@@ -92,7 +95,9 @@ export class HistoryBuilder { // history-builder.ts
 }
 export interface ViewStores extends GroupStores { deliveries: DeliveryRepository } // posts-view-reader.ts
 export class PostsViewReader {
-  constructor(accounts: AccountRepository, stores: ViewStores, pattern: TagPattern) {} // stores was GroupStores
+  constructor( // stores was GroupStores
+    accounts: AccountRepository, stores: ViewStores, pattern: TagPattern, loosePhotos: LoosePhotoReader,
+  ) {}
 }
 ```
 

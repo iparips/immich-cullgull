@@ -7,15 +7,15 @@ updated: 2027-01-02
 
 Every test runs in Vitest. None calls a real Immich or Pixelfed. Where a heading names a method, its test file is in the tests folder of that class's package.
 
-- [2-pixelfed.md](2-pixelfed.md) - each new request, and what every answer to the final one becomes
-- [3-deliveries.md](3-deliveries.md) - the states, and which moves between them are allowed
-- [4-publishing.md](4-publishing.md) - the publisher, and what the user confirmed
-- [8-attempts-and-crashes.md](8-attempts-and-crashes.md) - one attempt, and a stop and a restart after each of its saves
-- [5-looking.md](5-looking.md) - the look for a lost post, and the log
-- [7-views.md](7-views.md) - sorting posts into Groups and the History, and what each shows
-- [6-server.md](6-server.md) - the routes, the pictures and the start
-- [10-with-ungrouped.md](10-with-ungrouped.md) - what joins Publishing to Ungrouped
-- [9-page.md](9-page.md) - the page, from its requests to what it shows
+- [02-pixelfed.md](02-pixelfed.md) - each new request, and what every answer to the final one becomes
+- [03-deliveries.md](03-deliveries.md) - the states, and which moves between them are allowed
+- [04-publishing.md](04-publishing.md) - the publisher, and what the user confirmed
+- [08-attempts-and-crashes.md](08-attempts-and-crashes.md) - one attempt, and a stop and a restart after each of its saves
+- [05-looking.md](05-looking.md) - the look for a lost post, and the log
+- [07-views.md](07-views.md) - sorting posts into Groups and the History, and what each shows
+- [06-server.md](06-server.md) - the routes, the pictures and the start
+- [10-with-ungrouped.md](10-with-ungrouped.md) - what a closed group refuses, and "Show published"
+- [09-page.md](09-page.md) - the page, from its requests to what it shows
 
 ## Fakes
 

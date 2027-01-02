@@ -11,23 +11,23 @@ updated: 2027-01-02
 2. [From The Button To The Post](#from-the-button-to-the-post)
 3. [Behaviour Change](#behaviour-change)
 4. [Behaviour Sequence](#behaviour-sequence)
-5. [With Ungrouped](#with-ungrouped)
-6. [Out Of Scope](#out-of-scope)
+5. [Out Of Scope](#out-of-scope)
 
 ## Goal
 
 "Publish now" sends a group to Pixelfed as one public post, and never as two. The History keeps what was posted, with its link.
 
-- [2-double-posts.md](2-double-posts.md) - what is saved around each request, what each state means after a crash, and how a lost post is looked for. Read this first
-- [8-groups-and-history.md](8-groups-and-history.md) - which posts are groups, which are the History, and what of each is kept
-- [7-pages.md](7-pages.md) - what each page shows and says
+- [02-double-posts.md](02-double-posts.md) - what is saved around each request, what each state means after a crash, and how a lost post is looked for. Read this first
+- [08-groups-and-history.md](08-groups-and-history.md) - which posts are groups, which are the History, and what of each is kept
+- [11-with-ungrouped.md](11-with-ungrouped.md) - what a published group refuses, and "Show published"
+- [07-pages.md](07-pages.md) - what each page shows and says
 - [interfaces](interfaces/1-index.md) - every class, type and changed signature, and the log lines
-- [unit-tests](unit-tests/1-index.md) - the test plan
-- [3-tasks-and-docs.md](3-tasks-and-docs.md) and [9-docs.md](9-docs.md) - the commits with their source lines, and the text of the docs
-- [4-decisions.md](4-decisions.md) - assumptions only
-- [wireframes](wireframes/1-index.md) - each state of a group's page, the History and Settings
+- [unit-tests](unit-tests/01-index.md) - the test plan
+- [03-tasks-and-docs.md](03-tasks-and-docs.md) and [09-docs.md](09-docs.md) - the commits with their source lines, and the text of the docs
+- [04-decisions.md](04-decisions.md) - assumptions only
+- [wireframes](wireframes/01-index.md) - each state of a group's page, the History and Settings
 
-It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md) and [Groups and captions](../../2-groups-and-captions/index.md).
+It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md), [Groups and captions](../../2-groups-and-captions/index.md) and [Ungrouped](../../5-ungrouped/index.md), which are all built.
 
 ## From The Button To The Post
 
@@ -38,11 +38,11 @@ It builds on [Connecting Pixelfed](../../1-connecting-pixelfed/index.md) and [Gr
 5. AttemptRunner (Posting, new) has every picture prepared, reads the account, uploads each photo, then makes the post.
 6. The post ends as published, failed or unknown. Once it is published, the prepared files that no group uses are deleted. When it is unknown, UnknownPostChecker (Posting, new) looks for it at once.
 
-Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation, and [the schedule will use them](2-double-posts.md#what-the-schedule-will-use).
+Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation, and [the schedule will use them](02-double-posts.md#what-the-schedule-will-use).
 
 ## Behaviour Change
 
-| Concern              | After Groups and captions                           | New                                                                  |
+| Concern              | Today                                               | New                                                                  |
 |----------------------|-----------------------------------------------------|----------------------------------------------------------------------|
 | Outcome for a group  | Shown only                                          | Published, failed or unknown                                         |
 | Requests to Pixelfed | Connecting, and the limits                          | Also uploads, the post, and reads of the account's posts and uploads |
@@ -50,7 +50,8 @@ Steps 1 and 2 are the page's own. Steps 3 to 6 need no page and no confirmation,
 | A second group's tag | Always stops a group                                | Only when that group is not published                                |
 | Text and order       | Can always be changed                               | Refused while a post is publishing or unknown                        |
 | Prepared files       | Deleted by the next refresh once no group uses them | Also deleted as soon as their post is published                      |
-| The bar              | Groups                                              | Groups, History, Settings                                            |
+| A published photo    | -                                                   | Under Ungrouped with "Show published", for another group             |
+| The bar              | Ungrouped, Groups                                   | Also History and Settings                                            |
 | At start             | Opens the database                                  | Also marks interrupted posts unknown, then looks for each            |
 
 ## Behaviour Sequence
@@ -104,10 +105,6 @@ sequenceDiagram
 ```
 
 Green: calls the change adds.
-
-## With Ungrouped
-
-[Ungrouped](../../5-ungrouped/index.md) merges first. [11-with-ungrouped.md](11-with-ungrouped.md) holds what needs both: "Show published", taking off the tag of a published group, refusing changes to a closed group, and titles. It is built last, on Ungrouped's code.
 
 ## Out Of Scope
 

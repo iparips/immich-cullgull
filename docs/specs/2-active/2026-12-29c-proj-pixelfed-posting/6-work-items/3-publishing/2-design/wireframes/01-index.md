@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Wireframes
 
-The layout, labels and order of the controls, with made-up names. Where a picture and the text differ, the text wins. Sizes, spacing and exact colours are the builder's, within the shared styles. [Ungrouped's wireframes](../../../5-ungrouped/2-design/wireframes/1-index.md) show what it adds to the bar and to a group's page. Only the last two pictures have it. Not drawn is "Save the order first.", which stands beside the disabled button while the photos are being reordered.
+The layout, labels and order of the controls, with made-up names. Where a picture and the text differ, the text wins. Sizes, spacing and exact colours are the builder's, within the shared styles. Not drawn is "Save the order first.", which stands beside the disabled button while the photos are being reordered.
 
 - A blue button is the next step. A blue outline is the focus.
 - A blue underline is the current page in the bar.
@@ -30,47 +30,47 @@ The layout, labels and order of the controls, with made-up names. Where a pictur
 
 Five photos on a server that takes four. The first went out before, and its date leads to that post.
 
-![A group's page ending in Publish now](2-ready.svg)
+![A group's page ending in Publish now](02-ready.svg)
 
 ## Confirming
 
 The dialog opens over the page, with "Cancel" focused.
 
-![The confirmation, naming the account](3-confirming.svg)
+![The confirmation, naming the account](03-confirming.svg)
 
 ## Publishing
 
 The boxes are read-only, and "Refresh" and "Reorder" are off.
 
-![Progress beside the disabled button](4-publishing.svg)
+![Progress beside the disabled button](04-publishing.svg)
 
 ## Failed
 
 The text can be changed, and "Publish now" works again.
 
-![A failed post, with what the server said](5-failed.svg)
+![A failed post, with what the server said](05-failed.svg)
 
 ## Unknown
 
 A look came too early to be sure. "Check again" stands in place of "Publish now".
 
-![An unknown post, with Check again](6-unknown.svg)
+![An unknown post, with Check again](06-unknown.svg)
 
 ## Groups
 
 One group in each state.
 
-![The list of groups, with the state of each](7-groups.svg)
+![The list of groups, with the state of each](07-groups.svg)
 
 ## History
 
 The post just published is open, with the earlier ones below.
 
-![A published post with its link](8-history.svg)
+![A published post with its link](08-history.svg)
 
 ## Settings
 
-![The empty Settings page](9-settings.svg)
+![The empty Settings page](09-settings.svg)
 
 ## Show Published
 

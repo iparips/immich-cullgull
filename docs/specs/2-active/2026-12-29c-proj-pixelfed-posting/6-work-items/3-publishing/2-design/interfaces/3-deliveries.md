@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Interfaces: Deliveries
 
-New in src/posting/deliveries/. A delivery is one post on one platform. Its tables are a migration of their own in PostingSchema (Posting), the fifth, after Ungrouped's:
+New in src/posting/deliveries/. A delivery is one post on one platform. Its tables are a migration of their own in PostingSchema (Posting), the fifth:
 
 ```sql
 CREATE TABLE delivery (
@@ -98,11 +98,11 @@ export class DeliveryRepository { // delivery-repository.ts
 - Each method that writes is one transaction, and returns once it is committed.
 - The upsert of DeliveryRepository.begin (Posting, new) carries `WHERE delivery.state = 'failed'` and RETURNING, so no row back means another publish holds the post. bun:sqlite 1.3 and node:sqlite both answer so.
 - published_at is RemotePost.createdAt (Posting, new), since a lost post may be found days later. It is the time of saving when that is null.
-- DeliveryRepository.markPublished, markFailed and markUnknown change only a post that is publishing or unknown and whose last attempt is attemptId. Otherwise a slow look at the first attempt could mark a second one failed while it runs, and open the way to a third.
+- DeliveryRepository.markPublished, DeliveryRepository.markFailed and DeliveryRepository.markUnknown change only a post that is publishing or unknown and whose last attempt is attemptId. Otherwise a slow look at the first attempt could mark a second one failed while it runs, and open the way to a third.
 - Every move clears the failure and the doubt of the state before.
 - DeliveryRepository.interruptAll gives the doubt "Cullgull stopped while publishing."
 - DeliveryRepository.listDeliveries reads each table once, since the page asks for it every second while a post is publishing.
 
 Row reading goes to DeliveryRows in delivery-rows.ts, private to the package, to keep DeliveryRepository within 120 lines.
 
-src/posting/groups does not change. It knows nothing of deliveries.
+This package imports nothing of src/posting/groups, which [imports it](8-with-ungrouped.md).

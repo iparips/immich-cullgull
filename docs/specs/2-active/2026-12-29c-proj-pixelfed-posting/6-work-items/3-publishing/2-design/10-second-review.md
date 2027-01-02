@@ -43,7 +43,7 @@ Fixed: both doubts are worded, and the page adds the time.
 
 ### Des-22: The user guide kept a sentence that becomes false [fixed]
 
-Fixed: 9-docs.md has its replacement.
+Fixed: 09-docs.md has its replacement.
 
 ### Des-23: A test could pass on an address change that fails in a browser [fixed]
 
@@ -75,4 +75,4 @@ Fixed: it is in all five. The index says that "Save the order first." is not dra
 
 ### Des-29: Text rules were breached [fixed]
 
-Fixed: the tables line up, three files gained a table of contents, and 1-design.md names the file with the docs' text.
+Fixed: the tables line up, three files gained a table of contents, and 01-design.md names the file with the docs' text.

@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # The Pages
 
-What each page shows and says. The [wireframes](wireframes/1-index.md) draw them. ZonedTimes (Posting) writes every time: {moment} is ZonedTimes.writeMoment, such as Fri 1 January 2027, 18:00 Europe/Paris (UTC+1), and {day} is ZonedTimes.writeDay, such as 1 January 2027 Europe/Paris.
+What each page shows and says. The [wireframes](wireframes/01-index.md) draw them. ZonedTimes (Posting) writes every time: {moment} is ZonedTimes.writeMoment, such as Fri 1 January 2027, 18:00 Europe/Paris (UTC+1), and {day} is ZonedTimes.writeDay, such as 1 January 2027 Europe/Paris.
 
 ## Table of Contents
 
@@ -13,8 +13,9 @@ What each page shows and says. The [wireframes](wireframes/1-index.md) draw them
 2. [The End Of A Group's Page](#the-end-of-a-groups-page)
 3. [The Confirmation](#the-confirmation)
 4. [A Photo That Went Out Before](#a-photo-that-went-out-before)
-5. [The History](#the-history)
-6. [Settings](#settings)
+5. [Titles](#titles)
+6. [The History](#the-history)
+7. [Settings](#settings)
 
 ## Addresses And The Bar
 
@@ -39,7 +40,7 @@ A row of its own after the caption, which [Queue and schedule](../../6-queue-and
 - What the server refuses shows above the button. It goes when the button is pressed again.
 - While a post is publishing or unknown, the boxes are read-only, "Reorder" and "Refresh" are disabled, and no problem is listed.
 
-While a group is publishing, the page reads GET /api/deliveries a second after each answer. It reads the whole view only when a group changed its state. The view can hold thousands of loose photos once Ungrouped is there, and a new list of them would redraw its grid. While one is unknown, it does so after five seconds, since Cullgull may be looking for it, and may find it. A read that fails is tried again, since Cullgull may be restarting.
+While a group is publishing, the page reads GET /api/deliveries a second after each answer. It reads the whole view only when a group changed its state. The view can hold thousands of loose photos, and a new list of them would redraw its grid. While one is unknown, it does so after five seconds, since Cullgull may be looking for it, and may find it. A read that fails is tried again, since Cullgull may be restarting.
 
 ## The Confirmation
 
@@ -60,6 +61,10 @@ Its buttons are "Cancel" and "Publish now".
 
 Over the bottom of its picture: "Already published on", then a link for each earlier post, the newest first. Each link says {day} and opens that post on Pixelfed in a new tab.
 
+## Titles
+
+The confirmation and the History name a group by its title, or by its tag without cullgull/ when it has none. With a title, the History shows the tag beside it, as Groups does.
+
 ## The History
 
 The open post comes first:
@@ -67,7 +72,7 @@ The open post comes first:
 - Its name, then in green "Published on {moment} to @{username} on {host}, {n} photos".
 - Its pictures in the order they were sent, each with the alt text it was sent with.
 - Its caption, as sent, and "Open on Pixelfed".
-- When photos have its tag and were not posted, in orange: "{n} more photos have this tag, and were not posted. Give them another tag to post them." For one: "1 more photo has this tag, and was not posted. Give it another tag to post it."
+- When photos have its tag and were not posted, in orange: "{n} more photos have this tag, and were not posted. To post them, group them under Ungrouped." For one: "1 more photo has this tag, and was not posted. To post it, group it under Ungrouped."
 
 A row for each other post follows, with its name as a link, and "{n} photos, {day}". The heading over them is "Earlier" when the newest post is open, and "Other posts" when another is.
 

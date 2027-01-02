@@ -3,9 +3,9 @@ created: 2027-01-02
 updated: 2027-01-02
 ---
 
-# Interfaces: With Ungrouped
+# Interfaces: Closed Groups and "Show Published"
 
-A stub holds only what changes in a class of Ungrouped's or of this work item's. "was" gives the signature in [Ungrouped's design](../../../5-ungrouped/2-design/interfaces/1-index.md). Its code wins where the two differ.
+A stub holds only what changes.
 
 ## Server
 
@@ -27,9 +27,9 @@ export interface PublishedPhoto { photo: Photo; publishedAt: string }
 // src/posting/groups/loose-photo-reader.ts
 export class LoosePhotoReader {
   constructor(posts: PostRepository, albumPhotos: AlbumPhotoRepository, deliveries: DeliveryRepository) {} // deliveries is new
-  /** Oldest first. In no open group, and never published. */
+  /** Oldest first. In no unpublished group, and never published. */
   listPhotos(): Photo[] {}
-  /** Oldest first. In no open group, and published before. */
+  /** Oldest first. In no unpublished group, and published before. */
   listPublished(): PublishedPhoto[] {} // new
 }
 
@@ -48,19 +48,10 @@ export class GroupingChecker {
   checkUndo(postId: number): Post {} // new, and was in GroupChanger.undoGrouping
 }
 
-// src/posting/groups/old-tag-finder.ts, new
-export interface OldTag { tagName: string; assetIds: readonly string[] } // models/old-tag.ts
-/** The tags of published groups that come off when a photo joins another. */
-export class OldTagFinder {
-  constructor(posts: PostRepository, deliveries: DeliveryRepository) {}
-  /** Only for photos that the published post did not hold. */
-  findTags(assetIds: readonly string[]): OldTag[] {}
-}
-
 // src/posting/groups/group-regrouper.ts, new
 /** Puts a group's tag on photos, and takes the tags of published groups off. */
 export class GroupRegrouper {
-  constructor(tagger: GroupTagger, oldTags: OldTagFinder) {}
+  constructor(tagger: GroupTagger, posts: PostRepository, deliveries: DeliveryRepository) {}
   /** What changed is the new tag's alone, for "Undo" to send back. */
   regroup(tagName: string, assetIds: readonly string[]): Promise<TagChange> {}
 }
@@ -73,32 +64,45 @@ export class GroupChanger {
 ```
 
 - GroupingChecker.checkNewGroup and GroupingChecker.checkAdding (Posting) take a photo that LoosePhotoReader.listPhotos or LoosePhotoReader.listPublished gives.
-- GroupRegrouper.regroup (Posting, new) calls GroupTagger.tag (Posting), then GroupTagger.untagWithTagsBelow for each OldTag, without the photos the first call refused. OldTagFinder.findTags (Posting, new) runs before either, on what the last read saved.
-- PostsView (Posting) gains publishedPhotos: readonly PublishedPhoto[]. PublishedPostView (Posting, new) gains title: string | null.
-- PostsViewReader (Posting) takes ViewStores (Posting, new) and the LoosePhotoReader. Both designs change its constructor.
-- src/posting/deliveries imports nothing of src/posting/groups, which now imports it.
+- GroupRegrouper.regroup (Posting, new) finds the old tags by what the last read saved. It then calls GroupTagger.tag (Posting), and GroupTagger.untagWithTagsBelow for each old tag, without the photos the first call refused.
+- PostsView (Posting) gains publishedPhotos: readonly PublishedPhoto[], empty without limits.
+- PublishedUploads is made afresh for each call from DeliveryRepository.listDeliveries (Posting, new).
 
-| Construction site                                            | What it gains                                          |
-|--------------------------------------------------------------|--------------------------------------------------------|
-| PostServicesFactory.build and its private methods            | The DeliveryRepository for three classes, and TagSteps |
-| The tests of LoosePhotoReader, GroupingChecker, GroupChanger | A DeliveryRepository on the same database              |
-| posts-view-reader.test.ts                                    | The same, and publishedPhotos in the views it compares |
-| aPostsView in a-posts-view.ts                                | publishedPhotos: []                                    |
+| Construction site                                                                                                      | What it gains                                          |
+|------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| src/posting/wiring/post-services-factory.ts:62 and 73-89                                                               | The DeliveryRepository for three classes, and TagSteps |
+| src/posting/groups/tests/loose-photo-reader.test.ts:14, grouping-checker.test.ts:27-28 and group-changer.test.ts:39-42 | A DeliveryRepository on the same database              |
+| src/posting/posts-view/tests/posts-view-reader.test.ts:52                                                              | The same, and publishedPhotos in the views it compares |
+| aPostsView in a-posts-view.ts                                                                                          | publishedPhotos: []                                    |
 
 ## Page
 
-| File in src/posting/page                         | What changes                                                                                    |
-|--------------------------------------------------|-------------------------------------------------------------------------------------------------|
-| ungrouped-listing.ts, new                        | UngroupedListing.merge(loose, published): readonly Photo[], by takenAt                          |
-| hooks/use-ungrouped-grid.ts                      | useUngroupedGrid(view, grouping), was (photos, grouping). Gains isPublishedShown and its setter |
-| hooks/use-group-photos.ts                        | useGroupPhotos gains isLocked, which selects nothing                                            |
-| views/ungrouped-pages/ungrouped-toolbar.tsx      | Gains isPublishedShown and onShowPublished                                                      |
-| views/ungrouped-pages/loose-photo-cell.tsx       | Gains publishedAt: string or null, and times                                                    |
-| views/ungrouped-pages/group-dialog.tsx           | Gains history, for the slugs that are taken                                                     |
-| views/ungrouped-pages/grouping-menu.tsx          | No change: UngroupedPage passes it the open groups that can change                              |
-| views/group-pages/group-editor.tsx               | Passes isLocked on, and holds PublishRow (Posting, new), which GroupPage held                   |
-| views/sending/publish-dialog.tsx, views/history/ | Name a group with GroupContents.getTitle                                                        |
+```typescript
+// src/posting/page/hooks/ungrouped/use-shown-photos.ts, new
+export interface ShownPhotos {
+  /** The loose ones, and the published ones among them while shown. Oldest first. */
+  photos: readonly Photo[]
+  /** When each published photo last went out, by its ID. Empty while they are not shown. */
+  publishedTimes: ReadonlyMap<string, string>
+  isPublishedShown: boolean
+  showPublished: (isShown: boolean) => void
+}
+/** Memoised on the two lists, so that typing redraws no cell. */
+export function useShownPhotos(view: PostsView): ShownPhotos {}
 
-- GroupContents.getTitle (Posting) takes anything with a title and a name, so that it serves GroupView and PublishedPostView.
-- UngroupedListing.merge is memoised on the two lists, so that typing redraws no cell.
-- useReordering (Posting) is called by useGroupPhotos, in GroupEditor. So GroupPage no longer calls it with no photos.
+// src/posting/page/hooks/grouping/group-name-hint.ts
+export class GroupNameHint {
+  /** published is the post in the History that has the tag. */
+  describe(name: GroupNameState, group: GroupView | undefined, published: PublishedPostView | undefined): string | null {} // published is new
+}
+```
+
+| File in src/posting/page/views/ungrouped-pages | What changes                                                                                      |
+|------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| ungrouped-page.tsx                             | Gains times. Gives useUngroupedGrid the shown photos, and the menu the groups that are not locked |
+| ungrouped-toolbar.tsx                          | Gains shown: ShownPhotos, for the tick                                                            |
+| loose-photos.tsx                               | Gains publishedTimes and times. LABELS_HEIGHT grows by a line while published photos show         |
+| loose-photo-cell.tsx                           | Gains publishedDay: string or null, as the child of PhotoCell (Shared)                            |
+| group-dialog.tsx                               | Gains history. "Group" is disabled for a tag of a locked group or of a published post             |
+
+App (Posting) passes UngroupedPage its times. useUngroupedGrid (Posting) does not change.

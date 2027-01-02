@@ -64,7 +64,7 @@ Test file: history-builder.test.ts
 
 ```text
 post published, with its text and photos changed since
-  has the caption, the alt texts and the account of the attempt that made it
+  has the title, the caption, the alt texts and the account of the attempt that made it
 ```
 
 ## PostsViewReader

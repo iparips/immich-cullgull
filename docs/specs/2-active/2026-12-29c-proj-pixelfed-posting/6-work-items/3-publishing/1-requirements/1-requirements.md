@@ -65,7 +65,7 @@ The Posts page shows each group as it will be posted, and lets the user write it
 
 ### What joins it to other features
 
-- Once [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md) is merged, every rule of it that depends on a published group. The [delivery plan](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two) lists them in the first row of its table.
+- Every rule of [Ungrouped](../../5-ungrouped/1-requirements/1-requirements.md) that depends on a published group. The [delivery plan](../../../5-delivery-plan/1-delivery-plan.md#the-second-to-merge-joins-the-two) lists them in the first row of its table.
 - An empty Settings page in the bar at the top, which later features fill.
 
 ## References

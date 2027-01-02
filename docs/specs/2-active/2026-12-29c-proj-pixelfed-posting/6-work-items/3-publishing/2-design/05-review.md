@@ -19,7 +19,7 @@ Fixed: the three models are interfaces, and the other two keep four.
 
 Pixelfed holds a running request's key for 60 seconds, and the hour starts once the post exists. The design claimed an hour. A second post could follow a request slower than two minutes.
 
-Fixed: the wait is ten minutes, and 2-double-posts.md states the gap that is left. The reviewer left the choice to the user. The requirements settle it: a missed post is better than a double one.
+Fixed: the wait is ten minutes, and 02-double-posts.md states the gap that is left. The reviewer left the choice to the user. The requirements settle it: a missed post is better than a double one.
 
 ### Des-3: A post that was only unknown would show a failure [fixed]
 
@@ -79,7 +79,7 @@ Fixed: the log carries a cause.
 
 The text did not have the row of the history.
 
-Fixed: 1-design.md has it.
+Fixed: 01-design.md has it.
 
 ### Des-13: PostingServerFactory.build had no test heading [fixed]
 
@@ -95,12 +95,10 @@ Fixed: both name DeliveryRepository.
 
 ### Des-15: Text rules were breached [fixed]
 
-1-design.md had six headings and no table of contents, and classes lacked their system.
+01-design.md had six headings and no table of contents, and classes lacked their system.
 
 Fixed: the log table moved to interfaces/5-looking.md, and the first mention in each file carries the system.
 
 ## Design Review (round 2)
 
-2027-01-02, after the revision. Verdict: not ready, with 14 findings. All are fixed. The design is ready for commits 1 to 9. Commit 10 waits for Ungrouped's design, and is reviewed once it is written.
-
-See [10-second-review.md](10-second-review.md).
+2027-01-02, after the revision. Verdict: not ready, with 14 findings. All are fixed. See [10-second-review.md](10-second-review.md), and [12-third-review.md](12-third-review.md) for round 3.

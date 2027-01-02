@@ -3,7 +3,7 @@ created: 2027-01-02
 updated: 2027-01-02
 ---
 
-# Unit Tests: With Ungrouped
+# Unit Tests: Closed Groups and "Show Published"
 
 ## Server
 
@@ -24,7 +24,7 @@ Test file: src/posting/groups/tests/loose-photo-reader.test.ts
 ```text
 photo with a published tag that its post held: is published, with the day
 photo with a published tag that its post did not hold: is loose
-published photo that is also in an open group: is in neither list
+published photo that is also in an unpublished group: is in neither list
 published photo with no tag left: is published
 photo of an unknown group: is in neither list
 ```
@@ -49,21 +49,13 @@ post with nothing in the album: is found
 tag never used: null
 ```
 
-### OldTagFinder.findTags
-
-Test file: src/posting/groups/tests/old-tag-finder.test.ts
-
-```text
-one photo the published post held, and one it did not: gives the tag for the second alone
-photo with the tag of an open group: gives nothing
-```
-
 ### GroupRegrouper.regroup
 
 Test file: src/posting/groups/tests/group-regrouper.test.ts
 
 ```text
-photo with an old tag: puts the new one on, then takes the old one off with those below it
+two photos under a published tag, one that its post held: both get the new tag, and the other loses the old one with those below it
+photo with the tag of an unpublished group: keeps it
 photo that Immich refused: keeps its old tag
 taking the old tag off fails: throws, after the new tag was put on
 changed photos: are those of the new tag alone
@@ -74,29 +66,31 @@ changed photos: are those of the new tag alone
 Test file: src/posting/groups/tests/group-changer.test.ts
 
 ```text
+makeGroup and addPhotos of a photo with an old tag: take that tag off after the new one went on
 undo of a group published since: throws, and asks Immich nothing
 ```
 
-### PostsViewReader.read and HistoryBuilder.build
+### PostsViewReader.read
 
-Test files: posts-view-reader.test.ts and history-builder.test.ts in src/posting/posts-view/tests
+Test file: src/posting/posts-view/tests/posts-view-reader.test.ts
 
 ```text
 published photo: is among the published ones, and not among the loose
-published post with a title: its entry in the history has it
+no account: has none
 ```
 
 ## Page
 
-### UngroupedListing.merge
+### useShownPhotos
 
-Test file: src/posting/page/tests/ungrouped-listing.test.ts
+Test file: src/posting/page/hooks/ungrouped/tests/use-shown-photos.test.ts
 
 ```text
-published photo taken between two loose ones: stands between them
+shown, with a published photo taken between two loose ones: stands between them, with its time
+the view changes only the deliveries: gives the same list
 ```
 
-### UngroupedPage, UngroupedToolbar, LoosePhotoCell, GroupingMenu and GroupDialog
+### UngroupedPage, UngroupedToolbar, LoosePhotos, LoosePhotoCell, GroupNameHint and GroupDialog
 
 Test file: src/posting/page/views/ungrouped-pages/tests/show-published.test.tsx
 
@@ -108,12 +102,4 @@ no loose photo, and one published: the tick is there
 menu: does not offer a group that is publishing
 slug of a published group: says so, and "Group" is disabled
 slug of an unknown group: says that it can no longer be changed
-```
-
-### GroupEditor
-
-Test file: src/posting/page/views/group-pages/tests/group-editor.test.tsx
-
-```text
-group publishing: a click selects nothing, and "Take out of the group" is disabled
 ```
