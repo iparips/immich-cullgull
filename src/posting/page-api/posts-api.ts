@@ -1,5 +1,6 @@
 import type { JsonClient } from '../../shared/page-client'
 import type { AlbumSummary, NamedAlbum } from '../../shared/wire/models/album-summary'
+import type { Photo } from '../../shared/wire/models/photo'
 import type { ConnectionView } from '../wire/models/connection-view'
 import type { PostsView } from '../wire/models/posts-view'
 
@@ -50,6 +51,13 @@ export class PostsApi {
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */
   static getPhotoUrl(preparedKey: string, position: number): string {
     return `/api/photos/${preparedKey}?position=${position}`
+  }
+
+  /** Holds the picture's version, so that the browser asks again after an edit. */
+  static getAlbumPhotoUrl(this: void, photo: Photo, size: 'thumbnail' | 'preview'): string {
+    const path = `/api/album-photos/${photo.id}/${size}`
+    if (photo.pictureVersion === null) return path
+    return `${path}?${new URLSearchParams({ v: photo.pictureVersion })}`
   }
 
   /** Asks for the picture again, and gives the server's message. Null when it now answers. */

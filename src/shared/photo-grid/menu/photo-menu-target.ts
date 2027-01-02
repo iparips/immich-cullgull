@@ -4,6 +4,8 @@ export class PhotoMenuTarget {
     readonly photoIds: readonly string[],
     readonly x: number,
     readonly y: number,
+    /** The one under the pointer. */
+    readonly clickedId: string,
   ) {}
 
   /** Every selected photo when the one clicked is among them, or else that one alone. */
@@ -12,6 +14,7 @@ export class PhotoMenuTarget {
     selectedIds: ReadonlySet<string>,
     { x, y }: { x: number; y: number },
   ): PhotoMenuTarget {
-    return new PhotoMenuTarget(selectedIds.has(photoId) ? [...selectedIds] : [photoId], x, y)
+    const photoIds = selectedIds.has(photoId) ? [...selectedIds] : [photoId]
+    return new PhotoMenuTarget(photoIds, x, y, photoId)
   }
 }

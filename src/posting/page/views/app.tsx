@@ -8,6 +8,7 @@ import { ConnectionPanel } from './connection-panel'
 import { GroupPage } from './group-pages/group-page'
 import { GroupsPage } from './group-pages/groups-page'
 import { PageBar } from './page-bar'
+import { UngroupedPage } from './ungrouped-pages/ungrouped-page'
 
 interface AppProps {
   api: PostsApi
@@ -23,9 +24,14 @@ export function App({ api, onApprove, times }: AppProps): ReactNode {
   const limits = view?.limits
   return (
     <>
-      <ConnectionPanel connection={connection} times={times} bar={limits && <PageBar />} />
+      <ConnectionPanel
+        connection={connection}
+        times={times}
+        bar={limits && <PageBar address={address} looseCount={view.loosePhotos.length} />}
+      />
       <main>
         {failure !== null && <p role="alert">{failure}</p>}
+        {limits && address.page === 'ungrouped' && <UngroupedPage posts={posts} view={view} />}
         {limits && address.page === 'groups' && (
           <GroupsPage api={api} posts={posts} view={view} times={times} />
         )}

@@ -23,7 +23,7 @@ describe('AlbumMenu', () => {
       <AlbumMenu
         {...{ api: fake.api, session, onClose }}
         openAlbum={{ id: 'album-1', name: 'Holiday' }}
-        target={new PhotoMenuTarget(['a', 'b'], 10, 20)}
+        target={new PhotoMenuTarget(['a', 'b'], 10, 20, 'a')}
       />,
     )
   const renderWithAlbums = async () => {

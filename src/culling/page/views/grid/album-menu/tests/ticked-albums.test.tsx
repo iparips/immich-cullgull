@@ -20,7 +20,7 @@ describe('TickedAlbums', () => {
 
   const buildMenu = (fields: Partial<CullSession>, photoIds: string[]) => {
     const session = aCullSession({ removeFromAlbum, putBackInAlbum, ...fields })
-    const target = new PhotoMenuTarget(photoIds, 10, 20)
+    const target = new PhotoMenuTarget(photoIds, 10, 20, photoIds[0])
     return <AlbumMenu {...{ api: fake.api, session, onClose, target }} openAlbum={HOLIDAY} />
   }
   const target = ['a', 'b']

@@ -1,0 +1,34 @@
+import { Shortcut } from '../../../../shared/keyboard'
+
+interface GridActions {
+  select: () => void
+  lookCloser: () => void
+  clear: () => void
+}
+
+interface LargeActions {
+  /** By one photo of the grid. */
+  move: (step: -1 | 1) => void
+  close: () => void
+}
+
+/** What the keys of Ungrouped do, but for the arrows over the grid. */
+export class UngroupedShortcuts {
+  static buildForGrid(actions: GridActions): readonly Shortcut[] {
+    return [
+      new Shortcut('Select', { ' ': actions.select }),
+      new Shortcut('Look closer', { Enter: actions.lookCloser }),
+      new Shortcut('Clear the selection', { Escape: actions.clear }),
+    ]
+  }
+
+  static buildForLarge(actions: LargeActions): readonly Shortcut[] {
+    return [
+      new Shortcut('Show the photo before or after', {
+        ArrowLeft: () => actions.move(-1),
+        ArrowRight: () => actions.move(1),
+      }),
+      new Shortcut('Back to the grid', { Escape: actions.close, Enter: actions.close }),
+    ]
+  }
+}

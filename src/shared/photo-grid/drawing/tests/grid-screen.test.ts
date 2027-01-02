@@ -92,6 +92,26 @@ describe('GridScreen', () => {
     })
   })
 
+  describe('with a bar over the top of the window', () => {
+    const measureUnderBar = (top: number) => {
+      measureAt(top)
+      const list = document.querySelector('ul') as HTMLElement
+      list.style.setProperty('--covered-height', '56px')
+      return GridScreen.measure(list, listing)
+    }
+
+    it.each([
+      ['true just below the bar', -56, true],
+      ['false when the bar covers its top', -55, false],
+    ])('says a photo is wholly shown: %s', (_, top, isShown) => {
+      expect(measureUnderBar(top).isWhollyShown(0)).toBe(isShown)
+    })
+
+    it('scrolls up to 8px below the bar', () => {
+      expect(measureUnderBar(0).getScrollTo(0)).toBe(-56 - 8)
+    })
+  })
+
   describe('getScrollTo', () => {
     const highest = 8
     const lowest = 768 - 16 - CELL_HEIGHT
