@@ -24,7 +24,7 @@ Active.
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
 | 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
 | 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted  |
-| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted  |
+| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Three decisions open  |
 | 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".
@@ -33,7 +33,11 @@ A Posts page turns photos in one Immich album into posts on the user's Pixelfed 
 
 Every decision still waiting for the user, in the sections and the features. Blocking ones come first. Whoever settles a decision takes its row out in the same edit, and whoever raises one adds it.
 
-None are open.
+| Decision                                                                                                                                      | Blocking | Holds up                     | Recommended                                   |
+|-----------------------------------------------------------------------------------------------------------------------------------------------|----------|------------------------------|-----------------------------------------------|
+| [D15: When a scheduled post's answer is lost, wait for you, or sort it out?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md) | yes      | Design of Queue and schedule | Look again, and send again once surely absent |
+| [D16: Out of reach after the last try: leave the Queue, or keep the place?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md)  | yes      | Design of Queue and schedule | Keep the place                                |
+| [D17: A posting time while you edit the next group: send it as it stands?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md)   | no       | -                            | Wait until five minutes after the last change |
 
 ## Sections
 
