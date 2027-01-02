@@ -87,7 +87,7 @@ describe('PostController', () => {
     it('saves the caption and answers 204', async () => {
       const response = await send('PUT', '/api/posts/12/caption', '{"caption":""}')
 
-      expect(fake.posts.saveCaption).toHaveBeenCalledWith(12, '')
+      expect(fake.texts.saveTyped).toHaveBeenCalledWith(12, null, '')
       expect(response.status).toBe(204)
     })
 
@@ -96,7 +96,7 @@ describe('PostController', () => {
 
       const response = await send('PUT', path, '{"altText":"A tram"}')
 
-      expect(fake.posts.saveAltText).toHaveBeenCalledWith(12, 'photo-1', 'A tram')
+      expect(fake.texts.saveTyped).toHaveBeenCalledWith(12, 'photo-1', 'A tram')
       expect(response.status).toBe(204)
     })
 
@@ -121,7 +121,8 @@ describe('PostController', () => {
       )
 
       expect(fake.deliveries.isLocked).toHaveBeenCalledWith(12)
-      Object.values(fake.posts).forEach((saveFn) => expect(saveFn).not.toHaveBeenCalled())
+      expect(fake.texts.saveTyped).not.toHaveBeenCalled()
+      expect(fake.posts.saveOrder).not.toHaveBeenCalled()
     })
   })
 

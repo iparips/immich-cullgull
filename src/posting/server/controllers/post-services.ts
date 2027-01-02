@@ -10,6 +10,7 @@ import type {
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../../photos'
 import type { PostsViewReader } from '../../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../../publishing'
+import type { TextRepository } from '../../suggestions'
 
 /** What answering about the groups needs. */
 export interface PostServices {
@@ -26,4 +27,5 @@ export interface PostServices {
   deliveries: DeliveryRepository
   publisher: ConfirmedPostPublisher
   checker: UnknownPostChecker
+  texts: TextRepository
 }

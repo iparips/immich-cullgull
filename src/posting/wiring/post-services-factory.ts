@@ -25,6 +25,7 @@ import { PostsViewReader, type ViewStores } from '../posts-view'
 import { TagPattern } from '../rules'
 import type { PostServices } from '../server'
 import type { SqlDatabase } from '../store'
+import { TextRepository } from '../suggestions'
 import type { PostingParts } from './posting-parts'
 import { PublishingFactory } from './publishing-factory'
 
@@ -70,7 +71,7 @@ export class PostServicesFactory {
       viewReader: new PostsViewReader(accounts, stores, pattern, loosePhotos),
       ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich),
       logger: parts.logger,
-      deliveries: stores.deliveries,
+      ...PostServicesFactory.buildKeepers(parts.database, stores),
     }
     return { ...services, ...PublishingFactory.build({ ...services, accounts, sender }) }
   }
@@ -100,6 +101,10 @@ export class PostServicesFactory {
       albumPhotos: new AlbumPhotoRepository(database),
       deliveries: new DeliveryRepository(database, Date.now),
     }
+  }
+
+  private static buildKeepers(database: SqlDatabase, { posts, deliveries }: ViewStores) {
+    return { deliveries, texts: new TextRepository(database, posts) }
   }
 
   private static buildPhotoServices(repoRoot: string, { albums, images, preparer }: ImmichReaders) {

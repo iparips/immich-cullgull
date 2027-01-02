@@ -1,7 +1,7 @@
 /*
  * ConfirmedPostPublisher
  *   +--> PublishGuard, PostPublisher
- *   +--> groups.PostRepository --> [Posting database]
+ *   +--> suggestions.TextRepository --> [Posting database]
  * PostPublisher
  *   +--> PublishGuard, AttemptRunner, looking.UnknownPostChecker
  *   +--> accounts.AccountRepository --> [Posting database], [Key file]

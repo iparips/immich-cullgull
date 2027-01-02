@@ -12,7 +12,7 @@
  *   +--> accounts.SignInRepository
  * PostController
  *   +--> posts-view.PostsViewReader, groups.PostRepository --> [Posting database]
- *   +--> deliveries.DeliveryRepository --> [Posting database]
+ *   +--> deliveries.DeliveryRepository, suggestions.TextRepository --> [Posting database]
  *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
  *   +--> photos.PreparedPhotoRepository --> [Prepared pictures folder]
  *   +--> shared/immich.AlbumReader --> [Immich API]

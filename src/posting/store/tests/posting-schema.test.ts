@@ -50,6 +50,32 @@ CREATE TABLE album_photo (
 );
 PRAGMA user_version = 4;`
 
+const VERSION_5 = `${VERSION_4}
+CREATE TABLE delivery (
+  post_id INTEGER NOT NULL REFERENCES post(id), platform TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN ('publishing', 'published', 'failed', 'unknown')),
+  idempotency_key TEXT NOT NULL,
+  failure TEXT,
+  doubt TEXT, check_after TEXT,
+  remote_id TEXT, link TEXT, published_at TEXT, published_attempt_id INTEGER,
+  PRIMARY KEY (post_id, platform)
+);
+CREATE TABLE attempt (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL, platform TEXT NOT NULL,
+  server TEXT NOT NULL, account_id TEXT NOT NULL, username TEXT NOT NULL,
+  caption TEXT NOT NULL, photo_count INTEGER NOT NULL,
+  started_at TEXT NOT NULL, create_sent_at TEXT,
+  FOREIGN KEY (post_id, platform) REFERENCES delivery (post_id, platform)
+);
+CREATE TABLE upload (
+  attempt_id INTEGER NOT NULL REFERENCES attempt(id), position INTEGER NOT NULL,
+  asset_id TEXT NOT NULL, is_edited INTEGER NOT NULL, alt_text TEXT NOT NULL,
+  media_id TEXT NOT NULL, uploaded_at TEXT NOT NULL,
+  PRIMARY KEY (attempt_id, position)
+);
+PRAGMA user_version = 5;`
+
 const TABLES = [
   'account',
   'album_choice',
@@ -59,6 +85,9 @@ const TABLES = [
   'delivery',
   'photo',
   'post',
+  'setting',
+  'suggested_text',
+  'suggestion',
   'upload',
 ]
 
@@ -91,7 +120,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(5)
+      expect(readVersion(database)).toBe(6)
     })
 
     it('keeps the account when the database was migrated before', () => {
@@ -113,7 +142,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(5)
+      expect(readVersion(database)).toBe(6)
       const row = database.prepare('SELECT username FROM account').get() as { username: string }
       expect(row.username).toBe('ada')
     })
@@ -141,6 +170,42 @@ describe('PostingSchema', () => {
       expect(readTables(database)).toEqual(TABLES)
       const row = database.prepare('SELECT tag_name, caption FROM post').get() as object
       expect({ ...row }).toEqual({ tag_name: 'cullgull/2026-12/trams', caption: 'Trams at night' })
+    })
+
+    describe('when the database is at version 5', () => {
+      const readRows = (database: SqlDatabase, sql: string) =>
+        database
+          .prepare(sql)
+          .all()
+          .map((row) => Object.values(row as object) as unknown[])
+      const migrateWith = (caption: string, altText: string) => {
+        const database = openEmptyDatabase()
+        database.exec(VERSION_5)
+        database.prepare('UPDATE post SET caption = ?').run(caption)
+        database
+          .prepare("INSERT INTO photo VALUES (1, 'a', 1, 'a.jpg', 0, 'v1', '{}', '[]', ?, NULL)")
+          .run(altText)
+        PostingSchema.migrate(database)
+        return {
+          texts: readRows(database, 'SELECT asset_id, origin FROM suggested_text'),
+          posts: readRows(database, 'SELECT post_id, state FROM suggestion'),
+        }
+      }
+
+      it('marks a caption as typed, and its post as not new', () => {
+        expect(migrateWith('Trams at night', '')).toEqual({
+          texts: [['', 'typed']],
+          posts: [[1, 'idle']],
+        })
+      })
+
+      it('marks an alt text as typed, and its post as not new', () => {
+        expect(migrateWith('', 'A tram')).toEqual({ texts: [['a', 'typed']], posts: [[1, 'idle']] })
+      })
+
+      it('keeps a post with no text as new', () => {
+        expect(migrateWith('', '')).toEqual({ texts: [], posts: [] })
+      })
     })
 
     it('leaves the version and the tables as they were when a migration fails half-way', () => {

@@ -28,6 +28,7 @@ import {
 import { TagPattern } from '../rules'
 import { TokenCipher } from '../secrets'
 import type { SqlDatabase } from '../store'
+import { TextRepository } from '../suggestions'
 import { aFoundGroup, aFoundPhoto } from './a-found-photo'
 import { aKeyFile } from './a-key-file'
 import { aPixelfedAccount } from './a-pixelfed-account'
@@ -57,7 +58,9 @@ async function buildReaders(database: SqlDatabase, nowFn: () => number) {
   }
   const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
   const viewReader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
-  return { accounts, viewReader, posts: stores.posts, deliveries: stores.deliveries, nowFn }
+  const { posts, deliveries } = stores
+  const texts = new TextRepository(database, posts)
+  return { accounts, viewReader, posts, texts, deliveries, nowFn }
 }
 
 type Readers = Awaited<ReturnType<typeof buildReaders>>
@@ -89,7 +92,7 @@ export async function aPublishingSide(
   nowFn: () => number = Date.now,
 ) {
   const readers = await buildReaders(database, nowFn)
-  const { accounts, viewReader, posts, deliveries } = readers
+  const { accounts, viewReader, texts, deliveries } = readers
   const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
   const publishingLogger = new PublishingLogger(logger)
   const sender = new PixelfedRequestSender(fetchFn)
@@ -99,7 +102,7 @@ export async function aPublishingSide(
   const runner = new AttemptRunner(steps, deliveries, publishingLogger)
   const guard = new PublishGuard(viewReader, accounts, nowFn)
   const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-  const confirmedPublisher = new ConfirmedPostPublisher(guard, posts, publisher)
+  const confirmedPublisher = new ConfirmedPostPublisher(guard, texts, publisher)
   return { ...readers, prepareFn, logger, checker, guard, publisher, confirmedPublisher }
 }
 

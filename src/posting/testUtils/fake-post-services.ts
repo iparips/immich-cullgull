@@ -6,6 +6,7 @@ import type { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import type { PostsViewReader } from '../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../publishing'
 import type { PostServices } from '../server'
+import type { TextRepository } from '../suggestions'
 
 const buildReaders = () => ({
   albumReader: { listAlbums: vi.fn<AlbumReader['listAlbums']>() },
@@ -46,11 +47,8 @@ export function aFakePostServices() {
       choose: vi.fn<GroupRefresher['choose']>(),
       refresh: vi.fn<GroupRefresher['refresh']>(),
     },
-    posts: {
-      saveCaption: vi.fn<PostRepository['saveCaption']>(),
-      saveAltText: vi.fn<PostRepository['saveAltText']>(),
-      saveOrder: vi.fn<PostRepository['saveOrder']>(),
-    },
+    posts: { saveOrder: vi.fn<PostRepository['saveOrder']>() },
+    texts: { saveTyped: vi.fn<TextRepository['saveTyped']>() },
     preparedRepository: { deleteAllBut: vi.fn<PreparedPhotoRepository['deleteAllBut']>() },
     logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   }

@@ -1,4 +1,4 @@
-import type { PostRepository } from '../groups'
+import type { TextRepository } from '../suggestions'
 import type { ConfirmedPost } from './models/confirmed-post'
 import type { PublishStarted } from './models/publish-started'
 import type { PostPublisher } from './post-publisher'
@@ -17,7 +17,7 @@ import type { PublishGuard } from './publish-guard'
 export class ConfirmedPostPublisher {
   constructor(
     private readonly guard: PublishGuard,
-    private readonly posts: PostRepository,
+    private readonly texts: TextRepository,
     private readonly publisher: PostPublisher,
   ) {}
 
@@ -25,8 +25,8 @@ export class ConfirmedPostPublisher {
   async publish(postId: number, confirmed: ConfirmedPost): Promise<PublishStarted> {
     this.guard.refuseOtherPhotos(postId, confirmed)
     const { caption, photos } = confirmed.content
-    this.posts.saveCaption(postId, caption)
-    photos.forEach(({ assetId, altText }) => this.posts.saveAltText(postId, assetId, altText))
+    this.texts.saveTyped(postId, null, caption)
+    photos.forEach(({ assetId, altText }) => this.texts.saveTyped(postId, assetId, altText))
     return this.publisher.publish(postId, confirmed)
   }
 }
