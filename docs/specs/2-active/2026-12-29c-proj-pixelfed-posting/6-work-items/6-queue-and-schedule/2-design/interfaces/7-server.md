@@ -102,7 +102,7 @@ export interface PostingSide {
 }
 ```
 
-- PostServicesFactory.build makes the stores of groups and deliveries, then QueueParts from them, then ViewStores from both. So buildStores gives ViewStores without queueView, and build adds it.
+- PostServicesFactory.build makes the stores of groups and deliveries, then QueueParts from them, then ViewStores from both. So PostServicesFactory.buildStores gives ViewStores without queueView, and PostServicesFactory.build adds it.
 - One AlbumImporter serves the page and the schedule. PostServicesFactory.buildGroupServices makes it with the reconciler, and now returns it too.
 - PostingServerFactory.build calls PostServicesFactory.build, and is where PostingSide.start is made.
 - src/main.ts calls `void postingSide?.start()` where it called UnknownPostChecker.recover, after Bun.serve has the port.
@@ -110,5 +110,5 @@ export interface PostingSide {
 ## Test Utilities
 
 - src/posting/testUtils/queue-parts.ts: buildQueueParts(parts: QueueFactoryParts, nowFn) gives the real QueueParts on the test's clock.
-- src/posting/testUtils/a-schedule.ts: aSchedule(database, fetchFn, nowFn) builds aPublishingSide and the real schedule over it. Its importer is the real AlbumImporter with a fake GroupReader, whose readGroups a test can make fail or answer with other photos. Making a second one over the same database is a restart.
+- src/posting/testUtils/a-schedule.ts: aSchedule(database, fetchFn, nowFn) builds aPublishingSide and the real schedule over it. Its importer is the real AlbumImporter with a fake GroupReader, whose readGroups a test can make fail or answer with other photos. Making a second one over the same database is a restart. aPublishingSide gives back more for it: its ViewStores, QueueParts, AccountRepository and ConfirmedTextSaver.
 - aFakePostServices gains the five services as mocks, aPostsApi the new calls, and aPostsView a queue. aQueueView builds one that is empty, with no posting times.

@@ -115,4 +115,4 @@ export class ConfirmedPostPublisher {
 
 - PublishGuard.check gives access for no access, expired access and another account, and group for a problem. A locked group, one that is not there and another text stay a plain PostingRefusal. The messages stay as they are.
 - ConfirmedPostPublisher is built in PublishingFactory.build and in aPublishingSide (testUtils).
-- UnknownPostChecker.check (Posting) passes absent to markFailed. AttemptRunner (Posting) passes AttemptFailure.fault.
+- UnknownPostChecker.check (Posting) passes absent to DeliveryRepository.markFailed. AttemptRunner (Posting) passes AttemptFailure.fault.

@@ -12,7 +12,7 @@ Active.
 | Stage        | Reviewed   | Findings         |
 |--------------|------------|------------------|
 | Requirements | 2027-01-02 | 14, all 14 fixed |
-| Design       | no         |                  |
+| Design       | 2027-01-02 | 21, all 21 fixed |
 | Build        | no         |                  |
 
 "Approve for publication" puts a group in the Queue, and one group goes out at each posting time. It publishes through what [Publishing](../3-publishing/index.md) built, where "Publish now" is the only button. Part of [posting to Pixelfed](../../index.md), whose requirements it follows. It merges after [Suggested text and Inbox](../7-suggested-text-and-inbox/index.md), and joins the two.
@@ -35,3 +35,5 @@ Active.
 - [Interfaces](2-design/interfaces/1-index.md) - the classes, signatures and construction sites
 - [Unit tests](2-design/unit-tests/01-index.md) - the cases for each method
 - [Wireframes](2-design/wireframes/01-index.md) - the pages, drawn
+- [1-prompt.md](3-build/1-prompt.md) - starts the build
+- [2-review-prompt.md](3-build/2-review-prompt.md) - starts the review of the build

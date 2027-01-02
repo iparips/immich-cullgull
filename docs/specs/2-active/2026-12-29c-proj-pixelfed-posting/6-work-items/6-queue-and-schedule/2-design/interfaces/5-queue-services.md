@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Interfaces: What Works On The Queue
 
-In src/posting/queue/ too, over the repositories of [04-queue.md](4-queue.md).
+In src/posting/queue/ too, over the repositories of [4-queue.md](4-queue.md).
 
 ```typescript
 export class QueueSwitch { // queue-switch.ts: starts and stops the Queue.
@@ -58,7 +58,7 @@ export interface QueueStores { queue: QueueRepository; turns: TurnRepository; st
 // groups/models/import-listener.ts
 export interface ImportListener { handleImported(): void }
 
-// groups/album-importer.ts: calls the listener last in readAndSave, with nothing awaited after the first save
+// groups/album-importer.ts: calls the listener last in AlbumImporter.readAndSave, with nothing awaited after the first save
 export class AlbumImporter {
   constructor(reader: GroupReader, stores: GroupStores, nowFn: () => number, listener: ImportListener) {} // gains listener
 }

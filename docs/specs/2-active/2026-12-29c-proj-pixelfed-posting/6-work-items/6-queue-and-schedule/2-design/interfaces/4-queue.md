@@ -102,3 +102,17 @@ export class QueueStateRepository { // queue-state-repository.ts
   save(state: QueueState): void {}
 }
 ```
+
+```typescript
+// page-api/posts-api.ts
+export class PostsApi {
+  readQueue(): Promise<QueueView> {} // the eight below are new
+  approve(postId: number, request: PublishRequest): Promise<PostsView> {}
+  takeOutOfQueue(postId: number): Promise<PostsView> {}
+  saveQueueOrder(postIds: readonly number[]): Promise<PostsView> {}
+  pauseQueue(): Promise<PostsView> {}
+  resumeQueue(): Promise<PostsView> {}
+  dismissRemoval(postId: number): Promise<PostsView> {}
+  savePostingTimes(times: NonNullable<QueueView['times']>): Promise<PostsView> {}
+}
+```

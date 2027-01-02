@@ -43,7 +43,7 @@ The first try failed. Another group has left, and is not in the album.
 
 ## Being Sent, And Unknown
 
-The first group is being sent, so it has no handle and no menu. The second is unknown, and its menu has "Check again".
+The first group is being sent, so it has no handle and no menu. The second is unknown, which never happens at the same moment: the picture joins two states. Its menu has "Check again".
 
 ![The Queue with a group that is sent and one that is unknown](12-sending-and-unknown.svg)
 

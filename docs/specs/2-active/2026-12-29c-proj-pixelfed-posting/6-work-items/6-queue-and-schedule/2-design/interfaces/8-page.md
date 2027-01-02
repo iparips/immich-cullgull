@@ -5,21 +5,9 @@ updated: 2027-01-02
 
 # Interfaces: The Page
 
-## Calls And Hooks
+## Hooks
 
 ```typescript
-// page-api/posts-api.ts
-export class PostsApi {
-  readQueue(): Promise<QueueView> {} // the eight below are new
-  approve(postId: number, request: PublishRequest): Promise<PostsView> {}
-  takeOutOfQueue(postId: number): Promise<PostsView> {}
-  saveQueueOrder(postIds: readonly number[]): Promise<PostsView> {}
-  pauseQueue(): Promise<PostsView> {}
-  resumeQueue(): Promise<PostsView> {}
-  dismissRemoval(postId: number): Promise<PostsView> {}
-  savePostingTimes(times: NonNullable<QueueView['times']>): Promise<PostsView> {}
-}
-
 // page/hooks/queueing/use-queue.ts
 export interface QueueActions {
   isChanging: boolean
@@ -59,12 +47,13 @@ export function useDrag(onDragOver: (draggedId: string, overId: string) => void,
 
 - useReordering passes data-asset-id to useDrag. useQueueOrder passes data-post-id, and turns the IDs into numbers.
 - usePosts calls useQueuePoll beside usePublishingPoll. Its timer does not start anew at a new view, or frequent ones would keep it from ever asking.
-- Publishing (Posting) gains buildRequest: (account: PageAccount) => PublishRequest. Its confirm and the approval both send what that gives.
+- Publishing (Posting) gains buildRequest: (account: PageAccount) => PublishRequest. Publishing.confirm and the approval both send what that gives.
 - The folder is queueing, for the reason [the server's](7-server.md) is.
 
 ## Words
 
-```typescript// wire/models/delivery-view.ts, built in DeliveryViewBuilder
+```typescript
+// wire/models/delivery-view.ts, built in DeliveryViewBuilder
 export interface DeliveryView { fault: Fault | null } // gains it
 
 // page/queue-places.ts: which groups are queued, and when each goes out.
@@ -85,7 +74,7 @@ export class QueuePlaces {
   findNextOpen(postId: number): GroupView | null {}
 }
 
-// page/hooks/queueing/queue-text.ts: every sentence of 05-pages.md about the Queue
+// page/hooks/queueing/queue-text.ts: every sentence of 05-pages.md about the Queue. Over 120 lines, QueueText.describeTurn goes to a class of its own
 export class QueueText {
   static describeTimes(times: QueueView['times'], zonedTimes: ZonedTimes): string {}
   static describeCount(view: QueueView, times: ZonedTimes): string {}
@@ -93,6 +82,14 @@ export class QueueText {
   static describeTurn(turn: TurnView, times: ZonedTimes): string | null {}
   static describeApproval(name: string, view: QueueView, times: ZonedTimes): string {}
   static describeJoining(view: QueueView, times: ZonedTimes): string {}
+  /** That access expires before the last date. Null when it does not. */
+  static describeExpiry(view: QueueView, account: PageAccount | null, times: ZonedTimes): string | null {}
+  /** When a queued group goes out, or Queued without dates. */
+  static describePlace(date: string | null, times: ZonedTimes): string {}
+  /** With the name on the Queue page, and "It" on the group's own. */
+  static describeRemoval(removal: QueueView['removals'][number], subject: string, times: ZonedTimes): string {}
+  /** The lines under the posting times in Settings. */
+  static listUpcoming(view: QueueView, times: ZonedTimes): string[] {}
 }
 
 // page/zoned-times.ts

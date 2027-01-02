@@ -22,7 +22,7 @@ Each commit leaves `bun run build` green on its own. Line numbers were read at c
    - wiring/publishing-factory.ts:51-60, and testUtils/a-publishing-side.ts:99-103
 5. Add the queue package, its view, and ImportListener.
    - groups/album-importer.ts:24-28 and 57-65, with groups/tests/album-importer.test.ts:41 and group-changer.test.ts:52
-   - posts-view/posts-view-reader.ts:25-27 and 44-51, with its test:67-70, and wire/models/posts-view.ts
+   - posts-view/posts-view-reader.ts:25-27 and 44-51, with its test:67-70 and its two toEqual on a whole view, and wire/models/posts-view.ts
    - wiring/post-services-factory.ts:57-103, and the new queue-factory.ts
    - testUtils/a-view-reader.ts:16-21, a-publishing-side.ts:51-60 and a-posts-view.ts:33-50, and the new queue-parts.ts
 6. Add the schedule package, with 08-crashes.md's tests, and aSchedule in testUtils.
@@ -40,7 +40,8 @@ Each commit leaves `bun run build` green on its own. Line numbers were read at c
    - page/views/page-bar.tsx:5-20, group-pages/groups-page.tsx:19-41, group-list.tsx:7-29 and ungrouped-pages/ungrouped-page.tsx:51
 10. Add approving: the buttons and the line on a group's page, the next group, and the notice with "Undo".
     - page/hooks/sending/use-publishing.ts:10-52, page/views/group-pages/group-editor.tsx:21-66 and sending/publish-row.tsx:9-47
-    - posts-view/delivery-view-builder.ts and wire/models/delivery-view.ts, with each test that writes out a DeliveryView
+    - posts-view/delivery-view-builder.ts and wire/models/delivery-view.ts, with its test:19, 30 and 44
+    - The other tests that write out a DeliveryView: page/tests/group-contents.test.ts:26, page/hooks/sending/tests/use-publishing-poll.test.ts:13, page/views/group-pages/tests/groups-page.test.tsx:11, page/views/ungrouped-pages/tests/show-published.test.tsx:79, page/views/sending/tests/publish-row.test.tsx:86 and render-group.tsx:29, server/controllers/tests/publish-controller.test.ts:83 and 85, and wiring/tests/posting-server-factory.test.ts:115
 11. Change the docs, per [07-docs.md](07-docs.md). The project's sections go in a commit of their own.
 12. Stop here until the code of Suggested text and Inbox is on main. Then rebase on it, and settle what clashes, per [09-joining.md](09-joining.md#what-clashes).
 13. Let an approval end the review, and "Suggest another" take the approval back.

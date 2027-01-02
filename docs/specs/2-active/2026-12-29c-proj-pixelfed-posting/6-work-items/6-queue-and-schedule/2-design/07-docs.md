@@ -57,7 +57,13 @@ The list of what runs in Bun gains, for src/posting: settings, queue and schedul
 
 ## How Double Posts Are Prevented
 
-In 3-publishing/2-design/02-double-posts.md, "What The Schedule Will Use" becomes "What The Schedule Uses":
+In 3-publishing/2-design/02-double-posts.md:
+
+- Under Looking For A Lost Post: "looks once when a post becomes unknown, once at each start, on "Check again", and at each retry of a posting time".
+- Under The Gap That Is Left: "and the user or the schedule then published again".
+- The entry in its table of contents and the link in 01-design.md:41 follow the new heading below.
+
+"What The Schedule Will Use" becomes "What The Schedule Uses":
 
 > [Queue and schedule](../../6-queue-and-schedule/index.md) calls PostPublisher.start with a post's ID and the posting time, after reading the album again.
 >

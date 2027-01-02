@@ -85,6 +85,15 @@ a group that left and has no photo in the album
   gives a line
 ```
 
+### InboxLister.listLines
+
+```text
+a line of every kind
+  gives them in the order access, pause, unsent, loose photos, empty Queue, left with no photo, groups
+```
+
+The pause and the two lines it hides need two views.
+
 ### GroupReasonFinder.find
 
 ```text

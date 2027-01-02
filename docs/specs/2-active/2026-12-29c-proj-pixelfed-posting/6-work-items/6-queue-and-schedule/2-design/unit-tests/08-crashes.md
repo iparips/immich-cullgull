@@ -9,7 +9,7 @@ schedule/tests/one-group-per-time.test.ts, in the way of publishing/tests/crash-
 
 ## How A Stop Is Made
 
-- `PRAGMA query_only = ON` makes the database take no more changes, so nothing the first side does later leaves a trace. A second aSchedule over the same database is the restart, after recover.
+- `PRAGMA query_only = ON` makes the database take no more changes, so nothing the first side does later leaves a trace. A second aSchedule over the same database is the restart, after UnknownPostChecker.recover.
 - Two groups are queued, for 18:00 each day. Each test moves the clock itself.
 
 ## ScheduleRunner.runDue, After A Stop

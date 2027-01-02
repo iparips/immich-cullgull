@@ -5,9 +5,9 @@ updated: 2027-01-02
 
 # Review Of The Design
 
-A cold review on 2027-01-02, of the design without its join to Suggested text and Inbox. It found 14 things, and all are fixed.
+Two cold reviews on 2027-01-02 found 21 things, and all are fixed. The second read the whole design with those fixes in, and found no hole in the rules on turns, retries and double posts. Nobody reviewed the fixes to its own findings.
 
-## Findings
+## The First, Before The Join To Suggested Text And Inbox
 
 ### Des-1: The step types and two folder names failed the lint rules [fixed]
 
@@ -62,5 +62,35 @@ All six are right again.
 Approving again counts as done with the text. TurnRepository.saveTry clears what the turn waited for.
 
 ### Des-14: Some methods were named without their class [fixed]
+
+Each has its class.
+
+## The Second
+
+### Des-15: The warning on expiring access had no method [fixed]
+
+QueueText has one for it, and for each other sentence that lacked one.
+
+### Des-16: Some behaviour had no named test [fixed]
+
+The order of the Inbox, the hidden "Not published." and the buttons of unknown groups have cases.
+
+### Des-17: Some tests that break were not listed [fixed]
+
+06-tasks.md lists each one, and aPublishingSide says what more it gives back.
+
+### Des-18: The page on double posts kept four stale places [fixed]
+
+07-docs.md covers them.
+
+### Des-19: Labels in two pictures differed from the page [fixed]
+
+They read as the code writes them, and one picture says that it joins two states.
+
+### Des-20: A code fence and four link labels were wrong [fixed]
+
+Fixed.
+
+### Des-21: Six methods were named without their class [fixed]
 
 Each has its class.
