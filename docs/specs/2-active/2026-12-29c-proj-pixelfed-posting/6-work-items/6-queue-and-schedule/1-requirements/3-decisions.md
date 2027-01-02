@@ -5,67 +5,7 @@ updated: 2027-01-02
 
 # Decisions: The Queue and Its Schedule
 
-## D16: When Immich or Pixelfed is still out of reach after the last try, does the group leave the Queue, or keep its place? [open, blocking]
-
-Blocks the design of the retries.
-
-### Problem
-
-Immich is down for a week. At 18:00 on Monday Cullgull cannot read Harbour fog's photos, and tries again after 5 minutes, 30 minutes and 2 hours. All of them fail, and nothing was posted. The same happens on Wednesday and Friday.
-
-### Option 1: It Leaves The Queue
-
-Harbour fog goes to Groups as failed. First frost follows on Wednesday, and Coast walk on Friday. Once Immich is back, you approve all three again, at the end of the Queue.
-
-Pros
-- A group that alone causes the trouble cannot hold up the others.
-
-Cons
-- A long outage takes one group out at each posting time, though nothing is wrong with them.
-
-### Option 2: It Keeps Its Place
-
-Harbour fog stays first and is tried again on Wednesday. The dates of the others move back. The Queue page says what was out of reach, and since when.
-
-Pros
-- Once Immich is back, the Queue carries on in your order without you.
-
-Cons
-- If one group alone could never be sent, say because its upload always times out, nothing would go out until you noticed.
-
-### Recommendation
-
-Option 2: an outage is not the group's fault, and the order is work you did.
-
-## D17: If a posting time comes while you are editing the next group, does it go out as it stands? [open]
-
-### Problem
-
-A queued group stays approved while you edit it, and its text is saved as you type. At 17:59 you are rewriting Harbour fog's caption. At 18:00 the saved caption reads "Low tide, and nob". Cullgull cannot change a post once it is on Pixelfed.
-
-### Option 1: It Goes Out As It Stands
-
-Pixelfed shows "Low tide, and nob" at 18:00.
-
-Pros
-- Every post goes out on the minute.
-
-Cons
-- You have to delete the post on Pixelfed, and Cullgull never posts that group again.
-
-### Option 2: It Waits Until Five Minutes After Your Last Change
-
-You finish at 18:02, and Harbour fog goes out at 18:07.
-
-Pros
-- Half a sentence goes out only if you stop typing for five minutes.
-
-Cons
-- That post is a few minutes late.
-
-### Recommendation
-
-Option 2: a few minutes matter less than a broken caption nobody can correct.
+No decision is open.
 
 ## D15: When Pixelfed's answer to a scheduled post is lost, does Cullgull wait for you, or sort it out by itself? [resolved 2027-01-02]
 
@@ -100,6 +40,74 @@ Cons
 ### Recommendation
 
 Option 2: it follows the rules you already rely on, and a Queue meant to run for weeks should not need you for a dropped connection.
+
+## D16: When Immich or Pixelfed is still out of reach after the last try, does the group leave the Queue, or keep its place? [resolved 2027-01-02]
+
+### Decision
+
+Option 2, and the Inbox lists it. The user: "the group stays in the queue as unsent, and is flagged in the inbox as needs attention - go with the recommendation".
+
+### Problem
+
+Immich is down for a week. At 18:00 on Monday Cullgull cannot read Harbour fog's photos, and tries again after 5 minutes, 30 minutes and 2 hours. All of them fail, and nothing was posted. The same happens on Wednesday and Friday.
+
+### Option 1: It Leaves The Queue
+
+Harbour fog goes to Groups as failed. First frost follows on Wednesday, and Coast walk on Friday. Once Immich is back, you approve all three again, at the end of the Queue.
+
+Pros
+- A group that alone causes the trouble cannot hold up the others.
+
+Cons
+- A long outage takes one group out at each posting time, though nothing is wrong with them.
+
+### Option 2: It Keeps Its Place
+
+Harbour fog stays first and is tried again on Wednesday. The dates of the others move back. The Queue page says what was out of reach, and since when.
+
+Pros
+- Once Immich is back, the Queue carries on in your order without you.
+
+Cons
+- If one group alone could never be sent, say because its upload always times out, nothing would go out until you noticed.
+
+### Recommendation
+
+Option 2: an outage is not the group's fault, and the order is work you did.
+
+## D17: If a posting time comes while you are editing the next group, does it go out as it stands? [resolved 2027-01-02]
+
+### Decision
+
+Option 2. The user: "go with the recommendation".
+
+### Problem
+
+A queued group stays approved while you edit it, and its text is saved as you type. At 17:59 you are rewriting Harbour fog's caption. At 18:00 the saved caption reads "Low tide, and nob". Cullgull cannot change a post once it is on Pixelfed.
+
+### Option 1: It Goes Out As It Stands
+
+Pixelfed shows "Low tide, and nob" at 18:00.
+
+Pros
+- Every post goes out on the minute.
+
+Cons
+- You have to delete the post on Pixelfed, and Cullgull never posts that group again.
+
+### Option 2: It Waits Until Five Minutes After Your Last Change
+
+You finish at 18:02, and Harbour fog goes out at 18:07.
+
+Pros
+- Half a sentence goes out only if you stop typing for five minutes.
+
+Cons
+- That post is a few minutes late.
+
+### Recommendation
+
+Option 2: a few minutes matter less than a broken caption nobody can correct.
 
 ## Assumptions
 

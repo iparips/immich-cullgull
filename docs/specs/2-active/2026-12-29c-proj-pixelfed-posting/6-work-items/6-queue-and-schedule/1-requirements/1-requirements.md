@@ -5,7 +5,7 @@ updated: 2027-01-02
 
 # Requirements: The Queue and Its Schedule
 
-Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose rules hold here too. Open decisions are in [3-decisions.md](3-decisions.md).
+Part of [posting to Pixelfed](../../../2-requirements/1-requirements.md), whose rules hold here too. [3-decisions.md](3-decisions.md) has what the user settled.
 
 ## Motivation
 
@@ -55,14 +55,15 @@ It lists the approved groups in the order they go out, each with its date and ti
 
 1. Cullgull reads the album again, and takes the first group in the Queue.
 2. A group that something stops goes back to Groups with the reason, and the next one is tried.
-3. The group is published as "Publish now" would, with the same protection against double posts, and moves to the History.
+3. A group whose text or order was changed in the last five minutes waits until five minutes after the last change, per [D17](3-decisions.md).
+4. The group is published as "Publish now" would, with the same protection against double posts, and moves to the History.
 
 One posting time publishes one group at most. That holds through a restart at any moment, a sleeping computer, a clock change, a retry, and "Publish now" pressed at the same moment. The page need not be open, but the computer must be awake and Cullgull running.
 
 ### When something goes wrong
 
 - The computer was off or asleep: when Cullgull next runs, one group goes out at once, however many posting times passed. The others move back.
-- Pixelfed or Immich cannot be reached, and it is certain that nothing was posted: Cullgull tries again after 5 minutes, 30 minutes and 2 hours. [D16](3-decisions.md) asks what follows the last try.
+- Pixelfed or Immich cannot be reached, and it is certain that nothing was posted: Cullgull tries again after 5 minutes, 30 minutes and 2 hours. After the last try the group stays first in the Queue as unsent, and goes out at the next posting time. The Queue says what was out of reach and since when, per [D16](3-decisions.md).
 - Cullgull stopped before the final request: nothing was posted, so the group is tried again in the same way.
 - The server refuses the post: the group goes back to Groups as failed. Nothing else goes out at that time, and the others keep theirs.
 - The answer to the final request is lost: the group keeps its place, and Cullgull looks for the post again later, by the rules of "Check again". Found, it moves to the History. Surely absent, it is sent again. Still unsure after the last look, it goes back to Groups as unknown, per [D15](3-decisions.md).
@@ -75,7 +76,8 @@ One posting time publishes one group at most. That holds through a restart at an
 
 - "Approve for publication" clears the marks on suggested text, as "Publish now" does. The next group to open is the next one to review.
 - "Suggest another" on a queued group takes the approval back, since nobody has read the new text.
-- The Inbox lists each group the Queue sent back, a Queue that paused itself, and an empty Queue when there are posting times.
+- The Inbox lists each group the Queue sent back, and a group that stays in the Queue as unsent after the last try.
+- It also lists a Queue that paused itself, and an empty Queue when there are posting times.
 
 ## Out of Scope
 
