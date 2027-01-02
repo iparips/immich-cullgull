@@ -21,14 +21,8 @@ describe('GroupsPage', () => {
 
   afterEach(cleanup)
 
-  it('is the current page when the address names none', async () => {
-    renderPosts(anAlbumView())
-
-    expect((await screen.findByRole('link', { current: 'page' })).textContent).toBe('Groups')
-  })
-
   it('asks for an album, and disables "Refresh", when none is chosen', async () => {
-    renderPosts(anAlbumView({ album: null, readAt: null }))
+    renderPosts(anAlbumView({ album: null, readAt: null }), '#/groups')
 
     await screen.findByText(
       'Choose the album to post from. Photos outside it are never shown here.',
@@ -46,7 +40,7 @@ describe('GroupsPage', () => {
       fake.listAlbums.mockResolvedValue([anAlbum('album-1', 'Lisbon'), anAlbum('album-2', 'Porto')])
       const { promise, resolve, reject } = Promise.withResolvers<typeof view>()
       fake.chooseAlbum.mockReturnValue(promise)
-      renderPosts(view, '', fake)
+      renderPosts(view, '#/groups', fake)
       await screen.findByRole('option', { name: 'Porto' })
       fireEvent.change(await findAlbumBox(), { target: { value: 'album-2' } })
       return { fake, resolve, reject }
@@ -90,7 +84,7 @@ describe('GroupsPage', () => {
   })
 
   it('reads the album again from "Refresh"', async () => {
-    const fake = renderPosts(anAlbumView())
+    const fake = renderPosts(anAlbumView(), '#/groups')
     fake.refresh.mockResolvedValue(anAlbumView({ groups: [aGroupView({ name: '2026-12/boats' })] }))
 
     fireEvent.click(await findRefresh())
@@ -102,7 +96,7 @@ describe('GroupsPage', () => {
     const view = anAlbumView({ groups: [aGroupView({ name: '2026-12/trams' })] })
     const fake = aPostsApi({}, view)
     fake.listAlbums.mockRejectedValue(new Error('Could not reach Immich.'))
-    renderPosts(view, '', fake)
+    renderPosts(view, '#/groups', fake)
 
     expect((await screen.findByRole('alert')).textContent).toBe('Could not reach Immich.')
     expect(screen.getByText('2026-12/trams')).toBeDefined()
@@ -110,7 +104,7 @@ describe('GroupsPage', () => {
   })
 
   it('says how to make a group when the album has none', async () => {
-    renderPosts(anAlbumView())
+    renderPosts(anAlbumView(), '#/groups')
 
     const text = await screen.findByText(/^No group in this album yet/)
 
@@ -124,7 +118,7 @@ describe('GroupsPage', () => {
     [3, '3 photos are tagged cullgull/trams', 'Tag them like'],
     [1, '1 photo is tagged cullgull/trams', 'Tag it like'],
   ])('says what to do with %i photos whose tag does not fit', async (photoCount, start, advice) => {
-    renderPosts(anAlbumView({ strayTags: [{ tagName: 'cullgull/trams', photoCount }] }))
+    renderPosts(anAlbumView({ strayTags: [{ tagName: 'cullgull/trams', photoCount }] }), '#/groups')
 
     await screen.findByText(
       `${start}, which does not fit cullgull/{year}-{month}/{title}. ${advice} cullgull/2026-12/lisbon-trams, then press "Refresh".`,
@@ -132,14 +126,17 @@ describe('GroupsPage', () => {
   })
 
   it('says so when the limits could not be read', async () => {
-    renderPosts(anAlbumView({ limitsWarning: 'Could not read the limits of pixelfed.example.' }))
+    renderPosts(
+      anAlbumView({ limitsWarning: 'Could not read the limits of pixelfed.example.' }),
+      '#/groups',
+    )
 
     await screen.findByText('Could not read the limits of pixelfed.example.')
   })
 
   it('has a row with the title, and the tag under it, when the group has one', async () => {
     const group = aGroupView({ title: 'Trams', name: '2026-12/trams' })
-    renderPosts(anAlbumView({ groups: [group] }))
+    renderPosts(anAlbumView({ groups: [group] }), '#/groups')
 
     const text = await screen.findByText('2026-12/trams, 1 photo')
 
@@ -153,7 +150,10 @@ describe('GroupsPage', () => {
     ['Failed', { ...settled, state: 'failed', reason: 'No' }, 'true'],
     ['Unknown', { ...settled, state: 'unknown' }, 'true'],
   ])('says "%s" after the count of a group', async (words, delivery, warns) => {
-    renderPosts(anAlbumView({ groups: [aGroupView({ name: '2026-12/trams', delivery })] }))
+    renderPosts(
+      anAlbumView({ groups: [aGroupView({ name: '2026-12/trams', delivery })] }),
+      '#/groups',
+    )
 
     const text = await screen.findByText(`, ${words}`)
 
@@ -174,7 +174,7 @@ describe('GroupsPage', () => {
       'true',
     ],
   ])('has a row saying "%s", which leads to its group', async (line, fields, warns) => {
-    renderPosts(anAlbumView({ groups: [aGroupView({ postId: 12, ...fields })] }))
+    renderPosts(anAlbumView({ groups: [aGroupView({ postId: 12, ...fields })] }), '#/groups')
 
     const text = await screen.findByText(line)
 

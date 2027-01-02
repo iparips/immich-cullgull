@@ -4,7 +4,10 @@ import type { DeliveryRepository } from '../deliveries'
 import type { GroupStores, LoosePhotoReader } from '../groups'
 import { PhotoRecipe } from '../photos'
 import { ServerAddress } from '../pixelfed'
+import type { ServerLimits } from '../pixelfed/models/server-limits'
 import type { TagPattern } from '../rules'
+import type { SuggestionSettings } from '../settings'
+import type { SuggestionRepository } from '../suggestions'
 import type { PostsView } from '../wire/models/posts-view'
 import { GroupViewBuilder } from './group-view-builder'
 import { HistoryBuilder } from './history-builder'
@@ -24,6 +27,8 @@ const NO_GROUPS = {
 
 export interface ViewStores extends GroupStores {
   deliveries: DeliveryRepository
+  suggestions: SuggestionRepository
+  suggestionSettings: SuggestionSettings
 }
 
 /**
@@ -47,6 +52,7 @@ export class PostsViewReader {
       ...this.readAlbum(),
       ...this.readGroups(areLimitsOld),
       tagPattern: { shape, example },
+      mistral: this.stores.suggestionSettings.read(),
     }
   }
 
@@ -82,7 +88,9 @@ export class PostsViewReader {
     return this.stores.choices.find() ?? { album: null, readAt: null, strayTags: [] }
   }
 
-  private readGroups(areLimitsOld: boolean): Omit<PostsView, AlbumField | 'tagPattern'> {
+  private readGroups(
+    areLimitsOld: boolean,
+  ): Omit<PostsView, AlbumField | 'tagPattern' | 'mistral'> {
     const account = this.accounts.find()
     if (account === null) return NO_GROUPS
     const { limits } = account
@@ -92,14 +100,19 @@ export class PostsViewReader {
       limitsWarning,
       loosePhotos: this.loosePhotos.listPhotos(),
       publishedPhotos: this.loosePhotos.listPublished(),
-      ...this.readPosts(limits.maxPhotoBytes),
+      ...this.readPosts(limits),
     }
   }
 
-  private readPosts(maxBytes: number): Pick<PostsView, 'groups' | 'history'> {
+  private readPosts(limits: ServerLimits): Pick<PostsView, 'groups' | 'history'> {
     const sorter = this.sortPosts()
     const published = sorter.listPublished()
-    const groupBuilder = new GroupViewBuilder(this.pattern, maxBytes, published)
+    const suggestions = new Map(
+      this.stores.suggestions
+        .listSuggestions()
+        .map((suggestion) => [suggestion.postId, suggestion]),
+    )
+    const groupBuilder = new GroupViewBuilder(this.pattern, limits, published, suggestions)
     const historyBuilder = new HistoryBuilder(this.pattern)
     return {
       groups: sorter.listUnpublished().map((post) => groupBuilder.build(post)),

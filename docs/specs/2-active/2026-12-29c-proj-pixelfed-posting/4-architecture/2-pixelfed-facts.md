@@ -1,6 +1,6 @@
 ---
 created: 2026-12-29
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Pixelfed Facts
@@ -25,6 +25,7 @@ All of this holds in both versions read, except where the last section says othe
 | Find a lost post      | GET /api/v1/accounts/ID/statuses        | Lists the account's own recent posts, with their media                                                 |
 | Ask for an upload     | GET /api/v1/media/ID                    | Answers only while no post uses the upload, and 404 after                                              |
 | Read the account      | GET /api/v1/accounts/verify_credentials | Gives the ID and username, and marks the account active                                                |
+| Read trending tags    | GET /api/v1.1/discover/posts/hashtags   | Needs the token. See [Trending Tags](#trending-tags)                                                   |
 
 A refusal words its reason in one of three fields. The sign-in requests use error_description, a refused registration puts a sentence in error, and most others use message.
 
@@ -43,6 +44,15 @@ A refusal words its reason in one of three fields. The sign-in requests use erro
 - An account the server has never seen active gets an empty list with status 200 from the upload and create requests, and nothing is made. Reading the account first avoids that.
 - A photo joins one post only. Creating a second post from the same media_ids is refused, which is a further guard while a retry can reuse them.
 - The server deletes an upload that no post has used after about 2 hours. A later retry must upload again, so by then only the look through recent posts guards against a double.
+
+## Trending Tags
+
+Read in the source of both versions on 2 January 2027.
+
+- The answer is a list, most used first. Each item has hashtag, the name without #, and total, how many posts used it.
+- It holds 20 tags from the last 14 days, and is made again every 12 hours. The server can change all three.
+- Tags that the server's administrator banned, marked sensitive or kept from trending are left out.
+- GET /api/v1/trends, which Mastodon uses, always answers an empty list.
 
 ## Photos
 

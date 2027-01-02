@@ -70,14 +70,14 @@ export class PostController {
   private async saveCaption(request: Request, postId: number): Promise<Response> {
     const { caption } = await RequestTexts.read(request, 'caption')
     this.refuseLocked(postId)
-    this.services.posts.saveCaption(postId, caption)
+    this.services.texts.saveTyped(postId, null, caption)
     return new Response(null, { status: NO_CONTENT })
   }
 
   private async saveAltText(request: Request, postId: number, assetId: string): Promise<Response> {
     const { altText } = await RequestTexts.read(request, 'altText')
     this.refuseLocked(postId)
-    this.services.posts.saveAltText(postId, assetId, altText)
+    this.services.texts.saveTyped(postId, assetId, altText)
     return new Response(null, { status: NO_CONTENT })
   }
 

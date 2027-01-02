@@ -6,14 +6,14 @@ Settings live in .env. After changing one, run `make restart`.
 
 An Immich address naming localhost means your computer. Messages show it as host.docker.internal, the name Docker gives it.
 
-| Setting                | Needed   | What it is                                                                                                                |
-|------------------------|----------|---------------------------------------------------------------------------------------------------------------------------|
-| IMMICH_SERVER_URL      | Yes      | The address of your Immich server, without /api                                                                           |
-| IMMICH_API_KEY         | Yes      | An Immich API key with the permissions in the [README](../../README.md#api-key-permissions)                               |
-| FULL_SIZE_MEMORY_GB    | Optional | Gigabytes full-size photos may use, 1.6 by default. [When to lower it](9-troubleshooting.md#a-slow-page-or-a-crashed-tab) |
-| MISTRAL_API_KEY        | Optional | Turns on [summarising screenshots](7-summarising-screenshots.md)                                                          |
-| MISTRAL_MODEL          | Optional | The API model ID of another Mistral-hosted model that takes images                                                        |
-| POSTING_IMMICH_API_KEY | Optional | Turns on [posting to Pixelfed](posting/index.md)                                                                          |
+| Setting                | Needed   | What it is                                                                                                                                                                                                        |
+|------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| IMMICH_SERVER_URL      | Yes      | The address of your Immich server, without /api                                                                                                                                                                   |
+| IMMICH_API_KEY         | Yes      | An Immich API key with the permissions in the [README](../../README.md#api-key-permissions)                                                                                                                       |
+| FULL_SIZE_MEMORY_GB    | Optional | Gigabytes full-size photos may use, 1.6 by default. [When to lower it](9-troubleshooting.md#a-slow-page-or-a-crashed-tab)                                                                                         |
+| MISTRAL_API_KEY        | Optional | Turns on [summarising screenshots](7-summarising-screenshots.md), and [text for your posts](posting/index.md#having-mistral-write-the-text). With posting set up, each new group is sent unless you turn that off |
+| MISTRAL_MODEL          | Optional | The API model ID of another Mistral-hosted model that takes images                                                                                                                                                |
+| POSTING_IMMICH_API_KEY | Optional | Turns on [posting to Pixelfed](posting/index.md)                                                                                                                                                                  |
 
 Git ignores .env. Only the page's own server reads the keys, and they never reach the browser.
 

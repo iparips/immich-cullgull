@@ -1,7 +1,6 @@
 import type { Logger } from '../../shared/server'
 import type { AccountRepository } from '../accounts'
 import type { DeliveryRepository } from '../deliveries'
-import type { PostRepository } from '../groups'
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import {
   AccountReader,
@@ -25,10 +24,11 @@ import {
   UnknownPostChecker,
 } from '../publishing'
 import type { PostServices } from '../server'
+import type { TextRepository } from '../suggestions'
 
 export interface PublishingParts {
   accounts: AccountRepository
-  posts: PostRepository
+  texts: TextRepository
   deliveries: DeliveryRepository
   viewReader: PostsViewReader
   preparedReader: PreparedPhotoReader
@@ -49,14 +49,14 @@ export interface PublishingParts {
  */
 export class PublishingFactory {
   static build(parts: PublishingParts): Pick<PostServices, 'publisher' | 'checker'> {
-    const { accounts, posts, deliveries, viewReader, preparedRepository } = parts
+    const { accounts, texts, deliveries, viewReader, preparedRepository } = parts
     const logger = new PublishingLogger(parts.logger)
     const recorder = new PublishedRecorder(deliveries, viewReader, preparedRepository, logger)
     const checker = PublishingFactory.buildChecker(parts, recorder, logger)
     const runner = PublishingFactory.buildRunner(parts, recorder, logger)
     const guard = new PublishGuard(viewReader, accounts, Date.now)
     const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-    return { publisher: new ConfirmedPostPublisher(guard, posts, publisher), checker }
+    return { publisher: new ConfirmedPostPublisher(guard, texts, publisher), checker }
   }
 
   private static buildChecker(

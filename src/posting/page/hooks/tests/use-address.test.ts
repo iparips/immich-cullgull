@@ -12,9 +12,10 @@ describe('useAddress', () => {
     ['#/history/12', { page: 'history', postId: 12 }],
     ['#/settings', { page: 'settings' }],
     ['#/groups', { page: 'groups' }],
-    ['', { page: 'groups' }],
-    ['#/groups/trams', { page: 'groups' }],
-    ['#/queue', { page: 'groups' }],
+    ['#/inbox', { page: 'inbox' }],
+    ['', { page: 'inbox' }],
+    ['#/groups/trams', { page: 'inbox' }],
+    ['#/queue', { page: 'inbox' }],
   ])('reads "%s" as %j', (hash, expected) => {
     goTo(hash)
 

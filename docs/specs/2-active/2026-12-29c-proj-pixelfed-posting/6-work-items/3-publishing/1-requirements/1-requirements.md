@@ -37,7 +37,7 @@ The Posts page shows each group as it will be posted, and lets the user write it
 
 - A post is failed when it is certain that Pixelfed did not make it: the server refused it, or something went wrong before the final request. The page shows the reason, with the server's own message where there is one.
 - A failed group can be changed, and "Publish now" pressed again.
-- A failed or unknown group stays in Groups, and its row there says which it is.
+- A failed or unknown group stays in Groups, and its row there says which it is. A queued one follows [the Queue](../../6-queue-and-schedule/1-requirements/1-requirements.md#when-something-goes-wrong).
 
 ### Never two posts
 
@@ -60,7 +60,7 @@ The Posts page shows each group as it will be posted, and lets the user write it
 - One post is open at the top, with its pictures, caption, time, account, number of photos and link. The newest is open at first, and the page of a group that was just published leads to its own.
 - Its pictures come from Immich, in the order they were sent. Caption and alt text are those that were sent. A photo Immich no longer has shows a note in its place.
 - The copy Cullgull makes of a photo to send it is deleted once the post is published, per [D14](3-decisions.md). One that an unpublished group still uses stays.
-- It says how many photos have the tag and were not posted, until [the Inbox](../../7-suggested-text-and-inbox/index.md) lists them.
+- It says how many photos have the tag and were not posted.
 - The History outlasts rebuilding the container.
 
 ### What joins it to other features

@@ -1,6 +1,7 @@
 import type { AlbumReader, ImageReader } from '../../../shared/immich'
 import type { Logger } from '../../../shared/server'
 import type { DeliveryRepository } from '../../deliveries'
+import type { GroupDrafter } from '../../drafting'
 import type {
   AlbumPhotoRepository,
   GroupChanger,
@@ -10,6 +11,8 @@ import type {
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../../photos'
 import type { PostsViewReader } from '../../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../../publishing'
+import type { SuggestionSettings } from '../../settings'
+import type { SuggestionRepository, TextRepository } from '../../suggestions'
 
 /** What answering about the groups needs. */
 export interface PostServices {
@@ -26,4 +29,8 @@ export interface PostServices {
   deliveries: DeliveryRepository
   publisher: ConfirmedPostPublisher
   checker: UnknownPostChecker
+  texts: TextRepository
+  suggestions: SuggestionRepository
+  suggestionSettings: SuggestionSettings
+  drafter: GroupDrafter
 }

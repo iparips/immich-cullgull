@@ -8,4 +8,8 @@ export class PostingRefusal extends Error {
   static locked(): PostingRefusal {
     return new PostingRefusal('This post can no longer be changed here.')
   }
+
+  static noMistral(): PostingRefusal {
+    return new PostingRefusal('Add MISTRAL_API_KEY to .env to use this.')
+  }
 }

@@ -26,7 +26,7 @@ From an album in Immich to posts on one Pixelfed account: grouping photos, writi
 - One tag in Immich makes one group, and one post. The tag's shape is a pattern, cullgull/{year}-{month}/{title} until the user can change it.
 - A group's photos in the album go out in the order they were taken, or in the order the user saved with "Reorder" on the group's page. Photos that join after that go last.
 - A tag makes one post, ever. Once published, its group moves to the History, and photos given that tag later are not posted.
-- Groups lists every group that is neither queued nor published. One that failed, or whose result is unknown, stays there with its reason. The Queue lists the approved ones, and the History the published ones.
+- Groups lists every group that is neither queued nor published. One that failed, or whose result is unknown, stays there with its reason. A queued one keeps its place in the Queue while Cullgull tries again. The Queue lists the approved ones, and the History the published ones.
 - A group cannot be published while it holds a photo that is in another unpublished group too. The page names the photo and the reason.
 - A photo that was already published can go out again in another group. That group's page says so on the photo, with the date of each earlier post and a link to it. It does not stop the group.
 - Videos are left out for now. A tagged one does not stop its group.

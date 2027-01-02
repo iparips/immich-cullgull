@@ -1,13 +1,14 @@
+import { useCallback } from 'react'
 import type { NamedAlbum } from '../../../shared/wire/models/album-summary'
 import type { PostsApi } from '../../page-api'
 import type { PublishRequest } from '../../wire/models/publish-request'
-import { usePublishingPoll } from './sending/use-publishing-poll'
+import { useProgressPoll } from './sending/use-progress-poll'
+import { type GroupTexts, useGroupTexts } from './use-group-texts'
 import { type ReadPostsView, usePostsView } from './use-posts-view'
-import { type TypedTextsState, useTypedTexts } from './use-typed-texts'
 
-/** The view has what this tab typed laid over it. */
+/** The view has what this tab typed and has not saved laid over it. */
 export interface Posts
-  extends Omit<ReadPostsView, 'replaceView' | 'updateView'>, Omit<TypedTextsState, 'typed'> {
+  extends Omit<ReadPostsView, 'replaceView' | 'updateView'>, Omit<GroupTexts, 'typed'> {
   chooseAlbum: (album: NamedAlbum) => void
   refresh: () => void
   /** Shows the order once saved, and throws when it was not. */
@@ -16,15 +17,19 @@ export interface Posts
   publish: (postId: number, request: PublishRequest) => Promise<void>
   /** Shows what the look found, and throws when the server refuses. */
   checkAgain: (postId: number) => Promise<void>
+  /** Shows what the server did. Never throws. */
+  openGroup: (postId: number) => void
+  undoSuggestion: (postId: number) => Promise<void>
+  saveSuggests: (isOn: boolean) => Promise<void>
 }
 
 export function usePosts(api: PostsApi): Posts {
   const { view, replaceView, showView, updateView, ...reading } = usePostsView(api)
-  const { typed, ...typing } = useTypedTexts()
-  usePublishingPoll(api, view, { showView, updateView })
+  const { typed, ...texts } = useGroupTexts(api, { showView, updateView })
+  useProgressPoll(api, view, { showView, updateView })
   return {
     ...reading,
-    ...typing,
+    ...texts,
     showView,
     view: view && typed.layOver(view),
     chooseAlbum: (album) => replaceView(api.chooseAlbum(album)),
@@ -32,5 +37,17 @@ export function usePosts(api: PostsApi): Posts {
     saveOrder: (postId, assetIds) => api.saveOrder(postId, assetIds).then(showView),
     publish: (postId, request) => api.publish(postId, request).then(showView),
     checkAgain: (postId) => api.checkAgain(postId).then(showView),
+    openGroup: useOpenGroup(api, { showView }),
+    undoSuggestion: (postId) => api.undoSuggestion(postId).then(showView),
+    saveSuggests: (isOn) => api.saveSuggests(isOn).then(showView),
   }
+}
+
+/** Stays the same function, so that an effect can depend on it. */
+function useOpenGroup(api: PostsApi, reading: Pick<Posts, 'showView'>): Posts['openGroup'] {
+  const { showView } = reading
+  return useCallback(
+    (postId) => void api.openGroup(postId).then(showView, () => undefined),
+    [api, showView],
+  )
 }

@@ -1,8 +1,5 @@
 import { vi } from 'vitest'
 import type { FetchFn } from '../../shared/wire/models/fetch-fn'
-import { AccountRepository } from '../accounts'
-import { DeliveryRepository } from '../deliveries'
-import { LoosePhotoReader } from '../groups'
 import { type PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import {
   AccountReader,
@@ -12,7 +9,6 @@ import {
   RecentPostReader,
   UploadChecker,
 } from '../pixelfed'
-import { PostsViewReader } from '../posts-view'
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
@@ -25,14 +21,13 @@ import {
   PublishingLogger,
   UnknownPostChecker,
 } from '../publishing'
-import { TagPattern } from '../rules'
-import { TokenCipher } from '../secrets'
 import type { SqlDatabase } from '../store'
+import { TextRepository } from '../suggestions'
 import { aFoundGroup, aFoundPhoto } from './a-found-photo'
-import { aKeyFile } from './a-key-file'
-import { aPixelfedAccount } from './a-pixelfed-account'
+import { aConnectedReader } from './a-view-reader'
 import { buildGroupStores } from './group-stores'
 import { openTestDatabase } from './open-test-database'
+import { buildViewStores } from './view-stores'
 
 /** Holds post 1, trams, with photos a and b and a caption. */
 export function aDatabaseWithTrams(): SqlDatabase {
@@ -49,15 +44,11 @@ export function aDatabaseWithTrams(): SqlDatabase {
 
 /** What keeps and reads the posts, with the account of aPixelfedAccount connected. */
 async function buildReaders(database: SqlDatabase, nowFn: () => number) {
-  const accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
-  await accounts.save(aPixelfedAccount(), 'a-token')
-  const stores = {
-    ...buildGroupStores(database),
-    deliveries: new DeliveryRepository(database, nowFn),
-  }
-  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
-  const viewReader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
-  return { accounts, viewReader, posts: stores.posts, deliveries: stores.deliveries, nowFn }
+  const stores = buildViewStores(database, false, nowFn)
+  const { accounts, viewReader } = await aConnectedReader(database, stores)
+  const { posts, deliveries, suggestions } = stores
+  const texts = new TextRepository(database, posts)
+  return { accounts, viewReader, posts, texts, suggestions, deliveries, nowFn }
 }
 
 type Readers = Awaited<ReturnType<typeof buildReaders>>
@@ -89,7 +80,7 @@ export async function aPublishingSide(
   nowFn: () => number = Date.now,
 ) {
   const readers = await buildReaders(database, nowFn)
-  const { accounts, viewReader, posts, deliveries } = readers
+  const { accounts, viewReader, texts, deliveries } = readers
   const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
   const publishingLogger = new PublishingLogger(logger)
   const sender = new PixelfedRequestSender(fetchFn)
@@ -99,7 +90,7 @@ export async function aPublishingSide(
   const runner = new AttemptRunner(steps, deliveries, publishingLogger)
   const guard = new PublishGuard(viewReader, accounts, nowFn)
   const publisher = new PostPublisher({ guard, runner, checker }, accounts, deliveries)
-  const confirmedPublisher = new ConfirmedPostPublisher(guard, posts, publisher)
+  const confirmedPublisher = new ConfirmedPostPublisher(guard, texts, publisher)
   return { ...readers, prepareFn, logger, checker, guard, publisher, confirmedPublisher }
 }
 

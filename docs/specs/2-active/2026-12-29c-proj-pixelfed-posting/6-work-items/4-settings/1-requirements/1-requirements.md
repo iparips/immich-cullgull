@@ -20,7 +20,7 @@ A page that holds what posting needs:
 | Tag pattern    | New. The whole shape of a post tag, such as cullgull/{year}-{month}/{title}                                                         |
 | Pixelfed       | The sign-in, moved here as it is                                                                                                    |
 | Suggested text | New. Whether Mistral writes text for each new group                                                                                 |
-| Schedule       | New. The days, time and time zone to post in, per [the Queue](../../6-queue-and-schedule/1-requirements/1-requirements.md#schedule) |
+| Schedule       | New. The days, time and time zone to post in, per [the Queue](../../6-queue-and-schedule/1-requirements/1-requirements.md#posting-times) |
 
 - The Posts page opens without a key, so that one can be entered. POSTING_IMMICH_API_KEY in .env, which turned the page on before, is no longer read.
 - Only the posting key is set here. Culling keeps its own key in .env.

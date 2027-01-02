@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { aGroupView, aPhotoView, aPostsView } from '../../../testUtils/a-posts-view'
+import { aSuggestionView } from '../../../testUtils/a-suggestion'
 import { TypedTexts } from '../typed-texts'
 
 describe('TypedTexts', () => {
@@ -39,6 +40,51 @@ describe('TypedTexts', () => {
 
     it('leaves the view as it is when the post is no longer in it', () => {
       expect(TypedTexts.buildEmpty().withCaption(7, 'Typed').layOver(view)).toEqual(view)
+    })
+
+    it('takes the mark off a text that differs, which is no longer awaited', () => {
+      const suggestion = aSuggestionView({ isCaptionSuggested: true, awaitedKeys: ['a'] })
+      const suggested = [aPhotoView({ assetId: 'a', isSuggested: true })]
+      const group = aGroupView({ postId: 1, photos: suggested, suggestion })
+      const texts = TypedTexts.buildEmpty().withCaption(1, 'Typed').withAltText(1, 'a', 'A tram')
+
+      const [shown] = texts.layOver(aPostsView({ groups: [group] })).groups
+
+      expect(shown.suggestion).toMatchObject({ isCaptionSuggested: false, awaitedKeys: [] })
+      expect(shown.photos[0].isSuggested).toBe(false)
+    })
+
+    it("changes nothing for a text equal to the view's", () => {
+      const suggestion = aSuggestionView({ isCaptionSuggested: true })
+      const suggested = aPostsView({ groups: [aGroupView({ postId: 1, suggestion })] })
+
+      const texts = TypedTexts.buildEmpty().withCaption(1, 'Trams at night')
+
+      expect(texts.layOver(suggested)).toEqual(suggested)
+    })
+  })
+
+  describe('forget', () => {
+    it('drops a text that equals the one saved, and keeps one typed since', () => {
+      const texts = TypedTexts.buildEmpty().withCaption(1, 'Typed on').withAltText(1, 'a', 'Saved')
+
+      const left = texts.forget(1, null, 'Typed').forget(1, 'a', 'Saved')
+
+      expect(left.listUnsaved(1)).toEqual([{ key: null, text: 'Typed on' }])
+    })
+  })
+
+  describe('listUnsaved', () => {
+    it("gives the caption and the alt texts of that post, and no other post's", () => {
+      const texts = TypedTexts.buildEmpty()
+        .withCaption(1, 'Typed')
+        .withAltText(1, 'a', 'A tram')
+        .withCaption(2, 'Other')
+
+      expect(texts.listUnsaved(1)).toEqual([
+        { key: null, text: 'Typed' },
+        { key: 'a', text: 'A tram' },
+      ])
     })
   })
 })

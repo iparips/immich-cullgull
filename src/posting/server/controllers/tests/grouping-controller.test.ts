@@ -91,11 +91,19 @@ describe('GroupingController', () => {
 
       expect(fake.logger.warn.mock.calls).toEqual([['Tags not changed: post 12, status 500']])
       expect(fake.logger.info).not.toHaveBeenCalled()
+      expect(fake.drafter.draftMade).not.toHaveBeenCalled()
       expect(response.status).toBe(200)
       expect(await response.json()).toMatchObject({
         changedIds: [],
         problem: 'Immich answered 500. Some photos may have changed all the same.',
       })
+    })
+
+    it('drafts for the group before the view is read', async () => {
+      await makeGroup()
+
+      expect(fake.drafter.draftMade).toHaveBeenCalledWith(12)
+      expect(fake.drafter.draftMade).toHaveBeenCalledBefore(fake.viewReader.read)
     })
 
     it('warns when the album was not read', async () => {
@@ -105,6 +113,28 @@ describe('GroupingController', () => {
       await makeGroup()
 
       expect(fake.logger.warn.mock.calls).toEqual([['Album not read after a change: post 12']])
+    })
+  })
+
+  describe('POST .../photos', () => {
+    it('drafts for the photos that were added before the view is read', async () => {
+      const outcome = new ImportAfterChange(new TagChange(['a'], []), null, true)
+      fake.groupChanger.addPhotos.mockResolvedValue(new GroupChange(12, outcome))
+
+      await post('/api/posts/12/photos', { assetIds: ['a', 'b'] })
+
+      expect(fake.drafter.draftAdded).toHaveBeenCalledWith(12, ['a'])
+      expect(fake.drafter.draftAdded).toHaveBeenCalledBefore(fake.viewReader.read)
+    })
+
+    it('drafts nothing when Immich failed', async () => {
+      const failure = new ImmichError('Immich answered 500', 500)
+      const outcome = new ImportAfterChange(new TagChange([], []), failure, true)
+      fake.groupChanger.addPhotos.mockResolvedValue(new GroupChange(12, outcome))
+
+      await post('/api/posts/12/photos', { assetIds: ['a'] })
+
+      expect(fake.drafter.draftAdded).not.toHaveBeenCalled()
     })
   })
 

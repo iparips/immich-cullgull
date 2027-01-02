@@ -32,7 +32,7 @@ interface PhotoRow {
 }
 
 /**
- * Keeps every group ever found, with the text typed for it, in the database.
+ * Keeps every group ever found, with its text, in the database.
  *
  * Externals:
  * - Posting database: reads, writes

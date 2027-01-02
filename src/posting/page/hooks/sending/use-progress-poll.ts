@@ -1,15 +1,21 @@
 import { useEffect, useState } from 'react'
 import type { PostsApi } from '../../../page-api'
 import type { PostsView } from '../../../wire/models/posts-view'
+import { GroupSuggestions } from '../suggesting/group-suggestions'
 import type { ReadPostsView } from '../use-posts-view'
 import { GroupDeliveries } from './group-deliveries'
 
-const PAUSE_MS = { publishing: 1000, unknown: 5000 } as const
+/** By what a group is doing, the shortest first. */
+const PAUSES_MS = [
+  ['publishing', 1000],
+  ['writing', 2000],
+  ['unknown', 5000],
+] as const
 
 type Reading = Pick<ReadPostsView, 'showView' | 'updateView'>
 
-/** Reads the deliveries while a group of the view is publishing or unknown. */
-export function usePublishingPoll(api: PostsApi, view: PostsView | null, reading: Reading): void {
+/** Reads how far the groups are while one of the view is publishing, unknown or being written. */
+export function useProgressPoll(api: PostsApi, view: PostsView | null, reading: Reading): void {
   const { showView, updateView } = reading
   const [failureCount, setFailureCount] = useState(0)
   useEffect(() => {
@@ -26,9 +32,8 @@ export function usePublishingPoll(api: PostsApi, view: PostsView | null, reading
 
 /** Null when no group has to be followed. */
 function findPause({ groups }: PostsView): number | null {
-  const states = groups.map(({ delivery }) => delivery?.state)
-  if (states.includes('publishing')) return PAUSE_MS.publishing
-  return states.includes('unknown') ? PAUSE_MS.unknown : null
+  const states = groups.flatMap(({ delivery, suggestion }) => [delivery?.state, suggestion?.state])
+  return PAUSES_MS.find(([state]) => states.includes(state))?.[1] ?? null
 }
 
 /** Gives what stops it. An answer that comes after that is dropped. */
@@ -52,12 +57,13 @@ function readAfter(
 }
 
 /**
- * Gives what shows the answer. The whole view is read only when a group changed its state, since it
- * can hold thousands of photos.
+ * Gives what shows the answer. The whole view is read only when a group changed its state or
+ * a text was written, since it can hold thousands of photos.
  */
 async function readNext(api: PostsApi, view: PostsView, reading: Reading): Promise<() => void> {
-  const deliveries = new GroupDeliveries(await api.readDeliveries())
-  if (deliveries.hasStatesOf(view)) {
+  const [sent, written] = await Promise.all([api.readDeliveries(), api.readSuggestions()])
+  const deliveries = new GroupDeliveries(sent)
+  if (deliveries.hasStatesOf(view) && new GroupSuggestions(written).hasProgressOf(view)) {
     return () => reading.updateView((newest) => deliveries.layOver(newest))
   }
   const changed = await api.readPosts()

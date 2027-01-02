@@ -13,6 +13,8 @@ interface SavedTextBoxProps {
   unit?: string
   placeholder?: string
   isReadOnly: boolean
+  /** Whether Mistral wrote it, and nobody reviewed it. */
+  isSuggested: boolean
   onType: (text: string) => void
   saveFn: (text: string) => Promise<void>
 }
@@ -24,8 +26,10 @@ function describeState(state: SaveState): string {
 
 /** A box that saves what is typed, and under it whether it did and the count. */
 export function SavedTextBox(props: SavedTextBoxProps): ReactNode {
-  const { id, text, limit, unit = '', placeholder, isReadOnly, onType, saveFn } = props
+  const { id, text, limit, unit = '', placeholder, isReadOnly, isSuggested } = props
+  const { onType, saveFn } = props
   const { save, flush, state } = useSavedText(saveFn)
+  const originId = `${id}-origin`
   const count = CharacterCount.count(text)
   return (
     <>
@@ -34,12 +38,19 @@ export function SavedTextBox(props: SavedTextBoxProps): ReactNode {
         value={text}
         placeholder={placeholder}
         readOnly={isReadOnly}
+        data-suggested={isSuggested}
+        aria-describedby={isSuggested ? originId : undefined}
         onBlur={flush}
         onChange={({ target }) => {
           onType(target.value)
           save(target.value)
         }}
       />
+      {isSuggested && (
+        <span id={originId} className="unseen">
+          Suggested by Mistral
+        </span>
+      )}
       <div className="under-text">
         <span role="status" data-warns={state.kind === 'failed'}>
           {describeState(state)}

@@ -3,9 +3,11 @@ import type { AlbumSummary, NamedAlbum } from '../../shared/wire/models/album-su
 import type { Photo } from '../../shared/wire/models/photo'
 import type { ConnectionView } from '../wire/models/connection-view'
 import type { GroupDelivery } from '../wire/models/group-delivery'
+import type { GroupProgress } from '../wire/models/group-progress'
 import type { GroupingAnswer, GroupName } from '../wire/models/grouping'
 import type { PostsView } from '../wire/models/posts-view'
 import type { PublishRequest } from '../wire/models/publish-request'
+import type { SuggestionRequest } from '../wire/models/suggestion-request'
 
 /**
  * Calls the page's own server. Every method throws with the server's message when it refuses.
@@ -85,6 +87,32 @@ export class PostsApi {
   /** Of each group that was sent and is not published. */
   readDeliveries(): Promise<GroupDelivery[]> {
     return this.client.readJson('/api/deliveries')
+  }
+
+  /** Has Mistral write what a group that is new, or has new photos, still misses. */
+  openGroup(postId: number): Promise<PostsView> {
+    return this.client.postJson(`/api/posts/${postId}/opened`, {})
+  }
+
+  /** Answers once Mistral was asked, and not when it has written. */
+  suggest(postId: number, request: SuggestionRequest): Promise<PostsView> {
+    return this.client.postJson(`/api/posts/${postId}/suggestions`, request)
+  }
+
+  undoSuggestion(postId: number): Promise<PostsView> {
+    return this.client.postJson(`/api/posts/${postId}/suggestions/undo`, {})
+  }
+
+  /** Of each group that Mistral is writing for. */
+  readSuggestions(): Promise<GroupProgress[]> {
+    return this.client.readJson('/api/suggestions')
+  }
+
+  /** Whether Mistral writes for new groups without being asked. */
+  async saveSuggests(isOn: boolean): Promise<PostsView> {
+    const body = JSON.stringify({ isOn })
+    const response = await this.client.send('/api/settings/suggestions', { method: 'PUT', body })
+    return (await response.json()) as PostsView
   }
 
   /** The browser keeps a picture with its file name, which holds the position, so both are asked for. */

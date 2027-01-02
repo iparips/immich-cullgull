@@ -1,14 +1,8 @@
 import type { ReactNode } from 'react'
-import type { AccountState, ConnectionView } from '../../wire/models/connection-view'
+import type { ConnectionView } from '../../wire/models/connection-view'
+import { AccessLine } from '../access-line'
 import type { Connection } from '../hooks/use-connection'
 import type { ZonedTimes } from '../zoned-times'
-
-const STATUS_LINES: Record<AccountState, (day: string) => string> = {
-  connected: (day) => `Access expires on ${day}`,
-  expiring: (day) => `Access expires on ${day}. Connect again before then.`,
-  expired: (day) => `Access expired on ${day}.`,
-  unreadable: () => 'Cullgull can no longer read its access to this account.',
-}
 
 interface AccountSummaryProps {
   account: NonNullable<ConnectionView['account']>
@@ -20,12 +14,12 @@ interface AccountSummaryProps {
 /** The account, when its access ends, and the one button its state calls for. */
 export function AccountSummary(props: AccountSummaryProps): ReactNode {
   const { account, connection, onReplace, times } = props
-  const { username, server, expiresAt, state } = account
+  const { username, server, state } = account
   return (
     <div className="account" data-state={state}>
       <div>
         <p>{`${username} on ${server}`}</p>
-        <p className="access">{STATUS_LINES[state](times.writeDay(expiresAt))}</p>
+        <p className="access">{AccessLine.describe(account, times)}</p>
       </div>
       {state === 'connected' ? (
         <button onClick={onReplace}>Connect another account</button>

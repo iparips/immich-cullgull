@@ -1,3 +1,4 @@
+import { SIXTH_MIGRATION } from './sixth-migration'
 import type { SqlDatabase } from './sql-database'
 import { SqlTransaction } from './sql-transaction'
 
@@ -78,6 +79,7 @@ const MIGRATIONS: readonly (readonly string[])[] = [
   [ADD_CHOSEN_POSITION],
   [ADD_TITLE, CREATE_ALBUM_PHOTO],
   [CREATE_DELIVERY, CREATE_ATTEMPT, CREATE_UPLOAD],
+  SIXTH_MIGRATION,
 ]
 
 /**

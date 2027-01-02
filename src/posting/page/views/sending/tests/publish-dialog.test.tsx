@@ -1,7 +1,10 @@
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { anAccountView, aServerLimits } from '../../../../testUtils/a-pixelfed-account'
+import { aPostsApi } from '../../../../testUtils/a-posts-api'
 import { aPhotoView } from '../../../../testUtils/a-posts-view'
+import type { PostsView } from '../../../../wire/models/posts-view'
+import { renderPosts } from '../../group-pages/tests/render-posts'
 import { aDeliveryView, aViewOf, getButton, press, renderGroup } from './render-group'
 
 const published = [
@@ -99,6 +102,24 @@ describe('PublishDialog', () => {
         { assetId: 'b', altText: 'alt b', preparedKey: 'key-b' },
       ],
     })
+  })
+
+  it('sends the text as it was when asked, though a suggestion came since', async () => {
+    const { promise, resolve } = Promise.withResolvers<PostsView>()
+    const fake = aPostsApi({ account: anAccountView() }, aViewOf({ caption: 'Seen' }))
+    fake.openGroup.mockReturnValue(promise)
+    renderPosts(aViewOf({}), '#/groups/12', fake)
+    await screen.findByText('ada on pixelfed.example')
+    press('Publish now')
+    await act(async () => {
+      resolve(aViewOf({ caption: 'Suggested' }))
+      await promise
+    })
+
+    confirm()
+
+    await screen.findByDisplayValue('Suggested')
+    expect(fake.publish).toHaveBeenCalledWith(12, expect.objectContaining({ caption: 'Seen' }))
   })
 
   it("shows the server's reason when it refuses, until the button is pressed again", async () => {

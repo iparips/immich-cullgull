@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 export type PageAddress =
+  | { page: 'inbox' }
   | { page: 'groups' }
   | { page: 'ungrouped' }
   | { page: 'group'; postId: number }
@@ -11,6 +12,7 @@ export type PageAddress =
 const GROUP_HASH = /^#\/groups\/(\d+)$/
 const HISTORY_HASH = /^#\/history\/(\d+)$/
 const PAGES: Readonly<Record<string, PageAddress>> = {
+  '#/groups': { page: 'groups' },
   '#/ungrouped': { page: 'ungrouped' },
   '#/history': { page: 'history', postId: null },
   '#/settings': { page: 'settings' },
@@ -23,10 +25,10 @@ function followHash(onChange: () => void): () => void {
   return () => window.removeEventListener('hashchange', onChange)
 }
 
-/** Which page the address names. Groups, for any it does not know. */
+/** Which page the address names. The Inbox, for any it does not know. */
 export function useAddress(): PageAddress {
   const hash = useSyncExternalStore(followHash, readHash)
-  return PAGES[hash] ?? readPost(hash) ?? { page: 'groups' }
+  return PAGES[hash] ?? readPost(hash) ?? { page: 'inbox' }
 }
 
 function readPost(hash: string): PageAddress | null {

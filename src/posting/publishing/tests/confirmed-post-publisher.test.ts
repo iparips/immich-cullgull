@@ -56,6 +56,45 @@ describe('ConfirmedPostPublisher', () => {
       expect(side.deliveries.findDelivery(1)).toBeNull()
     })
 
+    describe('when Mistral wrote for the post', () => {
+      const findSuggestion = () => side.suggestions.find(1)
+      const findOrigins = () => findSuggestion()?.texts.map(({ origin }) => origin)
+
+      beforeEach(() => {
+        side.suggestions.begin(1, [null, 'a', 'b'])
+        side.texts.saveSuggested(1, null, 'Suggested since')
+        side.texts.saveSuggested(1, 'a', 'New a')
+      })
+
+      it('sends what was confirmed over a suggestion saved since, and keeps it as typed', async () => {
+        await (
+          await side.confirmedPublisher.publish(1, confirm())
+        ).finished
+
+        expect(server.posts.map(({ caption }) => caption)).toEqual(['New caption'])
+        expect(findOrigins()).toEqual(['typed', 'reviewed', 'typed'])
+      })
+
+      it('ends the review and the writing, also when the publish then fails', async () => {
+        side.prepareFn.mockRejectedValue(new Error('No picture'))
+
+        await (
+          await side.confirmedPublisher.publish(1, confirm())
+        ).finished
+
+        expect(side.deliveries.findDelivery(1)?.state).toBe('failed')
+        expect(findSuggestion()).toMatchObject({ state: 'idle', isToReview: false })
+      })
+
+      it('leaves the review open when the photos are others', async () => {
+        const others = confirm([...photos].reverse())
+
+        await expect(side.confirmedPublisher.publish(1, others)).rejects.toThrow(PostingRefusal)
+
+        expect(findSuggestion()).toMatchObject({ state: 'writing', isToReview: true })
+      })
+    })
+
     it('leaves the caption of a post that is publishing', async () => {
       side.deliveries.begin(1, aPixelfedAccount(), 'Trams at night', 2)
 

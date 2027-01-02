@@ -113,11 +113,4 @@ describe('App', () => {
     await screen.findByRole('link', { name: 'Open on Pixelfed' })
     expect(window.location.hash).toBe('#/history/12')
   })
-
-  it('says under Settings that there is nothing to set yet', async () => {
-    window.history.replaceState(null, '', '/#/settings')
-    renderApp(aPostsApi({}, aPostsView({ limits: aServerLimits() })))
-
-    await screen.findByText('Nothing to set here yet.')
-  })
 })

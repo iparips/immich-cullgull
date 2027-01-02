@@ -13,6 +13,7 @@ const CLIENT_CLOSED_REQUEST = 499
  *
  * Externals:
  * - Immich API: reads, writes
+ * - Mistral API: reads
  * - Pixelfed API: reads, writes
  * - Posting database: reads, writes
  * - Key file: reads

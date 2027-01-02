@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { TagPattern } from '../../rules'
 import { anAttempt, anUpload } from '../../testUtils/a-delivery'
+import { aServerLimits } from '../../testUtils/a-pixelfed-account'
 import { aPost, aPostPhoto } from '../../testUtils/a-post'
 import { GroupViewBuilder } from '../group-view-builder'
 import type { PublishedPost } from '../models/published-post'
@@ -18,7 +19,12 @@ describe('GroupViewBuilder', () => {
   describe('build', () => {
     const newer = aPublishedPost('2027-01-02', 'a')
     const older = aPublishedPost('2027-01-01', 'a', 'b')
-    const builder = new GroupViewBuilder(new TagPattern(), 1000, [newer, older])
+    const builder = new GroupViewBuilder(
+      new TagPattern(),
+      aServerLimits(),
+      [newer, older],
+      new Map(),
+    )
 
     it('gives a photo each post that held it, the newest first', () => {
       const post = aPost({ photos: [aPostPhoto('a'), aPostPhoto('c')] })

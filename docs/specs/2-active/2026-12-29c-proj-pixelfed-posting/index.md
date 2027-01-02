@@ -21,10 +21,10 @@ Active.
 | 1. [Connecting Pixelfed](6-work-items/1-connecting-pixelfed/index.md)           | 2026-12-29   | 2026-12-29 | 2026-12-29 | Built                 |
 | 2. [Groups and captions](6-work-items/2-groups-and-captions/index.md)           | 2027-01-01   | 2027-01-01 | 2027-01-01 | Built                 |
 | 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | 2027-01-01 | 2027-01-01 | Enabling. Built       |
-| 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | no         | Built, to be reviewed |
-| 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | no         | Designed |
-| 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Requirements drafted  |
-| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Requirements drafted  |
+| 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
+| 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
+| 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | 2027-01-02   | 2027-01-02 | no         | Built, review owed    |
+| 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | 2027-01-02   | no         | no         | Being designed        |
 | 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |
 
 A Posts page turns photos in one Immich album into posts on the user's Pixelfed account. The user prepares many groups ahead, and they go out one at a time on a schedule, or at once with "Publish now".

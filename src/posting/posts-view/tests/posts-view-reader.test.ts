@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { AccountRepository } from '../../accounts'
-import { DeliveryRepository } from '../../deliveries'
 import { LoosePhotoReader } from '../../groups'
 import { AlbumChoice } from '../../groups/models/album-choice'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
@@ -13,8 +12,8 @@ import { aNewUpload } from '../../testUtils/a-delivery'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
-import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
+import { buildViewStores } from '../../testUtils/view-stores'
 import { PostsViewReader, type ViewStores } from '../posts-view-reader'
 
 const MAX_BYTES = 8_000_000
@@ -62,10 +61,7 @@ describe('PostsViewReader', () => {
   beforeEach(async () => {
     database = openTestDatabase()
     accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
-    stores = {
-      ...buildGroupStores(database),
-      deliveries: new DeliveryRepository(database, Date.now),
-    }
+    stores = buildViewStores(database, true)
     const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     reader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   })
@@ -91,6 +87,7 @@ describe('PostsViewReader', () => {
         publishedPhotos: [],
         limitsWarning: null,
         history: [],
+        mistral: { hasKey: true, isOn: true },
       })
     })
 
@@ -116,6 +113,7 @@ describe('PostsViewReader', () => {
         tagPattern,
         limitsWarning: null,
         history: [],
+        mistral: { hasKey: true, isOn: true },
       })
     })
 
@@ -144,13 +142,26 @@ describe('PostsViewReader', () => {
             title: 'Trams',
             caption: 'Trams at night',
             photos: [
-              { ...photoA, preparedKey: keyOf(a), earlierPosts: [] },
-              { ...photoB, preparedKey: keyOf(b), earlierPosts: [] },
+              { ...photoA, preparedKey: keyOf(a), earlierPosts: [], isSuggested: false },
+              { ...photoB, preparedKey: keyOf(b), earlierPosts: [], isSuggested: false },
             ],
             videoCount: 2,
             delivery: null,
+            suggestion: null,
           },
         ])
+      })
+
+      it('reads what Mistral wrote for a group, and marks its photo', () => {
+        database.exec('INSERT INTO suggestion (post_id, is_to_review) VALUES (1, 1)')
+        database.exec(
+          "INSERT INTO suggested_text (post_id, asset_id, origin) VALUES (1, 'b', 'suggested')",
+        )
+
+        const [{ suggestion, photos }] = reader.read().groups
+
+        expect(suggestion?.isToReview).toBe(true)
+        expect(photos.map(({ isSuggested }) => isSuggested)).toEqual([false, true])
       })
 
       it('reads the photos of the album that are in no group', () => {
