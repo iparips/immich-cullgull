@@ -1,6 +1,6 @@
 ---
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Containers
@@ -15,7 +15,7 @@ flowchart LR
         subgraph Browser["Runs In The Browser"]
             CullingPage["Culling Page [Culling]<br/>React 19, TypeScript<br/>picks, culls, adds to albums"]
             PostsPage["Posts Page [Posting]<br/>React 19, TypeScript<br/>groups photos, reviews and approves posts"]
-            BrowserStorage[("Browser Storage [Culling]<br/>localStorage<br/>groups to compare, recent crops, thumbnail size")]
+            BrowserStorage[("Browser Storage [Culling, Posting]<br/>localStorage<br/>groups to compare, recent crops, thumbnail size")]
         end
         subgraph Docker["Runs In Docker"]
             Server["Cullgull Server [Culling, Posting]<br/>Bun 1.3, TypeScript, sharp<br/>serves both pages, prepares photos, posts on schedule"]
@@ -38,6 +38,7 @@ flowchart LR
     User --> CullingPage
     User --> PostsPage
     CullingPage -->|"localStorage"| BrowserStorage
+    PostsPage -->|"localStorage"| BrowserStorage
     CullingPage -->|"JSON over HTTP<br/>cullgull.localhost"| Server
     PostsPage -->|"JSON over HTTP<br/>posts.cullgull.localhost"| Server
     PostsPage -->|"HTTPS, once there is a login"| Tailscale
@@ -65,7 +66,8 @@ Arrows: uses-relationship (client to supplier), labelled with the technology.
 
 Colours: Green: built, at least in part. Purple: a later milestone. Grey: a person, or an outside system. The pale boxes only show where things run or are kept.
 
-- Partly built: the Posts page and the database hold the Pixelfed account, the album, and the groups with their text.
+- Partly built: the Posts page and the database hold the Pixelfed account, the album with its photos, and the groups with their titles and text.
+- Each page keeps its own browser storage, since the browser keeps them apart by address.
 - Culling and posting run in one process, with an Immich key each. The posting album is the only link between them.
 - The key file stays outside the state folder, so a copy of the database alone gives no secrets away.
 - The server has to be running at a posting time, so the computer has to be awake. Docker restarts it after a crash or a reboot.
