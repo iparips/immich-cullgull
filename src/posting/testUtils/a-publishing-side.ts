@@ -28,6 +28,7 @@ import { aFoundGroup, aFoundPhoto } from './a-found-photo'
 import { aConnectedReader } from './a-view-reader'
 import { buildGroupStores } from './group-stores'
 import { openTestDatabase } from './open-test-database'
+import { buildQueueParts } from './queue-parts'
 import { buildViewStores } from './view-stores'
 
 /** Holds post 1, trams, with photos a and b and a caption. */
@@ -49,7 +50,9 @@ async function buildReaders(database: SqlDatabase, nowFn: () => number) {
   const { accounts, viewReader } = await aConnectedReader(database, stores)
   const { posts, deliveries, suggestions } = stores
   const texts = new TextRepository(database, posts)
-  return { accounts, viewReader, posts, texts, suggestions, deliveries, nowFn }
+  const queueParts = buildQueueParts({ database, accounts, posts, deliveries }, nowFn)
+  const kept = { posts, texts, suggestions, deliveries }
+  return { accounts, viewReader, ...kept, stores, queueParts, nowFn }
 }
 
 type Readers = Awaited<ReturnType<typeof buildReaders>>

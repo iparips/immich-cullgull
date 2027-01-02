@@ -6,6 +6,7 @@
  *   +--> deliveries.DeliveryRepository --> [Posting database]
  *   +--> suggestions.SuggestionRepository --> [Posting database]
  *   +--> settings.SuggestionSettings --> [Posting database]
+ *   +--> queue.QueueViewReader --> [Posting database]
  *   +--> PostSorter, HistoryBuilder
  *   +--> GroupViewBuilder
  *          --> DeliveryViewBuilder, SuggestionViewBuilder

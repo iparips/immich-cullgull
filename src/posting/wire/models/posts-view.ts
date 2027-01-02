@@ -7,6 +7,7 @@ import type { EarlierPostView } from './earlier-post-view'
 import type { MistralView } from './mistral-view'
 import type { PublishedPhoto } from './published-photo'
 import type { PublishedPostView } from './published-post-view'
+import type { QueueView } from './queue-view'
 import type { SuggestionView } from './suggestion-view'
 
 export interface GroupPhotoView {
@@ -46,6 +47,7 @@ export interface PostsView {
   readAt: string | null
   /** Null until an account has been connected. */
   limits: ServerLimits | null
+  /** The queued ones too. */
   groups: readonly GroupView[]
   /** In no group and never published, oldest first. Empty without limits, as groups is. */
   loosePhotos: readonly Photo[]
@@ -59,4 +61,5 @@ export interface PostsView {
   /** The published posts, newest first. Empty without limits, as groups is. */
   history: readonly PublishedPostView[]
   mistral: MistralView
+  queue: QueueView
 }

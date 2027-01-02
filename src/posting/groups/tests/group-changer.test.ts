@@ -49,7 +49,9 @@ describe('GroupChanger', () => {
       tagger: tagger as unknown as GroupTagger,
       regrouper: new GroupRegrouper(tagger as unknown as GroupTagger, posts, deliveries),
     }
-    const importer = new AlbumImporter(reader as unknown as GroupReader, stores, () => 0)
+    const importer = new AlbumImporter(reader as unknown as GroupReader, stores, () => 0, {
+      handleImported: vi.fn(),
+    })
     changer = new GroupChanger(checker, posts, steps, importer)
     reader.readGroups.mockResolvedValue(new AlbumGroups([trams], [], album))
     await importer.importAlbum({ id: 'album-1', name: 'Lisbon' })

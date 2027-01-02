@@ -14,6 +14,7 @@ import {
   GroupRegrouper,
   LoosePhotoReader,
 } from '../groups'
+import type { ImportListener } from '../groups/models/import-listener'
 import { GroupReader, GroupTagger, PostTagReader } from '../immich'
 import { PhotoPreparer, PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import { LimitsReader, type PixelfedRequestSender } from '../pixelfed'
@@ -36,6 +37,7 @@ interface ImmichReaders {
 interface GroupParts {
   immich: ImmichReaders
   stores: ViewStores
+  listener: ImportListener
   loosePhotos: LoosePhotoReader
   pattern: TagPattern
 }
@@ -57,7 +59,7 @@ export class PostServicesFactory {
     accounts: AccountRepository,
     sender: PixelfedRequestSender,
   ): PostServices {
-    const groupParts = PostServicesFactory.buildGroupParts(parts)
+    const groupParts = PostServicesFactory.buildGroupParts(parts, accounts)
     const { immich, stores, loosePhotos, pattern } = groupParts
     const limits = new LimitsRefresher(accounts, new LimitsReader(sender))
     const services = {
@@ -71,12 +73,13 @@ export class PostServicesFactory {
     return { ...services, drafter, ...PublishingFactory.build({ ...services, accounts, sender }) }
   }
 
-  private static buildGroupParts(parts: PostingParts): GroupParts {
+  private static buildGroupParts(parts: PostingParts, accounts: AccountRepository): GroupParts {
     const pattern = new TagPattern()
-    const stores = StoresFactory.buildStores(parts)
+    const { stores, queueParts } = StoresFactory.buildStores(parts, accounts)
     return {
       immich: PostServicesFactory.buildImmichReaders(parts, pattern),
       stores,
+      listener: queueParts.reconciler,
       loosePhotos: new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries),
       pattern,
     }
@@ -84,13 +87,13 @@ export class PostServicesFactory {
 
   /** One importer for both, or their imports could overlap. */
   private static buildGroupServices(
-    { immich, stores, loosePhotos, pattern }: GroupParts,
+    { immich, stores, listener, loosePhotos, pattern }: GroupParts,
     limitsRefresher: LimitsRefresher,
   ) {
     const { posts, albumPhotos, deliveries } = stores
     const { tagger } = immich
     const regrouper = new GroupRegrouper(tagger, posts, deliveries)
-    const importer = new AlbumImporter(immich.groups, stores, Date.now)
+    const importer = new AlbumImporter(immich.groups, stores, Date.now, listener)
     const checker = new GroupingChecker(posts, loosePhotos, pattern, deliveries)
     return {
       refresher: new GroupRefresher(importer, limitsRefresher),

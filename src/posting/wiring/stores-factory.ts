@@ -1,3 +1,4 @@
+import type { AccountRepository } from '../accounts'
 import { DeliveryRepository } from '../deliveries'
 import { AlbumChoiceRepository, AlbumPhotoRepository, PostRepository } from '../groups'
 import type { ViewStores } from '../posts-view'
@@ -6,6 +7,12 @@ import { SettingRepository, SuggestionSettings } from '../settings'
 import type { SqlDatabase } from '../store'
 import { SuggestionRepository, TextRepository } from '../suggestions'
 import type { PostingParts } from './posting-parts'
+import { QueueFactory, type QueueParts } from './queue-factory'
+
+interface BuiltStores {
+  stores: ViewStores
+  queueParts: QueueParts
+}
 
 type Keepers = Pick<PostServices, 'deliveries' | 'suggestions' | 'suggestionSettings' | 'texts'>
 
@@ -16,16 +23,21 @@ type Keepers = Pick<PostServices, 'deliveries' | 'suggestions' | 'suggestionSett
  * - Posting database: reads, writes
  */
 export class StoresFactory {
-  static buildStores({ config, database }: PostingParts): ViewStores {
+  static buildStores({ config, database }: PostingParts, accounts: AccountRepository): BuiltStores {
     const settings = new SettingRepository(database)
-    return {
-      posts: new PostRepository(database),
+    const posts = new PostRepository(database)
+    const deliveries = new DeliveryRepository(database, Date.now)
+    const queueParts = QueueFactory.build({ database, accounts, posts, deliveries })
+    const stores = {
+      posts,
       choices: new AlbumChoiceRepository(database),
       albumPhotos: new AlbumPhotoRepository(database),
-      deliveries: new DeliveryRepository(database, Date.now),
+      deliveries,
       suggestions: new SuggestionRepository(database),
       suggestionSettings: new SuggestionSettings(settings, config.mistral !== null),
+      queueView: queueParts.queueView,
     }
+    return { stores, queueParts }
   }
 
   static buildKeepers(database: SqlDatabase, stores: ViewStores): Keepers {

@@ -6,12 +6,13 @@ export function sendPhotos(
   deliveries: DeliveryRepository,
   postId: number,
   assetIds: readonly string[],
+  scheduledFor: string | null = null,
 ): number {
   const account = { server: 'https://pixelfed.example', id: '1', username: 'ada' }
   const { attempts } = deliveries.begin(
     postId,
     account,
-    aNewAttempt({ photoCount: assetIds.length }),
+    aNewAttempt({ photoCount: assetIds.length, scheduledFor }),
   )
   const attemptId = attempts[attempts.length - 1].id
   assetIds.forEach((assetId, index) =>
