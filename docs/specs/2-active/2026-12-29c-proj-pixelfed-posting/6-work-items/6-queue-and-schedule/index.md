@@ -37,3 +37,4 @@ Active.
 - [Wireframes](2-design/wireframes/01-index.md) - the pages, drawn
 - [1-prompt.md](3-build/1-prompt.md) - starts the build
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the review of the build
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build did apart from the design, and what its trial showed
