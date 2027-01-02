@@ -45,16 +45,16 @@ The page runs in the background, and starts whenever Docker does.
 
 ### API Key Permissions
 
-| Used for                                                    | Permissions                                                                      |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Showing albums and photos                                   | album.read, asset.read, asset.view, asset.download, tag.read                     |
-| Marking picks and culls                                     | tag.create, tag.asset                                                            |
-| Deleting and restoring                                      | asset.delete                                                                     |
-| Archiving and changing favourites (optional)                | asset.update                                                                     |
-| Adding photos to albums, or back again (optional)           | albumAsset.create, and album.create for a new album                              |
-| Taking photos out of albums (optional)                      | albumAsset.delete                                                                |
-| Cropping and straightening (optional)                       | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update |
-| Posting to Pixelfed (optional), in a second key made for it | album.read, asset.read, asset.view, tag.read                                     |
+| Used for                                                    | Permissions                                                                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Showing albums and photos                                   | album.read, asset.read, asset.view, asset.download, tag.read                                           |
+| Marking picks and culls                                     | tag.create, tag.asset                                                                                  |
+| Deleting and restoring                                      | asset.delete                                                                                           |
+| Archiving and changing favourites (optional)                | asset.update                                                                                           |
+| Adding photos to albums, or back again (optional)           | albumAsset.create, and album.create for a new album                                                    |
+| Taking photos out of albums (optional)                      | albumAsset.delete                                                                                      |
+| Cropping and straightening (optional)                       | asset.upload, asset.edit.get, asset.edit.create, asset.edit.delete, asset.update                       |
+| Posting to Pixelfed (optional), in a second key made for it | album.read, asset.read, asset.view, tag.read, and tag.create and tag.asset to group photos on the page |
 
 Without an optional permission, everything else still works.
 

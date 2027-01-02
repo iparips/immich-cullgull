@@ -4,7 +4,7 @@ The Posts page connects your Pixelfed account. It shows your photos in groups, r
 
 ## Setting It Up
 
-1. In Immich, create a second API key with only album.read, asset.read, asset.view and tag.read. It cannot change or delete a photo.
+1. In Immich, create a second API key with only album.read, asset.read, asset.view, tag.read, tag.create and tag.asset. It can tag photos, but cannot edit or delete one. Without the last two, you tag photos in Immich or Lightroom instead.
 2. Set POSTING_IMMICH_API_KEY in .env to that key.
 3. Run `make start`, which also creates secrets/posting.key.
 4. Open http://posts.cullgull.localhost.
@@ -21,12 +21,19 @@ Anyone using this computer can open the page, since it has no login.
 
 ## Choosing What to Post
 
-1. Choose an album under Groups. Photos outside it are never shown there, whatever their tags.
-2. In Immich or Lightroom, give the photos of one post the same tag, made of cullgull, a year and month, and a title: cullgull/2026-12/lisbon-trams.
-3. Press "Refresh". Each tag is one group, with its photos in the order they were taken. Click one to open it.
+1. Choose an album under Groups. Photos outside it are never shown, whatever their tags.
+2. Open Ungrouped, which shows every photo of the album that is in no group yet. Click the photos of one post, or click the first and hold Shift for the last.
+3. Press G and type a title, such as Lisbon trams. Cullgull tags the photos cullgull/2026-12/lisbon-trams in Immich.
+4. Open the group under Groups to write its caption.
 
+- You can also tag photos in Immich or Lightroom yourself, with cullgull, a year and month, and a title. Then press "Refresh".
+- Right-click a photo to add it to a group there is, or to look closer. Press ? to list the keys.
+- "Undo", or Z, takes the tag off again. It works for the latest grouping, until you reload the page.
+- To take photos out of a group, open its page, click them and press U.
+- The title is a label for you, and is not sent. Rename the tag in Immich before publishing if you like. The title and the caption stay.
+- A tag you used before brings its caption and alt text back.
+- If Immich fails half-way, the page shows the photos that did get the tag in their group. Group the others again.
 - The month keeps titles apart, so you can post the same subject again in another one. It has to look like 2026-12, but publishing in a later month is fine.
-- The title is a label for you, and is not sent. Rename the tag before publishing if you like. The caption stays.
 - Photos with another tag under cullgull/, such as cullgull/trams, are in no group. The page says how many there are.
 - Tags outside cullgull/ are ignored.
 - Archived photos are left out. So are videos, and the page says how many.
@@ -58,8 +65,8 @@ The page shows each photo as it will be sent. Save one from the page to get the 
 
 ## What Is Kept
 
-| File                         | Holds                                                                  | If you delete it                                    |
-|------------------------------|------------------------------------------------------------------------|-----------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, and your captions and alt text | You connect again, and type the captions again      |
-| secrets/posting.key          | The key to that encryption. Back it up apart from state                | `make start` makes a new one, and you connect again |
-| state/posting/prepared/      | The pictures shown on the page                                         | They are made again                                 |
+| File                         | Holds                                                                                                        | If you delete it                                    |
+|------------------------------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, and a list of the album's photos | You connect again, and type the captions again      |
+| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                      | `make start` makes a new one, and you connect again |
+| state/posting/prepared/      | The pictures shown on the page                                                                               | They are made again                                 |
