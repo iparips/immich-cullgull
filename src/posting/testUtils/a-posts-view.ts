@@ -10,6 +10,7 @@ export function aPhotoView(fields: Partial<GroupPhotoView> = {}): GroupPhotoView
     altText: '',
     preparedKey: 'key-1',
     earlierPosts: [],
+    isSuggested: false,
     ...fields,
   }
 }
@@ -25,6 +26,7 @@ export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
     photos: [aPhotoView()],
     videoCount: 0,
     delivery: null,
+    suggestion: null,
     ...fields,
   }
 }
@@ -45,6 +47,7 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
     },
     limitsWarning: null,
     history: [],
+    mistral: { hasKey: true, isOn: true },
     ...fields,
   }
 }

@@ -4,8 +4,10 @@ import type { StrayTag } from '../../immich/models/stray-tag'
 import type { ServerLimits } from '../../pixelfed/models/server-limits'
 import type { DeliveryView } from './delivery-view'
 import type { EarlierPostView } from './earlier-post-view'
+import type { MistralView } from './mistral-view'
 import type { PublishedPhoto } from './published-photo'
 import type { PublishedPostView } from './published-post-view'
+import type { SuggestionView } from './suggestion-view'
 
 export interface GroupPhotoView {
   assetId: string
@@ -16,6 +18,8 @@ export interface GroupPhotoView {
   preparedKey: string
   /** Newest first. */
   earlierPosts: readonly EarlierPostView[]
+  /** Whether its alt text is Mistral's, and not reviewed. */
+  isSuggested: boolean
 }
 
 export interface GroupView {
@@ -32,6 +36,8 @@ export interface GroupView {
   videoCount: number
   /** Null when it was never sent. */
   delivery: DeliveryView | null
+  /** Null for a new group: never opened, and Mistral was not asked. */
+  suggestion: SuggestionView | null
 }
 
 export interface PostsView {
@@ -52,4 +58,5 @@ export interface PostsView {
   limitsWarning: string | null
   /** The published posts, newest first. Empty without limits, as groups is. */
   history: readonly PublishedPostView[]
+  mistral: MistralView
 }

@@ -24,8 +24,9 @@ import { LimitsReader, type PixelfedRequestSender } from '../pixelfed'
 import { PostsViewReader, type ViewStores } from '../posts-view'
 import { TagPattern } from '../rules'
 import type { PostServices } from '../server'
+import { SettingRepository, SuggestionSettings } from '../settings'
 import type { SqlDatabase } from '../store'
-import { TextRepository } from '../suggestions'
+import { SuggestionRepository, TextRepository } from '../suggestions'
 import type { PostingParts } from './posting-parts'
 import { PublishingFactory } from './publishing-factory'
 
@@ -62,7 +63,7 @@ export class PostServicesFactory {
   ): PostServices {
     const pattern = new TagPattern()
     const immich = PostServicesFactory.buildImmichReaders(parts, pattern)
-    const stores = PostServicesFactory.buildStores(parts.database)
+    const stores = PostServicesFactory.buildStores(parts)
     const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     const groupParts = { immich, stores, loosePhotos, pattern }
     const limits = new LimitsRefresher(accounts, new LimitsReader(sender))
@@ -94,12 +95,15 @@ export class PostServicesFactory {
     }
   }
 
-  private static buildStores(database: SqlDatabase): ViewStores {
+  private static buildStores({ config, database }: PostingParts): ViewStores {
+    const settings = new SettingRepository(database)
     return {
       posts: new PostRepository(database),
       choices: new AlbumChoiceRepository(database),
       albumPhotos: new AlbumPhotoRepository(database),
       deliveries: new DeliveryRepository(database, Date.now),
+      suggestions: new SuggestionRepository(database),
+      suggestionSettings: new SuggestionSettings(settings, config.mistral !== null),
     }
   }
 

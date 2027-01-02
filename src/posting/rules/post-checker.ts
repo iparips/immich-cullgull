@@ -23,7 +23,7 @@ export class PostChecker {
   }
 
   /** The first photos in order, as many as the server takes. */
-  listSentPhotos({ photos }: GroupView): readonly GroupPhotoView[] {
+  listSentPhotos<P>({ photos }: { readonly photos: readonly P[] }): readonly P[] {
     return photos.slice(0, this.limits.maxPhotos)
   }
 

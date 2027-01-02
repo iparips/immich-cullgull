@@ -56,7 +56,7 @@ describe('PostingServerFactory', () => {
     const fetchFn = vi.fn<FetchFn>()
     const buildSide = (database = openEmptyDatabase()) =>
       PostingServerFactory.build({
-        config: new PostingConfig('http://immich.test', 'a-key', 'posts.test'),
+        config: new PostingConfig('http://immich.test', 'a-key', 'posts.test', null),
         database,
         repoRoot: '/nowhere',
         fetchFn,

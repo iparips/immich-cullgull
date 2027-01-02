@@ -1,3 +1,4 @@
+import { MistralSettings } from '../../shared/mistral'
 import { type Env, Hosting } from '../../shared/server'
 
 const HOST_NAME = 'posts.cullgull.localhost'
@@ -8,6 +9,8 @@ export class PostingConfig {
     readonly immichApiKey: string,
     /** The Host header that names the Posts page. */
     readonly host: string,
+    /** Null without a key. */
+    readonly mistral: MistralSettings | null,
   ) {}
 
   /** Null when POSTING_IMMICH_API_KEY is absent or blank. */
@@ -17,6 +20,7 @@ export class PostingConfig {
     const hosting = Hosting.buildFromEnv(env)
     // Culling needs this address too, and Cullgull does not start without it.
     const immichUrl = hosting.getReachableUrl(`${env.IMMICH_SERVER_URL}`.trim())
-    return new PostingConfig(immichUrl, apiKey, hosting.buildHost(HOST_NAME, port))
+    const host = hosting.buildHost(HOST_NAME, port)
+    return new PostingConfig(immichUrl, apiKey, host, MistralSettings.buildFromEnv(env))
   }
 }

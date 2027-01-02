@@ -1,8 +1,5 @@
 import { vi } from 'vitest'
 import type { FetchFn } from '../../shared/wire/models/fetch-fn'
-import { AccountRepository } from '../accounts'
-import { DeliveryRepository } from '../deliveries'
-import { LoosePhotoReader } from '../groups'
 import { type PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import {
   AccountReader,
@@ -12,7 +9,6 @@ import {
   RecentPostReader,
   UploadChecker,
 } from '../pixelfed'
-import { PostsViewReader } from '../posts-view'
 import {
   AttemptRunner,
   ConfirmedPostPublisher,
@@ -25,15 +21,13 @@ import {
   PublishingLogger,
   UnknownPostChecker,
 } from '../publishing'
-import { TagPattern } from '../rules'
-import { TokenCipher } from '../secrets'
 import type { SqlDatabase } from '../store'
 import { TextRepository } from '../suggestions'
 import { aFoundGroup, aFoundPhoto } from './a-found-photo'
-import { aKeyFile } from './a-key-file'
-import { aPixelfedAccount } from './a-pixelfed-account'
+import { aConnectedReader } from './a-view-reader'
 import { buildGroupStores } from './group-stores'
 import { openTestDatabase } from './open-test-database'
+import { buildViewStores } from './view-stores'
 
 /** Holds post 1, trams, with photos a and b and a caption. */
 export function aDatabaseWithTrams(): SqlDatabase {
@@ -50,14 +44,8 @@ export function aDatabaseWithTrams(): SqlDatabase {
 
 /** What keeps and reads the posts, with the account of aPixelfedAccount connected. */
 async function buildReaders(database: SqlDatabase, nowFn: () => number) {
-  const accounts = new AccountRepository(database, new TokenCipher(await aKeyFile()))
-  await accounts.save(aPixelfedAccount(), 'a-token')
-  const stores = {
-    ...buildGroupStores(database),
-    deliveries: new DeliveryRepository(database, nowFn),
-  }
-  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
-  const viewReader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
+  const stores = buildViewStores(database, false, nowFn)
+  const { accounts, viewReader } = await aConnectedReader(database, stores)
   const { posts, deliveries } = stores
   const texts = new TextRepository(database, posts)
   return { accounts, viewReader, posts, texts, deliveries, nowFn }

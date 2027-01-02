@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
+import { MistralSettings } from '../../../shared/mistral'
 import { PostingConfig } from '../posting-config'
 
 describe('PostingConfig', () => {
@@ -19,7 +20,16 @@ describe('PostingConfig', () => {
         immichUrl: 'http://host.docker.internal:2283',
         immichApiKey: 'a-key',
         host: 'posts.cullgull.localhost',
+        mistral: null,
       })
+    })
+
+    it("holds Mistral's settings when its key is set", () => {
+      const env = { POSTING_IMMICH_API_KEY: 'a-key', MISTRAL_API_KEY: 'b', MISTRAL_MODEL: 'c' }
+
+      const config = PostingConfig.buildFromEnv(env, 2285)
+
+      expect(config?.mistral).toEqual(new MistralSettings('b', 'c'))
     })
   })
 })
