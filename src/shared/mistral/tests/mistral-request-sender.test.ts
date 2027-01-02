@@ -62,6 +62,23 @@ describe('MistralRequestSender', () => {
       })
     })
 
+    it('posts a list with the text, then the image, when a question holds both', async () => {
+      const content = { text: 'Some text', imageUrl: 'data:image/jpeg;base64,AAAA' }
+
+      await sender.askForJson(new JsonQuestion('Read this.', content, 'answer', SCHEMA), signal)
+
+      expect(readSentBody().messages).toEqual([
+        { role: 'system', content: 'Read this.' },
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: 'Some text' },
+            { type: 'image_url', image_url: 'data:image/jpeg;base64,AAAA' },
+          ],
+        },
+      ])
+    })
+
     it("posts a text as the user's message", async () => {
       await ask()
 

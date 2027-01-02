@@ -1,5 +1,5 @@
 import type { FetchFn } from '../wire/models/fetch-fn'
-import type { JsonQuestion } from './json-question'
+import type { JsonQuestion, QuestionContent } from './json-question'
 import { JsonText } from './json-text'
 import { MistralAnswer } from './mistral-answer'
 import { MistralError } from './mistral-error'
@@ -35,11 +35,7 @@ export class MistralRequestSender {
       model: this.settings.model,
       messages: [
         { role: 'system', content: instructions },
-        {
-          role: 'user',
-          content:
-            'text' in content ? content.text : [{ type: 'image_url', image_url: content.imageUrl }],
-        },
+        { role: 'user', content: MistralRequestSender.buildContent(content) },
       ],
       temperature: 0,
       response_format: {
@@ -47,6 +43,12 @@ export class MistralRequestSender {
         json_schema: { name: schemaName, schema, strict: true },
       },
     })
+  }
+
+  private static buildContent(content: QuestionContent): string | object[] {
+    if (!('imageUrl' in content)) return content.text
+    const image = { type: 'image_url', image_url: content.imageUrl }
+    return 'text' in content ? [{ type: 'text', text: content.text }, image] : [image]
   }
 
   private async post(
