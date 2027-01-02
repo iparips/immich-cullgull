@@ -77,5 +77,6 @@ Test file: upload-checker.test.ts
 ```text
 200 or 206: true
 404: false
-401 or no answer: throws
+401: throws
+2xx holding no ID, such as an empty list: throws PixelfedError
 ```
