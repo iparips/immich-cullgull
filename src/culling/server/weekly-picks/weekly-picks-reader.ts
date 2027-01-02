@@ -6,6 +6,13 @@ import type { ScreenshotReader } from './screenshot-reader'
 
 const SCREENSHOTS_AT_ONCE = 4
 
+/**
+ * Reads screenshots a few at a time into one list of picks and quotes.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Mistral API: reads
+ */
 export class WeeklyPicksReader {
   constructor(
     private readonly screenshotReader: ScreenshotReader,

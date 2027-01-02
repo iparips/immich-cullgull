@@ -4,7 +4,12 @@ const KEY_PREFIX = 'immich-keepers.groups.'
 
 type StoredGroup = Pick<PhotoGroup, 'id' | 'photoIds' | 'isMadeByHand'>
 
-/** One album's groups, in this browser's localStorage. */
+/**
+ * Keeps one album's groups, in this browser's localStorage.
+ *
+ * Externals:
+ * - Browser localStorage: reads, writes
+ */
 export class GroupRepository {
   /** The text last read or written, or null for none. */
   private lastText: string | null = null

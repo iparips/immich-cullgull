@@ -41,6 +41,15 @@ interface GroupParts {
   pattern: TagPattern
 }
 
+/**
+ * Builds the services that the routes for groups and photos call.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Pixelfed API: reads
+ * - Posting database: reads, writes
+ * - Prepared pictures folder: reads, writes
+ */
 export class PostServicesFactory {
   static build(
     parts: PostingParts,

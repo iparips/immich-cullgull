@@ -53,6 +53,12 @@ const MIGRATIONS: readonly (readonly string[])[] = [
   [ADD_TITLE, CREATE_ALBUM_PHOTO],
 ]
 
+/**
+ * Brings the database up to the newest version of its tables.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class PostingSchema {
   /** Runs each migration that PRAGMA user_version has not counted. */
   static migrate(database: SqlDatabase): void {

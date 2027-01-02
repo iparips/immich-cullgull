@@ -10,7 +10,12 @@ ON CONFLICT (post_id, asset_id) DO UPDATE SET
   picture_version = excluded.picture_version, camera = excluded.camera,
   other_tags = excluded.other_tags`
 
-/** Writes what a refresh found, and no text the user typed. */
+/**
+ * Writes what a refresh found, and no text the user typed.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class FoundGroupWriter {
   constructor(private readonly database: SqlDatabase) {}
 

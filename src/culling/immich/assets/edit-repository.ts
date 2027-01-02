@@ -1,7 +1,12 @@
 import type { PhotoEdit } from '../../wire/models/crops/photo-edit'
 import { ImmichError, type ImmichRequestSender } from '../../../shared/immich'
 
-/** The edits Immich keeps beside a photo, whose file they leave alone. */
+/**
+ * Reads and replaces the edits Immich keeps beside a photo, whose file they leave alone.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class EditRepository {
   constructor(private readonly sender: ImmichRequestSender) {}
 

@@ -13,6 +13,12 @@ export interface CropSource {
   turn: PhotoTurn
 }
 
+/**
+ * Reads a photo as Immich has it before a crop, and refuses one that cannot be cropped.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class CropSourceReader {
   constructor(
     private readonly assetReader: AssetReader,

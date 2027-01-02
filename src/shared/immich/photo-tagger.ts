@@ -3,7 +3,12 @@ import { TagChange } from './models/tag-change'
 
 type PhotoAnswer = { id: string; success: true } | { id: string; success: false; error: string }
 
-/** Changes which photos have a tag, known by its ID. */
+/**
+ * Changes which photos have a tag, known by its ID.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class PhotoTagger {
   constructor(private readonly sender: ImmichRequestSender) {}
 

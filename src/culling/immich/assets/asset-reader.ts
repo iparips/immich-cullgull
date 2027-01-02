@@ -24,6 +24,12 @@ type ReadAsset = Omit<FoundAsset, 'exifInfo'> & {
   exifInfo: NonNullable<FoundAsset['exifInfo']> & ReadExif
 }
 
+/**
+ * Reads what a crop needs to know of one photo.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class AssetReader {
   constructor(private readonly sender: ImmichRequestSender) {}
 

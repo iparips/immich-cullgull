@@ -12,7 +12,12 @@ interface AlbumChoiceRow {
   stray_tags: string
 }
 
-/** The one album to post from, kept in the database. */
+/**
+ * Keeps the one album to post from, in the database.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class AlbumChoiceRepository {
   constructor(private readonly database: SqlDatabase) {}
 

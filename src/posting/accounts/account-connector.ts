@@ -23,6 +23,14 @@ export interface PixelfedClients {
   limits: LimitsReader
 }
 
+/**
+ * Connects a Pixelfed account, from the typed address to the saved access.
+ *
+ * Externals:
+ * - Pixelfed API: reads, writes
+ * - Posting database: reads, writes
+ * - Key file: reads
+ */
 export class AccountConnector {
   constructor(
     private readonly clients: PixelfedClients,

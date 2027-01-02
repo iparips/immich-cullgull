@@ -8,7 +8,12 @@ import type { RedrawWaiter } from './redraw-waiter'
 
 const NOT_REDRAWN = 'but Immich has not redrawn the photo yet. Reload the page in a moment.'
 
-/** Keeps a crop as an edit of the same photo in Immich. */
+/**
+ * Keeps a crop as an edit of the same photo in Immich.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class PhotoEditor {
   constructor(
     private readonly editRepository: EditRepository,

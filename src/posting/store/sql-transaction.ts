@@ -1,5 +1,11 @@
 import type { SqlDatabase } from './sql-database'
 
+/**
+ * Runs a change to the database all or not at all.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class SqlTransaction {
   /** BEGIN IMMEDIATE, then COMMIT, or ROLLBACK and rethrow. */
   static run<T>(database: SqlDatabase, changeFn: () => T): T {

@@ -6,7 +6,13 @@ import type { PostingRoute } from './posting-route'
 const NOT_FOUND = 404
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
-/** Pictures of any photo of the album, as Immich has them. */
+/**
+ * Answers requests for the picture of any photo of the album, as Immich has it.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Posting database: reads
+ */
 export class AlbumPhotoRoutes {
   readonly routes: readonly PostingRoute[] = [
     {

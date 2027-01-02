@@ -4,7 +4,13 @@ import { ImmichError } from './immich-error'
 const UNAUTHORISED = 401
 const NO_CONTENT = 204
 
-/** The only class holding the API key. */
+/**
+ * Sends each request to Immich, and turns a refusal into an ImmichError. The only class holding
+ * the API key.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class ImmichRequestSender {
   private readonly serverUrl: string
 

@@ -4,6 +4,13 @@ import type { AlbumReloader } from '../moves/album-reloader'
 import { MoveReport } from '../moves/move-report'
 import type { PhotoMove } from '../moves/photo-move'
 
+/**
+ * Undoes one move of photos to the trash or the archive, then reads the album again.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class PhotoMoveUndoer {
   constructor(
     private readonly api: PageApi,

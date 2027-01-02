@@ -9,7 +9,14 @@ import { AlbumChoice } from './models/album-choice'
 import type { GroupStores } from './models/group-stores'
 import { ImportAfterChange } from './models/import-after-change'
 
-/** Reads the album from Immich and saves it, one import at a time. */
+/**
+ * Reads the album from Immich and saves it, one import at a time. Can make a change in Immich
+ * first.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Posting database: reads, writes
+ */
 export class AlbumImporter {
   /** A slow import that overlapped a later one would save what it read before. */
   private readonly limiter = new ConcurrencyLimiter(1)

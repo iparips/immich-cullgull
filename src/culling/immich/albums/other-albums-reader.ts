@@ -11,6 +11,12 @@ import {
 
 const ALBUM_SEARCHES_AT_ONCE = 8
 
+/**
+ * Finds which other albums each photo of an album is in.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class OtherAlbumsReader {
   constructor(
     private readonly albumReader: AlbumReader,

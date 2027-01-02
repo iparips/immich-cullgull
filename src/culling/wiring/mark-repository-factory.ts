@@ -3,6 +3,13 @@ import { type AssetSearcher, type ImmichRequestSender, TagRepository } from '../
 import type { PhotoIdRepository } from '../photo-ids'
 import { CULL_TAG, FavouritePickRepository, MarkRepository, PICK_TAG } from '../server'
 
+/**
+ * Builds MarkRepository over the two tags and the favourites.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class MarkRepositoryFactory {
   static build(
     sender: ImmichRequestSender,

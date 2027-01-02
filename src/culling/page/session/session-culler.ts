@@ -3,7 +3,13 @@ import type { CullSessionRepository } from './cull-session-repository'
 import type { MarkSaver } from './mark-saver'
 import { CullStep } from './moves/cull-step'
 
-/** Culls photos so that one undo takes back all that one press culled. */
+/**
+ * Culls photos so that one undo takes back all that one press culled.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: writes
+ */
 export class SessionCuller {
   constructor(
     private readonly markSaver: MarkSaver,

@@ -3,7 +3,13 @@ import type { MarksRequest } from '../../wire/models/move-requests'
 import { RequestIds } from './request-ids'
 import type { ApiServices, Route } from './route'
 
-/** Reading an album, and moving its photos. */
+/**
+ * Answers requests to read an album, and to move its photos.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads
+ */
 export class AlbumRoutes {
   readonly routes: readonly Route[] = [
     { method: 'GET', path: /^\/api\/albums$/, answerFn: () => this.listAlbums() },

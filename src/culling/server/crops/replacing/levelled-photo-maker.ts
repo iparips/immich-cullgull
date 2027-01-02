@@ -10,6 +10,12 @@ const NO_FULL_SIZE =
   'In Immich, switch on "Enable full-size image generation" under Administration, Settings, ' +
   'Image Settings. Then open the photo there and choose "Refresh thumbnails".'
 
+/**
+ * Makes the levelled and cropped JPEG of a photo, from its full-size picture.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class LevelledPhotoMaker {
   constructor(private readonly wholePictureReader: WholePictureReader) {}
 

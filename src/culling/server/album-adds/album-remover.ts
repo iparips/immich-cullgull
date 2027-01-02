@@ -3,7 +3,12 @@ import { ImmichError } from '../../../shared/immich'
 import type { AlbumChangeOutcome } from '../../wire/models/album-adds/album-change-outcome'
 import { PhotoAnswers } from './photo-answers'
 
-/** Takes photos out of an album, and puts them back without making it the last album added to. */
+/**
+ * Takes photos out of an album, and puts them back without making it the last album added to.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class AlbumRemover {
   constructor(private readonly albumWriter: AlbumWriter) {}
 

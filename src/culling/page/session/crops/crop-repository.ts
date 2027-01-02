@@ -14,8 +14,11 @@ interface StoredCrop {
 const FRAME_KEYS = ['centreX', 'centreY', 'width', 'height', 'tilt'] as const
 
 /**
- * The latest crops that made new photos, in this browser's localStorage. Where the browser refuses,
- * they are forgotten once the page is closed.
+ * Keeps the latest crops that made new photos, in this browser's localStorage. Where the browser
+ * refuses, they are forgotten once the page is closed.
+ *
+ * Externals:
+ * - Browser localStorage: reads, writes
  */
 export class CropRepository {
   /** By the ID of the photo made. Empty when nothing usable is stored. */

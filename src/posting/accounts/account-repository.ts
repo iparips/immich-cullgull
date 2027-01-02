@@ -25,7 +25,13 @@ interface AccountRow {
   max_alt_characters: number
 }
 
-/** The one connected account, kept in the database. */
+/**
+ * Keeps the one connected account in the database, with its token sealed.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ * - Key file: reads
+ */
 export class AccountRepository {
   constructor(
     private readonly database: SqlDatabase,

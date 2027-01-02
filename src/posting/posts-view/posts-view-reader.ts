@@ -8,7 +8,12 @@ import type { TagPattern } from '../rules'
 import type { GroupView, PostsView } from '../wire/models/posts-view'
 import type { PhotoInView } from './models/photo-in-view'
 
-/** What the page shows, from what the last refresh saved. */
+/**
+ * Gathers what the page shows, from what the last refresh saved.
+ *
+ * Externals:
+ * - Posting database: reads
+ */
 export class PostsViewReader {
   constructor(
     private readonly accounts: AccountRepository,

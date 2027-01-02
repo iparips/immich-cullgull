@@ -9,6 +9,12 @@ import type { PostTagReader } from './post-tag-reader'
 
 const SEARCHES_AT_ONCE = 4
 
+/**
+ * Reads an album's groups, stray tags and photos from Immich.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class GroupReader {
   constructor(
     private readonly tagReader: PostTagReader,

@@ -4,6 +4,12 @@ import { BatchMover } from './batch-mover'
 import type { PhotoArchiver } from './photo-archiver'
 import type { PhotoTrasher } from './photo-trasher'
 
+/**
+ * Brings back photos that were trashed or archived, with their culls.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class MoveUndoer {
   constructor(
     private readonly photoTrasher: PhotoTrasher,

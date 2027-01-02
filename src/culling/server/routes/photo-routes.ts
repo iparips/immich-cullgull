@@ -8,7 +8,14 @@ import type { ApiServices, Route } from './route'
 
 const HEADERS_PASSED_ON = ['content-type', 'cache-control']
 
-/** Marking photos, changing favourites, undoing a move, and reading images. */
+/**
+ * Answers requests to mark photos, remember those looked at, change favourites, undo a move, and
+ * read images.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: writes
+ */
 export class PhotoRoutes {
   readonly routes: readonly Route[] = [
     {

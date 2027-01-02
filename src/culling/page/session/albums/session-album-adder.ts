@@ -6,7 +6,14 @@ import { AlbumChange } from './album-change'
 import { AlbumChangeBlocker } from './album-change-blocker'
 import type { CullSessionRepository } from '../cull-session-repository'
 
-/** Adds while photos move too, since the two change nothing of each other's. */
+/**
+ * Adds photos to an album for the open session, and reports what came of it. Adds while photos
+ * move too, since the two change nothing of each other's.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: writes
+ */
 export class SessionAlbumAdder {
   constructor(
     private readonly api: PageApi,

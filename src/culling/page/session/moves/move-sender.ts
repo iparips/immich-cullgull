@@ -4,6 +4,13 @@ import type { MarksRequest } from '../../../wire/models/move-requests'
 import type { CullSessionRepository } from '../cull-session-repository'
 import type { AlbumReloader } from './album-reloader'
 
+/**
+ * Asks the server to trash or archive photos, one request at a time.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class MoveSender {
   constructor(
     private readonly api: PageApi,

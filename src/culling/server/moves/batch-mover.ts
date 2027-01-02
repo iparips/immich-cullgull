@@ -4,7 +4,12 @@ const BATCH_SIZE = 500
 
 type SendFn = (batch: string[]) => Promise<void>
 
-/** Sends photos to Immich in batches, one after another. */
+/**
+ * Sends photos to Immich in batches, one after another.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class BatchMover {
   /**
    * Stops at the first batch refused. One bad ID fails a whole batch without being named, so

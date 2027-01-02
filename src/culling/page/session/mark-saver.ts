@@ -8,7 +8,13 @@ interface SavedPhoto {
   isFavourite: boolean
 }
 
-/** Saves changes one at a time, so picking then culling a photo reaches Immich in that order. */
+/**
+ * Saves changes one at a time, so picking then culling a photo reaches Immich in that order.
+ *
+ * Externals:
+ * - Cullgull's server: writes
+ * - Browser localStorage: writes
+ */
 export class MarkSaver {
   private readonly queue = new ConcurrencyLimiter(1)
   /** One entry per change not yet answered, so a photo changed twice is listed twice. */

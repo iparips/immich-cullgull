@@ -9,6 +9,12 @@ export interface NewAsset {
   isFavourite: boolean
 }
 
+/**
+ * Uploads a new photo to Immich.
+ *
+ * Externals:
+ * - Immich API: writes
+ */
 export class AssetUploader {
   constructor(private readonly sender: ImmichRequestSender) {}
 

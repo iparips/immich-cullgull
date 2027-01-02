@@ -3,6 +3,15 @@ import { type Hosting, type Logger, RequestGuard, StaticFiles } from '../../shar
 import { ApiRoutes, PAGE_PORT, PageFileReader, PageServer, type ServerConfig } from '../server'
 import { CullingServicesFactory } from './culling-services-factory'
 
+/**
+ * Builds the culling page's server with all it needs.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Mistral API: reads
+ * - State folder: reads, writes
+ * - Built page files: reads
+ */
 export class CullingServerFactory {
   static build(
     config: ServerConfig,

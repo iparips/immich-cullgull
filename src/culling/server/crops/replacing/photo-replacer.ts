@@ -13,7 +13,13 @@ import type { NewPhotoRepository } from './new-photo-repository'
 import type { OriginalRetirer } from './original-retirer'
 import { UnknownOutcome } from './unknown-outcome'
 
-/** Saves a crop as a new photo, which takes the original's place. */
+/**
+ * Saves a crop as a new photo, which takes the original's place.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class PhotoReplacer {
   constructor(
     private readonly maker: LevelledPhotoMaker,

@@ -6,7 +6,14 @@ import { MoveRefusal } from './move-refusal'
 import type { PhotoArchiver } from './photo-archiver'
 import type { PhotoTrasher } from './photo-trasher'
 
-/** Reads the marks again before moving photos, since they can change after the page loaded. */
+/**
+ * Trashes or archives the photos the page asks for. Reads the marks again before trashing, since
+ * they can change after the page loaded.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads
+ */
 export class PhotoMover {
   constructor(
     private readonly photoTrasher: PhotoTrasher,

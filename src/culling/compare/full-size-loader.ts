@@ -15,7 +15,12 @@ export interface FullSizePorts {
   onChange: () => void
 }
 
-/** Loads one open group's full-size photos, keeping those shown within a budget of pixels. */
+/**
+ * Loads one open group's full-size photos, keeping those shown within a budget of pixels.
+ *
+ * Externals:
+ * - Cullgull's server: reads
+ */
 export class FullSizeLoader {
   private readonly downloads = new ConcurrencyLimiter(DOWNLOADS_AT_ONCE)
   private readonly decodes = new ConcurrencyLimiter(DECODES_AT_ONCE)

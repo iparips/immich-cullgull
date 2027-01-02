@@ -3,6 +3,13 @@ import { JsonQuestion, type MistralRequestSender } from '../../../shared/mistral
 import type { SentScreenshot } from '../../wire/models/weekly-picks'
 import { ScreenshotAnswer, type ScreenshotOutcome } from './screenshot-answer'
 
+/**
+ * Has Mistral read one screenshot, and checks what it answers.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Mistral API: reads
+ */
 export class ScreenshotReader {
   constructor(
     private readonly imageReader: ImageReader,

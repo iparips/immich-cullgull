@@ -1,5 +1,11 @@
 import { type AssetSearcher, type ImmichRequestSender, ScopeFilter } from '../../shared/immich'
 
+/**
+ * Reads and changes which photos are favourites in Immich.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class FavouriteRepository {
   constructor(
     private readonly sender: ImmichRequestSender,

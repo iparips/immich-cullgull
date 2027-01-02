@@ -4,6 +4,12 @@ import { MergeAnswer, type Repeat } from './merge-answer'
 
 type MergedPicks = Pick<WeeklyPicks, 'picks' | 'isMerged'>
 
+/**
+ * Joins picks that name the same thing into one, by asking Mistral which do.
+ *
+ * Externals:
+ * - Mistral API: reads
+ */
 export class PickMerger {
   constructor(private readonly sender: MistralRequestSender) {}
 

@@ -6,6 +6,13 @@ import type { PreparedPhotoRepository } from './prepared-photo-repository'
 
 const PREPARED_AT_ONCE = 2
 
+/**
+ * Gives the file to send for a photo, making it the first time.
+ *
+ * Externals:
+ * - Immich API: reads
+ * - Prepared pictures folder: reads, writes
+ */
 export class PreparedPhotoReader {
   private readonly limiter = new ConcurrencyLimiter(PREPARED_AT_ONCE)
 

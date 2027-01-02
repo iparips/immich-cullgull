@@ -10,6 +10,14 @@ import type { CropSource, CropSourceReader } from './crop-source-reader'
 import type { PhotoEditor } from './photo-editor'
 import type { PhotoReplacer } from './replacing/photo-replacer'
 
+/**
+ * Starts, saves and undoes a crop, as an edit of the photo where Immich can make it, or else as a
+ * new photo.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - State folder: reads, writes
+ */
 export class CropService {
   constructor(
     private readonly sourceReader: CropSourceReader,

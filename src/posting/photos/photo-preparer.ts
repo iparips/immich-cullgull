@@ -7,6 +7,12 @@ import { CameraExif } from './camera-exif'
 
 const QUALITIES = [90, 80, 70, 60]
 
+/**
+ * Makes the JPEG to send from Immich's preview, small enough for the server.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class PhotoPreparer {
   constructor(private readonly imageReader: ImageReader) {}
 

@@ -14,7 +14,13 @@ import { CropStep } from './crop-step'
 
 const VIEW_ONLY = 'You may only view this album, so the new photo is not in it.'
 
-/** Shows what a crop, or undoing one, left in Immich. Each in one change, so the view is drawn once. */
+/**
+ * Shows what a crop, or undoing one, left in Immich. Each in one change, so the view is drawn
+ * once.
+ *
+ * Externals:
+ * - Browser localStorage: reads, writes
+ */
 export class CropSwapper {
   private readonly cropRepository = new CropRepository()
 

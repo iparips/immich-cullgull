@@ -1,7 +1,12 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-/** Photo IDs, one per line in a file, kept until the file is deleted. */
+/**
+ * Keeps photo IDs, one per line in a file, until the file is deleted.
+ *
+ * Externals:
+ * - State folder: reads, writes
+ */
 export class PhotoIdRepository {
   constructor(private readonly filePath: string) {}
 

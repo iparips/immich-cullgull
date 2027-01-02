@@ -3,7 +3,12 @@ import { TagChange } from '../../shared/immich/models/tag-change'
 import type { PostTag } from './models/post-tag'
 import type { PostTagReader } from './post-tag-reader'
 
-/** Changes the tags of groups, each known by its full name, since an ID goes stale. */
+/**
+ * Changes the tags of groups, each known by its full name, since an ID goes stale.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class GroupTagger {
   constructor(
     private readonly tagReader: PostTagReader,

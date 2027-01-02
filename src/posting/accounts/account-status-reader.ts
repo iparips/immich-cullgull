@@ -6,6 +6,13 @@ import type { SignInRepository } from './sign-in-repository'
 
 const WARNING_MS = 14 * 24 * 60 * 60 * 1000
 
+/**
+ * Tells whether the connected account can be used, and how the last sign-in failed.
+ *
+ * Externals:
+ * - Posting database: reads
+ * - Key file: reads
+ */
 export class AccountStatusReader {
   constructor(
     private readonly accounts: AccountRepository,

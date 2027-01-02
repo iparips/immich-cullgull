@@ -9,7 +9,13 @@ import { CropSwapper } from './crop-swapper'
 import { EarlierCrop } from './earlier-crop'
 import { SessionRecropper } from './session-recropper'
 
-/** Saves crops and takes them back, and shows the photo as Immich then has it. */
+/**
+ * Saves crops and takes them back, and shows the photo as Immich then has it.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: reads, writes
+ */
 export class SessionCropper {
   private readonly swapper: CropSwapper
   private readonly recropper: SessionRecropper

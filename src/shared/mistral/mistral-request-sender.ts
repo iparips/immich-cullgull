@@ -11,7 +11,13 @@ const PASSING_STATUSES = [429, 500, 502, 503, 504]
 const RETRY_WAITS_MS = [2_000, 8_000]
 const LONGEST_MESSAGE = 200
 
-/** The only class holding the Mistral API key. */
+/**
+ * Asks Mistral a question and returns its answer as JSON, trying again when it is busy. The only
+ * class holding the Mistral API key.
+ *
+ * Externals:
+ * - Mistral API: reads
+ */
 export class MistralRequestSender {
   constructor(
     private readonly settings: MistralSettings,

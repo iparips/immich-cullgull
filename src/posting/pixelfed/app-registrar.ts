@@ -11,6 +11,12 @@ interface AppAnswer {
   client_secret?: string
 }
 
+/**
+ * Registers Cullgull with a Pixelfed server, and checks that the server accepts it.
+ *
+ * Externals:
+ * - Pixelfed API: reads, writes
+ */
 export class AppRegistrar {
   constructor(
     private readonly sender: PixelfedRequestSender,

@@ -4,6 +4,12 @@ import { BatchMover } from './batch-mover'
 import { MoveRefusal } from './move-refusal'
 import { MovedPhotos } from './moved-photos'
 
+/**
+ * Moves photos to Immich's trash and back, and refuses to while the trash is off.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ */
 export class PhotoTrasher {
   constructor(
     private readonly assetTrasher: AssetTrasher,

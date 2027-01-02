@@ -2,6 +2,13 @@ import type { PageApi } from '../../page-api'
 import { TIMELINE_ID } from '../../../shared/wire/models/timeline'
 import type { CullSessionRepository } from './cull-session-repository'
 
+/**
+ * Reads an album into the session, then the other albums of its photos.
+ *
+ * Externals:
+ * - Cullgull's server: reads
+ * - Browser localStorage: reads, writes
+ */
 export class SessionOpener {
   constructor(
     private readonly api: PageApi,

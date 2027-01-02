@@ -7,6 +7,12 @@ const IMMICH_SIZES: Record<ImageSize, string> = {
   'full-size': 'fullsize',
 }
 
+/**
+ * Reads a photo's picture from Immich in one of its sizes.
+ *
+ * Externals:
+ * - Immich API: reads
+ */
 export class ImageReader {
   constructor(private readonly sender: ImmichRequestSender) {}
 

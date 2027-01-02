@@ -8,7 +8,12 @@ const KEY_BYTES = 32
 const NONCE_BYTES = 12
 const TAG_BYTES = 16
 
-/** Seals text for one purpose, so that a sealed value is of no use in another's place. */
+/**
+ * Seals text for one purpose, so that a sealed value is of no use in another's place.
+ *
+ * Externals:
+ * - Key file: reads
+ */
 export class TokenCipher {
   constructor(private readonly keyFilePath: string) {}
 

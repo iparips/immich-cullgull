@@ -37,6 +37,17 @@ interface ConnectorParts {
   accounts: AccountRepository
 }
 
+/**
+ * Builds the Posts page's server with all it needs, and brings the database up to date.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Pixelfed API: reads, writes
+ * - Posting database: reads, writes
+ * - Key file: reads
+ * - Prepared pictures folder: reads, writes
+ * - Built page files: reads
+ */
 export class PostingServerFactory {
   /** Runs PostingSchema.migrate first. */
   static build(parts: PostingParts): PostingServer {

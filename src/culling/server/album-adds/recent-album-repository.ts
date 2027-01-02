@@ -5,7 +5,12 @@ import { ConcurrencyLimiter } from '../../../shared/concurrency'
 /** More than the menu shows, since it leaves out those that hold the photos already. */
 const MOST_KEPT = 10
 
-/** The albums this page last added to, one ID per line in a file, kept until that is deleted. */
+/**
+ * Keeps the albums this page last added to, one ID per line in a file, until that is deleted.
+ *
+ * Externals:
+ * - State folder: reads, writes
+ */
 export class RecentAlbumRepository {
   /** One at a time, or two adds that end together would each write without the other. */
   private readonly queue = new ConcurrencyLimiter(1)

@@ -1,5 +1,15 @@
 import type { PostingRoute } from './posting-route'
 
+/**
+ * Hands each API request of the Posts page to the route that answers it.
+ *
+ * Externals:
+ * - Immich API: reads, writes
+ * - Pixelfed API: reads, writes
+ * - Posting database: reads, writes
+ * - Key file: reads
+ * - Prepared pictures folder: reads, writes
+ */
 export class PostingRoutes {
   constructor(private readonly routes: readonly PostingRoute[]) {}
 

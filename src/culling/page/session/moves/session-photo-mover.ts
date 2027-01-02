@@ -7,6 +7,13 @@ import { PhotoMove } from './photo-move'
 import { MoveReport } from './move-report'
 import type { MoveSender } from './move-sender'
 
+/**
+ * Trashes or archives photos of the open album, then shows what moved.
+ *
+ * Externals:
+ * - Cullgull's server: reads, writes
+ * - Browser localStorage: writes
+ */
 export class SessionPhotoMover {
   constructor(
     private readonly moveSender: MoveSender,

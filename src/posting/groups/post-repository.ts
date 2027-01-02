@@ -31,7 +31,12 @@ interface PhotoRow {
   alt_text: string
 }
 
-/** Every group ever found, with the text typed for it, kept in the database. */
+/**
+ * Keeps every group ever found, with the text typed for it, in the database.
+ *
+ * Externals:
+ * - Posting database: reads, writes
+ */
 export class PostRepository {
   constructor(private readonly database: SqlDatabase) {}
 
