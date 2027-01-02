@@ -46,6 +46,6 @@ Arrows: uses-relationship (client to supplier). Each says what for, then the tec
 
 Colours: Green: built, at least in part. Purple: a later milestone. Grey: a person, or an outside system.
 
-- Of posting, the sign-in to Pixelfed, the groups with their text, making groups from loose photos, and publishing them are built. Mistral so far only summarises screenshots, for culling.
+- Of posting, the sign-in to Pixelfed, the groups with their text, making groups from loose photos, and publishing them are built. Mistral writes their text, and summarises screenshots for culling.
 - Instagram fetches photos from an address, while Pixelfed takes uploads. So only Instagram makes part of Cullgull face the internet.
 - [2-pixelfed-facts.md](2-pixelfed-facts.md) has every request to Pixelfed.
