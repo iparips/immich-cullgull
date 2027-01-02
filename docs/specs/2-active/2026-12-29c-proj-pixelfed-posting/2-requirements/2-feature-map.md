@@ -1,6 +1,6 @@
 ---
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Feature Map
@@ -29,5 +29,5 @@ The first release is built in this order, per [P1](4-decisions.md#p1-into-which-
 - The Settings page: Publishing adds it, empty. Settings brings the key, the album, the tag pattern and the sign-in, Queue and schedule the posting times, and Suggested text and Inbox Mistral's tick.
 - The buttons on a group's page: "Publish now" comes with Publishing, and "Approve for publication" with Queue and schedule.
 - What needs the user: each feature shows its own problems on the group they concern. The Inbox gathers them in one list, so a feature built before it does without.
-- Photos given a published tag: the History counts them, until the Inbox lists them.
+- Photos given a published tag: the History counts them. They are in no group, so Ungrouped and the Inbox count them too.
 - The culling grid: [Shared grid](../6-work-items/8-shared-grid/index.md) moves what both sides use to shared code, before Ungrouped. It is enabling work, which the user does not see, so it is not in the table.
