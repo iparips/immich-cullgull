@@ -53,7 +53,6 @@ flowchart LR
     Images --> Photos
 
     classDef built fill:#1b5e20,stroke:#81c784,color:#ffffff
-    classDef proposed fill:#8a3b00,stroke:#ffb74d,color:#ffffff
     classDef later fill:#4a148c,stroke:#ce93d8,color:#ffffff
     class CullingPage,PostsPage,Culling,Routes,Accounts,PixelfedClient,Store,ImmichClient,MistralClient,Grid,Groups,Photos,Publishing,Settings,Drafting,Queue,Schedule built
     class Images,InstagramClient,Alerts later
@@ -61,9 +60,9 @@ flowchart LR
 
 Arrows: uses-relationship (client to supplier).
 
-Colours: Green: built, at least in part. Orange: required, not designed. Purple: a later milestone. The pale boxes only show which folder a package is in.
+Colours: Green: built, at least in part. Purple: a later milestone. The pale boxes only show which folder a package is in.
 
-- Only key packages are drawn. The names of the orange and purple ones are suggestions, which their features' designs settle.
+- Only key packages are drawn. The names of the purple ones are suggestions, which their features' designs settle.
 - "photo-grid and keyboard" are two packages. photo-grid draws the grid, its selection and its right-click menu, and keyboard runs a page's shortcuts. [Shared grid](../6-work-items/8-shared-grid/1-design/2-design.md) designs both.
 - "groups" stands for groups, rules, posts-view and posting's own immich package, and "publishing" for publishing and deliveries, as the designs name them. posts-view and groups also read deliveries, to tell which groups and photos were published. The diagram leaves that arrow out. drafting stands for suggestions and drafting, and posts-view and publishing read suggestions too.
 - Grouping from the Ungrouped page adds writing tags to groups, as [its design](../6-work-items/5-ungrouped/2-design/3-tagging.md) says.

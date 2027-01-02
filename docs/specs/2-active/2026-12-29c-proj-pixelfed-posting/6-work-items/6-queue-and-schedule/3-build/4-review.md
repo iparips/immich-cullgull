@@ -72,7 +72,7 @@ Rejected: the design asks for that order, and the page turns the button off with
 | Spec delta        | Build-1, Build-2 and Build-3. The rest matches the design, or a departure the handoff gives a sound reason for              |
 | Unrequested edits | Pass: none found in the diff from 6bd7ea9                                                                                   |
 | New branch tests  | Build-4. See [the coverage](5-review-test-coverage.md)                                                                      |
-| Comments          | Build-5. Otherwise a pass for code. One legend in the project's docs is under Open Questions                                |
+| Comments          | Build-5. Otherwise a pass for code. One stale legend in the project's docs was fixed after it                               |
 | Leftovers         | Pass: no TODOs, debug logging or local paths                                                                                |
 | Rules             | Build-6. Otherwise a pass, read against the code-generation and code-unit-tests skills                                      |
 | Repo rules        | Not applicable: the repo names no repo_review_rules                                                                         |
@@ -86,8 +86,7 @@ This review opened no browser, and called no real Immich, Mistral or Pixelfed.
 
 ### Open Questions
 
-- The legend of the diagram in [4-components.md](../../../4-architecture/4-components.md) still names orange, which no box has now. It was outside what this review may write.
-- The [project's index](../../../index.md) still says that this review is owed, for the same reason.
+None. The legend in [4-components.md](../../../4-architecture/4-components.md) and the rows in the [project's index](../../../index.md) were brought up to date after the review.
 
 ### Pre-existing
 
