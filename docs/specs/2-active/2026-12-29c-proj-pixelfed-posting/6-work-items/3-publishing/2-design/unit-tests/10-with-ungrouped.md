@@ -13,7 +13,7 @@ Test file: src/posting/deliveries/tests/published-uploads.test.ts
 
 ```text
 post published by its second attempt: holds the photos of that attempt, and not one only the first uploaded
-photo in two published posts: findLastTime gives the newer time
+photo in two published posts: buildLastTimes gives the newer time
 post unknown, with uploads: is not published, and its photos have no time
 ```
 

@@ -21,7 +21,7 @@ What each page shows and says. The [wireframes](wireframes/01-index.md) draw the
 
 - #/history is the History with its newest post open, and #/history/12 opens the post whose ID is 12. #/settings is Settings.
 - PageBar (Posting) gains History and Settings, and marks the page shown.
-- #/groups/12 turns into #/history/12 once that post is published, with window.location.replace. history.replaceState would not do: a browser then fires no hashchange, which the page follows, though happy-dom does. Back then leads to the page before it, not to a group that is gone.
+- #/groups/12 turns into #/history/12 once that post is published, with history.replaceState. A browser then fires no hashchange, which the page follows, so the page dispatches one itself. The gate's security check refuses window.location.replace with an address made at run time. Back then leads to the page before it, not to a group that is gone.
 
 ## The End Of A Group's Page
 
@@ -74,7 +74,7 @@ The open post comes first:
 - Its caption, as sent, and "Open on Pixelfed".
 - When photos have its tag and were not posted, in orange: "{n} more photos have this tag, and were not posted. To post them, group them under Ungrouped." For one: "1 more photo has this tag, and was not posted. To post it, group it under Ungrouped."
 
-A row for each other post follows, with its name as a link, and "{n} photos, {day}". The heading over them is "Earlier" when the newest post is open, and "Other posts" when another is.
+A row for each other post follows, with its name as a link, and "{n} photos, {day}". The heading over them is "Earlier" when the newest post is open, and "Other posts" when another is, or none.
 
 - With nothing published it says "Nothing published yet."
 - An address whose post is not in the History says "This post is not in the History." above the rows.

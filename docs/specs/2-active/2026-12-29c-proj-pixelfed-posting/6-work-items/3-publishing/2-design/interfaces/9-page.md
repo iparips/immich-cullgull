@@ -53,23 +53,23 @@ export interface Publishing {
   sentPhotos: readonly GroupPhotoView[]
   askToConfirm: () => void
   cancel: () => void
-  confirm: () => void
+  /** Sends to the account that the confirmation named. */
+  confirm: (account: PageAccount) => void
   checkAgain: () => void
 }
-export function usePublishing(
-  posts: Posts, group: GroupView, account: PageAccount, limits: ServerLimits,
-): Publishing {}
+export function usePublishing(posts: Posts, group: GroupView, limits: ServerLimits): Publishing {}
 
-/** Turns the address of a group in the history into that of its post there. App calls it. */
+/** Turns the address of a group in the history into that of its post there. CurrentPage calls it. */
 export function useMoveToHistory(address: PageAddress, view: PostsView | null): void {} // sending/use-move-to-history.ts, new
 
 /** Selects nothing of a locked group. */
 export function useGroupPhotos(posts: Posts, group: GroupView): GroupPhotosState {} // use-group-photos.ts, same signature
 ```
 
-- usePublishingPoll lays the answer over the view when each group has the state shown. Otherwise it reads the view.
+- usePublishingPoll lays the answer over the view when each group has the state shown. Otherwise it reads the view. It drops an answer that the view changed under.
 - usePublishing takes sentPhotos from PostChecker.listSentPhotos (Posting).
-- useMoveToHistory uses window.location.replace.
+- useMoveToHistory uses history.replaceState, then dispatches a hashchange, as [the pages](../07-pages.md#addresses-and-the-bar) say.
+- GroupDeliveries (Posting, new), in sending/group-deliveries.ts, compares an answer with the view and lays it over.
 
 ## Words
 
@@ -89,22 +89,25 @@ export class DeliveryLine { // views/sending/delivery-line.ts, new
 
 ## Views
 
-| File in src/posting/page/views | Component     | Props                                                                                    |
-|--------------------------------|---------------|------------------------------------------------------------------------------------------|
-| sending/publish-row.tsx        | PublishRow    | group, account, publishing, hasProblem, isReordering, times. New                         |
-| sending/publish-dialog.tsx     | PublishDialog | group, account, limits, publishing. New                                                  |
-| history/history-page.tsx       | HistoryPage   | history, openId: number or null, times. New                                              |
-| history/history-post.tsx       | HistoryPost   | post: PublishedPostView, times. New                                                      |
-| history/earlier-posts.tsx      | EarlierPosts  | posts: readonly EarlierPostView[], times. New                                            |
-| settings-page.tsx              | SettingsPage  | None. New                                                                                |
-| page-bar.tsx                   | PageBar       | No new one. Marks the page of address                                                    |
-| group-pages/group-page.tsx     | GroupPage     | Gains account and times, which it passes on                                              |
-| group-pages/group-editor.tsx   | GroupEditor   | Gains account and times. Calls usePublishing, and ends with PublishRow                   |
-| group-pages/group-photos.tsx   | GroupPhotos   | Gains isLocked and times                                                                 |
-| group-pages/photo-card.tsx     | PhotoCard     | Gains isLocked and times. Shows EarlierPosts over the picture                            |
-| group-pages/caption-box.tsx    | CaptionBox    | Gains isLocked                                                                           |
-| group-pages/saved-text-box.tsx | SavedTextBox  | Gains isReadOnly                                                                         |
-| group-pages/group-list.tsx     | GroupList     | No new one. Adds DeliveryLine.describeShortly to a row, in orange when failed or unknown |
+| File in src/posting/page/views | Component         | Props                                                                                    |
+|--------------------------------|-------------------|------------------------------------------------------------------------------------------|
+| sending/publish-row.tsx        | PublishRow        | group, account, publishing, hasProblem, isReordering, times. New                         |
+| sending/publish-dialog.tsx     | PublishDialog     | group, account, limits, publishing. New. GroupEditor renders it                          |
+| sending/confirmation-lines.ts  | ConfirmationLines | A class with the words of the confirmation. New                                          |
+| history/history-page.tsx       | HistoryPage       | history, openId: number or null, times. New                                              |
+| history/history-post.tsx       | HistoryPost       | post: PublishedPostView, times. New                                                      |
+| history/earlier-posts.tsx      | EarlierPosts      | posts: readonly EarlierPostView[], times. New                                            |
+| settings-page.tsx              | SettingsPage      | None. New                                                                                |
+| page-bar.tsx                   | PageBar           | No new one. Marks the page of address                                                    |
+| group-pages/group-page.tsx     | GroupPage         | Gains account and times, which it passes on                                              |
+| group-pages/group-editor.tsx   | GroupEditor       | Gains account and times. Calls usePublishing, and ends with PublishRow and PublishDialog |
+| group-pages/group-photos.tsx   | GroupPhotos       | Gains isLocked and times                                                                 |
+| group-pages/photo-card.tsx     | PhotoCard         | Gains isLocked and times. Shows EarlierPosts over the picture                            |
+| group-pages/caption-box.tsx    | CaptionBox        | Gains isLocked                                                                           |
+| group-pages/saved-text-box.tsx | SavedTextBox      | Gains isReadOnly                                                                         |
+| group-pages/group-list.tsx     | GroupList         | No new one. Adds DeliveryLine.describeShortly to a row, in orange when failed or unknown |
+| group-pages/group-heading.tsx  | GroupHeading      | The heading and buttons of GroupEditor, moved out of it. New                             |
+| current-page.tsx               | CurrentPage       | The page of the address, moved out of App. New                                           |
 
-- App (Posting) passes GroupPage the account of useConnection (Posting) and its times. Without an account there are no limits, and so no GroupPage.
+- App (Posting) passes the account of useConnection (Posting) and its times through CurrentPage. The account is null until it is read, and "Publish now" is disabled meanwhile.
 - PhotoCard gets a null onSelect while isLocked, as it does while reordering. "Take out of the group", "Reorder" and "Refresh" are disabled by what they have already.

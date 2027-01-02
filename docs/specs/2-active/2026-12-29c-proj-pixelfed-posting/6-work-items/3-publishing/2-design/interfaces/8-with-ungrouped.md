@@ -17,8 +17,8 @@ export class PublishedUploads {
   isPublished(postId: number): boolean {}
   /** Whether the post that was published held the photo. */
   isHeldBy(postId: number, assetId: string): boolean {}
-  /** ISO time of the newest post that held it. Null when none did. */
-  findLastTime(assetId: string): string | null {}
+  /** ISO time of each photo's newest post, by its ID. */
+  buildLastTimes(): ReadonlyMap<string, string> {}
 }
 
 // src/posting/wire/models/published-photo.ts, new
@@ -52,7 +52,7 @@ export class GroupingChecker {
 /** Puts a group's tag on photos, and takes the tags of published groups off. */
 export class GroupRegrouper {
   constructor(tagger: GroupTagger, posts: PostRepository, deliveries: DeliveryRepository) {}
-  /** What changed is the new tag's alone, for "Undo" to send back. */
+  /** What changed is the new tag's alone, for "Undo" to send back. What Immich refused is of both. */
   regroup(tagName: string, assetIds: readonly string[]): Promise<TagChange> {}
 }
 
@@ -65,6 +65,7 @@ export class GroupChanger {
 
 - GroupingChecker.checkNewGroup and GroupingChecker.checkAdding (Posting) take a photo that LoosePhotoReader.listPhotos or LoosePhotoReader.listPublished gives.
 - GroupRegrouper.regroup (Posting, new) finds the old tags by what the last read saved. It then calls GroupTagger.tag (Posting), and GroupTagger.untagWithTagsBelow for each old tag, without the photos the first call refused.
+- GroupingChecker.checkAdding, GroupingChecker.checkTakingOut and GroupingChecker.checkUndo refuse a closed group before they look at its photos.
 - PostsView (Posting) gains publishedPhotos: readonly PublishedPhoto[], empty without limits.
 - PublishedUploads is made afresh for each call from DeliveryRepository.listDeliveries (Posting, new).
 
@@ -101,8 +102,8 @@ export class GroupNameHint {
 |------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | ungrouped-page.tsx                             | Gains times. Gives useUngroupedGrid the shown photos, and the menu the groups that are not locked |
 | ungrouped-toolbar.tsx                          | Gains shown: ShownPhotos, for the tick                                                            |
-| loose-photos.tsx                               | Gains publishedTimes and times. LABELS_HEIGHT grows by a line while published photos show         |
+| loose-photos.tsx                               | Gains shown and times. The room under each picture grows by two lines while published photos show |
 | loose-photo-cell.tsx                           | Gains publishedDay: string or null, as the child of PhotoCell (Shared)                            |
 | group-dialog.tsx                               | Gains history. "Group" is disabled for a tag of a locked group or of a published post             |
 
-App (Posting) passes UngroupedPage its times. useUngroupedGrid (Posting) does not change.
+CurrentPage (Posting) passes UngroupedPage its times. useUngroupedGrid (Posting) does not change.

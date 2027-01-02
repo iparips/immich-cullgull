@@ -52,7 +52,7 @@ A group is closed while DeliveryRepository.isLocked (Posting, new) says so: publ
 ## On The Page
 
 - The toolbar of Ungrouped gains the tick "Show published" before "Thumbnail size". It is off each time the page is opened. Unticking it drops the published photos from the selection.
-- With it ticked, the published photos take their place by time among the others. Each says "Published {day}" under its picture.
+- With it ticked, the published photos take their place by time among the others. Each says "Published {day}" under its picture, on two lines when the picture is narrow.
 - The number in the bar leaves published photos out, ticked or not.
 - With no loose photo and the tick off, the toolbar stays when there are published photos, so that the tick is within reach.
 - "Add to {title}" in the menu lists the groups that are not closed.

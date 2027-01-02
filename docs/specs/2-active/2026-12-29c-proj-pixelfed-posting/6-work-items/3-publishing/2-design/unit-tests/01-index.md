@@ -24,6 +24,6 @@ Every test runs in Vitest. None calls a real Immich or Pixelfed. Where a heading
 - Every test but those of the page opens with `// @vitest-environment node`. Under happy-dom, the default, node:sqlite does not load, and a form loses its file's name.
 - openTestDatabase, aFoundGroup, aFoundPhoto, aPixelfedAccount, aKeyFile and aGroupView, which are there already.
 - a-publishing-side.ts, new: `aPublishingSide(database, fetchFn, nowFn)` builds the real publisher and checker over one database, with an account saved, and a PreparedPhotoReader that gives fixed bytes, after running what the test gives it.
-- happy-dom fires no cancel event on Escape, and keeps an entry for window.location.replace. So Escape in the dialog, and Back after a group moved to the History, are checked in the browser trial. Building it twice on one database is a restart.
+- happy-dom fires no cancel event on Escape, and may keep a history entry that a browser drops. So Escape in the dialog, and Back after a group moved to the History, are checked in the browser trial. Building it twice on one database is a restart.
 
 The fake server's rules come from [2-pixelfed-facts.md](../../../../4-architecture/2-pixelfed-facts.md). The tests that count its posts are the proof that no path posts twice.

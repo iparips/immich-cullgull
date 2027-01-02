@@ -38,3 +38,4 @@ Active.
 - [wireframes/01-index.md](2-design/wireframes/01-index.md) - each state of a group's page, Groups, the History, Settings and "Show published"
 - [1-prompt.md](3-build/1-prompt.md) - starts the build session
 - [2-review-prompt.md](3-build/2-review-prompt.md) - starts the build's review session
+- [3-handoff-to-review.md](3-build/3-handoff-to-review.md) - what the build changed from the design, and what was checked
