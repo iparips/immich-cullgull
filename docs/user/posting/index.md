@@ -1,6 +1,6 @@
 # Posting to Pixelfed
 
-The Posts page publishes groups of your photos to Pixelfed, when you press a button. Mistral can write their text for you to correct. It is optional, and works only on the computer Cullgull runs on.
+The Posts page publishes groups of your photos to Pixelfed, at once or on a schedule. Mistral can write their text for you to correct. It is optional, and works only on the computer Cullgull runs on.
 
 ## Setting It Up
 
@@ -11,10 +11,10 @@ The Posts page publishes groups of your photos to Pixelfed, when you press a but
 
 ## Connecting Your Account
 
-Type your server's address, such as pixelfed.example, and press "Connect". Approve access on your server, and you return to the Posts page. It shows your username and the day access expires, in your browser's time zone, usually a year away.
+Type your server's address, such as pixelfed.example, and press "Connect". Approve access on your server, and you return to the Posts page. It shows your username and the day access expires, in the time zone you chose under Settings, or else your browser's, usually a year away.
 
 - From 14 days before that day, the page asks you to connect again.
-- Connecting another account replaces the first.
+- Connecting another account replaces the first. If groups are queued, the Queue pauses, so that nothing goes to the new account unasked. Press "Resume" to post them there.
 - Some servers review new apps first. The page says so, and an administrator there has to approve Cullgull before you can connect. Press "Connect" again at any time to check. If the administrator deleted Cullgull instead, delete state/posting/posting.sqlite and run `make restart` to register again. This also deletes your captions and alt text, so copy them first. Published groups then show as new, so do not publish them twice.
 
 Anyone using this computer can open the page, since it has no login.
@@ -98,6 +98,20 @@ On a group's page, press "Publish now". Check the account and the number of phot
 - Photos you tag with it later are not posted. Nor are those past the number your server takes. The History says how many there are. They are under Ungrouped. Group them again, and the old tag comes off.
 - A photo can go out again in another group. That group's page shows the day of each earlier post, with a link to it.
 
+## Posting on a Schedule
+
+1. Under Settings, tick the days to post on, and choose a time and a time zone.
+2. On a group's page, press "Approve for publication". It joins the end of the Queue, and the next group opens.
+3. At each posting time the first group in the Queue goes out. The page can be closed.
+
+Your computer has to be awake, and Cullgull running. If it was off, one group goes out when it is back, however many posting times passed.
+
+- Drag a group in the Queue, or use its menu, to change the order. The dates belong to the places, so they follow.
+- "Pause" stops the schedule and keeps the order. "Publish now" still works.
+- You can go on changing the text and the order of a queued group. If it is next, it waits until you have left it alone for five minutes.
+- If its photos change, it leaves the Queue, and its page says why. Approve it again.
+- A posting time keeps its clock time when daylight saving changes. A time that is skipped that day goes out as the clock jumps, and one that comes twice goes out the first time.
+
 ## The History
 
 It holds every published post, with its caption as it was sent, and a link to it on Pixelfed. Its pictures come from Immich, so a photo you delete there is missing here.
@@ -111,10 +125,17 @@ A post stays unknown while Cullgull cannot be sure, since a late post is better 
 
 If "Check again" keeps saying it is not sure, look at your account on Pixelfed.
 
+At a posting time nobody is there to press a button, so the Queue does this by itself:
+
+- Immich or your server cannot be reached: it tries again after 5 minutes, 30 minutes and 2 hours. Then the group stays first, and goes out at the next posting time.
+- Your server refuses the post: the group goes back to Groups with the reason. Nothing else goes out at that time.
+- The answer is lost: it looks for the post at the same times, and sends the group again only when it is sure there is none. If it never is, the group goes back to Groups as unknown.
+- Access has ended: the Queue pauses until you connect again.
+
 ## What Is Kept
 
-| File                         | Holds                                                                                                                                                                | If you delete it                                                               |
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, who wrote each text, the tick for Mistral, a list of the album's photos, and the History | You connect again, and published groups show as new. Do not publish them twice |
-| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                                                                              | `make start` makes a new one, and you connect again                            |
-| state/posting/prepared/      | The JPEGs to send, until their post is published                                                                                                                     | They are made again when needed                                                |
+| File                         | Holds                                                                                                                                                                                                  | If you delete it                                                               |
+|------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| state/posting/posting.sqlite | The account, with its access encrypted, your titles, captions and alt text, who wrote each text, the tick for Mistral, a list of the album's photos, the Queue and your posting times, and the History | You connect again, and published groups show as new. Do not publish them twice |
+| secrets/posting.key          | The key to that encryption. Back it up apart from state                                                                                                                                                | `make start` makes a new one, and you connect again                            |
+| state/posting/prepared/      | The JPEGs to send, until their post is published                                                                                                                                                       | They are made again when needed                                                |
