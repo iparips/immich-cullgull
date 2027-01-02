@@ -115,6 +115,6 @@ Option 1: it is predictable, and a wrong language costs the most to correct.
 
 ## Assumptions
 
-- The tick starts on for a user whose MISTRAL_API_KEY was added for screenshots alone, as the agreed wireframes of Settings show it ticked. The first group made after the update is then sent without a question. If that is too much, the tick starts off, which changes one value.
-- Mistral's model describes pictures well enough to be worth correcting. It has only read screenshots so far. If it does not, MISTRAL_MODEL takes another that reads pictures.
-- Trending tags stay worth having while a group waits in the Queue. Pixelfed counts them over two weeks, so they change slowly. A group that waits for months may carry stale ones. Changing them at the posting time would send text nobody approved, so the remedy would be a warning on old captions.
+- The tick starts on for a user whose MISTRAL_API_KEY was added for screenshots alone, as the agreed wireframes of Settings show it ticked. If sending the first group unasked is too much, the tick starts off, which changes one value.
+- Mistral's model describes pictures well enough to be worth correcting. If it does not, MISTRAL_MODEL takes another that reads pictures.
+- Trending tags stay worth having while a group waits in the Queue. If they go stale too soon, the remedy is a warning on old captions, since nobody approves a change made at the posting time.

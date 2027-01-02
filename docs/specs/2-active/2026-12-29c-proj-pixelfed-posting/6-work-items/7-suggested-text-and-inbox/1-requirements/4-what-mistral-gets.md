@@ -34,6 +34,6 @@ The user: "the app should check for trending tags that are related to the post a
 - The hashtags include each trending tag that fits what the photos show, along with Mistral's own. One that does not fit is left out, however popular it is.
 - A trending tag that names a place, a person or an event is used only when the title or a description names it too.
 - With none that fits, the hashtags are Mistral's own.
-- When the server gives no list, the caption is written without it. The log says why, and the group does not count as failed.
+- When the server gives no list, the caption is written without it. The log says why, and the group does not count as failed. When it does give one, the log lists its tags.
 - Reading the list tells Pixelfed nothing about the group.
 - The tags are those of the day the text was written. They stay as the user approved them, even when the group goes out weeks later. "Suggest another" uses the newest.

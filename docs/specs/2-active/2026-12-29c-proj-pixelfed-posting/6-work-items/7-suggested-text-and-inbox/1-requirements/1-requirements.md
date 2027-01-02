@@ -23,10 +23,11 @@ It lists these, in this order, under "What needs you":
 |--------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------|
 | Access to Pixelfed             | It ends within 14 days, has ended, or cannot be read                                                      | Connect again   |
 | Photos in no group             | How many there are, and how many of them have a tag that fits no group                                    | Group them      |
-| Each group that needs the user | Publishing failed or is unknown, a problem stops it, Mistral failed, or there is suggested text to review | Open, or Review |
+| Each group that needs the user | Publishing failed or is unknown, Mistral failed, a problem stops it, or there is suggested text to review | Open, or Review |
 
-- Photos given the tag of a published post are in no group either, so they count in the second line. The History still says how many each post has.
+- The second line counts what the bar shows beside Ungrouped, so photos published before are left out. Photos given the tag of a published post count, and the History still says how many each post has.
 - A group has one line, with the first reason that applies, in the order of the table. A problem is anything the group's page lists, such as no caption, text over a limit, or a photo in two groups.
+- Mistral's failure is a reason while a text it was to write is still empty.
 - A group that is being published needs nobody, and has no line. Nor has one whose text Mistral is writing, unless it has a problem other than a missing caption.
 - Groups come in the order of the Groups page.
 - "Refresh" reads the album again, as on Groups. With no album chosen, the page leads to Groups to choose one.
@@ -40,29 +41,30 @@ A tick in Settings, "Suggest text for new groups with Mistral", decides whether 
 
 With the tick on, Mistral writes in the background, and no page need be open:
 
-| Moment                                                  | What it writes                                            |
-|---------------------------------------------------------|-----------------------------------------------------------|
-| A group is made under Ungrouped                         | Its caption with hashtags, and alt text for each photo    |
-| A group tagged in Immich or Lightroom is first opened   | The same. Its photos may still be being tagged until then |
-| Photos are added in Cullgull to a group it wrote for    | Alt text for those photos                                 |
-| A group it wrote for is opened with photos new to it    | Alt text for those photos                                 |
+| Moment                                                                                                 | What it writes                                                    |
+|--------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|
+| A group is made under Ungrouped                                                                        | Its caption with hashtags, and alt text for each photo            |
+| Any other group is first opened                                                                        | The same. Photos tagged in Immich may still be joining until then |
+| Photos are added in Cullgull to a group it wrote for                                                   | Alt text for those photos                                         |
+| A group it wrote for is opened with photos it has not seen, or that "Reorder" brought within the limit | Alt text for those photos                                         |
 
 - It writes alt text only for photos that will be sent, not for those past the server's limit.
 - It fills only what is empty and was never typed in. So a caption that comes back with an old tag stays, and so does a box the user emptied.
-- With the tick off, a new group starts empty and nothing is sent. Turning it on later does not send groups that were opened before.
+- With the tick off, a new group starts empty and nothing is sent. Turning it on later sends a group when it is first opened, and never one that was opened before.
 - A group from before this feature gets its text when it is next opened, if it has no caption and no alt text. One that has either waits for the button, per [D19](3-decisions.md). A published group is never sent.
 
 ### Asking For Text
 
 A button beside the caption asks Mistral, whatever the tick says. Its label follows what happened before:
 
-| Label                | When                                 |
-|----------------------|--------------------------------------|
-| Suggest with Mistral | Mistral has written nothing for it   |
-| Suggest another      | It has                               |
-| Try again            | It failed the last time              |
+| Label                | When                               |
+|----------------------|------------------------------------|
+| Suggest with Mistral | Mistral has written nothing for it |
+| Suggest another      | It has                             |
+| Try again            | It failed the last time            |
 
 - "Suggest with Mistral" and "Suggest another" replace the caption, and every alt text the user has not typed or changed. "Try again" asks for what failed.
+- "Suggest another" gives other words than the last time, for the same photos.
 - "Undo suggestion" then brings back what was there before, with its marks. Text the user changed since stays. It is offered until the next time Mistral writes for the group, or until it is published.
 - While Mistral writes, the page says so and the button is off. The user can type, change the photos or leave.
 - Without MISTRAL_API_KEY the tick and the button are off, and say why.
@@ -72,7 +74,7 @@ A button beside the caption asks Mistral, whatever the tick says. Its label foll
 - Text the user types is never replaced by itself. What is typed while Mistral writes stays, and Mistral's version of it is dropped.
 - "Publish now" sends what the page showed, and never text that arrived after. It stops any writing for that group.
 - A photo taken out while Mistral writes gets no text. A group left with no photo gets none at all.
-- If Mistral fails, or Cullgull stops while it writes, the group and the Inbox say why. Nothing is sent again by itself, since Mistral charges each time.
+- If Mistral fails, or Cullgull stops while it writes, the group and the Inbox say why. A failure comes after the two more tries that every question to Mistral gets. Then nothing is sent again by itself, since Mistral charges each time.
 
 ### Reviewing
 
@@ -98,7 +100,7 @@ A button beside the caption asks Mistral, whatever the tick says. Its label foll
 - [The wireframes](../../../3-wireframes/1-index.md#reviewing-groups) - open first, for the marks, the labels and [the Inbox](../../../3-wireframes/1-index.md#inbox)
 - src/posting/groups/group-changer.ts - open for where a group is made, and where photos join one
 - src/posting/publishing/confirmed-post-publisher.ts - open for what "Publish now" saves
-- src/shared/mistral/mistral-request-sender.ts - open when asking about a group. A question holds one text or one picture
+- src/shared/mistral/mistral-request-sender.ts - open when asking about a group. A question holds one text or one picture, and the temperature is fixed at 0, which repeats an answer
 - src/posting/page/hooks/typed-texts.ts - open when new text arrives. What the tab typed hides it
 
 ### Project
