@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ImmichError } from '../../../shared/immich'
-import { PixelfedError } from '../../pixelfed'
+import { ImmichError } from '../../../../shared/immich'
+import { PixelfedError } from '../../../pixelfed'
 import { ErrorCause } from '../error-cause'
 
 describe('ErrorCause', () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { ImmichError } from '../../../shared/immich'
-import { PostingRefusal } from '../../models/posting-refusal'
-import { PixelfedError } from '../../pixelfed'
+import { ImmichError } from '../../../../shared/immich'
+import { PostingRefusal } from '../../../models/posting-refusal'
+import { PixelfedError } from '../../../pixelfed'
 import { FailureMessages } from '../failure-messages'
 
 const server = 'https://pixelfed.example'

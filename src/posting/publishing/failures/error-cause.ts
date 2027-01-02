@@ -1,5 +1,5 @@
-import { ImmichError } from '../../shared/immich'
-import { PixelfedError } from '../pixelfed'
+import { ImmichError } from '../../../shared/immich'
+import { PixelfedError } from '../../pixelfed'
 
 export class ErrorCause {
   /** What the log may hold of an error: a status, "no answer", or the error's name. */

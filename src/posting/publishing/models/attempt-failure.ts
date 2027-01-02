@@ -1,5 +1,4 @@
-import { ErrorCause } from '../error-cause'
-import { FailureMessages } from '../failure-messages'
+import { ErrorCause, FailureMessages } from '../failures'
 import type { PublishStep } from './publish-step'
 
 /** Ends an attempt when it is certain that there is no post. */

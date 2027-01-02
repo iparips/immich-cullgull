@@ -2,7 +2,7 @@ import type { DeliveryRepository } from '../deliveries'
 import type { PreparedPhotoRepository } from '../photos'
 import type { RemotePost } from '../pixelfed/posts/models/remote-post'
 import type { PostsViewReader } from '../posts-view'
-import { ErrorCause } from './error-cause'
+import { ErrorCause } from './failures'
 import type { PublishingLogger } from './publishing-logger'
 
 /**

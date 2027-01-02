@@ -1,6 +1,6 @@
-import { ImmichError } from '../../shared/immich'
-import { PostingRefusal } from '../models/posting-refusal'
-import { PixelfedError, ServerAddress } from '../pixelfed'
+import { ImmichError } from '../../../shared/immich'
+import { PostingRefusal } from '../../models/posting-refusal'
+import { PixelfedError, ServerAddress } from '../../pixelfed'
 
 /** Why an attempt failed, in the words the page shows. */
 export class FailureMessages {
