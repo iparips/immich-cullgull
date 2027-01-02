@@ -41,11 +41,32 @@ CREATE TABLE photo (
 INSERT INTO post (tag_name, caption) VALUES ('cullgull/2026-12/trams', 'Trams at night');
 PRAGMA user_version = 3;`
 
-const TABLES = ['account', 'album_choice', 'album_photo', 'app', 'photo', 'post']
+const VERSION_4 = `${VERSION_3}
+ALTER TABLE post ADD COLUMN title TEXT;
+CREATE TABLE album_photo (
+  asset_id TEXT PRIMARY KEY,
+  position INTEGER NOT NULL,
+  photo TEXT NOT NULL
+);
+PRAGMA user_version = 4;`
+
+const TABLES = [
+  'account',
+  'album_choice',
+  'album_photo',
+  'app',
+  'attempt',
+  'delivery',
+  'photo',
+  'post',
+  'upload',
+]
 
 const readTables = (database: SqlDatabase) =>
   database
-    .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name")
+    .prepare(
+      "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    )
     .all()
     .map((row) => (row as { name: string }).name)
 
@@ -70,7 +91,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(4)
+      expect(readVersion(database)).toBe(5)
     })
 
     it('keeps the account when the database was migrated before', () => {
@@ -92,7 +113,7 @@ describe('PostingSchema', () => {
       PostingSchema.migrate(database)
 
       expect(readTables(database)).toEqual(TABLES)
-      expect(readVersion(database)).toBe(4)
+      expect(readVersion(database)).toBe(5)
       const row = database.prepare('SELECT username FROM account').get() as { username: string }
       expect(row.username).toBe('ada')
     })
@@ -109,6 +130,17 @@ describe('PostingSchema', () => {
         caption: 'Trams at night',
         title: null,
       })
+    })
+
+    it('adds the tables of deliveries, and keeps a post, when the database is at version 4', () => {
+      const database = openEmptyDatabase()
+      database.exec(VERSION_4)
+
+      PostingSchema.migrate(database)
+
+      expect(readTables(database)).toEqual(TABLES)
+      const row = database.prepare('SELECT tag_name, caption FROM post').get() as object
+      expect({ ...row }).toEqual({ tag_name: 'cullgull/2026-12/trams', caption: 'Trams at night' })
     })
 
     it('leaves the version and the tables as they were when a migration fails half-way', () => {
