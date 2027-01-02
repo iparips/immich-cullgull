@@ -1,0 +1,115 @@
+---
+created: 2027-01-02
+updated: 2027-01-02
+---
+
+# Interfaces: Page
+
+```typescript
+// src/posting/page-api/posts-api.ts
+export class PostsApi { // all new
+  openGroup(postId: number): Promise<PostsView> {}
+  suggest(postId: number, texts: SuggestionRequest): Promise<PostsView> {}
+  undoSuggestion(postId: number): Promise<PostsView> {}
+  readSuggestions(): Promise<GroupProgress[]> {}
+  saveSuggests(isOn: boolean): Promise<PostsView> {}
+}
+```
+
+## src/posting/page/inbox
+
+```typescript
+/** href is null for the line that connects again. */
+export interface InboxStep { label: string; href: string | null } // inbox-line.ts
+export class InboxLine {
+  constructor(
+    readonly title: string,
+    /** Null when the title says it all. */
+    readonly reason: string | null,
+    readonly step: InboxStep,
+    /** The photo to show, for a group. */
+    readonly pictureKey: string | null = null,
+  ) {}
+}
+export class GroupReason { // group-reason.ts
+  constructor(readonly text: string, readonly isReview: boolean) {}
+}
+export class GroupReasonFinder { // group-reason-finder.ts
+  constructor(limits: ServerLimits) {}
+  /** The first thing that needs the user. Null when nothing does. */
+  find(group: GroupView): GroupReason | null {}
+}
+export class InboxLister { // inbox-lister.ts
+  constructor(limits: ServerLimits, times: ZonedTimes) {}
+  /** account is null until it is read. */
+  listLines(view: PostsView, account: PageAccount | null): InboxLine[] {}
+}
+```
+
+The rules index exports PostProblems, for GroupReasonFinder.
+
+## src/posting/page
+
+```typescript
+export class ReviewPlace { // review-place.ts, static
+  /** Such as 1 of 3 groups to review. Null when this one is not to review. */
+  static describe(groups: readonly GroupView[], postId: number): string | null {}
+}
+export class AccessLine { // access-line.ts, static. Takes STATUS_LINES out of account-summary.tsx
+  static describe(account: PageAccount, times: ZonedTimes): string {}
+}
+```
+
+## Hooks, in src/posting/page/hooks
+
+```typescript
+export class TypedTexts { // typed-texts.ts
+  /** Drops each typed text of the post that equals the one sent. */
+  forget(postId: number, sent: SuggestionRequest): TypedTexts {} // new
+}
+export interface TypedTextsState { forget: (postId: number, sent: SuggestionRequest) => void } // gains it
+export interface Posts { // use-posts.ts, gains
+  /** Sends the texts on the screen. Throws when the server refuses. */
+  suggest: (group: GroupView) => Promise<void>
+  undoSuggestion: (postId: number) => Promise<void>
+  /** Shows what the server did. Never throws. */
+  openGroup: (postId: number) => void
+  saveSuggests: (isOn: boolean) => Promise<void>
+}
+export type PageAddress = { page: 'inbox' } // use-address.ts, gains it
+export class GroupSuggestions { // suggesting/group-suggestions.ts
+  constructor(progress: readonly GroupProgress[]) {}
+  hasProgressOf(view: PostsView): boolean {}
+}
+/** Was usePublishingPoll. */
+export function useProgressPoll(api: PostsApi, view: PostsView | null, reading: Reading): void {} // sending/use-progress-poll.ts
+/** Tells the server that the group is open, again when its photos or their order change. */
+export function useOpenedGroup(posts: Posts, group: GroupView): void {} // suggesting/use-opened-group.ts
+export interface Suggesting { // suggesting/use-suggesting.ts
+  isSending: boolean
+  refusal: string | null
+  suggest: () => void
+  undo: () => void
+}
+export function useSuggesting(posts: Posts, group: GroupView): Suggesting {}
+```
+
+## Views, in src/posting/page/views
+
+```typescript
+export function InboxPage(props: InboxPageProps): ReactNode {} // inbox-pages/inbox-page.tsx
+interface InboxPageProps { posts: Posts; view: PostsView; connection: Connection; lines: readonly InboxLine[] }
+export function SuggestionRow(props: SuggestionRowProps): ReactNode {} // suggesting/suggestion-row.tsx
+interface SuggestionRowProps { posts: Posts; group: GroupView; hasKey: boolean; isDisabled: boolean }
+export function SettingsPage(props: { posts: Posts; mistral: MistralView }): ReactNode {} // gains both
+```
+
+| Changed      | Gains                                                                      |
+|--------------|----------------------------------------------------------------------------|
+| App          | Builds the lines with InboxLister, for PageBar and CurrentPage             |
+| PageBar      | inboxCount: number                                                         |
+| CurrentPage  | lines and connection, and the cases inbox and settings                     |
+| GroupEditor  | view: PostsView, for ReviewPlace and hasKey. CurrentPage already passes it |
+| GroupHeading | reviewPlace: string or null                                                |
+| CaptionBox   | mistral: MistralView and isReordering: boolean, for SuggestionRow          |
+| SavedTextBox | isSuggested: boolean, from CaptionBox and PhotoCard                        |

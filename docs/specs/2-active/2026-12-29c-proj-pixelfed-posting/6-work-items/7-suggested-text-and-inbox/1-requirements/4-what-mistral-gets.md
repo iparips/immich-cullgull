@@ -14,6 +14,7 @@ Part of the [requirements](1-requirements.md): what is sent for a group, and wha
 - Each photo's description from Immich, where it has one. It is read each time text is asked for, so a later change counts from the next time.
 - For a caption, the alt text of its photos, the user's own included.
 - For a caption, the tags that are trending on the connected Pixelfed server.
+- For "Suggest another", the text Mistral wrote last, so that it can say it in other words.
 - Nothing else Immich knows, such as tags, the map position or the names of recognised faces.
 
 It uses MISTRAL_API_KEY and MISTRAL_MODEL from .env, as summarising screenshots does. README.md says what is sent, and when.
