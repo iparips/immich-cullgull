@@ -37,6 +37,7 @@ export class PublishController {
   /** Answers once the attempt is saved. The rest goes on without the page. */
   private async publish(request: Request, postId: number): Promise<Response> {
     await this.services.publisher.publish(postId, await PublishRequestReader.read(request))
+    this.services.queue.remove(postId)
     return Response.json(this.readView(), { status: ACCEPTED })
   }
 

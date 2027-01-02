@@ -11,7 +11,9 @@ import type {
 import type { PreparedPhotoReader, PreparedPhotoRepository } from '../../photos'
 import type { PostsViewReader } from '../../posts-view'
 import type { ConfirmedPostPublisher, UnknownPostChecker } from '../../publishing'
-import type { SuggestionSettings } from '../../settings'
+import type { QueueRepository, QueueSwitch, QueueViewReader } from '../../queue'
+import type { QueueApprover } from '../../schedule'
+import type { PostingTimesRepository, SuggestionSettings } from '../../settings'
 import type { SuggestionRepository, TextRepository } from '../../suggestions'
 
 /** What answering about the groups needs. */
@@ -33,4 +35,9 @@ export interface PostServices {
   suggestions: SuggestionRepository
   suggestionSettings: SuggestionSettings
   drafter: GroupDrafter
+  queue: QueueRepository
+  queueSwitch: QueueSwitch
+  queueView: QueueViewReader
+  approver: QueueApprover
+  postingTimes: PostingTimesRepository
 }

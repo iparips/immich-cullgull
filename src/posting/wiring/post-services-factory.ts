@@ -1,10 +1,3 @@
-import {
-  AlbumReader,
-  AssetSearcher,
-  ImageReader,
-  ImmichRequestSender,
-  PhotoTagger,
-} from '../../shared/immich'
 import { type AccountRepository, LimitsRefresher } from '../accounts'
 import {
   AlbumImporter,
@@ -15,24 +8,18 @@ import {
   LoosePhotoReader,
 } from '../groups'
 import type { ImportListener } from '../groups/models/import-listener'
-import { GroupReader, GroupTagger, PostTagReader } from '../immich'
-import { PhotoPreparer, PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
+import { PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import { LimitsReader, type PixelfedRequestSender } from '../pixelfed'
 import { PostsViewReader, type ViewStores } from '../posts-view'
 import { TagPattern } from '../rules'
+import type { SchedulePulse } from '../schedule'
 import type { PostServices } from '../server'
 import { DraftingFactory } from './drafting-factory'
+import { type ImmichReaders, ImmichReadersFactory } from './immich-readers-factory'
 import type { PostingParts } from './posting-parts'
 import { PublishingFactory } from './publishing-factory'
+import { ScheduleFactory } from './schedule-factory'
 import { StoresFactory } from './stores-factory'
-
-interface ImmichReaders {
-  albums: AlbumReader
-  groups: GroupReader
-  tagger: GroupTagger
-  images: ImageReader
-  preparer: PhotoPreparer
-}
 
 interface GroupParts {
   immich: ImmichReaders
@@ -42,8 +29,20 @@ interface GroupParts {
   pattern: TagPattern
 }
 
+interface SavedParts {
+  accounts: AccountRepository
+  stores: ViewStores
+  reconciler: ImportListener
+  limits: LimitsRefresher
+}
+
+export interface PostSideParts {
+  services: PostServices
+  pulse: SchedulePulse
+}
+
 /**
- * Builds the services that the controllers for groups and photos call.
+ * Builds the services that the controllers for groups and photos call, and the schedule.
  *
  * Externals:
  * - Immich API: reads, writes
@@ -58,30 +57,33 @@ export class PostServicesFactory {
     parts: PostingParts,
     accounts: AccountRepository,
     sender: PixelfedRequestSender,
-  ): PostServices {
-    const groupParts = PostServicesFactory.buildGroupParts(parts, accounts)
-    const { immich, stores, loosePhotos, pattern } = groupParts
+  ): PostSideParts {
+    const { stores, queueParts } = StoresFactory.buildStores(parts, accounts)
     const limits = new LimitsRefresher(accounts, new LimitsReader(sender))
-    const services = {
+    const { reconciler } = queueParts
+    const built = PostServicesFactory.buildServices(parts, { accounts, stores, reconciler, limits })
+    const { importer, ...services } = built
+    const drafter = DraftingFactory.build({ ...parts, ...services, stores, accounts, sender })
+    const publishing = PublishingFactory.build({ ...services, accounts, sender })
+    const scheduleParts = { ...services, queueParts, publishing, importer, accounts }
+    const { approver, pulse } = ScheduleFactory.build(scheduleParts)
+    return { services: { ...services, ...publishing, ...queueParts, drafter, approver }, pulse }
+  }
+
+  private static buildServices(
+    parts: PostingParts,
+    { accounts, stores, reconciler, limits }: SavedParts,
+  ) {
+    const pattern = new TagPattern()
+    const immich = ImmichReadersFactory.build(parts, pattern)
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
+    const groupParts = { immich, stores, listener: reconciler, loosePhotos, pattern }
+    return {
       ...PostServicesFactory.buildGroupServices(groupParts, limits),
       viewReader: new PostsViewReader(accounts, stores, pattern, loosePhotos),
       ...PostServicesFactory.buildPhotoServices(parts.repoRoot, immich),
       logger: parts.logger,
       ...StoresFactory.buildKeepers(parts.database, stores),
-    }
-    const drafter = DraftingFactory.build({ ...parts, ...services, stores, accounts, sender })
-    return { ...services, drafter, ...PublishingFactory.build({ ...services, accounts, sender }) }
-  }
-
-  private static buildGroupParts(parts: PostingParts, accounts: AccountRepository): GroupParts {
-    const pattern = new TagPattern()
-    const { stores, queueParts } = StoresFactory.buildStores(parts, accounts)
-    return {
-      immich: PostServicesFactory.buildImmichReaders(parts, pattern),
-      stores,
-      listener: queueParts.reconciler,
-      loosePhotos: new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries),
-      pattern,
     }
   }
 
@@ -96,6 +98,7 @@ export class PostServicesFactory {
     const importer = new AlbumImporter(immich.groups, stores, Date.now, listener)
     const checker = new GroupingChecker(posts, loosePhotos, pattern, deliveries)
     return {
+      importer,
       refresher: new GroupRefresher(importer, limitsRefresher),
       groupChanger: new GroupChanger(checker, posts, { tagger, regrouper }, importer),
       posts,
@@ -107,23 +110,5 @@ export class PostServicesFactory {
     const preparedRepository = new PreparedPhotoRepository(`${repoRoot}/state/posting/prepared`)
     const preparedReader = new PreparedPhotoReader(preparer, preparedRepository)
     return { albumReader: albums, imageReader: images, preparedReader, preparedRepository }
-  }
-
-  private static buildImmichReaders(
-    { config, fetchFn }: PostingParts,
-    pattern: TagPattern,
-  ): ImmichReaders {
-    const sender = new ImmichRequestSender(config.immichUrl, config.immichApiKey, fetchFn)
-    const searcher = new AssetSearcher(sender)
-    const albums = new AlbumReader(sender, searcher)
-    const tagReader = new PostTagReader(sender, pattern)
-    const images = new ImageReader(sender)
-    return {
-      albums,
-      groups: new GroupReader(tagReader, searcher, pattern, albums),
-      tagger: new GroupTagger(tagReader, new PhotoTagger(sender)),
-      images,
-      preparer: new PhotoPreparer(images),
-    }
   }
 }

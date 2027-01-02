@@ -33,7 +33,7 @@ export function aGroupView(fields: Partial<GroupView> = {}): GroupView {
 }
 
 /** Running and empty, with no posting times, unless a test gives it some. */
-function aQueueView(fields: Partial<QueueView> = {}): QueueView {
+export function aQueueView(fields: Partial<QueueView> = {}): QueueView {
   return {
     postIds: [],
     dates: [],

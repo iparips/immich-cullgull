@@ -52,7 +52,7 @@ Bun.serve({
     return server.handle(request)
   },
 })
-// Only the copy of Cullgull that got the port may touch the posts cut off by the last stop.
-postingSide?.drafter.recover()
-void postingSide?.checker.recover()
+// Only the copy of Cullgull that got the port may touch the posts cut off by the last stop, or
+// send what is queued.
+void postingSide?.startFn()
 console.info(`Culling page at http://localhost:${PAGE_PORT}, Immich at ${config.immichUrl}`)

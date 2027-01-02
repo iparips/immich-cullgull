@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { BadRequest } from '../../../../shared/server'
+import { PostingRefusal } from '../../../models/posting-refusal'
 import { PublishStarted } from '../../../publishing/models/publish-started'
 import { aDelivery, anAttempt, aPublishedDelivery } from '../../../testUtils/a-delivery'
 import { aPostsView } from '../../../testUtils/a-posts-view'
@@ -38,6 +39,22 @@ describe('PublishController', () => {
       })
       expect(response.status).toBe(202)
       expect(await response.json()).toEqual(view)
+    })
+
+    it('takes the group out of the Queue once it has started', async () => {
+      fake.publisher.publish.mockResolvedValue(new PublishStarted(new Promise(() => {})))
+
+      await send('POST', '/api/posts/12/publish', body)
+
+      expect(fake.queue.remove).toHaveBeenCalledExactlyOnceWith(12)
+    })
+
+    it('leaves the group in the Queue when it is refused', async () => {
+      fake.publisher.publish.mockRejectedValue(PostingRefusal.locked())
+
+      await expect(send('POST', '/api/posts/12/publish', body)).rejects.toThrow(PostingRefusal)
+
+      expect(fake.queue.remove).not.toHaveBeenCalled()
     })
 
     it.each([

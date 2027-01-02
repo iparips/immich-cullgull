@@ -12,15 +12,24 @@
  *   +--> groups.GroupRefresher --> [Immich API], [Pixelfed API], [Posting database]
  *   +--> photos.PreparedPhotoReader --> [Immich API], [Prepared pictures folder]
  *   +--> posts-view.PostsViewReader --> [Posting database]
- *   +--> StoresFactory, PublishingFactory, DraftingFactory
+ *   +--> ImmichReadersFactory, StoresFactory
+ *   +--> PublishingFactory, DraftingFactory, ScheduleFactory
+ * ImmichReadersFactory
+ *   +--> immich.GroupReader, immich.GroupTagger --> [Immich API]
  * StoresFactory
- *   +--> QueueFactory --> queue.QueueReconciler, queue.QueueViewReader --> [Posting database]
+ *   +--> QueueFactory
+ *          --> queue.QueueReconciler, queue.QueueViewReader, queue.QueueSwitch
+ *          --> [Posting database]
  *   +--> groups.PostRepository, deliveries.DeliveryRepository --> [Posting database]
  *   +--> suggestions.TextRepository, settings.SuggestionSettings --> [Posting database]
  * DraftingFactory
  *   +--> drafting.GroupDrafter
  *          --> [Immich API], [Mistral API], [Pixelfed API], [Posting database]
  *          --> [Key file], [Prepared pictures folder]
+ * ScheduleFactory
+ *   +--> schedule.QueueApprover --> [Posting database]
+ *   +--> schedule.SchedulePulse
+ *          --> [Immich API], [Pixelfed API], [Posting database]
  * PublishingFactory
  *   +--> publishing.ConfirmedPostPublisher
  *          --> [Immich API], [Pixelfed API], [Posting database]

@@ -6,6 +6,7 @@ import {
   type AccountStatusReader,
   SignInRepository,
 } from '../../../accounts'
+import type { QueueSwitch } from '../../../queue'
 import { aPixelfedAccount } from '../../../testUtils/a-pixelfed-account'
 import { ConnectionController } from '../connection-controller'
 import { PostingRouter } from '../posting-router'
@@ -17,6 +18,7 @@ describe('ConnectionController', () => {
   }
   const statusReader = { read: vi.fn<AccountStatusReader['read']>() }
   const logger = { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
+  const queueSwitch = { handleSignIn: vi.fn<QueueSwitch['handleSignIn']>() }
   let signIns: SignInRepository
 
   const send = async (path: string, init: RequestInit = {}) => {
@@ -24,7 +26,7 @@ describe('ConnectionController', () => {
       connector as unknown as AccountConnector,
       statusReader as unknown as AccountStatusReader,
       signIns,
-      logger,
+      { logger, queueSwitch: queueSwitch as unknown as QueueSwitch },
     )
     const answer = await new PostingRouter(routes).handle(
       new Request(`http://posts.test${path}`, init),
@@ -83,12 +85,24 @@ describe('ConnectionController', () => {
       expect(readRedirect(response)).toEqual([303, '/'])
     })
 
+    it('tells the Queue, once the account is saved', async () => {
+      connector.finish.mockImplementation(() => {
+        expect(queueSwitch.handleSignIn).not.toHaveBeenCalled()
+        return Promise.resolve(aPixelfedAccount())
+      })
+
+      await send('/pixelfed/callback')
+
+      expect(queueSwitch.handleSignIn).toHaveBeenCalledOnce()
+    })
+
     it('redirects to the page and logs nothing when not connected', async () => {
       connector.finish.mockResolvedValue(null)
 
       const response = await send('/pixelfed/callback')
 
       expect(logger.info).not.toHaveBeenCalled()
+      expect(queueSwitch.handleSignIn).not.toHaveBeenCalled()
       expect(readRedirect(response)).toEqual([303, '/'])
     })
   })

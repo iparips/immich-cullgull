@@ -1,4 +1,4 @@
-import { type Logger, RequestGuard, StaticFiles } from '../../shared/server'
+import { RequestGuard, StaticFiles } from '../../shared/server'
 import {
   AccountConnector,
   AccountRepository,
@@ -14,8 +14,10 @@ import {
   PixelfedRequestSender,
   SignInClient,
 } from '../pixelfed'
+import type { SchedulePulse } from '../schedule'
 import { TokenCipher } from '../secrets'
 import {
+  type AfterSignIn,
   AlbumPhotoController,
   ConnectionController,
   GroupingController,
@@ -24,9 +26,11 @@ import {
   type PostingConfig,
   PostingRouter,
   PostingServer,
+  PostingTimesController,
   PostController,
   type PostServices,
   PublishController,
+  QueueController,
   SettingsController,
   SuggestionController,
 } from '../server'
@@ -42,7 +46,8 @@ interface ConnectorParts {
 }
 
 /**
- * Builds the Posts page's server and the checker of unknown posts with all they need, and brings the database up to date.
+ * Builds the Posts page's server and the schedule with all they need, and brings the database up to
+ * date.
  *
  * Externals:
  * - Immich API: reads, writes
@@ -63,25 +68,31 @@ export class PostingServerFactory {
     const sender = new PixelfedRequestSender(fetchFn)
     const clients = PostingServerFactory.buildClients(config, sender)
     const connector = { clients, apps: new AppRepository(database, cipher), accounts }
-    const services = PostServicesFactory.build(parts, accounts, sender)
+    const { services, pulse } = PostServicesFactory.build(parts, accounts, sender)
     const routes = [
-      ...PostingServerFactory.buildConnectionController(connector, logger).routes,
+      ...PostingServerFactory.buildConnectionController(connector, services).routes,
       ...PostingServerFactory.buildPostRoutes(services),
     ]
     const guard = new RequestGuard([config.host], 'the Posts page')
     const files = new StaticFiles(`${repoRoot}/dist/posting`)
     const server = new PostingServer(guard, new PostingRouter(routes), files, logger)
-    return { server, checker: services.checker, drafter: services.drafter }
+    return { server, startFn: () => PostingServerFactory.start(services, pulse) }
+  }
+
+  /** The writing cut off by the last stop goes first, before any request can start to write. */
+  private static start({ drafter, checker }: PostServices, pulse: SchedulePulse): Promise<void> {
+    drafter.recover()
+    return checker.recover().then(() => pulse.start())
   }
 
   private static buildConnectionController(
     { clients, apps, accounts }: ConnectorParts,
-    logger: Logger,
+    after: AfterSignIn,
   ): ConnectionController {
     const signIns = new SignInRepository(Date.now)
     const connector = new AccountConnector(clients, apps, accounts, signIns)
     const statusReader = new AccountStatusReader(accounts, signIns, Date.now)
-    return new ConnectionController(connector, statusReader, signIns, logger)
+    return new ConnectionController(connector, statusReader, signIns, after)
   }
 
   private static buildPostRoutes(services: PostServices) {
@@ -94,6 +105,8 @@ export class PostingServerFactory {
       new HistoryPhotoController(services),
       new SuggestionController(services),
       new SettingsController(services),
+      new QueueController(services),
+      new PostingTimesController(services),
     ].flatMap(({ routes }) => routes)
   }
 

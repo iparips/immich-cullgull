@@ -103,15 +103,15 @@ describe('PostingServerFactory', () => {
       await accounts.save(aPixelfedAccount({ username }), 'a-token')
     }
 
-    it('shows a post cut off while publishing as unknown once recover has run', async () => {
+    it('shows a post cut off while publishing as unknown once it has started', async () => {
       const database = openEmptyDatabase()
-      const { server, checker } = buildSide(database)
+      const { server, startFn } = buildSide(database)
       await connect(database, 'eve')
       const postId = new PostRepository(database).savePost(TRAMS, 'Trams')
       const ada = { server: 'https://pixelfed.example', id: '2', username: 'ada' }
       new DeliveryRepository(database, Date.now).begin(postId, ada, aNewAttempt())
 
-      await checker.recover()
+      await startFn()
 
       const reason =
         'This went to @ada on pixelfed.example. Connect that account, then check again.'
@@ -163,17 +163,18 @@ describe('PostingServerFactory', () => {
       })
     })
 
-    it('shows a group cut off while being written as failed once recover has run', async () => {
+    it('shows a group cut off while being written as failed as soon as it starts', async () => {
       const database = openEmptyDatabase()
-      const { server, drafter } = buildSide(database)
+      const { server, startFn } = buildSide(database)
       await saveTrams(database)
       new SuggestionRepository(database).begin(1, [null])
 
-      drafter.recover()
+      const started = startFn()
 
       expect(await send(server, '/api/posts')).toMatchObject({
         groups: [{ suggestion: { state: 'failed' } }],
       })
+      await started
     })
 
     it('asks the Immich of its config for the albums, with its key', async () => {

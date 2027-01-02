@@ -71,6 +71,7 @@ export class PostController {
     const { caption } = await RequestTexts.read(request, 'caption')
     this.refuseLocked(postId)
     this.services.texts.saveTyped(postId, null, caption)
+    this.services.queue.markEdited(postId)
     return new Response(null, { status: NO_CONTENT })
   }
 
@@ -78,6 +79,7 @@ export class PostController {
     const { altText } = await RequestTexts.read(request, 'altText')
     this.refuseLocked(postId)
     this.services.texts.saveTyped(postId, assetId, altText)
+    this.services.queue.markEdited(postId)
     return new Response(null, { status: NO_CONTENT })
   }
 
@@ -85,6 +87,7 @@ export class PostController {
     const assetIds = await RequestTexts.readList(request, 'assetIds')
     this.refuseLocked(postId)
     this.services.posts.saveOrder(postId, assetIds)
+    this.services.queue.markEdited(postId)
     return this.readPosts()
   }
 

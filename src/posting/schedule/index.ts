@@ -24,6 +24,7 @@
  */
 export { QueueApprover } from './queue-approver'
 export { ScheduleLogger } from './schedule-logger'
+export { SchedulePulse } from './schedule-pulse'
 export { ScheduleRunner } from './schedule-runner'
 export { TurnRecorder } from './turn-recorder'
 export { TurnRunner } from './turn-runner'
