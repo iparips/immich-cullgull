@@ -108,6 +108,7 @@ For a pile of old screenshots of books, films, products and quotes. This is opti
 - Cull blurry shots as you browse: double-click a photo, step through with the arrows, and press X on each reject. Then press "Delete the culled" in the grid.
 - Narrow years of photos down by year, mark or orientation. See [Finding Photos](docs/user/3-finding-photos.md).
 - Archive photos, to clear them away without deleting. See [Archiving](docs/user/5-deleting-and-restoring.md#archiving).
+- Post photos to Pixelfed: group them by tag, type a caption, and publish them as one post. See [Posting to Pixelfed](docs/user/posting/index.md).
 
 ## Before You Delete
 
@@ -126,7 +127,7 @@ More in [Deleting and Restoring](docs/user/5-deleting-and-restoring.md).
 
 ## What Leaves Your Computer
 
-The page talks only to your Immich server, unless you set up summarising screenshots or posting to Pixelfed. Your API keys stay in .env and never reach the browser. Summarising sends the screenshots you selected to Mistral, and only when you press its button or key. More in [Summarising Screenshots](docs/user/7-summarising-screenshots.md#what-is-sent). Connecting a [Pixelfed account](docs/user/posting/index.md) sends your server the name Cullgull and the address of the Posts page.
+The page talks only to your Immich server, unless you set up summarising screenshots or posting to Pixelfed. Your API keys stay in .env and never reach the browser. Summarising sends the screenshots you selected to Mistral, and only when you press its button or key. More in [Summarising Screenshots](docs/user/7-summarising-screenshots.md#what-is-sent). Connecting a [Pixelfed account](docs/user/posting/index.md) sends your server the name Cullgull and the address of the Posts page. Publishing sends it the photos, caption and alt text of the group you chose, and only when you press "Publish now". The photos carry camera details, but no place or date.
 
 ## User Guide
 
