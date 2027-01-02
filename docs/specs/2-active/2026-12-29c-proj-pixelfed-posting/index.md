@@ -23,7 +23,7 @@ Active.
 | 8. [Shared grid](6-work-items/8-shared-grid/index.md)                           | -            | 2027-01-01 | 2027-01-01 | Enabling. Built       |
 | 5. [Ungrouped](6-work-items/5-ungrouped/index.md)                               | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
 | 3. [Publishing](6-work-items/3-publishing/index.md)                             | 2027-01-02   | 2027-01-02 | 2027-01-02 | Built                 |
-| 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Three decisions open  |
+| 7. [Suggested text and Inbox](6-work-items/7-suggested-text-and-inbox/index.md) | no           | no         | no         | Two decisions open    |
 | 6. [Queue and schedule](6-work-items/6-queue-and-schedule/index.md)             | no           | no         | no         | Three decisions open  |
 | 4. [Settings](6-work-items/4-settings/index.md)                                 | no           | no         | no         | Requirements drafted  |
 
@@ -38,7 +38,6 @@ Every decision still waiting for the user, in the sections and the features. Blo
 | [D15: When a scheduled post's answer is lost, wait for you, or sort it out?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md)   | yes      | Design of Queue and schedule | Look again, and send again once surely absent |
 | [D16: Out of reach after the last try: leave the Queue, or keep the place?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md)    | yes      | Design of Queue and schedule | Keep the place                                |
 | [D17: A posting time while you edit the next group: send it as it stands?](6-work-items/6-queue-and-schedule/1-requirements/3-decisions.md)     | no       | -                            | Wait until five minutes after the last change |
-| [D18: Does the Inbox list a group that only waits for "Publish now"?](6-work-items/7-suggested-text-and-inbox/1-requirements/3-decisions.md)    | no       | -                            | Yes, as "Ready to publish"                    |
 | [D19: Does Mistral write for the groups that exist before this feature?](6-work-items/7-suggested-text-and-inbox/1-requirements/3-decisions.md) | no       | -                            | Only when asked                               |
 | [D20: In which language does Mistral write?](6-work-items/7-suggested-text-and-inbox/1-requirements/3-decisions.md)                             | no       | -                            | Always English                                |
 

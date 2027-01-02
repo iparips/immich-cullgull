@@ -30,7 +30,7 @@ It lists these, in this order, under "What needs you":
 - A group that is being published needs nobody, and has no line. Nor has one whose text Mistral is writing, unless it has a problem other than a missing caption.
 - Groups come in the order of the Groups page.
 - "Refresh" reads the album again, as on Groups. With no album chosen, the page leads to Groups to choose one.
-- [D18](3-decisions.md) settles whether a group with none of these reasons is listed until it is published.
+- A group with none of these reasons is not listed, even when it only waits for "Publish now", per [D18](3-decisions.md).
 - With no line, it says "Nothing needs you."
 - Each problem also stays where it shows today.
 

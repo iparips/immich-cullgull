@@ -5,38 +5,6 @@ updated: 2027-01-02
 
 # Decisions: Suggested Text and the Inbox
 
-## D18: Does the Inbox list a group that is ready, and only waits for "Publish now"? [open]
-
-### Problem
-
-The Inbox lists groups that something stops, and groups with text from Mistral to review. A group whose text the user typed, with nothing wrong, is in neither case. It is not on Pixelfed, and the Inbox says "Nothing needs you."
-
-Scenario: the user turns suggestions off, types the text of five groups on Sunday, and publishes two. On Wednesday they open the Posts page, which opens on the Inbox.
-
-### Option 1: Yes, As "Ready to publish"
-
-The user sees the three groups, each with "Ready to publish" and "Open". Once the schedule is built, approving a group takes it off the list.
-
-Pros
-- An empty Inbox means that everything is published, or will be.
-
-Cons
-- A group held back on purpose stays in the list, and in its number.
-
-### Option 2: No, Only What Is Wrong Or Unread
-
-The user sees "Nothing needs you." The three groups are under Groups, which does not say that they are ready.
-
-Pros
-- Each line is something to fix or to read.
-
-Cons
-- A finished group can be forgotten.
-
-### Recommendation
-
-Option 1: the page is there to show what stands between a photo and its post, and here that is the user.
-
 ## D19: Does Mistral write for the groups that exist before this feature arrives? [open]
 
 ### Problem
@@ -100,6 +68,42 @@ Cons
 ### Recommendation
 
 Option 1: it is predictable, and a wrong language costs the most to correct.
+
+## D18: Does the Inbox list a group that is ready, and only waits for "Publish now"? [resolved 2027-01-02]
+
+### Decision
+
+Option 2, for now. The user: "not for now, as the main use case for the app is scheduled publication".
+
+### Problem
+
+The Inbox lists groups that something stops, and groups with text from Mistral to review. A group whose text the user typed, with nothing wrong, is in neither case. It is not on Pixelfed, and the Inbox says "Nothing needs you."
+
+Scenario: the user turns suggestions off, types the text of five groups on Sunday, and publishes two. On Wednesday they open the Posts page, which opens on the Inbox.
+
+### Option 1: Yes, As "Ready to publish"
+
+The user sees the three groups, each with "Ready to publish" and "Open". Once the schedule is built, approving a group takes it off the list.
+
+Pros
+- An empty Inbox means that everything is published, or will be.
+
+Cons
+- A group held back on purpose stays in the list, and in its number.
+
+### Option 2: No, Only What Is Wrong Or Unread
+
+The user sees "Nothing needs you." The three groups are under Groups, which does not say that they are ready.
+
+Pros
+- Each line is something to fix or to read.
+
+Cons
+- A finished group can be forgotten.
+
+### Recommendation
+
+Option 1: the page is there to show what stands between a photo and its post, and here that is the user.
 
 ## Assumptions
 
