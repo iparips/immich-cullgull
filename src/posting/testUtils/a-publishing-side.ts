@@ -55,7 +55,7 @@ async function buildReaders(database: SqlDatabase, nowFn: () => number) {
     ...buildGroupStores(database),
     deliveries: new DeliveryRepository(database, nowFn),
   }
-  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
   const viewReader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   return { accounts, viewReader, posts: stores.posts, deliveries: stores.deliveries, nowFn }
 }

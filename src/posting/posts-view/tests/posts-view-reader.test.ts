@@ -9,6 +9,7 @@ import { PhotoRecipe } from '../../photos'
 import { TagPattern } from '../../rules'
 import { TokenCipher } from '../../secrets'
 import type { SqlDatabase } from '../../store'
+import { aNewUpload } from '../../testUtils/a-delivery'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { aKeyFile } from '../../testUtils/a-key-file'
 import { aPixelfedAccount, aServerLimits } from '../../testUtils/a-pixelfed-account'
@@ -65,25 +66,32 @@ describe('PostsViewReader', () => {
       ...buildGroupStores(database),
       deliveries: new DeliveryRepository(database, Date.now),
     }
-    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     reader = new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
   })
 
   describe('when no account is connected', () => {
     beforeEach(saveAlbum)
 
-    it('reads no limits, no groups, no loose photos and no history', () => {
+    it('reads no limits, no groups, no photos and no history', () => {
       publishTrams()
 
-      const { limits: noLimits, groups, loosePhotos, limitsWarning, history } = reader.read(true)
+      const { album, readAt, strayTags, tagPattern: pattern, ...rest } = reader.read(true)
 
-      expect([noLimits, groups, loosePhotos, limitsWarning, history]).toEqual([
-        null,
-        [],
-        [],
-        null,
-        [],
+      expect([album?.name, readAt, strayTags.length, pattern]).toEqual([
+        'Lisbon',
+        '2027-01-01T10:00:00.000Z',
+        1,
+        tagPattern,
       ])
+      expect(rest).toEqual({
+        limits: null,
+        groups: [],
+        loosePhotos: [],
+        publishedPhotos: [],
+        limitsWarning: null,
+        history: [],
+      })
     })
 
     it('has no photo in view', () => {
@@ -103,6 +111,7 @@ describe('PostsViewReader', () => {
         limits,
         groups: [],
         loosePhotos: [],
+        publishedPhotos: [],
         strayTags: [],
         tagPattern,
         limitsWarning: null,
@@ -203,6 +212,15 @@ describe('PostsViewReader', () => {
 
           expect(groups).toEqual([])
           expect(history.map(({ name }) => name)).toEqual(['2026-12/trams'])
+        })
+
+        it('tells its photos in the album from the loose ones', () => {
+          stores.deliveries.saveUpload(1, aNewUpload({ assetId: 'a' }))
+
+          const { loosePhotos, publishedPhotos } = reader.read()
+
+          expect(loosePhotos).toEqual([aPhoto({ id: 'c' })])
+          expect(publishedPhotos.map(({ photo }) => photo)).toEqual([aPhoto({ id: 'a' })])
         })
 
         it('has none of its photos in view', () => {

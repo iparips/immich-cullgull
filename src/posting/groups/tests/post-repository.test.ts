@@ -26,6 +26,18 @@ describe('PostRepository', () => {
     repository = new PostRepository(openTestDatabase())
   })
 
+  describe('findPostByTag', () => {
+    it('finds a post with nothing in the album', () => {
+      const id = repository.savePost(TRAMS, 'Trams')
+
+      expect(repository.findPostByTag(TRAMS)?.id).toBe(id)
+    })
+
+    it('returns null for a tag never used', () => {
+      expect(repository.findPostByTag(TRAMS)).toBeNull()
+    })
+  })
+
   describe('listPosts', () => {
     it('returns posts by tag name', () => {
       repository.saveFound([aFoundGroup({ tagName: TRAMS }), aFoundGroup({ tagName: BOATS })])

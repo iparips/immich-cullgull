@@ -53,6 +53,13 @@ export class PostRepository {
     return row ? this.buildPost(row) : null
   }
 
+  /** Also finds a post with nothing in the album. */
+  findPostByTag(tagName: string): Post | null {
+    const statement = this.database.prepare('SELECT * FROM post WHERE tag_name = ?')
+    const row = statement.get(tagName) as PostRow | null | undefined
+    return row ? this.buildPost(row) : null
+  }
+
   /** Keeps the post that had the tag before, and its text. Returns the post's ID. */
   savePost(tagName: string, title: string | null): number {
     return (this.database.prepare(SAVE_POST).get(tagName, title) as { id: number }).id

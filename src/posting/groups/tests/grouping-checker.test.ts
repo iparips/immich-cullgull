@@ -1,11 +1,13 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest'
 import { aPhoto } from '../../../shared/testUtils/a-photo'
+import { DeliveryRepository } from '../../deliveries'
 import { PostingRefusal } from '../../models/posting-refusal'
 import { TagPattern } from '../../rules'
 import { aFoundGroup, aFoundPhoto } from '../../testUtils/a-found-photo'
 import { buildGroupStores } from '../../testUtils/group-stores'
 import { openTestDatabase } from '../../testUtils/open-test-database'
+import { publishPost, sendPhotos } from '../../testUtils/publish-post'
 import { GroupingChecker } from '../grouping-checker'
 import { LoosePhotoReader } from '../loose-photo-reader'
 import type { GroupStores } from '../models/group-stores'
@@ -17,15 +19,19 @@ const notHere = PostingRefusal.notHere()
 describe('GroupingChecker', () => {
   let stores: GroupStores
   let checker: GroupingChecker
+  let deliveries: DeliveryRepository
 
   beforeEach(() => {
-    stores = buildGroupStores(openTestDatabase())
+    const database = openTestDatabase()
+    stores = buildGroupStores(database)
+    deliveries = new DeliveryRepository(database, Date.now)
     stores.albumPhotos.save(['a', 'b', 'c'].map((id) => aPhoto({ id })))
     stores.posts.saveFound([
       aFoundGroup({ tagName: TRAMS, photos: [aFoundPhoto({ assetId: 'c' })] }),
     ])
-    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
-    checker = new GroupingChecker(stores.posts, loosePhotos, new TagPattern())
+    const { posts, albumPhotos } = stores
+    const loosePhotos = new LoosePhotoReader(posts, albumPhotos, deliveries)
+    checker = new GroupingChecker(posts, loosePhotos, new TagPattern(), deliveries)
   })
 
   describe('checkNewGroup', () => {
@@ -51,6 +57,30 @@ describe('GroupingChecker', () => {
       stores.posts.saveFound([])
 
       expect(checker.checkNewGroup('2026-12/trams', ['a'])).toBe(TRAMS)
+    })
+
+    it('throws when the tag is of a published post that left the album', () => {
+      publishPost(deliveries, 1, ['c'])
+      stores.posts.saveFound([])
+
+      expect(() => checker.checkNewGroup('2026-12/trams', ['a'])).toThrow(
+        new PostingRefusal(
+          'This slug is taken by a post that can no longer be changed. Type another.',
+        ),
+      )
+    })
+
+    it('returns the tag of a failed post that left the album', () => {
+      deliveries.markFailed(1, sendPhotos(deliveries, 1, ['c']), 'No')
+      stores.posts.saveFound([])
+
+      expect(checker.checkNewGroup('2026-12/trams', ['a'])).toBe(TRAMS)
+    })
+
+    it('returns the tag when one photo is loose and the other was published', () => {
+      publishPost(deliveries, 1, ['c'])
+
+      expect(checker.checkNewGroup('2026-12/boats', ['a', 'c'])).toBe('cullgull/2026-12/boats')
     })
 
     it.each(['c', 'x'])('throws when photo %s is in a group or not in the album', (id) => {
@@ -83,4 +113,25 @@ describe('GroupingChecker', () => {
       expect(() => checker.checkTakingOut(1, ['c', 'a'])).toThrow(notHere)
     })
   })
+
+  describe('checkUndo', () => {
+    it('returns the post, listed or not', () => {
+      stores.posts.saveFound([])
+
+      expect(checker.checkUndo(1).tagName).toBe(TRAMS)
+    })
+
+    it('throws for a post never made', () => {
+      expect(() => checker.checkUndo(7)).toThrow(notHere)
+    })
+  })
+
+  it.each(['checkAdding', 'checkTakingOut', 'checkUndo'] as const)(
+    'throws from %s when the group is closed',
+    (method) => {
+      sendPhotos(deliveries, 1, ['c'])
+
+      expect(() => checker[method](1, ['c'])).toThrow(PostingRefusal.locked())
+    },
+  )
 })

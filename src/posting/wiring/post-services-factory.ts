@@ -14,14 +14,14 @@ import {
   GroupChanger,
   GroupingChecker,
   GroupRefresher,
-  type GroupStores,
+  GroupRegrouper,
   LoosePhotoReader,
   PostRepository,
 } from '../groups'
 import { GroupReader, GroupTagger, PostTagReader } from '../immich'
 import { PhotoPreparer, PreparedPhotoReader, PreparedPhotoRepository } from '../photos'
 import { LimitsReader, type PixelfedRequestSender } from '../pixelfed'
-import { PostsViewReader } from '../posts-view'
+import { PostsViewReader, type ViewStores } from '../posts-view'
 import { TagPattern } from '../rules'
 import type { PostServices } from '../server'
 import type { SqlDatabase } from '../store'
@@ -38,7 +38,7 @@ interface ImmichReaders {
 
 interface GroupParts {
   immich: ImmichReaders
-  stores: GroupStores
+  stores: ViewStores
   loosePhotos: LoosePhotoReader
   pattern: TagPattern
 }
@@ -62,7 +62,7 @@ export class PostServicesFactory {
     const pattern = new TagPattern()
     const immich = PostServicesFactory.buildImmichReaders(parts, pattern)
     const stores = PostServicesFactory.buildStores(parts.database)
-    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+    const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
     const groupParts = { immich, stores, loosePhotos, pattern }
     const limits = new LimitsRefresher(accounts, new LimitsReader(sender))
     const services = {
@@ -80,18 +80,20 @@ export class PostServicesFactory {
     { immich, stores, loosePhotos, pattern }: GroupParts,
     limitsRefresher: LimitsRefresher,
   ) {
-    const { posts, albumPhotos } = stores
+    const { posts, albumPhotos, deliveries } = stores
+    const { tagger } = immich
+    const regrouper = new GroupRegrouper(tagger, posts, deliveries)
     const importer = new AlbumImporter(immich.groups, stores, Date.now)
-    const checker = new GroupingChecker(posts, loosePhotos, pattern)
+    const checker = new GroupingChecker(posts, loosePhotos, pattern, deliveries)
     return {
       refresher: new GroupRefresher(importer, limitsRefresher),
-      groupChanger: new GroupChanger(checker, posts, immich.tagger, importer),
+      groupChanger: new GroupChanger(checker, posts, { tagger, regrouper }, importer),
       posts,
       albumPhotos,
     }
   }
 
-  private static buildStores(database: SqlDatabase) {
+  private static buildStores(database: SqlDatabase): ViewStores {
     return {
       posts: new PostRepository(database),
       choices: new AlbumChoiceRepository(database),

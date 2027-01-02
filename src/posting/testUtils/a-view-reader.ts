@@ -17,6 +17,6 @@ export async function aViewReader(database: SqlDatabase): Promise<PostsViewReade
     ...buildGroupStores(database),
     deliveries: new DeliveryRepository(database, Date.now),
   }
-  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos)
+  const loosePhotos = new LoosePhotoReader(stores.posts, stores.albumPhotos, stores.deliveries)
   return new PostsViewReader(accounts, stores, new TagPattern(), loosePhotos)
 }

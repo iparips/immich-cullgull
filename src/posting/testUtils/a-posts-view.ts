@@ -37,6 +37,7 @@ export function aPostsView(fields: Partial<PostsView> = {}): PostsView {
     limits: null,
     groups: [],
     loosePhotos: [],
+    publishedPhotos: [],
     strayTags: [],
     tagPattern: {
       shape: 'cullgull/{year}-{month}/{title}',

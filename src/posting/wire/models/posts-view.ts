@@ -4,6 +4,7 @@ import type { StrayTag } from '../../immich/models/stray-tag'
 import type { ServerLimits } from '../../pixelfed/models/server-limits'
 import type { DeliveryView } from './delivery-view'
 import type { EarlierPostView } from './earlier-post-view'
+import type { PublishedPhoto } from './published-photo'
 import type { PublishedPostView } from './published-post-view'
 
 export interface GroupPhotoView {
@@ -40,8 +41,10 @@ export interface PostsView {
   /** Null until an account has been connected. */
   limits: ServerLimits | null
   groups: readonly GroupView[]
-  /** The photos in no group, oldest first. Empty without limits, as groups is. */
+  /** In no group and never published, oldest first. Empty without limits, as groups is. */
   loosePhotos: readonly Photo[]
+  /** In no group and published before, oldest first. Empty without limits. */
+  publishedPhotos: readonly PublishedPhoto[]
   strayTags: readonly StrayTag[]
   /** What the page tells the user to tag photos like. */
   tagPattern: { shape: string; example: string }

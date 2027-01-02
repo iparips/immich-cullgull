@@ -8,4 +8,4 @@
  *   +--> GroupViewBuilder --> DeliveryViewBuilder, photos.PhotoRecipe
  */
 export { DeliveryViewBuilder } from './delivery-view-builder'
-export { PostsViewReader } from './posts-view-reader'
+export { PostsViewReader, type ViewStores } from './posts-view-reader'

@@ -11,6 +11,17 @@ import { HistoryBuilder } from './history-builder'
 import type { PhotoInView } from './models/photo-in-view'
 import { PostSorter } from './post-sorter'
 
+type AlbumField = 'album' | 'readAt' | 'strayTags'
+
+const NO_GROUPS = {
+  limits: null,
+  limitsWarning: null,
+  groups: [],
+  loosePhotos: [],
+  publishedPhotos: [],
+  history: [],
+}
+
 export interface ViewStores extends GroupStores {
   deliveries: DeliveryRepository
 }
@@ -29,7 +40,7 @@ export class PostsViewReader {
     private readonly loosePhotos: LoosePhotoReader,
   ) {}
 
-  /** No groups, no loose photos and no history without limits. With areLimitsOld, limitsWarning names the account's host. */
+  /** No groups, no photos and no history without limits. With areLimitsOld, limitsWarning names the account's host. */
   read(areLimitsOld = false): PostsView {
     const { shape, example } = this.pattern
     return {
@@ -67,21 +78,22 @@ export class PostsViewReader {
     )
   }
 
-  private readAlbum(): Pick<PostsView, 'album' | 'readAt' | 'strayTags'> {
+  private readAlbum(): Pick<PostsView, AlbumField> {
     return this.stores.choices.find() ?? { album: null, readAt: null, strayTags: [] }
   }
 
-  private readGroups(
-    areLimitsOld: boolean,
-  ): Pick<PostsView, 'limits' | 'groups' | 'loosePhotos' | 'limitsWarning' | 'history'> {
+  private readGroups(areLimitsOld: boolean): Omit<PostsView, AlbumField | 'tagPattern'> {
     const account = this.accounts.find()
-    if (account === null) {
-      return { limits: null, groups: [], loosePhotos: [], limitsWarning: null, history: [] }
-    }
+    if (account === null) return NO_GROUPS
     const { limits } = account
     const limitsWarning = areLimitsOld ? PostsViewReader.warnOfOldLimits(account) : null
-    const loosePhotos = this.loosePhotos.listPhotos()
-    return { limits, loosePhotos, limitsWarning, ...this.readPosts(limits.maxPhotoBytes) }
+    return {
+      limits,
+      limitsWarning,
+      loosePhotos: this.loosePhotos.listPhotos(),
+      publishedPhotos: this.loosePhotos.listPublished(),
+      ...this.readPosts(limits.maxPhotoBytes),
+    }
   }
 
   private readPosts(maxBytes: number): Pick<PostsView, 'groups' | 'history'> {
