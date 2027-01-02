@@ -362,9 +362,10 @@ kbd {
   align-items: center;
   justify-items: center;
   gap: 16px;
-  width: 100vw;
+  /* 100vw would put the right edge under the page's scrollbar. */
+  width: 100%;
   max-width: none;
-  height: 100vh;
+  height: 100%;
   max-height: none;
   border: 0;
   border-radius: 0;
