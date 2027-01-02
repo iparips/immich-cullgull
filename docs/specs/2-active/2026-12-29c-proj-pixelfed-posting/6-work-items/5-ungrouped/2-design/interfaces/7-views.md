@@ -10,7 +10,8 @@ updated: 2027-01-02
 | page-bar.tsx                          | PageBar          | address, looseCount (new)                                            |
 | grouping-notice.tsx                   | GroupingNotice   | grouping                                                             |
 | ungrouped-pages/ungrouped-page.tsx    | UngroupedPage    | posts, view, grouping, pattern                                       |
-| ungrouped-pages/ungrouped-toolbar.tsx | UngroupedToolbar | posts, selectedCount, isChanging, thumbnailSize, onGroup             |
+| ungrouped-pages/ungrouped-toolbar.tsx | UngroupedToolbar | posts, selectedCount, isChanging, thumbnails, onGroup                |
+| ungrouped-pages/loose-photos.tsx      | LoosePhotos      | photos, ungrouped, thumbnailSize                                     |
 | ungrouped-pages/loose-photo-cell.tsx  | LoosePhotoCell   | photo and PhotoCellState, in memo                                    |
 | ungrouped-pages/grouping-menu.tsx     | GroupingMenu     | target, groups, isChanging, onNewGroup, onAdd, onLookCloser, onClose |
 | ungrouped-pages/group-dialog.tsx      | GroupDialog      | photos, groups, pattern, grouping, onClose                           |

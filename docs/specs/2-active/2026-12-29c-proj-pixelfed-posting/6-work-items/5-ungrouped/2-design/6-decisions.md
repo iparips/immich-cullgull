@@ -43,6 +43,38 @@ Cons
 
 Option 1: both follow from how the page is used, and either is a small change later.
 
+## D14: Are photos selected again after "Undo"? [resolved 2027-01-02]
+
+### Decision
+
+Option 1. Taken by default during the build, so the user can still change it.
+
+### Problem
+
+Photos that are grouped leave the grid. "Undo" brings them back, and the page either remembers that they were selected or not.
+
+Scenario: the user groups ten photos under a misspelt title, and presses Z to start again.
+
+### Option 1: They Come Back Selected
+
+Pros
+- The user presses G again at once, without selecting the ten photos anew.
+
+Cons
+- A user who meant to leave them loose has to press Escape.
+
+### Option 2: They Come Back Unselected
+
+Pros
+- The grid after "Undo" has nothing selected by surprise.
+
+Cons
+- The same photos have to be found and selected again.
+
+### Recommendation
+
+Option 1: the shared grid already works so, and most undone groupings are made again. A selection made in between replaces the old one.
+
 ## Assumptions
 
 - One search per tag after each grouping is quick enough. With 200 tags, four searches at a time and 30 milliseconds each, it takes about 1.5 seconds. If it is slow, AlbumImporter.importAfter (Posting, new) can search only the tags it changed. The acceptance criteria try this in a large album.

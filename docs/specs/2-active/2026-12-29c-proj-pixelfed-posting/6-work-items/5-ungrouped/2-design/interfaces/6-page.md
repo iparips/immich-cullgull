@@ -77,7 +77,7 @@ export interface GroupNameState extends GroupName {
 }
 export function useGroupName(pattern: TagPattern, newestTakenAt: string): GroupNameState
 
-// src/posting/page/hooks/use-ungrouped-grid.ts
+// src/posting/page/hooks/ungrouped/use-ungrouped-grid.ts
 export interface UngroupedGrid {
   listing: GridListing
   grid: ReturnType<typeof usePhotoGrid>
@@ -91,9 +91,16 @@ export interface UngroupedGrid {
   /** Moves the focus there first. */
   openLarge: (photoId: string) => void
   closeLarge: () => void
+  /** To the photo before or after, in the grid. Stays at either end. */
+  moveLarge: (step: -1 | 1) => void
+  /** Opens the dialog for the selected photos. Null when none is, or a change or a refresh runs. */
+  groupFn: (() => void) | null
 }
 /** The focus, selection, menu, dialog, large view and keys of Ungrouped. */
-export function useUngroupedGrid(photos: readonly Photo[], grouping: Grouping): UngroupedGrid
+export function useUngroupedGrid(
+  photos: readonly Photo[],
+  ports: { isBusy: boolean; undoFn: (() => void) | null },
+): UngroupedGrid
 
 // src/posting/page/hooks/use-group-photos.ts
 /** The order and the selection of a group's photos, of which one is changed at a time. */
